@@ -199,7 +199,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
         meetingNote = comp?.meetingFact ?? '미팅은 확정되지 않았습니다.';
       }
       if (wishes.length > 0) {
-        meetingNote = `${meetingNote ? meetingNote + ' ' : ''}담당팀 미팅 희망: 공식 경로로 별도 요청하세요(미확정).`;
+        meetingNote = `${meetingNote ? meetingNote + ' ' : ''}담당팀 미팅 희망: 해당 기업에 직접 문의할 수 있습니다(미확정).`;
       }
       return {
         number: i + 1,
@@ -274,7 +274,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
           label: label(e.a),
           relation,
           status: 'needs-track',
-          note: `${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 고르세요.`,
+          note: `${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 선택하십시오.`,
         });
         continue;
       }
@@ -328,7 +328,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       const a = byId.get(s.activityId)!.a;
       if (a.facts.seating === 'first-come') unverified.push(`${label(a)}: 좌석 선착순. 패스가 좌석을 보장하지 않습니다.`);
       if (s.timeKind === 'proposed') unverified.push(`${label(a)}: 방문 시각은 계획용 제안이며 공식 부스 운영시간이 아닙니다.`);
-      if (s.meetingNote) unverified.push(`${label(a)}: 미팅 미확정 — 공식 경로로 별도 요청해야 합니다.`);
+      if (s.meetingNote) unverified.push(`${label(a)}: 미팅 미확정 — 해당 기업에 직접 문의할 수 있습니다.`);
     }
 
     return {
@@ -368,11 +368,11 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       for (const code of m.elig.codes) {
         if (code === 'other-day' && t.kind === 'fixed') relax.push(`방문일을 ${DATE_LABELS[t.date]}로 바꾸면 넣을 수 있습니다.`);
         if (code === 'outside-hours' && t.kind === 'fixed')
-          relax.push(`가용 시간을 ${rangeText(toMin(t.start), toMin(t.end))}을 포함하도록 넓히면 넣을 수 있습니다(현재 ${availText}).`);
-        if (code === 'invite-only') relax.push('초청을 받았다면 주최 측 안내를 따르세요. 이 도구는 초청 전용 행사를 확정 일정에 넣지 않습니다. 필수에서 빼면 나머지 루트를 계산합니다.');
+          relax.push(`방문 가능 시간에 ${rangeText(toMin(t.start), toMin(t.end))} 구간을 포함하면 배치할 수 있습니다(현재 ${availText}).`);
+        if (code === 'invite-only') relax.push('초청을 받은 경우 주최 측 안내를 확인하십시오. 이 도구는 초청 전용 행사를 확정 일정에 넣지 않습니다. 필수에서 빼면 나머지 루트를 계산합니다.');
         if (code === 'undisclosed-venue' && !m.elig.codes.includes('invite-only')) relax.push('장소가 공개되면 데이터를 확인한 뒤 다시 계산할 수 있습니다.');
         if (code === 'booth-no-slot')
-          relax.push(`가용 시간을 부스 방문 제안 범위(${cfg.boothWindow.start}–${cfg.boothWindow.end}) 안에서 ${cfg.boothVisitMin}분 이상 확보하세요(현재 ${availText}).`);
+          relax.push(`가용 시간을 부스 방문 제안 범위(${cfg.boothWindow.start}–${cfg.boothWindow.end}) 안에서 ${cfg.boothVisitMin}분 이상 확보하십시오(현재 ${availText}).`);
       }
       conflicts.push({ text: `‘${label(m.a)}’(필수): ${m.elig.reasons.join(' ')}`, relax: relax.join(' ') });
     }
@@ -391,15 +391,15 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
         const overlap =
           tx.kind === 'fixed' && ty.kind === 'fixed' && toMin(tx.start) < toMin(ty.end) && toMin(ty.start) < toMin(tx.end);
         conflicts.push({
-          text: `${when(x, tx)}와 ${when(y, ty)}는 한 사람이 모두 소화할 수 없습니다. ${overlap ? '시간이 겹칩니다.' : '계획용 이동 여유를 둘 수 없습니다.'}`,
-          relax: '둘 중 하나를 ‘선택’으로 낮추거나, 같은 회사의 다른 담당자 방문 조건을 따로 만드세요.',
+          text: `두 일정은 한 사람이 모두 참석하기 어렵습니다. ${when(x, tx)} / ${when(y, ty)}. ${overlap ? '시간이 겹칩니다.' : '계획용 이동 여유를 둘 수 없습니다.'}`,
+          relax: '둘 중 하나를 ‘선택’으로 낮추거나, 같은 회사의 다른 담당자 방문 조건을 따로 작성할 수 있습니다.',
         });
       }
     }
     if (!pairFound && eligibleMusts.length > 1 && primary && primary.mustIds.length < eligibleMusts.length) {
       conflicts.push({
         text: `필수 목표 ${eligibleMusts.length}개를 계획용 여유를 지키며 한 날에 모두 넣을 수 없습니다.`,
-        relax: '가용 시간을 늘리거나 필수 목표 수를 줄이세요.',
+        relax: '가용 시간을 늘리거나 필수 목표 수를 줄일 수 있습니다.',
       });
     }
   }
@@ -410,13 +410,13 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
   for (const u of brief.unlisted) {
     needsCheck.push({
       label: `${u.name} (${kindText[u.kind]}, ${u.priority === 'must' ? '필수' : '선택'})`,
-      text: '현재 검증 표본에 없음. CES에 참가하지 않는다는 뜻이 아니며, CES 공식 일정·전시사 목록에서 확인이 필요합니다.',
+      text: '검토한 자료에 없음. CES에 참가하지 않는다는 뜻이 아니며, CES 공식 일정·전시사 목록에서 확인이 필요합니다.',
     });
   }
   if (brief.interestOther) {
     needsCheck.push({
       label: `관심 분야 ‘${brief.interestOther}’`,
-      text: '현재 검증 표본에 근거가 없어 추천에 쓰지 않았습니다. CES에 해당 분야가 없다는 뜻은 아닙니다.',
+      text: '검토한 자료에 근거가 없어 추천에 쓰지 않았습니다. CES에 해당 분야가 없다는 뜻은 아닙니다.',
     });
   }
   for (const e of evals) {
@@ -436,7 +436,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       companyId: cid,
       companyName: comp.name,
       priority: pr,
-      text: `일정에 넣지 않았습니다. 공식 경로로 별도 요청해야 하며 확정된 미팅이 아닙니다. ${comp.meetingFact}`,
+      text: `일정에 넣지 않았습니다. 미팅 희망을 기록했습니다. 해당 기업에 직접 문의할 수 있습니다. ${comp.meetingFact}`,
       inRouteStopNumber: stop ? stop.number : null,
     });
   }
@@ -444,7 +444,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
   const assumptions = [
     `같은 홀 ${cfg.bufferSameZoneMin}분, 다른 홀·장소 ${cfg.bufferCrossZoneMin}분은 계획용 최소 여유이며 실제 이동 시간이 아닙니다.`,
     `부스 방문 시각은 ${cfg.boothWindow.start}–${cfg.boothWindow.end} 안에서 ${cfg.boothVisitMin}분씩 제안한 값이며 공식 운영시간이 아닙니다.`,
-    `머무는 시간이 ${cfg.lunchRequiredWhenSpanMin / 60}시간 이상이면 ${cfg.lunchWindow.start}–${cfg.lunchWindow.end} 사이에 점심·휴식 ${cfg.lunchMin}분을 남깁니다.`,
+    `방문 시간이 ${cfg.lunchRequiredWhenSpanMin / 60}시간 이상이고 일정 사이에 여유가 있으면 ${cfg.lunchWindow.start}–${cfg.lunchWindow.end} 사이에 점심·휴식 ${cfg.lunchMin}분을 배정합니다.`,
     `시각은 현지 PST 기준입니다. ${ds.label}(확인일 ${ds.verifiedAt || DATA_VERIFIED_AT})이며 전체 일정이나 실시간 정보가 아닙니다.`,
   ];
 
@@ -528,8 +528,8 @@ function buildHeadline(
     if (brief.interests.length === 0 && brief.targets.length === 0) {
       if (brief.interestOther) {
         return one(
-          `‘${brief.interestOther}’ 분야는 현재 검증 표본에 없습니다.`,
-          'CES에 해당 분야가 없다는 뜻은 아닙니다. 이번 표본은 모빌리티·차량 소프트웨어·피지컬 AI 중심이니, 지원 주제를 하나 이상 고르거나 표본 기업을 직접 지정하세요.',
+          `‘${brief.interestOther}’ 분야는 검토한 자료에 없습니다.`,
+          '현재 자료는 모빌리티·차량 소프트웨어·피지컬 AI 분야를 중심으로 제공합니다. 관심 기술과 방문할 기업을 추가로 지정할 수 있습니다.',
         );
       }
       return one('추천할 활동을 고를 근거가 아직 없습니다.', '관심 기술이나 희망 부스·발표를 하나 이상 고르면 루트를 비교합니다.');
@@ -539,15 +539,15 @@ function buildHeadline(
     return one(
       '입력한 조건 안에 넣을 수 있는 활동이 없습니다.',
       timeBlocked
-        ? `가용 시간(${brief.availStart}–${brief.availEnd})이 짧아 세션 공식 시각이나 부스 방문 ${cfg.boothVisitMin}분이 들어가지 않습니다. 가용 시간을 넓히거나 방문일을 바꿔 보세요.`
-        : '관심 주제와 겹치는 활동이 선택한 날짜의 검증 표본에 없습니다. 방문일이나 관심 주제를 바꿔 보세요.',
+        ? `가용 시간(${brief.availStart}–${brief.availEnd})이 짧아 세션 공식 시각이나 부스 방문 ${cfg.boothVisitMin}분이 들어가지 않습니다. 방문 가능 시간이나 방문일을 수정할 수 있습니다.`
+        : '관심 주제와 겹치는 활동이 선택한 날짜의 자료에 없습니다. 방문일이나 관심 주제를 수정할 수 있습니다.',
     );
   }
 
   const o = options[0]!;
   if (status === 'conflict') {
     const c = conflicts[0];
-    return one('필수 목표를 모두 담는 루트가 없습니다.', `${c ? `${c.text} ${c.relax}` : ''} 아래 부분 충족 대안을 비교하세요.`.trim());
+    return one('필수 목표를 모두 담는 루트가 없습니다.', `${c ? `${c.text} ${c.relax}` : ''} 아래 대안을 비교할 수 있습니다.`.trim());
   }
 
   const goal =
@@ -587,7 +587,7 @@ function buildHeadline(
   } else if (p.mode === 'premium-only') {
     add('access', `서로 다른 유료 트랙 ${p.trackIds.length}개(${p.trackNames.join(', ')})가 필요해 Premium으로 계산합니다.`);
   }
-  if (o.stops.some((s) => s.meetingNote)) add('meeting', '담당자 미팅은 확정되지 않았으며 공식 경로로 별도 요청해야 합니다.');
+  if (o.stops.some((s) => s.meetingNote)) add('meeting', '담당자 미팅은 확정되지 않았으며 해당 기업에 직접 문의할 수 있습니다.');
   const bs = budgetSummary(p, brief.budgetUsd);
   if (bs) add('budget', bs);
   return { headline, points: parts };

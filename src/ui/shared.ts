@@ -20,19 +20,22 @@ export const TERMS = {
   unestimated: '미산정',
   unknown: '미확인',
   conditional: '조건부',
-  confirmed: '확정',
 } as const;
 
 /** 금액 + 상태어. 상태어는 문장을 읽지 않아도 보이도록 금액 바로 옆에 둔다. */
 export function moneyNode(p: PassOption): HTMLElement {
   if (p.unavailable) return h('span', { class: 'amt' }, h('span', { class: 'amt-v' }, '구매 불가'));
   const unknown = p.spend.unknown.length > 0;
+  const knownLabel = p.listPrice === null
+    ? '추가 비용 없음'
+    : p.listPrice.known === p.spend.known ? '공개 정가' : '확인된 금액';
+  const statusLabel = unknown ? TERMS.unknown : p.conditional ? TERMS.conditional : knownLabel;
   return h(
     'span',
     { class: 'amt' },
     h('span', { class: 'amt-v num' }, usd(p.spend.known)),
     unknown ? h('span', { class: 'amt-plus' }, ` + 추가금`) : null,
-    h('span', { class: `amt-s ${unknown ? 'is-unknown' : p.conditional ? 'is-cond' : 'is-known'}` }, unknown ? TERMS.unknown : p.conditional ? TERMS.conditional : TERMS.confirmed),
+    h('span', { class: `amt-s ${unknown ? 'is-unknown' : p.conditional ? 'is-cond' : 'is-known'}` }, statusLabel),
   );
 }
 
@@ -93,7 +96,7 @@ export function answerItems(d: BriefDraft, opts: { picked?: string[]; include?: 
   if (opts.picked) {
     items.push({
       key: 'booths',
-      label: '담은 부스',
+      label: '선택한 부스',
       value: opts.picked.map((id) => {
         const a = ds.activities.find((x) => x.id === id);
         return a ? activityLabel(a, ds) : id;

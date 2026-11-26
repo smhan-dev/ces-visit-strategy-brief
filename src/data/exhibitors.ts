@@ -39,7 +39,7 @@ export const EXHIBITOR_RECORDS: ExhibitorRecord[] = [
       productLinks: [
         {
           product: 'vehicle-software',
-          text: '차량 데이터를 쓰는 AI 검증 흐름에 당사 소프트웨어·데이터를 연동할 수 있는지 현장에서 확인할 만합니다.',
+          text: '차량 데이터를 활용하는 AI 검증 도구를 전시합니다. 현장에서는 외부 소프트웨어와 데이터를 연동하는 방법을 확인할 수 있습니다.',
         },
       ],
       nextSteps: ['demo', 'joint-validation'],
@@ -93,11 +93,11 @@ export const EXHIBITOR_RECORDS: ExhibitorRecord[] = [
       productLinks: [
         {
           product: 'vehicle-sensor',
-          text: '센서 모델·데이터를 HIL/SIL 검증 환경에 넣어 시험하는 조건을 현장에서 확인할 만합니다.',
+          text: '차량 시뮬레이션 검증 도구를 전시합니다. 현장에서는 센서 데이터의 입력 형식과 시험 조건을 확인할 수 있습니다.',
         },
         {
           product: 'vehicle-software',
-          text: '차량 소프트웨어를 SIL/HIL 환경에서 검증하는 흐름을 현장에서 확인할 만합니다.',
+          text: '차량 소프트웨어를 SIL/HIL 환경에서 검증하는 방법을 현장에서 확인할 수 있습니다.',
         },
       ],
       nextSteps: ['joint-validation', 'demo'],

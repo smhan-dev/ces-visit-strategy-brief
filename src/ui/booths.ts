@@ -14,7 +14,7 @@ import { takeFlash } from './shared.js';
 
 type PickState = 'picked' | 'excluded' | 'none';
 
-const STATE_WORD: Record<PickState, string> = { picked: '담음', excluded: '제외', none: '선택 전' };
+const STATE_WORD: Record<PickState, string> = { picked: '선택됨', excluded: '제외', none: '선택 전' };
 
 /** 주장 바로 옆에 붙이는 출처·확인일 */
 function srcInline(sources: VerifiedSource[]): HTMLElement {
@@ -132,11 +132,11 @@ export const boothsView: View = (ctx) => {
     return { picked: p.selection.picked.length, excluded: p.selection.excluded.length, keptMust, hasRoute: !!primary };
   };
   let shape = routeShape();
-  const summaryText = () => `담은 부스 ${shape.picked}곳 · 제외 ${shape.excluded}곳 · 루트에 들어갈 필수 발표 ${shape.keptMust}개`;
+  const summaryText = () => `선택한 부스 ${shape.picked}곳 · 제외 ${shape.excluded}곳 · 루트에 들어갈 필수 발표 ${shape.keptMust}개`;
   /** 버튼 문구는 실제로 루트에 들어갈 것을 말한다. 부스를 담지 않았으면 ‘발표만’이라고 밝힌다. */
   const ctaLabel = () =>
-    shape.picked > 0 ? `담은 부스 ${shape.picked}곳${shape.keptMust ? `과 필수 발표 ${shape.keptMust}개` : ''}로 루트 보기` : shape.hasRoute ? '발표만 포함해 루트 보기' : null;
-  // 이 화면의 주 행동은 부스 담기다. 담을 수 있는 후보가 있는데 아직 담지 않았으면 넘어가기는 보조 링크로 낮춘다.
+    shape.picked > 0 ? `선택한 부스 ${shape.picked}곳${shape.keptMust ? ` · 필수 발표 ${shape.keptMust}개` : ''} 일정 보기` : shape.hasRoute ? '발표 일정 보기' : null;
+  // 이 화면의 주 행동은 부스 선택다. 담을 수 있는 후보가 있는데 아직 담지 않았으면 넘어가기는 보조 링크로 낮춘다.
   const pickableCount = discovery.candidates.filter((c) => c.pickable).length;
 
   const ctaBlocks: HTMLElement[] = [];
@@ -176,7 +176,7 @@ export const boothsView: View = (ctx) => {
                   goBrief(ctx, 3, 'sessions-panel-h');
                 },
               },
-              '필수 발표를 고르거나',
+              '참석할 발표 선택',
             ),
             ' ',
             h(
@@ -188,7 +188,7 @@ export const boothsView: View = (ctx) => {
                   goBrief(ctx, 1, 'f-counterpart');
                 },
               },
-              '만날 상대를 바꿔 보세요',
+              '방문 조건 수정',
             ),
             '. 검토 범위: 차량용 센서·차량 소프트웨어·피지컬 AI, 전시사 2곳·발표 8개.',
           ),
@@ -207,7 +207,10 @@ export const boothsView: View = (ctx) => {
       if (word) word.textContent = STATE_WORD[st];
       card.querySelectorAll<HTMLButtonElement>('button[data-act]').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.act === st));
-        if (b.dataset.act === 'none') b.hidden = st === 'none';
+        if (b.dataset.act === 'none') {
+          b.hidden = st === 'none';
+          b.textContent = st === 'excluded' ? '제외 취소' : '선택 취소';
+        }
       });
     }
     ctaBlocks.forEach(renderCta);
@@ -240,16 +243,16 @@ export const boothsView: View = (ctx) => {
         h('h2', { id: `cand-${idx}`, class: 'cand-name' }, c.name),
         h('p', { class: 'cand-state', 'aria-hidden': 'true' }, h('span', { class: 'mk' }), h('span', { class: 'word' }, STATE_WORD.none)),
       ),
-      c.namedByCustomer ? h('p', { class: 'cand-tagline' }, '관심 기업으로 입력한 회사입니다. 이름이 아니라 공식 자료로 후보가 됐습니다.') : null,
+      c.namedByCustomer ? h('p', { class: 'cand-tagline' }, '관심 기업으로 입력한 회사입니다. 공식 전시 자료를 근거로 추천했습니다.') : null,
       // 추천 이유(BLT 해석)와 공식 사실(위치·전시 정보)을 나눠 둔다
       h('p', { class: 'why-line cand-fit' }, h('strong', null, '방문 추천 이유'), c.fitNote),
       h('p', { class: 'cand-loc' }, c.locationConfirmed ? h('span', { class: 'loc num' }, c.locationText.replace(/ #/, ' · #')) : h('span', { class: 'loc' }, '부스 위치 미확인')),
       h(
         'div',
         { class: 'cand-actions no-print' },
-        actBtn('picked', '부스 담기', 'check', 'btn btn-primary', !c.pickable),
+        actBtn('picked', '부스 선택', 'check', 'btn btn-primary', !c.pickable),
         actBtn('excluded', '제외', 'cross', 'btn btn-secondary'),
-        actBtn('none', '복구', '', 'btn btn-text'),
+        actBtn('none', '선택 취소', '', 'btn btn-text'),
         c.pickBlockReason ? h('p', { class: 'block-reason', id: `block-${idx}` }, c.pickBlockReason) : null,
       ),
       h(
@@ -297,7 +300,7 @@ export const boothsView: View = (ctx) => {
           '조건 수정',
         ),
       ),
-      h('h1', { class: 'page-title' }, discovery.status === 'ok' ? `부스 후보 ${discovery.candidates.length}곳` : '조건에 맞는 부스 없음'),
+      h('h1', { class: 'page-title' }, discovery.status === 'ok' ? `추천 기업 ${discovery.candidates.length}곳` : '조건에 맞는 기업이 없습니다'),
       h('p', { class: 'criteria-line' }, `검색 기준: 공식 전시 자료에서 제품·상대 유형 확인 · 검토 범위: 전시사 ${discovery.sampleSize}곳`),
       discovery.status === 'ok'
         ? null
@@ -305,10 +308,10 @@ export const boothsView: View = (ctx) => {
             'div',
             { class: 'problem shortfall', role: 'status' },
             h('p', { class: 'shortfall-line' }, discovery.shortfall ?? ''),
-            h('p', { class: 'small' }, 'CES 전체에 그런 전시사가 없다는 뜻은 아닙니다. 부스 없이 발표만으로 가도 됩니다.'),
+            h('p', { class: 'small' }, '관련 발표를 선택해 방문 일정을 검토할 수 있습니다.'),
           ),
       brief.productName ? h('p', { class: 'product-line' }, '우리 제품: ', brief.productName) : null,
-      dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 담은 ${d.name} 부스는 뺐습니다. ${d.reason}`).join(' ')) : null,
+      dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 선택한 ${d.name} 부스는 뺐습니다. ${d.reason}`).join(' ')) : null,
       discovery.candidates.length ? h('ol', { class: 'cand-list' }, discovery.candidates.map(card)) : null,
       // 넘어가기는 후보를 본 다음에 한 번만
       cta,
@@ -323,7 +326,7 @@ export const boothsView: View = (ctx) => {
       h(
         'ol',
         { class: 'notes-list' },
-        h('li', null, '미팅·협업은 확정되지 않았습니다. 공식 경로로 따로 요청하세요.'),
+        h('li', null, '미팅과 협업은 확정되지 않았습니다. 해당 기업의 공식 문의 경로를 확인할 수 있습니다.'),
         rejected ? h('li', null, `운영 데이터 ${rejected}건은 필수 항목이나 공식 출처가 맞지 않아 후보 판단에서 뺐습니다.`) : null,
       ),
       live,

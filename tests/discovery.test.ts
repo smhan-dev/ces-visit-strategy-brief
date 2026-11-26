@@ -82,7 +82,7 @@ describe('시나리오 B: 해외 유통 목적(핵심)', () => {
     assert.equal(d.status, 'insufficient');
     assert.deepEqual(d.candidates, []);
     assert.ok(d.shortfall && !d.shortfall.includes('\n'));
-    assert.match(d.shortfall!, /해외 유통사의 근거\(유통·판매 대행 역할\)를 한 곳도 확인하지 못했습니다/);
+    assert.match(d.shortfall!, /해외 유통사 역할\(유통·판매 대행 역할\).*확인하지 못했습니다/);
     assert.doesNotMatch(d.shortfall!, /dSPACE|Sonatus/, 'A의 후보 이름을 다시 보이지 않음');
   });
   it('A의 기업명을 관심 기업에 직접 넣어도, 우리 회사명·업종을 바꿔도 판정이 같다', () => {
@@ -99,7 +99,7 @@ describe('시나리오 B: 해외 유통 목적(핵심)', () => {
     }
     const named = discoverBooths({ ...B, interestCompanies: ['dSPACE'] }, SAMPLE_EXHIBITORS);
     assert.equal(named.interestChecks[0]!.isCandidate, false);
-    assert.match(named.interestChecks[0]!.text, /기업명을 입력한 것만으로 상대 유형을 인정하지 않습니다/);
+    assert.match(named.interestChecks[0]!.text, /공개 자료에서 해당 역할을 추가로 확인해야 합니다/);
   });
   it('A에서 담은 부스는 B 목적에서 선택·루트에 남지 않는다', () => {
     const p = planFromBrief({ ...B, targets: [{ kind: 'booth', refId: DSPACE, priority: 'must' }] });

@@ -20,7 +20,7 @@ export function buildDataset(base: DatasetBase, exhibitors: readonly VerifiedExh
         id: ex.companyId,
         name: ex.name,
         intro: `${productsText(ex)} 전시사.`,
-        meetingFact: '미팅은 확정되지 않았습니다. 공식 경로로 별도 요청해야 합니다.',
+        meetingFact: '미팅은 확정되지 않았습니다. 해당 기업에 직접 문의할 수 있습니다.',
         sources: ex.sources.map((s) => ({ label: s.label, url: s.url })),
       });
     }

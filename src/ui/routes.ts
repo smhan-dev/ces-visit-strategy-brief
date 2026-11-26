@@ -146,7 +146,7 @@ export const routesView: View = (ctx) => {
   }
   const v = validateAll(draft);
   if (!v.brief) return emptyState(ctx, 'invalid', v.errors.map((e) => e.message).join(' '));
-  // 부스 발견과 같은 계산 경로: 발견 → 담은 부스 정리 → 루트 계산
+  // 부스 발견과 같은 계산 경로: 발견 → 선택한 부스 정리 → 루트 계산
   const plan = planFromBrief(v.brief);
   const { rec, selection } = plan;
   const brief = selection.brief;
@@ -191,7 +191,8 @@ export const routesView: View = (ctx) => {
         )
       : null,
     flash ? h('p', { class: 'notice', role: 'status' }, flash) : null,
-    h('h1', { class: 'verdict' }, shortVerdict(rec, ds)),
+    h('h1', { class: 'verdict no-print' }, shortVerdict(rec, ds)),
+    h('p', { class: 'verdict print-only', id: 'print-verdict', role: 'heading', 'aria-level': '1' }, option ? `선택한 일정 · ${option.title}` : '선택한 일정'),
     h('p', { class: 'verdict-sub' }, subLine),
     statusText ? h('p', { class: 'verdict-reason' }, statusText) : null,
     // 인쇄물은 펼침 조건 목록을 싣지 않으므로 누구의 무엇을 위한 판단인지 한 줄로 남긴다
@@ -221,6 +222,8 @@ export const routesView: View = (ctx) => {
     const o = rec.options.find((x) => x.id === id);
     if (!o) return;
     option = o;
+    const printVerdict = document.getElementById('print-verdict');
+    if (printVerdict) printVerdict.textContent = `선택한 일정 · ${o.title}`;
     selectedStop = null;
     setUi({ optionId: o.id, stopNumber: null });
     updateCompareSelection();
@@ -255,7 +258,7 @@ export const routesView: View = (ctx) => {
       ? h(
           'section',
           { class: 'compare-section no-print', 'aria-labelledby': 'cmp-h' },
-          h('h2', { id: 'cmp-h', class: 'col-label', tabindex: '-1' }, rec.options.length > 1 ? '루트 비교' : '루트 요약'),
+          h('h2', { id: 'cmp-h', class: 'col-label', tabindex: '-1' }, rec.options.length > 1 ? '일정 비교' : '일정 요약'),
           h(
             'table',
             { class: `compare n${rec.options.length}` },
@@ -273,7 +276,7 @@ export const routesView: View = (ctx) => {
                     'th',
                     { scope: 'col', 'data-option': o.id },
                     h('span', { class: 'opt-title' }, o.title),
-                    h('span', { class: 'viewing' }, h('span', { class: 'mk mk-dot', 'aria-hidden': 'true' }), '보는 중'),
+                    h('span', { class: 'viewing' }, h('span', { class: 'mk mk-dot', 'aria-hidden': 'true' }), '선택한 일정'),
                   );
                   compareCells.push(th);
                   return th;
@@ -413,8 +416,8 @@ export const routesView: View = (ctx) => {
       opts.length > 1 ? [h('span', { class: 'opt-letter' }, letter(i)), h('span', { class: 'opt-name' }, `. ${p.label}`)] : p.label;
     // 보유 패스·대표단 할인이 없으면 ‘패스 정가’와 ‘지금부터 입장비’가 같은 숫자라 한 줄만 둔다
     const listDiffers = opts.some((p) => !p.listPrice || p.listPrice.known !== p.spend.known || p.conditional);
-    const cellFor = (c: CostBreakdown, p: PassOption, i: number, pred: (label: string) => boolean): HTMLElement => {
-      const rows = c.rows.filter((r) => pred(r.label));
+    const cellFor = (c: CostBreakdown, p: PassOption, i: number, kind: CostBreakdown['rows'][number]['kind']): HTMLElement => {
+      const rows = c.rows.filter((r) => r.kind === kind);
       if (rows.length === 0) return h('td', { class: 'num-col', 'data-label': optName(p, i) }, '—');
       const r = rows[0]!;
       const amount = r.amount === null ? (r.status === 'excluded' ? '포함 안 함' : r.status === 'unestimated' ? TERMS.unestimated : TERMS.unknown) : usd(r.amount);
@@ -425,15 +428,11 @@ export const routesView: View = (ctx) => {
             ? rows.map((x) => x.label).join(', ')
             : r.status === 'unestimated'
               ? '' // 표 아래 용어 주석(미산정: 입력하지 않음, $0 아님)이 한 번만 설명한다
-              : r.status === 'known' && r.amount === 0 && r.label.includes('직접 입력')
+              : r.status === 'known' && r.amount === 0 && (r.kind === 'transport' || r.kind === 'meals')
                 ? '입력값 $0'
                 : '';
       return h('td', { class: `num-col st-${r.status}`, 'data-label': optName(p, i) }, h('span', { class: 'num' }, amount), state ? h('span', { class: 'state' }, state) : null);
     };
-    const isEntry = (l: string) => l.startsWith('입장비');
-    const isAddon = (l: string) => l.endsWith('추가금') || l.includes('정산 금액') || l === '패스 가격';
-    const isTransport = (l: string) => l.startsWith('현지 교통비');
-    const isMeals = (l: string) => l.startsWith('식비');
     const row = (label: string, cells: HTMLElement[], cls = '') => h('tr', { class: cls }, h('th', { scope: 'row' }, label), cells);
     const table = h(
       'table',
@@ -455,10 +454,10 @@ export const routesView: View = (ctx) => {
               ),
             )
           : null,
-        row(listDiffers ? '지금부터 입장비' : '입장비(패스 정가)', opts.map((p, i) => cellFor(costOf(p.id), p, i, isEntry))),
-        opts.some((p) => p.spend.unknown.length) ? row('트랙·업그레이드 추가금', opts.map((p, i) => cellFor(costOf(p.id), p, i, isAddon)), 'addon') : null,
-        row('현지 교통비', opts.map((p, i) => cellFor(costOf(p.id), p, i, isTransport))),
-        row('식비', opts.map((p, i) => cellFor(costOf(p.id), p, i, isMeals))),
+        row(listDiffers ? '지금부터 입장비' : '입장비(패스 정가)', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'entry'))),
+        opts.some((p) => p.spend.unknown.length) ? row('트랙·업그레이드 추가금', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'addon')), 'addon') : null,
+        row('현지 교통비', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'transport'))),
+        row('식비', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'meals'))),
         row(
           '확인된 항목 소계',
           opts.map((p, i) => {
@@ -527,7 +526,7 @@ export const routesView: View = (ctx) => {
           transition ? h('p', { class: `transition ${st.transition}` }, transition, srOnly(' (계획용 여유, 실제 소요 시간 아님)')) : null,
           h(
             'button',
-            { type: 'button', class: 'stop-num', 'aria-pressed': String(selectedStop === st.number), 'aria-label': `${st.number}번 정차지를 지도에서 표시`, onclick: () => selectStop(st.number, 'list') },
+            { type: 'button', class: 'stop-num', 'aria-pressed': String(selectedStop === st.number), 'aria-label': `${st.number}번 방문지를 지도에서 표시`, onclick: () => selectStop(st.number, 'list') },
             h('span', { class: 'dot', 'aria-hidden': 'true' }, String(st.number)),
           ),
           h(
@@ -543,7 +542,7 @@ export const routesView: View = (ctx) => {
             { class: 'stop-body' },
             h('p', null, h('span', { class: 'label' }, '이유'), st.reasons.slice(0, 2).join(' ') || '관심 주제와 일정이 맞는 활동입니다.'),
             h('p', { class: 'question' }, h('span', { class: 'label' }, '질문'), st.question),
-            st.meetingNote ? h('p', { class: 'stop-warn' }, '미팅 미확정 · 공식 경로로 별도 요청') : null,
+            st.meetingNote ? h('p', { class: 'stop-warn' }, '미팅 미확정 · 해당 기업에 직접 문의') : null,
             h('p', { class: 'meta' }, company.length ? company.map((c) => `${c.name} — ${c.intro}`).join(' ') : a.facts.descriptionKo, ' ', sourceLinks(a.facts.sources, a.facts.verifiedAt)),
           ),
         ),
@@ -562,7 +561,7 @@ export const routesView: View = (ctx) => {
     const memo = buildMemo(brief, rec, o, ds);
     const fallbackArea = h('textarea', { class: 'memo-text', rows: 12, readonly: true, 'aria-label': '미팅 준비 메모' }) as HTMLTextAreaElement;
     fallbackArea.value = memo;
-    const fallback = h('div', { class: 'memo-fallback', hidden: true }, h('p', { class: 'small' }, '아래 메모를 선택해 직접 복사하세요.'), fallbackArea);
+    const fallback = h('div', { class: 'memo-fallback', hidden: true }, h('p', { class: 'small' }, '아래 메모를 선택해 복사할 수 있습니다.'), fallbackArea);
     const copyMemo = async () => {
       let ok = false;
       try {
@@ -580,15 +579,15 @@ export const routesView: View = (ctx) => {
         }
         ta.remove();
       }
-      if (ok) copyStatus.textContent = `‘${o.title}’ 안의 미팅 준비 메모를 복사했습니다. 요청이 접수되거나 미팅이 잡힌 것은 아닙니다.`;
+      if (ok) copyStatus.textContent = '미팅 준비 메모를 복사했습니다.';
       else {
-        copyStatus.textContent = '이 브라우저가 자동 복사를 막았습니다. 아래 메모를 직접 복사하세요.';
+        copyStatus.textContent = '자동 복사를 사용할 수 없습니다. 아래 메모를 선택해 복사할 수 있습니다.';
         fallback.hidden = false;
         fallbackArea.focus();
         fallbackArea.select();
       }
     };
-    const mapCaption = h('p', { class: 'map-caption', 'aria-live': 'polite' }, '핀이나 시간표 번호를 누르면 서로 같은 정차지를 표시합니다.');
+    const mapCaption = h('p', { class: 'map-caption', 'aria-live': 'polite' }, '시간표와 지도의 번호는 방문 순서입니다.');
     const map = renderMap(o, (n) => selectStop(n, 'map'));
     const prem = o.pass.options.find((x) => x.id === 'premium');
     const notes: string[] = [...o.unverified];
@@ -611,8 +610,8 @@ export const routesView: View = (ctx) => {
         h(
           'header',
           null,
-          h('p', { class: 'exhibit-label' }, '보고 있는 안'),
-          h('h2', { id: 'detail-h', tabindex: '-1' }, `${o.title} 일정과 비용`),
+          h('p', { class: 'exhibit-label' }, '선택한 일정'),
+          h('h2', { id: 'detail-h', tabindex: '-1' }, `${o.title} · 상세 일정 및 비용`),
           h(
             'nav',
             { class: 'jumps no-print', 'aria-label': '이 안에서 바로 가기' },
@@ -631,7 +630,7 @@ export const routesView: View = (ctx) => {
           h(
             'p',
             { class: 'exhibit-note' },
-            `${TERMS.unknown}: 공식 단가를 찾지 못함 · ${TERMS.unestimated}: 입력하지 않음($0 아님) · ${TERMS.conditional}: 대표단 경로 가정 · ${TERMS.confirmed}: 공개 정가. 입장비만 예산과 비교하며 항공·숙박·서비스 수수료는 넣지 않습니다.`,
+            `${TERMS.unknown}: 공식 단가를 찾지 못함 · ${TERMS.unestimated}: 입력하지 않음($0 아님) · ${TERMS.conditional}: 대표단 경로 가정 · 공개 정가: 공식 발표 가격. 입장비만 예산과 비교하며 항공·숙박·서비스 수수료는 넣지 않습니다.`,
             // 손익분기는 화면에서는 위 ‘비용·입장 조건’이 말한다. 그 상자는 인쇄하지 않으므로 인쇄물에만 싣는다.
             o.pass.breakEvenAddonUsd !== null && prem
               ? h('span', { class: 'print-only-inline' }, ` 트랙 추가금 합계가 ${usd(o.pass.breakEvenAddonUsd)} 이상이면 Premium(${usd(prem.spend.known)}) 쪽 입장비가 같거나 낮습니다.`)
@@ -646,20 +645,20 @@ export const routesView: View = (ctx) => {
           h(
             'section',
             { class: 'map-col', 'aria-labelledby': 'map-h' },
-            h('h3', { id: 'map-h', class: 'col-label', tabindex: '-1' }, '동선 개략도 · 비축척(실제 거리·통로 아님)'),
+            h('h3', { id: 'map-h', class: 'col-label', tabindex: '-1' }, '방문 순서 · 구역별 개략도'),
             map,
             mapLegend(),
             mapCaption,
             h('h4', { class: 'route-text-h' }, '텍스트 동선'),
             h('ol', { class: 'route-text' }, o.routeText.map((t) => h('li', null, t.replace(/^\d+\.\s*/, '')))),
-            h('p', { class: 'small' }, '정확한 길찾기: ', sourceLink('CES 공식 지도(LVCC Campus)', EVENT.officialMapUrl)),
+            h('p', { class: 'small' }, '전시장 위치 확인 · ', sourceLink('CES 공식 지도(LVCC Campus)', EVENT.officialMapUrl)),
           ),
         ),
         h(
           'div',
           { class: 'detail-actions no-print' },
           h('button', { type: 'button', class: 'btn btn-primary', onclick: copyMemo }, '미팅 준비 메모 복사'),
-          h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => window.print() }, '이 안 인쇄 / PDF 저장'),
+          h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => window.print() }, '선택한 일정 인쇄 / PDF 저장'),
           copyStatus,
         ),
         fallback,
@@ -730,7 +729,7 @@ export const routesView: View = (ctx) => {
                   'li',
                   null,
                   `${m.companyName} 담당팀 미팅 희망(${m.priority === 'must' ? TERMS.must : TERMS.nice})`,
-                  h('span', { class: 'block small muted' }, `일정이 아닙니다. 공식 경로로 별도 요청합니다.${m.inRouteStopNumber ? ` 루트 ${m.inRouteStopNumber}번에서 문의 경로를 확인하세요.` : ''}`),
+                  h('span', { class: 'block small muted' }, '미팅 희망은 준비 메모에 기록합니다. 해당 기업의 공식 문의 경로를 확인한 뒤 직접 문의할 수 있습니다.'),
                 ),
               ),
             ),

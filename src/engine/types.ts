@@ -247,6 +247,7 @@ export interface PriceTierInfo {
 export type CostRowStatus = 'known' | 'conditional' | 'unknown' | 'unestimated' | 'excluded';
 
 export interface CostRow {
+  kind: 'entry' | 'addon' | 'transport' | 'meals' | 'excluded';
   label: string;
   amount: number | null;
   status: CostRowStatus;
