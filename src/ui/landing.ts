@@ -3,53 +3,44 @@ import { EXAMPLE_HANBIT, withSessionMust } from '../data/examples.js';
 import { DATE_SHORT } from '../data/labels.js';
 import { SAMPLE_DATASET } from '../data/sample.js';
 import { planFromBrief } from '../engine/plan.js';
-import type { Recommendation } from '../engine/types.js';
+import type { PassOption, Recommendation } from '../engine/types.js';
 import { usd } from '../engine/format.js';
-import { toHHMM } from '../engine/time.js';
 import { loadExample, setActiveSlot } from '../store.js';
 import type { View } from '../router.js';
 import { h } from './dom.js';
 import { appHref } from '../base.js';
 import { productTitle } from './layout.js';
+import { TERMS } from './shared.js';
 
-interface PreviewRow {
+interface Judgment {
   goal: string;
   result: string;
-  detail: string;
+  cost: string;
 }
 
-/** 랜딩 미리보기도 같은 추천 엔진에 가상 프로필을 넣어 계산한다. */
-function previewRow(goal: string, rec: Recommendation, activityId: string): PreviewRow | null {
+const money = (p: PassOption | undefined) => (p ? `${usd(p.spend.known)}${p.spend.unknown.length ? ` + ${p.spend.unknown.map((u) => u.label).join(', ')} ${TERMS.unknown}` : ` ${TERMS.confirmed}`}` : '—');
+
+/** 랜딩 예시도 결과 화면과 같은 계산 경로로 만든다. */
+function judgment(goal: string, rec: Recommendation, activityId: string): Judgment | null {
   const o = rec.options[0];
-  const stop = o?.stops.find((s) => s.activityId === activityId);
   const a = SAMPLE_DATASET.activities.find((x) => x.id === activityId);
-  if (!o || !stop || !a) return null;
+  if (!o || !a || !o.stops.some((s) => s.activityId === activityId)) return null;
   const company = SAMPLE_DATASET.companies.find((c) => c.id === a.facts.companyIds[0])?.name ?? '';
   const where = a.type === 'booth' ? `부스 ${a.facts.venue.booth}` : `발표 ${a.facts.venue.room}`;
-  const result = `${company} ${where} / ${o.pass.shortLabel}`;
-  let detail: string;
-  if (o.pass.mode === 'standard-or-premium') {
-    const st = o.pass.options.find((p) => p.id === 'standard-tracks');
-    const pr = o.pass.options.find((p) => p.id === 'premium');
-    detail = `${toHHMM(stop.start)} 발표 · ${usd(st?.spend.known ?? 0)} + ${o.pass.trackNames.join(', ')} 추가금(미확인) 또는 Premium ${usd(pr?.spend.known ?? 0)}`;
-  } else {
-    const std = o.pass.options[0];
-    detail = `입장비 ${usd(std?.spend.known ?? 0)} · 담당자 미팅은 별도 요청`;
-  }
-  return { goal, result, detail };
+  const cost =
+    o.pass.mode === 'standard-or-premium'
+      ? `입장비 ${money(o.pass.options.find((p) => p.id === 'standard-tracks'))}, 또는 Premium ${money(o.pass.options.find((p) => p.id === 'premium'))}`
+      : `입장비 ${money(o.pass.options[0])}`;
+  return { goal, result: `${company} ${where} / ${o.pass.shortLabel}`, cost };
 }
 
 export const landingView: View = (ctx) => {
-  // 결과 화면과 같은 경로(부스 발견 → 담은 부스 정리 → 루트 계산)로 계산한다.
-  const boothRec = planFromBrief(EXAMPLE_HANBIT).rec;
-  const sessionRec = planFromBrief(withSessionMust(EXAMPLE_HANBIT)).rec;
   const rows = [
-    previewRow('Sonatus 부스 방문', boothRec, 'booth-sonatus'),
-    previewRow('Sonatus CMO 발표', sessionRec, 'session-sdv-scale'),
-  ].filter((r): r is PreviewRow => r !== null);
+    judgment('Sonatus 부스 방문이 필수면', planFromBrief(EXAMPLE_HANBIT).rec, 'booth-sonatus'),
+    judgment('Sonatus CMO 발표가 필수면', planFromBrief(withSessionMust(EXAMPLE_HANBIT)).rec, 'session-sdv-scale'),
+  ].filter((r): r is Judgment => r !== null);
 
   const boothCount = SAMPLE_DATASET.activities.filter((a) => a.type === 'booth').length;
-  // 부스 수는 전시사 데이터(src/data/exhibitors.ts)에서, 세션 수는 세션 목록에서 온다.
   const sessionCount = SAMPLE_DATASET.activities.length - boothCount;
 
   const openExample = () => {
@@ -76,66 +67,57 @@ export const landingView: View = (ctx) => {
           { class: 'hero-copy' },
           h('h1', { id: 'hero-title', class: 'display' }, 'CES에서 누구를 만날지, ', h('span', { class: 'accent' }, '어떤 패스로 갈지.')),
           h('p', { class: 'lead' }, '방문 목적과 예산을 기준으로 부스·세션·동선을 비교합니다.'),
+          h('p', { class: 'lead-sub' }, '한국 기업 담당자 한 명의 CES 하루를 설계하고, 팀이 목표·비용·포기할 것을 한 장에서 검토하게 합니다.'),
           h(
             'div',
             { class: 'cta-row' },
             h('a', { class: 'btn btn-primary', href: appHref('/brief'), onclick: openOwn }, '우리 회사 루트 설계'),
-            h('button', { type: 'button', class: 'btn btn-on-ink', onclick: openExample }, '모빌리티 팀 예시 보기'),
+            h('button', { type: 'button', class: 'btn btn-text btn-on-ink-text', onclick: openExample }, '모빌리티 팀 예시 보기'),
           ),
         ),
         h(
           'aside',
           { class: 'hero-preview', 'aria-labelledby': 'preview-title' },
-          h('h2', { id: 'preview-title', class: 'preview-title' }, '같은 고객이 목표 하나만 바꾸면'),
+          h('h2', { id: 'preview-title', class: 'preview-title' }, '핵심 판단 예시: 목표 하나가 바뀌면 패스가 달라집니다'),
           h(
-            'table',
-            { class: 'preview-table' },
-            h('thead', null, h('tr', null, h('th', { scope: 'col' }, '필수 목표'), h('th', { scope: 'col' }, '추천 결과'))),
-            h(
-              'tbody',
-              null,
-              rows.map((r) =>
-                h(
-                  'tr',
-                  null,
-                  h('th', { scope: 'row', class: 'pv-goal' }, r.goal),
-                  h('td', { class: 'pv-result' }, r.result, h('span', { class: 'pv-detail' }, r.detail)),
-                ),
-              ),
-            ),
+            'ol',
+            { class: 'judgments' },
+            rows.map((r) => h('li', null, h('p', { class: 'jg-goal' }, r.goal), h('p', { class: 'jg-result' }, r.result), h('p', { class: 'jg-cost' }, r.cost))),
           ),
           h(
             'p',
             { class: 'preview-foot' },
-            `가상 기업 ‘한빛모빌리티’ · ${DATE_SHORT[EXAMPLE_HANBIT.date]} ${EXAMPLE_HANBIT.availStart}–${EXAMPLE_HANBIT.availEnd} · 결과 화면과 같은 계산`,
+            `주: 가상 기업 ‘한빛모빌리티’ 사업개발 담당, ${DATE_SHORT[EXAMPLE_HANBIT.date]} ${EXAMPLE_HANBIT.availStart}–${EXAMPLE_HANBIT.availEnd}, 1인. 결과 화면과 같은 계산입니다. 출처: CES 2027 공개 일정·전시사 자료, 확인일 ${DATA_VERIFIED_AT}.`,
           ),
         ),
       ),
     ),
     h(
       'section',
-      { class: 'band-paper', 'aria-labelledby': 'how-title' },
+      { class: 'band-paper', 'aria-labelledby': 'answers-title' },
       h(
         'div',
         { class: 'wrap' },
-        h('h2', { id: 'how-title', class: 'sr-only' }, '진행 순서'),
+        h('h2', { id: 'answers-title' }, '이 브리프가 답하는 질문'),
         h(
           'ol',
-          { class: 'steps' },
-          h('li', null, h('h3', null, '회사 브리프'), h('p', null, '우리 제품, 만나고 싶은 상대, 방문일과 입장 예산을 적습니다.')),
-          h('li', null, h('h3', null, '부스 발견'), h('p', null, '공식 자료로 근거를 확인한 부스만 후보로 보고 담거나 뺍니다.')),
-          h('li', null, h('h3', null, '루트 비교'), h('p', null, '패스·입장비·동선이 다른 안을 비교하고 메모와 인쇄본을 받습니다.')),
+          { class: 'questions' },
+          h('li', null, h('h3', null, '왜 이 기업인가'), h('p', null, '우리 제품과 만날 상대에 맞는 부스만, 공식 자료의 근거와 함께 보여줍니다.')),
+          h('li', null, h('h3', null, '어떤 패스가 필요한가'), h('p', null, '꼭 들을 발표가 유료 트랙인지에 따라 Standard·트랙 추가·Premium을 비교합니다.')),
+          h('li', null, h('h3', null, '무엇을 포기하는가'), h('p', null, '시간이 겹치거나 비용을 줄일 때 빠지는 활동과 확인되지 않은 비용을 밝힙니다.')),
         ),
-        h('h2', null, '지원 범위'),
+        h('h2', null, '범위와 기준'),
         h(
           'dl',
           { class: 'scope' },
-          h('dt', null, '행사·일자'),
+          h('dt', null, '발행'),
+          h('dd', null, `${BRAND.operatorName}. CES·CTA 공식 서비스가 아닙니다.`),
+          h('dt', null, '대상'),
           h('dd', null, 'CES 2027, 1월 6일(수) 또는 7일(목) 중 하루, 1인 기준'),
           h('dt', null, '데이터'),
-          h('dd', null, `모빌리티·차량 소프트웨어·피지컬 AI 검증 표본(부스 ${boothCount}곳, 세션·행사 ${sessionCount}개), 확인일 `, h('span', { class: 'num' }, DATA_VERIFIED_AT)),
+          h('dd', null, `모빌리티·차량 소프트웨어·피지컬 AI 검증 표본(부스 ${boothCount}곳, 발표·행사 ${sessionCount}개). 확인일 `, h('span', { class: 'num' }, DATA_VERIFIED_AT), '. 전체 일정·실시간 정보가 아닙니다.'),
           h('dt', null, '하지 않는 것'),
-          h('dd', null, '미팅 예약, 패스 결제, 숙박 예약, 실시간 좌석·혼잡도 확인'),
+          h('dd', null, '미팅 예약, 패스 결제, 숙박 예약, 투자 검토'),
         ),
       ),
     ),

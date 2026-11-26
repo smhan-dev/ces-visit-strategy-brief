@@ -43,7 +43,7 @@ export function buildMemo(brief: Brief, rec: Recommendation, option: RouteOption
     lines.push('미팅 희망(일정 아님):');
     for (const m of rec.meetings) {
       const where = m.inRouteStopNumber !== null ? `루트 ${m.inRouteStopNumber}번에서 공식 경로 확인` : '루트에 해당 기업 활동 없음';
-      lines.push(`- ${m.companyName}(${m.priority === 'must' ? '필수' : '관심'}): 공식 경로로 별도 요청, 미확정 · ${where}`);
+      lines.push(`- ${m.companyName}(${m.priority === 'must' ? '필수' : '선택'}): 공식 경로로 별도 요청, 미확정 · ${where}`);
     }
     if (offRoute.length > 0) lines.push('  루트 밖 기업은 공식 웹사이트·CES 전시사 페이지의 문의 경로를 먼저 확인하세요.');
     lines.push('');

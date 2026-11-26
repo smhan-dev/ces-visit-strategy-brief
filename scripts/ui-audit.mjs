@@ -4,6 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { startServer } from './serve.mjs';
+import { useHangulProxy } from './hangul-proxy-font.mjs';
 
 const pw = await import(process.env.PLAYWRIGHT_CORE ? pathToFileURL(join(process.env.PLAYWRIGHT_CORE, 'index.mjs')).href : 'playwright-core');
 const { chromium } = pw.default ?? pw;
@@ -49,6 +50,8 @@ for (const [w, h, tag] of [
   [390, 844, 'm390'],
 ]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  // 한글 글꼴이 없는 환경에서도 높이를 실제에 가깝게(테스트 전용 대용 글꼴, E2E_NO_PROXY_FONT=1이면 끔)
+  if (!process.env.E2E_NO_PROXY_FONT) await useHangulProxy(ctx);
   const page = await ctx.newPage();
   await page.goto(base + '/');
   out[`${tag} landing`] = await audit(page);
