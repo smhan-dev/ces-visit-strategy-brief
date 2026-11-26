@@ -63,7 +63,7 @@ export function answerItems(d: BriefDraft, opts: { picked?: string[]; include?: 
   const items: AnswerItem[] = [
     { key: 'product', label: '우리 제품', value: d.productCategory ? PRODUCT_LABELS[d.productCategory] + (d.productName ? ` · ${d.productName}` : '') : '—', step: 1, focusId: 'f-productCategory' },
     { key: 'counterpart', label: '만날 상대', value: d.counterpart ? COUNTERPART_LABELS[d.counterpart] : '—', step: 1, focusId: 'f-counterpart' },
-    { key: 'nextStep', label: '다음 단계', value: d.nextStep ? NEXT_STEP_LABELS[d.nextStep] : '—', step: 1, focusId: 'f-nextStep' },
+    { key: 'nextStep', label: '방문 목표', value: d.nextStep ? NEXT_STEP_LABELS[d.nextStep] : '—', step: 1, focusId: 'f-nextStep' },
     {
       key: 'role',
       label: '역할·성과',
@@ -167,7 +167,7 @@ export function clearControl(ctx: ViewContext): HTMLElement {
     row.querySelector<HTMLButtonElement>('button')?.focus();
   });
   row.append(
-    h('span', null, '이 탭에 저장한 브리프·부스 선택·예시 수정값을 모두 지웁니다.'),
+    h('span', null, '이 탭에 저장한 방문 조건·부스 선택·예시 수정값을 모두 지웁니다.'),
     h(
       'button',
       {

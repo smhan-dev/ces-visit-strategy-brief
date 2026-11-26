@@ -274,7 +274,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
           label: label(e.a),
           relation,
           status: 'needs-track',
-          note: `${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 브리프에서 ‘선택’이나 ‘필수’로 고르세요.`,
+          note: `${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 고르세요.`,
         });
         continue;
       }
@@ -392,7 +392,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
           tx.kind === 'fixed' && ty.kind === 'fixed' && toMin(tx.start) < toMin(ty.end) && toMin(ty.start) < toMin(tx.end);
         conflicts.push({
           text: `${when(x, tx)}와 ${when(y, ty)}는 한 사람이 모두 소화할 수 없습니다. ${overlap ? '시간이 겹칩니다.' : '계획용 이동 여유를 둘 수 없습니다.'}`,
-          relax: '둘 중 하나를 ‘선택’으로 낮추거나, 같은 회사의 다른 담당자 브리프를 따로 만드세요.',
+          relax: '둘 중 하나를 ‘선택’으로 낮추거나, 같은 회사의 다른 담당자 방문 조건을 따로 만드세요.',
         });
       }
     }

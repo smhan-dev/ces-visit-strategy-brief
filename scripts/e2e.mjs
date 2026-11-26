@@ -107,9 +107,9 @@ async function openOptional(page) {
   const d = page.locator('#optional-1');
   if (!(await d.evaluate((e) => e.open))) await d.locator('summary').click();
 }
+const stepOf = async (page) => Number(await page.locator('.step-title').getAttribute('data-step'));
 async function toStep(page, n) {
-  const t = await page.locator('.step-title').innerText();
-  if (!t.startsWith(`${n}.`)) await page.locator('.stepper .step').nth(n - 1).locator('button').click();
+  if ((await stepOf(page)) !== n) await page.locator('.stepper .step').nth(n - 1).locator('button').click();
 }
 async function errorState(page) {
   return page.evaluate(() => ({
@@ -154,7 +154,7 @@ async function fillBrief(page, v) {
 
 /** 부스 화면의 ‘입력 수정’ → 1단계에서 상대·다음 단계 등을 바꾸고 다시 부스 발견으로 */
 async function editStep1(page, v) {
-  await page.getByRole('link', { name: '입력 수정' }).click();
+  await page.getByRole('link', { name: '조건 수정' }).click();
   await page.waitForURL('**/brief');
   if (v.counterpart) await radio(page, 'counterpart', v.counterpart);
   if (v.nextStep) await radio(page, 'nextStep', v.nextStep);
@@ -185,7 +185,7 @@ async function printState(page) {
     const thead = document.querySelector('.cost-table thead');
     return {
       compare: vis(document.querySelector('.compare-section')),
-      alts: vis(document.querySelector('.alts')),
+      terms: vis(document.querySelector('.terms')),
       extras: vis(document.querySelector('#extra-h')),
       exclusions: vis(document.querySelector('#ex-h')),
       basis: vis(document.querySelector('.basis')),
@@ -196,7 +196,6 @@ async function printState(page) {
       timeline: vis(document.querySelector('.timeline')),
       map: vis(document.querySelector('.route-map')),
       cost: vis(document.querySelector('.cost-block')),
-      headCost: vis(document.querySelector('.result-head .keyfigs')),
       unverified: vis(document.querySelector('.unverified')),
       routeSources: vis(document.querySelector('.route-sources')),
       footer: vis(document.querySelector('.site-footer')),
@@ -246,34 +245,39 @@ async function inFirstScreen(page, selector) {
 async function mainFlow(width, height, tag) {
   const { ctx, page, log } = await newPage(width, height);
   await page.goto(base + '/');
-  const preview = await page.locator('.hero-preview').innerText();
-  check(`${tag} 랜딩: 부스안 미리보기`, preview.includes('Sonatus 부스 #5925 / Standard'));
-  check(`${tag} 랜딩: 발표안 미리보기`, preview.includes('Sonatus 발표 W218 / 트랙 추가'));
+  const cols = await page.locator('.hero-preview .pv-col').allInnerTexts();
+  check(`${tag} 랜딩: 부스안 미리보기(Standard $149, W218 제외)`, cols.length === 2 && /Standard\n/.test(cols[0]) && cols[0].includes('$149') && cols[0].includes('Sonatus 부스 #5925') && cols[0].includes('W218 발표 제외'), cols[0]?.replace(/\n/g, ' / '));
+  check(`${tag} 랜딩: 발표안 미리보기(Standard + 트랙, 추가금 미확인, Premium $1,450)`, cols[1]?.includes('Standard + 트랙') && cols[1].includes('$149 + 추가금') && cols[1].includes('추가금 미확인') && cols[1].includes('Premium') && cols[1].includes('$1,450') && cols[1].includes('W218 발표 입장 자격'), cols[1]?.replace(/\n/g, ' / '));
+  const landingText = await page.locator('main').innerText();
+  check(`${tag} 랜딩: 서비스 설명 문구·3단 소개 없음`, !/한 명의 CES 하루|이 브리프가 답하는 질문|핵심 판단 예시|결과 화면과 같은 계산/.test(landingText));
   const landing = await page.evaluate(() => {
     const vh = window.innerHeight;
     const r = (sel) => document.querySelector(sel)?.getBoundingClientRect();
     return {
-      who: (document.querySelector('.hero .lead-sub')?.textContent || '').includes('담당자 한 명'),
-      whoIn: r('.hero .lead-sub').bottom <= vh,
+      lead: document.querySelector('.hero .lead')?.textContent || '',
       ctaIn: r('.hero .btn-primary').bottom <= vh,
-      exampleIn: r('.judgments li').top < vh,
+      cta: document.querySelector('.hero .btn-primary')?.textContent,
+      exampleIn: r('.pv-cols').top < vh,
       brandName: document.querySelector('.site-header .brand')?.getAttribute('aria-label'),
       brandH: r('.site-header .brand').height,
       wordmarks: document.querySelectorAll('.wordmark').length,
       headerH: r('.site-header').height,
+      sameLine: Math.abs(r('.wordmark').top - r('.brand .product').top) < 8,
+      nav: [...document.querySelectorAll('.site-nav a')].map((a) => a.textContent),
     };
   });
-  check(`${tag} 랜딩 첫 화면: 누구의 판단인지·예시·시작 버튼`, landing.who && landing.whoIn && landing.ctaIn && landing.exampleIn, JSON.stringify(landing));
+  check(`${tag} 랜딩 첫 화면: 무엇을 비교하는지·예시 결과·‘방문 계획 만들기’`, landing.lead === '우리 회사에 맞는 전시 부스, 참가 패스, 방문 일정을 비교합니다.' && landing.ctaIn && landing.cta === '방문 계획 만들기' && landing.exampleIn, JSON.stringify(landing));
   check(
-    `${tag} 헤더: 발행 주체 워드마크 1회, 홈 링크 이름·클릭 영역 유지`,
-    landing.wordmarks === 1 && landing.brandName === 'BLT & Partners CES 방문 전략 브리프 (가칭) 처음으로' && landing.brandH >= 44,
+    `${tag} 헤더: 발행 주체 워드마크 1회, 도구명 ‘CES 2027 방문 전략’, 메뉴 방문 조건·부스 선택·일정 비교`,
+    landing.wordmarks === 1 && landing.brandName === 'BLT & Partners CES 2027 방문 전략 (가칭) 처음으로' && landing.brandH >= 44 && landing.nav.join('|') === '방문 조건|부스 선택|일정 비교',
     `${landing.brandName} · ${Math.round(landing.brandH)}px · 헤더 ${Math.round(landing.headerH)}px`,
   );
+  check(`${tag} 헤더: ${width < 760 ? '좁은 화면은 워드마크와 도구명이 한 줄' : '넓은 화면은 워드마크 아래 도구명'}`, width < 760 ? landing.sameLine : !landing.sameLine);
   await noOverflow(page, `${tag} 랜딩`);
   await smallTargets(page, `${tag} 랜딩`);
   await page.screenshot({ path: join(outDir, `${tag}-1-landing.png`), fullPage: true });
 
-  await page.getByRole('button', { name: '모빌리티 팀 예시 보기' }).click();
+  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
   await page.waitForURL('**/routes');
   const exampleHeadline = await page.locator('main h1').innerText();
   check(`${tag} 예시 결과: Standard $149`, exampleHeadline.includes('Standard 패스($149)') && !exampleHeadline.includes('Premium'), exampleHeadline);
@@ -287,12 +291,12 @@ async function mainFlow(width, height, tag) {
   await page.getByRole('link', { name: '수정 발표' }).click();
   await page.waitForURL('**/brief');
   const toSessions = {
-    step: await page.locator('.step-title').innerText(),
+    step: await stepOf(page),
     panel: await page.locator('#sessions-panel').isVisible(),
     focus: await activeId(page),
     meeting: await page.locator('input[name="p-meeting-sonatus"][value="nice"]').isChecked(),
   };
-  check(`${tag} 결과 ‘수정 발표’ → 3단계 발표 목록에 초점, 이전 값(미팅 희망) 유지`, toSessions.step.startsWith('3.') && toSessions.panel && toSessions.focus === 'sessions-panel-h' && toSessions.meeting, JSON.stringify(toSessions));
+  check(`${tag} 결과 ‘수정 발표’ → 3단계 발표 목록에 초점, 이전 값(미팅 희망) 유지`, toSessions.step === 3 && toSessions.panel && toSessions.focus === 'sessions-panel-h' && toSessions.meeting, JSON.stringify(toSessions));
   await page.locator('input[name="p-session-session-sdv-scale"][value="must"]').check({ force: true });
   const prio = await page.evaluate(() => {
     const labels = [...document.querySelectorAll('.prio-opt')].filter((l) => l.getClientRects().length);
@@ -347,17 +351,20 @@ async function mainFlow(width, height, tag) {
   check(`${tag} 부스 발견: 예시 조건 후보`, names.join(',') === 'Sonatus,dSPACE', names.join(','));
   const sonatus = page.locator('.cand[data-activity="booth-sonatus"]');
   check(`${tag} 예시의 Sonatus 부스는 ‘담음’ 상태`, (await sonatus.getAttribute('data-state')) === 'picked');
-  const factLabel = await sonatus.locator('.cand-fact strong').innerText();
   const interpLabel = await sonatus.locator('.cand-fit strong').innerText();
-  const interpKind = await sonatus.locator('.cand-fit .kind').innerText();
-  check(`${tag} 공식 사실과 추천 해석 구분 표시`, factLabel === '공식 자료' && interpLabel === '왜 이 회사인가' && interpKind === '운영 해석');
+  const factTerms = await sonatus.locator('details.cand-more dt').allTextContents();
+  const factLinks = await sonatus.locator('details.cand-more .cand-fact a.src-link').count();
+  check(`${tag} 공식 사실과 추천 해석 구분 표시`, interpLabel === '방문 추천 이유' && factTerms[0] === '공식 전시 정보' && factTerms.includes('상대 유형(공식 자료)') && factTerms.includes('미팅 질문(BLT 제안)') && factLinks > 0, `${interpLabel} / ${factTerms.join(', ')}`);
   const cardOrder = await sonatus.evaluate((c) => {
     const y = (sel) => c.querySelector(sel)?.getBoundingClientRect().top ?? 1e9;
-    return { why: y('.cand-fit'), where: y('.cand-fact .loc'), pick: y('button[data-act="picked"]'), more: y('details.cand-more'), moreOpen: c.querySelector('details.cand-more').open };
+    return { why: y('.cand-fit'), where: y('.cand-loc .loc'), pick: y('button[data-act="picked"]'), more: y('details.cand-more'), moreOpen: c.querySelector('details.cand-more').open, summary: c.querySelector('details.cand-more summary')?.textContent };
   });
-  check(`${tag} 카드: 이유 → 위치 → 담기/제외, 근거·질문은 접힘`, cardOrder.why < cardOrder.where && cardOrder.where < cardOrder.pick && cardOrder.pick < cardOrder.more && !cardOrder.moreOpen, JSON.stringify(cardOrder));
+  check(`${tag} 카드: 추천 이유 → 위치 → 부스 담기/제외, ‘추천 근거(공식 자료)와 미팅 질문’은 접힘`, cardOrder.why < cardOrder.where && cardOrder.where < cardOrder.pick && cardOrder.pick < cardOrder.more && !cardOrder.moreOpen && cardOrder.summary === '추천 근거(공식 자료)와 미팅 질문', JSON.stringify(cardOrder));
+  const h1b = await page.locator('main h1').innerText();
+  check(`${tag} 부스 제목: ‘검증된’ 대신 ‘부스 후보 N곳’, 검토 범위 표시`, h1b === '부스 후보 2곳' && (await page.locator('.criteria-line').innerText()).includes('검토 범위: 전시사'), h1b);
   const cta1 = await routeCta(page).innerText();
-  check(`${tag} 루트 버튼 문구 = 실제로 들어갈 것(부스 1곳 + 필수 발표 1개)`, cta1 === '담은 부스 1곳과 필수 발표 1개로 루트 보기', cta1);
+  const cta1Cls = await routeCta(page).getAttribute('class');
+  check(`${tag} 루트 버튼 문구 = 실제로 들어갈 것(부스 1곳 + 필수 발표 1개), 담은 뒤에는 주 버튼`, cta1 === '담은 부스 1곳과 필수 발표 1개로 루트 보기' && cta1Cls.includes('btn-primary'), `${cta1} / ${cta1Cls}`);
   await noOverflow(page, `${tag} 부스 발견`);
   await smallTargets(page, `${tag} 부스 발견`);
   await page.screenshot({ path: join(outDir, `${tag}-3-booths.png`), fullPage: true });
@@ -370,8 +377,9 @@ async function mainFlow(width, height, tag) {
       headline: document.querySelector('main h1')?.textContent,
       stops: [...document.querySelectorAll('.timeline .stop')].map((li) => `${li.querySelector('.stop-time .num')?.textContent} ${li.querySelector('.stop-title')?.childNodes[0]?.textContent}`),
       pins: [...document.querySelectorAll('.route-map .pin-label')].map((t) => t.textContent),
-      cost: [...document.querySelectorAll('table.compare tbody tr')][0]?.querySelector('td[data-label="1인 입장비"]')?.textContent,
-      condition: document.querySelector('.condition-line')?.textContent,
+      cost: document.querySelector('table.compare tr.cost-row td')?.textContent,
+      pass: document.querySelector('.terms')?.textContent,
+      condition: document.querySelector('.verdict-sub')?.textContent,
     }));
   const beforeObs = await obs();
   // 제외
@@ -390,7 +398,8 @@ async function mainFlow(width, height, tag) {
     JSON.stringify(boxAfter),
   );
   const cta2 = await routeCta(page).innerText();
-  check(`${tag} 제외 후 루트 버튼 = 필수 발표 1개`, cta2 === '필수 발표 1개로 루트 보기' && (await page.locator('.pick-summary').first().innerText()).includes('제외한 부스 1곳'), cta2);
+  const cta2Cls = await routeCta(page).getAttribute('class');
+  check(`${tag} 부스를 담지 않으면 ‘발표만 포함해 루트 보기’ 보조 링크, 부스 담기가 주 버튼`, cta2 === '발표만 포함해 루트 보기' && cta2Cls.includes('btn-text') && !cta2Cls.includes('btn-primary') && (await page.locator('.cand[data-activity="booth-dspace"] button[data-act="picked"]').getAttribute('class')).includes('btn-primary') && (await page.locator('.pick-summary').first().innerText()).includes('제외한 부스 1곳'), `${cta2} / ${cta2Cls}`);
   await routeCta(page).click();
   await page.waitForURL('**/routes');
   const afterObs = await obs();
@@ -402,11 +411,14 @@ async function mainFlow(width, height, tag) {
   );
   check(
     `${tag} C 제외 후: 부스 빠지고 W218·패스 요건 유지`,
-    !afterObs.stops.some((x) => x.includes('Sonatus 부스')) && !afterObs.pins.includes('#5925') && afterObs.stops.some((x) => x.startsWith('11:00') && x.includes('SDV at Scale')) && /Connect2Car/.test(afterObs.cost || '') && /Premium/.test(afterObs.cost || ''),
+    !afterObs.stops.some((x) => x.includes('Sonatus 부스')) && !afterObs.pins.includes('#5925') && afterObs.stops.some((x) => x.startsWith('11:00') && x.includes('SDV at Scale')) && /Standard \+ Connect2Car 또는 Premium 패스 필요/.test(afterObs.pass || '') && /Premium/.test(afterObs.cost || ''),
     JSON.stringify(afterObs),
   );
-  const keyfigs = await page.locator('.keyfigs').innerText();
-  check(`${tag} 예산 $300: 미확인 추가금 판단 보류`, keyfigs.includes('판단 보류') && keyfigs.includes('미확인') && !/Connect2Car: 예산 안/.test(keyfigs), keyfigs.replace(/\n/g, ' '));
+  const budgetCells = await page.locator('table.compare .budget').allInnerTexts();
+  const costCell = await page.locator('table.compare tr.cost-row td').first().innerText();
+  const termsText = await page.locator('.terms').innerText();
+  check(`${tag} 예산 $300: 미확인 추가금이면 예산 충족 ‘확인 불가’로 단정하지 않음`, budgetCells[0] === '확인 불가' && costCell.includes('미확인') && !/충족/.test(budgetCells[0]), `${budgetCells.join(' | ')} / ${costCell.replace(/\n/g, ' ')}`);
+  check(`${tag} 비용·입장 조건: 어떤 추가금에서 예산 안인지, 언제 Premium이 싼지`, termsText.includes('$151 이하면 입장 예산 $300 안') && termsText.includes('Premium($1,450) 쪽이 같거나 저렴') && termsText.includes('좌석은 선착순'), termsText.replace(/\n/g, ' / '));
   const memoAfter = await copyMemo(page);
   check(`${tag} C 제외 후 메모에 부스 없음`, memoAfter.includes('SDV at Scale') && !memoAfter.includes('#5925'), memoAfter.split('\n').slice(0, 3).join(' / '));
   const pAfter = await printState(page);
@@ -428,23 +440,28 @@ async function mainFlow(width, height, tag) {
     againStops.filter((t) => t.includes('Sonatus 부스')).length === 1 && againPins.filter((t) => t === '#5925').length === 1,
     `${againStops.length} stops`,
   );
-  const rows = await page.locator('table.compare tbody tr').count();
-  check(`${tag} 비교안 2~3개`, rows >= 2 && rows <= 3, String(rows));
-  check(`${tag} 비교표 ‘필수 발표 포기’ 표시`, (await page.locator('table.compare').innerText()).includes('필수 발표 포기'));
-  const heads = await page.locator('table.compare thead th').allTextContents();
-  check(`${tag} 비교 축: 필수 달성·포기 활동·1인 입장비(미확인 포함)·건물 이동`, ['필수 달성', '포기 활동', '1인 입장비(미확인 포함)', '건물 이동'].every((x) => heads.includes(x)), heads.join(' | '));
+  const rows = await page.locator('table.compare thead th[data-option]').count();
+  check(`${tag} 비교안 2~3개(열)`, rows >= 2 && rows <= 3, String(rows));
+  const optNames = await page.locator('table.compare thead .opt-title').allTextContents();
+  check(`${tag} 비교안 이름: 발표 유지·비용 절감, ‘목적 우선’·‘부분 충족 대안’ 없음`, optNames[0] === '발표 유지' && optNames.includes('비용 절감') && !(await page.locator('main').innerText()).match(/목적 우선|부분 충족|실질적으로/), optNames.join(' | '));
+  const dropCell = await page.locator('table.compare tr.must-row .must-drop').allTextContents();
+  check(`${tag} 비교표: 빠지는 필수 일정은 ‘포기’로 표시`, dropCell.some((t) => t.includes('포기')), dropCell.join(','));
+  const heads = await page.locator('table.compare tbody th').allTextContents();
+  check(`${tag} 비교 행: 필수 일정·부스·발표·1인 입장비·예산 충족·건물 이동`, ['필수 일정', 'Sonatus 부스 #5925', 'W218 발표', '1인 입장비', '예산 충족', '건물 이동'].every((x) => heads.includes(x)), heads.join(' | '));
   await noOverflow(page, `${tag} 루트 비교`);
   await smallTargets(page, `${tag} 루트 비교`);
 
   // 첫 화면: 결론 이유·비용 불확실성·다른 안과의 차이(비교 입구)
   const first = {
-    reason: await inFirstScreen(page, '.verdict-reason'),
-    unknown: await inFirstScreen(page, '.keyfigs .amt-s.is-unknown'),
-    alts: await inFirstScreen(page, '.alts-list'),
-    entry: await inFirstScreen(page, '.alts-go'),
-    entryBottom: await page.evaluate(() => Math.round(document.querySelector('.alts-go')?.getBoundingClientRect().bottom ?? -1)),
+    fact: await inFirstScreen(page, 'main h1'),
+    sub: await inFirstScreen(page, '.verdict-sub'),
+    names: await inFirstScreen(page, 'table.compare thead'),
+    unknown: await inFirstScreen(page, 'table.compare .amt-s.is-unknown'),
+    budget: await inFirstScreen(page, 'table.compare .budget'),
+    budgetBottom: await page.evaluate(() => Math.round(document.querySelector('table.compare .budget')?.getBoundingClientRect().bottom ?? -1)),
+    noReasonDup: (await page.locator('.verdict-reason, .keyfigs, .alts, .risks').count()) === 0,
   };
-  check(`${tag} 결과 첫 화면: 이유·미확인 비용·다른 안 차이·비교 입구`, first.reason && first.unknown && first.alts && first.entry, JSON.stringify(first));
+  check(`${tag} 결과 첫 화면: 사실 한 문장·조건·안 이름·미확인 비용·예산 충족을 나란히`, first.fact && first.sub && first.names && first.unknown && first.budget && first.noReasonDup, JSON.stringify(first));
   const costEdge = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.cost-table')].map((t) => t.getBoundingClientRect().right)) - document.documentElement.clientWidth);
   check(`${tag} 비용표 오른쪽 끝이 화면 안`, costEdge <= 0, `${costEdge.toFixed(1)}px`);
   const invites = ((await page.locator('main').innerText()).match(/초청 전용 행사라 확정 일정에서 제외/g) || []).length;
@@ -452,15 +469,13 @@ async function mainFlow(width, height, tag) {
 
   // 화면 안 바로 가기: 주소를 바꾸지 않고 초점과 위치만 옮긴다(부드러운 스크롤 강제 없음)
   const url0 = page.url();
-  await page.getByRole('button', { name: '비교표에서 나란히 보기' }).click();
-  const j1 = await activeId(page);
   await page.getByRole('button', { name: '시간표·지도' }).click();
   const j2 = await activeId(page);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.getByRole('button', { name: '비용 구성' }).first().click();
   const j3 = await activeId(page);
   const smooth = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
-  check(`${tag} 바로 가기: 비교표·시간표·비용으로 초점 이동, 주소 그대로, 부드러운 스크롤 없음`, j1 === 'cmp-h' && j2 === 'tl-h' && j3 === 'cost-h' && page.url() === url0 && smooth !== 'smooth', `${j1} ${j2} ${j3} ${smooth}`);
+  check(`${tag} 바로 가기: 시간표·비용으로 초점 이동, 주소 그대로, 부드러운 스크롤 없음`, j2 === 'tl-h' && j3 === 'cost-h' && page.url() === url0 && smooth !== 'smooth', `${j2} ${j3} ${smooth}`);
 
   // 핀 ↔ 시간표
   const pin = page.locator('.route-map .pin[data-stop="1"]');
@@ -475,44 +490,44 @@ async function mainFlow(width, height, tag) {
   check(`${tag} 시간표 3 → 핀 3 선택`, String(await page.locator('.route-map .pin[data-stop="3"]').getAttribute('class')).includes('is-selected'));
   await page.screenshot({ path: join(outDir, `${tag}-4-routes.png`), fullPage: true });
 
-  // 다른 안 보기: 결론(추천)은 그대로, 상세·지도·비용·메모·인쇄는 보는 안으로
+  // 다른 안 보기: 첫 문장은 그대로, 상세·지도·비용·메모·인쇄는 보는 안으로
   const recState = await page.evaluate(() => ({ h1: document.querySelector('main h1').textContent, option: document.querySelector('.detail').dataset.option, cost: document.querySelector('.cost-table').textContent }));
   const recMemo = await copyMemo(page);
-  const row2 = page.locator('table.compare tbody tr').nth(1);
-  const row2Id = await row2.getAttribute('data-option');
-  const row2Title = await row2.locator('.opt-title').innerText();
-  await row2.getByRole('button').click();
-  check(`${tag} ‘이 안 보기’ → 상세 포커스`, (await activeId(page)) === 'detail-h');
-  const altState = await page.evaluate(() => ({
+  const col2 = page.locator('table.compare thead th[data-option]').nth(1);
+  const row2Id = await col2.getAttribute('data-option');
+  const row2Title = await col2.locator('.opt-title').innerText();
+  await page.locator(`table.compare button.view-btn[data-option="${row2Id}"]`).click();
+  check(`${tag} ‘일정 보기’ → 상세 포커스`, (await activeId(page)) === 'detail-h');
+  const altState = await page.evaluate((id) => ({
     h1: document.querySelector('main h1').textContent,
     option: document.querySelector('.detail').dataset.option,
     title: document.querySelector('#detail-h').textContent,
-    note: document.querySelector('.viewing-note')?.textContent || '',
     pins: document.querySelectorAll('.route-map .pin').length,
     stops: document.querySelectorAll('.timeline .stop').length,
     cost: document.querySelector('.cost-table').textContent,
-    viewing: [...document.querySelectorAll('table.compare tbody tr')].map((tr) => tr.querySelector('.viewing.on') !== null),
+    viewing: [...document.querySelectorAll('table.compare thead th[data-option]')].map((th) => th.querySelector('.viewing.on') !== null),
     pressed: [...document.querySelectorAll('table.compare .view-btn')].map((b) => b.getAttribute('aria-pressed')),
-  }));
+    colCells: [...document.querySelectorAll(`table.compare td[data-option="${id}"]`)].every((td) => td.classList.contains('is-viewing')),
+  }), row2Id);
   const altMemo = await copyMemo(page);
   check(
-    `${tag} 다른 안 보기: 제목(추천 결론) 유지, ‘추천안이 아닌 안’ 안내`,
-    altState.h1 === recState.h1 && altState.note.includes('추천안이 아닌 안') && altState.option === row2Id && altState.title === row2Title,
-    `${altState.title} / ${altState.note.slice(0, 30)}`,
+    `${tag} 다른 안 보기: 첫 문장 그대로, 상세 제목이 그 안`,
+    altState.h1 === recState.h1 && altState.option === row2Id && altState.title === `${row2Title} 일정과 비용`,
+    altState.title,
   );
   check(
-    `${tag} 다른 안 보기: 지도·시간표·비용·메모·비교표 표시가 그 안으로 바뀜`,
-    altState.pins === altState.stops && altState.cost !== recState.cost && altMemo !== recMemo && altState.viewing[1] && !altState.viewing[0] && altState.pressed[1] === 'true' && altState.pressed[0] === 'false',
+    `${tag} 다른 안 보기: 지도·시간표·비용·메모·비교표 ‘보는 중’ 열이 그 안으로 바뀜`,
+    altState.pins === altState.stops && altState.cost !== recState.cost && altMemo !== recMemo && altState.viewing[1] && !altState.viewing[0] && altState.pressed[1] === 'true' && altState.pressed[0] === 'false' && altState.colCells,
     JSON.stringify({ pins: altState.pins, stops: altState.stops, viewing: altState.viewing }),
   );
   const pAlt = await printState(page);
-  check(`${tag} 다른 안 인쇄: 그 안의 상세만, 추천안 비용 줄은 싣지 않음`, pAlt.details === 1 && pAlt.detailOption === row2Id && !pAlt.headCost && !pAlt.compare, JSON.stringify({ option: pAlt.detailOption, headCost: pAlt.headCost }));
+  check(`${tag} 다른 안 인쇄: 그 안의 상세만, 비교표·조건 상자는 싣지 않음`, pAlt.details === 1 && pAlt.detailOption === row2Id && !pAlt.compare && !pAlt.terms, JSON.stringify({ option: pAlt.detailOption, terms: pAlt.terms }));
   await restoreScreen(page, width, height);
   await page.getByRole('button', { name: '비교로 돌아가기' }).click();
-  const backFocus = await page.evaluate(() => ({ cls: document.activeElement?.className || '', row: document.activeElement?.closest('tr')?.dataset.option }));
-  check(`${tag} ‘비교로 돌아가기’ → 보던 안의 비교표 버튼`, backFocus.cls.includes('view-btn') && backFocus.row === row2Id, JSON.stringify(backFocus));
-  await page.getByRole('button', { name: '추천안 보기' }).click();
-  check(`${tag} ‘추천안 보기’ → 추천안 상세로 복귀`, (await page.locator('.detail').getAttribute('data-option')) === recState.option && (await page.locator('.viewing-note').count()) === 0 && (await activeId(page)) === 'detail-h');
+  const backFocus = await page.evaluate(() => ({ cls: document.activeElement?.className || '', option: document.activeElement?.getAttribute('data-option') }));
+  check(`${tag} ‘비교로 돌아가기’ → 보던 안의 비교표 버튼`, backFocus.cls.includes('view-btn') && backFocus.option === row2Id, JSON.stringify(backFocus));
+  await page.locator(`table.compare button.view-btn[data-option="${recState.option}"]`).click();
+  check(`${tag} 첫 안 ‘일정 보기’ → 처음 안 상세로 복귀`, (await page.locator('.detail').getAttribute('data-option')) === recState.option && (await activeId(page)) === 'detail-h');
 
   const memo = await copyMemo(page);
   check(`${tag} 메모 복사(평문)`, memo.includes('미팅 준비 메모') && memo.includes('공식 경로') && !/@|요청 완료|예약 완료/.test(memo));
@@ -523,7 +538,7 @@ async function mainFlow(width, height, tag) {
   const allowed = new Set([...ps.stopLinks, 'https://www.ces.tech/attend/conference-program/', 'https://www.ces.tech/attendee-guides/registration-information/', 'https://www.ces.tech/explore-ces/maps-and-locations/lvcc-campus/']);
   check(
     `${tag} 인쇄: 선택 루트만(비교표·다른 선택지·제외 목록·전체 출처 숨김)`,
-    !ps.compare && !ps.alts && !ps.extras && !ps.exclusions && !ps.basis && !ps.conditions && ps.detail && ps.timeline && ps.map && ps.cost && ps.unverified && ps.routeSources,
+    !ps.compare && !ps.terms && !ps.extras && !ps.exclusions && !ps.basis && !ps.conditions && ps.detail && ps.timeline && ps.map && ps.cost && ps.unverified && ps.routeSources,
     JSON.stringify({ ...ps, visibleText: undefined, srcLinks: ps.srcLinks.length, stopLinks: ps.stopLinks.length }),
   );
   const strayLinks = ps.srcLinks.filter((u) => !allowed.has(u));
@@ -572,6 +587,18 @@ async function briefSteps(width, height, tag) {
   }));
   check(`${tag} 단계 순서: 목적 → 일정·예산 → 발표·미팅`, /방문 목적/.test(s1.order[0]) && /일정·예산/.test(s1.order[1]) && /발표·미팅/.test(s1.order[2]), s1.order.join(' / '));
   check(`${tag} 1단계: 선택 사항 묶음은 접힘`, s1.optionalOpen === false);
+  const top = await page.evaluate(() => ({
+    h1: document.querySelector('main h1')?.textContent,
+    q: document.querySelector('.step-q')?.textContent,
+    pageTitle: document.querySelectorAll('.page-title').length,
+    why: [...document.querySelectorAll('#f-productCategory .why, #f-counterpart .why, #f-nextStep .why')].length,
+    nextLegend: document.querySelector('#f-nextStep legend')?.textContent,
+    firstChoiceTop: Math.round(document.querySelector('.choice-opt').getBoundingClientRect().top),
+    vh: innerHeight,
+    save: document.querySelector('.save-note')?.textContent,
+  }));
+  check(`${tag} 1단계 상단: ‘회사 브리프’ 제목·도입문 없이 단계 제목(h1)과 질문`, top.h1 === '3단계 중 1단계: 방문 목적' && top.q === '어떤 기업을 만나고 싶으신가요?' && top.pageTitle === 0 && top.why === 0 && top.nextLegend === '방문 목표' && top.save === '입력은 이 브라우저 탭에만 저장됩니다.', JSON.stringify(top));
+  observations[`${tag}-first-choice-top`] = top.firstChoiceTop;
 
   // 라벨: 고르기 전후 굵기·폭·높이·이웃 위치가 같다
   const lab = () =>
@@ -601,9 +628,16 @@ async function briefSteps(width, height, tag) {
     const i = document.activeElement;
     const l = i?.closest('label');
     const s = l ? getComputedStyle(l) : null;
-    return { checked: i?.checked, value: i?.value, outline: s ? `${s.outlineStyle} ${s.outlineWidth}` : '' };
+    const other = document.querySelector('input[name="r-productCategory"]:not(:checked)')?.closest('label');
+    const o = other ? getComputedStyle(other) : null;
+    return { checked: i?.checked, value: i?.value, outline: s ? `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}` : '', border: s?.borderColor, bg: s?.backgroundColor, otherBorder: o?.borderColor, otherOutline: o?.outlineStyle };
   });
-  check(`${tag} 키보드 초점: 선택된 라벨에 외곽선 표시`, focusRing.checked && focusRing.outline === 'solid 3px', JSON.stringify(focusRing));
+  check(`${tag} 키보드 초점: 선택된 라벨에 잉크 외곽선(초점)과 주황 테두리(선택)가 따로 보임`, focusRing.checked && focusRing.outline === 'solid 2px rgb(23, 23, 23)' && focusRing.border === 'rgb(217, 72, 15)' && focusRing.otherBorder !== focusRing.border && focusRing.otherOutline === 'none', JSON.stringify(focusRing));
+  await page.mouse.click(5, 5);
+  const afterClick = await page.evaluate(() => getComputedStyle(document.querySelector('input[name="r-productCategory"]:checked').closest('label')).outlineStyle);
+  await page.locator('input[name="r-productCategory"]:not(:checked)').first().click();
+  const mouseSel = await page.evaluate(() => { const l = document.querySelector('input[name="r-productCategory"]:checked').closest('label'); const c = getComputedStyle(l); return { outline: c.outlineStyle, border: c.borderColor }; });
+  check(`${tag} 마우스로 고르면 선택(주황)만, 초점 외곽선 없음`, afterClick === 'none' && mouseSel.outline === 'none' && mouseSel.border === 'rgb(217, 72, 15)', JSON.stringify(mouseSel));
 
   // 오류 5개 → 하나 고치면 4개(요약·인라인·aria-invalid 일치)
   await page.goto(base + '/brief');
@@ -642,13 +676,13 @@ async function briefSteps(width, height, tag) {
     };
   });
   check(`${tag} 3단계: 펼쳐진 묶음 없음, 보이는 라디오 0개`, s3.panelsOpen === 0 && s3.visibleRadios === 0 && s3.toggles.every((t) => t === 'false'), JSON.stringify(s3));
-  check(`${tag} 3단계: ‘정해 둔 발표·미팅 없이’ 계속 버튼이 첫 화면 안`, s3.label === '정해 둔 발표·미팅 없이 부스 후보 보기' && s3.inView, JSON.stringify(s3));
+  check(`${tag} 3단계: ‘부스 후보 보기’ 버튼이 첫 화면 안, 고른 것 없으면 ‘선택 사항입니다.’`, s3.label === '부스 후보 보기' && s3.inView && (await page.locator('#chosen').innerText()).includes('선택 사항입니다.'), JSON.stringify(s3));
   await openPanel(page, '발표 목록에서 추가');
   check(`${tag} 발표 목록 펼침 → 목록 제목으로 초점`, (await activeId(page)) === 'sessions-panel-h');
   await page.locator('input[name="p-session-session-sdv-scale"][value="must"]').check({ force: true });
-  check(`${tag} 발표를 고르면 계속 버튼 문구가 바뀜`, (await page.locator('.step-host button[type=submit]').innerText()) === '부스 후보 보기');
+  check(`${tag} 발표를 고르면 고른 목록에 바로 표시`, (await page.locator('#chosen').innerText()).includes('W218') && (await page.locator('.step-host button[type=submit]').innerText()) === '부스 후보 보기');
   await page.reload();
-  check(`${tag} 새로고침 후 3단계·고른 값 유지`, (await page.locator('.step-title').innerText()).startsWith('3.') && (await page.locator('#chosen').innerText()).includes('W218'));
+  check(`${tag} 새로고침 후 3단계·고른 값 유지`, (await stepOf(page)) === 3 && (await page.locator('#chosen').innerText()).includes('W218'));
   await noOverflow(page, `${tag} 3단계`);
   check(`${tag} 브리프 콘솔 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
   await ctx.close();
@@ -678,7 +712,8 @@ async function scenarioAB(width, height, tag) {
   check(`${tag} A: 가상 제품명은 글자로 표시`, aText.includes(FAKE));
   const loc = ((await page.locator('.cand').first().innerText()).match(/#4401/g) || []).length;
   check(`${tag} A: 카드 안 부스 위치 한 번만`, loc === 1, String(loc));
-  check(`${tag} A: 후보 1곳이면 루트 버튼 한 번만`, (await page.locator('.route-cta').count()) === 1);
+  const aCta = await page.locator('.route-cta a').first().evaluate((a) => ({ text: a.textContent, cls: a.className, afterList: !!(a.closest('.route-cta')?.previousElementSibling?.matches('.cand-list')) }));
+  check(`${tag} A: 루트 버튼은 후보 목록 뒤 한 곳, 아직 안 담았으면 보조 링크`, (await page.locator('.route-cta').count()) === 1 && aCta.afterList && aCta.text === '발표만 포함해 루트 보기' && aCta.cls.includes('btn-text'), JSON.stringify(aCta));
   await noOverflow(page, `${tag} A 부스 발견`);
   await page.screenshot({ path: join(outDir, `${tag}-A-booths.png`), fullPage: true });
 
@@ -688,7 +723,7 @@ async function scenarioAB(width, height, tag) {
   const bLine = await page.locator('.shortfall-line').innerText().catch(() => '');
   const bText = await page.locator('main').innerText();
   observations[`${tag}-B`] = { h1: bH1, candidates: bNames, shortfall: bLine };
-  check(`${tag} B: 목록 비고 ‘검증된 후보 부족’`, bNames.length === 0 && bH1 === '검증된 후보 부족' && bLine.length > 0, bLine);
+  check(`${tag} B: 목록 비고 ‘조건에 맞는 부스 없음’`, bNames.length === 0 && bH1 === '조건에 맞는 부스 없음' && bLine.length > 0, bLine);
   check(`${tag} B: A의 기술 후보를 다시 보이지 않음`, !bText.includes('dSPACE') && !bText.includes('HIL/SIL'));
 
   await editStep1(page, { interest: 'dSPACE' });
@@ -696,9 +731,10 @@ async function scenarioAB(width, height, tag) {
   const b2H1 = await page.locator('main h1').innerText();
   const b2Interest = await page.locator('.interest-checks').innerText().catch(() => '');
   observations[`${tag}-B-named`] = { h1: b2H1, candidates: b2Names, interestNote: b2Interest };
-  check(`${tag} B: 관심 기업에 dSPACE를 넣어도 판정 동일`, b2Names.length === 0 && b2H1 === '검증된 후보 부족' && (await page.locator('.shortfall-line').innerText()) === bLine, b2Interest.replace(/\n/g, ' '));
+  check(`${tag} B: 관심 기업에 dSPACE를 넣어도 판정 동일`, b2Names.length === 0 && b2H1 === '조건에 맞는 부스 없음' && (await page.locator('.shortfall-line').innerText()) === bLine, b2Interest.replace(/\n/g, ' '));
   const bCta = await page.getByRole('link', { name: /루트 보기$/ }).allInnerTexts();
-  check(`${tag} B: 후보 0곳 루트 버튼 = 실제로 남는 필수 발표 수`, bCta.length === 1 && bCta[0] === '필수 발표 1개로 루트 보기', bCta.join(' | '));
+  const bCtaCls = await routeCta(page).getAttribute('class');
+  check(`${tag} B: 후보 0곳이면 ‘발표만 포함해 루트 보기’가 주 버튼`, bCta.length === 1 && bCta[0] === '발표만 포함해 루트 보기' && bCtaCls.includes('btn-primary'), `${bCta.join(' | ')} / ${bCtaCls}`);
   await page.screenshot({ path: join(outDir, `${tag}-B-booths.png`), fullPage: true });
 
   // 세션 중심 루트로 계속 + 인쇄 미리보기
@@ -707,9 +743,9 @@ async function scenarioAB(width, height, tag) {
   const bStops = await page.locator('.timeline .stop .stop-title').allInnerTexts();
   const bHead = await page.locator('main h1').innerText();
   const bMust = await page.locator('.timeline .stop .role').allInnerTexts();
-  observations[`${tag}-B-route`] = { headline: bHead, stops: bStops, condition: await page.locator('.condition-line').first().innerText() };
+  observations[`${tag}-B-route`] = { headline: bHead, stops: bStops, condition: await page.locator('.verdict-sub').innerText() };
   check(`${tag} B: 후보 없어도 필수 세션으로 루트 계산 계속`, bStops.some((t) => t.includes('SDV at Scale')) && !bStops.some((t) => t.includes('부스')), bHead);
-  check(`${tag} B: 버튼이 말한 대로 필수 발표 1개가 루트에 있음`, bMust.filter((r) => r === '필수').length === 1, bMust.join(','));
+  check(`${tag} B: 버튼이 말한 대로 부스 없이 발표만, 필수 발표 1개`, bMust.filter((r) => r === '필수').length === 1, bMust.join(','));
   await printState(page);
   await page.pdf({ path: join(outDir, `${tag}-B-print.pdf`), format: 'A4' });
   await restoreScreen(page, width, height);
@@ -782,7 +818,7 @@ async function scenarioAB(width, height, tag) {
 async function exampleEqualsManual(width, height, tag) {
   const ex = await newPage(width, height);
   await ex.page.goto(base + '/');
-  await ex.page.getByRole('button', { name: '모빌리티 팀 예시 보기' }).click();
+  await ex.page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
   await ex.page.waitForURL('**/routes');
   const exH = await ex.page.locator('main h1').innerText();
   const exT = await ex.page.locator('table.compare').innerText();
@@ -820,7 +856,7 @@ async function exampleOwn(width, height, tag) {
   await radio(page, 'productCategory', 'vehicle-sensor');
   await radio(page, 'counterpart', 'distributor');
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '모빌리티 팀 예시 보기' }).click();
+  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
   await page.waitForURL('**/routes');
   // 예시를 고친다: 입장 예산 $300 → $500
   await page.getByRole('button', { name: '조건 확인·수정' }).click();
@@ -828,16 +864,16 @@ async function exampleOwn(width, height, tag) {
   await page.waitForURL('**/brief');
   const budgetFocus = await activeId(page);
   await page.locator('#f-budget').fill('500');
-  check(`${tag} 결과 ‘수정 입장 예산’ → 2단계 예산 칸에 초점`, budgetFocus === 'f-budget' && (await page.locator('.step-title').innerText()).startsWith('2.'), budgetFocus);
+  check(`${tag} 결과 ‘수정 입장 예산’ → 2단계 예산 칸에 초점`, budgetFocus === 'f-budget' && (await stepOf(page)) === 2, budgetFocus);
   await page.getByRole('button', { name: '내 회사 입력으로 전환' }).click();
   const own = {
     product: await page.locator('input[name="r-productCategory"][value="vehicle-sensor"]').isChecked(),
     counterpart: await page.locator('input[name="r-counterpart"][value="distributor"]').isChecked(),
   };
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '모빌리티 팀 예시 보기' }).click();
+  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
   await page.waitForURL('**/routes');
-  const exBudget = await page.locator('.condition-line').first().innerText();
+  const exBudget = await page.locator('.verdict-sub').innerText();
   check(`${tag} 예시 ↔ 내 입력: 양쪽 값 보존`, own.product && own.counterpart && exBudget.includes('$500'), `${JSON.stringify(own)} / ${exBudget.slice(0, 60)}`);
   await page.goto(base + '/brief');
   await page.getByRole('button', { name: '예시 처음 값으로' }).click();
@@ -853,7 +889,7 @@ async function exampleOwn(width, height, tag) {
   await page.getByRole('button', { name: '모두 지우기' }).click();
   const flash = await page.locator('main [role=status]').first().innerText().catch(() => '');
   const ss = await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.includes('draft')).length);
-  check(`${tag} 브리프 ‘입력 지우기’: 취소하면 그대로, 확인하면 예시·내 입력 모두 지움`, keep === '300' && flash.includes('입력을 지웠습니다') && ss === 0 && (await page.locator('.step-title').innerText()).startsWith('1.'), `${keep} / ${flash} / drafts ${ss}`);
+  check(`${tag} 브리프 ‘입력 지우기’: 취소하면 그대로, 확인하면 예시·내 입력 모두 지움`, keep === '300' && flash.includes('입력을 지웠습니다') && ss === 0 && (await stepOf(page)) === 1, `${keep} / ${flash} / drafts ${ss}`);
   check(`${tag} 예시·내 입력 콘솔 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
   await ctx.close();
 }
@@ -862,7 +898,7 @@ async function exampleOwn(width, height, tag) {
 async function clipboardDenied(tag) {
   const { ctx, page, log } = await newPage(1280, 900, { clipboard: 'deny' });
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '모빌리티 팀 예시 보기' }).click();
+  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
   await page.waitForURL('**/routes');
   await page.getByRole('button', { name: '미팅 준비 메모 복사' }).click();
   await page.locator('.copy-status').filter({ hasText: /막았습니다/ }).waitFor({ timeout: 5000 }).catch(() => {});
@@ -897,11 +933,13 @@ async function layoutWidths(seed) {
       return { n: t.map((x) => x.className), over: Math.max(...t.map((x) => x.getBoundingClientRect().right)) - document.documentElement.clientWidth };
     });
     check(`폭 ${label}: 패스 선택지 2개 비용표 넘침 0`, edge.n.some((c) => c.includes('n2')) && edge.over <= 0, `${edge.n.join(',')} ${edge.over.toFixed(1)}px`);
-    const first = { reason: await inFirstScreen(page, '.verdict-reason'), unknown: await inFirstScreen(page, '.keyfigs .amt-s.is-unknown'), entry: await inFirstScreen(page, '.alts-go') };
-    const entryBottom = await page.evaluate(() => Math.round(document.querySelector('.alts-go')?.getBoundingClientRect().bottom ?? -1));
-    observations[`width-${label}-first-screen`] = { ...first, viewport: `${w}x${hgt}`, entryBottom };
+    const first = { names: await inFirstScreen(page, 'table.compare thead'), unknown: await inFirstScreen(page, 'table.compare .amt-s.is-unknown'), budget: await inFirstScreen(page, 'table.compare .budget') };
+    const budgetBottom = await page.evaluate(() => Math.round(document.querySelector('table.compare .budget')?.getBoundingClientRect().bottom ?? -1));
+    const tableEdge = await page.evaluate(() => Math.round(document.querySelector('table.compare').getBoundingClientRect().right - document.documentElement.clientWidth));
+    observations[`width-${label}-first-screen`] = { ...first, viewport: `${w}x${hgt}`, budgetBottom };
+    check(`폭 ${label}: 비교표 오른쪽 끝이 화면 안(안을 나란히 둬도)`, tableEdge <= 0, `${tableEdge}px`);
     // 높이가 844px 이상인 화면만 판정한다. 320×568·200% 확대(640×450)는 측정값만 남긴다(한 화면에 다 들어가지 않음).
-    if (hgt >= 844) check(`폭 ${label}: 결과 첫 화면에 이유·미확인·비교 입구`, first.reason && first.unknown && first.entry, JSON.stringify(first));
+    if (hgt >= 844) check(`폭 ${label}: 결과 첫 화면에 안 이름·미확인 비용·예산 충족`, first.names && first.unknown && first.budget, JSON.stringify(first));
     if (w === 390) await page.screenshot({ path: join(outDir, `w390-routes-first.png`) });
     if (w === 1280) {
       await page.emulateMedia({ forcedColors: 'active' });
@@ -1014,7 +1052,8 @@ async function operatorData(width, height, tag) {
   const names = await candNames(page);
   const flags = await page.evaluate(() => ({ y: window.__y === 1, z: window.__z === 1, img: document.querySelectorAll('main img').length, b: document.querySelectorAll('main .cand b, main .cand u, main .cand i, main script').length }));
   const links = await page.locator('main a.src-link').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  const text = await page.locator('main').innerText();
+  // 공식 전시 정보는 카드의 접힌 ‘추천 근거’ 안에 있으므로 보이는 글자가 아니라 DOM 글자로 본다
+  const text = await page.locator('main').evaluate((m) => m.textContent);
   observations[`${tag}-operator-data`] = { candidates: names, flags, links };
   check(`${tag} 운영 설명의 꺾쇠·따옴표는 글자로 표시`, names.includes('Test <b>Co</b> "Q"') && text.includes('<img src=x onerror="window.__y=1"> "센서" 검증') && !flags.y && !flags.z && flags.img === 0 && flags.b === 0, JSON.stringify(flags));
   check(`${tag} 잘못된 주소·필수 필드 누락·세션 페이지 근거 전시사는 표시 안 함`, !names.some((n) => /bad-url|http-url|missing|session-as-booth/.test(n)), names.join(', '));
@@ -1022,7 +1061,7 @@ async function operatorData(width, height, tag) {
   const unc = page.locator('.cand[data-activity="booth-unconfirmed-loc"]');
   check(`${tag} 위치 미확인 후보는 담기 비활성`, (await unc.count()) === 1 && (await unc.locator('button[data-act="picked"]').isDisabled()));
   check(`${tag} 운영 데이터 제외 건수 안내`, text.includes('운영 데이터 4건'), (text.match(/운영 데이터 \d+건[^\n]*/) || [''])[0]);
-  check(`${tag} 후보 2곳 이상이면 루트 버튼 위아래`, (await page.locator('.route-cta').count()) === 2);
+  check(`${tag} 후보 2곳 이상이어도 루트 버튼은 목록 뒤 한 곳`, (await page.locator('.route-cta').count()) === 1);
   check(`${tag} 운영 데이터 이상값에도 화면 동작`, log.errors.length === 0 && names.length >= 2, log.errors.join(' | '));
   await ctx.close();
 }
@@ -1080,7 +1119,7 @@ async function hosting(tag) {
   const { ctx, page, log } = await newPage(1280, 900);
   const bad = [];
   page.on('response', (r) => r.status() >= 400 && bad.push(`${r.status()} ${new URL(r.url()).pathname}`));
-  for (const [p, want] of [['', 'CES에서 누구를'], ['brief/', '회사 브리프'], ['booths', '부스'], ['routes', '브리프']]) {
+  for (const [p, want] of [['', 'CES에서 누구를'], ['brief/', '방문 목적'], ['booths', '방문 조건'], ['routes', '일정']]) {
     await page.goto(sub + p);
     const h1 = await page.locator('main h1').innerText();
     const css = await page.evaluate(() => getComputedStyle(document.body).fontSize);
@@ -1088,9 +1127,9 @@ async function hosting(tag) {
   }
   check(`${tag} 하위 경로: 자산 4xx 없음`, bad.length === 0, bad.join(' '));
   await page.goto(sub);
-  await page.getByRole('button', { name: '모빌리티 팀 예시 보기' }).click();
+  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
   await page.waitForURL(`**${PREFIX}routes`);
-  const navHrefs = await page.locator('.site-nav a, .site-header .brand, .condition-line a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  const navHrefs = await page.locator('.site-nav a, .site-header .brand, .jumps a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   check(`${tag} 하위 경로: 이동 주소·링크가 기준 경로 안에 있음`, navHrefs.every((h) => h.startsWith(PREFIX)), navHrefs.join(' '));
   await page.reload();
   check(`${tag} 하위 경로: 결과 새로고침 유지`, (await page.locator('main h1').innerText()).includes('Standard 패스($149)'));

@@ -5,6 +5,7 @@ import { buildDataset } from './dataset.js';
 import { discoverBooths, type DiscoveryResult } from './discover.js';
 import type { VerifiedExhibitor } from './exhibitors.js';
 import { recommend } from './recommend.js';
+import { withOptionTitles } from './verdict.js';
 
 export interface DroppedPick {
   activityId: string;
@@ -72,6 +73,6 @@ export function planFromBrief(brief: Brief, opts: PlanOptions = {}): PlanResult 
   const dataset = opts.dataset ?? (opts.exhibitors ? buildDataset(SAMPLE_BASE, exhibitors) : SAMPLE_DATASET);
   const discovery = discoverBooths(brief, exhibitors);
   const selection = applyBoothSelection(brief, discovery, exhibitors);
-  const rec = recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config });
+  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config }), dataset);
   return { discovery, selection, dataset, rec };
 }
