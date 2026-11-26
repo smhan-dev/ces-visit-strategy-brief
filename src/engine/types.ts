@@ -349,10 +349,19 @@ export interface MeetingRequest {
 
 export type RecommendationStatus = 'ok' | 'conflict' | 'empty';
 
+export type ReasonKind = 'access' | 'seat' | 'price' | 'breakeven' | 'meeting' | 'budget' | 'status';
+
+export interface ReasonPoint {
+  kind: ReasonKind;
+  text: string;
+}
+
 export interface Recommendation {
   status: RecommendationStatus;
   headline: string;
   reason: string;
+  /** reason을 종류별로 나눈 것(화면에서 핵심 근거만 골라 보이는 데 쓴다) */
+  reasonPoints: ReasonPoint[];
   options: RouteOption[];
   conflicts: Conflict[];
   exclusions: Exclusion[];

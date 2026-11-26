@@ -205,7 +205,7 @@ async function mainFlow(width, height, tag) {
     headline: document.querySelector('main h1')?.textContent,
     stops: [...document.querySelectorAll('.timeline .stop')].map((li) => `${li.querySelector('.stop-time .num')?.textContent} ${li.querySelector('.stop-title')?.childNodes[0]?.textContent}`),
     pins: [...document.querySelectorAll('.route-map .pin-label')].map((t) => t.textContent),
-    cost: [...document.querySelectorAll('table.compare tbody tr')][0]?.querySelector('td[data-label="1인 비용(입장비)"]')?.textContent,
+    cost: [...document.querySelectorAll('table.compare tbody tr')][0]?.querySelector('td[data-label="1인 입장비"]')?.textContent,
     pass: [...document.querySelectorAll('table.compare tbody tr')][0]?.querySelector('td[data-label="필요 패스"]')?.textContent,
   }));
   // 제외
@@ -219,7 +219,7 @@ async function mainFlow(width, height, tag) {
     headline: document.querySelector('main h1')?.textContent,
     stops: [...document.querySelectorAll('.timeline .stop')].map((li) => `${li.querySelector('.stop-time .num')?.textContent} ${li.querySelector('.stop-title')?.childNodes[0]?.textContent}`),
     pins: [...document.querySelectorAll('.route-map .pin-label')].map((t) => t.textContent),
-    cost: [...document.querySelectorAll('table.compare tbody tr')][0]?.querySelector('td[data-label="1인 비용(입장비)"]')?.textContent,
+    cost: [...document.querySelectorAll('table.compare tbody tr')][0]?.querySelector('td[data-label="1인 입장비"]')?.textContent,
     pass: [...document.querySelectorAll('table.compare tbody tr')][0]?.querySelector('td[data-label="필요 패스"]')?.textContent,
     selection: document.querySelector('.selection-box')?.textContent,
   }));

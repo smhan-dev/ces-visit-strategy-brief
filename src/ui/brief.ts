@@ -21,8 +21,9 @@ function accessText(a: Activity): string {
   return '초청 전용 · 확정 일정에 넣지 않음';
 }
 
+/** 이 답이 추천에 미치는 영향(한 줄, 꾸밈 없이) */
 function why(text: string): HTMLElement {
-  return h('p', { class: 'why' }, h('span', { class: 'why-label' }, '추천 영향'), text);
+  return h('p', { class: 'why' }, text);
 }
 
 function errorSlot(field: FieldId): HTMLElement {
@@ -162,8 +163,7 @@ export const briefView: View = (ctx) => {
         draft.productName,
         (v) => set('productName', v),
         { maxlength: 80, autocomplete: 'off' },
-        '예: 차량용 센서 모듈. 실제 고객 정보·기밀은 넣지 마세요.',
-        '화면과 메모에만 표시하고 추천 판단에는 쓰지 않습니다.',
+        '예: 차량용 센서 모듈. 화면과 메모에만 쓰고 추천 판단에는 쓰지 않습니다. 실제 고객 정보·기밀은 넣지 마세요.',
       ),
       radioGroup(
         'counterpart',
@@ -187,8 +187,7 @@ export const briefView: View = (ctx) => {
         draft.interestCompaniesText,
         (v) => set('interestCompaniesText', v),
         { maxlength: 300, autocomplete: 'off' },
-        '비워 두어도 부스를 추천합니다.',
-        '이름이 일치해도 상대 유형 근거를 대신하지 않습니다. 표본에 없으면 ‘확인 필요’로 남깁니다.',
+        '비워 두어도 됩니다. 이름이 같아도 상대 유형 근거를 대신하지 않습니다.',
       ),
       h('h3', { class: 'sub-head' }, '세션 추천 기준'),
       textField(
@@ -197,8 +196,7 @@ export const briefView: View = (ctx) => {
         draft.companyName,
         (v) => set('companyName', v),
         { maxlength: 60, autocomplete: 'organization' },
-        '실명이 아니어도 됩니다. 전화·이메일·내부 자료는 받지 않습니다.',
-        '결과 제목과 메모에만 표시합니다.',
+        '결과 제목과 메모에만 씁니다. 실명이 아니어도 됩니다.',
       ),
       h(
         'div',
@@ -217,7 +215,6 @@ export const briefView: View = (ctx) => {
           h('option', { value: '', selected: draft.industry === '' }, '선택 안 함'),
           (Object.keys(INDUSTRY_LABELS) as IndustryId[]).map((k) => h('option', { value: k, selected: draft.industry === k }, INDUSTRY_LABELS[k])),
         ),
-        why('추천 계산에는 쓰지 않고 메모 머리말에만 넣습니다.'),
       ),
       industryOther,
       h(
@@ -259,7 +256,7 @@ export const briefView: View = (ctx) => {
             h('span', null, '기타(지원 영역 밖)'),
           ),
         ),
-        why('고른 주제와 겹치는 부스·세션을 자동 후보에 넣습니다. ‘기타’는 표본에 근거가 없으면 ‘확인 필요’로 남깁니다.'),
+        why('고른 주제와 겹치는 세션을 후보로 올립니다.'),
       ),
       otherInput,
       radioGroup(
@@ -268,7 +265,6 @@ export const briefView: View = (ctx) => {
         (Object.keys(ROLE_LABELS) as (keyof typeof ROLE_LABELS)[]).map((k) => [k, ROLE_LABELS[k]]),
         draft.role,
         (v) => set('role', v as BriefDraft['role']),
-        '같은 활동이라도 역할에 따라 추천 이유와 현장 질문이 달라집니다.',
       ),
       radioGroup(
         'outcome',
@@ -276,7 +272,6 @@ export const briefView: View = (ctx) => {
         (Object.keys(OUTCOME_LABELS) as (keyof typeof OUTCOME_LABELS)[]).map((k) => [k, OUTCOME_LABELS[k]]),
         draft.outcome,
         (v) => set('outcome', v as BriefDraft['outcome']),
-        '파트너 발굴은 담당자 접점(부스)을, 시장 조사는 세션을 더 앞에 둡니다.',
       ),
     ];
   };
@@ -346,7 +341,7 @@ export const briefView: View = (ctx) => {
 
     return [
       h('p', { class: 'step-note' }, '반드시 들을 발표와 미팅 희망만 고릅니다. 부스는 다음 화면(부스 발견)에서 공식 근거가 있는 후보 중에 담습니다. 정한 것이 없으면 비워 두고 넘어가도 됩니다.'),
-      why('‘필수’는 반드시 넣고 못 넣으면 이유와 완화 조건을 보여줍니다. ‘관심’은 시간·비용이 맞을 때만 넣습니다.'),
+      why('필수는 반드시 넣고, 넣을 수 없으면 이유를 보여줍니다. 관심은 시간과 비용이 맞을 때만 넣습니다.'),
       h(
         'section',
         { class: 'pick-group', 'aria-labelledby': 'g-session' },
@@ -414,7 +409,6 @@ export const briefView: View = (ctx) => {
         ],
         draft.date,
         (v) => set('date', v as BriefDraft['date']),
-        '세션은 날짜마다 다릅니다. 다른 날의 필수 발표는 충돌로 표시합니다.',
       ),
       h(
         'fieldset',
@@ -705,25 +699,24 @@ export const briefView: View = (ctx) => {
     h(
       'div',
       { class: 'wrap narrow' },
-      h('p', { class: 'kicker' }, slot === 'example' ? '회사 브리프 · 예시 프로필 수정 중' : '회사 브리프'),
       h('h1', { class: 'page-title' }, '회사 브리프'),
-      h('p', { class: 'lead-sm' }, '세 단계로 목적·제품, 필수 세션, 일정과 예산을 받은 뒤 부스 후보를 보여줍니다. 입력은 이 탭에만 저장되고 서버·URL로 보내지 않습니다.'),
+      h('p', { class: 'lead-sm' }, '세 단계를 마치면 우리 회사에 맞는 부스 후보를 보여줍니다. 입력은 이 탭에만 저장되고 서버로 보내지 않습니다.'),
       slot === 'example'
         ? h(
             'div',
             { class: 'notice' },
-            h('p', null, '가상 기업 ‘한빛모빌리티’ 예시를 수정하고 있습니다. 바꾼 값으로 바로 다른 추천을 볼 수 있습니다.'),
+            h('p', null, '가상 기업 ‘한빛모빌리티’ 예시를 수정하고 있습니다.'),
             h(
               'button',
               {
                 type: 'button',
-                class: 'btn btn-secondary',
+                class: 'btn btn-text',
                 onclick: () => {
                   setActiveSlot('own');
                   ctx.rerender({ focusMain: true });
                 },
               },
-              '내 회사 입력으로 전환',
+              '내 회사로 새로 작성',
             ),
           )
         : null,
