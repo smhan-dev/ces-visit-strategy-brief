@@ -1,21 +1,21 @@
-/* BLT & Partners · CES 방문 전략 브리프
+/* BLT & Partners · CES 2027 방문 전략
  *
  * 화면 원칙
- * 1. 산출물이 주인공: 화면마다 판단 → 조건 → 근거 → 주석·출처 순서. 판단을 뒤집는 사실(필수 포기·미확인 추가금·초청 제한)은 접지 않는다
+ * 1. 결정하는 화면: 기본 화면에는 선택지와 선택의 결과(비교표)를 두고 서비스 설명은 넣지 않는다. 판단을 뒤집는 사실(필수 포기·미확인 추가금·초청 제한)과 출처는 짧게 남기고 접지 않는다
  * 2. 선택은 정보, 포커스는 위치, 호버는 미리보기. 셋을 서로 다른 단서로 표시하고 겹쳐도 모두 읽히게 한다
- * 3. 선택 표시는 고정 폭 마커(네이티브 라디오 점·체크, ●·✓·× 기호)와 짧은 상태어로만. 라벨의 글꼴·굵기·자간·패딩·테두리 폭은 상태와 무관하게 같다
- * 4. 강조색(오렌지)은 주 버튼과 동선 번호에만. 상자·배지 대신 여백과 가는 선, 경고 상자는 실제 문제에만
+ * 3. 선택 표시는 브랜드 주황 테두리·옅은 바탕과 고정 폭 마커(네이티브 라디오 점·체크, ●·✓·×). 라벨의 글꼴·굵기·자간·패딩·테두리 폭은 상태와 무관하게 같다
+ * 4. 강조색(오렌지)은 주 버튼·동선 번호·선택 표시에만. 상자·배지 대신 여백과 가는 선, 경고 상자는 실제 문제에만
  * 5. 글자 크기 5단계(13·15·17·21·28)와 표시용 제목 하나
  *
  * 상태 표(모든 선택형 컨트롤 공통)
  * ┌──────────────┬───────────────────────────┬───────────────────────────────┬──────────────────────────────┐
- * │ 상태          │ 단일·복수 선택(라디오·체크) │ 우선순위(안 함·관심·필수)       │ 부스 담기·제외 / 비교안 보기  │
+ * │ 상태          │ 단일·복수 선택(라디오·체크) │ 우선순위(안 함·선택·필수)       │ 부스 담기·제외 / 비교안 보기  │
  * ├──────────────┼───────────────────────────┼───────────────────────────────┼──────────────────────────────┤
- * │ 기본          │ 빈 원·빈 사각(20px), 라벨 400 │ 빈 원(18px) 셋                │ 테두리 버튼, 마커 칸 비어 있음 │
- * │ hover        │ 행 배경 #f0efe9            │ 같음                           │ 배경 흰색                     │
+ * │ 기본          │ 흰 칸 + 1px 회색 테두리, 라벨 400 │ 테두리 없는 칸, 원(18px) 셋   │ 테두리 버튼, 마커 칸 비어 있음 │
+ * │ hover        │ 테두리 진하게               │ 1px 회색 테두리                │ 배경 흰색                     │
  * │ pressed      │ 행 배경 #e6e5de            │ 같음                           │ 배경 #e6e5de                  │
- * │ selected     │ 네이티브 점·체크(라벨 불변)  │ 네이티브 점(‘안 함’도 반전 없음) │ 마커 ✓·×·● + aria-pressed, 안쪽 2px 잉크선 │
- * │ focus-visible│ 행 전체 3px 잉크 외곽선     │ 같음                           │ 3px 잉크 외곽선(선택 표시와 별개) │
+ * │ selected     │ 주황(#d9480f) 테두리·옅은 바탕 + 네이티브 점·체크 │ 선택·필수만 주황, ‘안 함’은 회색 점 │ 마커 ✓·×·● + aria-pressed, 안쪽 잉크선 │
+ * │ focus-visible│ 바깥 2px 잉크 외곽선(선택 주황과 별개) │ 같음                 │ 3px 잉크 외곽선(선택 표시와 별개) │
  * │ disabled     │ 45% 불투명 + 사유 문장      │ —                              │ 45% 불투명 + 사유 문장         │
  * │ invalid      │ 묶음 왼쪽 3px 적색선 + 오류 문장(요약과 같은 문구) │ —          │ —                             │
  * └──────────────┴───────────────────────────┴───────────────────────────────┴──────────────────────────────┘
@@ -37,6 +37,9 @@
   --danger: #8a1c0a;
   --hover: #f0efe9;
   --press: #e6e5de;
+  /* 선택 표시용 브랜드 주황: 같은 색상에서 명도만 낮춰 바탕 대비 3:1 이상(#fe6123은 2.9:1) */
+  --orange-ui: #d9480f;
+  --orange-tint: #fff3ec;
 
   --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR',
     'Noto Sans CJK KR', system-ui, sans-serif;
@@ -169,7 +172,8 @@ ol {
   border: 0;
 }
 
-.print-only {
+.print-only,
+.print-only-inline {
   display: none;
 }
 
@@ -655,12 +659,6 @@ ol {
   margin-bottom: var(--sp-2);
 }
 
-.hero .lead-sub {
-  font-size: var(--fs-s);
-  color: var(--ink-muted);
-  max-width: 32em;
-  margin: 0;
-}
 
 .preview-title {
   font-size: var(--fs-s) !important;
@@ -668,81 +666,99 @@ ol {
   margin: 0 0 var(--sp-3);
 }
 
-.judgments {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  counter-reset: jg;
+.preview-sub {
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  margin: -8px 0 var(--sp-3);
 }
 
-.judgments li {
-  counter-increment: jg;
-  position: relative;
-  padding: 12px 0 12px 32px;
+/* 예시 두 안을 나란히: 목표 → 패스 → 금액 → 포함·제외 */
+.pv-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--ink-line);
 }
 
-.judgments li:last-child {
-  border-bottom: 1px solid var(--ink-line);
+.pv-col {
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) 0;
 }
 
-.judgments li::before {
-  content: counter(jg);
-  position: absolute;
-  left: 0;
-  top: 12px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--ink-muted);
+.pv-col + .pv-col {
+  padding-left: var(--sp-4);
+  border-left: 1px solid var(--ink-line);
 }
 
-.jg-goal {
-  font-size: var(--fs-s);
-  color: var(--ink-muted);
-  margin: 0;
+.pv-goal {
+  font-size: var(--fs-s) !important;
+  font-weight: 400;
+  color: var(--ink-muted) !important;
+  margin: 0 0 var(--sp-2);
 }
 
-.jg-result {
+.pv-pass {
   font-size: var(--fs-m);
   font-weight: 700;
-  color: var(--white);
   margin: 0;
 }
 
-.jg-cost {
-  font-size: var(--fs-s);
+.pv-price {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 var(--sp-1);
+  color: var(--white);
+}
+
+.pv-note {
+  font-size: var(--fs-xs);
   color: #e8e8e4;
-  margin: 2px 0 0;
+  margin: 0 0 var(--sp-2);
+}
+
+.pv-note .amt-v,
+.pv-note .amt-plus {
+  color: var(--white);
+}
+
+/* 어두운 띠 위의 상태어: 적색·회색 대신 밝은 색으로(대비 4.5:1 이상) */
+.band-ink .amt-s.is-unknown {
+  color: #ffb199;
+}
+
+.band-ink .amt-s.is-known {
+  color: var(--ink-muted);
+  border-color: var(--ink-line);
+}
+
+.pv-items {
+  list-style: none;
+  padding: 0;
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-s);
+}
+
+.pv-items li {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.pv-items .mk {
+  align-self: center;
+}
+
+.pv-items .is-out {
+  color: var(--ink-muted);
+}
+
+.hero-preview > .btn-text {
+  margin-top: var(--sp-2);
 }
 
 .preview-foot {
   font-size: var(--fs-xs);
   color: var(--ink-muted);
   margin: var(--sp-3) 0 0;
-}
-
-.questions {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-5) var(--sp-6);
-}
-
-.questions li {
-  border-top: 1px solid var(--ink);
-  padding-top: var(--sp-2);
-}
-
-.questions h3 {
-  margin: 0 0 var(--sp-1);
-}
-
-.questions p {
-  margin: 0;
-  font-size: var(--fs-s);
-  color: var(--text);
 }
 
 .scope {
@@ -773,7 +789,11 @@ ol {
 /* ---------- 브리프 ---------- */
 
 .progress {
-  margin: var(--sp-4) 0 0;
+  margin: 0;
+}
+
+.page.brief {
+  padding-top: var(--sp-3);
 }
 
 .stepper {
@@ -825,12 +845,34 @@ button.step-btn {
 }
 
 .step-title {
-  margin-top: 1.2em;
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+  margin: var(--sp-5) 0 2px;
 }
 
-.step-note {
-  max-width: var(--measure);
+.step-q {
+  color: var(--muted);
+  margin: 0 0 var(--sp-5);
 }
+
+.save-area {
+  margin-top: var(--sp-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.save-note {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  margin: 0;
+}
+
+.save-area .clear-area {
+  margin-top: 0;
+}
+
 
 .field {
   margin: 0 0 var(--sp-5);
@@ -912,8 +954,7 @@ input:disabled {
 .choice-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 4px;
-  margin-left: -8px;
+  gap: 8px;
 }
 
 .choice-opt {
@@ -921,15 +962,17 @@ input:disabled {
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  padding: 6px 12px 6px 8px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--line);
   border-radius: 2px;
+  background: var(--white);
   cursor: pointer;
   font-size: var(--fs-m);
   font-weight: 400;
 }
 
 .choice-opt:hover {
-  background: var(--hover);
+  border-color: #a9aaa3;
 }
 
 .choice-opt:active {
@@ -937,17 +980,24 @@ input:disabled {
 }
 
 .choice-opt input {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   margin: 0;
-  accent-color: var(--ink);
+  accent-color: var(--orange-ui);
   flex: none;
   cursor: pointer;
 }
 
+/* 선택: 브랜드 주황 테두리와 옅은 바탕. 테두리 폭·글자 굵기는 그대로라 이웃이 밀리지 않는다 */
+.choice-opt:has(input:checked) {
+  border-color: var(--orange-ui);
+  background: var(--orange-tint);
+}
+
+/* 초점: 바깥쪽 잉크 외곽선. 선택 표시(주황)와 다른 색·위치라 둘이 겹쳐도 구분된다 */
 .choice-opt:has(input:focus-visible) {
-  outline: 3px solid var(--ink);
-  outline-offset: 0;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .choice-opt:has(input:disabled) {
@@ -1005,27 +1055,38 @@ details.optional[open] > summary {
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  padding: 0 10px 0 6px;
+  padding: 0 10px 0 8px;
+  border: 1px solid transparent;
   border-radius: 2px;
   cursor: pointer;
   font-size: var(--fs-s);
 }
 
 .prio-opt:hover {
-  background: var(--hover);
+  border-color: var(--line);
 }
 
 .prio-opt input {
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: var(--ink);
+  accent-color: var(--orange-ui);
   cursor: pointer;
 }
 
+/* ‘안 함’은 기본값이라 강조하지 않는다(점도 회색). 선택·필수만 주황으로 */
+.prio-opt input[value=''] {
+  accent-color: var(--muted);
+}
+
+.prio-opt:has(input:checked:not([value=''])) {
+  border-color: var(--orange-ui);
+  background: var(--orange-tint);
+}
+
 .prio-opt:has(input:focus-visible) {
-  outline: 3px solid var(--ink);
-  outline-offset: 0;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .chosen {
@@ -1271,6 +1332,11 @@ details.optional[open] > summary {
   list-style: none;
   padding: 0;
   margin: var(--sp-4) 0 0;
+  max-width: 860px;
+}
+
+.booths .route-cta {
+  max-width: 860px;
 }
 
 .cand {
@@ -1339,23 +1405,36 @@ details.optional[open] > summary {
   margin: 2px 0 0;
 }
 
-.cand-fit,
-.cand-fact {
+.cand-fit {
   margin: var(--sp-2) 0 0;
   max-width: 860px;
 }
 
-.cand-fit strong,
-.cand-fact strong {
-  display: inline-block;
-  margin-right: 8px;
+.cand-fit strong {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.criteria-line {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  margin: 0 0 var(--sp-3);
+}
+
+.cand-loc {
+  margin: var(--sp-1) 0 0;
   font-size: var(--fs-s);
 }
 
-.cand-fit .kind {
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  margin-right: 8px;
+.btn-primary.act[aria-pressed='true'] {
+  background: var(--orange);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.route-cta .route-skip {
+  font-weight: 600;
 }
 
 .cand-fact {
@@ -1430,65 +1509,38 @@ details.cand-more dd {
   text-wrap: balance;
 }
 
+.verdict-sub {
+  font-size: var(--fs-s);
+  color: var(--muted);
+  margin: 0;
+}
+
 .verdict-reason {
   max-width: var(--measure);
   font-size: var(--fs-s);
-  margin: 0 0 var(--sp-2);
+  margin: var(--sp-2) 0 0;
 }
 
-/* 비용 두 줄: 항목명 칸 하나 + 값. 상태어(확정·미확인·조건부)는 금액 바로 옆 */
-.keyfigs {
-  margin: var(--sp-3) 0 0;
-  max-width: 860px;
-  border-top: 1px solid var(--line);
+.compare-section {
+  margin-top: var(--sp-5);
 }
 
-.keyfigs > div {
-  display: grid;
-  grid-template-columns: 6.5em minmax(0, 1fr);
-  gap: 0 var(--sp-3);
-  align-items: baseline;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.keyfigs dt {
-  font-size: var(--fs-s);
-  color: var(--muted);
-}
-
-.keyfigs dd {
-  margin: 0;
-  font-size: var(--fs-s);
-  color: var(--ink);
-}
-
-.keyfigs .sub {
-  display: block;
-}
-
-/* 다른 안과 차이: 첫 화면에서 비교표로 들어가는 입구 */
-.alts {
+.terms {
   margin-top: var(--sp-4);
   max-width: 860px;
 }
 
-.alts-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--sp-2);
+.terms h2 {
+  margin: 0 0 2px;
+}
+
+.terms ul {
+  padding-left: 1.1em;
+  margin: 0;
   font-size: var(--fs-s);
 }
 
-.alts-list li {
-  padding: 4px 0;
-}
-
-.alt-title {
-  margin-right: 8px;
-  color: var(--ink);
-}
-
+/* 비용 두 줄: 항목명 칸 하나 + 값. 상태어(확정·미확인·조건부)는 금액 바로 옆 */
 /* 금액 + 상태어: 문장을 읽지 않아도 ‘확정·미확인·조건부’가 보이게 */
 .amt {
   white-space: normal;
@@ -1531,47 +1583,6 @@ details.cand-more dd {
   border-style: dotted;
 }
 
-.reasons {
-  list-style: none;
-  padding: 0;
-  margin: var(--sp-3) 0 0;
-  max-width: var(--measure);
-  font-size: var(--fs-s);
-}
-
-.reasons li {
-  position: relative;
-  padding-left: 16px;
-  margin-bottom: 4px;
-}
-
-.reasons li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.8em;
-  width: 8px;
-  height: 1px;
-  background: var(--ink);
-}
-
-.risks {
-  margin-top: var(--sp-3);
-  border-top: 1px solid var(--line);
-  padding-top: var(--sp-2);
-  max-width: 860px;
-}
-
-.risks h2 {
-  margin: 0 0 2px;
-}
-
-.risks ul {
-  padding-left: 1.1em;
-  margin: 0;
-  font-size: var(--fs-s);
-}
-
 .jumps {
   display: flex;
   flex-wrap: wrap;
@@ -1579,57 +1590,77 @@ details.cand-more dd {
   margin: var(--sp-2) 0 0;
 }
 
+/* 비교표: 안을 열로, 판단 항목을 행으로. 좁은 화면에서도 쌓지 않고 나란히 둔다 */
 .compare {
   width: 100%;
   border-collapse: collapse;
-  margin-top: var(--sp-2);
+  table-layout: fixed;
   font-size: var(--fs-s);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .compare th,
 .compare td {
   text-align: left;
   vertical-align: top;
-  padding: 12px 14px 12px 0;
+  padding: 10px 12px 10px 0;
   border-bottom: 1px solid var(--line);
   font-weight: 400;
 }
 
-.compare thead th {
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  border-bottom: 1px solid var(--ink);
-  padding-top: 0;
+.compare {
+  max-width: 900px;
 }
 
-.compare thead th.num-col {
-  white-space: nowrap;
-}
-
-.compare th.num-col,
-.compare td.num-col {
-  text-align: right;
+.compare col.col-label {
+  width: 9em;
 }
 
 .compare tbody th {
-  min-width: 8em;
+  color: var(--muted);
+  font-size: var(--fs-xs);
 }
 
-.compare tbody tr.is-selected > * {
+.compare thead th {
+  border-bottom: 1px solid var(--ink);
+  padding-top: 4px;
+  vertical-align: bottom;
+}
+
+.compare thead td {
+  border-bottom: 1px solid var(--ink);
+}
+
+.compare .is-viewing {
   background: var(--white);
+}
+
+.compare thead th.is-viewing {
+  box-shadow: inset 0 3px 0 var(--ink);
+}
+
+.compare th:not(:first-child),
+.compare td {
+  padding-left: 10px;
+}
+
+.compare tr.cost-row td .sub {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.compare tr.view-row th,
+.compare tr.view-row td {
+  border-bottom: 0;
 }
 
 .opt-title {
   display: block;
   font-weight: 700;
   color: var(--ink);
-}
-
-.opt-flag {
-  display: block;
-  font-size: var(--fs-xs);
-  color: var(--muted);
+  font-size: var(--fs-m);
 }
 
 .viewing {
@@ -1646,6 +1677,27 @@ details.cand-more dd {
 
 .viewing.on {
   visibility: visible;
+}
+
+.mark-ok {
+  color: var(--ink);
+}
+
+.mark-ok .mk,
+.must-drop .mk {
+  margin-right: 4px;
+  vertical-align: -0.1em;
+}
+
+.budget.ok {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.budget.warn,
+.budget.bad {
+  color: var(--danger);
+  font-weight: 600;
 }
 
 .cell-list {
@@ -1668,6 +1720,10 @@ details.cand-more dd {
 }
 
 .view-btn {
+  width: 100%;
+  gap: 4px;
+  padding-left: 4px;
+  padding-right: 4px;
   white-space: nowrap;
 }
 
@@ -1682,15 +1738,6 @@ details.cand-more dd {
   font-size: var(--fs-xl);
 }
 
-.viewing-note {
-  font-size: var(--fs-s);
-  margin: 0 0 var(--sp-2);
-}
-
-.judgment {
-  max-width: var(--measure);
-  margin: 0;
-}
 
 .cost-table {
   width: 100%;
@@ -2166,10 +2213,6 @@ details.basis {
   .map-col {
     position: static;
   }
-  .questions {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-3);
-  }
 }
 
 /* 좁은 화면(인쇄 제외: A4 본문 폭도 759px보다 좁지만 인쇄는 넓은 화면 배치를 쓴다) */
@@ -2177,6 +2220,12 @@ details.basis {
   .header-inner {
     padding-top: 8px;
     padding-bottom: 0;
+  }
+  /* 좁은 화면: 워드마크와 도구명을 한 줄로 */
+  .brand {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
   }
   .site-nav {
     width: 100%;
@@ -2194,11 +2243,11 @@ details.basis {
   .two-col {
     grid-template-columns: minmax(0, 1fr);
   }
-  .keyfigs > div {
-    grid-template-columns: 5.5em minmax(0, 1fr);
+  .pv-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .alts-go {
-    width: 100%;
+  .pv-price {
+    font-size: var(--fs-l);
   }
   .pick-row {
     grid-template-columns: minmax(0, 1fr);
@@ -2219,65 +2268,20 @@ details.basis {
     margin-top: 6px;
   }
 
-  /* 비교표: 한 안씩 위에서 아래로 */
-  .compare,
-  .compare tbody,
-  .compare tr,
-  .compare th,
-  .compare td {
-    display: block;
-  }
-  .compare thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-  .compare tbody tr {
-    border-top: 1px solid var(--ink);
-    padding: 8px 0 12px;
-  }
-  .compare tbody tr.is-selected {
-    background: var(--white);
-    box-shadow: inset 3px 0 0 var(--ink);
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  .compare tbody tr.is-selected > * {
-    background: none;
+  .compare col.col-label {
+    width: 5.5em;
   }
   .compare th,
   .compare td {
-    border-bottom: 0;
-    padding: 4px 0;
+    padding-right: 6px;
   }
-  .compare td.num-col {
-    text-align: left;
-  }
-  /* 항목명 칸 + 값: 짧은 값은 한 줄에 끝나도록 */
+  .compare th:not(:first-child),
   .compare td {
-    display: grid;
-    grid-template-columns: 6.5em minmax(0, 1fr);
-    gap: 0 var(--sp-3);
-    align-items: baseline;
+    padding-left: 6px;
   }
-  .compare td::before {
-    content: attr(data-label);
-    font-size: var(--fs-xs);
-    color: var(--muted);
+  .opt-title {
+    font-size: var(--fs-s);
   }
-  .compare td[data-label='보기'] {
-    display: block;
-  }
-  .compare td[data-label='보기']::before {
-    content: none;
-  }
-  .view-btn {
-    width: 100%;
-    margin-top: 6px;
-  }
-
   /* 비용표: 표 모양은 그대로 두고, 선택지 열 제목을 글자(A·B)로 줄인다. 이름은 표 위 범례에 한 번,
      화면 낭독기에는 열 제목 전체로 전한다. 숫자는 줄바꿈하지 않고 상태 문구만 줄바꿈한다(가로 넘침 없음). */
   .cost-legend {
@@ -2327,7 +2331,11 @@ details.basis {
     outline: 2px solid CanvasText;
     outline-offset: -4px;
   }
-  .compare tbody tr.is-selected {
+  .compare .is-viewing {
+    outline: 1px solid Highlight;
+  }
+  .choice-opt:has(input:checked),
+  .prio-opt:has(input:checked:not([value=''])) {
     outline: 2px solid Highlight;
   }
   .stop-num[aria-pressed='true'] .dot,
@@ -2387,9 +2395,6 @@ details.basis {
     font-size: 16pt;
     max-width: none;
   }
-  .keyfigs dd {
-    font-size: 11pt;
-  }
   h2 {
     font-size: 12.5pt;
   }
@@ -2404,7 +2409,6 @@ details.basis {
   .stop,
   .map-col,
   .problem,
-  .risks,
   .plain-list li,
   .cost-table tr,
   .answer-row {
@@ -2433,10 +2437,8 @@ details.basis {
   .answer-edit {
     display: none;
   }
-  /* 다른 안을 보고 인쇄하면 맨 위의 추천안 비용·조건은 싣지 않는다(상세에 그 안의 비용·주석이 있다) */
-  .results.viewing-alt .result-head .keyfigs,
-  .results.viewing-alt .result-head .risks {
-    display: none !important;
+  .print-only-inline {
+    display: inline;
   }
   a.src-link::after {
     content: ' <' attr(href) '>';

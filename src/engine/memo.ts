@@ -13,8 +13,8 @@ export function buildMemo(brief: Brief, rec: Recommendation, option: RouteOption
   const who = brief.companyName || '우리 회사';
   const industry = brief.industry ? ` · ${brief.industry === 'other' ? brief.industryOther || '기타' : INDUSTRY_LABELS[brief.industry]}` : '';
   lines.push(`[CES 2027 미팅 준비 메모] ${who}${industry} · ${ROLE_LABELS[brief.role]} 담당 · ${DATE_LABELS[brief.date]}`);
-  lines.push(`우리 제품: ${PRODUCT_LABELS[brief.productCategory]}${brief.productName ? ` · ${brief.productName}` : ''} · 만날 상대: ${COUNTERPART_LABELS[brief.counterpart]} · 다음 단계: ${NEXT_STEP_LABELS[brief.nextStep]}`);
-  lines.push(`최우선 성과: ${OUTCOME_LABELS[brief.outcome]} · 선택한 안: ${option.title}${option.isPartial ? '(부분 충족 대안)' : ''}`);
+  lines.push(`우리 제품: ${PRODUCT_LABELS[brief.productCategory]}${brief.productName ? ` · ${brief.productName}` : ''} · 만날 상대: ${COUNTERPART_LABELS[brief.counterpart]} · 방문 목표: ${NEXT_STEP_LABELS[brief.nextStep]}`);
+  lines.push(`최우선 성과: ${OUTCOME_LABELS[brief.outcome]} · 선택한 안: ${option.title}${option.mustMissed.length ? ` (필수 일정 ${option.mustMissed.length}개 제외)` : ''}`);
   lines.push(`기준: ${ds.label}, 확인일 ${ds.verifiedAt}, 시각은 현지 PST`);
   lines.push('이 메모는 사전 준비용입니다. 미팅 요청이 접수되거나 확정된 것이 아닙니다.');
   lines.push('');

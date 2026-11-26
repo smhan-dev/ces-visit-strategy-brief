@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { recommend } from '../src/engine/recommend.js';
 import { classifySessions } from '../src/engine/sessionPicker.js';
 import { emptyDraft, FIELD_STEP, reconcileErrors, validateAll, validateStep, briefToDraft, type BriefDraft } from '../src/engine/validate.js';
-import { shortActivityName, shortVerdict, tradeoff } from '../src/engine/verdict.js';
+import { optionTitles, shortActivityName, shortVerdict } from '../src/engine/verdict.js';
+import { planFromBrief } from '../src/engine/plan.js';
 import { EXAMPLE_HANBIT, withSessionMust } from '../src/data/examples.js';
 import { SAMPLE_DATASET } from '../src/data/sample.js';
 import { PLAN_CONFIG } from '../src/config.js';
@@ -63,14 +64,18 @@ describe('오류 다시 맞추기(reconcileErrors)', () => {
   });
 });
 
-describe('결과 한 문장 판단(shortVerdict)과 비교 축(tradeoff)', () => {
+describe('결과 첫 문장(shortVerdict)과 비교안 이름(optionTitles)', () => {
+  const W218 = { kind: 'session' as const, refId: SDV, priority: 'must' as const };
+  const DSPACE = { kind: 'booth' as const, refId: 'booth-dspace', priority: 'must' as const };
+  const sensor = { ...EXAMPLE_HANBIT, productCategory: 'vehicle-sensor' as const, counterpart: 'validation-partner' as const, nextStep: 'demo' as const, availStart: '10:00', availEnd: '17:00', interests: [] };
+
   it('부스만 필수: Standard 금액을 밝힌다', () => {
-    assert.equal(shortVerdict(recommend(EXAMPLE_HANBIT), ds), 'Standard 패스($149)로 필수 목표를 모두 담을 수 있습니다.');
+    assert.equal(shortVerdict(recommend(EXAMPLE_HANBIT), ds), 'Standard 패스($149)로 필수 일정을 모두 넣을 수 있습니다.');
   });
 
-  it('W218 필수: 무엇이 패스를 정했는지 앞에 둔다', () => {
+  it('W218 필수: 추천을 단정하지 않고 선택을 가르는 사실을 말한다', () => {
     const r = recommend(withSessionMust(EXAMPLE_HANBIT));
-    assert.equal(shortVerdict(r, ds), 'W218 발표를 유지하면 Connect2Car 트랙 추가 또는 Premium이 필요합니다.');
+    assert.equal(shortVerdict(r, ds), 'W218 발표는 Standard 패스로 입장할 수 없습니다.');
   });
 
   it('충돌·빈 결과는 엔진 원문을 그대로 쓴다', () => {
@@ -79,15 +84,27 @@ describe('결과 한 문장 판단(shortVerdict)과 비교 축(tradeoff)', () =>
     assert.equal(shortVerdict(r, ds), r.headline);
   });
 
-  it('필수를 포기하는 안은 포기 대상을 짧은 이름으로 밝힌다', () => {
-    const r = recommend(withSessionMust(EXAMPLE_HANBIT));
-    const partial = r.options.find((o) => o.mustMissed.length > 0);
-    assert.ok(partial, '부분 충족 대안이 있다');
-    const t = tradeoff(partial!, ds);
-    assert.match(t.gives, /^필수 .*W218 발표.* 포기$/);
-    const full = tradeoff(r.options[0]!, ds);
-    assert.equal(full.gives, '필수 목표 포기 없음');
-    assert.match(full.gains, /W218 발표/);
+  it('발표를 빼는 더 싼 안이 있으면 ‘발표 유지’와 ‘비용 절감’으로 부른다', () => {
+    const { rec } = planFromBrief({ ...sensor, targets: [W218, DSPACE] });
+    assert.deepEqual(rec.options.map((o) => o.title), ['발표 유지', '비용 절감']);
+    assert.equal(rec.options[0]!.moves, rec.options[1]!.moves, '두 안의 이동 횟수가 같으면 ‘이동 최소’라 부르지 않는다');
+    assert.deepEqual(rec.options[1]!.mustMissed, [SDV]);
+  });
+
+  it('이동이 실제로 적은 안만 ‘이동 최소’', () => {
+    const { rec } = planFromBrief({ ...EXAMPLE_HANBIT, targets: [...EXAMPLE_HANBIT.targets, W218] });
+    const names = rec.options.map((o) => o.title);
+    assert.deepEqual(names, ['발표 유지', '비용 절감', '이동 최소']);
+    const moves = rec.options.find((o) => o.title === '이동 최소')!.moves;
+    assert.ok(moves < rec.options[0]!.moves);
+  });
+
+  it('필수를 빼는 안이 없으면 기본안은 ‘필수 일정 유지’, 이름은 서로 겹치지 않는다', () => {
+    const r = recommend(EXAMPLE_HANBIT);
+    const t = optionTitles(r, ds);
+    assert.equal(t.get(r.options[0]!.id), '필수 일정 유지');
+    assert.equal(new Set(t.values()).size, r.options.length);
+    for (const v of t.values()) assert.doesNotMatch(v, /목적 우선|부분 충족/);
   });
 
   it('짧은 이름: 발표는 방(W218), 부스는 회사·번호', () => {

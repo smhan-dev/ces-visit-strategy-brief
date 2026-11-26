@@ -1,5 +1,4 @@
 import { DATA_VERIFIED_AT, EVENT } from '../config.js';
-import { EXAMPLE_LABEL } from '../data/examples.js';
 import { COUNTERPART_LABELS, DATE_SHORT, NEXT_STEP_LABELS, PRODUCT_LABELS } from '../data/labels.js';
 import { PRICING } from '../data/pricing.js';
 import { SAMPLE_DATASET } from '../data/sample.js';
@@ -10,7 +9,7 @@ import { planFromBrief } from '../engine/plan.js';
 import { rangeText } from '../engine/time.js';
 import type { Activity, Brief, CostBreakdown, PassOption, Recommendation, RouteOption, SourceRef } from '../engine/types.js';
 import { briefToDraft, validateAll } from '../engine/validate.js';
-import { shortActivityName, shortVerdict, tradeoff } from '../engine/verdict.js';
+import { shortActivityName, shortVerdict } from '../engine/verdict.js';
 import { getActiveSlot, getDraft, getUi, isSubmitted, loadExample, saveDraft, setActiveSlot, setUi } from '../store.js';
 import { pruneDroppedPicks } from './booths.js';
 import { sourceLink } from './links.js';
@@ -30,10 +29,10 @@ function sourceLinks(sources: SourceRef[], verifiedAt: string): HTMLElement {
 
 function budgetShort(p: PassOption): string {
   const b = p.budget;
-  if (b.status === 'within') return `예산 안 · 남는 금액 ${usd(b.diff ?? 0)}`;
+  if (b.status === 'within') return `충족 · 남는 금액 ${usd(b.diff ?? 0)}`;
   if (b.status === 'over') return `확인된 금액만으로 ${usd(b.diff ?? 0)} 초과`;
-  if (b.status === 'undetermined') return '예산 판단 보류 · 추가금 미확인';
-  return '예산 미정 · 비교 안 함';
+  if (b.status === 'undetermined') return `확인 불가 · 추가금 ${TERMS.unknown}`;
+  return `예산 ${TERMS.undecided}`;
 }
 
 function accessText(a: Activity): string {
@@ -43,77 +42,59 @@ function accessText(a: Activity): string {
   return '초청 전용';
 }
 
+/** 예산 충족 칸: 가장 싼 패스 선택지 기준. 추가금이 미확인이면 단정하지 않고 ‘확인 불가’ */
+function budgetCell(o: RouteOption, budget: number | null): { text: string; cls: string } {
+  const p = o.pass.options[0];
+  if (budget === null || !p) return { text: TERMS.undecided, cls: '' };
+  const b = p.budget;
+  if (b.status === 'within') return { text: '충족', cls: 'ok' };
+  if (b.status === 'over') return { text: `${usd(b.diff ?? 0)} 초과`, cls: 'bad' };
+  if (b.status === 'undetermined') return { text: '확인 불가', cls: 'warn' };
+  return { text: TERMS.undecided, cls: '' };
+}
+
 /**
- * 결론 아래 비용 두 줄: 1인 입장비(상태어 포함)와 입장 예산 비교.
- * 필요 패스는 제목 문장이, 방문 수·건물 이동은 비교표와 시간표가 이미 말하므로 여기서 되풀이하지 않는다.
+ * 비용·입장 조건: 표만으로 알 수 없는 조건을 짧은 문장으로. 추가금이 미확인이면 추천을 단정하지 않고
+ * 어떤 금액에서 예산 안에 드는지, 어디서 Premium이 더 싸지는지를 밝힌다.
  */
-function keyFigures(o: RouteOption, budget: number | null): HTMLElement {
-  const [o0, o1] = o.pass.options;
-  return h(
-    'dl',
-    { class: 'keyfigs' },
-    h(
-      'div',
-      null,
-      h('dt', null, '1인 입장비'),
-      h('dd', null, o0 ? [o.pass.options.length > 1 ? h('span', { class: 'cell-k' }, `${o0.label} `) : null, moneyNode(o0)] : '—', o1 ? h('span', { class: 'sub' }, `또는 ${o1.label} `, moneyNode(o1)) : null),
-    ),
-    h('div', null, h('dt', null, '입장 예산'), h('dd', null, budget === null || !o0 ? `${TERMS.undecided} · 비교 안 함` : `${usd(budget)} · ${budgetShort(o0)}`)),
-  );
-}
-
-/** 결론을 정한 이유 한 문장. 제목과 같은 말을 되풀이하지 않고, 제목의 짧은 이름이 무엇인지 밝힌다. */
-function reasonLine(rec: Recommendation, o: RouteOption | null): string | null {
-  // 충돌은 바로 아래 ‘모두 담지 못한 필수 목표’ 상자가 이유를 말한다
-  if (rec.status === 'conflict') return null;
-  if (rec.status === 'empty' || !o) return rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null;
-  if (o.pass.mode === 'standard-or-premium') {
-    const tracked = o.stops.map((s) => act(s.activityId)).filter((a) => a.facts.access.kind === 'track');
-    return tracked
-      .map((a) => {
-        const ac = a.facts.access as { trackId: string };
-        const track = ds.tracks.find((t) => t.id === ac.trackId)?.name ?? ac.trackId;
-        // shortActivityName은 발표에 항상 ‘… 발표’ 꼴이라 조사는 ‘는’
-        const title = a.facts.title.split(':')[0]!.trim();
-        return `${shortActivityName(a, ds)}(‘${title}’${a.facts.companyNote ? `, ${a.facts.companyNote}` : ''})는 ${track} 트랙 세션이라 Standard만으로는 들어갈 수 없습니다.`;
-      })
-      .join(' ');
-  }
-  if (o.pass.mode === 'held-covers') return null;
-  return rec.reasonPoints.find((p) => p.kind === 'access')?.text ?? null;
-}
-
-/** 판단이 바뀔 수 있는 조건: 접지 않고 첫 화면 가까이 둔다(추가금 미확인·좌석·초청·필수 포기) */
-function riskLines(rec: Recommendation, o: RouteOption | null): string[] {
+function termLines(rec: Recommendation, budget: number | null): string[] {
   const out: string[] = [];
-  if (!o) return out;
-  if (o.pass.options.some((p) => p.spend.unknown.length)) {
-    const prem = o.pass.options.find((p) => p.id === 'premium');
-    out.push(
-      `트랙 추가금 ${TERMS.unknown}: 공식 단가를 찾지 못해 총액과 예산 충족을 단정하지 않습니다.${
-        o.pass.breakEvenAddonUsd !== null && prem ? ` 추가금이 ${usd(o.pass.breakEvenAddonUsd)} 이상이면 Premium(${usd(prem.spend.known)})이 같거나 낮습니다.` : ''
-      }`,
-    );
+  const passNeeds = new Map<string, string[]>();
+  for (const o of rec.options) {
+    if (o.pass.mode !== 'standard-or-premium' && o.pass.mode !== 'premium-only') continue;
+    const seat = o.stops.some((s) => act(s.activityId).facts.seating === 'first-come');
+    const need = `${o.pass.options.map((p) => p.label).join(' 또는 ')} 패스 필요.${seat ? ' 좌석은 선착순이라 별도 확인.' : ''}`;
+    passNeeds.set(need, [...(passNeeds.get(need) ?? []), o.title]);
   }
-  const firstCome = o.stops.map((s) => act(s.activityId)).filter((a) => a.facts.seating === 'first-come');
-  // 선착순은 발표에만 있고 짧은 이름이 ‘… 발표’로 끝나 조사는 ‘는’
-  if (firstCome.length) out.push(`${firstCome.map((a) => shortActivityName(a, ds)).join(', ')}는 좌석 선착순입니다. 패스가 좌석을 보장하지 않습니다.`);
+  for (const [need, names] of passNeeds) out.push(`${names.join('·')}: ${need}`);
+  const withUnknown = rec.options.find((o) => o.pass.options.some((p) => p.spend.unknown.length));
+  if (withUnknown) {
+    const p = withUnknown.pass.options.find((x) => x.spend.unknown.length)!;
+    const prem = withUnknown.pass.options.find((x) => x.id === 'premium');
+    const parts: string[] = [];
+    if (budget !== null) {
+      const room = budget - p.spend.known;
+      parts.push(room >= 0 ? `${usd(room)} 이하면 입장 예산 ${usd(budget)} 안` : `확인된 금액만으로 입장 예산을 ${usd(-room)} 넘음`);
+    }
+    if (withUnknown.pass.breakEvenAddonUsd !== null && prem) parts.push(`${usd(withUnknown.pass.breakEvenAddonUsd)} 이상이면 Premium(${usd(prem.spend.known)}) 쪽이 같거나 저렴`);
+    out.push(`${p.spend.unknown.map((u) => u.label).join(', ')} ${TERMS.unknown}${parts.length ? `: ${parts.join(', ')}` : '. 공식 단가를 찾지 못했습니다.'}`);
+  }
+  if (rec.options.some((o) => o.pass.options.some((p) => p.conditional))) out.push(`대표단 ${TERMS.conditional} 금액: 초청 확보와 전용 경로 등록이 확인돼야 적용.`);
   const invites = rec.exclusions.filter((e) => e.codes.includes('invite-only'));
-  if (invites.length) out.push(`초청 전용 행사 ${invites.length}개는 어떤 패스로도 확정 일정에 넣지 않았습니다.`);
-  if (o.mustMissed.length) out.push(`이 안은 필수 목표 ${o.mustMissed.length}개를 포기합니다.`);
+  if (invites.length) out.push(`초청 전용 행사 ${invites.length}개는 일정에서 뺌(패스로 입장을 확정할 수 없음).`);
   return out;
 }
 
 function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', message?: string) {
   const flash = takeFlash();
-  const title = kind === 'invalid' ? '입력에 확인할 항목이 있습니다.' : kind === 'draft' ? '작성 중인 브리프가 있습니다.' : '아직 비교할 브리프가 없습니다.';
+  const title = kind === 'invalid' ? '입력에 확인할 항목이 있습니다.' : kind === 'draft' ? '입력 중인 방문 조건이 있습니다.' : '아직 비교할 일정이 없습니다.';
   const body =
     message ??
     (kind === 'invalid'
-      ? '조건을 수정하면 추천 루트를 다시 계산합니다.'
+      ? '조건을 고치면 다시 계산합니다.'
       : kind === 'draft'
-        ? '브리프를 마치고 부스 후보 화면을 거쳐 오면 결과가 나타납니다.'
-        : '회사 브리프를 작성하거나, 가상 모빌리티 팀 예시로 결과 화면을 먼저 볼 수 있습니다.');
+        ? '방문 조건 3단계를 마치고 부스 후보를 거쳐 오면 일정 비교가 나타납니다.'
+        : '방문 조건을 입력하거나 방문 계획 예시를 먼저 볼 수 있습니다.');
   const node = h(
     'section',
     { class: 'band-paper page' },
@@ -136,7 +117,7 @@ function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', messag
               ctx.navigate('/brief');
             },
           },
-          kind === 'none' ? '우리 회사 루트 설계' : kind === 'draft' ? '이어서 작성' : '조건 수정',
+          kind === 'none' ? '방문 계획 만들기' : kind === 'draft' ? '이어서 입력' : '조건 수정',
         ),
         h(
           'button',
@@ -148,12 +129,12 @@ function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', messag
               ctx.rerender({ focusMain: true });
             },
           },
-          '모빌리티 팀 예시 보기',
+          '방문 계획 예시 보기',
         ),
       ),
     ),
   );
-  return { title: `루트 비교 · ${productTitle()}`, node };
+  return { title: `일정 비교 · ${productTitle()}`, node };
 }
 
 export const routesView: View = (ctx) => {
@@ -179,60 +160,14 @@ export const routesView: View = (ctx) => {
   let selectedStop: number | null = option && ui.stopNumber !== null && option.stops.some((s) => s.number === ui.stopNumber) ? ui.stopNumber : null;
   const flash = takeFlash();
 
-  /* ---------- 첫 화면: 추천 → 조건 → 핵심 수치 → 이유 → 판단이 바뀔 조건 → 바로 가기 ---------- */
-  const mustNames = brief.targets
-    .filter((t) => t.kind === 'session' && t.priority === 'must')
-    .map((t) => ds.activities.find((a) => a.id === t.refId))
-    .filter(Boolean)
-    .map((a) => shortActivityName(a!, ds));
-  // 첫 화면용 짧은 조건(결론을 바꾸는 값만). 제품·상대 등 전체 조건은 아래 ‘이 판단의 조건’에 한 번만 둔다.
-  const conditionLine = [
+  /* ---------- 첫 화면: 선택을 가르는 사실 한 문장 → 안끼리 나란히 → 비용·입장 조건 ---------- */
+  const subLine = [
     `${DATE_SHORT[brief.date]} ${brief.availStart}–${brief.availEnd}`,
     brief.budgetUsd === null ? `입장 예산 ${TERMS.undecided}` : `입장 예산 ${usd(brief.budgetUsd)}`,
-    mustNames.length ? `필수 ${mustNames.join(', ')}` : '필수 발표 없음',
-    selection.picked.length ? `부스 ${selection.picked.map((id) => activityLabel(act(id), ds)).join(', ')}` : plan.discovery.status === 'insufficient' ? '부스 없음(검증된 후보 부족)' : '부스 없음',
+    '1인 기준',
   ].join(' · ');
-  const risks = riskLines(rec, primary);
-  const reason = reasonLine(rec, primary);
-
-  /** 다른 안이 추천안과 어떻게 다른지: 필수 달성·포기·입장비·건물 이동을 한 줄씩 */
-  const alts =
-    rec.options.length > 1
-      ? h(
-          'section',
-          { class: 'alts no-print', 'aria-labelledby': 'alts-h' },
-          h('h2', { id: 'alts-h', class: 'col-label' }, `다른 안 ${rec.options.length - 1}개와 차이`),
-          h(
-            'ul',
-            { class: 'alts-list' },
-            rec.options.slice(1).map((o) => {
-              const t = tradeoff(o, ds);
-              const cheapest = o.pass.options[0];
-              return h(
-                'li',
-                null,
-                h('strong', { class: 'alt-title' }, o.title),
-                h(
-                  'span',
-                  { class: 'alt-diff' },
-                  o.mustMissed.length ? h('span', { class: 'must-drop' }, t.gives) : o.mustTotal ? `필수 ${o.mustMet.length}/${o.mustTotal}` : '필수 지정 없음',
-                  ' · 입장비 ',
-                  cheapest ? moneyNode(cheapest) : '—',
-                  ` · 건물 이동 ${o.moves}회`,
-                ),
-              );
-            }),
-          ),
-          h('button', { type: 'button', class: 'btn btn-secondary alts-go', onclick: () => jumpTo('cmp-h') }, '비교표에서 나란히 보기'),
-        )
-      : null;
-  const jumps = h(
-    'nav',
-    { class: 'jumps no-print', 'aria-label': '이 화면 안에서 바로 가기' },
-    primary ? h('button', { type: 'button', class: 'btn-text', onclick: () => jumpTo('tl-h') }, '시간표·지도') : null,
-    primary ? h('button', { type: 'button', class: 'btn-text', onclick: () => jumpTo('cost-h') }, '비용 구성') : null,
-    h('button', { type: 'button', class: 'btn-text', onclick: () => openConditions() }, '조건 확인·수정'),
-  );
+  const statusText = rec.status === 'empty' ? (rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null) : null;
+  const terms = termLines(rec, brief.budgetUsd);
   const header = h(
     'header',
     { class: 'result-head' },
@@ -240,7 +175,7 @@ export const routesView: View = (ctx) => {
       ? h(
           'div',
           { class: 'notice no-print' },
-          h('p', null, `${EXAMPLE_LABEL}입니다.`),
+          h('p', null, '가상 기업 예시입니다.'),
           h(
             'button',
             {
@@ -256,57 +191,31 @@ export const routesView: View = (ctx) => {
         )
       : null,
     flash ? h('p', { class: 'notice', role: 'status' }, flash) : null,
-    h('p', { class: 'exhibit-label' }, rec.status === 'ok' ? `추천 · ${primary?.title ?? ''}` : '판단'),
     h('h1', { class: 'verdict' }, shortVerdict(rec, ds)),
-    reason ? h('p', { class: 'verdict-reason' }, reason) : null,
-    primary && rec.status === 'ok' ? keyFigures(primary, brief.budgetUsd) : null,
-    alts,
-    risks.length
-      ? h('section', { class: 'risks', 'aria-labelledby': 'risk-h' }, h('h2', { id: 'risk-h', class: 'col-label' }, '판단이 바뀔 수 있는 조건'), h('ul', null, risks.map((r) => h('li', null, r))))
-      : null,
-    // 입력 조건 요약은 판단·차이·위험 다음에 둔다(첫 화면은 결론과 그 차이가 먼저). 전체 목록은 ‘조건 확인·수정’에서 펼친다.
-    h(
-      'p',
-      { class: 'condition-line' },
-      '조건: ',
-      conditionLine,
-      ' ',
-      h(
-        'a',
-        {
-          class: 'no-print',
-          href: appHref('/booths'),
-          onclick: (e: Event) => {
-            e.preventDefault();
-            ctx.navigate('/booths');
-          },
-        },
-        '부스 다시 고르기',
-      ),
-    ),
+    h('p', { class: 'verdict-sub' }, subLine),
+    statusText ? h('p', { class: 'verdict-reason' }, statusText) : null,
     // 인쇄물은 펼침 조건 목록을 싣지 않으므로 누구의 무엇을 위한 판단인지 한 줄로 남긴다
     h(
       'p',
       { class: 'condition-line print-only' },
-      `작성 기준: ${PRODUCT_LABELS[brief.productCategory]}${brief.productName ? ` · ${brief.productName}` : ''} · 만날 상대 ${COUNTERPART_LABELS[brief.counterpart]} · 다음 단계 ${NEXT_STEP_LABELS[brief.nextStep]}`,
+      `작성 기준: ${PRODUCT_LABELS[brief.productCategory]}${brief.productName ? ` · ${brief.productName}` : ''} · 만날 상대 ${COUNTERPART_LABELS[brief.counterpart]} · 방문 목표 ${NEXT_STEP_LABELS[brief.nextStep]}`,
     ),
-    jumps,
   );
 
-  /* ---------- 충돌: 필수 목표를 담지 못한 이유 ---------- */
+  /* ---------- 충돌: 필수 일정을 모두 넣지 못한 이유 ---------- */
   const conflictBox =
     rec.conflicts.length > 0
       ? h(
           'section',
           { class: 'problem conflicts', 'aria-labelledby': 'conf-h' },
-          h('h2', { id: 'conf-h' }, rec.options.length ? '모두 담지 못한 필수 목표' : '충돌 원인과 완화할 조건'),
+          h('h2', { id: 'conf-h' }, rec.options.length ? '모두 넣지 못한 필수 일정' : '충돌 원인과 완화할 조건'),
           h('ul', null, rec.conflicts.map((c) => h('li', null, c.text, c.relax ? h('span', { class: 'block small' }, `완화 조건: ${c.relax}`) : null))),
         )
       : null;
 
-  /* ---------- 비교: 얻는 것·포기하는 것을 같은 축에 ---------- */
+  /* ---------- 비교: 안을 열로, 판단할 항목을 행으로(모바일에서도 나란히) ---------- */
   const detailHost = h('div', { class: 'detail-host' });
-  const compareRows: HTMLTableRowElement[] = [];
+  const compareCells: HTMLElement[] = [];
 
   const selectOption = (id: string, focus: boolean) => {
     const o = rec.options.find((x) => x.id === id);
@@ -320,93 +229,156 @@ export const routesView: View = (ctx) => {
   };
 
   function updateCompareSelection() {
-    for (const tr of compareRows) {
-      const on = tr.dataset.option === option?.id;
-      tr.classList.toggle('is-selected', on);
-      tr.querySelector<HTMLButtonElement>('button.view-btn')?.setAttribute('aria-pressed', String(on));
-      const v2 = tr.querySelector<HTMLElement>('.viewing');
-      if (v2) v2.classList.toggle('on', on);
+    for (const el of compareCells) {
+      const on = el.dataset.option === option?.id;
+      el.classList.toggle('is-viewing', on);
+      if (el.matches('button.view-btn')) el.setAttribute('aria-pressed', String(on));
+      el.querySelector('.viewing')?.classList.toggle('on', on);
     }
   }
 
+  // 필수 일정: 부스 먼저, 그다음 발표(각각 목표에 넣은 순서)
+  const mustIds = [...new Set(rec.options.flatMap((o) => [...o.mustMet, ...o.mustMissed]))].sort(
+    (x, y) =>
+      Number(act(x).type !== 'booth') - Number(act(y).type !== 'booth') ||
+      brief.targets.findIndex((t) => t.refId === x) - brief.targets.findIndex((t) => t.refId === y),
+  );
+  const hasExtras = rec.options.some((o) => o.stops.some((st) => !st.isMust));
+  const cell = (o: RouteOption, ...children: Child[]) => {
+    const td = h('td', { 'data-option': o.id }, ...children);
+    compareCells.push(td);
+    return td;
+  };
+  const rowOf = (label: Child, cells: HTMLElement[], cls = '') => h('tr', { class: cls }, h('th', { scope: 'row' }, label), cells);
   const compare =
     rec.options.length > 0
       ? h(
           'section',
-          { class: 'exhibit compare-section no-print', 'aria-labelledby': 'cmp-h' },
-          h('h2', { id: 'cmp-h', tabindex: '-1' }, rec.options.length > 1 ? `실질적으로 다른 안 ${rec.options.length}개` : '유효한 안 1개'),
+          { class: 'compare-section no-print', 'aria-labelledby': 'cmp-h' },
+          h('h2', { id: 'cmp-h', class: 'col-label', tabindex: '-1' }, rec.options.length > 1 ? '루트 비교' : '루트 요약'),
           h(
             'table',
-            { class: 'compare' },
-            h('caption', { class: 'sr-only' }, '안별 필수 달성, 포기 활동, 1인 입장비, 건물 이동'),
+            { class: `compare n${rec.options.length}` },
+            h('caption', { class: 'sr-only' }, '안별 필수 일정, 1인 입장비, 예산 충족, 건물 이동'),
+            h('colgroup', null, h('col', { class: 'col-label' }), rec.options.map(() => h('col', null))),
             h(
               'thead',
               null,
               h(
                 'tr',
                 null,
-                h('th', { scope: 'col' }, '안'),
-                h('th', { scope: 'col' }, '필수 달성'),
-                h('th', { scope: 'col' }, '포기 활동'),
-                h('th', { scope: 'col' }, '1인 입장비(미확인 포함)'),
-                h('th', { scope: 'col', class: 'num-col' }, '건물 이동'),
-                h('th', { scope: 'col' }, srOnly('보기')),
+                h('td', null),
+                rec.options.map((o) => {
+                  const th = h(
+                    'th',
+                    { scope: 'col', 'data-option': o.id },
+                    h('span', { class: 'opt-title' }, o.title),
+                    h('span', { class: 'viewing' }, h('span', { class: 'mk mk-dot', 'aria-hidden': 'true' }), '보는 중'),
+                  );
+                  compareCells.push(th);
+                  return th;
+                }),
               ),
             ),
             h(
               'tbody',
               null,
-              rec.options.map((o, i) => {
-                const t = tradeoff(o, ds);
-                const tr = h(
-                  'tr',
-                  { 'data-option': o.id },
-                  h(
-                    'th',
-                    { scope: 'row', 'data-label': '안' },
-                    h('span', { class: 'opt-title' }, o.title),
-                    h('span', { class: 'opt-flag' }, i === 0 && !o.isPartial ? '추천' : o.isPartial ? '부분 충족 대안' : '대안'),
-                    h('span', { class: 'viewing' }, h('span', { class: 'mk mk-dot', 'aria-hidden': 'true' }), '보는 중'),
+              rowOf(
+                '필수 일정',
+                rec.options.map((o) => cell(o, o.mustTotal === 0 ? '지정 없음' : h('span', { class: o.mustMissed.length ? 'must-drop' : '' }, h('span', { class: 'num' }, `${o.mustMet.length}/${o.mustTotal}`), ' 충족'))),
+              ),
+              mustIds.map((id) => {
+                const a = act(id);
+                return rowOf(
+                  shortActivityName(a, ds),
+                  rec.options.map((o) =>
+                    o.mustMet.includes(id)
+                      ? cell(o, h('span', { class: 'mark-ok' }, h('span', { class: 'mk mk-check', 'aria-hidden': 'true' }), a.type === 'booth' ? '방문' : '참석'))
+                      : cell(o, h('span', { class: 'must-drop' }, h('span', { class: 'mk mk-cross', 'aria-hidden': 'true' }), '포기')),
                   ),
-                  h('td', { 'data-label': '필수 달성' }, o.mustTotal === 0 ? '지정 없음' : h('span', null, h('span', { class: 'num' }, `${o.mustMet.length}/${o.mustTotal}`), ` ${t.gains}`)),
-                  h(
-                    'td',
-                    { 'data-label': '포기 활동' },
-                    o.skipped.length === 0
-                      ? '없음'
-                      : h(
-                          'ul',
-                          { class: 'cell-list' },
-                          o.skipped.slice(0, 2).map((sk) => h('li', { class: sk.isMust ? 'must-drop' : '' }, sk.label)),
-                          o.skipped.length > 2 ? h('li', { class: 'muted' }, `외 ${o.skipped.length - 2}개(상세에서 이유)`) : null,
-                        ),
-                  ),
-                  h('td', { 'data-label': '1인 입장비' }, h('ul', { class: 'cell-list' }, o.pass.options.map((p) => h('li', null, h('span', { class: 'cell-k' }, `${p.label} `), moneyNode(p))))),
-                  h('td', { 'data-label': '건물 이동', class: 'num-col' }, h('span', { class: 'num' }, `${o.moves}회`)),
-                  h(
-                    'td',
-                    { 'data-label': '보기' },
-                    h(
-                      'button',
-                      { type: 'button', class: 'btn btn-secondary view-btn', 'aria-pressed': 'false', onclick: () => selectOption(o.id, true) },
-                      h('span', { class: 'mk mk-dot', 'aria-hidden': 'true' }),
-                      '이 안 보기',
-                      h('span', { class: 'sr-only' }, ` — ${o.title}`),
-                    ),
-                  ),
+                  'must-row',
                 );
-                compareRows.push(tr);
-                return tr;
               }),
+              rowOf(
+                '1인 입장비',
+                rec.options.map((o) => {
+                  const [p0, p1] = o.pass.options;
+                  return cell(
+                    o,
+                    p0 ? moneyNode(p0) : '—',
+                    // 선택지가 둘이면 필요한 패스 조합은 아래 ‘비용·입장 조건’이 한 번 말한다
+                    p0 && !p1 ? h('span', { class: 'sub' }, p0.label) : null,
+                    p1 ? h('span', { class: 'sub' }, `또는 ${p1.label} `, moneyNode(p1)) : null,
+                  );
+                }),
+                'cost-row',
+              ),
+              rowOf(
+                '예산 충족',
+                rec.options.map((o) => {
+                  const b = budgetCell(o, brief.budgetUsd);
+                  return cell(o, h('span', { class: `budget ${b.cls}` }, b.text));
+                }),
+              ),
+              rowOf(
+                '건물 이동',
+                rec.options.map((o) => cell(o, h('span', { class: 'num' }, `${o.moves}회`))),
+              ),
+              // 판단을 가르는 행(필수·비용·예산·이동)을 먼저, 덧붙는 추천 일정은 뒤에
+              hasExtras
+                ? rowOf(
+                    '추천 일정',
+                    rec.options.map((o) => {
+                      const extra = o.stops.filter((st) => !st.isMust).map((st) => shortActivityName(act(st.activityId), ds));
+                      return cell(o, extra.length ? h('ul', { class: 'cell-list' }, extra.map((x) => h('li', null, x))) : '없음');
+                    }),
+                  )
+                : null,
+              h(
+                'tr',
+                { class: 'view-row' },
+                h('th', { scope: 'row' }, srOnly('일정')),
+                rec.options.map((o) => {
+                  const btn = h(
+                    'button',
+                    { type: 'button', class: 'btn btn-secondary view-btn', 'data-option': o.id, 'aria-pressed': 'false', onclick: () => selectOption(o.id, true) },
+                    h('span', { class: 'mk mk-dot', 'aria-hidden': 'true' }),
+                    '일정 보기',
+                    h('span', { class: 'sr-only' }, ` — ${o.title}`),
+                  );
+                  compareCells.push(btn);
+                  return cell(o, btn);
+                }),
+              ),
             ),
           ),
-          h(
-            'p',
-            { class: 'exhibit-note' },
-            `주: 목적 우선·비용 절감·이동 최소 관점에서 실제 차이가 있는 안만 남겼습니다(순서만 바꾼 안 제외). ${TERMS.unknown}: 공식 단가를 찾지 못한 추가금. 건물 이동: 다른 홀·장소로 옮기는 횟수.`,
-          ),
+          h('p', { class: 'exhibit-note' }, `주: ${TERMS.unknown}은 공식 단가를 찾지 못한 추가금, 건물 이동은 다른 홀·장소로 옮기는 횟수입니다. 같은 일정을 순서만 바꾼 안은 뺐습니다.`),
         )
       : null;
+
+  const termsBox = terms.length
+    ? h('section', { class: 'terms no-print', 'aria-labelledby': 'terms-h' }, h('h2', { id: 'terms-h', class: 'col-label' }, '비용·입장 조건'), h('ul', null, terms.map((t) => h('li', null, t))))
+    : null;
+
+  const actions = h(
+    'nav',
+    { class: 'jumps no-print', 'aria-label': '이 화면에서 할 일' },
+    h('button', { type: 'button', class: 'btn-text', onclick: () => openConditions() }, '조건 확인·수정'),
+    h(
+      'a',
+      {
+        class: 'btn-text',
+        href: appHref('/booths'),
+        onclick: (e: Event) => {
+          e.preventDefault();
+          ctx.navigate('/booths');
+        },
+      },
+      '부스 다시 고르기',
+    ),
+    primary ? h('button', { type: 'button', class: 'btn-text', onclick: () => jumpTo('tl-h') }, '시간표·지도') : null,
+    primary ? h('button', { type: 'button', class: 'btn-text', onclick: () => jumpTo('cost-h') }, '비용 구성') : null,
+  );
 
   /* ---------- 이 판단의 조건(항목·현재 값·그 항목 수정) ---------- */
   // 결론을 바꾸는 조건은 맨 위 ‘조건:’ 줄에 늘 보인다. 전체 입력(11항목)과 항목별 수정은 요청할 때 펼친다.
@@ -414,8 +386,8 @@ export const routesView: View = (ctx) => {
     'details',
     // 루트가 없으면 고칠 조건이 이 화면의 주 행동이라 처음부터 펼친다
     { class: 'exhibit conditions', id: 'conditions', open: rec.options.length === 0 },
-    h('summary', { id: 'cond-h' }, '이 판단의 조건 전체 · 항목별 수정'),
-    h('p', { class: 'takeaway' }, '값을 바꾸면 추천을 다시 계산합니다. ‘수정’은 그 질문으로 바로 이동합니다.'),
+    h('summary', { id: 'cond-h' }, '입력한 조건 전체 · 항목별 수정'),
+    
     answersList(answerItems(briefToDraft(brief), { picked: selection.picked }), ctx),
     selection.dropped.length ? h('p', { class: 'small' }, selection.dropped.map((d) => `${d.name}: ${d.reason}`).join(' ')) : null,
   ) as HTMLDetailsElement;
@@ -587,8 +559,6 @@ export const routesView: View = (ctx) => {
       return;
     }
     const o = option;
-    const isRec = o.id === primary?.id;
-    detailHost.closest('.results')?.classList.toggle('viewing-alt', !isRec);
     const memo = buildMemo(brief, rec, o, ds);
     const fallbackArea = h('textarea', { class: 'memo-text', rows: 12, readonly: true, 'aria-label': '미팅 준비 메모' }) as HTMLTextAreaElement;
     fallbackArea.value = memo;
@@ -627,7 +597,7 @@ export const routesView: View = (ctx) => {
     for (const p of o.pass.options) for (const n of p.notes) if (!notes.includes(n) && !(addonNoted && /추가금 미확인\.?$/.test(n))) notes.push(n);
     if (o.lunchWarning) notes.unshift(o.lunchWarning);
     const back = () => {
-      const btn = compareRows.find((r) => r.dataset.option === o.id)?.querySelector<HTMLElement>('button.view-btn');
+      const btn = compareCells.find((el) => el.matches('button.view-btn') && el.dataset.option === o.id);
       if (btn) {
         btn.focus({ preventScroll: true });
         btn.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
@@ -641,17 +611,8 @@ export const routesView: View = (ctx) => {
         h(
           'header',
           null,
-          h('p', { class: 'exhibit-label' }, isRec ? '보고 있는 안 · 추천안' : `보고 있는 안 · ${o.isPartial ? '부분 충족 대안' : '대안'}`),
-          h('h2', { id: 'detail-h', tabindex: '-1' }, o.title),
-          !isRec
-            ? h(
-                'p',
-                { class: 'viewing-note' },
-                '추천안이 아닌 안입니다. 맨 위 결론은 추천안 기준입니다. ',
-                h('button', { type: 'button', class: 'btn-text no-print', onclick: () => primary && selectOption(primary.id, true) }, '추천안 보기'),
-              )
-            : null,
-          h('p', { class: 'judgment' }, o.judgment),
+          h('p', { class: 'exhibit-label' }, '보고 있는 안'),
+          h('h2', { id: 'detail-h', tabindex: '-1' }, `${o.title} 일정과 비용`),
           h(
             'nav',
             { class: 'jumps no-print', 'aria-label': '이 안에서 바로 가기' },
@@ -671,8 +632,10 @@ export const routesView: View = (ctx) => {
             'p',
             { class: 'exhibit-note' },
             `${TERMS.unknown}: 공식 단가를 찾지 못함 · ${TERMS.unestimated}: 입력하지 않음($0 아님) · ${TERMS.conditional}: 대표단 경로 가정 · ${TERMS.confirmed}: 공개 정가. 입장비만 예산과 비교하며 항공·숙박·서비스 수수료는 넣지 않습니다.`,
-            // 추천안의 손익분기는 맨 위 ‘판단이 바뀔 수 있는 조건’에 이미 있다. 다른 안을 볼 때만 여기서 밝힌다.
-            !isRec && o.pass.breakEvenAddonUsd !== null && prem ? ` 트랙 추가금 합계가 ${usd(o.pass.breakEvenAddonUsd)} 이상이면 Premium(${usd(prem.spend.known)}) 쪽 입장비가 같거나 낮습니다.` : '',
+            // 손익분기는 화면에서는 위 ‘비용·입장 조건’이 말한다. 그 상자는 인쇄하지 않으므로 인쇄물에만 싣는다.
+            o.pass.breakEvenAddonUsd !== null && prem
+              ? h('span', { class: 'print-only-inline' }, ` 트랙 추가금 합계가 ${usd(o.pass.breakEvenAddonUsd)} 이상이면 Premium(${usd(prem.spend.known)}) 쪽 입장비가 같거나 낮습니다.`)
+              : null,
             o.pass.tier ? ` 가격 기준: ${o.pass.tier.label}.` : '',
           ),
         ),
@@ -706,7 +669,7 @@ export const routesView: View = (ctx) => {
           h(
             'section',
             { 'aria-labelledby': 'skip-h' },
-            h('h3', { id: 'skip-h', class: 'col-label' }, '이 안에서 포기하는 활동'),
+            h('h3', { id: 'skip-h', class: 'col-label' }, '제외 일정'),
             o.skipped.length === 0
               ? h('p', { class: 'small' }, '없음')
               : h('ul', { class: 'plain-list' }, o.skipped.map((sk) => h('li', null, h('span', { class: sk.isMust ? 'must-drop' : '' }, sk.label), h('span', { class: 'block small muted' }, sk.reason)))),
@@ -721,7 +684,7 @@ export const routesView: View = (ctx) => {
         h(
           'section',
           { class: 'exhibit unverified', 'aria-labelledby': 'unv-h' },
-          h('h3', { id: 'unv-h', class: 'col-label', tabindex: '-1' }, '주석 — 확인되지 않은 항목'),
+          h('h3', { id: 'unv-h', class: 'col-label', tabindex: '-1' }, '확인되지 않은 항목'),
           h('ol', { class: 'notes-list' }, notes.map((u) => h('li', null, u))),
           routeSources(o, brief),
         ),
@@ -743,7 +706,7 @@ export const routesView: View = (ctx) => {
       h(
         'section',
         { 'aria-labelledby': 'ex-h' },
-        h('h2', { id: 'ex-h', class: 'col-label' }, '일정에서 제외한 활동'),
+        h('h2', { id: 'ex-h', class: 'col-label' }, '넣지 못한 일정과 이유'),
         exclusions.length === 0
           ? h('p', { class: 'small' }, '자격·시간 때문에 제외한 활동이 없습니다.')
           : h(
@@ -791,17 +754,17 @@ export const routesView: View = (ctx) => {
   const node = h(
     'section',
     { class: 'band-paper page results', 'data-status': rec.status },
-    h('div', { class: 'wrap' }, header, conflictBox, compare, detailHost, rec.options.length === 0 ? noRouteHelp() : null, conditions, lower),
+    h('div', { class: 'wrap' }, header, conflictBox, compare, termsBox, actions, detailHost, rec.options.length === 0 ? noRouteHelp() : null, conditions, lower),
   );
 
   updateCompareSelection();
   renderDetail();
-  return { title: `루트 비교 · ${productTitle()}`, node };
+  return { title: `일정 비교 · ${productTitle()}`, node };
 };
 
 function noRouteHelp(): Child {
   // 이유 문장은 제목 아래(verdict-reason)에 이미 있으므로 여기서는 고칠 곳만 안내한다
-  return h('section', { class: 'no-route' }, h('h2', null, '추천할 루트가 없습니다'), h('p', { class: 'small' }, '아래 ‘이 판단의 조건’에서 해당 항목을 바로 고칠 수 있습니다.'));
+  return h('section', { class: 'no-route' }, h('h2', null, '만들 수 있는 루트가 없습니다'), h('p', { class: 'small' }, '아래 ‘입력한 조건 전체’에서 해당 항목을 바로 고칠 수 있습니다.'));
 }
 
 /** 인쇄·화면 공통: 보고 있는 안에 실제로 쓰인 출처와 확인일만 모은다. */

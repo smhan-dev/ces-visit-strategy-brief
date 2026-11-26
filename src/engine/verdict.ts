@@ -11,8 +11,8 @@ export function shortActivityName(a: Activity, ds: Dataset): string {
 }
 
 /**
- * 결과 첫 줄에 쓰는 한 문장 판단. 무엇이 결론을 정했는지를 앞에 둔다.
- * 예: ‘W218 발표를 유지하면 Connect2Car 트랙 추가 또는 Premium이 필요합니다.’
+ * 결과 첫 줄에 쓰는 한 문장. 선택을 가르는 사실을 앞에 둔다.
+ * 예: ‘W218 발표는 Standard 패스로 입장할 수 없습니다.’
  * 결론을 낼 수 없는 상태(충돌·빈 결과)는 엔진의 원문을 그대로 쓴다.
  */
 export function shortVerdict(rec: Recommendation, ds: Dataset): string {
@@ -24,7 +24,8 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
       .map((s) => actOf(ds, s.activityId))
       .filter((a): a is Activity => !!a && a.facts.access.kind === 'track')
       .map((a) => shortActivityName(a, ds).replace(/ 발표$/, ''));
-    return `${names.join('·')} 발표를 유지하면 ${p.trackNames.join(' + ')} 트랙 추가 또는 Premium이 필요합니다.`;
+    // 결론을 단정하지 않고, 선택을 가르는 사실을 말한다(추가금이 미확인이라 어느 안이 싸다고 단정할 수 없다).
+    return `${names.join('·')} 발표는 Standard 패스로 입장할 수 없습니다.`;
   }
   if (p.mode === 'premium-only') return `서로 다른 유료 트랙 ${p.trackIds.length}개가 필요해 Premium이 맞습니다.`;
   if (p.mode === 'held-covers') {
@@ -34,16 +35,54 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
   const std = p.options[0];
   if (std?.conditional) return 'Standard 패스로 갈 수 있습니다. 대표단 전용 경로를 쓰면 조건부 무료입니다.';
   const price = std ? usd(std.spend.known) : '';
-  return o.mustTotal > 0 ? `Standard 패스(${price})로 필수 목표를 모두 담을 수 있습니다.` : `Standard 패스(${price})로 이 루트를 다닐 수 있습니다.`;
+  return o.mustTotal > 0 ? `Standard 패스(${price})로 필수 일정을 모두 넣을 수 있습니다.` : `Standard 패스(${price})로 이 루트를 다닐 수 있습니다.`;
 }
 
-/** 비교표 첫 열: 이 안이 얻는 것과 포기하는 것(같은 축) */
-export function tradeoff(o: RouteOption, ds: Dataset): { gains: string; gives: string } {
+/** 비교용 비용 순위: 가장 싼 패스 선택지의 확인된 금액. 미확인 추가금이 붙으면 같은 금액보다 뒤로 본다. */
+function costRank(o: RouteOption): number {
+  return Math.min(...o.pass.options.filter((p) => !p.unavailable).map((p) => p.spend.known + (p.spend.unknown.length ? 0.5 : 0)));
+}
+
+/**
+ * 비교안 이름. 최적화 관점(목적 우선·이동 최소)이 아니라 안끼리 실제로 다른 점으로 부른다.
+ * - 다른 안이 필수 일정을 빼면, 그것을 지키는 안은 ‘발표 유지’(빠지는 것이 발표일 때)·‘부스 유지’·‘필수 일정 유지’
+ * - 필수 일정을 빼고 더 싼 안은 ‘비용 절감’, 더 적게 옮기는 안은 ‘이동 최소’, 그 밖에는 ‘W218 발표 제외’처럼 뺀 것으로
+ * - 이동 횟수가 같으면 ‘이동 최소’라고 부르지 않는다
+ */
+export function optionTitles(rec: Recommendation, ds: Dataset): Map<string, string> {
+  const out = new Map<string, string>();
+  const opts = rec.options;
+  const first = opts[0];
+  if (!first) return out;
   const name = (id: string) => {
     const a = actOf(ds, id);
     return a ? shortActivityName(a, ds) : id;
   };
-  const gains = o.mustMet.length ? o.mustMet.map(name).join(', ') : o.mustTotal === 0 ? '지정한 필수 목표 없음' : '필수 목표 없음';
-  const gives = o.mustMissed.length ? `필수 ${o.mustMissed.map(name).join(', ')} 포기` : '필수 목표 포기 없음';
-  return { gains, gives };
+  const dropped = [...new Set(opts.flatMap((o) => o.mustMissed))].map((id) => actOf(ds, id)).filter((a): a is Activity => !!a);
+  const keepName =
+    dropped.length === 0 ? null : dropped.every((a) => a.type !== 'booth') ? '발표 유지' : dropped.every((a) => a.type === 'booth') ? '부스 유지' : '필수 일정 유지';
+  const fulls = opts.filter((o) => o.mustMissed.length === 0);
+  const bestFullCost = fulls.length ? Math.min(...fulls.map(costRank)) : Infinity;
+  opts.forEach((o, i) => {
+    let t: string;
+    if (o.mustMissed.length === 0) {
+      if (i === 0) t = keepName ?? (o.mustTotal > 0 ? '필수 일정 유지' : '추천 일정');
+      else if (o.moves < first.moves) t = '이동 최소';
+      else if (costRank(o) < costRank(first)) t = '비용 절감';
+      else if (o.stops.length < first.stops.length) t = '일정 간소';
+      else t = `대안 ${i}`;
+    } else if (costRank(o) < bestFullCost && fulls.length) t = '비용 절감';
+    else if (o.moves < first.moves && i > 0) t = '이동 최소';
+    else t = `${o.mustMissed.map(name).join('·')} 제외`;
+    let unique = t;
+    for (let n = 2; [...out.values()].includes(unique); n++) unique = `${t} ${n}`;
+    out.set(o.id, unique);
+  });
+  return out;
+}
+
+/** 이름을 바꾼 비교안(메모·화면·인쇄가 같은 이름을 쓰도록 계산 경로 한 곳에서 붙인다) */
+export function withOptionTitles(rec: Recommendation, ds: Dataset): Recommendation {
+  const titles = optionTitles(rec, ds);
+  return { ...rec, options: rec.options.map((o) => ({ ...o, title: titles.get(o.id) ?? o.title })) };
 }

@@ -14,6 +14,8 @@ import { answerItems, answersList, clearControl, TERMS, takeFlash } from './shar
 
 const ds = SAMPLE_DATASET;
 const STEP_TITLES = ['방문 목적', '일정·예산', '발표·미팅'] as const;
+/** 단계 제목 아래 한 줄: 서비스 설명이 아니라 사용자에게 묻는 말 */
+const STEP_QUESTIONS = ['어떤 기업을 만나고 싶으신가요?', '언제, 어느 예산으로 가시나요?', '꼭 들을 발표나 만날 담당팀이 있나요?'] as const;
 
 function errorSlot(field: FieldId): HTMLElement {
   return h('p', { class: 'field-error', id: `err-${field}`, 'data-error-for': field, hidden: true });
@@ -127,7 +129,6 @@ export const briefView: View = (ctx) => {
         (Object.keys(PRODUCT_LABELS) as ProductCategoryId[]).map((k) => [k, PRODUCT_LABELS[k]]),
         draft.productCategory,
         (v) => set('productCategory', v as ProductCategoryId),
-        '이 분류와 전시 제품이 연결된 부스만 후보가 됩니다.',
       ),
       radioGroup(
         'counterpart',
@@ -135,15 +136,13 @@ export const briefView: View = (ctx) => {
         (Object.keys(COUNTERPART_LABELS) as CounterpartId[]).map((k) => [k, COUNTERPART_LABELS[k]]),
         draft.counterpart,
         (v) => set('counterpart', v as CounterpartId),
-        '이 역할을 공식 자료로 확인한 전시사만 후보가 됩니다.',
       ),
       radioGroup(
         'nextStep',
-        '현장에서 얻고 싶은 다음 단계',
+        '방문 목표',
         (Object.keys(NEXT_STEP_LABELS) as NextStepId[]).map((k) => [k, NEXT_STEP_LABELS[k]]),
         draft.nextStep,
         (v) => set('nextStep', v as NextStepId),
-        '후보 순서와 현장에서 물을 질문이 달라집니다.',
       ),
       radioGroup(
         'role',
@@ -151,7 +150,6 @@ export const briefView: View = (ctx) => {
         (Object.keys(ROLE_LABELS) as (keyof typeof ROLE_LABELS)[]).map((k) => [k, ROLE_LABELS[k]]),
         draft.role,
         (v) => set('role', v as BriefDraft['role']),
-        '발표 추천 이유와 질문 문구를 역할에 맞춥니다.',
       ),
       radioGroup(
         'outcome',
@@ -159,13 +157,11 @@ export const briefView: View = (ctx) => {
         (Object.keys(OUTCOME_LABELS) as (keyof typeof OUTCOME_LABELS)[]).map((k) => [k, OUTCOME_LABELS[k]]),
         draft.outcome,
         (v) => set('outcome', v as BriefDraft['outcome']),
-        '담당자 접점(부스)과 시장 흐름(발표) 중 무엇을 앞에 둘지 정합니다.',
       ),
       h(
         'fieldset',
-        { class: 'field choice', id: 'f-interests', 'aria-describedby': 'why-interests' },
+        { class: 'field choice', id: 'f-interests' },
         h('legend', null, '관심 기술 (여러 개 고를 수 있음)'),
-        h('p', { class: 'why', id: 'why-interests' }, '고른 주제와 겹치는 발표를 루트 후보로 올립니다.'),
         h(
           'div',
           { class: 'choice-row' },
@@ -206,8 +202,8 @@ export const briefView: View = (ctx) => {
       h(
         'details',
         { class: 'optional', open: optionalFilled, id: 'optional-1' },
-        h('summary', null, '표시용 정보 (선택) — 회사·제품 이름, 업종, 관심 기업'),
-        h('p', { class: 'hint' }, '추천 판단에는 쓰지 않고 결과 제목과 메모에 씁니다. 관심 기업명만 ‘표본에 있는지’ 확인에 씁니다. 실제 고객 정보·기밀은 넣지 마세요.'),
+        h('summary', null, '회사·제품 이름, 업종, 관심 기업 (선택 사항)'),
+        h('p', { class: 'hint' }, '추천 계산에는 쓰지 않고 메모와 화면 표시에만 씁니다. 기밀 정보는 넣지 마세요.'),
         textField('companyName', '우리 회사명 또는 별칭', draft.companyName, (v) => set('companyName', v), { maxlength: 60, autocomplete: 'organization' }),
         textField('productName', '제품명 또는 한 줄 설명', draft.productName, (v) => set('productName', v), { maxlength: 80, autocomplete: 'off' }, '예: 차량용 센서 모듈'),
         h(
@@ -235,7 +231,7 @@ export const briefView: View = (ctx) => {
           draft.interestCompaniesText,
           (v) => set('interestCompaniesText', v),
           { maxlength: 300, autocomplete: 'off' },
-          '이름이 같아도 상대 유형 근거를 대신하지 않습니다. 표본에 없으면 ‘확인 필요’로 남깁니다.',
+          '검토 범위에 없는 회사는 ‘확인 필요’로 표시합니다.',
         ),
       ),
     ];
@@ -250,7 +246,7 @@ export const briefView: View = (ctx) => {
       .map((t) => ds.activities.find((a) => a.id === t.refId))
       .filter((a) => a && a.facts.timing.kind === 'fixed' && draft.date && a.facts.timing.date !== draft.date);
     otherDayNote.textContent = off.length
-      ? `이미 고른 발표 ${off.length}개(${off.map((a) => `${shortActivityName(a!, ds)} ${DATE_SHORT[(a!.facts.timing as { date: string }).date]}`).join(', ')})는 이 방문일과 다른 날입니다. 지우지 않고 3단계와 결과에서 충돌로 표시합니다.`
+      ? `고른 발표 ${off.map((a) => `${shortActivityName(a!, ds)}(${DATE_SHORT[(a!.facts.timing as { date: string }).date]})`).join(', ')}는 다른 날입니다. 지우지 않고 충돌로 표시합니다.`
       : '';
     otherDayNote.hidden = off.length === 0;
   };
@@ -279,14 +275,14 @@ export const briefView: View = (ctx) => {
           set('date', v as BriefDraft['date']);
           updateDateNote();
         },
-        '발표 후보가 이 날짜로 정해집니다.',
+        undefined,
         otherDayNote,
       ),
       h(
         'fieldset',
         { class: 'field', id: 'f-avail', 'aria-describedby': 'why-avail' },
         h('legend', null, '현지 가용 시간 (PST)'),
-        h('p', { class: 'why', id: 'why-avail' }, `이 시간 밖의 발표는 빼고, 부스는 ${PLAN_CONFIG.boothWindow.start}–${PLAN_CONFIG.boothWindow.end} 안에서 ${PLAN_CONFIG.boothVisitMin}분씩 제안합니다(공식 운영시간 아님).`),
+        h('p', { class: 'why', id: 'why-avail' }, `부스 방문은 ${PLAN_CONFIG.boothWindow.start}–${PLAN_CONFIG.boothWindow.end} 사이 ${PLAN_CONFIG.boothVisitMin}분씩 제안합니다(공식 운영시간 아님).`),
         h(
           'div',
           { class: 'inline-fields' },
@@ -310,7 +306,7 @@ export const briefView: View = (ctx) => {
         'div',
         { class: 'field' },
         h('label', { for: 'f-budget' }, '1인 입장 예산 (USD)'),
-        h('p', { class: 'why', id: 'why-budget' }, '입장비만 비교합니다. 확인되지 않은 트랙 추가금이 있으면 예산 안이라고 단정하지 않습니다.'),
+        h('p', { class: 'why', id: 'why-budget' }, '입장비만 비교합니다. 항공·숙박은 넣지 않습니다.'),
         errorSlot('budget'),
         h(
           'div',
@@ -343,7 +339,7 @@ export const briefView: View = (ctx) => {
         ],
         draft.heldPass,
         (v) => set('heldPass', v as BriefDraft['heldPass']),
-        '이미 산 패스는 다시 청구하지 않고 지금부터의 추가 지출만 계산합니다.',
+        '이미 산 패스는 비용에 다시 넣지 않습니다.',
       ),
       radioGroup(
         'delegation',
@@ -355,7 +351,7 @@ export const briefView: View = (ctx) => {
         ],
         draft.delegation,
         (v) => set('delegation', v as BriefDraft['delegation']),
-        '확보하고 전용 경로로 등록할 때만 조건부 할인을 반영합니다. 검토 중이면 반영하지 않습니다.',
+        '‘확보’일 때만 조건부 할인을 반영합니다.',
       ),
       textField(
         'registrationDate',
@@ -363,13 +359,13 @@ export const briefView: View = (ctx) => {
         draft.registrationDate,
         (v) => set('registrationDate', v),
         { type: 'date', min: DATA_VERIFIED_AT, max: '2027-01-07' },
-        `패스 정가 구간(2026-11-30까지 / 12-01부터)을 정합니다. 기본값 ${DEFAULT_REGISTRATION_DATE}.`,
+        `가격 구간은 2026-11-30까지와 12-01부터로 나뉩니다. 기본값 ${DEFAULT_REGISTRATION_DATE}.`,
       ),
       h(
         'details',
         { class: 'optional', open: draft.transportText !== '' || draft.mealsText !== '' },
-        h('summary', null, '현지 교통비·식비 직접 추산 (선택)'),
-        h('p', { class: 'hint' }, `입력한 값만 더합니다. 비워 두면 $0이 아니라 ‘${TERMS.unestimated}’으로 표시합니다.`),
+        h('summary', null, '현지 교통비·식비 (선택 사항)'),
+        h('p', { class: 'hint' }, `비워 두면 ‘${TERMS.unestimated}’으로 표시합니다($0 아님).`),
         h(
           'div',
           { class: 'inline-fields' },
@@ -452,7 +448,7 @@ export const briefView: View = (ctx) => {
       'other-day-panel',
       `다른 날 발표도 보기 (${groups.otherDate.length}개)`,
       [
-        h('p', { class: 'hint' }, '방문일과 다른 날 일정입니다. 필수로 고르면 결과에서 충돌로 표시합니다.'),
+        h('p', { class: 'hint' }, '방문일과 다른 날입니다. 필수로 고르면 충돌로 표시합니다.'),
         groups.otherDate.map(sessionRow),
       ],
       groups.otherDate.some((c) => c.priority),
@@ -462,7 +458,7 @@ export const briefView: View = (ctx) => {
       '발표 목록에서 추가',
       [
         h('h3', { id: 'sessions-panel-h', tabindex: '-1' }, `${dateLabel} 발표`),
-        h('p', { class: 'hint' }, `‘${TERMS.must}’는 반드시 넣고, 넣을 수 없으면 이유를 보여줍니다. ‘${TERMS.nice}’은 시간과 비용이 맞을 때만 넣습니다. 시각은 현지 PST 공식 일정입니다.`),
+        h('p', { class: 'hint' }, `${TERMS.must}: 반드시 넣음 · ${TERMS.nice}: 시간과 비용이 맞으면 넣음 · 시각은 현지 PST`),
         groups.onDate.length ? groups.onDate.map(sessionRow) : h('p', null, '방문일을 먼저 고르면 그날 발표를 보여줍니다.'),
         otherDay.btn,
         otherDay.region,
@@ -497,7 +493,7 @@ export const briefView: View = (ctx) => {
       '담당팀 미팅 희망 추가',
       [
         h('h3', { id: 'meetings-panel-h', tabindex: '-1' }, '담당팀 미팅 희망'),
-        h('p', { class: 'hint' }, '미팅은 일정에 넣지 않습니다. 공식 경로로 요청할 준비 메모를 만듭니다.'),
+        h('p', { class: 'hint' }, '미팅은 일정에 넣지 않고 요청 준비 메모에만 넣습니다.'),
         ds.companies.map((c) =>
           h(
             'div',
@@ -507,7 +503,7 @@ export const briefView: View = (ctx) => {
           ),
         ),
         h('h3', { id: 'unlisted-h' }, '목록에 없는 발표·미팅 상대'),
-        h('p', { class: 'hint', id: 'hint-unlisted' }, '표본에 없는 회사는 결과에 ‘확인 필요’로 남깁니다. CES에 참가하지 않는다는 뜻이 아닙니다.'),
+        h('p', { class: 'hint', id: 'hint-unlisted' }, '검토 범위에 없는 회사는 ‘확인 필요’로 표시합니다.'),
         h(
           'div',
           { class: 'unlisted-form' },
@@ -566,9 +562,9 @@ export const briefView: View = (ctx) => {
       }
       chosen.replaceChildren(
         h('h3', { class: 'col-label' }, '고른 발표·미팅'),
-        items.length ? h('ul', { class: 'chosen-list' }, items) : h('p', { class: 'small' }, '아직 없습니다. 정해 둔 것이 없으면 그대로 다음으로 가세요. 관심 기술로 발표를 추천합니다.'),
+        items.length ? h('ul', { class: 'chosen-list' }, items) : h('p', { class: 'small' }, '선택 사항입니다.'),
       );
-      submitBtn.textContent = items.length ? '부스 후보 보기' : '정해 둔 발표·미팅 없이 부스 후보 보기';
+      submitBtn.textContent = '부스 후보 보기';
       // 패널 안 행의 충돌·다른 날 표시만 갱신(다시 그리지 않아 초점 유지)
       for (const c of [...g.onDate, ...g.otherDate]) {
         const el = stepHost.querySelector<HTMLElement>(`[data-flag-for="${c.activity.id}"]`);
@@ -579,7 +575,6 @@ export const briefView: View = (ctx) => {
     renderChosen();
 
     return [
-      h('p', { class: 'step-note' }, '반드시 들을 발표나 만나고 싶은 담당팀이 있을 때만 고릅니다. 부스는 다음 화면에서 공식 근거가 있는 후보 중에 담습니다.'),
       chosen,
       h('div', { class: 'panel-toggles' }, sessions.btn, meetings.btn),
       sessions.region,
@@ -688,7 +683,9 @@ export const briefView: View = (ctx) => {
     onDraftChange = null;
     renderStepper();
     const body = step === 1 ? step1() : step === 2 ? step2() : step3();
-    const heading = h('h2', { class: 'step-title', tabindex: '-1' }, `${step}. ${STEP_TITLES[step - 1]}`);
+    // 단계 제목이 이 화면의 h1이다(번호는 위 단계 표시가 보여 준다)
+    const heading = h('h1', { class: 'step-title', tabindex: '-1', 'data-step': String(step) }, h('span', { class: 'sr-only' }, `3단계 중 ${step}단계: `), STEP_TITLES[step - 1]);
+    const question = h('p', { class: 'step-q' }, STEP_QUESTIONS[step - 1]);
     const nextLabel = step === 1 ? '다음: 일정·예산' : '다음: 발표·미팅';
     const nav = h(
       'div',
@@ -717,7 +714,7 @@ export const briefView: View = (ctx) => {
         ? h(
             'section',
             { class: 'answers-box', 'aria-labelledby': 'answers-h' },
-            h('h3', { id: 'answers-h', class: 'col-label' }, '지금까지 고른 것'),
+            h('h2', { id: 'answers-h', class: 'col-label' }, '입력한 조건'),
             answersList(answerItems(draft, { include: step === 2 ? [1] : [1, 2] }), ctx, (it) => {
               if (typeof it.step === 'number') {
                 goTo(it.step, false);
@@ -728,7 +725,8 @@ export const briefView: View = (ctx) => {
             }),
           )
         : null;
-    stepHost.replaceChildren(heading, h('div', { class: 'step-body' }, body), nav, answers ?? '');
+    stepHost.replaceChildren(heading, question, h('div', { class: 'step-body' }, body), nav, answers ?? '');
+    document.title = `${STEP_TITLES[step - 1]} · 방문 조건 · ${productTitle()}`;
     renderErrors(false);
     if (focus) heading.focus();
   }
@@ -757,13 +755,11 @@ export const briefView: View = (ctx) => {
     h(
       'div',
       { class: 'wrap narrow' },
-      h('h1', { class: 'page-title' }, '회사 브리프'),
-      h('p', { class: 'lead-sm' }, '방문 목적, 일정과 예산, 꼭 들을 발표를 차례로 정하면 맞는 부스 후보와 루트를 계산합니다. 입력은 이 탭에만 저장됩니다.'),
       slot === 'example'
         ? h(
             'div',
             { class: 'notice' },
-            h('p', null, '가상 기업 ‘한빛모빌리티’ 예시를 고치고 있습니다. 내 회사 입력은 따로 보존됩니다.'),
+            h('p', null, '가상 기업 예시를 고치는 중입니다. 내 회사 입력은 따로 남아 있습니다.'),
             h(
               'button',
               {
@@ -791,17 +787,17 @@ export const briefView: View = (ctx) => {
           )
         : null,
       message ? h('p', { class: 'notice', role: 'status' }, message) : null,
-      h('nav', { class: 'progress', 'aria-label': '브리프 단계' }, stepper),
+      h('nav', { class: 'progress', 'aria-label': '입력 단계' }, stepper),
       errorBox,
       h('form', { class: 'brief-form', novalidate: true, onsubmit: onSubmit }, stepHost),
-      clearControl(ctx),
+      h('div', { class: 'save-area' }, h('p', { class: 'save-note' }, '입력은 이 브라우저 탭에만 저장됩니다.'), clearControl(ctx)),
       live,
     ),
   );
 
   renderStep(false);
   return {
-    title: `회사 브리프 · ${productTitle()}`,
+    title: `${STEP_TITLES[step - 1]} · 방문 조건 · ${productTitle()}`,
     node,
     afterMount: () => (pending ? focusField(pending.id) : false),
   };

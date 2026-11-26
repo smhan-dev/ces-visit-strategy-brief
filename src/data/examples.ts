@@ -45,4 +45,3 @@ export function withSessionMust(b: Brief): Brief {
   };
 }
 
-export const EXAMPLE_LABEL = '가상 기업 ‘한빛모빌리티’ 사업개발 담당 예시';

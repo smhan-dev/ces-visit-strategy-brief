@@ -4,7 +4,7 @@
  */
 export const BRAND = {
   operatorName: 'BLT & Partners',
-  productName: 'CES 방문 전략 브리프',
+  productName: 'CES 2027 방문 전략',
   /** 상품명이 확정되면 빈 문자열로 바꾼다. */
   productNameNote: '가칭',
 } as const;
