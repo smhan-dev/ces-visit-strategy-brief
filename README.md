@@ -1,0 +1,108 @@
+# BLT & Partners · CES 방문 전략 브리프 (가칭)
+
+한국 기업이 CES 2027 출장을 팀 회의에서 결정할 수 있도록, 방문 목적·예산을 받아 부스·세션·동선·패스 비용을 비교하는 웹 앱입니다.
+흐름: 회사 브리프(`/brief`) → 우리 회사에 맞는 부스 발견(`/booths`) → 부스 담기·제외 → 선택한 부스와 필수 세션으로 루트 비교(`/routes`) → 시간표·동선도·비용 확인 → 메모 복사·인쇄.
+랜딩 예시, 부스 발견, 루트 비교, 메모, 인쇄는 모두 `planFromBrief`(src/engine/plan.ts) 한 경로로 계산합니다.
+
+## 실행
+
+Node.js 20 이상만 있으면 됩니다. 런타임 의존성은 없습니다.
+
+```bash
+npm install          # TypeScript(개발 의존성)만 설치. 전역 tsc가 있으면 생략 가능
+npm test             # 추천·가격 엔진 합격 기준 테스트(node:test)
+npm run build        # dist/ 생성
+npm start            # 빌드 후 http://127.0.0.1:5173/ 에서 실행 (PORT=8080 npm start 로 포트 변경)
+npm run preview      # 이미 빌드한 dist/ 만 서빙
+```
+
+`dist/`는 정적 파일입니다. `/brief`, `/booths`, `/routes`에도 같은 `index.html`을 두었으므로 아무 정적 서버에서나 새로고침·직접 접근이 됩니다.
+
+화면 흐름 점검(선택): Chromium과 `playwright-core`가 있으면 390px·1280px에서 예시 → 입력 수정 → 다른 추천 → 핀 선택 → 메모 복사 → 인쇄를 자동 확인합니다.
+
+```bash
+PLAYWRIGHT_CORE=/path/to/playwright-core CHROME_PATH=/path/to/chrome npm run e2e   # 결과·스크린샷·PDF: artifacts/e2e/
+```
+
+## 스택을 이렇게 정한 이유
+
+지시서는 빈 폴더일 때 React + Vite + TypeScript를 권했지만, 구현 환경에서 npm 레지스트리 접근이 막혀 패키지를 설치할 수 없었습니다.
+빌드와 테스트를 실제로 돌려 확인하기 위해 **의존성 없는 TypeScript + CSS**로 만들었습니다(`tsc`로 ES 모듈 출력, `node:test`로 테스트).
+추천·가격 엔진(`src/engine`)과 데이터(`src/data`)는 DOM을 쓰지 않는 순수 모듈이라 React로 옮길 때 그대로 재사용할 수 있습니다.
+
+## 구조
+
+```
+src/config.ts          운영사·상품명, 데이터 확인일, 계획용 여유(같은 홀 10분/다른 장소 30분), 부스 제안 범위
+src/data/sample.ts     검증 표본: 기업·트랙·세션(facts = 공개 사실, planner = 기획자 제안 분류·질문)
+src/data/exhibitors.ts 전시사(부스) 표본: facts = 공식 사실·출처, operator = 운영자 해석
+src/data/pricing.ts    패스 정가 구간, 대표단 조건부 혜택
+src/data/sources.ts    공통 출처 URL
+src/data/map.ts        비축척 개략도 좌표(도식용)
+src/data/examples.ts   예시용 가상 프로필(한빛모빌리티)
+src/engine/            순수함수: 전시사 검사(exhibitors) → 부스 발견(discover) → 담은 부스 정리(plan)
+                       → 자격 필터 → 일정 배치 → 관점별 비교 → 패스·비용 → 메모·지도 모델
+src/ui/, src/main.ts   화면(랜딩·브리프·결과), 라우터, sessionStorage 저장
+src/styles/app.css     디자인 토큰, 반응형, A4 인쇄
+tests/engine.test.ts   가격·동선 합격 기준 사례 테스트
+tests/discovery.test.ts 부스 발견·선택·전시사 데이터 검사·입력 안전성 테스트
+scripts/               빌드·정적 서버·화면 점검
+```
+
+## 운영자가 한 줄만 바꾸는 법
+
+**패스 가격** — `src/data/pricing.ts`의 `tiers` 숫자를 고칩니다.
+
+```ts
+{ from: '2026-12-01', until: '2027-01-09', standard: 349, premium: 1750 },
+```
+
+개별 트랙 단가는 공개 가격을 확인하지 못해 넣지 않았습니다. 0이나 추정값을 넣지 마세요. 화면은 ‘추가금 미확인’으로 표시하고 총액·예산 내 여부를 단정하지 않습니다.
+
+**세션 시각·장소** — `src/data/sample.ts`에서 해당 활동의 `facts`만 고칩니다. 예: W218 세션 시각 변경
+
+```ts
+timing: { kind: 'fixed', date: '2027-01-06', start: '11:00', end: '11:40' },
+venue: { zone: 'lvcc-west', building: 'LVCC West Hall', floor: '2층', room: 'W218', disclosed: true },
+```
+
+새 장소에 핀을 두려면 `src/data/map.ts`의 `PIN_POSITIONS`에 같은 ID로 좌표를 추가합니다(없으면 구역 중앙에 표시). 데이터를 고친 뒤 `DATA_VERIFIED_AT`(`src/config.ts`)을 새 확인일로 바꾸고 `npm test && npm run build`를 실행합니다.
+
+**운영사·상품명** — `src/config.ts`의 `BRAND`.
+
+## 전시사 추가 (`src/data/exhibitors.ts`)
+
+`EXHIBITOR_RECORDS` 배열에 한 건을 추가하면 부스 발견과 루트 계산에 반영됩니다. 세션 목록과는 별도입니다.
+
+| 구분 | 필수 항목 | 규칙 |
+|---|---|---|
+| `facts` (공식 사실) | `id`(영소문자·숫자·하이픈), `name`, `eventYear: 2027`, `products[]`(전시 제품·기술 + `sourceIds`), `sources[]` | 출처마다 `url`(HTTPS만), `verifiedAt`(YYYY-MM-DD), `supports`(이 출처가 뒷받침하는 사실: `participation`·`product`·`location`·`role`) |
+| `facts.location` | `confirmed`면 `zone`·`hall`·`booth`(예: `#4401`)·`sourceIds` | 확인 못 했으면 `{ status: 'unconfirmed', note }`. 위치 미확인 부스는 후보로 보여도 담을 수 없고 동선에 들어가지 않음 |
+| `facts.roleEvidence[]` | `role`(`buyer`·`distributor`·`validation-partner`), `basis`, `text`, `sourceIds` | 유통·구매 역할은 공식 자료가 직접 밝힌 경우(`official-statement`)만. 전시·기술 시연(`exhibit`)은 검증 환경 보유 근거로만 인정 |
+| `operator` (운영자 해석) | `productLinks[]`(고객 제품 분류와 연결 이유), `nextSteps[]`, `questions.default` | 다음 단계별 질문은 `questions.demo` 등으로 추가 |
+
+검사(`validateExhibitorRecords`)를 통과하지 못하면 화면에 확정 사실로 나오지 않습니다. 필수 항목 누락·HTTPS가 아닌 주소·확인일 오류는 그 전시사를 제외하고, 세션 일정 페이지(`ces.tech/schedule/…`)는 부스 참가·위치 근거로 쓰지 않습니다. 부스 번호·사업 관계·확인일을 추정해 넣지 마세요. 새 부스의 지도 핀 좌표는 `src/data/map.ts`의 `PIN_POSITIONS`에 `booth-{id}`로 추가할 수 있습니다(없으면 구역 중앙).
+
+## 계산 규칙 요약
+
+- 날짜·가용 시간·초청 전용·장소 미공개를 먼저 거르고, 고정 세션 사이에 부스(10:30~16:30 중 25분, 공식 운영시간 아님)를 배치합니다. 5시간 이상 머무는 날은 11:30~14:00에 점심·휴식 40분을 남깁니다.
+- 비교 순서: 필수 목표 충족 → 역할·목적·주제 → 비용·이동. 관점은 목적 우선 / 비용 절감 / 이동 최소이며, 같은 활동 조합은 한 번만 계산합니다(순서만 바꾼 복제안 없음). 필수 목표를 포기한 안은 ‘부분 충족 대안’으로만 표시합니다.
+- 부스 후보: ① 전시 제품·기술이 고객 제품 분류와 연결되고 ② 요청한 상대 유형을 공식 자료로 확인한 전시사만 통과합니다. 통과한 후보끼리 고객이 원하는 다음 단계로 순서를 정합니다. 기업명 일치·업종은 통과 조건이 아닙니다. 근거가 없으면 ‘검증된 후보 부족’과 확인하지 못한 근거를 한 줄로 보입니다.
+- 부스는 부스 발견에서 담은 것만 루트에 넣습니다(자동으로 끼워 넣지 않음). 제외한 부스는 어디에도 넣지 않고, 같은 회사의 필수 발표는 유지합니다. 목적을 바꿔 근거가 사라진 이전 선택은 자동으로 뺍니다.
+- 유료 트랙은 지정한 활동에만 넣습니다(자동 추천으로 업셀하지 않음). 세션 수가 아니라 **서로 다른 유료 트랙 수**로 패스를 정합니다: 0개 Standard, 1~2개 Standard+트랙 vs Premium, 3개 이상 Premium.
+- 보유 패스는 다시 청구하지 않고 ‘패스 정가’와 ‘지금부터의 추가 지출’을 나눕니다. 대표단 혜택은 ‘확보’일 때만 조건부(Standard 무료, Premium 25% 할인)로 반영하고, 이미 등록한 패스에는 소급하지 않습니다.
+- 교통·식비는 입력한 값만 더하고, 비우면 ‘미산정’입니다. 항공·숙박·서비스 수수료는 포함하지 않습니다. 입장 예산과는 입장비만 비교합니다.
+
+## 폰트
+
+Poppins(영문·수치)와 Pretendard(한글)는 모두 SIL OFL 1.1이지만, 구현 환경이 오프라인이라 파일을 포함하지 못했습니다.
+라이선스 파일과 함께 woff2를 `public/fonts/`에 넣으면(`PretendardVariable.woff2`, `Poppins-Regular.woff2`, `Poppins-SemiBold.woff2`, `Poppins-Bold.woff2` 등) 빌드가 자동으로 포함합니다.
+파일이 없으면 설치된 글꼴(local) → 시스템 한글 고딕 순으로 대체되어 레이아웃은 유지됩니다. 표의 숫자 열은 tnum을 지원하는 Pretendard를 앞에 둡니다.
+
+## 개인정보
+
+입력은 현재 탭의 `sessionStorage`에만 저장합니다. 제품명은 화면·메모 표시에만 쓰고 추천 판단에 쓰지 않습니다. 서버 전송, 분석 로그, URL 파라미터, localStorage를 쓰지 않습니다. 전화·이메일·내부 자료는 받지 않습니다. ‘입력 지우기’로 모두 삭제합니다.
+
+## 이번 버전에 없는 것
+
+다일·다인 통합 최적화, CES 전체 자동 수집, 실시간 좌석·도보시간·혼잡도, 로그인·팀 공유·서버 저장, CRM·메일 발송, 상담 접수·미팅 예약, 결제·여행·숙박·식당, 투자 심사, 다른 박람회.

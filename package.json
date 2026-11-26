@@ -1,0 +1,21 @@
+{
+  "name": "ces-visit-strategy-brief",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BLT & Partners · CES 방문 전략 브리프 (가칭) — 한국 기업용 CES 2027 출장 의사결정 보고서 도구",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs --clean && tsc -p tsconfig.json && node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js",
+    "start": "npm run build && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

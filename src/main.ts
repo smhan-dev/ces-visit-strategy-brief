@@ -1,0 +1,33 @@
+import { createRouter, type View } from './router.js';
+import { landingView } from './ui/landing.js';
+import { briefView } from './ui/brief.js';
+import { boothsView } from './ui/booths.js';
+import { routesView } from './ui/routes.js';
+import { layout, productTitle } from './ui/layout.js';
+import { h } from './ui/dom.js';
+
+const notFound: View = (ctx) => ({
+  title: `페이지 없음 · ${productTitle()}`,
+  node: h(
+    'section',
+    { class: 'band-paper page' },
+    h(
+      'div',
+      { class: 'wrap narrow' },
+      h('h1', { class: 'page-title' }, '찾는 화면이 없습니다.'),
+      h('p', { class: 'lead-sm' }, '이 도구의 화면은 처음 화면, 회사 브리프, 부스 발견, 루트 비교입니다.'),
+      h(
+        'div',
+        { class: 'cta-row' },
+        h('a', { class: 'btn btn-primary', href: '/', 'data-link': true, onclick: (e: Event) => (e.preventDefault(), ctx.navigate('/')) }, '처음 화면'),
+        h('a', { class: 'btn btn-secondary', href: '/brief', 'data-link': true }, '회사 브리프'),
+      ),
+    ),
+  ),
+});
+
+const root = document.getElementById('app');
+if (root) {
+  const router = createRouter(root, { '/': landingView, '/brief': briefView, '/booths': boothsView, '/routes': routesView }, notFound, layout);
+  router.render();
+}

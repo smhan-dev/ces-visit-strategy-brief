@@ -1,0 +1,248 @@
+import { DATA_VERIFIED_AT, DEFAULT_REGISTRATION_DATE, EVENT } from '../config.js';
+import type {
+  Brief,
+  CounterpartId,
+  DateId,
+  Delegation,
+  HeldPass,
+  IndustryId,
+  NextStepId,
+  OutcomeId,
+  ProductCategoryId,
+  RoleId,
+  Target,
+  TopicId,
+  UnlistedTarget,
+} from './types.js';
+import { isIsoDate, isValidHHMM, toMin } from './time.js';
+import { parseInterestCompanies } from './names.js';
+
+export { isIsoDate };
+
+/** 폼 입력 상태. 숫자 칸은 잘못된 값도 단계 이동 중에 유지하려고 문자열로 둔다. */
+export interface BriefDraft {
+  companyName: string;
+  productCategory: ProductCategoryId | '';
+  productName: string;
+  counterpart: CounterpartId | '';
+  nextStep: NextStepId | '';
+  interestCompaniesText: string;
+  excludedBooths: string[];
+  industry: IndustryId | '';
+  industryOther: string;
+  interests: TopicId[];
+  interestOtherOn: boolean;
+  interestOther: string;
+  role: RoleId | '';
+  outcome: OutcomeId | '';
+  targets: Target[];
+  unlisted: UnlistedTarget[];
+  date: DateId | '';
+  availStart: string;
+  availEnd: string;
+  registrationDate: string;
+  budgetText: string;
+  budgetUndecided: boolean;
+  heldPass: HeldPass;
+  delegation: Delegation;
+  transportText: string;
+  mealsText: string;
+}
+
+export type FieldId =
+  | 'companyName'
+  | 'productCategory'
+  | 'productName'
+  | 'counterpart'
+  | 'nextStep'
+  | 'interestCompanies'
+  | 'interests'
+  | 'interestOther'
+  | 'industryOther'
+  | 'role'
+  | 'outcome'
+  | 'unlisted'
+  | 'date'
+  | 'availStart'
+  | 'availEnd'
+  | 'registrationDate'
+  | 'budget'
+  | 'transport'
+  | 'meals';
+
+export interface FieldError {
+  field: FieldId;
+  step: 1 | 2 | 3;
+  message: string;
+}
+
+const PRODUCT_IDS: ProductCategoryId[] = ['vehicle-sensor', 'vehicle-software', 'physical-ai', 'other'];
+const COUNTERPART_IDS: CounterpartId[] = ['buyer', 'distributor', 'validation-partner'];
+const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation'];
+
+/** 빈 칸은 null, 숫자가 아니거나 음수면 오류 문자열 */
+export function parseUsd(text: string): { value: number | null; error: string | null } {
+  const t = text.trim().replace(/,/g, '').replace(/^\$/, '');
+  if (t === '') return { value: null, error: null };
+  if (!/^-?\d+(\.\d{1,2})?$/.test(t)) return { value: null, error: '숫자(USD)로 입력하세요. 예: 300' };
+  const v = Number(t);
+  if (v < 0) return { value: null, error: '0 이상 금액을 입력하세요.' };
+  if (v > 1_000_000) return { value: null, error: '금액이 너무 큽니다. 1인 기준 금액을 입력하세요.' };
+  return { value: v, error: null };
+}
+
+export function emptyDraft(): BriefDraft {
+  return {
+    companyName: '',
+    productCategory: '',
+    productName: '',
+    counterpart: '',
+    nextStep: '',
+    interestCompaniesText: '',
+    excludedBooths: [],
+    industry: '',
+    industryOther: '',
+    interests: [],
+    interestOtherOn: false,
+    interestOther: '',
+    role: '',
+    outcome: '',
+    targets: [],
+    unlisted: [],
+    date: '',
+    availStart: '10:00',
+    availEnd: '17:00',
+    registrationDate: DEFAULT_REGISTRATION_DATE,
+    budgetText: '',
+    budgetUndecided: false,
+    heldPass: 'none',
+    delegation: 'none',
+    transportText: '',
+    mealsText: '',
+  };
+}
+
+export function validateStep(draft: BriefDraft, step: 1 | 2 | 3): FieldError[] {
+  return validateAll(draft).errors.filter((e) => e.step === step);
+}
+
+export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: FieldError[] } {
+  const errors: FieldError[] = [];
+  const push = (field: FieldId, step: 1 | 2 | 3, message: string) => errors.push({ field, step, message });
+
+  if (draft.companyName.length > 60) push('companyName', 1, '회사명·별칭은 60자 이내로 입력하세요.');
+  if (!PRODUCT_IDS.includes(draft.productCategory as ProductCategoryId)) push('productCategory', 1, '우리 제품 또는 기술 분류를 하나 고르세요.');
+  if (draft.productName.length > 80) push('productName', 1, '제품명·설명은 80자 이내로 입력하세요.');
+  if (!COUNTERPART_IDS.includes(draft.counterpart as CounterpartId)) push('counterpart', 1, '만나고 싶은 상대 유형을 하나 고르세요.');
+  if (!NEXT_STEP_IDS.includes(draft.nextStep as NextStepId)) push('nextStep', 1, '현장에서 얻고 싶은 다음 단계를 하나 고르세요.');
+  if (draft.interestCompaniesText.length > 300) push('interestCompanies', 1, '관심 기업명은 300자 이내로 입력하세요.');
+  else if (draft.interestCompaniesText.split(/[,\n]/).some((x) => x.trim().length > 60))
+    push('interestCompanies', 1, '기업명 하나는 60자 이내로, 여러 개는 쉼표로 구분하세요.');
+  if (draft.interestOtherOn && draft.interestOther.trim() === '') push('interestOther', 1, '‘기타’ 관심 분야를 적거나 체크를 해제하세요.');
+  if (draft.industry === 'other' && draft.industryOther.trim() === '') push('industryOther', 1, '‘기타’ 업종을 적어 주세요.');
+  if (!draft.role) push('role', 1, '방문자 역할을 하나 고르세요.');
+  if (!draft.outcome) push('outcome', 1, '최우선 성과를 하나 고르세요.');
+
+  for (const u of draft.unlisted) {
+    if (u.name.trim() === '' || u.name.length > 60) {
+      push('unlisted', 2, '목록 밖 회사 이름은 1~60자로 입력하세요.');
+      break;
+    }
+  }
+
+  if (!draft.date || !(EVENT.supportedDates as readonly string[]).includes(draft.date)) {
+    push('date', 3, '방문일을 1월 6일 또는 1월 7일 중에서 고르세요.');
+  }
+  const startOk = isValidHHMM(draft.availStart);
+  const endOk = isValidHHMM(draft.availEnd);
+  if (!startOk) push('availStart', 3, '시작 시각을 HH:MM 형식으로 입력하세요.');
+  if (!endOk) push('availEnd', 3, '종료 시각을 HH:MM 형식으로 입력하세요.');
+  if (startOk && endOk && toMin(draft.availEnd) <= toMin(draft.availStart)) {
+    push('availEnd', 3, '종료 시각이 시작 시각보다 늦어야 합니다.');
+  }
+
+  if (!isIsoDate(draft.registrationDate)) {
+    push('registrationDate', 3, '등록 예정일을 YYYY-MM-DD 형식으로 입력하세요.');
+  } else if (draft.heldPass === 'none') {
+    if (draft.registrationDate < DATA_VERIFIED_AT) {
+      push('registrationDate', 3, `기준일(${DATA_VERIFIED_AT})보다 이른 날짜는 등록 예정일로 쓸 수 없습니다.`);
+    } else if (draft.date && draft.registrationDate > draft.date) {
+      push('registrationDate', 3, '방문일보다 늦게 등록하면 그날 입장할 수 없습니다. 방문일 이전으로 고르세요.');
+    }
+  }
+
+  let budgetUsd: number | null = null;
+  if (!draft.budgetUndecided) {
+    if (draft.budgetText.trim() === '') push('budget', 3, '1인 입장 예산을 입력하거나 ‘미정’을 고르세요.');
+    else {
+      const p = parseUsd(draft.budgetText);
+      if (p.error) push('budget', 3, p.error);
+      else budgetUsd = p.value;
+    }
+  }
+  const tr = parseUsd(draft.transportText);
+  if (tr.error) push('transport', 3, tr.error);
+  const ml = parseUsd(draft.mealsText);
+  if (ml.error) push('meals', 3, ml.error);
+
+  if (errors.length > 0) return { brief: null, errors };
+
+  const brief: Brief = {
+    companyName: draft.companyName.trim(),
+    productCategory: draft.productCategory as ProductCategoryId,
+    productName: draft.productName.trim(),
+    counterpart: draft.counterpart as CounterpartId,
+    nextStep: draft.nextStep as NextStepId,
+    interestCompanies: parseInterestCompanies(draft.interestCompaniesText),
+    excludedBooths: [...new Set(draft.excludedBooths.filter((x) => typeof x === 'string'))],
+    industry: draft.industry,
+    industryOther: draft.industry === 'other' ? draft.industryOther.trim() : '',
+    interests: [...draft.interests],
+    interestOther: draft.interestOtherOn ? draft.interestOther.trim() : '',
+    role: draft.role as RoleId,
+    outcome: draft.outcome as OutcomeId,
+    targets: draft.targets.map((t) => ({ ...t })),
+    unlisted: draft.unlisted.map((u) => ({ ...u, name: u.name.trim() })),
+    date: draft.date as DateId,
+    availStart: draft.availStart,
+    availEnd: draft.availEnd,
+    registrationDate: draft.registrationDate,
+    budgetUsd: draft.budgetUndecided ? null : budgetUsd,
+    heldPass: draft.heldPass,
+    delegation: draft.delegation,
+    transportUsd: tr.value,
+    mealsUsd: ml.value,
+  };
+  return { brief, errors: [] };
+}
+
+export function briefToDraft(b: Brief): BriefDraft {
+  return {
+    companyName: b.companyName,
+    productCategory: b.productCategory,
+    productName: b.productName,
+    counterpart: b.counterpart,
+    nextStep: b.nextStep,
+    interestCompaniesText: b.interestCompanies.join(', '),
+    excludedBooths: [...b.excludedBooths],
+    industry: b.industry,
+    industryOther: b.industryOther,
+    interests: [...b.interests],
+    interestOtherOn: b.interestOther !== '',
+    interestOther: b.interestOther,
+    role: b.role,
+    outcome: b.outcome,
+    targets: b.targets.map((t) => ({ ...t })),
+    unlisted: b.unlisted.map((u) => ({ ...u })),
+    date: b.date,
+    availStart: b.availStart,
+    availEnd: b.availEnd,
+    registrationDate: b.registrationDate,
+    budgetText: b.budgetUsd === null ? '' : String(b.budgetUsd),
+    budgetUndecided: b.budgetUsd === null,
+    heldPass: b.heldPass,
+    delegation: b.delegation,
+    transportText: b.transportUsd === null ? '' : String(b.transportUsd),
+    mealsText: b.mealsUsd === null ? '' : String(b.mealsUsd),
+  };
+}

@@ -1,0 +1,595 @@
+import { PLAN_CONFIG, DATA_VERIFIED_AT, type PlanConfig } from '../config.js';
+import { SAMPLE_DATASET } from '../data/sample.js';
+import { PRICING } from '../data/pricing.js';
+import { DATE_LABELS, OUTCOME_LABELS, ROLE_LABELS, TOPIC_LABELS, ZONE_SHORT } from '../data/labels.js';
+import type {
+  Activity,
+  Brief,
+  Conflict,
+  Dataset,
+  ExtraItem,
+  MeetingRequest,
+  NeedsCheckItem,
+  PassAnalysis,
+  Perspective,
+  Pricing,
+  Recommendation,
+  RouteOption,
+  SkippedItem,
+  Stop,
+  Target,
+  ZoneId,
+} from './types.js';
+import { evaluateEligibility, type Eligibility } from './eligibility.js';
+import { questionFor, relevance, type Relevance } from './scoring.js';
+import { bufferBetween, compatible, scheduleSet, type Placed, type ScheduleResult } from './schedule.js';
+import { analyzePass, buildCost } from './pricing.js';
+import { activityLabel, typeNoun, usd, venueText } from './format.js';
+import { rangeText, toMin } from './time.js';
+
+export interface RecommendOptions {
+  dataset?: Dataset;
+  pricing?: Pricing;
+  config?: PlanConfig;
+}
+
+interface Evaluated {
+  a: Activity;
+  elig: Eligibility;
+  rel: Relevance;
+  target: Target | null;
+}
+
+interface Candidate {
+  key: string;
+  acts: Activity[];
+  sched: ScheduleResult;
+  mustIds: string[];
+  score: number;
+  trackIds: string[];
+  costKey: number;
+  moves: number;
+}
+
+export const PERSPECTIVE_LABELS: Record<Exclude<Perspective, 'must-alt'>, string> = {
+  purpose: '목적 우선',
+  cost: '비용 절감',
+  moves: '이동 최소',
+};
+
+const MAX_POOL_HARD = 12;
+
+type Cmp = (x: Candidate, y: Candidate) => number;
+const byKey: Cmp = (x, y) => x.key.localeCompare(y.key);
+/** 필수 목표 충족 → 역할·목적·주제 → 비용 → 이동 */
+const cmpPurpose: Cmp = (x, y) =>
+  y.mustIds.length - x.mustIds.length || y.score - x.score || x.costKey - y.costKey || x.moves - y.moves || byKey(x, y);
+const cmpMoves: Cmp = (x, y) =>
+  y.mustIds.length - x.mustIds.length || x.moves - y.moves || y.score - x.score || x.costKey - y.costKey || byKey(x, y);
+/** 비용 우선. 필수 목표를 포기할 수 있으며, 그 경우 부분 충족 대안으로만 표시한다. */
+const cmpCost: Cmp = (x, y) =>
+  x.costKey - y.costKey || y.mustIds.length - x.mustIds.length || y.score - x.score || x.moves - y.moves || byKey(x, y);
+
+function best(cands: Candidate[], cmp: Cmp): Candidate | null {
+  let b: Candidate | null = null;
+  for (const c of cands) if (!b || cmp(c, b) < 0) b = c;
+  return b;
+}
+
+function trackOf(a: Activity): string | null {
+  return a.facts.access.kind === 'track' ? a.facts.access.trackId : null;
+}
+
+export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommendation {
+  const ds = opts.dataset ?? SAMPLE_DATASET;
+  const pricing = opts.pricing ?? PRICING;
+  const cfg = opts.config ?? PLAN_CONFIG;
+
+  // 제외한 부스는 목표·후보 어디에도 넣지 않는다(같은 회사의 세션 목표는 그대로).
+  const excludedBooths = new Set(brief.excludedBooths ?? []);
+  const evals: Evaluated[] = ds.activities.map((a) => {
+    const rel = relevance(a, brief, ds);
+    const target = a.type === 'booth' && excludedBooths.has(a.id) ? null : rel.target;
+    return { a, elig: evaluateEligibility(a, brief, cfg), rel, target };
+  });
+  const byId = new Map(evals.map((e) => [e.a.id, e]));
+  const isMust = (id: string) => byId.get(id)?.target?.priority === 'must';
+  const isNice = (id: string) => byId.get(id)?.target?.priority === 'nice';
+  const label = (a: Activity) => activityLabel(a, ds);
+
+  const mustEvals = evals.filter((e) => e.target?.priority === 'must');
+  const mustTotal = mustEvals.length;
+  const coveredWithoutTrack = (a: Activity) => trackOf(a) === null || brief.heldPass === 'premium';
+
+  // 1) 후보 풀: 자격을 통과한 활동 중 지정 목표 + 근거 있는 자동 후보
+  //    (유료 트랙은 지정했을 때만, 부스는 부스 발견에서 담았을 때만 — 자동으로 끼워 넣지 않는다)
+  const rank = (e: Evaluated) => (e.target?.priority === 'must' ? 0 : e.target?.priority === 'nice' ? 1 : 2);
+  const pool = evals
+    .filter((e) => e.elig.eligible && (e.target !== null || (e.a.type !== 'booth' && e.rel.autoCandidate && coveredWithoutTrack(e.a))))
+    .sort((x, y) => rank(x) - rank(y) || y.rel.score - x.rel.score || x.a.id.localeCompare(y.a.id))
+    .filter((e, i) => (e.target !== null && i < MAX_POOL_HARD) || i < cfg.maxPool);
+  const poolIds = new Set(pool.map((e) => e.a.id));
+
+  // 2) 조합 탐색: 같은 활동 집합은 한 번만(순서만 바꾼 복제안 없음)
+  const cands: Candidate[] = [];
+  const schedCache = new Map<string, ScheduleResult | null>();
+  const schedOf = (acts: Activity[]) => {
+    const key = acts.map((a) => a.id).sort().join('|');
+    if (!schedCache.has(key)) schedCache.set(key, scheduleSet(acts, brief, cfg));
+    return schedCache.get(key)!;
+  };
+  const okWithLunch = (acts: Activity[], s: ScheduleResult | null): s is ScheduleResult =>
+    !!s && (!s.lunchRequired || !!s.lunch || acts.every((a) => isMust(a.id)));
+
+  for (let mask = 1; mask < 1 << pool.length; mask++) {
+    const acts = pool.filter((_, i) => mask & (1 << i)).map((e) => e.a);
+    if (acts.length > cfg.maxStops) continue;
+    const sched = schedOf(acts);
+    if (!okWithLunch(acts, sched)) continue;
+    const trackIds = [...new Set(acts.map(trackOf).filter((t): t is string => t !== null))].sort();
+    cands.push({
+      key: acts.map((a) => a.id).sort().join('|'),
+      acts,
+      sched,
+      mustIds: acts.filter((a) => isMust(a.id)).map((a) => a.id),
+      score: acts.reduce((s, a) => s + (byId.get(a.id)?.rel.score ?? 0), 0),
+      trackIds,
+      costKey: brief.heldPass === 'premium' ? 0 : trackIds.length,
+      moves: sched.moves,
+    });
+  }
+
+  // 3) 관점별 최선안. 같은 안이면 합친다.
+  const picks: { c: Candidate; p: Perspective[] }[] = [];
+  const add = (c: Candidate | null, p: Perspective) => {
+    if (!c) return;
+    const found = picks.find((x) => x.c.key === c.key);
+    if (found) {
+      if (!found.p.includes(p)) found.p.push(p);
+    } else picks.push({ c, p: [p] });
+  };
+  add(best(cands, cmpPurpose), 'purpose');
+  add(best(cands, cmpCost), 'cost');
+  add(best(cands, cmpMoves), 'moves');
+
+  const primary = picks[0]?.c ?? null;
+  const status: Recommendation['status'] = !primary ? 'empty' : mustTotal > 0 && primary.mustIds.length < mustTotal ? 'conflict' : 'ok';
+
+  if (status === 'conflict') {
+    // 서로 충돌하는 필수 목표마다 그것을 살린 대안을 하나씩 보인다.
+    for (const m of mustEvals) {
+      if (picks.length >= 3) break;
+      if (!poolIds.has(m.a.id) || picks.some((x) => x.c.mustIds.includes(m.a.id))) continue;
+      add(best(cands.filter((c) => c.mustIds.includes(m.a.id)), cmpPurpose), 'must-alt');
+    }
+  }
+  while (picks.length > 3) picks.pop();
+
+  // 4) 안별 상세(시간표·비용·지도가 같은 stops를 참조)
+  const meetingCompanies = new Map(brief.targets.filter((t) => t.kind === 'meeting').map((t) => [t.refId, t.priority]));
+
+  const blockingReason = (c: Candidate, a: Activity): string => {
+    const t = a.facts.timing;
+    if (t.kind === 'fixed' && a.facts.venue.zone) {
+      const me: Placed = { activity: a, start: toMin(t.start), end: toMin(t.end), zone: a.facts.venue.zone, fixed: true };
+      for (const p of c.sched.placed) {
+        if (compatible(p, me, cfg)) continue;
+        const overlap = p.start < me.end && me.start < p.end;
+        const pl = `‘${label(p.activity)}’ ${rangeText(p.start, p.end)}`;
+        return overlap
+          ? `${pl} 일정과 시간이 겹칩니다.`
+          : `${pl} 일정과의 사이에 계획용 이동 여유(${bufferBetween(p.zone, me.zone, cfg)}분)가 부족합니다.`;
+      }
+      return '부스 방문 시간과 함께 배치할 수 없습니다.';
+    }
+    return `현재 일정 사이에 ${cfg.boothVisitMin}분 방문 시간을 낼 수 없습니다.`;
+  };
+
+  const buildOption = (c: Candidate, perspectives: Perspective[]): RouteOption => {
+    const placed = c.sched.placed;
+    const stops: Stop[] = placed.map((p, i) => {
+      const prev = placed[i - 1];
+      const a = p.activity;
+      const e = byId.get(a.id)!;
+      const wishes = a.facts.companyIds.filter((id) => meetingCompanies.has(id));
+      let meetingNote: string | null = null;
+      if (a.type === 'booth') {
+        const comp = ds.companies.find((x) => x.id === a.facts.companyIds[0]);
+        meetingNote = comp?.meetingFact ?? '미팅은 확정되지 않았습니다.';
+      }
+      if (wishes.length > 0) {
+        meetingNote = `${meetingNote ? meetingNote + ' ' : ''}담당팀 미팅 희망: 공식 경로로 별도 요청하세요(미확정).`;
+      }
+      return {
+        number: i + 1,
+        activityId: a.id,
+        start: p.start,
+        end: p.end,
+        timeKind: p.fixed ? 'official' : 'proposed',
+        transition: !prev ? 'start' : prev.zone === p.zone ? 'same-zone' : 'cross-zone',
+        bufferBeforeMin: prev ? bufferBetween(prev.zone, p.zone, cfg) : 0,
+        isMust: isMust(a.id),
+        isNice: isNice(a.id),
+        reasons: e.rel.reasons,
+        question: questionFor(a, brief),
+        meetingNote,
+      };
+    });
+
+    const pass = analyzePass(c.trackIds, brief, ds, pricing);
+    const costs = pass.options.map((o) => buildCost(o, brief));
+    const inSet = new Set(c.acts.map((a) => a.id));
+    const mustMissed = mustEvals.map((e) => e.a.id).filter((id) => !inSet.has(id));
+
+    // 포기하는 활동: 지정 목표 + 후보 풀에서 빠진 것
+    const skipped: SkippedItem[] = [];
+    for (const e of evals) {
+      if (inSet.has(e.a.id)) continue;
+      if (!e.target && !poolIds.has(e.a.id)) continue;
+      let reason: string;
+      if (!e.elig.eligible) reason = e.elig.reasons.join(' ');
+      else {
+        const acts2 = [...c.acts, e.a];
+        const s2 = schedOf(acts2);
+        const tr = trackOf(e.a);
+        const rs: string[] = [];
+        if (tr && brief.heldPass !== 'premium' && !c.trackIds.includes(tr))
+          rs.push(`${ds.tracks.find((t) => t.id === tr)?.name ?? tr} 트랙 비용을 피하려고 뺐습니다.`);
+        if (!s2) rs.push(rs.length ? `넣더라도 ${blockingReason(c, e.a)}` : blockingReason(c, e.a));
+        else if (!okWithLunch(acts2, s2)) rs.push(`넣으면 점심·휴식 여유(${cfg.lunchMin}분)가 사라집니다.`);
+        else if (rs.length === 0) {
+          if (s2.moves > c.moves) rs.push('건물 이동을 줄이려고 뺐습니다.');
+          else if (c.acts.length >= cfg.maxStops) rs.push(`하루 ${cfg.maxStops}곳 상한 때문에 뺐습니다.`);
+          else rs.push('이 안의 관점에서 우선순위가 낮아 뺐습니다.');
+        }
+        reason = rs.join(' ');
+      }
+      const must = e.target?.priority === 'must';
+      const nice = e.target?.priority === 'nice';
+      skipped.push({
+        activityId: e.a.id,
+        label: must ? `필수 ${typeNoun(e.a)} 포기: ${label(e.a)}` : nice ? `관심 ${typeNoun(e.a)} 제외: ${label(e.a)}` : `추천 후보 제외: ${label(e.a)}`,
+        isMust: must,
+        isNice: nice,
+        reason,
+      });
+    }
+    skipped.sort((x, y) => Number(y.isMust) - Number(x.isMust) || Number(y.isNice) - Number(x.isNice));
+    const skippedIds = new Set(skipped.map((s) => s.activityId));
+
+    // 같은 날 다른 선택지
+    const routeZones = new Set(placed.map((p) => p.zone));
+    const extras: ExtraItem[] = [];
+    for (const e of evals) {
+      // 부스 선택은 부스 발견 단계에서만 한다(다른 목적의 부스를 여기서 다시 보이지 않음).
+      if (e.a.type === 'booth' || inSet.has(e.a.id) || skippedIds.has(e.a.id) || !e.elig.eligible) continue;
+      const zone = e.a.facts.venue.zone as ZoneId;
+      const relation = routeZones.has(zone) ? `같은 홀(${ZONE_SHORT[zone]})` : `다른 건물(${ZONE_SHORT[zone]})`;
+      const tr = trackOf(e.a);
+      if (tr && brief.heldPass !== 'premium' && !c.trackIds.includes(tr)) {
+        const tn = ds.tracks.find((t) => t.id === tr)?.name ?? tr;
+        extras.push({
+          activityId: e.a.id,
+          label: label(e.a),
+          relation,
+          status: 'needs-track',
+          note: `${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 브리프에서 ‘관심’이나 ‘필수’로 고르세요.`,
+        });
+        continue;
+      }
+      const acts2 = [...c.acts, e.a];
+      const s2 = schedOf(acts2);
+      if (okWithLunch(acts2, s2)) {
+        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'addable', note: `시간상 추가할 수 있습니다 · ${relation}.` });
+      } else {
+        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: s2 ? `넣으면 점심·휴식 여유가 사라집니다.` : blockingReason(c, e.a) });
+      }
+    }
+
+    const isPartial = mustMissed.length > 0;
+    const title = perspectives
+      .map((p) => {
+        if (p !== 'must-alt') return PERSPECTIVE_LABELS[p];
+        const m = c.mustIds.find((id) => !primary?.mustIds.includes(id));
+        return m ? `‘${label(byId.get(m)!.a)}’ 우선` : '대안';
+      })
+      .join(' · ');
+
+    const missedLabels = mustMissed.map((id) => `‘${label(byId.get(id)!.a)}’`).join(', ');
+    const visit = `${stops.length}곳 방문, 건물 이동 ${c.moves}회, 필요 패스는 ${pass.phrase}입니다.`;
+    const judgment = isPartial
+      ? `부분 충족 대안입니다(포기: ${missedLabels}). ${visit}`
+      : mustTotal > 0
+        ? `필수 목표 ${mustTotal}개를 모두 담았습니다. ${visit}`
+        : `지정한 필수 목표 없이 관심 주제로 구성했습니다. ${visit}`;
+
+    const routeText = stops.map((s, i) => {
+      const a = byId.get(s.activityId)!.a;
+      const prevZone = i > 0 ? (byId.get(stops[i - 1]!.activityId)!.a.facts.venue.zone as ZoneId) : null;
+      const zone = a.facts.venue.zone as ZoneId;
+      const move =
+        s.transition === 'start'
+          ? '출발'
+          : s.transition === 'same-zone'
+            ? `같은 홀 안 이동(계획용 여유 ${s.bufferBeforeMin}분)`
+            : `건물 이동 ${ZONE_SHORT[prevZone!]} → ${ZONE_SHORT[zone]}(계획용 여유 ${s.bufferBeforeMin}분)`;
+      const kind = s.timeKind === 'official' ? '공식' : '방문 제안';
+      return `${s.number}. ${move} · ${kind} ${rangeText(s.start, s.end)} · ${label(a)} · ${venueText(a)}`;
+    });
+
+    const unverified: string[] = [];
+    for (const o of pass.options) for (const u of o.spend.unknown) {
+      const t = `${u.label}: ${u.reason}`;
+      if (!unverified.includes(t)) unverified.push(t);
+    }
+    if (pass.options.some((o) => o.conditional)) unverified.push('대표단 조건부 금액: 초청 확보와 전용 경로 이용이 실제로 확인돼야 적용됩니다.');
+    for (const s of stops) {
+      const a = byId.get(s.activityId)!.a;
+      if (a.facts.seating === 'first-come') unverified.push(`${label(a)}: 좌석 선착순. 패스가 좌석을 보장하지 않습니다.`);
+      if (s.timeKind === 'proposed') unverified.push(`${label(a)}: 방문 시각은 계획용 제안이며 공식 부스 운영시간이 아닙니다.`);
+      if (s.meetingNote) unverified.push(`${label(a)}: 미팅 미확정 — 공식 경로로 별도 요청해야 합니다.`);
+    }
+
+    return {
+      id: c.key,
+      perspectives,
+      title,
+      isPartial,
+      mustMet: c.mustIds,
+      mustMissed,
+      mustTotal,
+      stops,
+      lunch: c.sched.lunch,
+      lunchWarning:
+        c.sched.lunchRequired && !c.sched.lunch ? `필수 일정만으로도 점심·휴식 여유(${cfg.lunchMin}분)를 남기지 못했습니다.` : null,
+      moves: c.moves,
+      sameZoneMoves: c.sched.sameZoneMoves,
+      pass,
+      costs,
+      skipped,
+      extras,
+      judgment,
+      routeText,
+      unverified,
+    };
+  };
+
+  const options = picks.map((x) => buildOption(x.c, x.p));
+
+  // 5) 충돌 원인과 완화 조건
+  const conflicts: Conflict[] = [];
+  if (status !== 'ok' && mustTotal > 0) {
+    const availText = rangeText(toMin(brief.availStart), toMin(brief.availEnd));
+    for (const m of mustEvals) {
+      if (m.elig.eligible) continue;
+      const relax: string[] = [];
+      const t = m.a.facts.timing;
+      for (const code of m.elig.codes) {
+        if (code === 'other-day' && t.kind === 'fixed') relax.push(`방문일을 ${DATE_LABELS[t.date]}로 바꾸면 넣을 수 있습니다.`);
+        if (code === 'outside-hours' && t.kind === 'fixed')
+          relax.push(`가용 시간을 ${rangeText(toMin(t.start), toMin(t.end))}을 포함하도록 넓히면 넣을 수 있습니다(현재 ${availText}).`);
+        if (code === 'invite-only') relax.push('초청을 받았다면 주최 측 안내를 따르세요. 이 도구는 초청 전용 행사를 확정 일정에 넣지 않습니다. 필수에서 빼면 나머지 루트를 계산합니다.');
+        if (code === 'undisclosed-venue' && !m.elig.codes.includes('invite-only')) relax.push('장소가 공개되면 데이터를 확인한 뒤 다시 계산할 수 있습니다.');
+        if (code === 'booth-no-slot')
+          relax.push(`가용 시간을 부스 방문 제안 범위(${cfg.boothWindow.start}–${cfg.boothWindow.end}) 안에서 ${cfg.boothVisitMin}분 이상 확보하세요(현재 ${availText}).`);
+      }
+      conflicts.push({ text: `‘${label(m.a)}’(필수): ${m.elig.reasons.join(' ')}`, relax: relax.join(' ') });
+    }
+    const eligibleMusts = mustEvals.filter((m) => m.elig.eligible);
+    let pairFound = false;
+    for (let i = 0; i < eligibleMusts.length; i++) {
+      for (let j = i + 1; j < eligibleMusts.length; j++) {
+        const x = eligibleMusts[i]!.a;
+        const y = eligibleMusts[j]!.a;
+        if (schedOf([x, y])) continue;
+        pairFound = true;
+        const tx = x.facts.timing;
+        const ty = y.facts.timing;
+        const when = (a: Activity, t: Activity['facts']['timing']) =>
+          t.kind === 'fixed' ? `‘${label(a)}’(${rangeText(toMin(t.start), toMin(t.end))})` : `‘${label(a)}’`;
+        const overlap =
+          tx.kind === 'fixed' && ty.kind === 'fixed' && toMin(tx.start) < toMin(ty.end) && toMin(ty.start) < toMin(tx.end);
+        conflicts.push({
+          text: `${when(x, tx)}와 ${when(y, ty)}는 한 사람이 모두 소화할 수 없습니다. ${overlap ? '시간이 겹칩니다.' : '계획용 이동 여유를 둘 수 없습니다.'}`,
+          relax: '둘 중 하나를 ‘관심’으로 낮추거나, 같은 회사의 다른 담당자 브리프를 따로 만드세요.',
+        });
+      }
+    }
+    if (!pairFound && eligibleMusts.length > 1 && primary && primary.mustIds.length < eligibleMusts.length) {
+      conflicts.push({
+        text: `필수 목표 ${eligibleMusts.length}개를 계획용 여유를 지키며 한 날에 모두 넣을 수 없습니다.`,
+        relax: '가용 시간을 늘리거나 필수 목표 수를 줄이세요.',
+      });
+    }
+  }
+
+  // 6) 확인 필요·미팅
+  const needsCheck: NeedsCheckItem[] = [];
+  const kindText: Record<string, string> = { booth: '부스', session: '발표', meeting: '미팅 희망' };
+  for (const u of brief.unlisted) {
+    needsCheck.push({
+      label: `${u.name} (${kindText[u.kind]}, ${u.priority === 'must' ? '필수' : '관심'})`,
+      text: '현재 검증 표본에 없음. CES에 참가하지 않는다는 뜻이 아니며, CES 공식 일정·전시사 목록에서 확인이 필요합니다.',
+    });
+  }
+  if (brief.interestOther) {
+    needsCheck.push({
+      label: `관심 분야 ‘${brief.interestOther}’`,
+      text: '현재 검증 표본에 근거가 없어 추천에 쓰지 않았습니다. CES에 해당 분야가 없다는 뜻은 아닙니다.',
+    });
+  }
+  for (const e of evals) {
+    if (e.a.facts.access.kind === 'invite-only' && e.a.facts.timing.kind === 'fixed' && e.a.facts.timing.date === brief.date) {
+      needsCheck.push({ label: label(e.a), text: e.elig.reasons.join(' ') });
+    }
+  }
+
+  const meetings: MeetingRequest[] = [];
+  for (const [cid, pr] of meetingCompanies) {
+    const comp = ds.companies.find((x) => x.id === cid);
+    if (!comp) continue;
+    // 담당자 접점은 부스가 우선이고, 부스가 없으면 같은 기업의 다른 활동을 가리킨다.
+    const related = options[0]?.stops.filter((s) => byId.get(s.activityId)!.a.facts.companyIds.includes(cid)) ?? [];
+    const stop = related.find((s) => byId.get(s.activityId)!.a.type === 'booth') ?? related[0] ?? null;
+    meetings.push({
+      companyId: cid,
+      companyName: comp.name,
+      priority: pr,
+      text: `일정에 넣지 않았습니다. 공식 경로로 별도 요청해야 하며 확정된 미팅이 아닙니다. ${comp.meetingFact}`,
+      inRouteStopNumber: stop ? stop.number : null,
+    });
+  }
+
+  const assumptions = [
+    `같은 홀 ${cfg.bufferSameZoneMin}분, 다른 홀·장소 ${cfg.bufferCrossZoneMin}분은 계획용 최소 여유이며 실제 이동 시간이 아닙니다.`,
+    `부스 방문 시각은 ${cfg.boothWindow.start}–${cfg.boothWindow.end} 안에서 ${cfg.boothVisitMin}분씩 제안한 값이며 공식 운영시간이 아닙니다.`,
+    `머무는 시간이 ${cfg.lunchRequiredWhenSpanMin / 60}시간 이상이면 ${cfg.lunchWindow.start}–${cfg.lunchWindow.end} 사이에 점심·휴식 ${cfg.lunchMin}분을 남깁니다.`,
+    `시각은 현지 PST 기준입니다. ${ds.label}(확인일 ${ds.verifiedAt || DATA_VERIFIED_AT})이며 전체 일정이나 실시간 정보가 아닙니다.`,
+  ];
+
+  const { headline, reason } = buildHeadline(brief, ds, status, options, mustEvals, conflicts, evals, cfg);
+
+  return { status, headline, reason, options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
+}
+
+function buildExclusions(evals: Evaluated[]): Recommendation['exclusions'] {
+  return evals
+    .filter((e) => !e.elig.eligible)
+    .filter((e) => {
+      // 다른 날의 비지정 활동과 담지 않은 부스는 소음이므로 뺀다.
+      if (e.a.type === 'booth' && e.target === null) return false;
+      const otherDayOnly = e.elig.codes.length === 1 && e.elig.codes[0] === 'other-day';
+      return !otherDayOnly || e.target !== null;
+    })
+    .map((e) => ({
+      activityId: e.a.id,
+      codes: e.elig.codes,
+      reasons: e.elig.reasons,
+      isTarget: e.target !== null,
+      priority: e.target?.priority ?? null,
+    }));
+}
+
+function routePhrase(o: RouteOption, ds: Dataset): string {
+  const zones: ZoneId[] = [];
+  for (const s of o.stops) {
+    const z = ds.activities.find((a) => a.id === s.activityId)?.facts.venue.zone;
+    if (z && !zones.includes(z)) zones.push(z);
+  }
+  if (zones.length <= 1) return `${zones[0] ? ZONE_SHORT[zones[0]] : ''} 안에서 끝나는 루트`.trim();
+  return `${zones.map((z) => ZONE_SHORT[z]).join('–')} 연결 루트(건물 이동 ${o.moves}회)`;
+}
+
+function goalLabel(a: Activity, ds: Dataset): string {
+  if (a.type === 'booth') return `${activityLabel(a, ds)} 방문`;
+  const t = a.facts.timing;
+  const short = a.facts.title.split(':')[0]!.trim();
+  const where = a.facts.venue.room ?? a.facts.venue.stage ?? '장소 미공개';
+  return t.kind === 'fixed' ? `${short} 발표(${where}, ${t.start})` : `${short} 발표`;
+}
+
+function budgetSummary(pass: PassAnalysis, budget: number | null): string {
+  if (budget === null) return '';
+  const items = pass.options.map((o) => {
+    const b = o.budget;
+    const s =
+      b.status === 'within'
+        ? '예산 안'
+        : b.status === 'over'
+          ? `확인된 금액만으로 ${usd(b.diff ?? 0)} 초과`
+          : b.status === 'undetermined'
+            ? '추가금 미확인으로 판단 보류'
+            : '';
+    return `${o.label}: ${s}`;
+  });
+  return `입장 예산 ${usd(budget)} 기준 — ${items.join('; ')}.`;
+}
+
+function buildHeadline(
+  brief: Brief,
+  ds: Dataset,
+  status: Recommendation['status'],
+  options: RouteOption[],
+  mustEvals: Evaluated[],
+  conflicts: Conflict[],
+  evals: Evaluated[],
+  cfg: PlanConfig,
+): { headline: string; reason: string } {
+  const role = ROLE_LABELS[brief.role];
+  const subject = brief.companyName ? `${brief.companyName} ${role} 담당` : `${role} 담당`;
+
+  if (status === 'empty') {
+    if (mustEvals.length > 0 && conflicts.length > 0) {
+      return { headline: '필수 목표를 넣을 수 있는 루트가 없습니다.', reason: `${conflicts[0]!.text} ${conflicts[0]!.relax}`.trim() };
+    }
+    if (brief.interests.length === 0 && brief.targets.length === 0) {
+      if (brief.interestOther) {
+        return {
+          headline: `‘${brief.interestOther}’ 분야는 현재 검증 표본에 없습니다.`,
+          reason: 'CES에 해당 분야가 없다는 뜻은 아닙니다. 이번 표본은 모빌리티·차량 소프트웨어·피지컬 AI 중심이니, 지원 주제를 하나 이상 고르거나 표본 기업을 직접 지정하세요.',
+        };
+      }
+      return {
+        headline: '추천할 활동을 고를 근거가 아직 없습니다.',
+        reason: '관심 기술이나 희망 부스·발표를 하나 이상 고르면 루트를 비교합니다.',
+      };
+    }
+    const sameDay = evals.filter((e) => !e.elig.codes.includes('other-day'));
+    const timeBlocked = sameDay.some((e) => e.elig.codes.includes('outside-hours') || e.elig.codes.includes('booth-no-slot'));
+    return {
+      headline: '입력한 조건 안에 넣을 수 있는 활동이 없습니다.',
+      reason: timeBlocked
+        ? `가용 시간(${brief.availStart}–${brief.availEnd})이 짧아 세션 공식 시각이나 부스 방문 ${cfg.boothVisitMin}분이 들어가지 않습니다. 가용 시간을 넓히거나 방문일을 바꿔 보세요.`
+        : '관심 주제와 겹치는 활동이 선택한 날짜의 검증 표본에 없습니다. 방문일이나 관심 주제를 바꿔 보세요.',
+    };
+  }
+
+  const o = options[0]!;
+  if (status === 'conflict') {
+    const c = conflicts[0];
+    return {
+      headline: '필수 목표를 모두 담는 루트가 없습니다.',
+      reason: `${c ? `${c.text} ${c.relax}` : ''} 아래 부분 충족 대안을 비교하세요.`.trim(),
+    };
+  }
+
+  const goal =
+    mustEvals.length > 0
+      ? `${subject}의 ${mustEvals
+          .slice(0, 2)
+          .map((e) => `‘${goalLabel(e.a, ds)}’`)
+          .join(', ')}${mustEvals.length > 2 ? ` 외 ${mustEvals.length - 2}개` : ''} 필수 목표`
+      : `${subject}의 ${OUTCOME_LABELS[brief.outcome]}${
+          brief.interests.length ? `(${brief.interests.slice(0, 2).map((t) => TOPIC_LABELS[t]).join(', ')})` : ''
+        } 목표`;
+  const headline = `${goal}에는 ${o.pass.phrase}로 ${routePhrase(o, ds)}를 권합니다.`;
+
+  const parts: string[] = [];
+  const p = o.pass;
+  const stopActs = o.stops.map((s) => ds.activities.find((a) => a.id === s.activityId)!);
+  if (p.mode === 'standard-only') {
+    parts.push(
+      mustEvals.length > 0
+        ? '필수 목표가 Standard로 입장할 수 있는 활동이라 유료 트랙이 필요 없습니다.'
+        : '루트의 활동이 모두 Standard로 입장할 수 있어 유료 트랙이 필요 없습니다.',
+    );
+  } else if (p.mode === 'held-covers') {
+    parts.push('보유한 패스로 루트의 모든 활동에 입장할 수 있어 추가 입장비가 없습니다.');
+  } else if (p.mode === 'standard-or-premium') {
+    const trackActs = stopActs.filter((a) => a.facts.access.kind === 'track');
+    const notes = trackActs.map((a) => `‘${goalLabel(a, ds)}’${a.facts.companyNote ? `(${a.facts.companyNote})` : ''}`).join(', ');
+    parts.push(`${notes}에는 ${p.trackNames.join(' + ')} 트랙 또는 Premium이 필요합니다.`);
+    if (trackActs.some((a) => a.facts.seating === 'first-come')) parts.push('좌석은 선착순이라 패스가 좌석을 보장하지 않습니다.');
+    parts.push('트랙 추가금은 공개 단가를 확인하지 못해 총액과 최저가를 단정하지 않습니다.');
+    const prem = p.options.find((x) => x.id === 'premium');
+    if (p.breakEvenAddonUsd !== null && prem) {
+      parts.push(`추가금이 ${usd(p.breakEvenAddonUsd)} 이상이면 Premium(${usd(prem.spend.known)}) 쪽 입장비가 같거나 낮습니다.`);
+    }
+  } else if (p.mode === 'premium-only') {
+    parts.push(`서로 다른 유료 트랙 ${p.trackIds.length}개(${p.trackNames.join(', ')})가 필요해 Premium으로 계산합니다.`);
+  }
+  if (o.stops.some((s) => s.meetingNote)) parts.push('담당자 미팅은 확정되지 않았으며 공식 경로로 별도 요청해야 합니다.');
+  const bs = budgetSummary(p, brief.budgetUsd);
+  if (bs) parts.push(bs);
+  return { headline, reason: parts.join(' ') };
+}
