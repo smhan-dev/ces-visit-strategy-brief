@@ -249,7 +249,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       const nice = e.target?.priority === 'nice';
       skipped.push({
         activityId: e.a.id,
-        label: must ? `필수 ${typeNoun(e.a)} 포기: ${label(e.a)}` : nice ? `관심 ${typeNoun(e.a)} 제외: ${label(e.a)}` : `추천 후보 제외: ${label(e.a)}`,
+        label: must ? `필수 ${typeNoun(e.a)} 포기: ${label(e.a)}` : nice ? `선택 ${typeNoun(e.a)} 제외: ${label(e.a)}` : `추천 후보 제외: ${label(e.a)}`,
         isMust: must,
         isNice: nice,
         reason,
@@ -274,7 +274,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
           label: label(e.a),
           relation,
           status: 'needs-track',
-          note: `${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 브리프에서 ‘관심’이나 ‘필수’로 고르세요.`,
+          note: `${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 브리프에서 ‘선택’이나 ‘필수’로 고르세요.`,
         });
         continue;
       }
@@ -392,7 +392,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
           tx.kind === 'fixed' && ty.kind === 'fixed' && toMin(tx.start) < toMin(ty.end) && toMin(ty.start) < toMin(tx.end);
         conflicts.push({
           text: `${when(x, tx)}와 ${when(y, ty)}는 한 사람이 모두 소화할 수 없습니다. ${overlap ? '시간이 겹칩니다.' : '계획용 이동 여유를 둘 수 없습니다.'}`,
-          relax: '둘 중 하나를 ‘관심’으로 낮추거나, 같은 회사의 다른 담당자 브리프를 따로 만드세요.',
+          relax: '둘 중 하나를 ‘선택’으로 낮추거나, 같은 회사의 다른 담당자 브리프를 따로 만드세요.',
         });
       }
     }
@@ -409,7 +409,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
   const kindText: Record<string, string> = { booth: '부스', session: '발표', meeting: '미팅 희망' };
   for (const u of brief.unlisted) {
     needsCheck.push({
-      label: `${u.name} (${kindText[u.kind]}, ${u.priority === 'must' ? '필수' : '관심'})`,
+      label: `${u.name} (${kindText[u.kind]}, ${u.priority === 'must' ? '필수' : '선택'})`,
       text: '현재 검증 표본에 없음. CES에 참가하지 않는다는 뜻이 아니며, CES 공식 일정·전시사 목록에서 확인이 필요합니다.',
     });
   }

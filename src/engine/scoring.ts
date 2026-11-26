@@ -46,7 +46,7 @@ export function relevance(a: Activity, brief: Brief, ds: Dataset): Relevance {
   if (a.type === 'booth' && target && fit) reasons.push(fit);
   if (target?.priority === 'nice') {
     score += 6;
-    reasons.push(`관심으로 지정한 ${noun}입니다.`);
+    reasons.push(`‘선택’으로 지정한 ${noun}입니다.`);
   }
 
   const companies = targetedCompanyIds(brief, ds);

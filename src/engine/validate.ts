@@ -122,6 +122,45 @@ export function emptyDraft(): BriefDraft {
   };
 }
 
+/**
+ * 질문 순서: 1 방문 목적 → 2 일정·예산 → 3 발표·미팅(필요할 때만).
+ * 날짜가 발표 후보를 제한하므로 일정을 발표보다 먼저 묻는다.
+ */
+export const FIELD_STEP: Record<FieldId, 1 | 2 | 3> = {
+  productCategory: 1,
+  counterpart: 1,
+  nextStep: 1,
+  role: 1,
+  outcome: 1,
+  interests: 1,
+  interestOther: 1,
+  companyName: 1,
+  productName: 1,
+  industryOther: 1,
+  interestCompanies: 1,
+  date: 2,
+  availStart: 2,
+  availEnd: 2,
+  registrationDate: 2,
+  budget: 2,
+  transport: 2,
+  meals: 2,
+  unlisted: 3,
+};
+
+/**
+ * 이미 보여 준 오류만 다시 판정한다(입력 중에 새 오류를 늘어놓지 않는다).
+ * 올바른 값이 된 항목은 빠지고, 여전히 틀린 항목은 최신 문구로 바뀐다.
+ */
+export function reconcileErrors(shown: FieldError[], current: FieldError[]): FieldError[] {
+  const out: FieldError[] = [];
+  for (const e of shown) {
+    const now = current.find((c) => c.field === e.field);
+    if (now && !out.some((x) => x.field === now.field)) out.push(now);
+  }
+  return out;
+}
+
 export function validateStep(draft: BriefDraft, step: 1 | 2 | 3): FieldError[] {
   return validateAll(draft).errors.filter((e) => e.step === step);
 }
@@ -145,45 +184,45 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
 
   for (const u of draft.unlisted) {
     if (u.name.trim() === '' || u.name.length > 60) {
-      push('unlisted', 2, '목록 밖 회사 이름은 1~60자로 입력하세요.');
+      push('unlisted', 3, '목록 밖 회사 이름은 1~60자로 입력하세요.');
       break;
     }
   }
 
   if (!draft.date || !(EVENT.supportedDates as readonly string[]).includes(draft.date)) {
-    push('date', 3, '방문일을 1월 6일 또는 1월 7일 중에서 고르세요.');
+    push('date', 2, '방문일을 1월 6일 또는 1월 7일 중에서 고르세요.');
   }
   const startOk = isValidHHMM(draft.availStart);
   const endOk = isValidHHMM(draft.availEnd);
-  if (!startOk) push('availStart', 3, '시작 시각을 HH:MM 형식으로 입력하세요.');
-  if (!endOk) push('availEnd', 3, '종료 시각을 HH:MM 형식으로 입력하세요.');
+  if (!startOk) push('availStart', 2, '시작 시각을 HH:MM 형식으로 입력하세요.');
+  if (!endOk) push('availEnd', 2, '종료 시각을 HH:MM 형식으로 입력하세요.');
   if (startOk && endOk && toMin(draft.availEnd) <= toMin(draft.availStart)) {
-    push('availEnd', 3, '종료 시각이 시작 시각보다 늦어야 합니다.');
+    push('availEnd', 2, '종료 시각이 시작 시각보다 늦어야 합니다.');
   }
 
   if (!isIsoDate(draft.registrationDate)) {
-    push('registrationDate', 3, '등록 예정일을 YYYY-MM-DD 형식으로 입력하세요.');
+    push('registrationDate', 2, '등록 예정일을 YYYY-MM-DD 형식으로 입력하세요.');
   } else if (draft.heldPass === 'none') {
     if (draft.registrationDate < DATA_VERIFIED_AT) {
-      push('registrationDate', 3, `기준일(${DATA_VERIFIED_AT})보다 이른 날짜는 등록 예정일로 쓸 수 없습니다.`);
+      push('registrationDate', 2, `기준일(${DATA_VERIFIED_AT})보다 이른 날짜는 등록 예정일로 쓸 수 없습니다.`);
     } else if (draft.date && draft.registrationDate > draft.date) {
-      push('registrationDate', 3, '방문일보다 늦게 등록하면 그날 입장할 수 없습니다. 방문일 이전으로 고르세요.');
+      push('registrationDate', 2, '방문일보다 늦게 등록하면 그날 입장할 수 없습니다. 방문일 이전으로 고르세요.');
     }
   }
 
   let budgetUsd: number | null = null;
   if (!draft.budgetUndecided) {
-    if (draft.budgetText.trim() === '') push('budget', 3, '1인 입장 예산을 입력하거나 ‘미정’을 고르세요.');
+    if (draft.budgetText.trim() === '') push('budget', 2, '1인 입장 예산을 입력하거나 ‘미정’을 고르세요.');
     else {
       const p = parseUsd(draft.budgetText);
-      if (p.error) push('budget', 3, p.error);
+      if (p.error) push('budget', 2, p.error);
       else budgetUsd = p.value;
     }
   }
   const tr = parseUsd(draft.transportText);
-  if (tr.error) push('transport', 3, tr.error);
+  if (tr.error) push('transport', 2, tr.error);
   const ml = parseUsd(draft.mealsText);
-  if (ml.error) push('meals', 3, ml.error);
+  if (ml.error) push('meals', 2, ml.error);
 
   if (errors.length > 0) return { brief: null, errors };
 

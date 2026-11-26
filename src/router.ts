@@ -1,4 +1,5 @@
-export type View = (ctx: ViewContext) => { title: string; node: Node; afterMount?: () => void };
+/** afterMount가 true를 돌려주면 화면이 초점을 직접 옮긴 것이므로 제목 초점을 건너뛴다. */
+export type View = (ctx: ViewContext) => { title: string; node: Node; afterMount?: () => boolean | void };
 
 export interface ViewContext {
   navigate: (path: string) => void;
@@ -15,20 +16,22 @@ export function normalizePath(p: string): string {
 import { appHref, toAppPath } from './base.js';
 
 export function createRouter(root: HTMLElement, routes: Record<string, View>, notFound: View, wrap: (path: string, node: Node) => Node) {
+  let lastPath = '';
   const render = (opts: { focusMain?: boolean } = {}) => {
     const path = normalizePath(toAppPath(window.location.pathname));
+    lastPath = path;
     const view = routes[path] ?? notFound;
     const out = view(ctx);
     document.title = out.title;
     root.replaceChildren(wrap(path, out.node));
-    out.afterMount?.();
-    if (opts.focusMain) {
+    const handled = out.afterMount?.() === true;
+    if (opts.focusMain && !handled) {
       const h1 = root.querySelector<HTMLElement>('main h1');
       if (h1) {
         h1.setAttribute('tabindex', '-1');
         h1.focus({ preventScroll: true });
       }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
   };
   const navigate = (path: string) => {
@@ -39,7 +42,12 @@ export function createRouter(root: HTMLElement, routes: Record<string, View>, no
   };
   const ctx: ViewContext = { navigate, rerender: render };
 
-  window.addEventListener('popstate', () => render({ focusMain: true }));
+  // 같은 화면 안의 위치 이동(#)은 다시 그리지 않는다. 화면 경로가 바뀐 경우만 새로 그린다.
+  window.addEventListener('popstate', () => {
+    const now = normalizePath(toAppPath(window.location.pathname));
+    if (now === lastPath) return;
+    render({ focusMain: true });
+  });
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element | null)?.closest?.('a[data-link]') as HTMLAnchorElement | null;

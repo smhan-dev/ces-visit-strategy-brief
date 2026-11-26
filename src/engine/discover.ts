@@ -15,6 +15,8 @@ export interface BoothCandidate {
   roleEvidence: { text: string; basis: 'official-statement' | 'exhibit'; sources: VerifiedSource[] }[];
   /** 운영자 해석 */
   whyFit: string;
+  /** whyFit 중 운영자 해석 문장만(공식 사실 부분 제외) */
+  fitNote: string;
   question: string;
   nextStepMatch: boolean;
   nextStepNote: string;
@@ -79,6 +81,7 @@ export function discoverBooths(brief: Brief, exhibitors: readonly VerifiedExhibi
       locationSources: ex.location.confirmed ? [...ex.location.sources] : [],
       roleEvidence: evidence.map((r) => ({ text: r.text, basis: r.basis, sources: [...r.sources] })),
       whyFit: fitSentence(ex, brief.productCategory)!,
+      fitNote: ex.operator.productLinks.find((l) => l.product === brief.productCategory)?.text ?? '',
       question: ex.operator.questions[brief.nextStep] ?? ex.operator.questions.default,
       nextStepMatch,
       nextStepNote: nextStepMatch

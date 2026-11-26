@@ -1,0 +1,196 @@
+import { COUNTERPART_LABELS, DATE_SHORT, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, TOPIC_LABELS } from '../data/labels.js';
+import { SAMPLE_DATASET } from '../data/sample.js';
+import { activityLabel, usd } from '../engine/format.js';
+import type { PassOption } from '../engine/types.js';
+import type { BriefDraft } from '../engine/validate.js';
+import { shortActivityName } from '../engine/verdict.js';
+import { clearAll, setPendingFocus, setStep } from '../store.js';
+import type { ViewContext } from '../router.js';
+import { appHref } from '../base.js';
+import { h } from './dom.js';
+
+const ds = SAMPLE_DATASET;
+
+/* ---------- 용어 사전: 화면 전체에서 같은 뜻에 같은 말을 쓴다 ---------- */
+export const TERMS = {
+  must: '필수',
+  nice: '선택',
+  none: '안 함',
+  undecided: '미정',
+  unestimated: '미산정',
+  unknown: '미확인',
+  conditional: '조건부',
+  confirmed: '확정',
+} as const;
+
+/** 금액 + 상태어. 상태어는 문장을 읽지 않아도 보이도록 금액 바로 옆에 둔다. */
+export function moneyNode(p: PassOption): HTMLElement {
+  if (p.unavailable) return h('span', { class: 'amt' }, h('span', { class: 'amt-v' }, '구매 불가'));
+  const unknown = p.spend.unknown.length > 0;
+  return h(
+    'span',
+    { class: 'amt' },
+    h('span', { class: 'amt-v num' }, usd(p.spend.known)),
+    unknown ? h('span', { class: 'amt-plus' }, ` + 추가금`) : null,
+    h('span', { class: `amt-s ${unknown ? 'is-unknown' : p.conditional ? 'is-cond' : 'is-known'}` }, unknown ? TERMS.unknown : p.conditional ? TERMS.conditional : TERMS.confirmed),
+  );
+}
+
+/* ---------- 답 요약(항목·현재 값·그 항목 수정) ---------- */
+
+export interface AnswerItem {
+  key: string;
+  label: string;
+  value: string;
+  /** 수정 시 돌아갈 단계와 질문 id. booths면 부스 화면 */
+  step: 1 | 2 | 3 | 'booths';
+  focusId: string;
+}
+
+export function answerItems(d: BriefDraft, opts: { picked?: string[]; include?: (1 | 2 | 3 | 'booths')[] } = {}): AnswerItem[] {
+  const tgt = (kind: 'session' | 'meeting', pr?: 'must' | 'nice') =>
+    d.targets.filter((t) => t.kind === kind && (!pr || t.priority === pr));
+  const sessionName = (id: string) => {
+    const a = ds.activities.find((x) => x.id === id);
+    return a ? shortActivityName(a, ds) : id;
+  };
+  const sessionsText =
+    [
+      ...tgt('session', 'must').map((t) => `${TERMS.must} ${sessionName(t.refId)}`),
+      ...tgt('session', 'nice').map((t) => `${TERMS.nice} ${sessionName(t.refId)}`),
+    ].join(', ') || '없음';
+  const meetingsText = tgt('meeting').map((t) => ds.companies.find((c) => c.id === t.refId)?.name ?? t.refId).join(', ') || '없음';
+  const items: AnswerItem[] = [
+    { key: 'product', label: '우리 제품', value: d.productCategory ? PRODUCT_LABELS[d.productCategory] + (d.productName ? ` · ${d.productName}` : '') : '—', step: 1, focusId: 'f-productCategory' },
+    { key: 'counterpart', label: '만날 상대', value: d.counterpart ? COUNTERPART_LABELS[d.counterpart] : '—', step: 1, focusId: 'f-counterpart' },
+    { key: 'nextStep', label: '다음 단계', value: d.nextStep ? NEXT_STEP_LABELS[d.nextStep] : '—', step: 1, focusId: 'f-nextStep' },
+    {
+      key: 'role',
+      label: '역할·성과',
+      value: d.role && d.outcome ? `${ROLE_LABELS[d.role]} · ${OUTCOME_LABELS[d.outcome]}` : '—',
+      step: 1,
+      focusId: 'f-role',
+    },
+    {
+      key: 'interests',
+      label: '관심 기술',
+      value: [...d.interests.map((t) => TOPIC_LABELS[t]), ...(d.interestOtherOn && d.interestOther ? [`기타: ${d.interestOther}`] : [])].join(', ') || '선택 안 함',
+      step: 1,
+      focusId: 'f-interests',
+    },
+    { key: 'date', label: '방문', value: d.date ? `${DATE_SHORT[d.date]} ${d.availStart}–${d.availEnd}` : '—', step: 2, focusId: 'f-date' },
+    { key: 'budget', label: '입장 예산', value: d.budgetUndecided ? TERMS.undecided : d.budgetText ? `$${d.budgetText}` : '—', step: 2, focusId: 'f-budget' },
+    {
+      key: 'pass',
+      label: '보유 패스·대표단',
+      value: `${d.heldPass === 'none' ? '보유 없음' : d.heldPass === 'standard' ? 'Standard 보유' : 'Premium 보유'} · 대표단 ${d.delegation === 'none' ? '없음' : d.delegation === 'reviewing' ? '검토 중' : '확보'} · 등록 ${d.registrationDate}`,
+      step: 2,
+      focusId: 'f-heldPass',
+    },
+    { key: 'sessions', label: '발표', value: sessionsText, step: 3, focusId: 'sessions-panel-h' },
+    { key: 'meetings', label: '미팅 희망', value: meetingsText, step: 3, focusId: 'meetings-panel-h' },
+  ];
+  if (opts.picked) {
+    items.push({
+      key: 'booths',
+      label: '담은 부스',
+      value: opts.picked.map((id) => {
+        const a = ds.activities.find((x) => x.id === id);
+        return a ? activityLabel(a, ds) : id;
+      }).join(', ') || '없음',
+      step: 'booths',
+      focusId: '',
+    });
+  }
+  return opts.include ? items.filter((i) => opts.include!.includes(i.step)) : items;
+}
+
+/** 각 행에 ‘수정’ 링크. 누르면 해당 질문으로 바로 가서 초점을 둔다. */
+export function answersList(items: AnswerItem[], ctx: ViewContext, onLocalEdit?: (item: AnswerItem) => boolean): HTMLElement {
+  return h(
+    'dl',
+    { class: 'answers' },
+    items.map((it) =>
+      h(
+        'div',
+        { class: 'answer-row' },
+        h('dt', null, it.label),
+        h('dd', null, it.value),
+        h(
+          'dd',
+          { class: 'answer-edit' },
+          h(
+            'a',
+            {
+              href: appHref(it.step === 'booths' ? '/booths' : '/brief'),
+              onclick: (e: Event) => {
+                e.preventDefault();
+                if (onLocalEdit?.(it)) return;
+                if (it.step === 'booths') {
+                  ctx.navigate('/booths');
+                  return;
+                }
+                setPendingFocus({ step: it.step, id: it.focusId });
+                setStep(it.step);
+                ctx.navigate('/brief');
+              },
+            },
+            '수정',
+            h('span', { class: 'sr-only' }, ` ${it.label}`),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/* ---------- 입력 지우기: 브리프·결과에서 같은 확인 절차 ---------- */
+
+let flashMessage: string | null = null;
+export function takeFlash(): string | null {
+  const m = flashMessage;
+  flashMessage = null;
+  return m;
+}
+
+export function clearControl(ctx: ViewContext): HTMLElement {
+  const btn = h('button', { type: 'button', class: 'btn btn-text', 'aria-expanded': 'false', 'aria-controls': 'clear-confirm' }, '입력 지우기');
+  const row = h('div', { class: 'confirm-row', id: 'clear-confirm', hidden: true, role: 'group', 'aria-label': '입력 지우기 확인' });
+  const cancel = () => {
+    row.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.focus();
+  };
+  btn.addEventListener('click', () => {
+    row.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    row.querySelector<HTMLButtonElement>('button')?.focus();
+  });
+  row.append(
+    h('span', null, '이 탭에 저장한 브리프·부스 선택·예시 수정값을 모두 지웁니다.'),
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'btn btn-secondary',
+        onclick: () => {
+          clearAll();
+          flashMessage = '입력을 지웠습니다.';
+          ctx.rerender({ focusMain: true });
+        },
+      },
+      '모두 지우기',
+    ),
+    h('button', { type: 'button', class: 'btn btn-text', onclick: cancel }, '취소'),
+  );
+  return h('div', { class: 'clear-area no-print' }, btn, row);
+}
+
+/** 화면 안에서 위치로 이동(주소·기록을 바꾸지 않고 초점까지 옮긴다) */
+export function jumpTo(id: string): void {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
+}

@@ -128,12 +128,37 @@ export function setUi(ui: UiState): void {
   write(`ui.${getActiveSlot()}`, ui);
 }
 
-/** 예시 보기: 예시 칸을 가상 프로필로 되돌리고 활성화한다. */
+/**
+ * 예시 보기: 예시 칸을 활성화한다. 이 탭에서 예시를 이미 고쳤다면 그 값을 보존한다
+ * (예시 ↔ 내 입력을 오가도 양쪽 값이 남는다). 처음 값이 필요하면 resetExample을 쓴다.
+ */
 export function loadExample(): void {
+  if (read<unknown>('draft.example') === null) resetExample();
+  setActiveSlot('example');
+}
+
+/** 예시를 가상 프로필 처음 값으로 되돌린다. */
+export function resetExample(): void {
   write('draft.example', briefToDraft(EXAMPLE_HANBIT));
   write('step.example', 1);
   write('ui.example', { optionId: null, stopNumber: null });
-  setActiveSlot('example');
+}
+
+/** 결과·부스 화면의 ‘수정’ 링크가 가리킬 질문. 화면 상태일 뿐 고객 입력 값은 아니다. */
+export interface PendingFocus {
+  step: 1 | 2 | 3;
+  id: string;
+}
+
+export function setPendingFocus(f: PendingFocus): void {
+  write('focus', f);
+}
+
+export function takePendingFocus(): PendingFocus | null {
+  const f = read<PendingFocus>('focus');
+  st.removeItem(PREFIX + 'focus');
+  if (!f || (f.step !== 1 && f.step !== 2 && f.step !== 3) || typeof f.id !== 'string' || !/^[a-zA-Z0-9-]{1,40}$/.test(f.id)) return null;
+  return f;
 }
 
 /** 입력 지우기: 이 탭에 저장한 브리프·예시 수정값·화면 상태를 모두 지운다. */
@@ -141,5 +166,6 @@ export function clearAll(): void {
   for (const slot of ['own', 'example'] as const) {
     for (const k of ['draft', 'submitted', 'step', 'ui']) st.removeItem(`${PREFIX}${k}.${slot}`);
   }
+  st.removeItem(PREFIX + 'focus');
   setActiveSlot('own');
 }
