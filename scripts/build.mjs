@@ -1,6 +1,6 @@
 // 정적 빌드 마무리: HTML·CSS 복사, SPA 경로용 index.html 복제, 폰트 CSS 생성.
 // 사용: node scripts/build.mjs --clean (tsc 전에 dist 비우기) / node scripts/build.mjs (tsc 후 자산 복사)
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,12 +21,25 @@ mkdirSync(join(dist, 'assets'), { recursive: true });
 copyFileSync(join(root, 'src', 'styles', 'app.css'), join(dist, 'assets', 'app.css'));
 
 // 새로고침·직접 접근 시 빈 화면이 되지 않도록 각 경로에 같은 셸을 둔다.
+// 자산 경로는 상대 경로라 도메인 루트와 하위 경로(GitHub Pages 프로젝트 사이트 등) 모두에서 동작한다.
+const shell = readFileSync(join(root, 'index.html'), 'utf-8');
+if (!shell.includes('"./assets/')) {
+  console.error('index.html의 자산 경로는 ./assets/ 로 시작해야 합니다.');
+  process.exit(1);
+}
 for (const route of ['', 'brief', 'booths', 'routes']) {
   const dir = join(dist, route);
   mkdirSync(dir, { recursive: true });
-  copyFileSync(join(root, 'index.html'), join(dir, 'index.html'));
+  writeFileSync(join(dir, 'index.html'), route ? shell.replaceAll('"./assets/', '"../assets/') : shell);
 }
-copyFileSync(join(root, 'index.html'), join(dist, '404.html'));
+// 404.html은 어느 깊이의 주소에서든 열리므로 <base>로 기준 경로를 고정한다.
+// 하위 경로에 배포할 때만 BASE_PATH를 지정한다(예: BASE_PATH=/ces-visit-strategy-brief/ npm run build).
+const basePath = process.env.BASE_PATH || '/';
+if (!/^\/([A-Za-z0-9._-]+\/)*$/.test(basePath)) {
+  console.error(`BASE_PATH는 /로 시작하고 /로 끝나는 경로여야 합니다: ${basePath}`);
+  process.exit(1);
+}
+writeFileSync(join(dist, '404.html'), shell.replace('<head>', `<head>\n    <base href="${basePath}" />`).replaceAll('"./assets/', '"assets/'));
 
 /*
  * 폰트: 라이선스(SIL OFL 1.1)를 확인한 파일만 public/fonts/에 넣으면 함께 배포한다.
@@ -49,7 +62,7 @@ if (bundled.size > 0) cpSync(fontDir, join(dist, 'assets', 'fonts'), { recursive
 
 const faces = FONTS.map((f) => {
   const srcs = f.local.map((n) => `local('${n}')`);
-  if (bundled.has(f.file)) srcs.push(`url('/assets/fonts/${f.file}') format('woff2')`);
+  if (bundled.has(f.file)) srcs.push(`url('fonts/${f.file}') format('woff2')`);
   return `@font-face {\n  font-family: '${f.family}';\n  font-style: normal;\n  font-weight: ${f.weight};\n  font-display: swap;\n  src: ${srcs.join(', ')};\n}`;
 });
 const included = FONTS.filter((f) => bundled.has(f.file)).map((f) => f.file);
@@ -58,4 +71,4 @@ writeFileSync(
   `/* 자동 생성(scripts/build.mjs). 포함된 폰트 파일: ${included.length ? included.join(', ') : '없음(설치된 글꼴·시스템 폴백 사용)'} */\n${faces.join('\n')}\n`,
 );
 
-console.log(`빌드 완료: dist/ (폰트 파일 ${included.length}개 포함)`);
+console.log(`빌드 완료: dist/ (폰트 파일 ${included.length}개 포함, 404 기준 경로 ${basePath})`);

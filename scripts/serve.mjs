@@ -37,7 +37,8 @@ export function startServer(port = Number(process.env.PORT) || 5173, host = proc
         res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('not found');
         return;
       }
-      file = join(root, 'index.html');
+      // 하위 깊이의 주소에서도 자산이 로드되도록 <base>가 있는 404.html을 쓴다(기존처럼 200 응답).
+      file = existsSync(join(root, '404.html')) ? join(root, '404.html') : join(root, 'index.html');
     }
     res.writeHead(200, {
       'content-type': TYPES[extname(file)] || 'application/octet-stream',
@@ -45,7 +46,7 @@ export function startServer(port = Number(process.env.PORT) || 5173, host = proc
       'x-content-type-options': 'nosniff',
       'referrer-policy': 'no-referrer',
       'content-security-policy':
-        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
     });
     res.end(readFileSync(file));
   });

@@ -16,6 +16,7 @@ import { sourceLink } from './links.js';
 import type { View, ViewContext } from '../router.js';
 import { h, srOnly, type Child } from './dom.js';
 import { productTitle } from './layout.js';
+import { appHref } from '../base.js';
 import { mapLegend, renderMap } from './map.js';
 
 const ds = SAMPLE_DATASET;
@@ -117,7 +118,7 @@ function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', messag
           'a',
           {
             class: 'btn btn-primary',
-            href: '/brief',
+            href: appHref('/brief'),
             onclick: (e: Event) => {
               e.preventDefault();
               ctx.navigate('/brief');
@@ -204,7 +205,7 @@ export const routesView: View = (ctx) => {
     h(
       'div',
       { class: 'cta-row no-print' },
-      h('a', { class: 'btn btn-secondary', href: '/brief', onclick: editBrief }, '조건 수정'),
+      h('a', { class: 'btn btn-secondary', href: appHref('/brief'), onclick: editBrief }, '조건 수정'),
       h(
         'button',
         {
@@ -236,7 +237,7 @@ export const routesView: View = (ctx) => {
           'a',
           {
             class: 'btn-text no-print',
-            href: '/booths',
+            href: appHref('/booths'),
             onclick: (e: Event) => {
               e.preventDefault();
               ctx.navigate('/booths');
@@ -742,7 +743,7 @@ function noRouteHelp(rec: Recommendation, edit: (e: Event) => void): Child {
     { class: 'no-route' },
     h('h2', null, '추천할 루트가 없습니다'),
     h('p', null, rec.reason),
-    h('a', { class: 'btn btn-primary no-print', href: '/brief', onclick: edit }, '조건 수정'),
+    h('a', { class: 'btn btn-primary no-print', href: appHref('/brief'), onclick: edit }, '조건 수정'),
   );
 }
 

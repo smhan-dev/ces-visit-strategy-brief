@@ -1,6 +1,7 @@
 import { BRAND, DATA_VERIFIED_AT } from '../config.js';
 import { SAMPLE_DATASET } from '../data/sample.js';
 import { h } from './dom.js';
+import { appHref } from '../base.js';
 
 export function productTitle(): string {
   return `${BRAND.productName}${BRAND.productNameNote ? ` (${BRAND.productNameNote})` : ''}`;
@@ -20,7 +21,7 @@ export function layout(path: string, content: Node): Node {
         { class: 'wrap header-inner' },
         h(
           'a',
-          { class: 'brand', href: '/', 'data-link': true, 'aria-label': `${BRAND.operatorName} ${productTitle()} 처음으로` },
+          { class: 'brand', href: appHref('/'), 'data-link': true, 'aria-label': `${BRAND.operatorName} ${productTitle()} 처음으로` },
           h('span', { class: 'wordmark' }, BRAND.operatorName),
           h('span', { class: 'brand-rule', 'aria-hidden': 'true' }),
           h(
@@ -33,9 +34,9 @@ export function layout(path: string, content: Node): Node {
         h(
           'nav',
           { class: 'site-nav no-print', 'aria-label': '주요 화면' },
-          h('a', { href: '/brief', 'data-link': true, 'aria-current': path === '/brief' ? 'page' : null }, '회사 브리프'),
-          h('a', { href: '/booths', 'data-link': true, 'aria-current': path === '/booths' ? 'page' : null }, '부스 발견'),
-          h('a', { href: '/routes', 'data-link': true, 'aria-current': path === '/routes' ? 'page' : null }, '루트 비교'),
+          h('a', { href: appHref('/brief'), 'data-link': true, 'aria-current': path === '/brief' ? 'page' : null }, '회사 브리프'),
+          h('a', { href: appHref('/booths'), 'data-link': true, 'aria-current': path === '/booths' ? 'page' : null }, '부스 발견'),
+          h('a', { href: appHref('/routes'), 'data-link': true, 'aria-current': path === '/routes' ? 'page' : null }, '루트 비교'),
         ),
       ),
     ),

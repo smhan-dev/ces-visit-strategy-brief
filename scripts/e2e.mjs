@@ -1,9 +1,11 @@
 // 화면 흐름 점검(선택). 앱 의존성에는 넣지 않았다.
 //   PLAYWRIGHT_CORE=/path/to/playwright-core CHROME_PATH=/path/to/chrome npm run e2e
 // 결과: artifacts/e2e/results.json, observations.json, 스크린샷·PDF·메모
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { extname, resolve } from 'node:path';
 import { startServer } from './serve.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -580,7 +582,63 @@ async function oldStorage(width, height, tag) {
   await ctx.close();
 }
 
+/* ---------- 정적 호스팅: 하위 경로(GitHub Pages 프로젝트 사이트 방식)·file:// ---------- */
+const PREFIX = '/ces-visit-strategy-brief/';
+function pagesLikeServer(dir, prefix) {
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+  const srv = createServer((req, res) => {
+    const u = new URL(req.url, 'http://x');
+    if (!u.pathname.startsWith(prefix)) return res.writeHead(404).end();
+    let file = resolve(dir, '.' + '/' + decodeURIComponent(u.pathname.slice(prefix.length)));
+    if (!file.startsWith(dir)) return res.writeHead(400).end();
+    if (existsSync(file) && statSync(file).isDirectory()) {
+      if (!u.pathname.endsWith('/')) return res.writeHead(301, { location: u.pathname + '/' }).end();
+      file = join(file, 'index.html');
+    }
+    if (!existsSync(file)) return res.writeHead(404, { 'content-type': types['.html'] }).end(readFileSync(join(dir, '404.html')));
+    res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream' }).end(readFileSync(file));
+  });
+  return new Promise((ok) => srv.listen(0, '127.0.0.1', () => ok(srv)));
+}
+
+async function hosting(tag) {
+  const dist = join(root, 'dist');
+  const srv = await pagesLikeServer(dist, PREFIX);
+  const sub = `http://127.0.0.1:${srv.address().port}${PREFIX}`;
+  const { ctx, page, log } = await newPage(1280, 900);
+  const bad = [];
+  page.on('response', (r) => r.status() >= 400 && bad.push(`${r.status()} ${new URL(r.url()).pathname}`));
+  for (const [p, want] of [['', 'CES에서 누구를'], ['brief/', '회사 브리프'], ['booths', '부스'], ['routes', '브리프']]) {
+    await page.goto(sub + p);
+    const h1 = await page.locator('main h1').innerText();
+    const css = await page.evaluate(() => getComputedStyle(document.body).fontSize);
+    check(`${tag} 하위 경로 ${PREFIX}${p}: 화면·스타일 로드`, h1.includes(want) && css === '17px', `${h1.slice(0, 30)} / ${css}`);
+  }
+  check(`${tag} 하위 경로: 자산 4xx 없음`, bad.length === 0, bad.join(' '));
+  await page.goto(sub);
+  await page.getByRole('button', { name: '모빌리티 팀 예시 보기' }).click();
+  await page.waitForURL(`**${PREFIX}routes`);
+  const navHrefs = await page.locator('.site-nav a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  check(`${tag} 하위 경로: 이동 주소·링크가 기준 경로 안에 있음`, navHrefs.every((h) => h.startsWith(PREFIX)), navHrefs.join(' '));
+  await page.reload();
+  check(`${tag} 하위 경로: 결과 새로고침 유지`, (await page.locator('main h1').innerText()).includes('Standard 패스($149)'));
+  check(`${tag} 하위 경로 콘솔 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
+  await ctx.close();
+  srv.close();
+
+  const f = await newPage(1280, 900);
+  await f.page.goto(pathToFileURL(join(dist, 'index.html')).href);
+  await f.page.waitForTimeout(3500);
+  const fb = await f.page.evaluate(() => {
+    const el = document.querySelector('.boot-fallback');
+    return el ? { opacity: getComputedStyle(el).opacity, text: el.textContent } : null;
+  });
+  check(`${tag} file://로 직접 열면 빈 화면 대신 실행 안내`, !!fb && fb.opacity === '1' && fb.text.includes('npm start'), fb ? fb.text.trim().slice(0, 40) : 'none');
+  await f.ctx.close();
+}
+
 try {
+  await hosting('static');
   for (const [w, hgt, tag] of [
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],

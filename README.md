@@ -16,7 +16,14 @@ npm start            # 빌드 후 http://127.0.0.1:5173/ 에서 실행 (PORT=808
 npm run preview      # 이미 빌드한 dist/ 만 서빙
 ```
 
-`dist/`는 정적 파일입니다. `/brief`, `/booths`, `/routes`에도 같은 `index.html`을 두었으므로 아무 정적 서버에서나 새로고침·직접 접근이 됩니다.
+`dist/`는 정적 파일입니다. `/brief`, `/booths`, `/routes`에도 같은 화면 셸을 두었으므로 아무 정적 서버에서나 새로고침·직접 접근이 됩니다.
+
+### 정적 호스팅·경로
+
+- 올릴 폴더는 빌드된 **`dist/`** 입니다. 프로젝트 루트의 `index.html`은 빌드 전 원본이라 그대로 서빙하면 앱이 뜨지 않고 안내 문구만 보입니다.
+- 자산 경로는 상대 경로이고 앱이 기준 경로를 스스로 계산하므로, 도메인 루트(`/`)와 하위 경로(예: GitHub Pages 프로젝트 사이트 `/ces-visit-strategy-brief/`) 모두 같은 빌드로 동작합니다.
+- 하위 경로에 올릴 때는 없는 주소용 `404.html`이 자산을 찾도록 `BASE_PATH`를 지정해 빌드합니다: `BASE_PATH=/ces-visit-strategy-brief/ npm run build` (Windows PowerShell: `$env:BASE_PATH='/ces-visit-strategy-brief/'; npm run build`). 지정하지 않으면 `/` 기준입니다.
+- `dist/index.html`을 파일로 직접 여는 방식(`file://`)은 브라우저가 ES 모듈 로딩을 막아 지원하지 않습니다. 이때는 빈 화면 대신 실행 방법 안내가 나옵니다. `npm start` 또는 정적 서버로 여세요.
 
 화면 흐름 점검(선택): Chromium과 `playwright-core`가 있으면 390px·1280px에서 예시 → 입력 수정 → 다른 추천 → 핀 선택 → 메모 복사 → 인쇄를 자동 확인합니다.
 

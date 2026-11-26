@@ -12,9 +12,11 @@ export function normalizePath(p: string): string {
   return path || '/';
 }
 
+import { appHref, toAppPath } from './base.js';
+
 export function createRouter(root: HTMLElement, routes: Record<string, View>, notFound: View, wrap: (path: string, node: Node) => Node) {
   const render = (opts: { focusMain?: boolean } = {}) => {
-    const path = normalizePath(window.location.pathname);
+    const path = normalizePath(toAppPath(window.location.pathname));
     const view = routes[path] ?? notFound;
     const out = view(ctx);
     document.title = out.title;
@@ -30,8 +32,8 @@ export function createRouter(root: HTMLElement, routes: Record<string, View>, no
     }
   };
   const navigate = (path: string) => {
-    if (normalizePath(path) !== normalizePath(window.location.pathname)) {
-      window.history.pushState({}, '', path);
+    if (normalizePath(path) !== normalizePath(toAppPath(window.location.pathname))) {
+      window.history.pushState({}, '', appHref(path));
     }
     render({ focusMain: true });
   };
@@ -43,7 +45,7 @@ export function createRouter(root: HTMLElement, routes: Record<string, View>, no
     const a = (e.target as Element | null)?.closest?.('a[data-link]') as HTMLAnchorElement | null;
     if (!a || a.origin !== window.location.origin) return;
     e.preventDefault();
-    navigate(a.pathname);
+    navigate(toAppPath(a.pathname));
   });
   return { render, navigate };
 }

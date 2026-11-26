@@ -9,6 +9,7 @@ import { toHHMM } from '../engine/time.js';
 import { loadExample, setActiveSlot } from '../store.js';
 import type { View } from '../router.js';
 import { h } from './dom.js';
+import { appHref } from '../base.js';
 import { productTitle } from './layout.js';
 
 interface PreviewRow {
@@ -80,7 +81,7 @@ export const landingView: View = (ctx) => {
           h(
             'div',
             { class: 'cta-row' },
-            h('a', { class: 'btn btn-primary', href: '/brief', onclick: openOwn }, '우리 회사 루트 설계'),
+            h('a', { class: 'btn btn-primary', href: appHref('/brief'), onclick: openOwn }, '우리 회사 루트 설계'),
             h('button', { type: 'button', class: 'btn btn-on-ink', onclick: openExample }, '모빌리티 팀 예시 보기'),
           ),
         ),

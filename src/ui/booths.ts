@@ -8,6 +8,7 @@ import { getActiveSlot, getDraft, isSubmitted, loadExample, saveDraft, setStep }
 import type { View, ViewContext } from '../router.js';
 import { h } from './dom.js';
 import { productTitle } from './layout.js';
+import { appHref } from '../base.js';
 import { sourceLink } from './links.js';
 
 type PickState = 'picked' | 'excluded' | 'none';
@@ -51,7 +52,7 @@ function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', messag
           'a',
           {
             class: 'btn btn-primary',
-            href: '/brief',
+            href: appHref('/brief'),
             onclick: (e: Event) => {
               e.preventDefault();
               setStep(1);
@@ -223,7 +224,7 @@ export const boothsView: View = (ctx) => {
       h(
         'div',
         { class: 'cta-row no-print' },
-        h('a', { class: 'btn btn-secondary', href: '/brief', onclick: editBrief }, '입력 수정'),
+        h('a', { class: 'btn btn-secondary', href: appHref('/brief'), onclick: editBrief }, '입력 수정'),
       ),
       dropped.length
         ? h(
@@ -264,7 +265,7 @@ export const boothsView: View = (ctx) => {
           'a',
           {
             class: 'btn btn-primary',
-            href: '/routes',
+            href: appHref('/routes'),
             onclick: (e: Event) => {
               e.preventDefault();
               ctx.navigate('/routes');
