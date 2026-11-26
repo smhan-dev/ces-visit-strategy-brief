@@ -6,7 +6,7 @@ import { EXHIBITOR_RECORDS } from './exhibitors.js';
 import { sessionUrl } from './sources.js';
 
 /*
- * CES 2027 모빌리티·차량 소프트웨어·피지컬 AI 검증 표본 (확인일 2026-11-26).
+ * CES 2027 모빌리티·차량 소프트웨어·피지컬 AI 공개 자료 (확인일 2026-11-26).
  * 전체 일정이나 실시간 정보가 아니다. 한 줄을 바꾸려면 해당 활동 객체의 facts만 고친다.
  * 부스(전시사)는 exhibitors.ts에서 관리하고, 여기서 검사 후 루트 계산용 활동으로 합친다.
  * facts = 공개 사실, planner = 기획자가 제안한 주제 분류·질문.
@@ -19,7 +19,7 @@ export const COMPANIES: Company[] = [
     id: 'sonatus',
     name: 'Sonatus',
     intro: '차량 소프트웨어 기업. CES 2027 부스에서 차량 데이터·AI 검증을 소개합니다.',
-    meetingFact: '공개 부스는 Standard로 방문 가능. 담당팀 미팅은 공식 경로로 별도 요청해야 하며 확정된 것이 없습니다.',
+    meetingFact: '공개 부스는 Standard로 방문 가능. 담당팀 미팅은 해당 기업에 직접 문의할 수 있으며 현재 미팅은 확정되지 않았습니다.',
     sources: [{ label: 'Sonatus at CES 2027', url: 'https://www.sonatus.com/sonatus-at-ces-2027/' }],
   },
   {
@@ -39,21 +39,21 @@ export const COMPANIES: Company[] = [
     id: 'nvidia',
     name: 'NVIDIA',
     intro: 'AI 컴퓨팅 기업. ‘Inside the AI Factory’ 세션의 관련 기업으로 표기돼 있습니다.',
-    meetingFact: '표본에 공개 부스·미팅 정보가 없습니다.',
+    meetingFact: '검토한 자료에 공개 부스·미팅 정보가 없습니다.',
     sources: [{ label: 'CES 일정: Inside the AI Factory', url: sessionUrl('inside-the-ai-factory-engineering-intelligence-at-scale') }],
   },
   {
     id: 'ptc',
     name: 'PTC',
     intro: '제품 개발 소프트웨어 기업. ‘Inside the AI Factory’ 세션의 관련 기업으로 표기돼 있습니다.',
-    meetingFact: '표본에 공개 부스·미팅 정보가 없습니다.',
+    meetingFact: '검토한 자료에 공개 부스·미팅 정보가 없습니다.',
     sources: [{ label: 'CES 일정: Inside the AI Factory', url: sessionUrl('inside-the-ai-factory-engineering-intelligence-at-scale') }],
   },
   {
     id: 'ey',
     name: 'EY',
     intro: '글로벌 회계·컨설팅 기업. ‘The End of the Disposable Car’ 세션을 주관합니다.',
-    meetingFact: '표본에 공개 부스·미팅 정보가 없습니다.',
+    meetingFact: '검토한 자료에 공개 부스·미팅 정보가 없습니다.',
     sources: [
       {
         label: 'CES 일정: The End of the Disposable Car',
@@ -72,7 +72,7 @@ export const COMPANIES: Company[] = [
     id: 'aptiv',
     name: 'Aptiv',
     intro: '차량 기술 기업. 1/6 피지컬 AI 검증, 1/7 차량 내 맥락 인식 AI 세션을 주관합니다.',
-    meetingFact: '표본에 공개 부스·미팅 정보가 없습니다.',
+    meetingFact: '검토한 자료에 공개 부스·미팅 정보가 없습니다.',
     sources: [
       {
         label: 'CES 일정: Trusting AI in the Real World',
@@ -294,7 +294,7 @@ export const SAMPLE_EXHIBITORS: readonly VerifiedExhibitor[] = VALIDATED.exhibit
 export const EXHIBITOR_ISSUES = VALIDATED.issues;
 
 export const SAMPLE_BASE: DatasetBase = {
-  label: 'CES 2027 모빌리티·차량 소프트웨어·피지컬 AI 검증 표본',
+  label: 'CES 2027 모빌리티·차량 소프트웨어·피지컬 AI 공개 자료',
   verifiedAt: V,
   companies: COMPANIES,
   tracks: TRACKS,

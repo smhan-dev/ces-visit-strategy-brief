@@ -10,6 +10,11 @@ import { rangeText } from './time.js';
  */
 export function buildMemo(brief: Brief, rec: Recommendation, option: RouteOption, ds: Dataset): string {
   const lines: string[] = [];
+  const meetings = rec.meetings.map((meeting) => {
+    const related = option.stops.filter((stop) => ds.activities.find((activity) => activity.id === stop.activityId)?.facts.companyIds.includes(meeting.companyId));
+    const stop = related.find((stop) => ds.activities.find((activity) => activity.id === stop.activityId)?.type === 'booth') ?? related[0];
+    return { ...meeting, inRouteStopNumber: stop?.number ?? null };
+  });
   const who = brief.companyName || '우리 회사';
   const industry = brief.industry ? ` · ${brief.industry === 'other' ? brief.industryOther || '기타' : INDUSTRY_LABELS[brief.industry]}` : '';
   lines.push(`[CES 2027 미팅 준비 메모] ${who}${industry} · ${ROLE_LABELS[brief.role]} 담당 · ${DATE_LABELS[brief.date]}`);
@@ -29,23 +34,23 @@ export function buildMemo(brief: Brief, rec: Recommendation, option: RouteOption
     lines.push(`   질문: ${s.question}`);
     const next =
       a.type === 'booth'
-        ? s.meetingNote && s.meetingNote.includes('미팅 희망')
-          ? '부스에서 공식 문의 경로를 확인하고, 담당팀 미팅은 공식 경로로 별도 요청(현재 미확정).'
-          : '부스에서 공식 문의 경로와 공개 자료 위치를 확인.'
-        : '발표 후 공개 Q&A 또는 공식 경로로 후속 자료를 요청.';
+        ? meetings.some((meeting) => a.facts.companyIds.includes(meeting.companyId))
+          ? '부스에서 공식 문의 경로를 확인하고 담당팀 미팅을 직접 문의할 수 있습니다(현재 미확정).'
+          : '부스에서 공식 문의 경로와 공개 자료 위치를 확인할 수 있습니다.'
+        : '발표 후 공개 Q&A에 참여하거나 공식 경로로 후속 자료를 요청할 수 있습니다.';
     lines.push(`   다음 요청: ${next}`);
     lines.push(`   출처: ${a.facts.sources.map((x) => x.url).join(' , ')} (확인일 ${a.facts.verifiedAt})`);
     lines.push('');
   }
 
-  const offRoute = rec.meetings.filter((m) => m.inRouteStopNumber === null);
-  if (rec.meetings.length > 0) {
+  const offRoute = meetings.filter((m) => m.inRouteStopNumber === null);
+  if (meetings.length > 0) {
     lines.push('미팅 희망(일정 아님):');
-    for (const m of rec.meetings) {
-      const where = m.inRouteStopNumber !== null ? `루트 ${m.inRouteStopNumber}번에서 공식 경로 확인` : '루트에 해당 기업 활동 없음';
-      lines.push(`- ${m.companyName}(${m.priority === 'must' ? '필수' : '선택'}): 공식 경로로 별도 요청, 미확정 · ${where}`);
+    for (const m of meetings) {
+      const where = m.inRouteStopNumber !== null ? `방문 순서 ${m.inRouteStopNumber}번에서 공식 경로 확인` : '선택한 일정에 해당 기업 활동 없음';
+      lines.push(`- ${m.companyName}(${m.priority === 'must' ? '필수' : '선택'}): 해당 기업에 직접 문의, 미확정 · ${where}`);
     }
-    if (offRoute.length > 0) lines.push('  루트 밖 기업은 공식 웹사이트·CES 전시사 페이지의 문의 경로를 먼저 확인하세요.');
+    if (offRoute.length > 0) lines.push('  일정에 없는 기업은 공식 웹사이트·CES 전시사 페이지의 문의 경로를 먼저 확인하십시오.');
     lines.push('');
   }
   if (rec.needsCheck.length > 0) {

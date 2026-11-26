@@ -292,13 +292,13 @@ describe('사례 4: 가격 경계·대표단·보유 패스·예외 입력', () 
     const r = recommend(b({ unlisted: [{ name: 'Acme Robotics', kind: 'booth', priority: 'must' }] }));
     const n = r.needsCheck.find((x) => x.label.includes('Acme Robotics'))!;
     assert.ok(n);
-    assert.match(n.text, /현재 검증 표본에 없음/);
+    assert.match(n.text, /검토한 자료에 없음/);
     assert.doesNotMatch(n.text, /불참/);
     assert.equal(r.status, 'ok', '표본 밖 기업은 다른 추천을 막지 않는다');
 
     const other = recommend(b({ interests: [], targets: [], interestOther: '의료기기' }));
     assert.equal(other.status, 'empty');
-    assert.match(other.headline, /현재 검증 표본에 없습니다/);
+    assert.match(other.headline, /검토한 자료에 없습니다/);
     assert.equal(other.options.length, 0);
   });
 
@@ -386,7 +386,7 @@ describe('일관성: 비용·시간표·지도·메모가 같은 루트를 참�
     const m = r.meetings.find((x) => x.companyId === 'sonatus')!;
     const booth = r.options[0]!.stops.find((s) => s.activityId === SONATUS)!;
     assert.equal(m.inRouteStopNumber, booth.number);
-    assert.match(m.text, /확정된 미팅이 아닙니다/);
+    assert.match(m.text, /미팅은 확정되지 않았습니다/);
   });
 
   it('같은 입력은 같은 결과(순수함수)', () => {
@@ -440,5 +440,21 @@ describe('입력 검증', () => {
     assert.ok(validateAll({ ...draft, registrationDate: '2026-11-25' }).errors.some((e) => e.field === 'registrationDate'));
     assert.ok(validateAll({ ...draft, registrationDate: '2027-01-08' }).errors.some((e) => e.field === 'registrationDate'));
     assert.equal(validateAll({ ...draft, registrationDate: '2026-12-01' }).errors.length, 0);
+  });
+});
+
+
+describe('선택 일정의 미팅 준비 메모', () => {
+  it('다른 일정안을 선택하면 해당 안의 방문 순서로 미팅 기업을 안내한다', () => {
+    const rec = recommend(EXAMPLE_HANBIT);
+    const primary = rec.options[0]!;
+    const alternative = rec.options.find((option) => option.id !== primary.id && option.moves < primary.moves)!;
+    assert.ok(alternative);
+    const booth = alternative.stops.find((stop) => stop.activityId === 'booth-sonatus')!;
+    const primaryBooth = primary.stops.find((stop) => stop.activityId === 'booth-sonatus')!;
+    assert.notEqual(booth.number, primaryBooth.number);
+    const memo = buildMemo(EXAMPLE_HANBIT, rec, alternative, ds);
+    assert.ok(memo.includes(`방문 순서 ${booth.number}번에서 공식 경로 확인`));
+    assert.ok(memo.includes('담당팀 미팅을 직접 문의할 수 있습니다'));
   });
 });

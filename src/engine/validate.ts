@@ -84,10 +84,10 @@ const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation'
 export function parseUsd(text: string): { value: number | null; error: string | null } {
   const t = text.trim().replace(/,/g, '').replace(/^\$/, '');
   if (t === '') return { value: null, error: null };
-  if (!/^-?\d+(\.\d{1,2})?$/.test(t)) return { value: null, error: '숫자(USD)로 입력하세요. 예: 300' };
+  if (!/^-?\d+(\.\d{1,2})?$/.test(t)) return { value: null, error: '숫자(USD)로 입력하십시오. 예: 300' };
   const v = Number(t);
-  if (v < 0) return { value: null, error: '0 이상 금액을 입력하세요.' };
-  if (v > 1_000_000) return { value: null, error: '금액이 너무 큽니다. 1인 기준 금액을 입력하세요.' };
+  if (v < 0) return { value: null, error: '0 이상 금액을 입력하십시오.' };
+  if (v > 1_000_000) return { value: null, error: '1인 기준 금액은 1,000,000달러 이하로 입력하십시오.' };
   return { value: v, error: null };
 }
 
@@ -169,50 +169,50 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
   const errors: FieldError[] = [];
   const push = (field: FieldId, step: 1 | 2 | 3, message: string) => errors.push({ field, step, message });
 
-  if (draft.companyName.length > 60) push('companyName', 1, '회사명·별칭은 60자 이내로 입력하세요.');
-  if (!PRODUCT_IDS.includes(draft.productCategory as ProductCategoryId)) push('productCategory', 1, '우리 제품 또는 기술 분류를 하나 고르세요.');
-  if (draft.productName.length > 80) push('productName', 1, '제품명·설명은 80자 이내로 입력하세요.');
-  if (!COUNTERPART_IDS.includes(draft.counterpart as CounterpartId)) push('counterpart', 1, '만나고 싶은 상대 유형을 하나 고르세요.');
-  if (!NEXT_STEP_IDS.includes(draft.nextStep as NextStepId)) push('nextStep', 1, '현장에서 얻고 싶은 다음 단계를 하나 고르세요.');
-  if (draft.interestCompaniesText.length > 300) push('interestCompanies', 1, '관심 기업명은 300자 이내로 입력하세요.');
+  if (draft.companyName.length > 60) push('companyName', 1, '회사명·별칭은 60자 이내로 입력하십시오.');
+  if (!PRODUCT_IDS.includes(draft.productCategory as ProductCategoryId)) push('productCategory', 1, '우리 제품 또는 기술 분류를 하나 선택하십시오.');
+  if (draft.productName.length > 80) push('productName', 1, '제품명·설명은 80자 이내로 입력하십시오.');
+  if (!COUNTERPART_IDS.includes(draft.counterpart as CounterpartId)) push('counterpart', 1, '만나고 싶은 상대 유형을 하나 선택하십시오.');
+  if (!NEXT_STEP_IDS.includes(draft.nextStep as NextStepId)) push('nextStep', 1, '현장에서 얻고 싶은 다음 단계를 하나 선택하십시오.');
+  if (draft.interestCompaniesText.length > 300) push('interestCompanies', 1, '관심 기업명은 300자 이내로 입력하십시오.');
   else if (draft.interestCompaniesText.split(/[,\n]/).some((x) => x.trim().length > 60))
-    push('interestCompanies', 1, '기업명 하나는 60자 이내로, 여러 개는 쉼표로 구분하세요.');
-  if (draft.interestOtherOn && draft.interestOther.trim() === '') push('interestOther', 1, '‘기타’ 관심 분야를 적거나 체크를 해제하세요.');
-  if (draft.industry === 'other' && draft.industryOther.trim() === '') push('industryOther', 1, '‘기타’ 업종을 적어 주세요.');
-  if (!draft.role) push('role', 1, '방문자 역할을 하나 고르세요.');
-  if (!draft.outcome) push('outcome', 1, '최우선 성과를 하나 고르세요.');
+    push('interestCompanies', 1, '기업명 하나는 60자 이내로, 여러 개는 쉼표로 구분하십시오.');
+  if (draft.interestOtherOn && draft.interestOther.trim() === '') push('interestOther', 1, '‘그 외 관심 분야’를 적거나 선택을 해제하십시오.');
+  if (draft.industry === 'other' && draft.industryOther.trim() === '') push('industryOther', 1, '‘기타’ 업종을 입력하십시오.');
+  if (!draft.role) push('role', 1, '방문자 역할을 하나 선택하십시오.');
+  if (!draft.outcome) push('outcome', 1, '최우선 성과를 하나 선택하십시오.');
 
   for (const u of draft.unlisted) {
     if (u.name.trim() === '' || u.name.length > 60) {
-      push('unlisted', 3, '목록 밖 회사 이름은 1~60자로 입력하세요.');
+      push('unlisted', 3, '목록 밖 회사 이름은 1~60자로 입력하십시오.');
       break;
     }
   }
 
   if (!draft.date || !(EVENT.supportedDates as readonly string[]).includes(draft.date)) {
-    push('date', 2, '방문일을 1월 6일 또는 1월 7일 중에서 고르세요.');
+    push('date', 2, '방문일을 1월 6일 또는 1월 7일 중에서 선택하십시오.');
   }
   const startOk = isValidHHMM(draft.availStart);
   const endOk = isValidHHMM(draft.availEnd);
-  if (!startOk) push('availStart', 2, '시작 시각을 HH:MM 형식으로 입력하세요.');
-  if (!endOk) push('availEnd', 2, '종료 시각을 HH:MM 형식으로 입력하세요.');
+  if (!startOk) push('availStart', 2, '시작 시각을 HH:MM 형식으로 입력하십시오.');
+  if (!endOk) push('availEnd', 2, '종료 시각을 HH:MM 형식으로 입력하십시오.');
   if (startOk && endOk && toMin(draft.availEnd) <= toMin(draft.availStart)) {
     push('availEnd', 2, '종료 시각이 시작 시각보다 늦어야 합니다.');
   }
 
   if (!isIsoDate(draft.registrationDate)) {
-    push('registrationDate', 2, '등록 예정일을 YYYY-MM-DD 형식으로 입력하세요.');
+    push('registrationDate', 2, '등록 예정일을 YYYY-MM-DD 형식으로 입력하십시오.');
   } else if (draft.heldPass === 'none') {
     if (draft.registrationDate < DATA_VERIFIED_AT) {
       push('registrationDate', 2, `기준일(${DATA_VERIFIED_AT})보다 이른 날짜는 등록 예정일로 쓸 수 없습니다.`);
     } else if (draft.date && draft.registrationDate > draft.date) {
-      push('registrationDate', 2, '방문일보다 늦게 등록하면 그날 입장할 수 없습니다. 방문일 이전으로 고르세요.');
+      push('registrationDate', 2, '등록 예정일은 방문일 당일까지 선택할 수 있습니다.');
     }
   }
 
   let budgetUsd: number | null = null;
   if (!draft.budgetUndecided) {
-    if (draft.budgetText.trim() === '') push('budget', 2, '1인 입장 예산을 입력하거나 ‘미정’을 고르세요.');
+    if (draft.budgetText.trim() === '') push('budget', 2, '1인 입장 예산을 입력하거나 ‘미정’을 선택하십시오.');
     else {
       const p = parseUsd(draft.budgetText);
       if (p.error) push('budget', 2, p.error);

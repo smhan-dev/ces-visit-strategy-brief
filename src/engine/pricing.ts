@@ -266,24 +266,25 @@ export function buildCost(option: PassOption, brief: Brief): CostBreakdown {
       : '보유 패스는 다시 청구하지 않습니다.';
   if (!option.unavailable) {
     rows.push({
+      kind: 'entry',
       label: `입장비 · ${option.label}`,
       amount: option.spend.known,
       status: option.conditional ? 'conditional' : 'known',
       note: entryNote,
     });
   }
-  for (const u of option.spend.unknown) rows.push({ label: u.label, amount: null, status: 'unknown', note: u.reason });
+  for (const u of option.spend.unknown) rows.push({ kind: 'addon', label: u.label, amount: null, status: 'unknown', note: u.reason });
   rows.push(
     brief.transportUsd === null
-      ? { label: '현지 교통비', amount: null, status: 'unestimated', note: '입력하지 않아 미산정입니다($0이 아님).' }
-      : { label: '현지 교통비(직접 입력)', amount: brief.transportUsd, status: 'known', note: '사용자가 입력한 추산액' },
+      ? { kind: 'transport', label: '현지 교통비', amount: null, status: 'unestimated', note: '입력하지 않아 미산정입니다($0이 아님).' }
+      : { kind: 'transport', label: '현지 교통비(직접 입력)', amount: brief.transportUsd, status: 'known', note: '사용자가 입력한 추산액' },
   );
   rows.push(
     brief.mealsUsd === null
-      ? { label: '식비', amount: null, status: 'unestimated', note: '입력하지 않아 미산정입니다($0이 아님).' }
-      : { label: '식비(직접 입력)', amount: brief.mealsUsd, status: 'known', note: '사용자가 입력한 추산액' },
+      ? { kind: 'meals', label: '식비', amount: null, status: 'unestimated', note: '입력하지 않아 미산정입니다($0이 아님).' }
+      : { kind: 'meals', label: '식비(직접 입력)', amount: brief.mealsUsd, status: 'known', note: '사용자가 입력한 추산액' },
   );
-  rows.push({ label: '항공·숙박·서비스 수수료', amount: null, status: 'excluded', note: '이 도구의 계산 범위에 포함하지 않습니다.' });
+  rows.push({ kind: 'excluded', label: '항공·숙박·서비스 수수료', amount: null, status: 'excluded', note: '이 도구의 계산 범위에 포함하지 않습니다.' });
 
   const knownSubtotal = round2(rows.reduce((s, r) => s + (r.amount ?? 0), 0));
   const openItems = rows.filter((r) => r.status === 'unknown' || r.status === 'unestimated').length;

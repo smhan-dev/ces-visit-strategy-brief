@@ -27,7 +27,7 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
     // 결론을 단정하지 않고, 선택을 가르는 사실을 말한다(추가금이 미확인이라 어느 안이 싸다고 단정할 수 없다).
     return `${names.join('·')} 발표는 Standard 패스로 입장할 수 없습니다.`;
   }
-  if (p.mode === 'premium-only') return `서로 다른 유료 트랙 ${p.trackIds.length}개가 필요해 Premium이 맞습니다.`;
+  if (p.mode === 'premium-only') return `서로 다른 유료 트랙 ${p.trackIds.length}개가 필요해 Premium으로 계산합니다.`;
   if (p.mode === 'held-covers') {
     const held = p.options[0]?.id === 'held-premium' ? 'Premium으로' : 'Standard로';
     return `보유한 ${held} 추가 입장비 없이 갈 수 있습니다.`;
@@ -35,7 +35,7 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
   const std = p.options[0];
   if (std?.conditional) return 'Standard 패스로 갈 수 있습니다. 대표단 전용 경로를 쓰면 조건부 무료입니다.';
   const price = std ? usd(std.spend.known) : '';
-  return o.mustTotal > 0 ? `Standard 패스(${price})로 필수 일정을 모두 넣을 수 있습니다.` : `Standard 패스(${price})로 이 루트를 다닐 수 있습니다.`;
+  return o.mustTotal > 0 ? `Standard 패스(${price})로 필수 일정을 모두 넣을 수 있습니다.` : `Standard 패스(${price})로 일정을 구성할 수 있습니다.`;
 }
 
 /** 비교용 비용 순위: 가장 싼 패스 선택지의 확인된 금액. 미확인 추가금이 붙으면 같은 금액보다 뒤로 본다. */

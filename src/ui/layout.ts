@@ -59,12 +59,12 @@ export function layout(path: string, content: Node): Node {
       h(
         'div',
         { class: 'wrap footer-inner' },
-        h('p', null, `${BRAND.operatorName}가 운영하는 출장 검토 도구입니다. CES·CTA의 공식 서비스가 아니며 전시사 소개·미팅·투자를 약속하지 않습니다.`),
+        h('p', null, `${BRAND.operatorName} · CES 비즈니스 방문 계획 서비스. CES·CTA와 독립적으로 운영합니다.`),
         h(
           'p',
           null,
-          `${SAMPLE_DATASET.label} · 데이터 확인일 ${DATA_VERIFIED_AT} · 입력은 이 탭의 sessionStorage에만 저장됩니다.`,
-          BRAND.productNameNote ? ` ‘${BRAND.productName}’는 ${BRAND.productNameNote}입니다.` : '',
+          `${SAMPLE_DATASET.label} · 데이터 확인일 ${DATA_VERIFIED_AT} · 입력 내용은 현재 브라우저 탭에 임시 저장됩니다.`,
+          BRAND.productNameNote ? ` ‘${BRAND.productName}’ 명칭은 ${BRAND.productNameNote}입니다.` : '',
         ),
       ),
     ),

@@ -35,7 +35,7 @@ export interface InterestCheck {
 export interface DiscoveryResult {
   status: 'ok' | 'insufficient';
   candidates: BoothCandidate[];
-  /** 후보가 없을 때 현재 표본에서 확인하지 못한 근거(한 줄) */
+  /** 후보가 없을 때 검토한 자료에서 확인하지 못한 근거(한 줄) */
   shortfall: string | null;
   interestChecks: InterestCheck[];
   criteria: string;
@@ -85,8 +85,8 @@ export function discoverBooths(brief: Brief, exhibitors: readonly VerifiedExhibi
       question: ex.operator.questions[brief.nextStep] ?? ex.operator.questions.default,
       nextStepMatch,
       nextStepNote: nextStepMatch
-        ? `운영자 해석상 다음 단계(${step})를 논의할 만한 후보입니다.`
-        : `운영자 해석상 다음 단계(${step})와 직접 맞는 근거가 약해 순서를 뒤로 뺐습니다.`,
+        ? `BLT 제안으로 ‘${step}’ 논의에 적합한 후보입니다.`
+        : `‘${step}’ 논의에 대한 관련성이 낮아 후순위로 추천합니다.`,
       namedByCustomer: isNamed(ex),
       pickable: ex.location.confirmed,
       pickBlockReason: ex.location.confirmed ? null : `${ex.location.reason} 확정 동선에 넣지 않습니다.`,
@@ -99,11 +99,11 @@ export function discoverBooths(brief: Brief, exhibitors: readonly VerifiedExhibi
   if (candidates.length === 0) {
     const n = exhibitors.length;
     if (brief.productCategory === 'other') {
-      shortfall = `현재 표본(전시사 ${n}곳)은 차량용 센서·차량 소프트웨어·피지컬 AI 제품만 연결하며, ‘기타’ 제품과 이어지는 전시 근거는 확인하지 못했습니다.`;
+      shortfall = `현재 등록된 전시사 ${n}곳의 자료에서 선택한 제품·기술과 연결되는 전시 내용을 확인하지 못했습니다.`;
     } else if (!exhibitors.some((ex) => productOk(ex, brief))) {
-      shortfall = `현재 표본(전시사 ${n}곳)에서 ‘${product}’와 연결되는 전시 제품·기술 근거를 확인하지 못했습니다.`;
+      shortfall = `검토한 자료(전시사 ${n}곳)에서 ‘${product}’와 연결되는 전시 제품·기술 근거를 확인하지 못했습니다.`;
     } else {
-      shortfall = `현재 표본에서 ‘${product}’ 관련 전시사의 공식 자료 중 ${counterpart}의 근거(${COUNTERPART_EVIDENCE[brief.counterpart]})를 한 곳도 확인하지 못했습니다.`;
+      shortfall = `검토한 전시사 ${n}곳의 공개 자료에서 ${counterpart} 역할(${COUNTERPART_EVIDENCE[brief.counterpart]})과 ‘${product}’ 관련성을 함께 확인하지 못했습니다.`;
     }
   }
 
@@ -114,7 +114,7 @@ export function discoverBooths(brief: Brief, exhibitors: readonly VerifiedExhibi
         input,
         matchedName: null,
         isCandidate: false,
-        text: '현재 검증 표본에 없음. CES에 참가하지 않는다는 뜻이 아니며, CES 공식 전시사 목록에서 확인이 필요합니다.',
+        text: '검토한 자료에 없음. CES에 참가하지 않는다는 뜻이 아니며, CES 공식 전시사 목록에서 확인이 필요합니다.',
       };
     }
     if (candidates.some((c) => c.exhibitorId === ex.id)) {
@@ -127,7 +127,7 @@ export function discoverBooths(brief: Brief, exhibitors: readonly VerifiedExhibi
       input,
       matchedName: ex.name,
       isCandidate: false,
-      text: `표본에 있는 전시사지만 ${why} 후보에 넣지 않았습니다. 기업명을 입력한 것만으로 상대 유형을 인정하지 않습니다.`,
+      text: `검토한 전시사지만 ${why} 후보에 넣지 않았습니다. 공개 자료에서 해당 역할을 추가로 확인해야 합니다.`,
     };
   });
 

@@ -41,7 +41,7 @@ export function relevance(a: Activity, brief: Brief, ds: Dataset): Relevance {
   let score = 0;
   const noun = typeNoun(a);
 
-  if (target?.priority === 'must') reasons.push(a.type === 'booth' ? '부스 발견에서 담은 부스입니다.' : `필수로 지정한 ${noun}입니다.`);
+  if (target?.priority === 'must') reasons.push(a.type === 'booth' ? '부스 선택 단계에서 지정한 기업입니다.' : `필수로 지정한 ${noun}입니다.`);
   const fit = a.planner.fitByProduct?.[brief.productCategory];
   if (a.type === 'booth' && target && fit) reasons.push(fit);
   if (target?.priority === 'nice') {

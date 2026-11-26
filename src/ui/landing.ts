@@ -51,7 +51,7 @@ function exampleColumn(goal: string, brief: Brief): HTMLElement | null {
       'ul',
       { class: 'pv-items' },
       item(inRoute(BOOTH), activityLabel(booth, ds)),
-      inRoute(TALK) ? item(true, `${shortActivityName(talk, ds)} 입장 자격`) : item(false, `${shortActivityName(talk, ds)} 제외`),
+      inRoute(TALK) ? item(true, `${shortActivityName(talk, ds)} 입장 자격`) : item(false, `${shortActivityName(talk, ds)}`),
     ),
   );
 }
@@ -82,9 +82,9 @@ export const landingView: View = (ctx) => {
         h(
           'div',
           { class: 'hero-copy' },
-          h('h1', { id: 'hero-title', class: 'display' }, 'CES에서 누구를 만날지, ', h('span', { class: 'accent' }, '어떤 패스로 갈지.')),
-          h('p', { class: 'lead' }, '우리 회사에 맞는 전시 부스, 참가 패스, 방문 일정을 비교합니다.'),
-          h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-primary', href: appHref('/brief'), onclick: openOwn }, '방문 계획 만들기')),
+          h('h1', { id: 'hero-title', class: 'display' }, 'CES 2027에서 방문할 기업과 ', h('span', { class: 'accent' }, '일정을 검토합니다.')),
+          h('p', { class: 'lead' }, '출장 목적에 맞는 전시 기업과 추천 이유를 확인하고, 방문 순서와 1인 입장비를 비교할 수 있습니다.'),
+          h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-primary', href: appHref('/brief'), onclick: openOwn }, '방문 계획 작성')),
         ),
         // 서비스 설명 대신 결과물을 미리 보여 준다: 목표 하나가 바뀌면 패스와 금액이 어떻게 달라지는지
         h(
@@ -114,8 +114,8 @@ export const landingView: View = (ctx) => {
           h('dd', null, 'CES 2027, 1월 6일(수) 또는 7일(목) 중 하루, 1인 기준'),
           h('dt', null, '자료'),
           h('dd', null, `모빌리티·차량 소프트웨어·피지컬 AI 분야 공개 자료(전시사 ${boothCount}곳, 발표·행사 ${sessionCount}개). 확인일 `, h('span', { class: 'num' }, DATA_VERIFIED_AT), '. 전체 일정·실시간 정보가 아닙니다.'),
-          h('dt', null, '하지 않는 것'),
-          h('dd', null, '미팅 예약, 패스 결제, 숙박 예약, 투자 검토'),
+          h('dt', null, '제공 범위'),
+          h('dd', null, '기업 추천, 방문 일정·입장비 비교, 미팅 준비 메모 및 인쇄'),
         ),
       ),
     ),

@@ -54,7 +54,7 @@ export const PRODUCT_LABELS: Record<ProductCategoryId, string> = {
   'vehicle-sensor': '차량용 센서',
   'vehicle-software': '차량 소프트웨어·데이터',
   'physical-ai': '피지컬 AI·로보틱스',
-  other: '기타(표본 밖)',
+  other: '그 외 제품·기술',
 };
 
 export const COUNTERPART_LABELS: Record<CounterpartId, string> = {
