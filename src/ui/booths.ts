@@ -1,5 +1,5 @@
 import { COUNTERPART_LABELS, NEXT_STEP_LABELS, PRODUCT_LABELS } from '../data/labels.js';
-import { EXHIBITOR_ISSUES, SAMPLE_DATASET } from '../data/sample.js';
+import { EXHIBITOR_ISSUES } from '../data/sample.js';
 import type { BoothCandidate } from '../engine/discover.js';
 import type { VerifiedSource } from '../engine/exhibitors.js';
 import { planFromBrief } from '../engine/plan.js';
@@ -13,13 +13,15 @@ import { sourceLink } from './links.js';
 
 type PickState = 'picked' | 'excluded' | 'none';
 
-function sourcesLine(sources: VerifiedSource[]): HTMLElement {
-  return h(
-    'span',
-    { class: 'fact-src' },
-    ' — 출처: ',
-    sources.map((s, i) => [i > 0 ? ', ' : '', sourceLink(s.label, s.url), ` (확인일 ${s.verifiedAt})`]),
-  );
+/** 카드 하나의 공식 출처를 한 번만 적는다(사실마다 같은 출처를 반복하지 않음). */
+function sourcesLine(c: BoothCandidate): HTMLElement {
+  const all = new Map<string, VerifiedSource>();
+  for (const p of c.products) p.sources.forEach((s) => all.set(s.url, s));
+  c.locationSources.forEach((s) => all.set(s.url, s));
+  for (const r of c.roleEvidence) r.sources.forEach((s) => all.set(s.url, s));
+  const list = [...all.values()];
+  const dates = [...new Set(list.map((s) => s.verifiedAt))].join(', ');
+  return h('p', { class: 'fact-src' }, '출처: ', list.map((s, i) => [i > 0 ? ', ' : '', sourceLink(s.label, s.url)]), ` · 확인일 ${dates}`);
 }
 
 /** 이전 목적에서 담았지만 지금은 후보가 아닌 부스를 저장값에서도 뺀다. */
@@ -35,7 +37,6 @@ function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', messag
     h(
       'div',
       { class: 'wrap narrow' },
-      h('p', { class: 'kicker' }, '부스 발견'),
       h('h1', { class: 'page-title' }, kind === 'invalid' ? '입력에 확인할 항목이 있습니다.' : kind === 'draft' ? '작성 중인 브리프가 있습니다.' : '아직 부스를 찾을 브리프가 없습니다.'),
       h(
         'p',
@@ -125,18 +126,22 @@ export const boothsView: View = (ctx) => {
       const st = stateOf(c.activityId);
       card.dataset.state = st;
       const label = card.querySelector<HTMLElement>('.pick-state');
-      if (label) label.textContent = st === 'picked' ? '담음' : st === 'excluded' ? '제외함' : '아직 고르지 않음';
-      card.querySelectorAll<HTMLButtonElement>('button[data-act]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.act === st)));
+      if (label) label.textContent = st === 'picked' ? '루트에 담음' : st === 'excluded' ? '제외함' : '고르지 않음';
+      card.querySelectorAll<HTMLButtonElement>('button[data-act]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.act === st));
+        if (b.dataset.act === 'picked') b.textContent = st === 'picked' ? '담음' : '담기';
+        if (b.dataset.act === 'none') b.hidden = st === 'none';
+      });
     }
   }
 
   const card = (c: BoothCandidate, idx: number): HTMLElement => {
-    const actBtn = (act: PickState, text: string, disabled = false) =>
+    const actBtn = (act: PickState, text: string, cls: string, disabled = false) =>
       h(
         'button',
         {
           type: 'button',
-          class: act === 'picked' ? 'btn btn-primary' : 'btn btn-secondary',
+          class: cls,
           'data-act': act,
           'aria-pressed': 'false',
           disabled,
@@ -155,10 +160,11 @@ export const boothsView: View = (ctx) => {
         h(
           'p',
           { class: 'cand-tags' },
-          c.namedByCustomer ? h('span', { class: 'tag' }, '관심 기업으로 입력') : null,
-          c.locationConfirmed ? null : h('span', { class: 'tag tag-partial' }, '위치 미확인'),
+          c.namedByCustomer ? h('span', { class: 'tagword' }, '관심 기업으로 입력') : null,
+          c.locationConfirmed ? null : h('span', { class: 'tagword' }, '위치 미확인'),
           h('span', { class: 'pick-state' }, ''),
         ),
+        h('p', { class: 'cand-meta' }, c.locationText, ' · ', c.products.map((p) => p.text).join(', ')),
       ),
       h(
         'div',
@@ -170,29 +176,30 @@ export const boothsView: View = (ctx) => {
           h(
             'dl',
             null,
-            h('dt', null, '전시 제품·기술'),
-            h('dd', null, c.products.map((p, i) => [i > 0 ? h('br') : null, p.text, sourcesLine(p.sources)])),
+            h('dt', null, '전시'),
+            h('dd', null, c.products.map((p) => p.text).join(', ')),
             h('dt', null, '부스 위치'),
-            h('dd', null, c.locationText, c.locationConfirmed ? sourcesLine(c.locationSources) : ' — 공식 자료로 확인되지 않음'),
-            h('dt', null, '상대 유형 근거'),
-            h('dd', null, c.roleEvidence.map((r, i) => [i > 0 ? h('br') : null, r.text, sourcesLine(r.sources)])),
+            h('dd', null, c.locationConfirmed ? c.locationText : '공식 자료로 확인되지 않음'),
+            h('dt', null, '상대 유형'),
+            h('dd', null, c.roleEvidence.map((r) => r.text).join(' ')),
           ),
+          sourcesLine(c),
         ),
         h(
           'section',
           { class: 'interp-block', 'aria-label': `${c.name} 추천 해석` },
           h('h3', { class: 'block-label' }, '추천 해석(운영자)'),
-          h('p', { class: 'why-line' }, h('strong', null, '왜 우리 회사에 맞는지 '), c.whyFit),
-          h('p', { class: 'ask-line' }, h('strong', null, '현장에서 물어볼 질문 '), c.question),
-          h('p', { class: 'muted small' }, c.nextStepNote, ' 협업·미팅은 확정되지 않았으며 공식 경로로 별도 요청해야 합니다.'),
+          h('p', { class: 'why-line' }, h('strong', null, '왜 우리 회사에 맞는지'), c.whyFit),
+          h('p', { class: 'ask-line' }, h('strong', null, '현장에서 물어볼 질문'), c.question),
+          c.nextStepMatch ? null : h('p', { class: 'muted xsmall' }, c.nextStepNote),
         ),
       ),
       h(
         'div',
         { class: 'cand-actions no-print' },
-        actBtn('picked', '담기', !c.pickable),
-        actBtn('excluded', '제외'),
-        actBtn('none', '보류'),
+        actBtn('picked', '담기', 'btn btn-secondary', !c.pickable),
+        actBtn('excluded', '제외', 'btn btn-secondary'),
+        actBtn('none', '선택 취소', 'btn btn-text'),
         c.pickBlockReason ? h('p', { class: 'muted small', id: `block-${idx}` }, c.pickBlockReason) : null,
       ),
     );
@@ -213,41 +220,38 @@ export const boothsView: View = (ctx) => {
     h(
       'div',
       { class: 'wrap' },
-      h('p', { class: 'kicker' }, `부스 발견 · ${SAMPLE_DATASET.label} · 전시사 ${discovery.sampleSize}곳`),
+      h(
+        'p',
+        { class: 'context-line' },
+        `${PRODUCT_LABELS[brief.productCategory]} · ${COUNTERPART_LABELS[brief.counterpart]} · ${NEXT_STEP_LABELS[brief.nextStep]} 기준 · `,
+        h('a', { href: appHref('/brief'), onclick: editBrief }, '입력 수정'),
+      ),
       h('h1', { class: 'page-title' }, discovery.status === 'ok' ? `검증된 부스 후보 ${discovery.candidates.length}곳` : '검증된 후보 부족'),
       h(
         'p',
         { class: 'lead-sm' },
-        `기준: ${PRODUCT_LABELS[brief.productCategory]} · 만나고 싶은 상대 ${COUNTERPART_LABELS[brief.counterpart]} · 다음 단계 ${NEXT_STEP_LABELS[brief.nextStep]}. 전시 제품이 우리 제품과 관련 있고, 요청한 상대 유형을 공식 자료로 확인한 부스만 보여줍니다.`,
+        `전시 제품이 우리 제품과 연결되고, 만나고 싶은 상대 유형을 공식 자료로 확인한 부스만 보여줍니다. 표본 전시사 ${discovery.sampleSize}곳 중에서 골랐습니다.`,
       ),
-      brief.productName ? h('p', { class: 'product-line' }, h('span', { class: 'muted' }, '우리 제품: '), brief.productName) : null,
-      h(
-        'div',
-        { class: 'cta-row no-print' },
-        h('a', { class: 'btn btn-secondary', href: appHref('/brief'), onclick: editBrief }, '입력 수정'),
-      ),
+      brief.productName ? h('p', { class: 'product-line' }, '우리 제품: ', brief.productName) : null,
       dropped.length
-        ? h(
-            'div',
-            { class: 'notice', role: 'status' },
-            h('p', null, dropped.map((d) => `이전에 담은 ${d.name} 부스: ${d.reason}`).join(' ')),
-          )
+        ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 담은 ${d.name} 부스는 뺐습니다. ${d.reason}`).join(' '))
         : null,
       discovery.status === 'insufficient'
         ? h(
             'section',
-            { class: 'shortfall', 'aria-labelledby': 'sf-h' },
-            h('h2', { id: 'sf-h' }, '검증된 후보 부족'),
+            { class: 'problem shortfall', 'aria-labelledby': 'sf-h' },
+            h('h2', { id: 'sf-h' }, '확인하지 못한 근거'),
             h('p', { class: 'shortfall-line' }, discovery.shortfall ?? ''),
             h(
               'p',
-              { class: 'muted' },
+              { class: 'muted small' },
               mustSessions.length
                 ? `부스 없이 필수 발표 ${mustSessions.length}개로 세션 중심 루트를 계산할 수 있습니다.`
-                : '부스 없이도 관심 주제의 세션으로 루트를 계산할 수 있습니다. 필수 발표는 브리프 2단계에서 고릅니다.',
+                : '부스 없이 관심 주제의 세션으로 루트를 계산할 수 있습니다. 필수 발표는 브리프 2단계에서 고릅니다.',
             ),
           )
         : null,
+      discovery.candidates.length ? h('ol', { class: 'cand-list' }, discovery.candidates.map(card)) : null,
       discovery.interestChecks.length
         ? h(
             'section',
@@ -256,7 +260,13 @@ export const boothsView: View = (ctx) => {
             h('ul', { class: 'plain-list' }, discovery.interestChecks.map((i) => h('li', null, h('strong', null, i.input), h('span', { class: 'block muted' }, i.text)))),
           )
         : null,
-      discovery.candidates.length ? h('ol', { class: 'cand-list' }, discovery.candidates.map(card)) : null,
+      h(
+        'ol',
+        { class: 'notes-list' },
+        h('li', null, '후보는 공식 자료의 전시 사실과 운영자 해석을 연결한 것입니다. 협업·미팅은 확정되지 않았으며 공식 경로로 별도 요청해야 합니다.'),
+        h('li', null, '기업명이 같거나 같은 업종이라는 이유로는 후보에 넣지 않습니다. 목적을 바꾸면 후보를 다시 판단합니다.'),
+        rejected ? h('li', null, `운영 데이터 ${rejected}건은 필수 항목이나 공식 출처가 맞지 않아 후보 판단에서 뺐습니다.`) : null,
+      ),
       h(
         'div',
         { class: 'pick-bar no-print' },
@@ -274,7 +284,6 @@ export const boothsView: View = (ctx) => {
           '선택한 부스로 루트 비교',
         ),
       ),
-      rejected ? h('p', { class: 'muted small' }, `운영 데이터 ${rejected}건은 필수 항목이나 공식 출처가 맞지 않아 후보 판단에서 뺐습니다.`) : null,
     ),
   );
   refresh();

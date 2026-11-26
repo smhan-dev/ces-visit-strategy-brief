@@ -13,6 +13,7 @@ import type {
   PassAnalysis,
   Perspective,
   Pricing,
+  ReasonPoint,
   Recommendation,
   RouteOption,
   SkippedItem,
@@ -447,9 +448,10 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
     `시각은 현지 PST 기준입니다. ${ds.label}(확인일 ${ds.verifiedAt || DATA_VERIFIED_AT})이며 전체 일정이나 실시간 정보가 아닙니다.`,
   ];
 
-  const { headline, reason } = buildHeadline(brief, ds, status, options, mustEvals, conflicts, evals, cfg);
+  const { headline, points } = buildHeadline(brief, ds, status, options, mustEvals, conflicts, evals, cfg);
+  const reason = points.map((p) => p.text).join(' ');
 
-  return { status, headline, reason, options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
+  return { status, headline, reason, reasonPoints: points, options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
 }
 
 function buildExclusions(evals: Evaluated[]): Recommendation['exclusions'] {
@@ -514,43 +516,38 @@ function buildHeadline(
   conflicts: Conflict[],
   evals: Evaluated[],
   cfg: PlanConfig,
-): { headline: string; reason: string } {
+): { headline: string; points: ReasonPoint[] } {
+  const one = (headline: string, text: string) => ({ headline, points: text ? [{ kind: 'status' as const, text }] : [] });
   const role = ROLE_LABELS[brief.role];
   const subject = brief.companyName ? `${brief.companyName} ${role} 담당` : `${role} 담당`;
 
   if (status === 'empty') {
     if (mustEvals.length > 0 && conflicts.length > 0) {
-      return { headline: '필수 목표를 넣을 수 있는 루트가 없습니다.', reason: `${conflicts[0]!.text} ${conflicts[0]!.relax}`.trim() };
+      return one('필수 목표를 넣을 수 있는 루트가 없습니다.', `${conflicts[0]!.text} ${conflicts[0]!.relax}`.trim());
     }
     if (brief.interests.length === 0 && brief.targets.length === 0) {
       if (brief.interestOther) {
-        return {
-          headline: `‘${brief.interestOther}’ 분야는 현재 검증 표본에 없습니다.`,
-          reason: 'CES에 해당 분야가 없다는 뜻은 아닙니다. 이번 표본은 모빌리티·차량 소프트웨어·피지컬 AI 중심이니, 지원 주제를 하나 이상 고르거나 표본 기업을 직접 지정하세요.',
-        };
+        return one(
+          `‘${brief.interestOther}’ 분야는 현재 검증 표본에 없습니다.`,
+          'CES에 해당 분야가 없다는 뜻은 아닙니다. 이번 표본은 모빌리티·차량 소프트웨어·피지컬 AI 중심이니, 지원 주제를 하나 이상 고르거나 표본 기업을 직접 지정하세요.',
+        );
       }
-      return {
-        headline: '추천할 활동을 고를 근거가 아직 없습니다.',
-        reason: '관심 기술이나 희망 부스·발표를 하나 이상 고르면 루트를 비교합니다.',
-      };
+      return one('추천할 활동을 고를 근거가 아직 없습니다.', '관심 기술이나 희망 부스·발표를 하나 이상 고르면 루트를 비교합니다.');
     }
     const sameDay = evals.filter((e) => !e.elig.codes.includes('other-day'));
     const timeBlocked = sameDay.some((e) => e.elig.codes.includes('outside-hours') || e.elig.codes.includes('booth-no-slot'));
-    return {
-      headline: '입력한 조건 안에 넣을 수 있는 활동이 없습니다.',
-      reason: timeBlocked
+    return one(
+      '입력한 조건 안에 넣을 수 있는 활동이 없습니다.',
+      timeBlocked
         ? `가용 시간(${brief.availStart}–${brief.availEnd})이 짧아 세션 공식 시각이나 부스 방문 ${cfg.boothVisitMin}분이 들어가지 않습니다. 가용 시간을 넓히거나 방문일을 바꿔 보세요.`
         : '관심 주제와 겹치는 활동이 선택한 날짜의 검증 표본에 없습니다. 방문일이나 관심 주제를 바꿔 보세요.',
-    };
+    );
   }
 
   const o = options[0]!;
   if (status === 'conflict') {
     const c = conflicts[0];
-    return {
-      headline: '필수 목표를 모두 담는 루트가 없습니다.',
-      reason: `${c ? `${c.text} ${c.relax}` : ''} 아래 부분 충족 대안을 비교하세요.`.trim(),
-    };
+    return one('필수 목표를 모두 담는 루트가 없습니다.', `${c ? `${c.text} ${c.relax}` : ''} 아래 부분 충족 대안을 비교하세요.`.trim());
   }
 
   const goal =
@@ -564,32 +561,34 @@ function buildHeadline(
         } 목표`;
   const headline = `${goal}에는 ${o.pass.phrase}로 ${routePhrase(o, ds)}를 권합니다.`;
 
-  const parts: string[] = [];
+  const parts: ReasonPoint[] = [];
+  const add = (kind: ReasonPoint['kind'], text: string) => parts.push({ kind, text });
   const p = o.pass;
   const stopActs = o.stops.map((s) => ds.activities.find((a) => a.id === s.activityId)!);
   if (p.mode === 'standard-only') {
-    parts.push(
+    add(
+      'access',
       mustEvals.length > 0
         ? '필수 목표가 Standard로 입장할 수 있는 활동이라 유료 트랙이 필요 없습니다.'
         : '루트의 활동이 모두 Standard로 입장할 수 있어 유료 트랙이 필요 없습니다.',
     );
   } else if (p.mode === 'held-covers') {
-    parts.push('보유한 패스로 루트의 모든 활동에 입장할 수 있어 추가 입장비가 없습니다.');
+    add('access', '보유한 패스로 루트의 모든 활동에 입장할 수 있어 추가 입장비가 없습니다.');
   } else if (p.mode === 'standard-or-premium') {
     const trackActs = stopActs.filter((a) => a.facts.access.kind === 'track');
     const notes = trackActs.map((a) => `‘${goalLabel(a, ds)}’${a.facts.companyNote ? `(${a.facts.companyNote})` : ''}`).join(', ');
-    parts.push(`${notes}에는 ${p.trackNames.join(' + ')} 트랙 또는 Premium이 필요합니다.`);
-    if (trackActs.some((a) => a.facts.seating === 'first-come')) parts.push('좌석은 선착순이라 패스가 좌석을 보장하지 않습니다.');
-    parts.push('트랙 추가금은 공개 단가를 확인하지 못해 총액과 최저가를 단정하지 않습니다.');
+    add('access', `${notes}에는 ${p.trackNames.join(' + ')} 트랙 또는 Premium이 필요합니다.`);
+    if (trackActs.some((a) => a.facts.seating === 'first-come')) add('seat', '좌석은 선착순이라 패스가 좌석을 보장하지 않습니다.');
+    add('price', '트랙 추가금은 공개 단가를 확인하지 못해 총액과 최저가를 단정하지 않습니다.');
     const prem = p.options.find((x) => x.id === 'premium');
     if (p.breakEvenAddonUsd !== null && prem) {
-      parts.push(`추가금이 ${usd(p.breakEvenAddonUsd)} 이상이면 Premium(${usd(prem.spend.known)}) 쪽 입장비가 같거나 낮습니다.`);
+      add('breakeven', `추가금이 ${usd(p.breakEvenAddonUsd)} 이상이면 Premium(${usd(prem.spend.known)}) 쪽 입장비가 같거나 낮습니다.`);
     }
   } else if (p.mode === 'premium-only') {
-    parts.push(`서로 다른 유료 트랙 ${p.trackIds.length}개(${p.trackNames.join(', ')})가 필요해 Premium으로 계산합니다.`);
+    add('access', `서로 다른 유료 트랙 ${p.trackIds.length}개(${p.trackNames.join(', ')})가 필요해 Premium으로 계산합니다.`);
   }
-  if (o.stops.some((s) => s.meetingNote)) parts.push('담당자 미팅은 확정되지 않았으며 공식 경로로 별도 요청해야 합니다.');
+  if (o.stops.some((s) => s.meetingNote)) add('meeting', '담당자 미팅은 확정되지 않았으며 공식 경로로 별도 요청해야 합니다.');
   const bs = budgetSummary(p, brief.budgetUsd);
-  if (bs) parts.push(bs);
-  return { headline, reason: parts.join(' ') };
+  if (bs) add('budget', bs);
+  return { headline, points: parts };
 }
