@@ -1,4 +1,7 @@
 import { CES_COMPANY_CATALOG, scheduledBoothIds } from '../events/ces2027/companyCatalog.js';
+import {purchasePanel} from './requestedPasses.js';
+import type {RequestedItem} from '../events/ces2027/requestedPasses.js';
+import type {Priority} from '../engine/types.js';
 import {visitPanel, type VisitKind} from './companyVisits.js';
 import {visitChoices} from '../events/ces2027/visits.js';
 import { companyCards } from './companyCards.js';
@@ -156,6 +159,7 @@ export const boothsView: View = (ctx) => {
     draft.targets.some((t) => t.kind === 'session' && t.refId === id);
   const toggleVisit = (kind: VisitKind, id: string) => {
     const remove = isSelected(kind, id);
+    if (kind === 'company') draft.optionalCompanyVisits = draft.optionalCompanyVisits.filter((v) => v !== id);
     if (kind === 'company') {
       draft.companyVisits = remove ? draft.companyVisits.filter((v) => v !== id) : [...draft.companyVisits, id];
     } else {
@@ -173,10 +177,38 @@ export const boothsView: View = (ctx) => {
     if (panel) buttons.push(...panel.querySelectorAll<HTMLElement>('button[data-visit-kind]'));
     return panel;
   };
+  const purchaseHost = h('div', {class:'purchase-host'});
+  let currentPlan = plan;
+  function changePriority(item: RequestedItem, priority: Priority) {
+    if (item.kind === 'company') {
+      draft.optionalCompanyVisits = draft.optionalCompanyVisits.filter((id) => id !== item.key);
+      if (priority === 'nice') draft.optionalCompanyVisits.push(item.key);
+    } else if (item.kind === 'unlisted') {
+      draft.unlisted = draft.unlisted.map((v,i) => String(i) === item.key ? {...v,priority} : v);
+    } else {
+      draft.targets = draft.targets.map((t) => t.kind === item.kind && t.refId === item.key ? {...t,priority} : t);
+    }
+    updatePurchaseInputs();
+  }
+  function changeAccess(id:string, value:string) {
+    draft.confirmedAccess = draft.confirmedAccess.filter((v) => v !== id);
+    draft.deniedAccess = draft.deniedAccess.filter((v) => v !== id);
+    if (value === 'confirmed') draft.confirmedAccess.push(id);
+    if (value === 'denied') draft.deniedAccess.push(id);
+    updatePurchaseInputs();
+  }
+  function updatePurchaseInputs() {
+    saveDraft(draft, slot);
+    const focus = document.activeElement?.id;
+    refresh();
+    if (focus) document.getElementById(focus)?.focus({preventScroll:true});
+    live.textContent = '입력한 조건으로 패스 비교를 갱신했습니다.';
+  }
   const routeShape = () => {
     const b = validateAll(draft).brief;
     if (!b) return { picked: 0, excluded: 0, keptMust: 0, hasRoute: false, suggested: 0 };
     const p = planCesVisit(b);
+    currentPlan = p;
     const primary = p.rec.options[0];
     const keptMust = primary ? primary.stops.filter((s) => s.isMust && p.dataset.activities.find((a) => a.id === s.activityId)?.type !== 'booth').length : 0;
     return { picked: p.selection.picked.length, excluded: p.selection.excluded.length, keptMust, hasRoute: !!primary, suggested: p.companyMatches.priority.length };
@@ -248,6 +280,7 @@ export const boothsView: View = (ctx) => {
   const cards = new Map<string, HTMLElement>();
   function refresh() {
     shape = routeShape();
+    purchaseHost.replaceChildren(purchasePanel(currentPlan.requestedPasses, currentPlan.selection.brief, changePriority, changeAccess));
     for (const btn of buttons) {
       const on = isSelected(btn.dataset.visitKind as VisitKind, btn.dataset.visitId!);
       btn.setAttribute('aria-pressed', String(on));
@@ -384,6 +417,7 @@ export const boothsView: View = (ctx) => {
       restoreCompanies.length ? h('section', null, h('h2', {class:'col-label'}, '제외한 기업'),
         restoreCompanies.map(c => h('button', {type:'button', class:'btn btn-text',
           onclick:() => excludeCompany(matches.edition + '/' + c.id, false)}, c.name + ' 제외 취소'))) : null,
+      purchaseHost,
       // 넘어가기는 후보를 본 다음에 한 번만
       cta,
       discovery.interestChecks.length

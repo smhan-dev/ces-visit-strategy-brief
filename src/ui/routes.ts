@@ -1,3 +1,4 @@
+import {purchasePanel} from './requestedPasses.js';
 import {shuttleLeg} from '../events/ces2027/visits.js';
 import { companyCards } from './companyCards.js';
 import { scheduledBoothIds } from '../events/ces2027/companyCatalog.js';
@@ -33,7 +34,7 @@ function sourceLinks(sources: SourceRef[], verifiedAt: string): HTMLElement {
 function budgetShort(p: PassOption): string {
   const b = p.budget;
   if (b.status === 'within') return `충족 · 남는 금액 ${usd(b.diff ?? 0)}`;
-  if (b.status === 'over') return `확인된 금액만으로 ${usd(b.diff ?? 0)} 초과`;
+  if (b.status === 'over') return b.diff === null ? '초과 · 추가금 미확인' : `확인된 금액만으로 ${usd(b.diff)} 초과`;
   if (b.status === 'undetermined') return `확인 불가 · 추가금 ${TERMS.unknown}`;
   return `예산 ${TERMS.undecided}`;
 }
@@ -51,9 +52,11 @@ function budgetCell(o: RouteOption, budget: number | null): { text: string; cls:
   if (budget === null) return { text: TERMS.undecided, cls: '' };
   const available = o.pass.options.filter((p) => !p.unavailable);
   if (!available.length) return { text: '구매 불가', cls: 'warn' };
-  const fits = available.find((p) => p.budget.status === 'within');
+  const fits = available.find((p) => !p.conditional && p.budget.status === 'within');
   if (fits) return { text: available.length === 1 ? '충족' : fits.shortLabel + ' 충족', cls: 'ok' };
+  if (available.some((p) => p.conditional && p.budget.status === 'within')) return {text:'조건부 충족',cls:'warn'};
   if (available.some((p) => p.budget.status !== 'over')) return { text: '확인 불가', cls: 'warn' };
+  if (available.some((p) => p.budget.diff === null)) return {text:'초과 · 금액 미확인',cls:'bad'};
   return {text: usd(Math.min(...available.map((p) => p.budget.diff!))) + ' 초과', cls: 'bad'};
 }
 
@@ -175,7 +178,11 @@ export const routesView: View = (ctx) => {
     '1인 기준',
   ].join(' · ');
   const proposedCompanies = plan.companyMatches.priority;
-  const statusText = !plan.visits.length && !proposedCompanies.length && rec.status === 'empty' ? (rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null) : null;
+  const assessments = plan.requestedPasses.groups;
+  const mustOver = assessments.find((g) => g.title === '필수 방문' && g.state === 'over-target');
+  const budgetConflict = rec.budgetIssue;
+  const accessIssue = assessments.find((g) => g.title === '필수 방문' && ['ineligible','check-access','exclusive'].includes(g.state));
+  const statusText = budgetConflict ? budgetConflict.text : !plan.visits.length && !proposedCompanies.length && rec.status === 'empty' ? (rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null) : null;
   const terms = termLines(rec, brief.budgetUsd);
   const header = h(
     'header',
@@ -200,10 +207,12 @@ export const routesView: View = (ctx) => {
         )
       : null,
     flash ? h('p', { class: 'notice', role: 'status' }, flash) : null,
-    h('h1', { class: 'verdict no-print' }, rec.status === 'empty' && plan.visits.length ? '선택한 방문 · 추가 확인' : rec.status === 'empty' && proposedCompanies.length ? '기업 방문 제안' : shortVerdict(rec, ds)),
+    h('h1', { class: 'verdict no-print' }, budgetConflict ? (budgetConflict.kind === 'over-limit' ? '필수 방문과 절대 예산을 동시에 충족할 수 없습니다.' : '절대 예산 이내의 구매 여부를 확인해야 합니다.')
+      : accessIssue ? (accessIssue.state === 'check-access' ? '필수 방문의 입장 조건을 확인해야 합니다.' : '선택한 필수 활동을 모두 이용할 수 없습니다.') : rec.status === 'empty' && plan.visits.length ? '선택한 방문 · 추가 확인' : rec.status === 'empty' && proposedCompanies.length ? '기업 방문 제안' : shortVerdict(rec, ds)),
     h('p', { class: 'verdict print-only', id: 'print-verdict', role: 'heading', 'aria-level': '1' }, option ? `선택한 일정 · ${option.title}` : '선택한 일정'),
     h('p', { class: 'verdict-sub' }, subLine),
     statusText ? h('p', { class: 'verdict-reason' }, statusText) : null,
+    mustOver && brief.budgetUsd !== null ? h('p',{class:'verdict-reason'}, mustOver.lower === brief.budgetUsd ? '유료 추가금 때문에 희망 예산을 초과합니다. 초과액은 미확인입니다.' : `선택한 필수 활동의 확인된 입장비가 희망 예산을 ${usd(mustOver.lower - brief.budgetUsd)} 초과합니다.`) : null,
     // 인쇄물은 펼침 조건 목록을 싣지 않으므로 누구의 무엇을 위한 판단인지 한 줄로 남긴다
     h(
       'p',
@@ -786,7 +795,7 @@ export const routesView: View = (ctx) => {
   const node = h(
     'section',
     { class: 'band-paper page results', 'data-status': rec.status },
-    h('div', { class: 'wrap' }, header, conflictBox, compare, termsBox, actions, detailHost, companyHost, rec.options.length === 0 && !proposedCompanies.length && !plan.visits.length ? noRouteHelp() : null, conditions, lower),
+    h('div', { class: 'wrap' }, header, conflictBox, compare, termsBox, actions, plan.requestedPasses.items.length ? h('details',{class:'no-print requested-summary'}, h('summary',null,'선택한 활동 전체의 패스 비교'),purchasePanel(plan.requestedPasses,brief)) : null, detailHost, companyHost, rec.options.length === 0 && !proposedCompanies.length && !plan.visits.length ? noRouteHelp() : null, conditions, lower),
   );
 
   updateCompareSelection();

@@ -71,6 +71,8 @@ export interface ActivityFacts {
     locationHold: string | null;
     track: string | null;
     admission: string;
+    externalFee?: number | null;
+    includedAfterApproval?: boolean;
     conditions: string[];
   };
   /** 공개 정보에 근거한 한국어 설명 */
@@ -167,6 +169,12 @@ export interface Brief {
   registrationDate: string;
   /** null = 예산 미정 */
   budgetUsd: number | null;
+  budgetPolicy?: import('./admission.js').BudgetPolicy;
+  optionalCompanyVisits?: string[];
+  ownedTracks?: string[];
+  ownedTickets?: string[];
+  confirmedAccess?: string[];
+  deniedAccess?: string[];
   heldPass: HeldPass;
   delegation: Delegation;
   /** null = 입력하지 않음(미산정). 0과 다르다. */
@@ -193,6 +201,7 @@ export interface Exclusion {
 }
 
 export interface UnknownItem {
+  positiveFee?: boolean;
   label: string;
   reason: string;
 }
@@ -219,7 +228,8 @@ export type PassOptionId =
   | 'held-standard'
   | 'held-standard-tracks'
   | 'held-standard-upgrade'
-  | 'held-premium';
+  | 'held-premium'
+  | 'public-standard' | 'public-standard-tracks' | 'public-premium';
 
 export interface PassOption {
   id: PassOptionId;
@@ -242,6 +252,7 @@ export interface PassOption {
 export type PassMode = 'standard-only' | 'standard-or-premium' | 'premium-only' | 'held-covers';
 
 export interface PassAnalysis {
+  alreadyPurchased?: string[];
   mode: PassMode;
   trackIds: string[];
   trackNames: string[];
@@ -375,6 +386,7 @@ export interface ReasonPoint {
 }
 
 export interface Recommendation {
+  budgetIssue?: {kind:'over-limit'|'unconfirmed'; text:string};
   status: RecommendationStatus;
   headline: string;
   reason: string;

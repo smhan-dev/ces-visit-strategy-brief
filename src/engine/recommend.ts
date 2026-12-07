@@ -24,7 +24,9 @@ import type {
 import { evaluateEligibility, type Eligibility } from './eligibility.js';
 import { questionFor, relevance, type Relevance } from './scoring.js';
 import { bufferBetween, compatible, scheduleSet, type Placed, type ScheduleResult } from './schedule.js';
-import { analyzePass, buildCost } from './pricing.js';
+import { buildCost } from './pricing.js';
+import { budgetPolicy, comparePurchases, definitelyCheaper } from './admission.js';
+import { quoteCesActivities } from '../events/ces2027/passPricing.js';
 import { activityLabel, typeNoun, usd, venueText } from './format.js';
 import { rangeText, toMin } from './time.js';
 
@@ -33,6 +35,7 @@ export interface RecommendOptions {
   pricing?: Pricing;
   config?: PlanConfig;
   suggestedSessions?: ReadonlySet<string>;
+  quoteAdmission?: (activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing) => PassAnalysis;
 }
 
 interface Evaluated {
@@ -49,7 +52,8 @@ interface Candidate {
   mustIds: string[];
   score: number;
   trackIds: string[];
-  costKey: number;
+  pass: PassAnalysis;
+  price: ReturnType<typeof comparePurchases>;
   moves: number;
 }
 
@@ -61,16 +65,23 @@ export const PERSPECTIVE_LABELS: Record<Exclude<Perspective, 'must-alt'>, string
 
 const MAX_POOL_HARD = 12;
 
+// Compare only costs whose ordering is supported. Prefer an exact quote at a shared lower bound.
+function compareCost(x: Candidate, y: Candidate): number {
+  if (definitelyCheaper(x.price, y.price)) return -1;
+  if (definitelyCheaper(y.price, x.price)) return 1;
+  if (x.price.lower === y.price.lower) return Number(y.price.cheapestKnown) - Number(x.price.cheapestKnown);
+  return 0;
+}
 type Cmp = (x: Candidate, y: Candidate) => number;
 const byKey: Cmp = (x, y) => x.key.localeCompare(y.key);
 /** 필수 목표 충족 → 역할·목적·주제 → 비용 → 이동 */
 const cmpPurpose: Cmp = (x, y) =>
-  y.mustIds.length - x.mustIds.length || y.score - x.score || x.costKey - y.costKey || x.moves - y.moves || byKey(x, y);
+  y.mustIds.length - x.mustIds.length || y.score - x.score || compareCost(x, y) || x.moves - y.moves || byKey(x, y);
 const cmpMoves: Cmp = (x, y) =>
-  y.mustIds.length - x.mustIds.length || x.moves - y.moves || y.score - x.score || x.costKey - y.costKey || byKey(x, y);
+  y.mustIds.length - x.mustIds.length || x.moves - y.moves || y.score - x.score || compareCost(x, y) || byKey(x, y);
 /** 비용 우선. 필수 목표를 포기할 수 있으며, 그 경우 부분 충족 대안으로만 표시한다. */
 const cmpCost: Cmp = (x, y) =>
-  x.costKey - y.costKey || y.mustIds.length - x.mustIds.length || y.score - x.score || x.moves - y.moves || byKey(x, y);
+  compareCost(x, y) || y.mustIds.length - x.mustIds.length || y.score - x.score || x.moves - y.moves || byKey(x, y);
 
 function best(cands: Candidate[], cmp: Cmp): Candidate | null {
   let b: Candidate | null = null;
@@ -83,6 +94,7 @@ function trackOf(a: Activity): string | null {
 }
 
 export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommendation {
+  const quoteAdmission = opts.quoteAdmission ?? quoteCesActivities;
   const ds = opts.dataset ?? SAMPLE_DATASET;
   const pricing = opts.pricing ?? PRICING;
   const cfg = opts.config ?? PLAN_CONFIG;
@@ -106,7 +118,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
 
   const mustEvals = evals.filter((e) => e.target?.priority === 'must');
   const mustTotal = mustEvals.length;
-  const coveredWithoutTrack = (a: Activity) => trackOf(a) === null || brief.heldPass === 'premium';
+  const coveredWithoutTrack = (a: Activity) => trackOf(a) === null || brief.heldPass === 'premium' || (brief.heldPass === 'standard' && !!brief.ownedTracks?.includes(trackOf(a)!));
 
   // 1) 후보 풀: 자격을 통과한 활동 중 지정 목표 + 근거 있는 자동 후보
   //    (유료 트랙은 지정했을 때만, 부스는 부스 발견에서 담았을 때만 — 자동으로 끼워 넣지 않는다)
@@ -128,12 +140,20 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
   const okWithLunch = (acts: Activity[], s: ScheduleResult | null): s is ScheduleResult =>
     !!s && (!s.lunchRequired || !!s.lunch || acts.every((a) => isMust(a.id)));
 
+  const quote = (acts: Activity[]) => quoteAdmission(acts, brief, ds, pricing);
+  const policy = budgetPolicy(brief.budgetPolicy);
+  const hard = policy === 'limit' && brief.budgetUsd !== null;
+  let budgetBlocked = false;
   for (let mask = 1; mask < 1 << pool.length; mask++) {
     const acts = pool.filter((_, i) => mask & (1 << i)).map((e) => e.a);
     if (acts.length > cfg.maxStops) continue;
     const sched = schedOf(acts);
     if (!okWithLunch(acts, sched)) continue;
     const trackIds = [...new Set(acts.map(trackOf).filter((t): t is string => t !== null))].sort();
+    const pass = quote(acts);
+    const price = comparePurchases(pass.options, brief.budgetUsd, policy);
+    if (price.state === 'unavailable' && !hard) continue;
+    if (hard && price.state !== 'confirmed') { budgetBlocked = true; continue; }
     cands.push({
       key: acts.map((a) => a.id).sort().join('|'),
       acts,
@@ -141,8 +161,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       mustIds: acts.filter((a) => isMust(a.id)).map((a) => a.id),
       score: acts.reduce((s, a) => s + (byId.get(a.id)?.rel.score ?? 0), 0),
       trackIds,
-      costKey: (brief.heldPass === 'premium' ? 0 : trackIds.length) +
-        acts.reduce((sum, a) => sum + (a.facts.access.kind === 'separate-ticket' ? a.facts.access.amount : 0), 0),
+      pass, price,
       moves: sched.moves,
     });
   }
@@ -157,7 +176,9 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
     } else picks.push({ c, p: [p] });
   };
   add(best(cands, cmpPurpose), 'purpose');
-  add(best(cands, cmpCost), 'cost');
+  const lowestConfirmed = cands.reduce((lowest, c) => Math.min(lowest, c.price.upper), Infinity);
+  const costChoices = cands.filter((c) => !definitelyCheaper({upper:lowestConfirmed}, c.price));
+  add(best(costChoices, cmpCost), 'cost');
   add(best(cands, cmpMoves), 'moves');
 
   const primary = picks[0]?.c ?? null;
@@ -224,9 +245,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       };
     });
 
-    const tickets = c.acts.flatMap((a) => a.facts.access.kind === 'separate-ticket'
-      ? [{label: a.facts.title, amount: a.facts.access.amount}] : []);
-    const pass = analyzePass(c.trackIds, brief, ds, pricing, tickets);
+    const pass = c.pass;
     const costs = pass.options.map((o) => buildCost(o, brief));
     const inSet = new Set(c.acts.map((a) => a.id));
     const mustMissed = mustEvals.map((e) => e.a.id).filter((id) => !inSet.has(id));
@@ -245,6 +264,8 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
         const rs: string[] = [];
         if (tr && brief.heldPass !== 'premium' && !c.trackIds.includes(tr))
           rs.push(`${ds.tracks.find((t) => t.id === tr)?.name ?? tr} 트랙 비용을 피하려고 뺐습니다.`);
+        if (hard && s2 && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed')
+          rs.push('추가하면 절대 예산 이내의 입장비를 확인할 수 없습니다.');
         if (!s2) rs.push(rs.length ? `넣더라도 ${blockingReason(c, e.a)}` : blockingReason(c, e.a));
         else if (!okWithLunch(acts2, s2)) rs.push(`넣으면 점심·휴식 여유(${cfg.lunchMin}분)가 사라집니다.`);
         else if (rs.length === 0) {
@@ -289,6 +310,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       }
       const acts2 = [...c.acts, e.a];
       const s2 = schedOf(acts2);
+      if (hard && s2 && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed') continue;
       if (okWithLunch(acts2, s2)) {
         extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'addable', note: `계획용 여유를 적용한 후보입니다. 현장 이동시간은 미확인입니다 · ${relation}.` });
       } else {
@@ -336,7 +358,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
     if (pass.options.some((o) => o.conditional)) unverified.push('대표단 조건부 금액: 초청 확보와 전용 경로 이용이 실제로 확인돼야 적용됩니다.');
     for (const s of stops) {
       const a = byId.get(s.activityId)!.a;
-      if (a.facts.access.kind === 'separate-ticket') unverified.push(label(a) + ' · 별도 티켓 구매 필요');
+      if (a.facts.access.kind === 'separate-ticket' && !brief.ownedTickets?.includes(a.id)) unverified.push(label(a) + ' · 별도 티켓 구매 필요');
       if (a.facts.seating === 'first-come') unverified.push(`${label(a)}: 좌석 선착순. 패스가 좌석을 보장하지 않습니다.`);
       if (s.timeKind === 'proposed') unverified.push(`${label(a)}: 방문 시각은 계획용 제안이며 공식 부스 운영시간이 아닙니다.`);
       if (s.meetingNote) unverified.push(`${label(a)}: 미팅 미확정 — 해당 기업에 직접 문의할 수 있습니다.`);
@@ -370,6 +392,20 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
 
   // 5) 충돌 원인과 완화 조건
   const conflicts: Conflict[] = [];
+  let budgetIssue: Recommendation['budgetIssue'];
+  if (hard && budgetBlocked && status !== 'ok') {
+    const required = mustEvals.filter((e) => e.elig.eligible).map((e) => e.a);
+    const cost = required.length ? comparePurchases(quote(required).options, brief.budgetUsd, policy) : null;
+    if ((cost && cost.state !== 'confirmed') || (!primary && !mustTotal)) {
+      const exceeds = cost?.state === 'over-limit';
+      const text = exceeds
+        ? cost.lower === brief.budgetUsd ? '확인된 금액이 절대 예산과 같으며, 유료 트랙 추가금이 더 필요합니다.'
+          : `필수 활동에 필요한 추가 입장비는 최소 ${usd(cost.lower)}로, 절대 예산을 ${usd(cost.lower - brief.budgetUsd!)} 초과합니다.`
+        : '절대 예산 안에서 구매할 수 있는 조합을 확인하지 못했습니다. 가격 또는 적용 조건을 확인해야 합니다.';
+      budgetIssue = {kind:exceeds ? 'over-limit' : 'unconfirmed', text};
+      conflicts.push({text, relax:'활동 선택이나 입장 예산을 변경할 수 있습니다.'});
+    }
+  }
   if (status !== 'ok' && mustTotal > 0) {
     const availText = rangeText(toMin(brief.availStart), toMin(brief.availEnd));
     for (const m of mustEvals) {
@@ -408,7 +444,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
         });
       }
     }
-    if (!pairFound && eligibleMusts.length > 1 && primary && primary.mustIds.length < eligibleMusts.length) {
+    if (!pairFound && !budgetBlocked && eligibleMusts.length > 1 && primary && primary.mustIds.length < eligibleMusts.length) {
       conflicts.push({
         text: `필수 목표 ${eligibleMusts.length}개를 계획용 여유를 지키며 한 날에 모두 넣을 수 없습니다.`,
         relax: '가용 시간을 늘리거나 필수 목표 수를 줄일 수 있습니다.',
@@ -463,7 +499,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
   const { headline, points } = buildHeadline(brief, ds, status, options, mustEvals, conflicts, evals, cfg);
   const reason = points.map((p) => p.text).join(' ');
 
-  return { status, headline, reason, reasonPoints: points, options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
+  return { status, headline, reason, reasonPoints: points, ...(budgetIssue ? {budgetIssue} : {}), options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
 }
 
 function buildExclusions(evals: Evaluated[]): Recommendation['exclusions'] {
@@ -511,7 +547,7 @@ function budgetSummary(pass: PassAnalysis, budget: number | null): string {
       b.status === 'within'
         ? '예산 안'
         : b.status === 'over'
-          ? `확인된 금액만으로 ${usd(b.diff ?? 0)} 초과`
+          ? (b.diff === null ? '초과액 미확인' : `확인된 금액만으로 ${usd(b.diff)} 초과`)
           : b.status === 'undetermined'
             ? '추가금 미확인으로 판단 보류'
             : '';
@@ -535,7 +571,7 @@ function buildHeadline(
   const subject = brief.companyName ? `${brief.companyName} ${role} 담당` : `${role} 담당`;
 
   if (status === 'empty') {
-    if (mustEvals.length > 0 && conflicts.length > 0) {
+    if (conflicts.length > 0) {
       return one('필수 목표를 넣을 수 있는 루트가 없습니다.', `${conflicts[0]!.text} ${conflicts[0]!.relax}`.trim());
     }
     if (brief.interests.length === 0 && brief.targets.length === 0) {
@@ -588,7 +624,8 @@ function buildHeadline(
         : '루트의 활동이 모두 Standard로 입장할 수 있어 유료 트랙이 필요 없습니다.',
     );
   } else if (p.mode === 'held-covers') {
-    add('access', '보유한 패스로 루트의 모든 활동에 입장할 수 있어 추가 입장비가 없습니다.');
+    add('access', p.alreadyPurchased?.length ? '이미 구매한 패스와 개별 상품으로 입장할 수 있습니다.' :
+      '보유한 패스로 루트의 모든 활동에 입장할 수 있어 추가 입장비가 없습니다.');
   } else if (p.mode === 'standard-or-premium') {
     const trackActs = stopActs.filter((a) => a.facts.access.kind === 'track');
     const notes = trackActs.map((a) => `‘${goalLabel(a, ds)}’${a.facts.companyNote ? `(${a.facts.companyNote})` : ''}`).join(', ');

@@ -151,6 +151,12 @@ async function fillBrief(page, v) {
   await page.locator('#f-availStart').fill(v.start || '10:30');
   await page.locator('#f-availEnd').fill(v.end || '16:00');
   await page.locator('#f-budget').fill(String(v.budget ?? 300));
+  if (v.budgetPolicy) await radio(page,'budgetPolicy',v.budgetPolicy);
+  if (v.heldPass) await radio(page,'heldPass',v.heldPass);
+  if (v.paidTicket) {
+    await page.getByText('이미 구매한 트랙·별도 티켓',{exact:true}).click();
+    await page.locator(`input[type="checkbox"][value="${v.paidTicket}"]`).check();
+  }
   await nextStep(page);
   for (const [kind, id, pr] of v.targets || []) {
     if (kind === 'session') {
@@ -726,7 +732,7 @@ async function scenarioAB(width, height, tag) {
   check(`${tag} A: 가상 제품명은 글자로 표시`, aText.includes(FAKE));
   const loc = ((await page.locator('.cand').first().innerText()).match(/#4401/g) || []).length;
   check(`${tag} A: 카드 안 부스 위치 한 번만`, loc === 1, String(loc));
-  const aCta = await page.locator('.route-cta a').first().evaluate((a) => ({ text: a.textContent, cls: a.className, afterList: !!(a.closest('.route-cta')?.previousElementSibling?.matches('.cand-list')) }));
+  const aCta = await page.locator('.route-cta a').first().evaluate((a) => ({ text: a.textContent, cls: a.className, afterList: !!(document.querySelector('.cand-list').compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) }));
   check(`${tag} A: 루트 버튼은 후보 목록 뒤 한 곳, 아직 안 담았으면 보조 링크`, (await page.locator('.route-cta').count()) === 1 && aCta.afterList && aCta.text === '발표 일정 보기' && aCta.cls.includes('btn-text'), JSON.stringify(aCta));
   await noOverflow(page, `${tag} A 부스 발견`);
   await page.screenshot({ path: join(outDir, `${tag}-A-booths.png`), fullPage: true });
@@ -1317,6 +1323,62 @@ async function programFlow(width, height, tag) {
   await ctx.close();
 }
 
+async function purchaseFlow(width, height, tag) {
+  const {ctx,page,log}=await newPage(width,height,{today:'2026-12-07T20:00:00Z'});
+  await page.goto(base+'/program');
+  await page.locator('#program-query').fill('AI Solutions Design');
+  const id=await page.locator('.program-results article').getAttribute('data-id');
+  const input={product:'food-analysis',counterpart:'integration-partner',nextStep:'demo',date:'2027-01-09',
+    start:'08:00',end:'16:00',heldPass:'premium',budget:300,targets:[['session',id,'must']]};
+  await fillBrief(page,{...input,budgetPolicy:'target'});
+  const panel=page.locator('.purchase-host');
+  const group=(title)=>panel.locator(`[data-scope="${title}"]`);
+  check(tag+' 희망 예산은 교육을 유지하고 195달러 초과 표시',
+    (await group('필수 방문').innerText()).includes('$195') && await group('필수 방문').getAttribute('data-state')==='over-target');
+  await fillBrief(page,{...input,budgetPolicy:'limit'});
+  check(tag+' 절대 예산과 필수 교육 충돌',await group('필수 방문').getAttribute('data-state')==='over-limit');
+  await page.goto(base+'/routes');
+  check(tag+' 절대 상한 초과 교육을 일정에 추천하지 않음',
+    await page.locator('.timeline').count()===0 && (await page.locator('main').innerText()).includes('$195'));
+  await page.goto(base+'/booths');
+  const manti=page.locator('[data-registration="0014V00001gaXFvQAM"] .company-visits');
+  await manti.locator('summary').click();
+  await manti.locator('button').click();
+  await panel.getByRole('combobox',{name:/AI Solutions Design.*방문 우선순위/}).selectOption('nice');
+  check(tag+' 필수 부스와 선택 교육의 비용 분리',await group('필수 방문').getAttribute('data-state')==='confirmed' &&
+    await group('필수와 선택 방문 전체').getAttribute('data-state')==='over-limit');
+  await page.reload();
+  check(tag+' 새로고침 후 우선순위 유지',await panel.getByRole('combobox',{name:/AI Solutions Design.*방문 우선순위/}).inputValue()==='nice');
+  await page.goto(base+'/routes');
+  check(tag+' 선택 교육 제외 후 이미 보유한 패스로 부스 방문',
+    (await page.locator('.timeline').innerText()).includes('62100') && !(await page.locator('.timeline').innerText()).includes('AI Solutions Design'));
+  await fillBrief(page,{...input,budgetPolicy:'limit',paidTicket:id});
+  check(tag+' 교육 티켓 재청구 없음',(await group('필수 방문').innerText()).includes('$0') &&
+    await group('필수 방문').getAttribute('data-state')==='confirmed');
+  await page.goto(base+'/program');
+  await page.locator('#program-query').fill('Global Hardware Festival');
+  const external=await page.locator('.program-results article').getAttribute('data-id');
+  const separate=await newPage(width,height,{today:'2026-12-07T20:00:00Z'});
+  await fillBrief(separate.page,{product:'other',productName:'전시 조사',counterpart:'product-provider',nextStep:'demo',
+    date:'2027-01-07',budget:120,budgetPolicy:'limit',targets:[['session',external,'must']]});
+  const externalPanel=separate.page.locator('.purchase-host');
+  const access=externalPanel.getByRole('combobox',{name:/Global Hardware Festival.*입장 확인/});
+  const choice=externalPanel.locator('[data-scope="필수 방문"]');
+  check(tag+' 외부 행사 확인 전에는 구매 보류', await choice.getAttribute('data-state')==='check-access');
+  await access.selectOption('denied');
+  check(tag+' 개별 입장 불가',await choice.getAttribute('data-state')==='ineligible');
+  await access.selectOption('confirmed');
+  check(tag+' 외부 승인 확보 후 별도 요금 100달러',await choice.getAttribute('data-state')==='confirmed' &&
+    (await choice.innerText()).includes('$100') && !(await choice.innerText()).includes('$349'));
+  await separate.page.reload();
+  check(tag+' 개별 자격 보존',await access.inputValue()==='confirmed' && !separate.log.errors.length);
+  await separate.ctx.close();
+  await page.goto(base+'/booths');
+  await noOverflow(page, tag+' 구매안');
+  check(tag+' 구매안 콘솔 오류 없음',!log.errors.length);
+  await ctx.close();
+}
+
 // 개발 중 일부만 돌릴 때: E2E_ONLY=mainFlow,layoutWidths
 const only = process.env.E2E_ONLY ? new Set(process.env.E2E_ONLY.split(',')) : null;
 const run = (name, fn) => (!only || only.has(name) ? fn() : undefined);
@@ -1327,6 +1389,7 @@ try {
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],
   ]) {
+    await run('purchaseFlow', () => purchaseFlow(w,hgt,tag));
     await run('companyVisitFlow', () => companyVisitFlow(w, hgt, tag));
     await run('programFlow', () => programFlow(w, hgt, tag));
     await run('companyEvidence', () => companyEvidence(w, hgt, tag));

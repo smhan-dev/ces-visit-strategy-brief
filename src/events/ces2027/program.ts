@@ -77,7 +77,9 @@ const sessions: Activity[] = programRows.map((row) => {
       access,
       seating: row.conditions.includes('좌석 선착순') ? 'first-come' : previous?.facts.seating,
       program: { id: row.id, kind: row.eventType, registrations: row.registrations, publishedVenue: row.location,
-        locationHold: row.locationHold, track: row.track, admission: admissionText(row), conditions: row.conditions },
+        locationHold: row.locationHold, track: row.track, admission: admissionText(row), conditions: row.conditions,
+        includedAfterApproval: row.access === '패스 등재·추가 조건' && row.standardExtra === 0 && row.premiumExtra === 0,
+        externalFee: row.access === '주최자 별도 조건' && row.standardExtra === row.premiumExtra ? row.standardExtra : null },
       verifiedAt: row.checked,
       sources: row.sources.map((url, index) => ({
         label: index === 0 ? '회차 원문' : new URL(url).pathname.replace(/\/$/, '').split('/').at(-1) + ' · 근거 ' + index, url,

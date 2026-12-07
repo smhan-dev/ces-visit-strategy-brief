@@ -1,0 +1,260 @@
+import type { Activity, Brief, Dataset, PassAnalysis, PassOption, Pricing, Money, UnknownItem } from '../../engine/types.js';
+import { priceTier, checkBudget } from '../../engine/costs.js';
+import { passFacts } from './passFacts.js';
+import { usd } from '../../engine/format.js';
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+export function quoteCesActivities(activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing): PassAnalysis {
+  const tracks = new Set<string>();
+  const alreadyPurchased = new Set<string>();
+  const tickets = new Map<string, {label:string; amount:number}>();
+  for (const a of activities) {
+    const access = a.facts.access;
+    if (access.kind === 'track') {
+      tracks.add(access.trackId);
+      if (brief.heldPass === 'standard' && brief.ownedTracks?.includes(access.trackId))
+        alreadyPurchased.add(ds.tracks.find((t) => t.id === access.trackId)?.name ?? access.trackId);
+    }
+    if (access.kind === 'separate-ticket' && brief.ownedTickets?.includes(a.id)) alreadyPurchased.add(a.facts.title);
+    if (access.kind === 'separate-ticket' && !brief.ownedTickets?.includes(a.id))
+      tickets.set(a.id, {label:a.facts.title, amount:access.amount});
+  }
+  const result = analyzePass([...tracks], brief, ds, pricing, [...tickets.values()]);
+  if (brief.budgetPolicy === 'limit' && brief.heldPass === 'none' && brief.delegation === 'secured' &&
+      result.options.some((o) => o.conditional)) {
+    const regular = analyzePass([...tracks], {...brief,delegation:'none'}, ds, pricing, [...tickets.values()]);
+    const publicIds = {standard:'public-standard','standard-tracks':'public-standard-tracks',premium:'public-premium'} as const;
+    for (const o of regular.options) {
+      if (o.id === 'standard' || o.id === 'standard-tracks' || o.id === 'premium')
+        result.options.push({...o,id:publicIds[o.id],label:'일반 등록 · '+o.label,shortLabel:'일반 '+o.shortLabel});
+    }
+  }
+  if (!alreadyPurchased.size) return result;
+  const paid = [...alreadyPurchased];
+  return {...result, alreadyPurchased:paid,
+    phrase: result.mode === 'held-covers' && !tickets.size ? '보유 패스와 이미 구매한 입장 상품' : result.phrase,
+    options:result.options.map((o) => ({...o, notes:[`이미 구매한 상품: ${paid.join(', ')}. 해당 비용은 다시 청구하지 않습니다.`,
+      ...o.notes.filter((n) => !n.startsWith('이미 보유한'))]}))};
+}
+
+/**
+ * 루트에 필요한 서로 다른 유료 트랙 수로 패스 선택지를 만든다(세션 수가 아니다).
+ * 0개: Standard / 1~2개: Standard + 트랙 vs Premium / 3개 이상: Premium.
+ * 트랙 단가는 확인되지 않았으므로 금액 대신 미확인 항목으로 남긴다.
+ */
+export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, tickets: NonNullable<PassOption['tickets']> = []): PassAnalysis {
+  const pass = analyzeBasePass(trackIdsRaw, brief, ds, pricing);
+  if (!tickets.length) return pass;
+  const total = tickets.reduce((sum, ticket) => sum + ticket.amount, 0);
+  const options = pass.options.map((option) => {
+    if (option.unavailable) return option;
+    const spend = { ...option.spend, known: round2(option.spend.known + total) };
+    return { ...option, tickets, spend, budget: checkBudget(spend, brief.budgetUsd, option.conditional),
+      notes: ['별도 티켓을 구매해야 합니다.', ...option.notes.filter((n) => !n.includes('추가 입장비'))] };
+  });
+  return { ...pass, options, phrase: pass.shortLabel + ' 및 별도 티켓 ' + usd(total) };
+}
+
+function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing): PassAnalysis {
+  const requested = [...new Set(trackIdsRaw)].sort();
+  const owned = new Set(brief.heldPass === 'standard' ? (brief.ownedTracks ?? []).filter((id) => ds.tracks.some((t) => t.id === id)) : []);
+  const trackIds = requested.filter((id) => !owned.has(id));
+  const trackNames = trackIds.map((id) => ds.tracks.find((t) => t.id === id)?.name ?? id);
+  const n = trackIds.length;
+  const namesText = trackNames.join(' + ');
+  const trackUnknowns: UnknownItem[] = trackNames.map((name) => ({
+    label: `${name} 트랙 추가금`,
+    positiveFee: true,
+    reason: '공식 단가를 확인하지 못했습니다. 0이나 추정값으로 넣지 않습니다.',
+  }));
+  const budget = brief.budgetUsd;
+  const mk = (o: Omit<PassOption, 'budget'>): PassOption => ({ ...o, budget: checkBudget(o.spend, budget, o.conditional) });
+
+  if (brief.heldPass === 'premium') {
+    const notes = ['이미 보유한 Premium에 포함된 활동이라 추가 입장비는 $0입니다.'];
+    if (brief.delegation === 'secured') notes.push('이미 등록한 패스에는 대표단 할인을 소급하거나 중복 적용하지 않습니다.');
+    return {
+      mode: 'held-covers',
+      trackIds,
+      trackNames,
+      options: [
+        mk({ id: 'held-premium', label: '보유 Premium', shortLabel: 'Premium 보유', listPrice: null, spend: { known: 0, unknown: [] }, conditional: null, notes, unavailable: null }),
+      ],
+      breakEvenAddonUsd: null,
+      phrase: '보유한 Premium 패스(추가 입장비 $0)',
+      shortLabel: 'Premium 보유',
+      tier: null,
+    };
+  }
+
+  if (brief.heldPass === 'standard') {
+    const retro = brief.delegation === 'secured' ? ['이미 일반 등록한 Standard에는 대표단 혜택을 소급 적용하지 않습니다.'] : [];
+    if (n === 0) {
+      return {
+        mode: 'held-covers',
+        trackIds,
+        trackNames,
+        options: [
+          mk({
+            id: 'held-standard',
+            label: '보유 Standard',
+            shortLabel: 'Standard 보유',
+            listPrice: null,
+            spend: { known: 0, unknown: [] },
+            conditional: null,
+            notes: ['이미 보유한 Standard로 입장할 수 있어 추가 입장비는 $0입니다.', ...retro],
+            unavailable: null,
+          }),
+        ],
+        breakEvenAddonUsd: null,
+        phrase: '보유한 Standard 패스(추가 입장비 $0)',
+        shortLabel: 'Standard 보유',
+        tier: null,
+      };
+    }
+    const upgrade = mk({
+      id: 'held-standard-upgrade',
+      label: '보유 Standard → Premium 업그레이드',
+      shortLabel: 'Premium 업그레이드',
+      listPrice: null,
+      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', reason: '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
+      conditional: null,
+      notes: ['보유 Standard 금액은 다시 청구하지 않습니다. 업그레이드 정산 금액은 확인이 필요합니다.', ...retro],
+      unavailable: null,
+    });
+    const upgradeTracks = [...new Set([...owned, ...requested])];
+    if (upgradeTracks.length >= passFacts.premiumFromTracks) {
+      return {
+        mode: 'premium-only',
+        trackIds:upgradeTracks,
+        trackNames:upgradeTracks.map((id) => ds.tracks.find((t) => t.id === id)?.name ?? id),
+        options: [upgrade],
+        breakEvenAddonUsd: null,
+        phrase: `Premium 업그레이드(기존 구매 포함 유료 트랙 ${upgradeTracks.length}개)`,
+        shortLabel: 'Premium 업그레이드',
+        tier: null,
+      };
+    }
+    return {
+      mode: 'standard-or-premium',
+      trackIds,
+      trackNames,
+      options: [
+        mk({
+          id: 'held-standard-tracks',
+          label: `보유 Standard + ${namesText}`,
+          shortLabel: '트랙 추가',
+          listPrice: null,
+          spend: { known: 0, unknown: trackUnknowns },
+          conditional: null,
+          notes: ['보유 Standard 금액은 다시 청구하지 않습니다.', ...retro],
+          unavailable: null,
+        }),
+        upgrade,
+      ],
+      breakEvenAddonUsd: null,
+      phrase: `보유 Standard에 ${namesText} 트랙 추가 또는 Premium 업그레이드`,
+      shortLabel: '트랙 추가',
+      tier: null,
+    };
+  }
+
+  // 보유 패스 없음
+  const tier = priceTier(brief.registrationDate, pricing);
+  const lastUntil = pricing.tiers[pricing.tiers.length - 1]?.until ?? '';
+  if (!tier) {
+    const reason = `등록 예정일(${brief.registrationDate})은 판매 기간(${lastUntil}까지) 밖입니다. 행사 후 구매는 계산하지 않습니다.`;
+    const none: Money = { known: 0, unknown: [{ label: '패스 가격', reason }] };
+    const ids = n === 0 ? (['standard'] as const) : n >= passFacts.premiumFromTracks ? (['premium'] as const) : (['standard-tracks', 'premium'] as const);
+    return {
+      mode: n === 0 ? 'standard-only' : n >= passFacts.premiumFromTracks ? 'premium-only' : 'standard-or-premium',
+      trackIds,
+      trackNames,
+      options: ids.map((id) =>
+        mk({ id, label: id === 'premium' ? 'Premium' : id === 'standard' ? 'Standard' : `Standard + ${namesText}`, shortLabel: '구매 불가', listPrice: null, spend: none, conditional: null, notes: [reason], unavailable: reason }),
+      ),
+      breakEvenAddonUsd: null,
+      phrase: '구매할 수 없는 패스(판매 기간 밖)',
+      shortLabel: '구매 불가',
+      tier: null,
+    };
+  }
+
+  const deleg = brief.delegation === 'secured';
+  const condText = deleg ? '한국 대표단 전용 초청 확보 및 전용 경로 이용을 가정한 조건부 금액' : null;
+  const reviewingNote = brief.delegation === 'reviewing' ? ['대표단 초청은 검토 중이라 할인을 반영하지 않았습니다.'] : [];
+  const stdSpend = deleg && pricing.delegation.standardFree ? 0 : tier.standard;
+  const premSpend = deleg ? round2(tier.premium * (1 - pricing.delegation.premiumDiscountRate)) : tier.premium;
+  const pct = Math.round(pricing.delegation.premiumDiscountRate * 100);
+
+  const standard = mk({
+    id: 'standard',
+    label: 'Standard',
+    shortLabel: 'Standard',
+    listPrice: { known: tier.standard, unknown: [] },
+    spend: { known: stdSpend, unknown: [] },
+    conditional: condText,
+    notes: [...(deleg ? [`대표단 전용 경로 이용 시 Standard 조건부 무료(정가 ${usd(tier.standard)}).`] : []), ...reviewingNote],
+    unavailable: null,
+  });
+  const premium = mk({
+    id: 'premium',
+    label: 'Premium',
+    shortLabel: 'Premium',
+    listPrice: { known: tier.premium, unknown: [] },
+    spend: { known: premSpend, unknown: [] },
+    conditional: condText,
+    notes: [
+      ...(deleg ? [`대표단 전용 경로 이용 시 Premium 조건부 ${pct}% 할인(정가 ${usd(tier.premium)}).`] : []),
+      'Premium은 트랙 세션 입장을 포함합니다. 좌석·개별 초청은 보장하지 않습니다.',
+      ...reviewingNote,
+    ],
+    unavailable: null,
+  });
+
+  if (n === 0) {
+    return {
+      mode: 'standard-only',
+      trackIds,
+      trackNames,
+      options: [standard],
+      breakEvenAddonUsd: null,
+      phrase: deleg ? `Standard 패스(대표단 경로 이용 시 조건부 무료, 정가 ${usd(tier.standard)})` : `Standard 패스(${usd(tier.standard)})`,
+      shortLabel: 'Standard',
+      tier,
+    };
+  }
+  if (n >= passFacts.premiumFromTracks) {
+    return {
+      mode: 'premium-only',
+      trackIds,
+      trackNames,
+      options: [premium],
+      breakEvenAddonUsd: null,
+      phrase: `Premium 패스(${usd(premSpend)}${deleg ? ' 조건부' : ''})`,
+      shortLabel: 'Premium',
+      tier,
+    };
+  }
+  const stdTracks = mk({
+    id: 'standard-tracks',
+    label: `Standard + ${namesText}`,
+    shortLabel: '트랙 추가',
+    listPrice: { known: tier.standard, unknown: trackUnknowns },
+    spend: { known: stdSpend, unknown: trackUnknowns },
+    conditional: condText,
+    notes: [`기본 ${usd(tier.standard)} + ${trackNames.map((t) => `${t} 추가금 미확인`).join(', ')}.`, ...standard.notes],
+    unavailable: null,
+  });
+  return {
+    mode: 'standard-or-premium',
+    trackIds,
+    trackNames,
+    options: [stdTracks, premium],
+    breakEvenAddonUsd: round2(premSpend - stdSpend),
+    phrase: `Standard + ${namesText} 트랙 또는 Premium 패스`,
+    shortLabel: '트랙 추가',
+    tier,
+  };
+}

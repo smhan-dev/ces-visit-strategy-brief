@@ -4,7 +4,7 @@ import type { Brief, Dataset, Pricing, Recommendation, Target } from './types.js
 import { buildDataset } from './dataset.js';
 import { discoverBooths, type DiscoveryResult } from './discover.js';
 import type { VerifiedExhibitor } from './exhibitors.js';
-import { recommend } from './recommend.js';
+import { recommend, type RecommendOptions } from './recommend.js';
 import { withOptionTitles } from './verdict.js';
 
 export interface DroppedPick {
@@ -49,7 +49,7 @@ export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, ex
   }
   const targets: Target[] = [
     ...brief.targets.filter((t) => t.kind !== 'booth'),
-    ...picked.map((refId) => ({ kind: 'booth' as const, refId, priority: 'must' as const })),
+    ...picked.map((refId): Target => ({kind:'booth', refId, priority: brief.targets.some((t) => t.kind === 'booth' && t.refId === refId && t.priority === 'must') ? 'must' : 'nice'})),
   ];
   return { picked, excluded, dropped, brief: { ...brief, targets, excludedBooths: excluded } };
 }
@@ -59,6 +59,7 @@ export interface PlanOptions {
   dataset?: Dataset;
   pricing?: Pricing;
   config?: PlanConfig;
+  quoteAdmission?: RecommendOptions['quoteAdmission'];
   additionalBooths?: ReadonlySet<string>;
   suggestedSessions?: ReadonlySet<string>;
 }
@@ -76,6 +77,6 @@ export function planFromBrief(brief: Brief, opts: PlanOptions = {}): PlanResult 
   const dataset = opts.dataset ?? (opts.exhibitors ? buildDataset(SAMPLE_BASE, exhibitors) : SAMPLE_DATASET);
   const discovery = discoverBooths(brief, exhibitors);
   const selection = applyBoothSelection(brief, discovery, exhibitors, opts.additionalBooths);
-  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions }), dataset);
+  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions, quoteAdmission: opts.quoteAdmission }), dataset);
   return { discovery, selection, dataset, rec };
 }

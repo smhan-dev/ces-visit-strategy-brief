@@ -1,4 +1,5 @@
 import type { Activity, Dataset, Recommendation, RouteOption } from './types.js';
+import { comparePurchases, definitelyCheaper } from './admission.js';
 import { activityLabel, usd } from './format.js';
 
 const actOf = (ds: Dataset, id: string): Activity | undefined => ds.activities.find((a) => a.id === id);
@@ -31,6 +32,7 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
     return `${names.join('·')} 발표는 Standard 패스로 입장할 수 없습니다.`;
   }
   if (p.mode === 'premium-only') return `서로 다른 유료 트랙 ${p.trackIds.length}개가 필요해 Premium으로 계산합니다.`;
+  if (p.mode === 'held-covers' && p.alreadyPurchased?.length) return '보유 패스와 이미 구매한 상품으로 추가 입장비 없이 방문할 수 있습니다.';
   if (p.mode === 'held-covers') {
     const held = p.options[0]?.id === 'held-premium' ? 'Premium으로' : 'Standard로';
     return `보유한 ${held} 추가 입장비 없이 갈 수 있습니다.`;
@@ -42,8 +44,8 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
 }
 
 /** 비교용 비용 순위: 가장 싼 패스 선택지의 확인된 금액. 미확인 추가금이 붙으면 같은 금액보다 뒤로 본다. */
-function costRank(o: RouteOption): number {
-  return Math.min(...o.pass.options.filter((p) => !p.unavailable).map((p) => p.spend.known + (p.spend.unknown.length ? 0.5 : 0)));
+function purchaseRange(o: RouteOption) {
+  return comparePurchases(o.pass.options, null, 'target');
 }
 
 /**
@@ -65,16 +67,16 @@ export function optionTitles(rec: Recommendation, ds: Dataset): Map<string, stri
   const keepName =
     dropped.length === 0 ? null : dropped.every((a) => a.type !== 'booth') ? '발표 유지' : dropped.every((a) => a.type === 'booth') ? '부스 유지' : '필수 일정 유지';
   const fulls = opts.filter((o) => o.mustMissed.length === 0);
-  const bestFullCost = fulls.length ? Math.min(...fulls.map(costRank)) : Infinity;
+  const fullCosts = fulls.map(purchaseRange);
   opts.forEach((o, i) => {
     let t: string;
     if (o.mustMissed.length === 0) {
       if (i === 0) t = keepName ?? (o.mustTotal > 0 ? '필수 일정 유지' : '추천 일정');
       else if (o.moves < first.moves) t = '이동 최소';
-      else if (costRank(o) < costRank(first)) t = '비용 절감';
+      else if (definitelyCheaper(purchaseRange(o), purchaseRange(first))) t = '비용 절감';
       else if (o.stops.length < first.stops.length) t = '일정 간소';
       else t = `대안 ${i}`;
-    } else if (costRank(o) < bestFullCost && fulls.length) t = '비용 절감';
+    } else if (fullCosts.length && fullCosts.every((cost) => definitelyCheaper(purchaseRange(o), cost))) t = '비용 절감';
     else if (o.moves < first.moves && i > 0) t = '이동 최소';
     else t = `${o.mustMissed.map(name).join('·')} 제외`;
     let unique = t;

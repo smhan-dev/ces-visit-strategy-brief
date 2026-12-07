@@ -280,6 +280,7 @@
       "matched_session_count": 6
     }
   ],
+  "premium_from_distinct_tracks": 3,
   "track_rule": "1~2개 트랙은 개별 추가. 3개 이상 선택하면 Premium으로 전환. 기존 지불액의 공제·소급 할인은 결제 전 확인.",
   "track_source": "https://www.ces.tech/attend/conference-program/",
   "refund": {

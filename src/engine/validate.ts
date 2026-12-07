@@ -46,6 +46,12 @@ export interface BriefDraft {
   availEnd: string;
   registrationDate: string;
   budgetText: string;
+  budgetPolicy: 'target' | 'limit';
+  optionalCompanyVisits: string[];
+  ownedTracks: string[];
+  ownedTickets: string[];
+  confirmedAccess: string[];
+  deniedAccess: string[];
   budgetUndecided: boolean;
   heldPass: HeldPass;
   delegation: Delegation;
@@ -120,7 +126,7 @@ export function emptyDraft(): BriefDraft {
     availStart: '10:00',
     availEnd: '17:00',
     registrationDate: registrationToday(),
-    budgetText: '',
+    budgetText: '', budgetPolicy: 'target', optionalCompanyVisits: [], ownedTracks: [], ownedTickets: [], confirmedAccess: [], deniedAccess: [],
     budgetUndecided: false,
     heldPass: 'none',
     delegation: 'none',
@@ -260,6 +266,12 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
     availEnd: draft.availEnd,
     registrationDate: draft.registrationDate,
     budgetUsd: draft.budgetUndecided ? null : budgetUsd,
+    ...(budgetUsd !== null && draft.budgetPolicy === 'limit' ? {budgetPolicy:'limit' as const} : {}),
+    ...(draft.optionalCompanyVisits?.length ? {optionalCompanyVisits: [...new Set(draft.optionalCompanyVisits.filter((id) => draft.companyVisits.includes(id)))]} : {}),
+    ...(draft.heldPass === 'standard' && draft.ownedTracks?.length ? {ownedTracks: [...new Set(draft.ownedTracks)]} : {}),
+    ...(draft.confirmedAccess?.length ? {confirmedAccess:[...new Set(draft.confirmedAccess.filter((id) => !draft.deniedAccess?.includes(id)))]} : {}),
+    ...(draft.deniedAccess?.length ? {deniedAccess:[...new Set(draft.deniedAccess)]} : {}),
+    ...(draft.ownedTickets?.length ? {ownedTickets: [...new Set(draft.ownedTickets)]} : {}),
     heldPass: draft.heldPass,
     delegation: draft.delegation,
     transportUsd: tr.value,
@@ -292,6 +304,9 @@ export function briefToDraft(b: Brief): BriefDraft {
     availStart: b.availStart,
     availEnd: b.availEnd,
     registrationDate: b.registrationDate,
+    budgetPolicy: b.budgetPolicy ?? 'target',
+    confirmedAccess:[...(b.confirmedAccess ?? [])], deniedAccess:[...(b.deniedAccess ?? [])],
+    optionalCompanyVisits: [...(b.optionalCompanyVisits ?? [])], ownedTracks: [...(b.ownedTracks ?? [])], ownedTickets: [...(b.ownedTickets ?? [])],
     budgetText: b.budgetUsd === null ? '' : String(b.budgetUsd),
     budgetUndecided: b.budgetUsd === null,
     heldPass: b.heldPass,

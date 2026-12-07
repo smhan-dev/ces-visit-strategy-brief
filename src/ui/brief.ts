@@ -269,6 +269,15 @@ export const briefView: View = (ctx) => {
       'aria-describedby': 'why-budget err-budget',
       oninput: (e: Event) => set('budgetText', (e.target as HTMLInputElement).value),
     });
+    const budgetPolicy = radioGroup('budgetPolicy', '입장 예산 적용 방식',
+      [['target','희망 예산'],['limit','절대 상한']], draft.budgetPolicy, (v) => set('budgetPolicy',v as BriefDraft['budgetPolicy']),
+      '희망 예산은 초과액을 함께 보여줍니다. 절대 상한은 예산 안에서 금액이 확인된 일정만 제안합니다.');
+    budgetPolicy.hidden = draft.budgetUndecided;
+    const receipts = (field: 'ownedTracks' | 'ownedTickets', options: {id:string;name:string}[]) => options.map((o) =>
+      h('label',{class:'choice-opt'}, h('input',{type:'checkbox',value:o.id,checked:draft[field].includes(o.id),
+        onchange:(e:Event) => set(field,(e.target as HTMLInputElement).checked
+          ? [...new Set([...draft[field],o.id])] : draft[field].filter((id) => id !== o.id))}),o.name));
+    const tracks = h('fieldset',{hidden:draft.heldPass !== 'standard'},h('legend',null,'보유 Standard에 추가한 유료 트랙'),receipts('ownedTracks',ds.tracks));
     return [
       radioGroup(
         'date',
@@ -327,12 +336,14 @@ export const briefView: View = (ctx) => {
                 const on = (e.target as HTMLInputElement).checked;
                 set('budgetUndecided', on);
                 budgetInput.disabled = on;
+                budgetPolicy.hidden = on;
               },
             }),
             h('span', { class: 'choice-text' }, TERMS.undecided),
           ),
         ),
       ),
+      budgetPolicy,
       radioGroup(
         'heldPass',
         '이미 보유한 패스',
@@ -342,9 +353,13 @@ export const briefView: View = (ctx) => {
           ['premium', 'Premium'],
         ],
         draft.heldPass,
-        (v) => set('heldPass', v as BriefDraft['heldPass']),
+        (v) => { set('heldPass', v as BriefDraft['heldPass']); tracks.hidden = v !== 'standard'; },
         '이미 산 패스는 비용에 다시 넣지 않습니다.',
       ),
+      h('details', {class:'optional', open:(draft.heldPass === 'standard' && draft.ownedTracks.length > 0) || draft.ownedTickets.length > 0},
+        h('summary',null,'이미 구매한 트랙·별도 티켓'), tracks,
+        h('fieldset',null,h('legend',null,'구매한 별도 티켓'),
+          receipts('ownedTickets',ds.activities.filter((a) => a.facts.access.kind === 'separate-ticket' || a.facts.program?.externalFee != null).map((a) => ({id:a.id,name:a.facts.title}))))),
       radioGroup(
         'delegation',
         '한국 대표단 전용 초청',
