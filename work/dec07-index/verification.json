@@ -1,0 +1,54 @@
+{
+  "같은 기업명 위치 배정 수": [
+    [
+      "0013A00001QDMPyQAP",
+      11
+    ],
+    [
+      "0014V00001zm92oQAA",
+      8
+    ]
+  ],
+  "동일 제목 다른 회차": [
+    [
+      "CES27-186667a2bba739b3",
+      "Venetian Expo, Level 2, Venetian Ballroom"
+    ],
+    [
+      "CES27-5ddc492d8b849f65",
+      "LVCC, North Hall, Level 2, N238"
+    ],
+    [
+      "CES27-48eea13678c18121",
+      "LVCC, West Hall, Level 2, W227"
+    ]
+  ],
+  "Premium 필터의 별도 교육": [
+    [
+      "AI Solutions Design: From Idea to Implementation",
+      "2027-01-09",
+      "09:00",
+      495
+    ],
+    [
+      "AI at Work: Build an AI Workflow for Your Own Job",
+      "2027-01-09",
+      "09:00",
+      495
+    ]
+  ],
+  "유료트랙 Standard 단가 미확인 회차": 107,
+  "한영 주제별 독립 조회 비교": {
+    "인공지능": 139,
+    "Artificial Intelligence": 139
+  },
+  "공식 초청 필수이나 정확한 장소 없는 투자자 리셉션": [
+    [
+      "2027-01-07",
+      "16:00",
+      null,
+      null
+    ]
+  ],
+  "누락된 부스 위치를 보존한 기업": 12
+}

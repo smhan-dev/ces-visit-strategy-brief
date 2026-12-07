@@ -1,0 +1,173 @@
+{
+  "event": "CES 2027",
+  "checked_kst": "2026-12-07T16:44:16+09:00",
+  "timezone": "America/Los_Angeles",
+  "routes": [
+    {
+      "id": "R1",
+      "start": {
+        "name": "Swift Navigation",
+        "location": "3061",
+        "exhibitor_id": "0014V00002uhYySQAU",
+        "detail_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002uhYySQAU",
+        "map_url": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "plan_labels": [
+          "https://www.freemanco.com/forms/543082/lvcc_westhall_move-in.pdf"
+        ]
+      },
+      "end": {
+        "name": "Uber Technologies, Inc.",
+        "location": "3067",
+        "exhibitor_id": "0013000001Mf9qLAAR",
+        "detail_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001Mf9qLAAR",
+        "map_url": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "plan_labels": [
+          "https://www.freemanco.com/forms/543082/lvcc_westhall_move-in.pdf"
+        ]
+      },
+      "same_hall": true,
+      "legs": [
+        {
+          "mode": "도보",
+          "from_point": "3061의 3067을 향한 경계 중간",
+          "to_point": "맞은편 3067의 경계",
+          "observed": "두 경계 사이에 다른 부스 없음. 공개 반입배치도 11/18 개정본. 배치도 표기 3061 폭 20 ft, 3067 폭 170 ft.",
+          "reference_width_ft": [
+            20,
+            170
+          ],
+          "drawing_estimated_crossing_m": 6.1,
+          "basis": "동일 확대본에서 공용 공간 폭 약 49px, 3061 폭 약 49px, 3067 폭 약 415px. 49/415×170ft×0.3048≈6.1m. 반대편 경계까지의 수직 횡단 한 구간. 실제 출입면 미공개.",
+          "source": "https://www.freemanco.com/forms/543082/lvcc_westhall_move-in.pdf"
+        }
+      ],
+      "total_walk_m": null,
+      "total_minutes": null,
+      "eligibility": "맞은편 부스 권고 가능. 부스 내부 출발점, 실제 개방면, 현장 가림·혼잡 미확인.",
+      "interactive_crosscheck": {
+        "url": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&selectedBooth=booth~3061&level=1",
+        "observed": "Aside 확대 화면에서 CES 2027, LVCC West Hall, Swift 3061 및 맞은편 Uber 3067 번호·기업명을 모두 확인. 두 경계 사이 다른 부스 없음. 고객용 입구 방향 표기 없음. 도면 측정값의 독립 실측으로 취급하지 않음.",
+        "internal_capture_sha256": "a252ea85e4118b026daee83e192f65e5dddb72bdce546658e080e93b51f2eb33",
+        "checked_kst": "2026-12-07T16:48:37+09:00"
+      }
+    },
+    {
+      "id": "R2",
+      "start": {
+        "name": "Swift Navigation",
+        "location": "3061",
+        "exhibitor_id": "0014V00002uhYySQAU",
+        "detail_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002uhYySQAU",
+        "map_url": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "plan_labels": [
+          "https://www.freemanco.com/forms/543082/lvcc_westhall_move-in.pdf"
+        ]
+      },
+      "end": {
+        "name": "Insta360",
+        "location": "20154",
+        "exhibitor_id": "0013000001NBPgYAAX",
+        "detail_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001NBPgYAAX",
+        "map_url": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "plan_labels": [
+          "https://www.freemanco.com/forms/543082/lvcc_centralhall_move-in.pdf"
+        ]
+      },
+      "legs": [
+        {
+          "mode": "도보",
+          "segment": "3061 → West Hall 로비 → Loop West Station",
+          "minutes": null,
+          "source": "https://www.ces.tech/explore-ces/maps-and-locations/lvcc-campus/"
+        },
+        {
+          "mode": "Loop",
+          "segment": "West Station → Central 쪽 하차",
+          "typical_reference_min": 2,
+          "official_comparison_walk_up_to_min": 25,
+          "scope": "LVCVA의 West Hall ↔ North/Central Hall 일반 비교. 개별 승하차 지점·대기·부스 접근시간 미포함.",
+          "source": "https://www.lvcva.com/lvcc-loop/"
+        },
+        {
+          "mode": "도보",
+          "segment": "Central 쪽 하차 → Central Hall → 20154",
+          "minutes": null,
+          "source": "https://www.freemanco.com/forms/543082/lvcc_centralhall_move-in.pdf",
+          "waypoint": "Central 2 Entrance의 전시장 안쪽에 20154가 인접. 역에서 해당 문까지의 시간은 미확인."
+        }
+      ],
+      "total_minutes": null,
+      "eligibility": "무료 Loop 또는 홀 간 보행 후보. 대기·접근시간 별도. 행사일 당일 운영역 확인.",
+      "walk_alternative": {
+        "segments": [
+          "West Hall의 To North Hall 표지 → West Connector 연결통로",
+          "North 방면 → Grand Lobby 및 Central Hall → 20154"
+        ],
+        "sources": [
+          "https://www.freemanco.com/forms/543082/lvcc_westhall_move-in.pdf",
+          "https://www.ces.tech/explore-ces/maps-and-locations/lvcc-campus/",
+          "https://www.freemanco.com/forms/543082/lvcc_centralhall_move-in.pdf"
+        ],
+        "note": "부스 출입면·통로 개방·계단 없는 연속 경로와 전체 거리 미검증."
+      }
+    },
+    {
+      "id": "R3",
+      "start": {
+        "name": "Insta360",
+        "location": "20154",
+        "exhibitor_id": "0013000001NBPgYAAX",
+        "detail_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001NBPgYAAX",
+        "map_url": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "plan_labels": [
+          "https://www.freemanco.com/forms/543082/lvcc_centralhall_move-in.pdf"
+        ]
+      },
+      "end": {
+        "id": "CES27-8e2bc83576d41861",
+        "title": "The Invisible Health System",
+        "date": "2027-01-07",
+        "start": "15:00",
+        "end": "15:40",
+        "location": "Venetian, Level 4, Marcello 4404",
+        "url": "https://www.ces.tech/schedule/the-invisible-health-system/",
+        "track": "Health"
+      },
+      "legs": [
+        {
+          "mode": "도보",
+          "segment": "20154 → Central 2 Entrance(홀과 로비 사이) → Central Plaza의 9번 셔틀 승차 구역",
+          "minutes": null,
+          "source": "https://www.ces.tech/explore-ces/maps-and-locations/lvcc-campus/",
+          "secondary_source": "https://www.freemanco.com/forms/543082/lvcc_centralhall_move-in.pdf",
+          "drawing_check": "Freeman 도면에서 50×50ft 20154가 Central 2 Entrance와 인접함을 확인. 홀 입구와 옥외 셔틀 승차점은 다른 지점."
+        },
+        {
+          "mode": "셔틀",
+          "segment": "9번 Tech Express → Venetian Expo, Sands Ave.",
+          "headway_min": 10,
+          "window": [
+            "07:30",
+            "18:30"
+          ],
+          "fare_usd": 0,
+          "required": "CES 2027 공식 배지",
+          "ride_min": null,
+          "wait_min": null,
+          "source": "https://www.ces.tech/attendee-guides/transportation/"
+        },
+        {
+          "mode": "도보·층간 이동",
+          "segment": "Sands Ave. 도로변 → Venetian 회의동 4층 → Marcello 4404",
+          "minutes": null,
+          "source": "https://www.venetianlasvegas.com/meetings/planning/spaces/expo-halls/expo-map-floor-plan.html",
+          "room_plan": "https://www.venetianlasvegas.com/adobe/dynamicmedia/deliver/dm-aid--e92265ab-dfa9-49ea-b349-e9687f65fa45/level-4-1.png",
+          "note": "시설 도면에서 4404와 4층 엘리베이터·에스컬레이터 표기 확인. 하차 베이·도로변부터 승강기까지의 연결 및 좌석까지 거리 미확인."
+        }
+      ],
+      "total_minutes": null,
+      "latest_departure": null,
+      "eligibility": "1/7 15:00 유료 Health 세션. Premium 또는 해당 트랙 필요. 시간표 상 셔틀 운행, 출발 마감·착석 보장은 미확인."
+    }
+  ]
+}
