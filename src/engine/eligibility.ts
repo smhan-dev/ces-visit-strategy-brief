@@ -35,9 +35,13 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
         (brief.heldPass === 'premium' ? ' Premium 패스로도 초청을 대신할 수 없습니다.' : ' 어떤 패스로도 초청을 대신할 수 없습니다.'),
     );
   }
+  if (f.access.kind === 'conditional') {
+    codes.push('conditional-access');
+    reasons.push(f.access.reason);
+  }
   if (!f.venue.disclosed || f.venue.zone === null) {
     codes.push('undisclosed-venue');
-    reasons.push('장소가 공개되지 않아 동선에 넣을 수 없습니다.');
+    reasons.push(f.program?.locationHold === '층 표기 상충' ? '공개 자료의 층 표기가 달라 방문 위치를 확인해야 합니다.' : '장소가 공개되지 않아 동선에 넣을 수 없습니다.');
   }
 
   const availS = toMin(brief.availStart);

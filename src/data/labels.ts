@@ -41,11 +41,19 @@ export const ZONE_SHORT: Record<ZoneId, string> = {
 };
 
 export const DATE_LABELS: Record<string, string> = {
+  '2027-01-04': '2027년 1월 4일(월)',
+  '2027-01-05': '2027년 1월 5일(화)',
+  '2027-01-08': '2027년 1월 8일(금)',
+  '2027-01-09': '2027년 1월 9일(토)',
   '2027-01-06': '2027년 1월 6일(수)',
   '2027-01-07': '2027년 1월 7일(목)',
 };
 
 export const DATE_SHORT: Record<string, string> = {
+  '2027-01-04': '1/4(월)',
+  '2027-01-05': '1/5(화)',
+  '2027-01-08': '1/8(금)',
+  '2027-01-09': '1/9(토)',
   '2027-01-06': '1/6(수)',
   '2027-01-07': '1/7(목)',
 };
@@ -54,10 +62,13 @@ export const PRODUCT_LABELS: Record<ProductCategoryId, string> = {
   'vehicle-sensor': '차량용 센서',
   'vehicle-software': '차량 소프트웨어·데이터',
   'physical-ai': '피지컬 AI·로보틱스',
+  'food-analysis': '식품 분석·검사 기기',
   other: '그 외 제품·기술',
 };
 
 export const COUNTERPART_LABELS: Record<CounterpartId, string> = {
+  'integration-partner': '기술 통합 파트너',
+  'product-provider': '제품·기술 관련 기업',
   buyer: '바이어',
   distributor: '해외 유통사',
   'validation-partner': '기술 검증 파트너',
@@ -65,6 +76,8 @@ export const COUNTERPART_LABELS: Record<CounterpartId, string> = {
 
 /** 상대 유형 근거가 무엇을 뜻하는지(근거 부족 문구에도 쓴다) */
 export const COUNTERPART_EVIDENCE: Record<CounterpartId, string> = {
+  'integration-partner': '기술 통합 지원',
+  'product-provider': '제품·기술 제공',
   buyer: '구매·조달 역할',
   distributor: '유통·판매 대행 역할',
   'validation-partner': '검증 환경·도구 보유',

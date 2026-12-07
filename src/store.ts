@@ -76,7 +76,7 @@ export function sanitizeDraft(raw: unknown): BriefDraft {
       if (!Array.isArray(rv)) continue;
       if (k === 'targets') out[k] = rv.filter(isTarget).slice(0, 60);
       else if (k === 'unlisted') out[k] = rv.filter(isUnlisted).slice(0, 20);
-      else out[k] = rv.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, 40);
+      else out[k] = rv.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, k === 'excludedBooths' ? 100 : 40);
     } else if (typeof rv === typeof bv) {
       out[k] = typeof rv === 'string' ? rv.slice(0, 2000) : rv;
     }

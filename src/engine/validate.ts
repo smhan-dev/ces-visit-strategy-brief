@@ -1,4 +1,5 @@
-import { DATA_VERIFIED_AT, DEFAULT_REGISTRATION_DATE, EVENT } from '../config.js';
+import { PRODUCT_LABELS, COUNTERPART_LABELS } from '../data/labels.js';
+import { DATA_VERIFIED_AT, registrationToday, EVENT } from '../config.js';
 import type {
   Brief,
   CounterpartId,
@@ -24,6 +25,7 @@ export interface BriefDraft {
   companyName: string;
   productCategory: ProductCategoryId | '';
   productName: string;
+  salesMarket: string;
   counterpart: CounterpartId | '';
   nextStep: NextStepId | '';
   interestCompaniesText: string;
@@ -52,6 +54,7 @@ export interface BriefDraft {
 export type FieldId =
   | 'companyName'
   | 'productCategory'
+  | 'salesMarket'
   | 'productName'
   | 'counterpart'
   | 'nextStep'
@@ -76,8 +79,8 @@ export interface FieldError {
   message: string;
 }
 
-const PRODUCT_IDS: ProductCategoryId[] = ['vehicle-sensor', 'vehicle-software', 'physical-ai', 'other'];
-const COUNTERPART_IDS: CounterpartId[] = ['buyer', 'distributor', 'validation-partner'];
+const PRODUCT_IDS: ProductCategoryId[] = Object.keys(PRODUCT_LABELS) as ProductCategoryId[];
+const COUNTERPART_IDS: CounterpartId[] = Object.keys(COUNTERPART_LABELS) as CounterpartId[];
 const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation'];
 
 /** 빈 칸은 null, 숫자가 아니거나 음수면 오류 문자열 */
@@ -96,6 +99,7 @@ export function emptyDraft(): BriefDraft {
     companyName: '',
     productCategory: '',
     productName: '',
+    salesMarket: '',
     counterpart: '',
     nextStep: '',
     interestCompaniesText: '',
@@ -112,7 +116,7 @@ export function emptyDraft(): BriefDraft {
     date: '',
     availStart: '10:00',
     availEnd: '17:00',
-    registrationDate: DEFAULT_REGISTRATION_DATE,
+    registrationDate: registrationToday(),
     budgetText: '',
     budgetUndecided: false,
     heldPass: 'none',
@@ -136,6 +140,7 @@ export const FIELD_STEP: Record<FieldId, 1 | 2 | 3> = {
   interestOther: 1,
   companyName: 1,
   productName: 1,
+  salesMarket: 1,
   industryOther: 1,
   interestCompanies: 1,
   date: 2,
@@ -171,6 +176,8 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
 
   if (draft.companyName.length > 60) push('companyName', 1, '회사명·별칭은 60자 이내로 입력하십시오.');
   if (!PRODUCT_IDS.includes(draft.productCategory as ProductCategoryId)) push('productCategory', 1, '우리 제품 또는 기술 분류를 하나 선택하십시오.');
+  const salesMarket = (draft.salesMarket ?? '').trim();
+  if (salesMarket.length > 40) push('salesMarket', 1, '판매 대상 시장은 40자 이내로 입력하십시오.');
   if (draft.productName.length > 80) push('productName', 1, '제품명·설명은 80자 이내로 입력하십시오.');
   if (!COUNTERPART_IDS.includes(draft.counterpart as CounterpartId)) push('counterpart', 1, '만나고 싶은 상대 유형을 하나 선택하십시오.');
   if (!NEXT_STEP_IDS.includes(draft.nextStep as NextStepId)) push('nextStep', 1, '현장에서 얻고 싶은 다음 단계를 하나 선택하십시오.');
@@ -190,7 +197,7 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
   }
 
   if (!draft.date || !(EVENT.supportedDates as readonly string[]).includes(draft.date)) {
-    push('date', 2, '방문일을 1월 6일 또는 1월 7일 중에서 선택하십시오.');
+    push('date', 2, '방문일을 1월 4일부터 9일 사이에서 선택하십시오.');
   }
   const startOk = isValidHHMM(draft.availStart);
   const endOk = isValidHHMM(draft.availEnd);
@@ -230,6 +237,7 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
     companyName: draft.companyName.trim(),
     productCategory: draft.productCategory as ProductCategoryId,
     productName: draft.productName.trim(),
+    ...(salesMarket ? { salesMarket } : {}),
     counterpart: draft.counterpart as CounterpartId,
     nextStep: draft.nextStep as NextStepId,
     interestCompanies: parseInterestCompanies(draft.interestCompaniesText),
@@ -260,6 +268,7 @@ export function briefToDraft(b: Brief): BriefDraft {
     companyName: b.companyName,
     productCategory: b.productCategory,
     productName: b.productName,
+    salesMarket: b.salesMarket ?? '',
     counterpart: b.counterpart,
     nextStep: b.nextStep,
     interestCompaniesText: b.interestCompanies.join(', '),

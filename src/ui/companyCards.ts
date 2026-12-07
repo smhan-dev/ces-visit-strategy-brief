@@ -1,0 +1,57 @@
+import type { CompanyMatch, Evidence } from '../engine/companyMatch.js';
+import { h } from './dom.js';
+import { sourceLink } from './links.js';
+
+function cited(fact: Evidence) {
+  return h('p', { class: 'small' }, fact.text, ' ', sourceLink(fact.section, fact.source));
+}
+
+export function companyCards(title: string, matches: CompanyMatch[], exclude?: (key: string) => void) {
+  if (!matches.length) return null;
+  return h(
+    'section',
+    { class: 'company-section' },
+    h('h2', { class: 'col-label' }, title),
+    h(
+      'ul',
+      { class: 'cand-list' },
+      matches.map(({ company, capability, key, missing }) =>
+        h(
+          'li',
+          { class: 'exhibit company-card', 'data-registration': company.id },
+          h('h3', { class: 'cand-name' }, company.name),
+          cited(company.product),
+          capability.evidence !== company.product ? cited(capability.evidence) : null,
+          missing.length
+            ? h(
+                'ul',
+                { class: 'plain-list' },
+                missing.map((s) => h('li', null, s)),
+              )
+            : null,
+          h('p', { class: 'ask-line' }, h('strong', null, '현장 질문 '), capability.question),
+          h(
+            'details',
+            null,
+            h('summary', null, '위치·참여·미팅 근거'),
+            h(
+              'p',
+              null,
+              company.locations.join(' / ') || '세부 장소 미확인',
+              ' ',
+              sourceLink('행사 등록', company.directory),
+            ),
+            company.participation ? cited(company.participation) : null,
+            company.meeting
+              ? cited(company.meeting)
+              : h('p', { class: 'small' }, '행사 전용 미팅 신청 경로는 미확인입니다.'),
+            h('p', { class: 'small muted' }, '자료 확인일 ', company.checked),
+          ),
+          exclude
+            ? h('button', { type: 'button', class: 'btn btn-text', onclick: () => exclude(key) }, '이 기업 제외')
+            : null,
+        ),
+      ),
+    ),
+  );
+}

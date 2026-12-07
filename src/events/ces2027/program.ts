@@ -1,0 +1,95 @@
+import { SAMPLE_DATASET } from '../../data/sample.js';
+import type { Access, Activity, Dataset, TopicId, Venue } from '../../engine/types.js';
+import { usd } from '../../engine/format.js';
+import { programChecked, programRows } from './programFacts.js';
+import type { ProgramRow } from './programTypes.js';
+
+const tracks = new Map(SAMPLE_DATASET.tracks.map((track) => [track.id, track.name]));
+function accessOf(row: ProgramRow): Access {
+  if (row.access === '패스 포함') return { kind: 'standard' };
+  if (row.access === '유료 트랙' && row.track && row.premiumExtra === 0) {
+    const id = row.track === 'Connect2Car: Connected Vehicle Intelligence' ? 'connect2car' :
+      row.track === 'Vehicle Tech and Advanced Mobility' ? 'vehicle-tech' : row.track;
+    tracks.set(id, row.track);
+    return { kind: 'track', trackId: id };
+  }
+  if (row.access === '별도 교육' && row.standardExtra !== null && row.standardExtra === row.premiumExtra)
+    return { kind: 'separate-ticket', amount: row.standardExtra };
+  if (row.conditions.includes('초청 필요')) return { kind: 'invite-only', listedUnderStandardFilter: true };
+  return { kind: 'conditional', reason: [row.access, ...row.conditions, '입장 조건 확인 후 방문할 수 있습니다.'].join(' · ') };
+}
+
+function admissionText(row: ProgramRow): string {
+  const price = (v: number | null) => v === null ? '추가금 미확인' : '추가금 ' + usd(v);
+  if (row.access === '패스 포함') return 'Standard·Premium 포함';
+  if (row.access === '유료 트랙') return row.track + ' 트랙 · Standard 추가금 미확인 · Premium 포함';
+  if (row.access === '별도 유료 행사') return '별도 구매 · 티켓 가격 미확인';
+  if (row.access === '주최자 별도 조건' && row.standardExtra !== null) return '주최자 별도 티켓 ' + usd(row.standardExtra);
+  if (row.standardExtra === null && row.premiumExtra === null) return row.access;
+  return row.standardExtra === row.premiumExtra
+    ? row.access + ' · 두 패스 모두 ' + price(row.standardExtra)
+    : row.access + ' · Standard ' + price(row.standardExtra) + ' · Premium ' + price(row.premiumExtra);
+}
+
+function venueOf(row: ProgramRow, previous?: Activity): Venue {
+  if (!row.location || row.locationHold) return { zone: null, building: '', disclosed: false };
+  // Preserve schematic room identifiers only while the actual published destination still matches.
+  const known = previous?.facts.venue;
+  const parts = row.location.split(',').map((s) => s.trim());
+  const area = parts[0] === 'LVCC' ? 'LVCC ' + parts[1] : parts[0]!;
+  const aliases: Record<string, string> = { 'LVCC North Hall': 'lvcc-north', 'LVCC West Hall': 'lvcc-west', Fontainebleau: 'fontainebleau' };
+  const zone = aliases[area] ?? area;
+  const room = known?.room || known?.stage;
+  if (known?.zone === zone && room && parts.includes(room) && (!known.floor || parts.includes('Level ' + known.floor.replace('층', ''))))
+    return { ...known };
+  return { zone, building: row.location, disclosed: true };
+}
+
+const topicsByTrack: Record<string, TopicId[]> = {
+  'Connect2Car: Connected Vehicle Intelligence': ['sdv'],
+  'Vehicle Tech and Advanced Mobility': ['mobility-business'],
+  'Artificial Intelligence': ['ai-engineering'],
+};
+// Eight selections saved by the original site use older identifiers. Match the verified occurrence, including repeat sessions at the same URL.
+const savedIds: Record<string, string> = {
+  'CES27-6df64c29cd8eb6a6': 'session-ai-factory', 'CES27-74f11a6f24778434': 'session-sdv-scale',
+  'CES27-8176850d9f6fa016': 'session-ey-disposable-car', 'CES27-ae595f6c1bf2bdc4': 'invite-sae-roundtable',
+  'CES27-39b2efcd837c31ed': 'session-aptiv-trusting-ai', 'CES27-18f574ebc1d06f79': 'session-vehicle-data-value',
+  'CES27-dffa44af929f01e8': 'session-simulating-road', 'CES27-f96e5fc8cf14e1e9': 'session-aptiv-beyond-prompt',
+};
+const previousById = new Map(SAMPLE_DATASET.activities.map((a) => [a.id, a]));
+const sessions: Activity[] = programRows.map((row) => {
+  const previous = previousById.get(savedIds[row.id] ?? '');
+  const access = accessOf(row);
+  return {
+    id: previous?.id ?? row.id,
+    type: access.kind === 'invite-only' ? 'invite' : 'session',
+    facts: {
+      ...previous?.facts,
+      title: row.title,
+      descriptionKo: previous?.facts.descriptionKo ?? row.track ?? row.access,
+      companyIds: previous?.facts.companyIds ?? [],
+      companyNote: previous?.facts.companyNote ?? (row.registrations.length ? '관련 기업 · ' + row.registrations.map((r) => r.name).join(', ') : undefined),
+      timing: { kind: 'fixed', date: row.date, start: row.start, end: row.end },
+      venue: venueOf(row, previous),
+      access,
+      seating: row.conditions.includes('좌석 선착순') ? 'first-come' : previous?.facts.seating,
+      program: { id: row.id, kind: row.eventType, registrations: row.registrations, publishedVenue: row.location,
+        locationHold: row.locationHold, track: row.track, admission: admissionText(row), conditions: row.conditions },
+      verifiedAt: row.checked,
+      sources: row.sources.map((url, index) => ({
+        label: index === 0 ? '회차 원문' : new URL(url).pathname.replace(/\/$/, '').split('/').at(-1) + ' · 근거 ' + index, url,
+      })),
+    },
+    planner: previous?.planner ?? {
+      topics: topicsByTrack[row.track ?? ''] ?? [], roles: [], outcomes: [],
+      question: { default: '이 활동에서 확인한 내용 중 당사 사업에 적용할 수 있는 부분은 무엇입니까?' },
+    },
+  };
+});
+
+export const CES_DATASET: Dataset = {
+  label: 'CES 2027 방문 일정', verifiedAt: programChecked,
+  companies: SAMPLE_DATASET.companies, tracks: [...tracks].map(([id, name]) => ({ id, name })),
+  activities: [...sessions, ...SAMPLE_DATASET.activities.filter((a) => a.type === 'booth')],
+};

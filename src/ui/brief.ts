@@ -1,6 +1,6 @@
-import { DATA_VERIFIED_AT, DEFAULT_REGISTRATION_DATE, PLAN_CONFIG } from '../config.js';
+import { DATA_VERIFIED_AT, EVENT, PLAN_CONFIG } from '../config.js';
 import { COUNTERPART_LABELS, DATE_LABELS, DATE_SHORT, INDUSTRY_LABELS, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, TOPIC_LABELS } from '../data/labels.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
+import { CES_DATASET } from '../events/ces2027/program.js';
 import { venueText } from '../engine/format.js';
 import { classifySessions, type SessionChoice } from '../engine/sessionPicker.js';
 import type { CounterpartId, IndustryId, NextStepId, Priority, ProductCategoryId, TargetKind, TopicId } from '../engine/types.js';
@@ -8,11 +8,12 @@ import { reconcileErrors, validateAll, validateStep, type BriefDraft, type Field
 import { shortActivityName } from '../engine/verdict.js';
 import { getActiveSlot, getDraft, getStep, markSubmitted, resetExample, saveDraft, setActiveSlot, setStep, setUi, takePendingFocus } from '../store.js';
 import type { View } from '../router.js';
+import { sourceLink } from './links.js';
 import { h, type Child } from './dom.js';
 import { productTitle } from './layout.js';
 import { answerItems, answersList, clearControl, TERMS, takeFlash } from './shared.js';
 
-const ds = SAMPLE_DATASET;
+const ds = CES_DATASET;
 const STEP_TITLES = ['방문 목적', '일정·예산', '발표·미팅'] as const;
 /** 단계 제목 아래 한 줄: 서비스 설명이 아니라 사용자에게 묻는 말 */
 const STEP_QUESTIONS = ['이번 CES에서 어떤 상대를 만나 무엇을 논의하고 싶으십니까?', '방문 일정과 예산을 입력합니다.', '참석할 발표나 만나고 싶은 기업이 있습니까?'] as const;
@@ -121,7 +122,7 @@ export const briefView: View = (ctx) => {
     otherInput.hidden = !draft.interestOtherOn;
     const industryOther = textField('industryOther', '기타 업종', draft.industryOther, (v) => set('industryOther', v), { maxlength: 40, autocomplete: 'off' });
     industryOther.hidden = draft.industry !== 'other';
-    const optionalFilled = !!(draft.companyName || draft.productName || draft.industry || draft.interestCompaniesText);
+    const optionalFilled = !!(draft.companyName || draft.industry || draft.interestCompaniesText);
     return [
       radioGroup(
         'productCategory',
@@ -130,6 +131,8 @@ export const briefView: View = (ctx) => {
         draft.productCategory,
         (v) => set('productCategory', v as ProductCategoryId),
       ),
+      textField('productName', '제품명 또는 한 줄 설명', draft.productName, v => set('productName', v),
+        { maxlength: 80, autocomplete: 'off' }, '그 외 제품을 선택한 경우에도 분광 센서, 배터리, 의료기기처럼 제품의 용도를 입력하면 관련 기업을 찾을 수 있습니다.'),
       radioGroup(
         'counterpart',
         '만나고 싶은 상대',
@@ -137,6 +140,8 @@ export const briefView: View = (ctx) => {
         draft.counterpart,
         (v) => set('counterpart', v as CounterpartId),
       ),
+      textField('salesMarket', '판매 대상 시장 (선택)', draft.salesMarket, v => set('salesMarket', v),
+        { maxlength: 40, placeholder: '예: 미국' }, '바이어 또는 유통사를 찾을 때 해당 시장의 거래 근거를 함께 확인합니다.'),
       radioGroup(
         'nextStep',
         '방문 목표',
@@ -205,7 +210,7 @@ export const briefView: View = (ctx) => {
         h('summary', null, '회사·제품 이름, 업종, 관심 기업 (선택 사항)'),
         h('p', { class: 'hint' }, '회사와 제품 정보는 화면과 메모에 표시합니다. 관심 기업은 등록된 전시사와 대조합니다. 기밀 정보는 입력하지 마십시오.'),
         textField('companyName', '우리 회사명 또는 별칭', draft.companyName, (v) => set('companyName', v), { maxlength: 60, autocomplete: 'organization' }),
-        textField('productName', '제품명 또는 한 줄 설명', draft.productName, (v) => set('productName', v), { maxlength: 80, autocomplete: 'off' }, '예: 차량용 센서 모듈'),
+
         h(
           'div',
           { class: 'field' },
@@ -266,10 +271,7 @@ export const briefView: View = (ctx) => {
       radioGroup(
         'date',
         '방문일 (CES 2027, 하루)',
-        [
-          ['2027-01-06', DATE_LABELS['2027-01-06']!],
-          ['2027-01-07', DATE_LABELS['2027-01-07']!],
-        ],
+        EVENT.supportedDates.map((day) => [day, DATE_LABELS[day]!]),
         draft.date,
         (v) => {
           set('date', v as BriefDraft['date']);
@@ -358,8 +360,8 @@ export const briefView: View = (ctx) => {
         '등록 예정일',
         draft.registrationDate,
         (v) => set('registrationDate', v),
-        { type: 'date', min: DATA_VERIFIED_AT, max: '2027-01-07' },
-        `가격 구간은 2026-11-30까지와 12-01부터로 나뉩니다. 기본값 ${DEFAULT_REGISTRATION_DATE}.`,
+        { type: 'date', min: DATA_VERIFIED_AT, max: draft.date || EVENT.supportedDates.at(-1) },
+        `가격 구간은 2026-11-30까지와 12-01부터로 나뉩니다. 입력한 등록 예정일을 기준으로 계산합니다.`,
       ),
       h(
         'details',
@@ -406,8 +408,10 @@ export const briefView: View = (ctx) => {
         h(
           'div',
           { class: 'pick-main' },
-          h('p', { class: 'pick-title' }, h('span', { class: 'num pick-time' }, `${t.start}–${t.end}`), a.facts.title),
+          h('p', { class: 'pick-title' }, h('span', { class: 'num pick-time' }, `${c.onDate ? '' : DATE_SHORT[(a.facts.timing as {date: string}).date] + ' '}${t.start}–${t.end}`), a.facts.title),
           h('p', { class: 'pick-meta' }, `${venueText(a)} · ${accessLabel(a.id)}${a.facts.companyNote ? ` · ${a.facts.companyNote}` : ''}`),
+          a.facts.program ? h('div', { class: 'small muted' },
+            a.facts.program.conditions.join(' · '), ' ', sourceLink('회차 원문', a.facts.sources[0]!.url)) : null,
           h('p', { class: 'pick-flag', 'data-flag-for': a.id }, flagsText(c)),
         ),
         priorityControl('session', a.id, a.facts.title),
@@ -415,6 +419,7 @@ export const briefView: View = (ctx) => {
     };
     const accessLabel = (id: string) => {
       const a = ds.activities.find((x) => x.id === id)!;
+      if (a.facts.program) return a.facts.program.admission;
       const ac = a.facts.access;
       if (ac.kind === 'standard') return 'Standard 입장';
       if (ac.kind === 'track') return `${ds.tracks.find((t) => t.id === ac.trackId)?.name ?? ac.trackId} 트랙 또는 Premium${a.facts.seating === 'first-come' ? ' · 좌석 선착순' : ''}`;
@@ -444,12 +449,27 @@ export const briefView: View = (ctx) => {
     };
 
     const dateLabel = draft.date ? DATE_LABELS[draft.date] : '선택한 방문일';
+    const todayRows = groups.onDate.map(sessionRow);
+    const otherRows = groups.otherDate.map(sessionRow);
+    const searchable = [...groups.onDate, ...groups.otherDate].map(({activity: a}) =>
+      [a.facts.title, a.facts.program?.track, venueText(a), a.facts.program?.admission, a.facts.companyNote].join(' ').toLowerCase());
+    const count = h('p', {class: 'small', role: 'status'}, `방문일 ${todayRows.length}회 · 다른 날 ${otherRows.length}회`);
+    const rows = [...todayRows, ...otherRows];
+    const search = h('input', {id: 'program-search', type: 'search', oninput: (e: Event) => {
+      const query = (e.target as HTMLInputElement).value.trim().toLowerCase();
+      let today = 0, other = 0;
+      rows.forEach((row, i) => {
+        row.hidden = !searchable[i]!.includes(query);
+        if (!row.hidden) { if (i < todayRows.length) today++; else other++; }
+      });
+      count.textContent = `방문일 ${today}회 · 다른 날 ${other}회`;
+    }});
     const otherDay = panel(
       'other-day-panel',
       `다른 날 발표도 보기 (${groups.otherDate.length}개)`,
       [
         h('p', { class: 'hint' }, '방문일과 다른 날입니다. 필수로 고르면 충돌로 표시합니다.'),
-        groups.otherDate.map(sessionRow),
+        otherRows,
       ],
       groups.otherDate.some((c) => c.priority),
     );
@@ -459,7 +479,8 @@ export const briefView: View = (ctx) => {
       [
         h('h3', { id: 'sessions-panel-h', tabindex: '-1' }, `${dateLabel} 발표`),
         h('p', { class: 'hint' }, `${TERMS.must}: 우선 반영 · ${TERMS.nice}: 시간과 비용이 맞으면 넣음 · 시각은 현지 PST`),
-        groups.onDate.length ? groups.onDate.map(sessionRow) : h('p', null, '방문일을 먼저 고르면 그날 발표를 보여줍니다.'),
+        h('label', { for: 'program-search' }, '발표·행사명, 트랙, 장소 검색'), search, count,
+        groups.onDate.length ? todayRows : h('p', null, '방문일을 먼저 고르면 그날 발표를 보여줍니다.'),
         otherDay.btn,
         otherDay.region,
       ],

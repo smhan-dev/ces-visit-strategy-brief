@@ -1,7 +1,7 @@
 /* 도메인 타입. 데이터(src/data)와 엔진(src/engine), UI(src/ui)가 함께 쓴다. */
 
-export type DateId = '2027-01-06' | '2027-01-07';
-export type ZoneId = 'lvcc-west' | 'lvcc-north' | 'fontainebleau';
+export type DateId = (typeof import('../config.js').EVENT.supportedDates)[number];
+export type ZoneId = string;
 export type TopicId = 'sdv' | 'simulation' | 'physical-ai' | 'ai-engineering' | 'mobility-business';
 export type RoleId = 'bizdev' | 'tech' | 'exec';
 export type OutcomeId = 'partner' | 'tech-review' | 'market';
@@ -12,9 +12,9 @@ export type Delegation = 'none' | 'reviewing' | 'secured';
 export type Priority = 'must' | 'nice';
 export type TargetKind = 'booth' | 'session' | 'meeting';
 /** 고객 제품·기술 분류(부스 발견의 제품 관련성 판단에 쓴다) */
-export type ProductCategoryId = 'vehicle-sensor' | 'vehicle-software' | 'physical-ai' | 'other';
+export type ProductCategoryId = 'vehicle-sensor' | 'vehicle-software' | 'physical-ai' | 'food-analysis' | 'other';
 /** 만나고 싶은 상대 유형 */
-export type CounterpartId = 'buyer' | 'distributor' | 'validation-partner';
+export type CounterpartId = 'buyer' | 'distributor' | 'validation-partner' | 'integration-partner' | 'product-provider';
 /** 현장에서 얻고 싶은 다음 단계 */
 export type NextStepId = 'demo' | 'sample-supply' | 'joint-validation';
 
@@ -55,12 +55,24 @@ export interface Venue {
 
 export type Access =
   | { kind: 'standard' }
+  | { kind: 'separate-ticket'; amount: number }
+  | { kind: 'conditional'; reason: string }
   | { kind: 'track'; trackId: string }
   | { kind: 'invite-only'; listedUnderStandardFilter: boolean };
 
 /** 공개 사실 필드 */
 export interface ActivityFacts {
   title: string;
+  program?: {
+    id: string;
+    kind: string;
+    publishedVenue: string | null;
+    registrations: {id: string; name: string}[];
+    locationHold: string | null;
+    track: string | null;
+    admission: string;
+    conditions: string[];
+  };
   /** 공개 정보에 근거한 한국어 설명 */
   descriptionKo: string;
   companyIds: string[];
@@ -130,8 +142,9 @@ export interface Brief {
   companyName: string;
   /** 우리 제품·기술 분류. 부스 후보의 제품 관련성 판단에 쓴다. */
   productCategory: ProductCategoryId;
-  /** 제품명·한 줄 설명(선택). 화면·메모 표시에만 쓰고 추천 판단에 쓰지 않는다. */
+  /** 제품명·한 줄 설명(선택). 그 외 제품 선택 시 행사별 제품 용어와 대조한다. */
   productName: string;
+  salesMarket?: string;
   counterpart: CounterpartId;
   nextStep: NextStepId;
   /** 관심 기업명(선택). 이름이 일치해도 상대 유형 근거를 대신하지 않는다. */
@@ -162,6 +175,7 @@ export interface Brief {
 /* ---------- 엔진 결과 ---------- */
 
 export type ExclusionCode =
+  | 'conditional-access'
   | 'other-day'
   | 'invite-only'
   | 'undisclosed-venue'
@@ -214,6 +228,7 @@ export interface PassOption {
   listPrice: Money | null;
   /** 지금부터의 추가 입장비 지출 */
   spend: Money;
+  tickets?: { label: string; amount: number }[];
   /** 조건부 적용 문구(대표단 초청 확보 가정 등) */
   conditional: string | null;
   notes: string[];

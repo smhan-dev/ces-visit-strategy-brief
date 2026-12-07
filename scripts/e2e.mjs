@@ -67,6 +67,8 @@ async function newPage(width, height, opts = {}) {
     }, opts.storage);
   }
   const page = await ctx.newPage();
+  // Original fee comparisons use the early registration window. New schedule cases specify their own date.
+  await page.clock.setFixedTime(new Date(opts.today ?? '2026-11-26T20:00:00Z'));
   const log = { errors: [], console: [], requests: [] };
   page.on('pageerror', (e) => log.errors.push(e.message));
   page.on('console', (m) => {
@@ -130,6 +132,7 @@ async function fillBrief(page, v) {
   await radio(page, 'productCategory', v.product);
   await radio(page, 'counterpart', v.counterpart);
   await radio(page, 'nextStep', v.nextStep);
+  if (v.salesMarket) await page.locator('#f-salesMarket').fill(v.salesMarket);
   for (const t of v.interests || []) await page.locator(`#f-interests input[value="${t}"]`).check({ force: true });
   await radio(page, 'role', v.role || 'bizdev');
   await radio(page, 'outcome', v.outcome || 'partner');
@@ -139,6 +142,11 @@ async function fillBrief(page, v) {
   if (v.companyName) await page.locator('#f-companyName').fill(v.companyName);
   if (v.industry) await page.locator('#f-industry').selectOption(v.industry);
   await nextStep(page);
+  if (v.fromProgram) {
+    check('전체 일정에서 담은 날짜·현재 가격 기준일 유지',
+      await page.locator(`input[name="r-date"][value="${v.date}"]`).isChecked() &&
+      (await page.locator('#f-registrationDate').inputValue()) === '2026-12-07');
+  }
   await radio(page, 'date', v.date || '2027-01-06');
   await page.locator('#f-availStart').fill(v.start || '10:30');
   await page.locator('#f-availEnd').fill(v.end || '16:00');
@@ -147,6 +155,7 @@ async function fillBrief(page, v) {
   for (const [kind, id, pr] of v.targets || []) {
     if (kind === 'session') {
       await openPanel(page, '발표 목록에서 추가');
+      if (v.fromProgram) check('새로고침 후 담은 회차 유지', await page.locator(`input[name="p-${kind}-${id}"][value="nice"]`).isChecked());
       if (!(await page.locator(`input[name="p-${kind}-${id}"]`).first().isVisible())) await openPanel(page, /다른 날 발표도 보기/);
     } else await openPanel(page, '담당팀 미팅 희망 추가');
     await page.locator(`input[name="p-${kind}-${id}"][value="${pr}"]`).check({ force: true });
@@ -414,7 +423,7 @@ async function mainFlow(width, height, tag) {
   );
   check(
     `${tag} C 제외 후: 부스 빠지고 W218·패스 요건 유지`,
-    !afterObs.stops.some((x) => x.includes('Sonatus 부스')) && !afterObs.pins.includes('#5925') && afterObs.stops.some((x) => x.startsWith('11:00') && x.includes('SDV at Scale')) && /Standard \+ Connect2Car 또는 Premium 패스 필요/.test(afterObs.pass || '') && /Premium/.test(afterObs.cost || ''),
+    !afterObs.stops.some((x) => x.includes('Sonatus 부스')) && !afterObs.pins.includes('#5925') && afterObs.stops.some((x) => x.startsWith('11:00') && x.includes('SDV at Scale')) && /Standard \+ Connect2Car: Connected Vehicle Intelligence 또는 Premium 패스 필요/.test(afterObs.pass || '') && /Premium/.test(afterObs.cost || ''),
     JSON.stringify(afterObs),
   );
   const budgetCells = await page.locator('table.compare .budget').allInnerTexts();
@@ -540,7 +549,7 @@ async function mainFlow(width, height, tag) {
   writeFileSync(join(outDir, `${tag}-memo.txt`), memo);
 
   const ps = await printState(page);
-  const allowed = new Set([...ps.stopLinks, 'https://www.ces.tech/attend/conference-program/', 'https://www.ces.tech/attendee-guides/registration-information/', 'https://www.ces.tech/explore-ces/maps-and-locations/lvcc-campus/']);
+  const allowed = new Set([...ps.stopLinks, 'https://www.ces.tech/attend/conference-program/', 'https://www.ces.tech/attendee-guides/registration-information/', 'https://www.ces.tech/explore-ces/maps-and-locations/']);
   check(
     `${tag} 인쇄: 선택 루트만(비교표·다른 선택지·제외 목록·전체 출처 숨김)`,
     !ps.compare && !ps.terms && !ps.extras && !ps.exclusions && !ps.basis && !ps.conditions && ps.detail && ps.timeline && ps.map && ps.cost && ps.unverified && ps.routeSources,
@@ -728,7 +737,7 @@ async function scenarioAB(width, height, tag) {
   const bLine = await page.locator('.shortfall-line').innerText().catch(() => '');
   const bText = await page.locator('main').innerText();
   observations[`${tag}-B`] = { h1: bH1, candidates: bNames, shortfall: bLine };
-  check(`${tag} B: 목록 비고 ‘조건에 맞는 기업이 없습니다’`, bNames.length === 0 && bH1 === '조건에 맞는 기업이 없습니다' && bLine.length > 0, bLine);
+  check(`${tag} B: 우선 추천 없이 유통 지원 역할을 조건부로 표시`, bNames.length === 0 && bH1 === '거래 조건 확인이 필요합니다' && bText.includes('Exertis') && bLine.length > 0, bLine);
   check(`${tag} B: A의 기술 후보를 다시 보이지 않음`, !bText.includes('dSPACE') && !bText.includes('HIL/SIL'));
 
   await editStep1(page, { interest: 'dSPACE' });
@@ -736,7 +745,7 @@ async function scenarioAB(width, height, tag) {
   const b2H1 = await page.locator('main h1').innerText();
   const b2Interest = await page.locator('.interest-checks').innerText().catch(() => '');
   observations[`${tag}-B-named`] = { h1: b2H1, candidates: b2Names, interestNote: b2Interest };
-  check(`${tag} B: 관심 기업에 dSPACE를 넣어도 판정 동일`, b2Names.length === 0 && b2H1 === '조건에 맞는 기업이 없습니다' && (await page.locator('.shortfall-line').innerText()) === bLine, b2Interest.replace(/\n/g, ' '));
+  check(`${tag} B: 관심 기업에 dSPACE를 넣어도 판정 동일`, b2Names.length === 0 && b2H1 === '거래 조건 확인이 필요합니다' && (await page.locator('.shortfall-line').innerText()) === bLine, b2Interest.replace(/\n/g, ' '));
   const bCta = await page.getByRole('link', { name: /일정 보기$/ }).allInnerTexts();
   const bCtaCls = await routeCta(page).getAttribute('class');
   check(`${tag} B: 후보 0곳이면 ‘발표 일정 보기’가 주 버튼`, bCta.length === 1 && bCta[0] === '발표 일정 보기' && bCtaCls.includes('btn-primary'), `${bCta.join(' | ')} / ${bCtaCls}`);
@@ -1187,6 +1196,63 @@ async function costLabels() {
   await ctx.close();
 }
 
+async function companyEvidence(width, height, tag) {
+  const { ctx, page, log } = await newPage(width, height);
+  await fillBrief(page, {product:'food-analysis', productName:'휴대형 식품 검사기', counterpart:'integration-partner',
+    salesMarket:'미국', nextStep:'demo', date:'2027-01-07'});
+  const primary = page.locator('[data-registration="0014V00001gaXFvQAM"]');
+  const conditional = page.locator('[data-registration="001Pp00001Q9KMmIAN"]');
+  check(tag+' 식품 검사기 통합 후보', await primary.count() === 1 && await conditional.count() === 1);
+  await conditional.locator('summary').click();
+  check(tag+' 조건과 미팅 근거', (await conditional.innerText()).includes('확인해야') && (await conditional.locator('a.src-link').count()) > 1);
+  await noOverflow(page,tag+' 기업 추천');
+  await primary.getByRole('button',{name:'이 기업 제외'}).click();
+  await page.reload();
+  check(tag+' 제외 유지',await primary.count() === 0);
+  await page.getByRole('button',{name:'MantiSpectra BV 제외 취소'}).click();
+  await page.getByRole('link',{name:'추천 방문안 보기'}).click();
+  check(tag+' 자동 방문 제안', await primary.count() === 1 && await conditional.count() === 0 && (await page.locator('.proposed-companies').innerText()).includes('시간 미정'));
+  await page.goto(base+'/booths');
+  await editStep1(page,{counterpart:'distributor'});
+  const text = await page.locator('main').innerText();
+  check(tag+' 유통 목적 전환',text.includes('Exertis') && text.includes('미국 시장') && await primary.count()===0);
+  check(tag+' 기업 추천 콘솔', log.errors.length===0, log.errors.join(' | '));
+  await ctx.close();
+}
+
+async function programFlow(width, height, tag) {
+  const {ctx, page, log} = await newPage(width, height, {today: '2026-12-07T20:00:00Z'});
+  await page.goto(base + '/');
+  await page.getByRole('link', {name: 'CES 전체 일정 보기'}).click();
+  const rows = page.locator('.program-results article');
+  check(tag+' 전체 363회 열람', await rows.count() === 363);
+  await page.locator('#program-date').selectOption('2027-01-07');
+  check(tag+' 1월 7일 126회', await rows.count() === 126);
+  await page.locator('#program-query').fill('The Invisible Health System');
+  const selected = rows.first();
+  const id = await selected.getAttribute('data-id');
+  const text = await selected.innerText();
+  check(tag+' 발표 원문·장소·패스 차이', await rows.count() === 1 && text.includes('4404') && text.includes('Premium 포함') &&
+    text.includes('Standard 추가금 미확인') && !!await selected.getByRole('link', {name:'회차 원문'}).getAttribute('href'));
+  await selected.getByRole('button').click();
+  await page.waitForURL('**/brief');
+  await page.reload();
+  await fillBrief(page, {product:'food-analysis',counterpart:'integration-partner',nextStep:'demo',
+    date:'2027-01-07', fromProgram:true, interests:[], targets:[['session',id,'must']]});
+  await page.goto(base + '/routes');
+  const route = await page.locator('.timeline').innerText();
+  check(tag+' 조회한 발표가 실제 시간표와 비용에 연결', route.includes('The Invisible Health System') && route.includes('15:00') &&
+    route.includes('4404') && (await page.locator('.terms').innerText()).includes('미확인'));
+  await page.goto(base + '/program');
+  await page.locator('#program-query').fill('no-match-no-event');
+  check(tag+' 빈 검색 결과', (await page.locator('.program-results').innerText()).includes('조건에 맞는 회차가 없습니다.'));
+  await page.locator('#program-query').fill('AI Solutions Design');
+  check(tag+' 1월 9일 교육 티켓', (await rows.first().innerText()).includes('$495'));
+  await noOverflow(page,tag+' 전체 일정');
+  check(tag+' 전체 일정 콘솔 오류 없음', !log.errors.length,log.errors.join(' | '));
+  await ctx.close();
+}
+
 // 개발 중 일부만 돌릴 때: E2E_ONLY=mainFlow,layoutWidths
 const only = process.env.E2E_ONLY ? new Set(process.env.E2E_ONLY.split(',')) : null;
 const run = (name, fn) => (!only || only.has(name) ? fn() : undefined);
@@ -1197,6 +1263,8 @@ try {
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],
   ]) {
+    await run('programFlow', () => programFlow(w, hgt, tag));
+    await run('companyEvidence', () => companyEvidence(w, hgt, tag));
     await run('mainFlow', () => mainFlow(w, hgt, tag));
     await run('briefSteps', () => briefSteps(w, hgt, tag));
     await run('scenarioAB', () => scenarioAB(w, hgt, tag));

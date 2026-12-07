@@ -57,7 +57,20 @@ export function checkBudget(spend: Money, budget: number | null, conditional: st
  * 0개: Standard / 1~2개: Standard + 트랙 vs Premium / 3개 이상: Premium.
  * 트랙 단가는 확인되지 않았으므로 금액 대신 미확인 항목으로 남긴다.
  */
-export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing): PassAnalysis {
+export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, tickets: NonNullable<PassOption['tickets']> = []): PassAnalysis {
+  const pass = analyzeBasePass(trackIdsRaw, brief, ds, pricing);
+  if (!tickets.length) return pass;
+  const total = tickets.reduce((sum, ticket) => sum + ticket.amount, 0);
+  const options = pass.options.map((option) => {
+    if (option.unavailable) return option;
+    const spend = { ...option.spend, known: round2(option.spend.known + total) };
+    return { ...option, tickets, spend, budget: checkBudget(spend, brief.budgetUsd, option.conditional),
+      notes: ['별도 티켓을 구매해야 합니다.', ...option.notes.filter((n) => !n.includes('추가 입장비'))] };
+  });
+  return { ...pass, options, phrase: pass.shortLabel + ' 및 별도 티켓 ' + usd(total) };
+}
+
+function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing): PassAnalysis {
   const trackIds = [...new Set(trackIdsRaw)].sort();
   const trackNames = trackIds.map((id) => ds.tracks.find((t) => t.id === id)?.name ?? id);
   const n = trackIds.length;
@@ -268,11 +281,12 @@ export function buildCost(option: PassOption, brief: Brief): CostBreakdown {
     rows.push({
       kind: 'entry',
       label: `입장비 · ${option.label}`,
-      amount: option.spend.known,
+      amount: round2(option.spend.known - (option.tickets ?? []).reduce((sum, t) => sum + t.amount, 0)),
       status: option.conditional ? 'conditional' : 'known',
       note: entryNote,
     });
   }
+  for (const ticket of option.tickets ?? []) rows.push({ kind: 'addon', label: ticket.label, amount: ticket.amount, status: 'known', note: '패스와 별도로 구매해야 합니다.' });
   for (const u of option.spend.unknown) rows.push({ kind: 'addon', label: u.label, amount: null, status: 'unknown', note: u.reason });
   rows.push(
     brief.transportUsd === null

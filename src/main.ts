@@ -1,5 +1,6 @@
 import { createRouter, type View } from './router.js';
 import { landingView } from './ui/landing.js';
+import { programView } from './ui/program.js';
 import { briefView } from './ui/brief.js';
 import { boothsView } from './ui/booths.js';
 import { routesView } from './ui/routes.js';
@@ -29,6 +30,6 @@ const notFound: View = (ctx) => ({
 
 const root = document.getElementById('app');
 if (root) {
-  const router = createRouter(root, { '/': landingView, '/brief': briefView, '/booths': boothsView, '/routes': routesView }, notFound, layout);
+  const router = createRouter(root, { '/': landingView, '/program': programView, '/brief': briefView, '/booths': boothsView, '/routes': routesView }, notFound, layout);
   router.render();
 }

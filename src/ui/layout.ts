@@ -1,5 +1,5 @@
-import { BRAND, DATA_VERIFIED_AT } from '../config.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
+import { BRAND } from '../config.js';
+import { CES_DATASET } from '../events/ces2027/program.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
 
@@ -63,7 +63,7 @@ export function layout(path: string, content: Node): Node {
         h(
           'p',
           null,
-          `${SAMPLE_DATASET.label} · 데이터 확인일 ${DATA_VERIFIED_AT} · 입력 내용은 현재 브라우저 탭에 임시 저장됩니다.`,
+          `${CES_DATASET.label} · 일정 자료 확인일 ${CES_DATASET.verifiedAt} · 입력 내용은 현재 브라우저 탭에 임시 저장됩니다.`,
           BRAND.productNameNote ? ` ‘${BRAND.productName}’ 명칭은 ${BRAND.productNameNote}입니다.` : '',
         ),
       ),

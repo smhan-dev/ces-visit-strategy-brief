@@ -1,5 +1,5 @@
 import { MAP_VIEWBOX, WEST_FLOOR_SPLIT_X } from '../data/map.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
+import { CES_DATASET } from '../events/ces2027/program.js';
 import { buildMapModel } from '../engine/mapModel.js';
 import type { RouteOption } from '../engine/types.js';
 import { rangeText } from '../engine/time.js';
@@ -10,7 +10,7 @@ import { h, s } from './dom.js';
  * onSelect는 핀을 눌렀을 때 시간표와 선택 상태를 맞추는 데 쓴다.
  */
 export function renderMap(option: RouteOption, onSelect: (n: number) => void): SVGSVGElement {
-  const model = buildMapModel(option, SAMPLE_DATASET);
+  const model = buildMapModel(option, CES_DATASET);
   const used = new Set(model.usedZones);
   const svg = s('svg', {
     class: 'route-map',
@@ -19,7 +19,7 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void): S
     'aria-labelledby': 'map-svg-title map-svg-desc',
   });
   svg.append(
-    s('title', { id: 'map-svg-title' }, '동선 개략도(비축척)'),
+    s('title', { id: 'map-svg-title' }, model.orderOnly ? '방문 순서도' : '동선 개략도(비축척)'),
     s(
       'desc',
       { id: 'map-svg-desc' },
@@ -110,6 +110,11 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void): S
         activate();
       }
     });
+    if (model.orderOnly) {
+      g.querySelectorAll('.pin-label,.pin-label-bg').forEach((el) => el.remove());
+      const a = CES_DATASET.activities.find((activity) => activity.id === p.activityId)!;
+      g.append(s('text', {x: p.x + 30, y: p.y + 5, class: 'zone-label'}, a.facts.venue.building));
+    }
     svg.append(g);
   }
   return svg;

@@ -58,6 +58,7 @@ export interface PlanOptions {
   dataset?: Dataset;
   pricing?: Pricing;
   config?: PlanConfig;
+  suggestedSessions?: ReadonlySet<string>;
 }
 
 export interface PlanResult {
@@ -73,6 +74,6 @@ export function planFromBrief(brief: Brief, opts: PlanOptions = {}): PlanResult 
   const dataset = opts.dataset ?? (opts.exhibitors ? buildDataset(SAMPLE_BASE, exhibitors) : SAMPLE_DATASET);
   const discovery = discoverBooths(brief, exhibitors);
   const selection = applyBoothSelection(brief, discovery, exhibitors);
-  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config }), dataset);
+  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions }), dataset);
   return { discovery, selection, dataset, rec };
 }

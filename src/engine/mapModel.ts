@@ -28,17 +28,21 @@ export interface MapModel {
   pins: MapPin[];
   segments: MapSegment[];
   usedZones: ZoneId[];
+  orderOnly: boolean;
 }
 
 /** 선택한 안의 stops만으로 지도 모델을 만든다. 시간표와 같은 번호를 쓴다. */
 export function buildMapModel(option: RouteOption, ds: Dataset): MapModel {
+  const routeZones = option.stops.map((s) => ds.activities.find((a) => a.id === s.activityId)?.facts.venue.zone);
+  const orderOnly = routeZones.some((zone) => zone && !ZONE_FALLBACK[zone]);
   const used = new Map<string, number>();
   const pins: MapPin[] = [];
   for (const s of option.stops) {
     const a = ds.activities.find((x) => x.id === s.activityId);
     if (!a || !a.facts.venue.zone) continue;
     const zone = a.facts.venue.zone;
-    const base = PIN_POSITIONS[a.id] ?? ZONE_FALLBACK[zone];
+    // Zones without schematic coverage use an ordered list of stops, never invented map positions.
+    const base = orderOnly ? { x: 46, y: 34 + pins.length * 72 } : (PIN_POSITIONS[a.id] ?? ZONE_FALLBACK[zone]!);
     const k = `${base.x},${base.y}`;
     const dup = used.get(k) ?? 0;
     used.set(k, dup + 1);
@@ -60,5 +64,5 @@ export function buildMapModel(option: RouteOption, ds: Dataset): MapModel {
     segments.push({ from: p.number, to: q.number, kind: p.zone === q.zone ? 'same-zone' : 'cross-zone', x1: p.x, y1: p.y, x2: q.x, y2: q.y });
   }
   const usedZones = [...new Set(pins.map((p) => p.zone))];
-  return { zones: MAP_ZONES, pins, segments, usedZones };
+  return { zones: orderOnly ? [] : MAP_ZONES, pins, segments, usedZones, orderOnly };
 }

@@ -1,5 +1,5 @@
 import type { Activity, Company, Dataset, Track } from '../engine/types.js';
-import { DATA_VERIFIED_AT, EVENT } from '../config.js';
+import { DATA_VERIFIED_AT } from '../config.js';
 import { buildDataset, type DatasetBase } from '../engine/dataset.js';
 import { validateExhibitorRecords, type VerifiedExhibitor } from '../engine/exhibitors.js';
 import { EXHIBITOR_RECORDS } from './exhibitors.js';
@@ -299,7 +299,7 @@ export const SAMPLE_BASE: DatasetBase = {
   companies: COMPANIES,
   tracks: TRACKS,
   sessions: SESSIONS,
-  dates: EVENT.supportedDates,
+  dates: ['2027-01-06', '2027-01-07'],
 };
 
 export const SAMPLE_DATASET: Dataset = buildDataset(SAMPLE_BASE, SAMPLE_EXHIBITORS);

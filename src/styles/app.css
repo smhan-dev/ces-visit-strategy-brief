@@ -2448,3 +2448,7 @@ details.basis {
     word-break: break-all;
   }
 }
+
+.company-section { margin-block: 1.5rem; }
+.company-card { overflow-wrap: anywhere; }
+.company-card summary { min-height: 44px; padding-block: .65rem; cursor: pointer; }

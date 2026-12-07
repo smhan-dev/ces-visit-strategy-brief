@@ -1,5 +1,5 @@
 import { COUNTERPART_LABELS, DATE_SHORT, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, TOPIC_LABELS } from '../data/labels.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
+import { CES_DATASET } from '../events/ces2027/program.js';
 import { activityLabel, usd } from '../engine/format.js';
 import type { PassOption } from '../engine/types.js';
 import type { BriefDraft } from '../engine/validate.js';
@@ -9,7 +9,7 @@ import type { ViewContext } from '../router.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
 
-const ds = SAMPLE_DATASET;
+const ds = CES_DATASET;
 
 /* ---------- 용어 사전: 화면 전체에서 같은 뜻에 같은 말을 쓴다 ---------- */
 export const TERMS = {
@@ -27,7 +27,7 @@ export function moneyNode(p: PassOption): HTMLElement {
   if (p.unavailable) return h('span', { class: 'amt' }, h('span', { class: 'amt-v' }, '구매 불가'));
   const unknown = p.spend.unknown.length > 0;
   const knownLabel = p.listPrice === null
-    ? '추가 비용 없음'
+    ? (p.spend.known === 0 ? '추가 비용 없음' : '추가 비용')
     : p.listPrice.known === p.spend.known ? '공개 정가' : '확인된 금액';
   const statusLabel = unknown ? TERMS.unknown : p.conditional ? TERMS.conditional : knownLabel;
   return h(

@@ -1,8 +1,9 @@
-import { BRAND, DATA_VERIFIED_AT } from '../config.js';
+import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
+import { BRAND } from '../config.js';
 import { EXAMPLE_HANBIT } from '../data/examples.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
+import { CES_DATASET } from '../events/ces2027/program.js';
 import { activityLabel, usd } from '../engine/format.js';
-import { planFromBrief } from '../engine/plan.js';
+import { planCesVisit } from '../events/ces2027/plan.js';
 import type { Brief, RouteOption } from '../engine/types.js';
 import { shortActivityName } from '../engine/verdict.js';
 import { loadExample, setActiveSlot } from '../store.js';
@@ -12,7 +13,7 @@ import { appHref } from '../base.js';
 import { productTitle } from './layout.js';
 import { moneyNode } from './shared.js';
 
-const ds = SAMPLE_DATASET;
+const ds = CES_DATASET;
 const BOOTH = 'booth-sonatus';
 const TALK = 'session-sdv-scale';
 
@@ -29,7 +30,7 @@ function passName(o: RouteOption): string {
 
 /** 예시 한 열: 목표 → 패스 → 금액(상태어) → 무엇이 들어가고 빠지는지 */
 function exampleColumn(goal: string, brief: Brief): HTMLElement | null {
-  const o = planFromBrief(brief).rec.options[0];
+  const o = planCesVisit(brief).rec.options[0];
   if (!o) return null;
   const [p0, p1] = o.pass.options;
   const inRoute = (id: string) => o.stops.some((s) => s.activityId === id);
@@ -84,17 +85,17 @@ export const landingView: View = (ctx) => {
           { class: 'hero-copy' },
           h('h1', { id: 'hero-title', class: 'display' }, 'CES 2027에서 방문할 기업과 ', h('span', { class: 'accent' }, '일정을 검토합니다.')),
           h('p', { class: 'lead' }, '출장 목적에 맞는 전시 기업과 추천 이유를 확인하고, 방문 순서와 1인 입장비를 비교할 수 있습니다.'),
-          h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-primary', href: appHref('/brief'), onclick: openOwn }, '방문 계획 작성')),
+          h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-primary', href: appHref('/brief'), onclick: openOwn }, '방문 계획 작성'), h('a', {class: 'btn btn-on-ink-text', href: appHref('/program'), 'data-link': true}, 'CES 전체 일정 보기')),
         ),
         // 서비스 설명 대신 결과물을 미리 보여 준다: 목표 하나가 바뀌면 패스와 금액이 어떻게 달라지는지
         h(
           'aside',
           { class: 'hero-preview', 'aria-labelledby': 'preview-title' },
           h('h2', { id: 'preview-title', class: 'preview-title' }, '모빌리티 기업 방문 예시'),
-          h('p', { class: 'preview-sub' }, 'CES 2027 · 1인 기준'),
+          h('p', { class: 'preview-sub' }, 'CES 2027 · 2026년 11월 26일 등록 가정 · 1인 기준'),
           h('div', { class: 'pv-cols' }, EXAMPLES.map((x) => exampleColumn(x.goal, x.brief))),
           h('button', { type: 'button', class: 'btn btn-text btn-on-ink-text', onclick: openExample }, '전체 방문 계획 예시 보기'),
-          h('p', { class: 'preview-foot' }, `CES 2027 공개 일정·전시사 자료 기준 · ${DATA_VERIFIED_AT} 확인`),
+          h('p', { class: 'preview-foot' }, `CES 2027 공개 일정·전시사 자료 기준 · ${ds.verifiedAt} 확인`),
         ),
       ),
     ),
@@ -111,9 +112,9 @@ export const landingView: View = (ctx) => {
           h('dt', null, '발행'),
           h('dd', null, `${BRAND.operatorName}. CES·CTA 공식 서비스가 아닙니다.`),
           h('dt', null, '대상'),
-          h('dd', null, 'CES 2027, 1월 6일(수) 또는 7일(목) 중 하루, 1인 기준'),
+          h('dd', null, 'CES 2027, 1월 4일(월)~9일(토) 중 하루, 1인 기준'),
           h('dt', null, '자료'),
-          h('dd', null, `모빌리티·차량 소프트웨어·피지컬 AI 분야 공개 자료(전시사 ${boothCount}곳, 발표·행사 ${sessionCount}개). 확인일 `, h('span', { class: 'num' }, DATA_VERIFIED_AT), '. 전체 일정·실시간 정보가 아닙니다.'),
+          h('dd', null, `기업 추천은 CES 전시사 ${CES_COMPANY_CATALOG.registrations.length}곳의 자료(${CES_COMPANY_CATALOG.version.slice(0,10)} 확인)를 사용합니다. 발표·행사 ${sessionCount}회는 날짜별로 조회할 수 있습니다. 방문 시각을 제안하는 부스는 ${boothCount}곳입니다. 일정 확인일 `, h('span', { class: 'num' }, ds.verifiedAt), '. 일정은 주최 측 공지에 따라 바뀔 수 있습니다.'),
           h('dt', null, '제공 범위'),
           h('dd', null, '기업 추천, 방문 일정·입장비 비교, 미팅 준비 메모 및 인쇄'),
         ),

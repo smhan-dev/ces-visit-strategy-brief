@@ -32,6 +32,7 @@ export interface RecommendOptions {
   dataset?: Dataset;
   pricing?: Pricing;
   config?: PlanConfig;
+  suggestedSessions?: ReadonlySet<string>;
 }
 
 interface Evaluated {
@@ -90,6 +91,11 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
   const excludedBooths = new Set(brief.excludedBooths ?? []);
   const evals: Evaluated[] = ds.activities.map((a) => {
     const rel = relevance(a, brief, ds);
+    if (opts.suggestedSessions?.has(a.id)) {
+      rel.autoCandidate = true;
+      rel.score += 3;
+      rel.reasons.push('우선 추천 기업과 공식 자료로 연결된 회차입니다.');
+    }
     const target = a.type === 'booth' && excludedBooths.has(a.id) ? null : rel.target;
     return { a, elig: evaluateEligibility(a, brief, cfg), rel, target };
   });
@@ -135,7 +141,8 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       mustIds: acts.filter((a) => isMust(a.id)).map((a) => a.id),
       score: acts.reduce((s, a) => s + (byId.get(a.id)?.rel.score ?? 0), 0),
       trackIds,
-      costKey: brief.heldPass === 'premium' ? 0 : trackIds.length,
+      costKey: (brief.heldPass === 'premium' ? 0 : trackIds.length) +
+        acts.reduce((sum, a) => sum + (a.facts.access.kind === 'separate-ticket' ? a.facts.access.amount : 0), 0),
       moves: sched.moves,
     });
   }
@@ -217,7 +224,9 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       };
     });
 
-    const pass = analyzePass(c.trackIds, brief, ds, pricing);
+    const tickets = c.acts.flatMap((a) => a.facts.access.kind === 'separate-ticket'
+      ? [{label: a.facts.title, amount: a.facts.access.amount}] : []);
+    const pass = analyzePass(c.trackIds, brief, ds, pricing, tickets);
     const costs = pass.options.map((o) => buildCost(o, brief));
     const inSet = new Set(c.acts.map((a) => a.id));
     const mustMissed = mustEvals.map((e) => e.a.id).filter((id) => !inSet.has(id));
@@ -265,7 +274,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       // 부스 선택은 부스 발견 단계에서만 한다(다른 목적의 부스를 여기서 다시 보이지 않음).
       if (e.a.type === 'booth' || inSet.has(e.a.id) || skippedIds.has(e.a.id) || !e.elig.eligible) continue;
       const zone = e.a.facts.venue.zone as ZoneId;
-      const relation = routeZones.has(zone) ? `같은 홀(${ZONE_SHORT[zone]})` : `다른 건물(${ZONE_SHORT[zone]})`;
+      const relation = routeZones.has(zone) ? `같은 홀(${(ZONE_SHORT[zone] ?? zone)})` : `다른 건물(${(ZONE_SHORT[zone] ?? zone)})`;
       const tr = trackOf(e.a);
       if (tr && brief.heldPass !== 'premium' && !c.trackIds.includes(tr)) {
         const tn = ds.tracks.find((t) => t.id === tr)?.name ?? tr;
@@ -281,7 +290,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       const acts2 = [...c.acts, e.a];
       const s2 = schedOf(acts2);
       if (okWithLunch(acts2, s2)) {
-        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'addable', note: `시간상 추가할 수 있습니다 · ${relation}.` });
+        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'addable', note: `계획용 여유를 적용한 후보입니다. 현장 이동시간은 미확인입니다 · ${relation}.` });
       } else {
         extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: s2 ? `넣으면 점심·휴식 여유가 사라집니다.` : blockingReason(c, e.a) });
       }
@@ -313,12 +322,13 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
           ? '출발'
           : s.transition === 'same-zone'
             ? `같은 홀 안 이동(계획용 여유 ${s.bufferBeforeMin}분)`
-            : `건물 이동 ${ZONE_SHORT[prevZone!]} → ${ZONE_SHORT[zone]}(계획용 여유 ${s.bufferBeforeMin}분)`;
+            : `건물 이동 ${(ZONE_SHORT[prevZone!] ?? prevZone)} → ${(ZONE_SHORT[zone] ?? zone)}(계획용 여유 ${s.bufferBeforeMin}분)`;
       const kind = s.timeKind === 'official' ? '공식' : '방문 제안';
       return `${s.number}. ${move} · ${kind} ${rangeText(s.start, s.end)} · ${label(a)} · ${venueText(a)}`;
     });
 
     const unverified: string[] = [];
+    if (stops.length > 1) unverified.push('방문 순서는 계획안입니다. 장소 사이의 실제 이동시간과 다음 회차 도착 여부는 미확인입니다.');
     for (const o of pass.options) for (const u of o.spend.unknown) {
       const t = `${u.label}: ${u.reason}`;
       if (!unverified.includes(t)) unverified.push(t);
@@ -326,6 +336,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
     if (pass.options.some((o) => o.conditional)) unverified.push('대표단 조건부 금액: 초청 확보와 전용 경로 이용이 실제로 확인돼야 적용됩니다.');
     for (const s of stops) {
       const a = byId.get(s.activityId)!.a;
+      if (a.facts.access.kind === 'separate-ticket') unverified.push(label(a) + ' · 별도 티켓 구매 필요');
       if (a.facts.seating === 'first-come') unverified.push(`${label(a)}: 좌석 선착순. 패스가 좌석을 보장하지 않습니다.`);
       if (s.timeKind === 'proposed') unverified.push(`${label(a)}: 방문 시각은 계획용 제안이며 공식 부스 운영시간이 아닙니다.`);
       if (s.meetingNote) unverified.push(`${label(a)}: 미팅 미확정 — 해당 기업에 직접 문의할 수 있습니다.`);
@@ -369,6 +380,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
         if (code === 'other-day' && t.kind === 'fixed') relax.push(`방문일을 ${DATE_LABELS[t.date]}로 바꾸면 넣을 수 있습니다.`);
         if (code === 'outside-hours' && t.kind === 'fixed')
           relax.push(`방문 가능 시간에 ${rangeText(toMin(t.start), toMin(t.end))} 구간을 포함하면 배치할 수 있습니다(현재 ${availText}).`);
+        if (code === 'conditional-access') relax.push('회차 원문에서 참가 자격과 신청 절차를 확인하십시오.');
         if (code === 'invite-only') relax.push('초청을 받은 경우 주최 측 안내를 확인하십시오. 이 도구는 초청 전용 행사를 확정 일정에 넣지 않습니다. 필수에서 빼면 나머지 루트를 계산합니다.');
         if (code === 'undisclosed-venue' && !m.elig.codes.includes('invite-only')) relax.push('장소가 공개되면 데이터를 확인한 뒤 다시 계산할 수 있습니다.');
         if (code === 'booth-no-slot')
@@ -460,8 +472,8 @@ function buildExclusions(evals: Evaluated[]): Recommendation['exclusions'] {
     .filter((e) => {
       // 다른 날의 비지정 활동과 담지 않은 부스는 소음이므로 뺀다.
       if (e.a.type === 'booth' && e.target === null) return false;
-      const otherDayOnly = e.elig.codes.length === 1 && e.elig.codes[0] === 'other-day';
-      return !otherDayOnly || e.target !== null;
+      const otherDay = e.elig.codes.includes('other-day');
+      return !otherDay || e.target !== null;
     })
     .map((e) => ({
       activityId: e.a.id,
@@ -478,8 +490,8 @@ function routePhrase(o: RouteOption, ds: Dataset): string {
     const z = ds.activities.find((a) => a.id === s.activityId)?.facts.venue.zone;
     if (z && !zones.includes(z)) zones.push(z);
   }
-  if (zones.length <= 1) return `${zones[0] ? ZONE_SHORT[zones[0]] : ''} 안에서 끝나는 루트`.trim();
-  return `${zones.map((z) => ZONE_SHORT[z]).join('–')} 연결 루트(건물 이동 ${o.moves}회)`;
+  if (zones.length <= 1) return `${zones[0] ? (ZONE_SHORT[zones[0]] ?? zones[0]) : ''} 안에서 끝나는 루트`.trim();
+  return `${zones.map((z) => ZONE_SHORT[z] ?? z).join('–')} 연결 루트(건물 이동 ${o.moves}회)`;
 }
 
 function goalLabel(a: Activity, ds: Dataset): string {
@@ -565,7 +577,9 @@ function buildHeadline(
   const add = (kind: ReasonPoint['kind'], text: string) => parts.push({ kind, text });
   const p = o.pass;
   const stopActs = o.stops.map((s) => ds.activities.find((a) => a.id === s.activityId)!);
-  if (p.mode === 'standard-only') {
+  if (p.options.some((opt) => opt.tickets?.length)) {
+    add('access', '별도 구매가 필요한 교육입니다. 입장비에는 선택한 과정의 티켓 가격을 포함했습니다.');
+  } else if (p.mode === 'standard-only') {
     add(
       'access',
       mustEvals.length > 0

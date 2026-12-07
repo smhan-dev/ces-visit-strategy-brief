@@ -24,6 +24,7 @@ export function buildMemo(brief: Brief, rec: Recommendation, option: RouteOption
   lines.push('이 메모는 사전 준비용입니다. 미팅 요청이 접수되거나 확정된 것이 아닙니다.');
   lines.push('');
 
+  if (option.stops.length > 1) lines.push('방문 순서는 계획안입니다. 장소 사이의 실제 이동시간과 도착 여부는 미확인입니다.');
   for (const s of option.stops) {
     const a = ds.activities.find((x) => x.id === s.activityId)!;
     const names = companyNames(a, ds);

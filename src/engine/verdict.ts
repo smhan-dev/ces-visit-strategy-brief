@@ -6,6 +6,7 @@ const actOf = (ds: Dataset, id: string): Activity | undefined => ds.activities.f
 /** ‘W218 발표’처럼 짧은 이름(긴 정식 세션명은 상세에서만 쓴다) */
 export function shortActivityName(a: Activity, ds: Dataset): string {
   if (a.type === 'booth') return activityLabel(a, ds);
+  if (a.facts.program && !a.facts.venue.room && !a.facts.venue.stage) return a.facts.title;
   const where = a.facts.venue.room ?? a.facts.venue.stage;
   return where ? `${where} 발표` : `${a.facts.title.split(':')[0]!.trim()} 발표`;
 }
@@ -19,6 +20,8 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
   const o = rec.options[0];
   if (!o || rec.status !== 'ok') return rec.headline;
   const p = o.pass;
+  const ticket = p.options.find((opt) => opt.tickets?.length);
+  if (ticket) return `선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 ${usd(ticket.spend.known)}입니다.`;
   if (p.mode === 'standard-or-premium') {
     const names = o.stops
       .map((s) => actOf(ds, s.activityId))
