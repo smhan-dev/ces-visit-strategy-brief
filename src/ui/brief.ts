@@ -93,6 +93,8 @@ export const briefView: View = (ctx) => {
 
   const getPriority = (kind: TargetKind, refId: string): '' | Priority => draft.targets.find((t) => t.kind === kind && t.refId === refId)?.priority ?? '';
   const setPriority = (kind: TargetKind, refId: string, p: '' | Priority) => {
+    if (p && kind === 'session' && draft.excludedSessions.includes(refId))
+      set('excludedSessions', draft.excludedSessions.filter((id) => id !== refId));
     const rest = draft.targets.filter((t) => !(t.kind === kind && t.refId === refId));
     set('targets', p ? [...rest, { kind, refId, priority: p }] : rest);
   };

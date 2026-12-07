@@ -113,7 +113,7 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void): S
     if (model.orderOnly) {
       g.querySelectorAll('.pin-label,.pin-label-bg').forEach((el) => el.remove());
       const a = CES_DATASET.activities.find((activity) => activity.id === p.activityId)!;
-      g.append(s('text', {x: p.x + 30, y: p.y + 5, class: 'zone-label'}, a.facts.venue.building));
+      g.append(s('text', {x: p.x + 30, y: p.y + 5, class: 'zone-label'}, a.facts.venue.booth ? p.zone + ' · ' + a.facts.venue.booth : a.facts.venue.building));
     }
     svg.append(g);
   }

@@ -30,6 +30,8 @@ export interface BriefDraft {
   nextStep: NextStepId | '';
   interestCompaniesText: string;
   excludedBooths: string[];
+  companyVisits: string[];
+  excludedSessions: string[];
   industry: IndustryId | '';
   industryOther: string;
   interests: TopicId[];
@@ -104,6 +106,7 @@ export function emptyDraft(): BriefDraft {
     nextStep: '',
     interestCompaniesText: '',
     excludedBooths: [],
+    companyVisits: [], excludedSessions: [],
     industry: '',
     industryOther: '',
     interests: [],
@@ -241,6 +244,8 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
     counterpart: draft.counterpart as CounterpartId,
     nextStep: draft.nextStep as NextStepId,
     interestCompanies: parseInterestCompanies(draft.interestCompaniesText),
+    ...(draft.companyVisits?.length ? {companyVisits: [...new Set(draft.companyVisits)]} : {}),
+    ...(draft.excludedSessions?.length ? {excludedSessions: [...new Set(draft.excludedSessions)]} : {}),
     excludedBooths: [...new Set(draft.excludedBooths.filter((x) => typeof x === 'string'))],
     industry: draft.industry,
     industryOther: draft.industry === 'other' ? draft.industryOther.trim() : '',
@@ -273,6 +278,7 @@ export function briefToDraft(b: Brief): BriefDraft {
     nextStep: b.nextStep,
     interestCompaniesText: b.interestCompanies.join(', '),
     excludedBooths: [...b.excludedBooths],
+    companyVisits: [...(b.companyVisits ?? [])], excludedSessions: [...(b.excludedSessions ?? [])],
     industry: b.industry,
     industryOther: b.industryOther,
     interests: [...b.interests],

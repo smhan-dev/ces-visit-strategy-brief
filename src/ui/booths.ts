@@ -1,4 +1,6 @@
 import { CES_COMPANY_CATALOG, scheduledBoothIds } from '../events/ces2027/companyCatalog.js';
+import {visitPanel, type VisitKind} from './companyVisits.js';
+import {visitChoices} from '../events/ces2027/visits.js';
 import { companyCards } from './companyCards.js';
 import { COUNTERPART_LABELS, NEXT_STEP_LABELS, PRODUCT_LABELS } from '../data/labels.js';
 import { EXHIBITOR_ISSUES } from '../data/sample.js';
@@ -108,11 +110,17 @@ export const boothsView: View = (ctx) => {
   const excludeCompany = (key: string, remove: boolean) => {
     const excluded = draft.excludedBooths.filter(x => x !== key);
     if (remove) excluded.push(key);
-    saveDraft({...draft, excludedBooths:excluded}, slot);
+    const companyId = key.slice(matches.edition.length + 1);
+    const removedChoices = new Set(visitChoices(companyId).map((item) => item.id));
+    saveDraft({...draft, excludedBooths:excluded, companyVisits:remove ? draft.companyVisits.filter((id) => !removedChoices.has(id)) : draft.companyVisits}, slot);
     ctx.rerender({focusMain:true});
   };
 
   // 목적이 바뀌어 근거가 사라진 이전 선택은 저장값에서도 뺀다(이전 목적의 후보를 다시 쓰지 않음).
+  const previousVisitCount = draft.companyVisits.length;
+  draft.companyVisits = plan.visits.map((v) => v.id);
+  const removedVisits = previousVisitCount - draft.companyVisits.length;
+  if (removedVisits) saveDraft(draft, slot);
   const dropped = selection.dropped;
   if (dropped.length) {
     draft = pruneDroppedPicks(draft, dropped.map((d) => d.activityId));
@@ -128,7 +136,14 @@ export const boothsView: View = (ctx) => {
     const targets = draft.targets.filter((t) => !(t.kind === 'booth' && t.refId === id));
     const excludedBooths = draft.excludedBooths.filter((x) => x !== id);
     if (next === 'picked') targets.push({ kind: 'booth', refId: id, priority: 'must' });
-    if (next === 'excluded') excludedBooths.push(id);
+    if (next === 'excluded') {
+      excludedBooths.push(id);
+      const companyId = Object.keys(scheduledBoothIds).find((key) => scheduledBoothIds[key] === id);
+      if (companyId) {
+        const choices = new Set(visitChoices(companyId).map((v) => v.id));
+        draft.companyVisits = draft.companyVisits.filter((v) => !choices.has(v));
+      }
+    }
     draft = { ...draft, targets, excludedBooths };
     saveDraft(draft, slot);
     refresh();
@@ -136,6 +151,28 @@ export const boothsView: View = (ctx) => {
   };
 
   /** 지금 상태로 루트를 계산하면 실제로 무엇이 들어가는지(버튼 문구가 실제 행동과 맞도록) */
+  const buttons: HTMLElement[] = [];
+  const isSelected = (kind: VisitKind, id: string) => kind === 'company' ? draft.companyVisits.includes(id) :
+    draft.targets.some((t) => t.kind === 'session' && t.refId === id);
+  const toggleVisit = (kind: VisitKind, id: string) => {
+    const remove = isSelected(kind, id);
+    if (kind === 'company') {
+      draft.companyVisits = remove ? draft.companyVisits.filter((v) => v !== id) : [...draft.companyVisits, id];
+    } else {
+      draft.targets = draft.targets.filter((t) => t.kind !== 'session' || t.refId !== id);
+      draft.excludedSessions = draft.excludedSessions.filter((v) => v !== id);
+      if (remove) draft.excludedSessions.push(id);
+      else draft.targets.push({kind:'session', refId:id, priority:'must'});
+    }
+    saveDraft(draft, slot);
+    refresh();
+    live.textContent = remove ? '선택을 취소했습니다.' : '방문 계획에 담았습니다.';
+  };
+  const controls = (companyId: string, legacyBooth?: string) => {
+    const panel = visitPanel(companyId, brief.date, isSelected, toggleVisit, legacyBooth);
+    if (panel) buttons.push(...panel.querySelectorAll<HTMLElement>('button[data-visit-kind]'));
+    return panel;
+  };
   const routeShape = () => {
     const b = validateAll(draft).brief;
     if (!b) return { picked: 0, excluded: 0, keptMust: 0, hasRoute: false, suggested: 0 };
@@ -148,7 +185,7 @@ export const boothsView: View = (ctx) => {
   const summaryText = () => `선택한 부스 ${shape.picked}곳 · 제외 ${shape.excluded}곳 · 루트에 들어갈 필수 발표 ${shape.keptMust}개`;
   /** 버튼 문구는 실제로 루트에 들어갈 것을 말한다. 부스를 담지 않았으면 ‘발표만’이라고 밝힌다. */
   const ctaLabel = () =>
-    shape.picked > 0 ? `선택한 부스 ${shape.picked}곳${shape.keptMust ? ` · 필수 발표 ${shape.keptMust}개` : ''} 일정 보기` : shape.suggested && additional.length ? '추천 방문안 보기' : shape.hasRoute ? '발표 일정 보기' : shape.suggested ? '추천 방문안 보기' : null;
+    shape.picked > 0 ? `선택한 부스 ${shape.picked}곳${shape.keptMust ? ` · 필수 발표 ${shape.keptMust}개` : ''} 일정 보기` : shape.suggested && additional.length ? '추천 방문안 보기' : shape.hasRoute ? '발표 일정 보기' : shape.suggested || draft.companyVisits.length || draft.targets.some((t) => t.kind === 'session') ? '추천 방문안 보기' : null;
   // 이 화면의 주 행동은 부스 선택다. 담을 수 있는 후보가 있는데 아직 담지 않았으면 넘어가기는 보조 링크로 낮춘다.
   const pickableCount = discovery.candidates.filter((c) => c.pickable).length;
 
@@ -211,6 +248,11 @@ export const boothsView: View = (ctx) => {
   const cards = new Map<string, HTMLElement>();
   function refresh() {
     shape = routeShape();
+    for (const btn of buttons) {
+      const on = isSelected(btn.dataset.visitKind as VisitKind, btn.dataset.visitId!);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? '선택 취소' : btn.dataset.idleLabel!;
+    }
     for (const c of discovery.candidates) {
       const card = cards.get(c.activityId);
       if (!card) continue;
@@ -285,6 +327,8 @@ export const boothsView: View = (ctx) => {
         ),
       ),
     );
+    const reg = Object.entries(scheduledBoothIds).find(([,id]) => id === c.activityId)?.[0];
+    if (reg) { const panel = controls(reg, c.activityId); if (panel) el.append(panel); }
     cards.set(c.activityId, el);
     return el;
   };
@@ -332,10 +376,11 @@ export const boothsView: View = (ctx) => {
             h('p', { class: 'small' }, '관련 발표를 선택해 방문 일정을 검토할 수 있습니다.'),
           ),
       brief.productName ? h('p', { class: 'product-line' }, '우리 제품: ', brief.productName) : null,
+      removedVisits ? h('p', {class:'notice',role:'status'}, `이전에 담은 기업 활동 ${removedVisits}개가 현재 추천 조건에서 빠졌습니다.`) : null,
       dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 선택한 ${d.name} 부스는 뺐습니다. ${d.reason}`).join(' ')) : null,
       discovery.candidates.length ? h('ol', { class: 'cand-list' }, discovery.candidates.map(card)) : null,
-      companyCards('우선 상담 기업', additional, key => excludeCompany(key, true)),
-      companyCards('추가 확인이 필요한 기업', matches.conditional, key => excludeCompany(key, true)),
+      companyCards('우선 상담 기업', additional, key => excludeCompany(key, true), id => controls(id)),
+      companyCards('추가 확인이 필요한 기업', matches.conditional, key => excludeCompany(key, true), id => controls(id)),
       restoreCompanies.length ? h('section', null, h('h2', {class:'col-label'}, '제외한 기업'),
         restoreCompanies.map(c => h('button', {type:'button', class:'btn btn-text',
           onclick:() => excludeCompany(matches.edition + '/' + c.id, false)}, c.name + ' 제외 취소'))) : null,

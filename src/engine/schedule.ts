@@ -88,13 +88,12 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig): Sc
   flex.sort((a, b) => a.id.localeCompare(b.id));
 
   const needLunch = lunchRequired(brief, cfg);
-  const w = boothWindow(brief, cfg);
+  const windows = new Map(flex.map((a) => [a.id, boothWindow(brief, cfg, a)]));
   const step = cfg.slotStepMin;
-  const firstSlot = Math.ceil(w.start / step) * step;
   const dur = cfg.boothVisitMin;
-
+  fixed.sort((a, b) => a.start - b.start);
   let best: { result: ScheduleResult; key: [number, number, number] } | null = null;
-  const current: Placed[] = [...fixed];
+  const current: Placed[] = [];
 
   const evaluate = () => {
     const placed = [...current].sort((a, b) => a.start - b.start || a.activity.id.localeCompare(b.activity.id));
@@ -107,23 +106,35 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig): Sc
     }
   };
 
-  const place = (idx: number) => {
-    if (idx === flex.length) {
-      evaluate();
-      return;
-    }
-    const a = flex[idx]!;
-    const zone = a.facts.venue.zone as ZoneId;
-    for (let s = firstSlot; s + dur <= w.end; s += step) {
-      const cand: Placed = { activity: a, start: s, end: s + dur, zone, fixed: false };
-      if (current.every((p) => compatible(p, cand, cfg))) {
-        current.push(cand);
-        place(idx + 1);
+  // For each visit order, the earliest placement leaves the most time for later stops.
+  // Try reserving lunch in each gap once, instead of enumerating every five-minute slot.
+  const place = (fixedIndex: number, remaining: Activity[], reservedLunch: boolean) => {
+    if (fixedIndex === fixed.length && !remaining.length) { evaluate(); return; }
+    const previous = current.at(-1);
+    const insert = (a: Activity, fixedStop: Placed | undefined, rest: Activity[]) => {
+      const zone = a.facts.venue.zone!;
+      const arrival = previous ? previous.end + bufferBetween(previous.zone, zone, cfg) : toMin(brief.availStart);
+      const window = windows.get(a.id);
+      const earliest = Math.max(arrival, window?.start ?? 0);
+      const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
+      const lunchEnd = lunchStart + cfg.lunchMin;
+      const tryAt = (after: number, lunch: boolean) => {
+        const start = fixedStop?.start ?? Math.ceil(after / step) * step;
+        if (start < after || (!fixedStop && start + dur > window!.end)) return;
+        const stop = fixedStop ?? {activity:a, start, end:start + dur, zone, fixed:false};
+        current.push(stop);
+        place(fixedIndex + Number(!!fixedStop), rest, lunch);
         current.pop();
-      }
-    }
+      };
+      tryAt(earliest, reservedLunch);
+      if (needLunch && !reservedLunch && !fixedStop && earliest < lunchEnd && lunchEnd <= toMin(cfg.lunchWindow.end))
+        tryAt(lunchEnd, true);
+    };
+    const next = fixed[fixedIndex];
+    if (next) insert(next.activity, next, remaining);
+    for (const a of remaining) insert(a, undefined, remaining.filter((r) => r !== a));
   };
-  place(0);
+  place(0, flex, false);
   return best ? (best as { result: ScheduleResult }).result : null;
 }
 

@@ -114,7 +114,7 @@ export const landingView: View = (ctx) => {
           h('dt', null, '대상'),
           h('dd', null, 'CES 2027, 1월 4일(월)~9일(토) 중 하루, 1인 기준'),
           h('dt', null, '자료'),
-          h('dd', null, `기업 추천은 CES 전시사 ${CES_COMPANY_CATALOG.registrations.length}곳의 자료(${CES_COMPANY_CATALOG.version.slice(0,10)} 확인)를 사용합니다. 발표·행사 ${sessionCount}회는 날짜별로 조회할 수 있습니다. 방문 시각을 제안하는 부스는 ${boothCount}곳입니다. 일정 확인일 `, h('span', { class: 'num' }, ds.verifiedAt), '. 일정은 주최 측 공지에 따라 바뀔 수 있습니다.'),
+          h('dd', null, `기업 추천은 CES 전시사 ${CES_COMPANY_CATALOG.registrations.length}곳의 자료(${CES_COMPANY_CATALOG.version.slice(0,10)} 확인)를 사용합니다. 발표·행사 ${sessionCount}회는 날짜별로 조회할 수 있습니다. 선택하면 방문 시각을 제안하는 전시 부스·공동관은 ${boothCount}곳입니다. 일정 확인일 `, h('span', { class: 'num' }, ds.verifiedAt), '. 일정은 주최 측 공지에 따라 바뀔 수 있습니다.'),
           h('dt', null, '제공 범위'),
           h('dd', null, '기업 추천, 방문 일정·입장비 비교, 미팅 준비 메모 및 인쇄'),
         ),

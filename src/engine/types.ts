@@ -41,7 +41,7 @@ export interface Track {
 /** 공개된 시간 정보. 부스는 고정 시각이 없으므로 flexible. */
 export type Timing =
   | { kind: 'fixed'; date: DateId; start: string; end: string }
-  | { kind: 'flexible'; dates: DateId[] };
+  | { kind: 'flexible'; dates: DateId[]; hours?: {date: string; start: string; end: string}[] };
 
 export interface Venue {
   zone: ZoneId | null;
@@ -151,6 +151,8 @@ export interface Brief {
   interestCompanies: string[];
   /** 부스 발견에서 제외한 부스 활동 ID */
   excludedBooths: string[];
+  companyVisits?: string[];
+  excludedSessions?: string[];
   industry: IndustryId | '';
   industryOther: string;
   interests: TopicId[];

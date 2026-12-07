@@ -2452,3 +2452,10 @@ details.basis {
 .company-section { margin-block: 1.5rem; }
 .company-card { overflow-wrap: anywhere; }
 .company-card summary { min-height: 44px; padding-block: .65rem; cursor: pointer; }
+
+.company-visits { margin-top: 1rem; }
+.company-visits summary { cursor: pointer; font-weight: 650; padding-block: .65rem; }
+.visit-choices { list-style: none; padding: 0; margin: 0; }
+.visit-choices li { padding: .85rem 0; border-top: 1px solid currentColor; overflow-wrap: anywhere; }
+.visit-choices .btn { margin-top: .45rem; }
+.visit-choices .btn[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }

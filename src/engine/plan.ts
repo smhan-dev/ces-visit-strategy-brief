@@ -27,13 +27,14 @@ export interface BoothSelection {
  * - 제외한 부스·현재 목적의 후보가 아닌 부스·위치 미확인 부스는 루트에 넣지 않음
  * - 세션 목표(필수 발표)는 그대로 둔다(같은 회사 부스를 제외해도 발표는 유지)
  */
-export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, exhibitors: readonly VerifiedExhibitor[]): BoothSelection {
+export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, exhibitors: readonly VerifiedExhibitor[], additionalBooths?: ReadonlySet<string>): BoothSelection {
   const excluded = [...new Set(brief.excludedBooths)];
   const wanted = [...new Set(brief.targets.filter((t) => t.kind === 'booth').map((t) => t.refId))];
   const picked: string[] = [];
   const dropped: DroppedPick[] = [];
   for (const id of wanted) {
     if (excluded.includes(id)) continue;
+    if (additionalBooths?.has(id)) { picked.push(id); continue; }
     const cand = discovery.candidates.find((c) => c.activityId === id);
     const name = exhibitors.find((e) => e.activityId === id)?.name ?? id;
     if (!cand) {
@@ -58,6 +59,7 @@ export interface PlanOptions {
   dataset?: Dataset;
   pricing?: Pricing;
   config?: PlanConfig;
+  additionalBooths?: ReadonlySet<string>;
   suggestedSessions?: ReadonlySet<string>;
 }
 
@@ -73,7 +75,7 @@ export function planFromBrief(brief: Brief, opts: PlanOptions = {}): PlanResult 
   const exhibitors = opts.exhibitors ?? SAMPLE_EXHIBITORS;
   const dataset = opts.dataset ?? (opts.exhibitors ? buildDataset(SAMPLE_BASE, exhibitors) : SAMPLE_DATASET);
   const discovery = discoverBooths(brief, exhibitors);
-  const selection = applyBoothSelection(brief, discovery, exhibitors);
+  const selection = applyBoothSelection(brief, discovery, exhibitors, opts.additionalBooths);
   const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions }), dataset);
   return { discovery, selection, dataset, rec };
 }

@@ -1203,7 +1203,7 @@ async function companyEvidence(width, height, tag) {
   const primary = page.locator('[data-registration="0014V00001gaXFvQAM"]');
   const conditional = page.locator('[data-registration="001Pp00001Q9KMmIAN"]');
   check(tag+' 식품 검사기 통합 후보', await primary.count() === 1 && await conditional.count() === 1);
-  await conditional.locator('summary').click();
+  await conditional.getByText('위치·참여·미팅 근거', {exact:true}).click();
   check(tag+' 조건과 미팅 근거', (await conditional.innerText()).includes('확인해야') && (await conditional.locator('a.src-link').count()) > 1);
   await noOverflow(page,tag+' 기업 추천');
   await primary.getByRole('button',{name:'이 기업 제외'}).click();
@@ -1213,11 +1213,75 @@ async function companyEvidence(width, height, tag) {
   await page.getByRole('link',{name:'추천 방문안 보기'}).click();
   check(tag+' 자동 방문 제안', await primary.count() === 1 && await conditional.count() === 0 && (await page.locator('.proposed-companies').innerText()).includes('시간 미정'));
   await page.goto(base+'/booths');
+  await primary.getByText('방문 활동 선택',{exact:true}).click();
+  const pavilion = primary.locator('button[data-visit-kind="company"]').first();
+  await pavilion.click();
+  await conditional.getByText('방문 활동 선택',{exact:true}).click();
+  await conditional.locator('button[data-visit-id$="/meeting"]').click();
+  await page.reload();
+  await primary.getByText('방문 활동 선택',{exact:true}).click();
+  check(tag+' 공동관 선택 새로고침 유지', await pavilion.getAttribute('aria-pressed')==='true');
+  await page.locator('.route-cta a').click();
+  const route = await page.locator('.timeline').innerText();
+  check(tag+' 실제 공동관 일정',route.includes('62100') && route.includes('MantiSpectra') && route.includes('방문 제안'));
+  check(tag+' 미팅 준비를 확인 목록에 보관', (await page.locator('.saved-visits').innerText()).includes('Tunoptix') && !route.includes('미팅 신청 준비'));
+  check(tag+' 메모에 선택한 장소와 미팅 준비 반영',(await copyMemo(page)).includes('미팅 신청 준비'));
+  await noOverflow(page,tag+' 공동관 방문안');
+  await page.goto(base+'/booths');
+  await primary.getByText('방문 활동 선택',{exact:true}).click();
+  await pavilion.click();
+  await page.locator('.route-cta a').click();
+  check(tag+' 취소한 공동관의 시간 배정 해제', !(await page.locator('.timeline').allInnerTexts()).join('').includes('62100'));
+  await page.goto(base+'/booths');
   await editStep1(page,{counterpart:'distributor'});
   const text = await page.locator('main').innerText();
   check(tag+' 유통 목적 전환',text.includes('Exertis') && text.includes('미국 시장') && await primary.count()===0);
   check(tag+' 기업 추천 콘솔', log.errors.length===0, log.errors.join(' | '));
   await ctx.close();
+}
+
+async function companyVisitFlow(width, height, tag) {
+  const {ctx, page, log} = await newPage(width, height, {today:'2026-12-07T20:00:00Z'});
+  await fillBrief(page, {product:'food-analysis', productName:'식품 검사기', counterpart:'integration-partner',
+    nextStep:'demo',date:'2027-01-07',budget:1000});
+  const manti = page.locator('[data-registration="0014V00001gaXFvQAM"] .company-visits');
+  const tunoptix = page.locator('[data-registration="001Pp00001Q9KMmIAN"] .company-visits');
+  await manti.locator('summary').click();
+  await manti.locator('button').click();
+  await tunoptix.locator('summary').click();
+  await tunoptix.getByRole('button',{name:'방문 계획에 담기'}).click();
+  await tunoptix.getByRole('button',{name:'확인 목록에 담기'}).click();
+  await page.reload();
+  check(tag+' 기업 방문 선택 3건 유지', await page.locator('.company-visits button[aria-pressed=true]').count() === 3);
+  await page.locator('.route-cta a[href$="/routes"]').click();
+  const timeline = await page.locator('.timeline').innerText();
+  check(tag+' 공동관·개별 부스·실제 셔틀 구간',timeline.includes('62100') && timeline.includes('MantiSpectra') &&
+    timeline.includes('36830') && timeline.includes('배차 10분') && timeline.includes('도착 시각 미확인'));
+  check(tag+' 미팅 별도·입장비 한 번', (await page.locator('.saved-visits').innerText()).includes('미팅 신청 준비') &&
+    !timeline.includes('미팅 신청 준비') && (await page.locator('.cost-table').innerText()).includes('$349'));
+  const memo = await copyMemo(page);
+  check(tag+' 메모에도 미확정 미팅 구분',memo.includes('추가 확인 · Tunoptix') && memo.includes('62100'));
+  await noOverflow(page,tag+' 기업 방문안');
+  await page.goto(base+'/booths');
+  await manti.locator('summary').click();
+  await manti.getByRole('button',{name:'선택 취소'}).click();
+  await page.locator('.route-cta a[href$="/routes"]').click();
+  check(tag+' 취소한 공동관은 시간표에서 제외',!(await page.locator('.timeline').innerText()).includes('62100'));
+  await ctx.close();
+
+  const fresh = await newPage(width,height);
+  await fillBrief(fresh.page,{product:'other',productName:'양자',counterpart:'product-provider',
+    nextStep:'demo',date:'2027-01-06',start:'09:00',end:'14:00'});
+  const panel = fresh.page.locator('[data-registration="001Pp00001TRnBZIA1"] .company-visits');
+  await panel.locator('summary').click();
+  const talk = panel.locator('li').filter({hasText:'Can You Optimize the Impossible'});
+  check(tag+' 공식 시연 회차와 날짜 구분', (await talk.innerText()).includes('시연을 예고한 회차') &&
+    (await panel.innerText()).includes('현재 방문일과 다른 날짜'));
+  await talk.locator('button').click();
+  await fresh.page.locator('.route-cta a[href$="/routes"]').click();
+  check(tag+' 기업에서 선택한 발표가 시간표에 반영', (await fresh.page.locator('.timeline').innerText()).includes('Can You Optimize the Impossible'));
+  check(tag+' 기업 방문 콘솔', !log.errors.length && !fresh.log.errors.length);
+  await fresh.ctx.close();
 }
 
 async function programFlow(width, height, tag) {
@@ -1263,6 +1327,7 @@ try {
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],
   ]) {
+    await run('companyVisitFlow', () => companyVisitFlow(w, hgt, tag));
     await run('programFlow', () => programFlow(w, hgt, tag));
     await run('companyEvidence', () => companyEvidence(w, hgt, tag));
     await run('mainFlow', () => mainFlow(w, hgt, tag));

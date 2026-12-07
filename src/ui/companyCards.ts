@@ -6,7 +6,7 @@ function cited(fact: Evidence) {
   return h('p', { class: 'small' }, fact.text, ' ', sourceLink(fact.section, fact.source));
 }
 
-export function companyCards(title: string, matches: CompanyMatch[], exclude?: (key: string) => void) {
+export function companyCards(title: string, matches: CompanyMatch[], exclude?: (key: string) => void, visits?: (id: string) => HTMLElement | null) {
   if (!matches.length) return null;
   return h(
     'section',
@@ -47,6 +47,7 @@ export function companyCards(title: string, matches: CompanyMatch[], exclude?: (
               : h('p', { class: 'small' }, '행사 전용 미팅 신청 경로는 미확인입니다.'),
             h('p', { class: 'small muted' }, '자료 확인일 ', company.checked),
           ),
+          visits?.(company.id),
           exclude
             ? h('button', { type: 'button', class: 'btn btn-text', onclick: () => exclude(key) }, '이 기업 제외')
             : null,

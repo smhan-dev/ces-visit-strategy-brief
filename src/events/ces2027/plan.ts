@@ -1,4 +1,5 @@
 import { SAMPLE_EXHIBITORS } from '../../data/sample.js';
+import { selectedVisits } from './visits.js';
 import { CES_DATASET } from './program.js';
 import { PRICING } from '../../data/pricing.js';
 import { PLAN_CONFIG } from '../../config.js';
@@ -13,11 +14,15 @@ export function planCesVisit(brief: Brief) {
   const recommended = new Set(companyMatches.priority.map((m) => m.company.id));
   const suggestedSessions = new Set(CES_DATASET.activities.filter((a) =>
     a.facts.program?.registrations.some((r) => recommended.has(r.id))).map((a) => a.id));
-  const plan = planFromBrief(brief, {
+  const visits = selectedVisits(brief, new Set([...recommended, ...companyMatches.conditional.map((m) => m.company.id)]));
+  const additionalBooths = new Set(visits.flatMap((v) => v.activityId ? [v.activityId] : []));
+  const targets = [...brief.targets, ...[...additionalBooths].map((refId) => ({kind:'booth' as const, refId, priority:'must' as const}))];
+  const plan = planFromBrief({...brief, targets}, {
+    additionalBooths,
     exhibitors: SAMPLE_EXHIBITORS,
     dataset: CES_DATASET,
     pricing: PRICING,
     config: PLAN_CONFIG, suggestedSessions,
   });
-  return { ...plan, companyMatches };
+  return { ...plan, companyMatches, visits };
 }

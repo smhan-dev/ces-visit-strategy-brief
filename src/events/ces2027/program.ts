@@ -1,5 +1,7 @@
+import { exhibitHours } from './visitFacts.js';
+import { companyBooths } from './visits.js';
 import { SAMPLE_DATASET } from '../../data/sample.js';
-import type { Access, Activity, Dataset, TopicId, Venue } from '../../engine/types.js';
+import type { Access, Activity, Dataset, DateId, TopicId, Venue } from '../../engine/types.js';
 import { usd } from '../../engine/format.js';
 import { programChecked, programRows } from './programFacts.js';
 import type { ProgramRow } from './programTypes.js';
@@ -88,8 +90,12 @@ const sessions: Activity[] = programRows.map((row) => {
   };
 });
 
+const legacyBooths: Activity[] = SAMPLE_DATASET.activities.filter((a) => a.type === 'booth').map((a) => ({
+  ...a, facts: {...a.facts, timing: {kind:'flexible', dates:exhibitHours.map((w) => w.date as DateId), hours:exhibitHours},
+    sources:[...a.facts.sources, {label:'전시장 운영시간', url:exhibitHours[0]!.source}]},
+}));
 export const CES_DATASET: Dataset = {
   label: 'CES 2027 방문 일정', verifiedAt: programChecked,
   companies: SAMPLE_DATASET.companies, tracks: [...tracks].map(([id, name]) => ({ id, name })),
-  activities: [...sessions, ...SAMPLE_DATASET.activities.filter((a) => a.type === 'booth')],
+  activities: [...sessions, ...legacyBooths, ...companyBooths],
 };

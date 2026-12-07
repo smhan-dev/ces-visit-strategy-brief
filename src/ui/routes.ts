@@ -1,3 +1,4 @@
+import {shuttleLeg} from '../events/ces2027/visits.js';
 import { companyCards } from './companyCards.js';
 import { scheduledBoothIds } from '../events/ces2027/companyCatalog.js';
 import { DATA_VERIFIED_AT, EVENT } from '../config.js';
@@ -153,6 +154,10 @@ export const routesView: View = (ctx) => {
   const plan = planCesVisit(v.brief);
   const { rec, selection } = plan;
   const brief = selection.brief;
+  if (draft.companyVisits.length !== plan.visits.length) {
+    draft.companyVisits = plan.visits.map((v) => v.id);
+    saveDraft(draft, slot);
+  }
   if (selection.dropped.length) {
     draft = pruneDroppedPicks(draft, selection.dropped.map((d) => d.activityId));
     saveDraft(draft, slot);
@@ -170,7 +175,7 @@ export const routesView: View = (ctx) => {
     '1인 기준',
   ].join(' · ');
   const proposedCompanies = plan.companyMatches.priority;
-  const statusText = !proposedCompanies.length && rec.status === 'empty' ? (rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null) : null;
+  const statusText = !plan.visits.length && !proposedCompanies.length && rec.status === 'empty' ? (rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null) : null;
   const terms = termLines(rec, brief.budgetUsd);
   const header = h(
     'header',
@@ -195,7 +200,7 @@ export const routesView: View = (ctx) => {
         )
       : null,
     flash ? h('p', { class: 'notice', role: 'status' }, flash) : null,
-    h('h1', { class: 'verdict no-print' }, rec.status === 'empty' && proposedCompanies.length ? '기업 방문 제안' : shortVerdict(rec, ds)),
+    h('h1', { class: 'verdict no-print' }, rec.status === 'empty' && plan.visits.length ? '선택한 방문 · 추가 확인' : rec.status === 'empty' && proposedCompanies.length ? '기업 방문 제안' : shortVerdict(rec, ds)),
     h('p', { class: 'verdict print-only', id: 'print-verdict', role: 'heading', 'aria-level': '1' }, option ? `선택한 일정 · ${option.title}` : '선택한 일정'),
     h('p', { class: 'verdict-sub' }, subLine),
     statusText ? h('p', { class: 'verdict-reason' }, statusText) : null,
@@ -516,6 +521,7 @@ export const routesView: View = (ctx) => {
       const a = act(st.activityId);
       const company = ds.companies.filter((c) => a.facts.companyIds.includes(c.id));
       const prev = o.stops[i - 1];
+      const leg = prev && shuttleLeg(act(prev.activityId), a, brief.date, prev.end, st.start);
       const transition =
         st.transition === 'start'
           ? null
@@ -528,6 +534,7 @@ export const routesView: View = (ctx) => {
           'li',
           { class: `stop${selectedStop === st.number ? ' is-selected' : ''}`, 'data-stop': st.number, id: `stop-${st.number}` },
           transition ? h('p', { class: `transition ${st.transition}` }, transition, prev ? ' · 도착 시각 미확인' : null) : null,
+          leg ? h('p', {class:'small transport-leg'}, leg.text, ' ', sourceLink('공식 셔틀 운행표',leg.url)) : null,
           h(
             'button',
             { type: 'button', class: 'stop-num', 'aria-pressed': String(selectedStop === st.number), 'aria-label': `${st.number}번 방문지를 지도에서 표시`, onclick: () => selectStop(st.number, 'list') },
@@ -538,6 +545,8 @@ export const routesView: View = (ctx) => {
             { class: 'stop-headtext' },
             h('p', { class: 'stop-time' }, h('span', { class: 'num' }, rangeText(st.start, st.end)), st.timeKind === 'official' ? '공식 시각' : '방문 제안(운영시간 아님)'),
             h('h4', { class: 'stop-title' }, a.type === 'booth' ? activityLabel(a, ds) : a.facts.title, h('span', { class: 'role' }, role)),
+            plan.visits.some((v) => v.activityId === a.id)
+              ? h('p', {class:'small'}, '선택한 기업 · ', plan.visits.filter((v) => v.activityId === a.id).map((v) => v.companyName).join(', ')) : null,
             h('p', { class: 'stop-venue' }, venueText(a), ' · ', accessText(a)),
             h('p', { class: 'sel-mark', hidden: selectedStop !== st.number }, '지도에서 선택됨'),
           ),
@@ -559,8 +568,16 @@ export const routesView: View = (ctx) => {
   const companyHost = h('div', {class:'proposed-companies'});
   function renderDetail() {
     const timed = new Set(option?.stops.map(s => s.activityId));
-    const waiting = proposedCompanies.filter(m => !timed.has(scheduledBoothIds[m.company.id]));
+    const waiting = proposedCompanies.filter(m => !timed.has(scheduledBoothIds[m.company.id]) &&
+      !plan.visits.some((v) => v.companyId === m.company.id && v.activityId && timed.has(v.activityId)));
+    const pending = plan.visits.filter((v) => !v.activityId || !timed.has(v.activityId));
     companyHost.replaceChildren();
+    if (pending.length) companyHost.append(h('section', {class:'saved-visits exhibit'},
+      h('h2', {class:'col-label'}, '선택한 방문 · 추가 확인'),
+      h('ul', {class:'visit-choices'}, pending.map((v) => h('li', null,
+        h('strong', null, v.companyName + ' · ' + v.label), h('p', {class:'small'}, v.note),
+        h('p', {class:'small'}, v.activityId ? '현재 일정안에 배치되지 않았습니다.' : '시간·비용 미정 · 일정 합계에서 제외했습니다.'),
+        v.sources.map((s) => [sourceLink(s.label,s.url), ' ']))))));
     if (waiting.length) {
       const panel = companyCards('방문 제안 · 시간 미정', waiting);
       if (panel) companyHost.append(panel, h('p', {class:'small muted'}, '방문 시각과 접근 조건은 추가 확인이 필요합니다. 시간표와 비용 합계에는 포함되지 않습니다.'));
@@ -570,7 +587,11 @@ export const routesView: View = (ctx) => {
       return;
     }
     const o = option;
-    const memo = buildMemo(brief, rec, o, ds);
+    const companyNotes = plan.visits.map((v) => {
+      const stop = o.stops.find((s) => s.activityId === v.activityId);
+      return `${stop ? stop.number + '번 방문' : '추가 확인'} · ${v.companyName} · ${v.label} · ${v.note} ${v.sources.map((s) => s.url).join(' ')}`;
+    });
+    const memo = [buildMemo(brief, rec, o, ds), ...companyNotes].join('\n');
     const fallbackArea = h('textarea', { class: 'memo-text', rows: 12, readonly: true, 'aria-label': '미팅 준비 메모' }) as HTMLTextAreaElement;
     fallbackArea.value = memo;
     const fallback = h('div', { class: 'memo-fallback', hidden: true }, h('p', { class: 'small' }, '아래 메모를 선택해 복사할 수 있습니다.'), fallbackArea);
@@ -765,7 +786,7 @@ export const routesView: View = (ctx) => {
   const node = h(
     'section',
     { class: 'band-paper page results', 'data-status': rec.status },
-    h('div', { class: 'wrap' }, header, conflictBox, compare, termsBox, actions, detailHost, companyHost, rec.options.length === 0 && !proposedCompanies.length ? noRouteHelp() : null, conditions, lower),
+    h('div', { class: 'wrap' }, header, conflictBox, compare, termsBox, actions, detailHost, companyHost, rec.options.length === 0 && !proposedCompanies.length && !plan.visits.length ? noRouteHelp() : null, conditions, lower),
   );
 
   updateCompareSelection();

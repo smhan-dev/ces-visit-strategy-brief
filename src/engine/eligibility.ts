@@ -10,10 +10,12 @@ export interface Eligibility {
 }
 
 /** 부스 방문 제안이 가능한 시간 범위(가용 시간 ∩ 부스 제안 범위) */
-export function boothWindow(brief: Brief, cfg: PlanConfig): { start: number; end: number } {
+export function boothWindow(brief: Brief, cfg: PlanConfig, activity?: Activity): { start: number; end: number } {
+  const timing = activity?.facts.timing;
+  const opening = timing?.kind === 'flexible' ? timing.hours?.find((h) => h.date === brief.date) : undefined;
   return {
-    start: Math.max(toMin(brief.availStart), toMin(cfg.boothWindow.start)),
-    end: Math.min(toMin(brief.availEnd), toMin(cfg.boothWindow.end)),
+    start: Math.max(toMin(brief.availStart), toMin(cfg.boothWindow.start), opening ? toMin(opening.start) : 0),
+    end: Math.min(toMin(brief.availEnd), toMin(cfg.boothWindow.end), opening ? toMin(opening.end) : 1440),
   };
 }
 
@@ -63,7 +65,7 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
       codes.push('other-day');
       reasons.push('선택한 방문일에 부스 정보가 없습니다.');
     } else {
-      const w = boothWindow(brief, cfg);
+      const w = boothWindow(brief, cfg, a);
       if (w.end - w.start < cfg.boothVisitMin) {
         codes.push('booth-no-slot');
         reasons.push(

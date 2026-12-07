@@ -112,7 +112,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
   //    (유료 트랙은 지정했을 때만, 부스는 부스 발견에서 담았을 때만 — 자동으로 끼워 넣지 않는다)
   const rank = (e: Evaluated) => (e.target?.priority === 'must' ? 0 : e.target?.priority === 'nice' ? 1 : 2);
   const pool = evals
-    .filter((e) => e.elig.eligible && (e.target !== null || (e.a.type !== 'booth' && e.rel.autoCandidate && coveredWithoutTrack(e.a))))
+    .filter((e) => (e.target || !brief.excludedSessions?.includes(e.a.id)) && e.elig.eligible && (e.target !== null || (e.a.type !== 'booth' && e.rel.autoCandidate && coveredWithoutTrack(e.a))))
     .sort((x, y) => rank(x) - rank(y) || y.rel.score - x.rel.score || x.a.id.localeCompare(y.a.id))
     .filter((e, i) => (e.target !== null && i < MAX_POOL_HARD) || i < cfg.maxPool);
   const poolIds = new Set(pool.map((e) => e.a.id));
@@ -272,7 +272,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
     const extras: ExtraItem[] = [];
     for (const e of evals) {
       // 부스 선택은 부스 발견 단계에서만 한다(다른 목적의 부스를 여기서 다시 보이지 않음).
-      if (e.a.type === 'booth' || inSet.has(e.a.id) || skippedIds.has(e.a.id) || !e.elig.eligible) continue;
+      if (brief.excludedSessions?.includes(e.a.id) || e.a.type === 'booth' || inSet.has(e.a.id) || skippedIds.has(e.a.id) || !e.elig.eligible) continue;
       const zone = e.a.facts.venue.zone as ZoneId;
       const relation = routeZones.has(zone) ? `같은 홀(${(ZONE_SHORT[zone] ?? zone)})` : `다른 건물(${(ZONE_SHORT[zone] ?? zone)})`;
       const tr = trackOf(e.a);
@@ -497,6 +497,7 @@ function routePhrase(o: RouteOption, ds: Dataset): string {
 function goalLabel(a: Activity, ds: Dataset): string {
   if (a.type === 'booth') return `${activityLabel(a, ds)} 방문`;
   const t = a.facts.timing;
+  if (a.facts.program && !a.facts.venue.room && !a.facts.venue.stage) return a.facts.title;
   const short = a.facts.title.split(':')[0]!.trim();
   const where = a.facts.venue.room ?? a.facts.venue.stage ?? '장소 미공개';
   return t.kind === 'fixed' ? `${short} 발표(${where}, ${t.start})` : `${short} 발표`;
