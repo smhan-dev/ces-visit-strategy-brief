@@ -1,7 +1,12 @@
 import type {Activity, Brief, Dataset, PassAnalysis, Priority, SourceRef, TargetKind} from '../../engine/types.js';
 import {budgetPolicy, comparePurchases, requestedGroups} from '../../engine/admission.js';
 import {PRICING} from '../../data/pricing.js';
+import {PLAN_CONFIG} from '../../config.js';
+import {evaluateEligibility} from '../../engine/eligibility.js';
+import {createShared, sharedScheduler} from '../../engine/recommend.js';
+import type {ScheduleResult} from '../../engine/schedule.js';
 import {quoteCesActivities} from './passPricing.js';
+import {checkBudget} from '../../engine/costs.js';
 import type {VisitChoice} from './visits.js';
 
 export interface RequestedItem {
@@ -13,10 +18,25 @@ export interface RequestedItem {
   check?: string;
   restricted?: boolean;
   accessAnswer?: 'confirmed' | 'denied';
+  /** 미팅 신청·현장 시연 확인처럼 입장 판단과 별도로 기업에 확인할 항목(신청 접수나 수락을 뜻하지 않는다) */
+  followUp?: 'meeting' | 'demo';
   sources: SourceRef[];
 }
 
-export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]) {
+export interface TimeBlocked {
+  item: RequestedItem;
+  reason: string;
+}
+
+export interface RequestedPassOptions {
+  /** 일정 계산과 같은 배치 결과를 쓰려면 공유 배치 함수를 넘긴다. */
+  schedule?: (acts: readonly Activity[]) => ScheduleResult | null;
+  /** 고객이 부스 목표로 직접 필수 지정한 활동(기업 방문에서 자동으로 만든 목표는 제외) */
+  customerMustBooths?: ReadonlySet<string>;
+}
+
+export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[], opts: RequestedPassOptions = {}) {
+  const schedule = opts.schedule ?? sharedScheduler(createShared(), brief, PLAN_CONFIG, ds.movement).schedule;
   const items: RequestedItem[] = [];
   const byId = new Map(ds.activities.map((a) => [a.id, a]));
   const selectedBooths = new Set(visits.map((v) => v.activityId));
@@ -25,14 +45,17 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
     const a = t.kind !== 'meeting' ? byId.get(t.refId) : undefined;
     const company = t.kind === 'meeting' ? ds.companies.find((c) => c.id === t.refId) : undefined;
     items.push({kind:t.kind, key:t.refId, title:a?.facts.title ?? company?.name ?? t.refId, priority:t.priority,
-      activity:a, check:a ? undefined : company ? '기업의 미팅 수락과 별도 입장 조건을 확인해야 합니다.' : '해당 회차의 입장 정보를 확인해야 합니다.',
+      activity:a, check:a ? undefined : company ? '미팅 희망을 기록했습니다. 신청 접수와 기업의 수락은 확인되지 않았습니다.' : '해당 회차의 입장 정보를 확인해야 합니다.',
+      ...(company ? {followUp:'meeting' as const} : {}),
       sources:a?.facts.sources ?? company?.sources ?? []});
   }
   visits.forEach((v) => items.push({
     kind:'company', key:v.id, title:v.companyName + ' · ' + v.label,
-    priority:brief.optionalCompanyVisits?.includes(v.id) ? 'nice' : 'must',
+    // 같은 장소를 부스 목표로 필수 지정했으면 일정 계산과 같이 필수로 본다.
+    priority:brief.optionalCompanyVisits?.includes(v.id) && !(v.activityId && opts.customerMustBooths?.has(v.activityId)) ? 'nice' : 'must',
     activity:v.activityId ? byId.get(v.activityId) : undefined,
     check:v.activityId ? undefined : v.note, sources:v.sources,
+    ...(v.activityId ? {} : {followUp: v.id.endsWith('/demo') ? 'demo' as const : 'meeting' as const}),
   }));
   brief.unlisted.forEach((t, index) => items.push({kind:'unlisted', key:String(index), title:t.name,
     priority:t.priority, check:'등록·입장 조건을 별도로 확인해야 합니다.', sources:[]}));
@@ -54,10 +77,54 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
       }
     }
   }
+  const onDay = (a: Activity) => a.facts.timing.kind === 'fixed' ? a.facts.timing.date === brief.date : a.facts.timing.dates.includes(brief.date);
+  const placeable = (a: Activity) => !!a.facts.venue.zone && a.facts.venue.disclosed;
+  const DAY_CODES = ['other-day', 'outside-hours', 'booth-no-slot'];
+  const startOf = (a: Activity) => a.facts.timing.kind === 'fixed' ? a.facts.timing.start : '99:99';
+  /**
+   * 이 방문일의 시간표에 넣을 수 없는 활동은 구매 판단에서 뺀다(시간 판정이 구매보다 먼저).
+   * - 방문일이 다르거나 가용 시간 밖인 활동(필수·선택 모두): 날짜·시간을 바꾸면 다시 견적에 들어간다.
+   * - 필수와 함께 배치할 수 없는 선택 활동, 서로 겹치는 선택 활동: 필수를 먼저 두고 시작 시각·ID 순으로 하나씩 더해
+   *   함께 배치할 수 없는 것만 뺀다. 한 가지 방문 순서가 아니라 다시 배치한 결과로 판정한다.
+   */
+  function timeBlocked(selection: readonly RequestedItem[]): {blocked: TimeBlocked[]; mustConflict: boolean} {
+    const quoted = selection.filter((i) => i.activity && !i.check && !i.followUp && i.activity.facts.program?.externalFee == null);
+    const out: TimeBlocked[] = [];
+    const usable: RequestedItem[] = [];
+    for (const item of quoted) {
+      const a = item.activity!;
+      if (!placeable(a)) continue; // 장소 미공개 활동은 배치 여부를 판정할 수 없어 견적에 그대로 둔다.
+      const elig = evaluateEligibility(a, brief, PLAN_CONFIG);
+      const reasons = elig.codes.flatMap((c, i) => DAY_CODES.includes(c) ? [elig.reasons[i]!] : []);
+      if (reasons.length) out.push({item, reason: reasons.join(' ') + ' 이 방문일의 구매 판단에서 뺐습니다.'});
+      else if (elig.eligible && onDay(a)) usable.push(item);
+    }
+    const kept = [...new Map(usable.filter((i) => i.priority === 'must').map((i) => [i.activity!.id, i.activity!])).values()];
+    // 필수끼리 함께 배치할 수 없으면 고객이 들을 회차를 정해야 하므로 전체 구매를 확정하지 않는다.
+    if (kept.length > PLAN_CONFIG.maxStops || (kept.length && !schedule(kept))) return {blocked: out, mustConflict: true};
+    if (kept.length >= PLAN_CONFIG.maxStops) return {blocked: out, mustConflict: false};
+    const nices = usable.filter((i) => i.priority === 'nice' && !kept.some((k) => k.id === i.activity!.id))
+      .sort((x, y) => startOf(x.activity!).localeCompare(startOf(y.activity!)) || x.activity!.id.localeCompare(y.activity!.id));
+    for (const item of nices) {
+      const a = item.activity!;
+      if (kept.some((k) => k.id === a.id)) continue;
+      if (kept.length < PLAN_CONFIG.maxStops && schedule([...kept, a])) { kept.push(a); continue; }
+      const blocker = kept.find((m) => !schedule([m, a]));
+      const isMust = (x: Activity) => usable.some((i) => i.activity!.id === x.id && i.priority === 'must');
+      out.push({item, reason: kept.length >= PLAN_CONFIG.maxStops
+        ? `하루 방문 상한 ${PLAN_CONFIG.maxStops}곳을 넘어 구매 판단에서 뺐습니다.`
+        : blocker
+          ? `${isMust(blocker) ? '필수 방문' : '먼저 담은 선택 방문'} ‘${blocker.facts.title}’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.`
+          : '다른 방문 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.'});
+    }
+    return {blocked: out, mustConflict: false};
+  }
   function quote(title: string, selection: readonly RequestedItem[]) {
     const activities = new Map<string, Activity>();
-    const pending = selection.filter((item) => !!item.check);
-    for (const {activity, check} of selection) if (activity && !check && activity.facts.program?.externalFee == null) activities.set(activity.id, activity);
+    // 미팅 신청·시연 확인은 입장 판단과 별도로 기업에 확인할 항목이다.
+    const pending = selection.filter((item) => !!item.check && !item.followUp);
+    const followUps = selection.filter((item) => !!item.followUp);
+    for (const {activity, check, followUp} of selection) if (activity && !check && !followUp && activity.facts.program?.externalFee == null) activities.set(activity.id, activity);
     const groups = new Set<string>();
     let exclusive = false;
     for (const a of activities.values()) {
@@ -68,22 +135,32 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
         groups.add(slot);
       }
     }
+    const timing = exclusive ? {blocked: [], mustConflict: false} : timeBlocked(selection);
+    const blocked = timing.blocked;
+    for (const b of blocked) activities.delete(b.item.activity!.id);
     const externalFees = new Map<string, number>();
-    for (const {activity} of selection) {
+    for (const {activity, accessAnswer} of selection) {
       const price = activity?.facts.program?.externalFee;
-      if (activity && price != null && !brief.ownedTickets?.includes(activity.id)) externalFees.set(activity.id,price);
+      // 입장 불가로 입력한 외부 행사는 티켓을 살 이유가 없으므로 합산하지 않는다.
+      if (activity && price != null && accessAnswer !== 'denied' && !brief.ownedTickets?.includes(activity.id)) externalFees.set(activity.id,price);
     }
     const externalSubtotal = [...externalFees.values()].reduce((sum, n) => sum + n, 0);
     const pass: PassAnalysis | null = activities.size && !exclusive ? quoteCesActivities([...activities.values()], brief, ds, PRICING) : null;
     const standalone = selection.every((i) => i.activity?.facts.program?.externalFee != null);
     const options = pass?.options ?? [];
-    const combined = options.map((o) => ({...o, spend:{...o.spend, known:Math.round((o.spend.known+externalSubtotal)*100)/100}}));
+    // 외부 티켓을 더한 금액으로 각 구매 방법의 예산 판정도 다시 한다(금액·잔여액·초과액의 기준 총액을 맞춘다).
+    const combined = options.map((o) => {
+      const spend = {...o.spend, known:Math.round((o.spend.known+externalSubtotal)*100)/100};
+      return {...o, spend, budget:checkBudget(spend, brief.budgetUsd, o.conditional)};
+    });
     const decision = combined.length ? comparePurchases(combined, brief.budgetUsd, budgetPolicy(brief.budgetPolicy)) : null;
     const lower = decision && Number.isFinite(decision.lower) ? decision.lower : externalSubtotal;
     const over = brief.budgetUsd !== null && lower > brief.budgetUsd;
-    const state = selection.some((i) => i.accessAnswer === 'denied') ? 'ineligible' : exclusive ? 'exclusive' : over ? (brief.budgetPolicy === 'limit' ? 'over-limit' : 'over-target')
-      : pending.length ? 'check-access' : decision?.state ?? (standalone ? 'confirmed' : 'unconfirmed');
-    return {title, selection, pending, pass, decision, state, lower, externalSubtotal};
+    const state = selection.some((i) => i.accessAnswer === 'denied') ? 'ineligible' : exclusive ? 'exclusive' : timing.mustConflict ? 'must-conflict' : over ? (brief.budgetPolicy === 'limit' ? 'over-limit' : 'over-target')
+      : pending.length ? 'check-access' : decision?.state ?? (standalone ? 'confirmed'
+        : !activities.size && !externalFees.size && blocked.length ? 'not-on-visit'
+        : !activities.size && !externalFees.size && followUps.length ? 'follow-up-only' : 'unconfirmed');
+    return {title, selection, pending, followUps, timeBlocked:blocked, pass, decision, state, lower, externalSubtotal};
   }
   return {items, groups:requestedGroups(items).map((g) => quote(g.title,g.items))};
 }

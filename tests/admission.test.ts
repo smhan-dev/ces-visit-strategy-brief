@@ -34,7 +34,8 @@ describe('고객이 담은 활동의 입장·구매 판단', () => {
   });
   it('희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다', () => {
     const health=activities.filter((a)=>a.facts.access.kind==='track' && a.facts.access.trackId==='Health').slice(0,2);
-    const brief=request(health.map((a)=>a.id),{heldPass:'standard',budgetPolicy:'limit',budgetUsd:0});
+    // 입력 변경: 두 Health 회차가 열리는 1/7로 방문일을 맞춥니다. 방문일이 다른 회차는 이제 그 방문일의 구매 판단에서 빠집니다.
+    const brief=request(health.map((a)=>a.id),{heldPass:'standard',budgetPolicy:'limit',budgetUsd:0,date:'2027-01-07'});
     const open=planCesVisit(brief).requestedPasses.groups[0]!;
     // 트랙 추가금과 Premium 업그레이드 정산액은 금액을 몰라도 0보다 크므로 $0 절대 예산은 초과입니다.
     assert.equal(open.state,'over-limit');
@@ -69,9 +70,12 @@ describe('고객이 담은 활동의 입장·구매 판단', () => {
     assert.equal(cleared.state,'confirmed');
     assert.equal(cleared.pass,null);
     assert.equal(cleared.lower,100);
+    // 입력 변경: 1/6 19:00 리셉션은 그날 저녁 가용 시간으로 확인합니다(다른 날·가용 시간 밖 회차는 구매 판단에서 빠집니다).
     const lounge=activities.find((a)=>a.facts.program?.includedAfterApproval)!;
-    assert.equal(review(lounge.id,{confirmedAccess:[lounge.id]}).state,'confirmed');
-    assert.equal(review(lounge.id,{}).state,'check-access');
+    const evening={date:'2027-01-06' as const,availEnd:'21:00'};
+    assert.equal(review(lounge.id,{...evening,confirmedAccess:[lounge.id]}).state,'confirmed');
+    assert.equal(review(lounge.id,evening).state,'check-access');
+    assert.equal(review(lounge.id,{confirmedAccess:[lounge.id]}).state,'not-on-visit');
   });
   it('조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다', () => {
     const brief=request([course.id],{delegation:'secured',heldPass:'none',budgetPolicy:'limit',budgetUsd:800});

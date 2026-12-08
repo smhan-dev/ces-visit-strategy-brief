@@ -19,7 +19,7 @@ export const cesMovement: ResolveMovement = (from,to,date,depart,start) => {
   const shuttle = shuttleLeg(from,to,date,depart,start);
   const shuttleDetails = shuttle
     ? {text:shuttle.text, sources:[{label:'공식 셔틀 운행표',url:shuttle.url}]}
-    : {text:'해당 일정 간격은 공식 셔틀 정규 운행시간 밖입니다. 대체 이동편을 확인하십시오.',
+    : {text:'해당 일정 간격은 공식 셔틀 정규 운행시간 밖이거나 운행 시간과 겹치는 구간이 배차 간격보다 짧습니다. 대체 이동편을 확인하십시오.',
        sources:[{label:'공식 셔틀 운행표',url:shuttleSchedule.source}]};
   const steps = (edge?.steps ?? []).map((s) => {
     if (s.mode === '셔틀') return shuttleDetails;

@@ -49,7 +49,10 @@ it('계획용 여유 부족과 실제 시간 겹침을 구별하고 빠진 발�
   const o=p.rec.options[0]!;
   assert.deepEqual(o.stops.map((s)=>s.activityId),[insta.id]);
   assert.deepEqual(o.pass.trackIds,[]);
-  assert.ok(p.requestedPasses.groups.at(-1)!.pass!.trackIds.includes('Health'));
+  // 기대값 변경: 필수 부스와 시간표에 함께 넣을 수 없는 Health 발표는 구매 판단에서 뺍니다(시간 판정이 구매보다 먼저).
+  const all=p.requestedPasses.groups.at(-1)!;
+  assert.ok(!all.pass!.trackIds.includes('Health'));
+  assert.deepEqual(all.timeBlocked.map((b)=>b.item.key),[health]);
   assert.match(o.skipped.find((s)=>s.activityId===health)!.reason,/계획용 여유 부족/);
 });
 it('공통 일정 계산은 전 구간 근거가 있으면 그 시간으로 앞뒤 배치를 검사합니다',()=>{

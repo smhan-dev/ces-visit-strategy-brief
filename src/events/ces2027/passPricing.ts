@@ -5,7 +5,20 @@ import { usd } from '../../engine/format.js';
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export function quoteCesActivities(activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing): PassAnalysis {
+/** 공개 가격표만으로 Standard→Premium 업그레이드에 추가 결제가 반드시 생기는가(Premium 최저가 > Standard 최고가). */
+export function upgradeAlwaysCosts(pricing: Pricing): boolean {
+  if (!pricing.tiers.length) return false;
+  const premiumFloor = Math.min(...pricing.tiers.map((t) => t.premium * (1 - pricing.delegation.premiumDiscountRate)));
+  const standardCeiling = Math.max(...pricing.tiers.map((t) => t.standard));
+  return premiumFloor > standardCeiling;
+}
+
+export interface CesQuoteOptions {
+  /** 트랙 수와 상관없이 Premium(보유 Standard면 업그레이드)으로 견적한다. 패스별 비교에서 Premium 구매안을 계산할 때 쓴다. */
+  forcePremium?: boolean;
+}
+
+export function quoteCesActivities(activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing, quoteOptions: CesQuoteOptions = {}): PassAnalysis {
   const tracks = new Set<string>();
   const alreadyPurchased = new Set<string>();
   const tickets = new Map<string, {label:string; amount:number}>();
@@ -20,10 +33,11 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
     if (access.kind === 'separate-ticket' && !brief.ownedTickets?.includes(a.id))
       tickets.set(a.id, {label:a.facts.title, amount:access.amount});
   }
-  const result = analyzePass([...tracks], brief, ds, pricing, [...tickets.values()]);
+  const force = !!quoteOptions.forcePremium;
+  const result = analyzePass([...tracks], brief, ds, pricing, [...tickets.values()], force);
   if (brief.budgetPolicy === 'limit' && brief.heldPass === 'none' && brief.delegation === 'secured' &&
       result.options.some((o) => o.conditional)) {
-    const regular = analyzePass([...tracks], {...brief,delegation:'none'}, ds, pricing, [...tickets.values()]);
+    const regular = analyzePass([...tracks], {...brief,delegation:'none'}, ds, pricing, [...tickets.values()], force);
     const publicIds = {standard:'public-standard','standard-tracks':'public-standard-tracks',premium:'public-premium'} as const;
     for (const o of regular.options) {
       if (o.id === 'standard' || o.id === 'standard-tracks' || o.id === 'premium')
@@ -43,8 +57,8 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
  * 0개: Standard / 1~2개: Standard + 트랙 vs Premium / 3개 이상: Premium.
  * 트랙 단가는 확인되지 않았으므로 금액 대신 미확인 항목으로 남긴다.
  */
-export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, tickets: NonNullable<PassOption['tickets']> = []): PassAnalysis {
-  const pass = analyzeBasePass(trackIdsRaw, brief, ds, pricing);
+export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, tickets: NonNullable<PassOption['tickets']> = [], forcePremium = false): PassAnalysis {
+  const pass = analyzeBasePass(trackIdsRaw, brief, ds, pricing, forcePremium);
   if (!tickets.length) return pass;
   const total = tickets.reduce((sum, ticket) => sum + ticket.amount, 0);
   const options = pass.options.map((option) => {
@@ -56,7 +70,7 @@ export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pr
   return { ...pass, options, phrase: pass.shortLabel + ' 및 별도 티켓 ' + usd(total) };
 }
 
-function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing): PassAnalysis {
+function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, forcePremium = false): PassAnalysis {
   const requested = [...new Set(trackIdsRaw)].sort();
   const owned = new Set(brief.heldPass === 'standard' ? (brief.ownedTracks ?? []).filter((id) => ds.tracks.some((t) => t.id === id)) : []);
   const trackIds = requested.filter((id) => !owned.has(id));
@@ -90,7 +104,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
 
   if (brief.heldPass === 'standard') {
     const retro = brief.delegation === 'secured' ? ['이미 일반 등록한 Standard에는 대표단 혜택을 소급 적용하지 않습니다.'] : [];
-    if (n === 0) {
+    if (n === 0 && !forcePremium) {
       return {
         mode: 'held-covers',
         trackIds,
@@ -118,14 +132,16 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
       label: '보유 Standard → Premium 업그레이드',
       shortLabel: 'Premium 업그레이드',
       listPrice: null,
-      // Premium이 Standard보다 비싸므로 정산액은 0보다 크다. 금액은 모르지만 $0 예산으로는 충족할 수 없다.
-      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: true, reason: '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
+      // 정산 방식(기존 결제분 공제 여부)은 원장에서 확인되지 않았다. 다만 공개 가격표의 어느 등록 시기·대표단 할인으로도
+      // Premium 최저가가 Standard 최고가보다 높으면, 기존 결제분을 전액 공제해도 추가 결제액은 0보다 크다.
+      // 이 판단은 일반 등록·대표단 경로 가격에만 근거하며, 전시사·회원 코드 적용가는 포함하지 않는다.
+      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: upgradeAlwaysCosts(pricing), reason: '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
       conditional: null,
       notes: ['보유 Standard 금액은 다시 청구하지 않습니다. 업그레이드 정산 금액은 확인이 필요합니다.', ...retro],
       unavailable: null,
     });
     const upgradeTracks = [...new Set([...owned, ...requested])];
-    if (upgradeTracks.length >= passFacts.premiumFromTracks) {
+    if (upgradeTracks.length >= passFacts.premiumFromTracks || forcePremium) {
       return {
         mode: 'premium-only',
         trackIds:upgradeTracks,
@@ -134,7 +150,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
         breakEvenAddonUsd: null,
         phrase: owned.size
           ? `Premium 업그레이드(이미 구매한 ${owned.size}개 포함 유료 트랙 ${upgradeTracks.length}개)`
-          : `Premium 업그레이드(유료 트랙 ${upgradeTracks.length}개)`,
+          : upgradeTracks.length ? `Premium 업그레이드(유료 트랙 ${upgradeTracks.length}개)` : 'Premium 업그레이드',
         shortLabel: 'Premium 업그레이드',
         tier: null,
       };
@@ -169,9 +185,10 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
   if (!tier) {
     const reason = `등록 예정일(${brief.registrationDate})은 판매 기간(${lastUntil}까지) 밖입니다. 행사 후 구매는 계산하지 않습니다.`;
     const none: Money = { known: 0, unknown: [{ label: '패스 가격', reason }] };
-    const ids = n === 0 ? (['standard'] as const) : n >= passFacts.premiumFromTracks ? (['premium'] as const) : (['standard-tracks', 'premium'] as const);
+    const premiumOnly = forcePremium || n >= passFacts.premiumFromTracks;
+    const ids = premiumOnly ? (['premium'] as const) : n === 0 ? (['standard'] as const) : (['standard-tracks', 'premium'] as const);
     return {
-      mode: n === 0 ? 'standard-only' : n >= passFacts.premiumFromTracks ? 'premium-only' : 'standard-or-premium',
+      mode: premiumOnly ? 'premium-only' : n === 0 ? 'standard-only' : 'standard-or-premium',
       trackIds,
       trackNames,
       options: ids.map((id) =>
@@ -216,7 +233,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
     unavailable: null,
   });
 
-  if (n === 0) {
+  if (n === 0 && !forcePremium) {
     return {
       mode: 'standard-only',
       trackIds,
@@ -228,7 +245,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
       tier,
     };
   }
-  if (n >= passFacts.premiumFromTracks) {
+  if (n >= passFacts.premiumFromTracks || forcePremium) {
     return {
       mode: 'premium-only',
       trackIds,

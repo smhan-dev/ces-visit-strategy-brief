@@ -56,7 +56,8 @@ export interface Venue {
 export type Access =
   | { kind: 'standard' }
   | { kind: 'separate-ticket'; amount: number }
-  | { kind: 'conditional'; reason: string }
+  /** confirmed: 고객이 해당 자격·초청을 확보했다고 입력함(남은 조건은 reason에 적는다) */
+  | { kind: 'conditional'; reason: string; confirmed?: boolean }
   | { kind: 'track'; trackId: string }
   | { kind: 'invite-only'; listedUnderStandardFilter: boolean };
 
@@ -388,6 +389,8 @@ export interface ReasonPoint {
 }
 
 export interface Recommendation {
+  /** 목록 밖에서 직접 입력한 필수 활동 수. 일정에 넣지 않고 확인 대기로 둔다. */
+  pendingMustCount?: number;
   /** scope: 필수를 더 담지 못한 원인이면 'must', 필수 없이 선택 활동을 하나도 넣지 못하면 'selected' */
   budgetIssue?: {kind:'over-limit'|'unconfirmed'; scope:'must'|'selected'; text:string};
   status: RecommendationStatus;

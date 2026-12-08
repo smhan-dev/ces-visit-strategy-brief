@@ -93,9 +93,12 @@ const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation'
 
 /** 빈 칸은 null, 숫자가 아니거나 음수면 오류 문자열 */
 export function parseUsd(text: string): { value: number | null; error: string | null } {
-  const t = text.trim().replace(/,/g, '').replace(/^\$/, '');
-  if (t === '') return { value: null, error: null };
-  if (!/^-?\d+(\.\d{1,2})?$/.test(t)) return { value: null, error: '숫자(USD)로 입력하십시오. 예: 300' };
+  const raw = text.trim();
+  if (raw === '') return { value: null, error: null };
+  // 쉼표는 올바른 천 단위 구분(1,000 · 12,500.50)일 때만 지운다. ‘$’·‘,’만 있거나 100,00처럼 어긋나면 오류로 돌려준다.
+  const body = raw.replace(/^\$\s*/, '');
+  if (!/^-?(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?$/.test(body)) return { value: null, error: '숫자(USD)로 입력하십시오. 예: 300' };
+  const t = body.replace(/,/g, '');
   const v = Number(t);
   if (v < 0) return { value: null, error: '0 이상 금액을 입력하십시오.' };
   if (v > 1_000_000) return { value: null, error: '1인 기준 금액은 1,000,000달러 이하로 입력하십시오.' };

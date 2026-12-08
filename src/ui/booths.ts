@@ -10,7 +10,7 @@ import { EXHIBITOR_ISSUES } from '../data/sample.js';
 import type { BoothCandidate } from '../engine/discover.js';
 import type { VerifiedSource } from '../engine/exhibitors.js';
 import { planCesVisit } from '../events/ces2027/plan.js';
-import { validateAll, type BriefDraft } from '../engine/validate.js';
+import { validateAll } from '../engine/validate.js';
 import { getActiveSlot, getDraft, isSubmitted, loadExample, saveDraft, setPendingFocus, setStep } from '../store.js';
 import type { View, ViewContext } from '../router.js';
 import { h } from './dom.js';
@@ -28,12 +28,6 @@ function srcInline(sources: VerifiedSource[]): HTMLElement {
   const uniq = [...new Map(sources.map((s) => [s.url, s])).values()];
   const dates = [...new Set(uniq.map((s) => s.verifiedAt))].join(', ');
   return h('span', { class: 'src-inline' }, ' — 출처 ', uniq.map((s, i) => [i > 0 ? ', ' : '', sourceLink(s.label, s.url)]), ` · 확인일 ${dates}`);
-}
-
-/** 이전 목적에서 담았지만 지금은 후보가 아닌 부스를 저장값에서도 뺀다. */
-export function pruneDroppedPicks(draft: BriefDraft, droppedIds: string[]): BriefDraft {
-  if (droppedIds.length === 0) return draft;
-  return { ...draft, targets: draft.targets.filter((t) => !(t.kind === 'booth' && droppedIds.includes(t.refId))) };
 }
 
 function goBrief(ctx: ViewContext, step: 1 | 2 | 3, focusId: string) {
@@ -119,16 +113,9 @@ export const boothsView: View = (ctx) => {
     ctx.rerender({focusMain:true});
   };
 
-  // 목적이 바뀌어 근거가 사라진 이전 선택은 저장값에서도 뺀다(이전 목적의 후보를 다시 쓰지 않음).
-  const previousVisitCount = draft.companyVisits.length;
-  draft.companyVisits = plan.visits.map((v) => v.id);
-  const removedVisits = previousVisitCount - draft.companyVisits.length;
-  if (removedVisits) saveDraft(draft, slot);
+  // 목적이 바뀌어 근거가 사라진 선택은 이번 계산에서만 빼고 저장값은 그대로 둔다(조건을 되돌리면 다시 반영).
+  const removedVisits = plan.inactiveVisits.length;
   const dropped = selection.dropped;
-  if (dropped.length) {
-    draft = pruneDroppedPicks(draft, dropped.map((d) => d.activityId));
-    saveDraft(draft, slot);
-  }
 
   const stateOf = (activityId: string): PickState =>
     draft.excludedBooths.includes(activityId) ? 'excluded' : draft.targets.some((t) => t.kind === 'booth' && t.refId === activityId) ? 'picked' : 'none';
@@ -409,8 +396,8 @@ export const boothsView: View = (ctx) => {
             h('p', { class: 'small' }, '관련 발표를 선택해 방문 일정을 검토할 수 있습니다.'),
           ),
       brief.productName ? h('p', { class: 'product-line' }, '우리 제품: ', brief.productName) : null,
-      removedVisits ? h('p', {class:'notice',role:'status'}, `이전에 담은 기업 활동 ${removedVisits}개가 현재 추천 조건에서 빠졌습니다.`) : null,
-      dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 선택한 ${d.name} 부스는 뺐습니다. ${d.reason}`).join(' ')) : null,
+      removedVisits ? h('p', {class:'notice',role:'status'}, `이전에 담은 기업 활동 ${removedVisits}개는 현재 추천 조건에 맞지 않아 이번 일정과 견적에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.`) : null,
+      dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 선택한 ${d.name} 부스: ${d.reason}`).join(' ')) : null,
       discovery.candidates.length ? h('ol', { class: 'cand-list' }, discovery.candidates.map(card)) : null,
       companyCards('우선 상담 기업', additional, key => excludeCompany(key, true), id => controls(id)),
       companyCards('추가 확인이 필요한 기업', matches.conditional, key => excludeCompany(key, true), id => controls(id)),

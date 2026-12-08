@@ -39,7 +39,7 @@ export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, ex
     const cand = discovery.candidates.find((c) => c.activityId === id);
     const name = exhibitors.find((e) => e.activityId === id)?.name ?? id;
     if (!cand) {
-      dropped.push({ activityId: id, name, reason: '현재 입력(제품·상대 유형)에서는 공식 근거가 확인되지 않아 선택에서 뺐습니다.' });
+      dropped.push({ activityId: id, name, reason: '현재 입력(제품·상대 유형)에서는 공식 근거가 확인되지 않아 이번 일정 계산에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.' });
       continue;
     }
     if (!cand.pickable) {
@@ -63,6 +63,8 @@ export interface PlanOptions {
   quoteAdmission?: RecommendOptions['quoteAdmission'];
   additionalBooths?: ReadonlySet<string>;
   suggestedSessions?: ReadonlySet<string>;
+  /** 구매안 비교와 일정 배치 결과를 함께 쓰려면 같은 값을 넘긴다. */
+  shared?: RecommendOptions['shared'];
 }
 
 export interface PlanResult {
@@ -78,6 +80,6 @@ export function planFromBrief(brief: Brief, opts: PlanOptions = {}): PlanResult 
   const dataset = opts.dataset ?? (opts.exhibitors ? buildDataset(SAMPLE_BASE, exhibitors) : SAMPLE_DATASET);
   const discovery = discoverBooths(brief, exhibitors);
   const selection = applyBoothSelection(brief, discovery, exhibitors, opts.additionalBooths);
-  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions, quoteAdmission: opts.quoteAdmission }), dataset);
+  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions, quoteAdmission: opts.quoteAdmission, shared: opts.shared }), dataset);
   return { discovery, selection, dataset, rec };
 }

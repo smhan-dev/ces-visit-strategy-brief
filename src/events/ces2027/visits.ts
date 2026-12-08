@@ -3,7 +3,6 @@ import {DATE_SHORT} from '../../data/labels.js';
 import {PASS_SOURCES} from '../../data/sources.js';
 import {CES_COMPANY_CATALOG, scheduledBoothIds} from './companyCatalog.js';
 import {exhibitHours, shuttle, visitFacts} from './visitFacts.js';
-import {toHHMM} from '../../engine/time.js';
 
 export interface VisitChoice {
   id: string;
@@ -13,6 +12,16 @@ export interface VisitChoice {
   note: string;
   sources: {label: string; url: string}[];
   activityId?: string;
+}
+
+/**
+ * 같은 건물의 구역 이름을 하나로 맞춘다. 이동 여유(같은 건물 10분·다른 건물 30분)와 건물 이동 횟수는 이 값으로 판정한다.
+ * Venetian Expo의 Hall G(1층)와 Halls A–D(2층) 부스, Venetian Expo 회차는 같은 건물이다. 층·홀 표기는 건물 설명에 남는다.
+ */
+export function buildingZone(zone: string): string {
+  if (/^Venetian Expo\b/.test(zone)) return 'Venetian Expo';
+  if (/^Mandalay Bay\b/.test(zone)) return 'Mandalay Bay';
+  return zone;
 }
 
 const choices = new Map<string, VisitChoice[]>();
@@ -38,7 +47,7 @@ for (const record of visitFacts) {
       const title = place.shared ? label : company.name + ' · ' + label;
       stops.set(activityId, {id: activityId, type: 'booth', facts: {
         title, descriptionKo: place.shared ? '여러 기업이 함께 배정된 장소입니다. 기업별 미팅은 별도 확인이 필요합니다.' : '공식 전시사 명부에 배정된 부스입니다.',
-        venue: {zone: place.zone, building: place.site, booth: place.number, disclosed: true},
+        venue: {zone: buildingZone(place.zone), building: place.site, booth: place.number, disclosed: true},
         companyIds: [], access: {kind:'standard'}, verifiedAt: company.checked,
         timing: {kind: 'flexible', dates: exhibitHours.map((h) => h.date as DateId), hours: exhibitHours},
         sources: [...(place.shared ? sources.filter((s) => s.label !== '기업 등록') : sources),
@@ -67,6 +76,25 @@ export function selectedVisits(brief: Brief, eligible: ReadonlySet<string>) {
   return [...eligible].flatMap((id) => visitChoices(id).filter((item) => wanted.has(item.id)));
 }
 
+export interface InactiveVisit extends VisitChoice {
+  reason: string;
+}
+
+/**
+ * 고객이 담았지만 현재 조건에서는 계산에 쓰지 않는 기업 활동. 고객의 원래 선택은 지우지 않고,
+ * 목적을 되돌리면 같은 선택과 필수·선택 상태가 다시 반영된다.
+ */
+export function inactiveVisits(brief: Brief, eligible: ReadonlySet<string>, excludedCompanies: ReadonlySet<string>): InactiveVisit[] {
+  const byId = new Map([...choices.values()].flat().map((v) => [v.id, v]));
+  return [...new Set(brief.companyVisits ?? [])].flatMap((id) => {
+    const v = byId.get(id);
+    if (!v || eligible.has(v.companyId)) return [];
+    return [{ ...v, reason: excludedCompanies.has(v.companyId)
+      ? '제외한 기업이라 이번 일정과 견적에서 뺐습니다. 제외를 취소하면 다시 반영합니다.'
+      : '현재 제품·상대 유형 조건에서는 추천 기업이 아니어서 이번 일정과 견적에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.' }];
+  });
+}
+
 export function shuttleLeg(from: Activity, to: Activity, date: string, depart: number, arrive: number) {
   const campus = (a: Activity) => {
     const zone = a.facts.venue.zone ?? '';
@@ -77,7 +105,15 @@ export function shuttleLeg(from: Activity, to: Activity, date: string, depart: n
   const a = campus(from), b = campus(to);
   if (!a || !b || a === b) return null;
   const window = shuttle.windows.find((w) => w.dates.includes(date));
-  if (!window || toHHMM(depart) >= window.end || toHHMM(arrive) <= window.start) return null;
+  if (!window) return null;
+  // 일정 사이 시간과 운행 시간이 겹치는 구간이 배차 간격보다 짧으면 정규 운행으로 안내하지 않는다(첫차 전·막차 뒤 경계).
+  const toMinutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+  const overlap = Math.min(arrive, toMinutes(window.end)) - Math.max(depart, toMinutes(window.start));
+  if (overlap < shuttle.headway) return null;
   const stops = a === 'lvcc' ? shuttle.stops : [...shuttle.stops].reverse();
-  return {text: `${shuttle.number}번 ${shuttle.name}: ${stops.join(' → ')}. ${DATE_SHORT[date]} 운행 ${window.start}–${window.end}, 배차 ${shuttle.headway}분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.`, url: shuttle.source};
+  // 승차장은 Central Plaza라 다른 LVCC 홀에서는 승차장까지 가는 구간이 하나 더 있다.
+  const lvccHall = (x: Activity) => campus(x) === 'lvcc' && !/Central/i.test(x.facts.venue.zone ?? '') ? (x.facts.venue.zone ?? '') : null;
+  const hall = a === 'lvcc' ? lvccHall(from) : lvccHall(to);
+  const extra = hall ? (a === 'lvcc' ? ` 출발 건물(${hall})에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다.` : ` Central Plaza에서 도착 건물(${hall})까지의 경로는 확인하지 않았습니다.`) : '';
+  return {text: `${shuttle.number}번 ${shuttle.name}: ${stops.join(' → ')}. ${DATE_SHORT[date]} 운행 ${window.start}–${window.end}, 배차 ${shuttle.headway}분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.${extra}`, url: shuttle.source};
 }

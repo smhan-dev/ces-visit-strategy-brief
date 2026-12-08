@@ -26,8 +26,12 @@ describe('보유 트랙과 사유·추가 가능 목록', () => {
     const vehicle = owned.extras.filter((e) => trackOf(e.activityId) === 'vehicle-tech');
     assert.ok(vehicle.length > 0);
     assert.ok(vehicle.every((e) => e.status !== 'needs-track'));
+    // 보유하지 않으면 시간상 넣을 수 있는 회차만 트랙 필요로 표시하고, 시간이 맞지 않는 회차는 충돌로 표시합니다.
     const notOwned = planCesVisit(base({ heldPass: 'standard', targets: [S('CES27-717294bd8421df44')], availEnd: '17:00' })).rec.options[0]!;
-    assert.ok(notOwned.extras.filter((e) => trackOf(e.activityId) === 'vehicle-tech').every((e) => e.status === 'needs-track'));
+    const vehicleExtras = notOwned.extras.filter((e) => trackOf(e.activityId) === 'vehicle-tech');
+    assert.ok(vehicleExtras.some((e) => e.status === 'needs-track'));
+    assert.ok(vehicleExtras.every((e) => e.status === 'needs-track' || e.status === 'conflict'));
+    assert.ok(vehicleExtras.filter((e) => e.status === 'conflict').every((e) => !/트랙/.test(e.note)));
 
     const skipped = planCesVisit(base({ heldPass: 'standard', ownedTracks: ['vehicle-tech'], targets: [S(STANDARD_TALK), S(VEHICLE_TALK, 'nice')],
       availStart: '10:30', availEnd: '12:00' })).rec.options[0]!.skipped.find((s) => s.activityId === VEHICLE_TALK)!;

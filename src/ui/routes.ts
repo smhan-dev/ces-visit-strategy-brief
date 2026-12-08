@@ -14,8 +14,7 @@ import { rangeText } from '../engine/time.js';
 import type { Activity, Brief, CostBreakdown, PassOption, Recommendation, RouteOption, SourceRef } from '../engine/types.js';
 import { briefToDraft, validateAll } from '../engine/validate.js';
 import { shortActivityName, shortVerdict } from '../engine/verdict.js';
-import { getActiveSlot, getDraft, getUi, isSubmitted, loadExample, saveDraft, setActiveSlot, setUi } from '../store.js';
-import { pruneDroppedPicks } from './booths.js';
+import { getActiveSlot, getDraft, getUi, isSubmitted, loadExample, setActiveSlot, setUi } from '../store.js';
 import { sourceLink } from './links.js';
 import type { View, ViewContext } from '../router.js';
 import { h, srOnly, type Child } from './dom.js';
@@ -146,7 +145,7 @@ function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', messag
 
 export const routesView: View = (ctx) => {
   const slot = getActiveSlot();
-  let draft = getDraft(slot);
+  const draft = getDraft(slot);
   if (!isSubmitted(slot)) {
     const started = draft.role !== '' || draft.interests.length > 0 || draft.targets.length > 0 || draft.companyName !== '';
     return emptyState(ctx, started ? 'draft' : 'none');
@@ -157,14 +156,7 @@ export const routesView: View = (ctx) => {
   const plan = planCesVisit(v.brief);
   const { rec, selection } = plan;
   const brief = selection.brief;
-  if (draft.companyVisits.length !== plan.visits.length) {
-    draft.companyVisits = plan.visits.map((v) => v.id);
-    saveDraft(draft, slot);
-  }
-  if (selection.dropped.length) {
-    draft = pruneDroppedPicks(draft, selection.dropped.map((d) => d.activityId));
-    saveDraft(draft, slot);
-  }
+  // 현재 조건에서 빠진 기업 활동·부스는 계산에서만 빼고 고객의 저장값은 덮어쓰지 않는다.
   const ui = getUi();
   const primary = rec.options[0] ?? null;
   let option: RouteOption | null = rec.options.find((o) => o.id === ui.optionId) ?? primary;

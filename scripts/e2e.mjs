@@ -1400,8 +1400,10 @@ async function movementFlow(width,height,tag) {
   await page.locator('.route-cta a').click();
   const short=await timeline.innerText();
   check(tag+' 계획 여유 부족 시 필수 부스만 배치',short.includes('20154') && !short.includes('The Invisible Health System'));
+  // 기대값 변경: 필수 부스와 함께 넣을 수 없는 Health 발표는 희망 목록 견적에서도 빼고, 뺀 이유를 따로 보입니다.
+  const requested=await page.locator('.requested-summary').textContent();
   check(tag+' 남은 활동의 입장비와 최초 요청 비교', (await page.locator('.cost-table').innerText()).includes('$0') &&
-    (await page.locator('.requested-summary').textContent()).includes('Health 트랙 추가금'));
+    !requested.includes('Health 트랙 추가금') && requested.includes('시간이 맞지 않아 구매 판단에서 뺀 활동') && requested.includes('The Invisible Health System'));
   check(tag+' 이동 판정 콘솔',!log.errors.length,log.errors.join(' | '));
   await ctx.close();
 }

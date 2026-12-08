@@ -107,9 +107,11 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     const lunch = needLunch ? lunchSlot(placed, brief, cfg, resolve) : null;
     const { moves, same } = countMoves(placed);
     const sumStarts = placed.reduce((s, p) => s + (p.fixed ? 0 : p.start), 0);
+    // 5분 단위가 아닌 방문 제안 시각은 그 시각이어야만 일정이 성립할 때만 쓴다.
+    const offGrid = placed.filter((p) => !p.fixed && p.start % cfg.slotStepMin !== 0).length;
     const transitions = placed.slice(1).map((p,i) => transfer(placed[i]!,p.activity,p.start,cfg,brief.date,resolve));
     const key = [needLunch && !lunch ? 1 : 0, moves, transitions.filter((m) => m.status === 'unknown').length,
-      transitions.filter((m) => !m.steps.length).length, sumStarts];
+      transitions.filter((m) => !m.steps.length).length, offGrid, sumStarts];
     if (!best || compareKey(key, best.key) < 0) {
       best = { result: { placed, lunch, lunchRequired: needLunch, moves, sameZoneMoves: same }, key };
     }
@@ -127,16 +129,20 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
       const earliest = Math.max(arrival, window?.start ?? 0);
       const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
       const lunchEnd = lunchStart + cfg.lunchMin;
-      const tryAt = (after: number, lunch: boolean) => {
-        let start = fixedStop?.start ?? Math.ceil(after / step) * step;
-        // 가용 시간이 5분 단위가 아니어도 자격 판단(연속 25분)과 같게 배치한다.
-        if (!fixedStop && start + dur > window!.end && after + dur <= window!.end) start = after;
+      // 부스 시작은 5분 단위로 맞춘다. 가용 시간·이동 여유가 5분 단위가 아니면 맞추지 않은 시각도 함께 검토한다
+      // (올림한 시각으로는 뒤 일정이 들어가지 않아도 정확한 시각으로는 들어갈 수 있다).
+      const fitStart = (need: number) => {
+        const rounded = Math.ceil(need / step) * step;
+        return rounded + dur <= window!.end ? rounded : need;
+      };
+      const tryStart = (initial: number, after: number, lunch: boolean) => {
+        let start = initial;
         if (start < after || (!fixedStop && start + dur > window!.end)) return;
         if (previous && resolve) {
           let move = transfer(previous,a,start,cfg,brief.date,resolve);
           while (move.gap < move.required) {
             if (fixedStop) return;
-            start = Math.ceil((previous.end + move.required) / step) * step;
+            start = fitStart(previous.end + move.required);
             if (start + dur > window!.end) return;
             move = transfer(previous,a,start,cfg,brief.date,resolve);
           }
@@ -145,6 +151,12 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
         current.push(stop);
         place(fixedIndex + Number(!!fixedStop), rest, lunch);
         current.pop();
+      };
+      const tryAt = (after: number, lunch: boolean) => {
+        if (fixedStop) { tryStart(fixedStop.start, after, lunch); return; }
+        const rounded = Math.ceil(after / step) * step;
+        tryStart(rounded, after, lunch);
+        if (rounded !== after) tryStart(after, after, lunch);
       };
       tryAt(earliest, reservedLunch);
       if (needLunch && !reservedLunch && !fixedStop && earliest < lunchEnd && lunchEnd <= toMin(cfg.lunchWindow.end))

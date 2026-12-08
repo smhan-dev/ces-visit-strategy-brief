@@ -1,6 +1,6 @@
 import {cesMovement,routeBooths} from './movement.js';
 import { exhibitHours } from './visitFacts.js';
-import { companyBooths } from './visits.js';
+import { buildingZone, companyBooths } from './visits.js';
 import { SAMPLE_DATASET } from '../../data/sample.js';
 import type { Access, Activity, Dataset, DateId, TopicId, Venue } from '../../engine/types.js';
 import { usd } from '../../engine/format.js';
@@ -41,7 +41,7 @@ function venueOf(row: ProgramRow, previous?: Activity): Venue {
   const parts = row.location.split(',').map((s) => s.trim());
   const area = parts[0] === 'LVCC' ? 'LVCC ' + parts[1] : parts[0]!;
   const aliases: Record<string, string> = { 'LVCC North Hall': 'lvcc-north', 'LVCC West Hall': 'lvcc-west', Fontainebleau: 'fontainebleau' };
-  const zone = aliases[area] ?? area;
+  const zone = buildingZone(aliases[area] ?? area);
   const room = known?.room || known?.stage;
   if (known?.zone === zone && room && parts.includes(room) && (!known.floor || parts.includes('Level ' + known.floor.replace('층', ''))))
     return { ...known };
