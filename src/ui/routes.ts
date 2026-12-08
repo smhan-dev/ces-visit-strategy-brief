@@ -210,7 +210,9 @@ export const routesView: View = (ctx) => {
         )
       : null,
     flash ? h('p', { class: 'notice', role: 'status' }, flash) : null,
-    h('h1', { class: 'verdict no-print' }, budgetConflict ? (budgetConflict.kind === 'over-limit' ? '필수 방문과 절대 예산을 동시에 충족할 수 없습니다.' : '절대 예산 이내의 구매 여부를 확인해야 합니다.')
+    h('h1', { class: 'verdict no-print' }, budgetConflict ? (budgetConflict.kind === 'over-limit'
+        ? (budgetConflict.scope === 'must' ? '필수 방문과 절대 예산을 동시에 충족할 수 없습니다.' : '선택한 활동을 절대 예산 안에서 넣을 수 없습니다.')
+        : '절대 예산 이내의 구매 여부를 확인해야 합니다.')
       : accessIssue ? (accessIssue.state === 'check-access' ? '필수 방문의 입장 조건을 확인해야 합니다.' : '선택한 필수 활동을 모두 이용할 수 없습니다.') : rec.status === 'empty' && plan.visits.length ? '선택한 방문 · 추가 확인' : rec.status === 'empty' && onlyConditional ? '거래 조건 확인이 필요합니다' : rec.status === 'empty' && proposedCompanies.length ? '기업 방문 제안' : shortVerdict(rec, ds)),
     h('p', { class: 'verdict print-only', id: 'print-verdict', role: 'heading', 'aria-level': '1' }, option ? `선택한 일정 · ${option.title}` : '선택한 일정'),
     h('p', { class: 'verdict-sub' }, subLine),
@@ -526,6 +528,14 @@ export const routesView: View = (ctx) => {
     }
   }
 
+  /** 한 장소(공동관)에 필수·선택 기업이 섞이면 기업마다 구분을 붙인다. */
+  function visitNames(activityId: string): string {
+    const here = plan.visits.filter((v) => v.activityId === activityId);
+    const optional = new Set(brief.optionalCompanyVisits ?? []);
+    const mixed = here.some((v) => optional.has(v.id)) && here.some((v) => !optional.has(v.id));
+    return here.map((v) => mixed ? `${v.companyName}(${optional.has(v.id) ? TERMS.nice : TERMS.must})` : v.companyName).join(', ');
+  }
+
   function timeline(o: RouteOption): HTMLElement {
     const items: HTMLElement[] = [];
     const pause = () => h('li', { class: 'pause' }, h('span', { class: 'num' }, rangeText(o.lunch!.start, o.lunch!.end)), '점심·휴식 여유 (장소 미지정)');
@@ -557,7 +567,7 @@ export const routesView: View = (ctx) => {
             h('p', { class: 'stop-time' }, h('span', { class: 'num' }, rangeText(st.start, st.end)), st.timeKind === 'official' ? '공식 시각' : '방문 제안(운영시간 아님)'),
             h('h4', { class: 'stop-title' }, a.type === 'booth' ? activityLabel(a, ds) : a.facts.title, h('span', { class: 'role' }, role)),
             plan.visits.some((v) => v.activityId === a.id)
-              ? h('p', {class:'small'}, '선택한 기업 · ', plan.visits.filter((v) => v.activityId === a.id).map((v) => v.companyName).join(', ')) : null,
+              ? h('p', {class:'small'}, '선택한 기업 · ', visitNames(a.id)) : null,
             h('p', { class: 'stop-venue' }, venueText(a), ' · ', accessText(a)),
             h('p', { class: 'sel-mark', hidden: selectedStop !== st.number }, '지도에서 선택됨'),
           ),

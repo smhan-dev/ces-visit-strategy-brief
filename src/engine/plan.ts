@@ -5,6 +5,7 @@ import { buildDataset } from './dataset.js';
 import { discoverBooths, type DiscoveryResult } from './discover.js';
 import type { VerifiedExhibitor } from './exhibitors.js';
 import { recommend, type RecommendOptions } from './recommend.js';
+import { mergeTargets } from './scoring.js';
 import { withOptionTitles } from './verdict.js';
 
 export interface DroppedPick {
@@ -48,7 +49,7 @@ export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, ex
     picked.push(id);
   }
   const targets: Target[] = [
-    ...brief.targets.filter((t) => t.kind !== 'booth'),
+    ...mergeTargets(brief.targets.filter((t) => t.kind !== 'booth')),
     ...picked.map((refId): Target => ({kind:'booth', refId, priority: brief.targets.some((t) => t.kind === 'booth' && t.refId === refId && t.priority === 'must') ? 'must' : 'nice'})),
   ];
   return { picked, excluded, dropped, brief: { ...brief, targets, excludedBooths: excluded } };

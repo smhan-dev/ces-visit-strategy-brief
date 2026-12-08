@@ -31,6 +31,7 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
     // 결론을 단정하지 않고, 선택을 가르는 사실을 말한다(추가금이 미확인이라 어느 안이 싸다고 단정할 수 없다).
     return `${names.join('·')} 발표는 Standard 패스로 입장할 수 없습니다.`;
   }
+  if (p.mode === 'premium-only' && p.options[0]?.id === 'held-standard-upgrade') return `${p.phrase}로 계산합니다.`;
   if (p.mode === 'premium-only') return `서로 다른 유료 트랙 ${p.trackIds.length}개가 필요해 Premium으로 계산합니다.`;
   if (p.mode === 'held-covers' && p.alreadyPurchased?.length) return '보유 패스와 이미 구매한 상품으로 추가 입장비 없이 방문할 수 있습니다.';
   if (p.mode === 'held-covers') {

@@ -129,6 +129,8 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
       const lunchEnd = lunchStart + cfg.lunchMin;
       const tryAt = (after: number, lunch: boolean) => {
         let start = fixedStop?.start ?? Math.ceil(after / step) * step;
+        // 가용 시간이 5분 단위가 아니어도 자격 판단(연속 25분)과 같게 배치한다.
+        if (!fixedStop && start + dur > window!.end && after + dur <= window!.end) start = after;
         if (start < after || (!fixedStop && start + dur > window!.end)) return;
         if (previous && resolve) {
           let move = transfer(previous,a,start,cfg,brief.date,resolve);
