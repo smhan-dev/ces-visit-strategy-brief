@@ -1406,6 +1406,65 @@ async function movementFlow(width,height,tag) {
   await ctx.close();
 }
 
+async function foodBriefReview(width,height,tag) {
+  const {ctx,page,log}=await newPage(width,height,{today:'2026-12-08T18:00:00Z'});
+  const boothPage=base+'/booths';
+  await fillBrief(page,{product:'food-analysis',productName:'휴대형 식품 품질 검사기',counterpart:'integration-partner',
+    salesMarket:'미국',nextStep:'joint-validation',date:'2027-01-07',start:'10:00',end:'16:00',budget:300,budgetPolicy:'limit',heldPass:'standard'});
+  const primary=page.locator('[data-registration="0014V00001gaXFvQAM"]');
+  const tunoptix=page.locator('[data-registration="001Pp00001Q9KMmIAN"]');
+  const exertis=page.locator('[data-registration="001Pp00002HtmPNIAZ"]');
+  check(tag+' A 기술 통합 기업과 확인 질문', /ChipSense/.test(await primary.innerText()) &&
+    (await tunoptix.innerText()).includes('파장'));
+  await primary.locator('.company-visits summary').click();
+  await primary.locator('.company-visits button').first().click();
+  await tunoptix.locator('.company-visits summary').click();
+  await tunoptix.locator('button[data-visit-id$="/meeting"]').click();
+  await page.locator('.route-cta a').click();
+  const timeline=page.locator('.timeline');
+  const aText=await timeline.innerText();
+  const pending=page.locator('.saved-visits');
+  const memo=await copyMemo(page);
+  check(tag+' A 일정에 공동관 한 곳만 배치',await timeline.locator('li.stop').count()===1 &&
+    aText.includes('62100') && aText.includes('MantiSpectra') && !aText.includes('Tunoptix'));
+  check(tag+' A 시간표에 모듈 통합 근거와 질문 보존',aText.includes('모듈') &&
+    await timeline.locator('a[href*="mantispectra.com/partners"]').count()>0);
+  check(tag+' A 상담 준비와 확정 비용 분리', (await pending.innerText()).includes('Tunoptix') &&
+    (await pending.innerText()).includes('시간·비용 미정') && (await page.locator('.cost-table').innerText()).includes('$0'));
+  check(tag+' A 메모에 기술 질문·기업 근거 보존',memo.includes('파장') && memo.includes('https://www.mantispectra.com/partners') && memo.includes('미팅 신청 준비'));
+  await page.goto(boothPage);
+  await tunoptix.locator('.company-visits summary').click();
+  await tunoptix.locator('button[data-visit-kind="company"]').filter({hasText:'방문 계획에 담기'}).click();
+  await page.locator('.route-cta a').click();
+  const twoStops=await timeline.innerText();
+  check(tag+' A 두 부스를 선택했을 때 셔틀 배차·도착 미확인과 비용 유지', await timeline.locator('li.stop').count()===2 &&
+    twoStops.includes('62100') && twoStops.includes('36830') && twoStops.includes('배차 10분') &&
+    twoStops.includes('도착 시각 미확인') && (await page.locator('.cost-table').innerText()).includes('$0'));
+  await page.goto(boothPage);
+  // All dates, product, budget, held pass, market and meeting objective stay fixed.
+  await editStep1(page,{counterpart:'distributor'});
+  await page.reload();
+  check(tag+' B 목적 전환 후 이전 선택 제거',!await primary.count() && !await tunoptix.count() &&
+    await exertis.count()===1 && !(await page.locator('.purchase-host').innerText()).includes('62100'));
+  const action=page.locator('.route-cta a[href$="/routes"]');
+  check(tag+' B 우선 후보 0곳에서도 결과 진입',await action.count()===1);
+  await action.click();
+  const bText=await page.locator('main').innerText();
+  check(tag+' B 빈 결과에 미국·유통 근거와 확인 후보 보존',bText.includes('Exertis') && bText.includes('미국') &&
+    bText.includes('유통') && !(await timeline.count()) && !await page.locator('.cost-table').count());
+  await page.goto(boothPage);
+  await exertis.locator('.company-visits summary').click();
+  await exertis.locator('.company-visits button').first().click();
+  await page.locator('.route-cta a').click();
+  const bSaved=await pending.innerText();
+  check(tag+' B 스위트는 확인 목록·거래 질문에만 반영',bSaved.includes('29-221') && bSaved.includes('미국') &&
+    bSaved.includes('유통') && !await timeline.count() && !await page.locator('.cost-table').count());
+  observations[tag+'-food-brief']={technicalStop:aText,technicalTwoStops:twoStops, pendingDistribution:bSaved, unselectedDistribution:bText.slice(0,750)};
+  await noOverflow(page,tag+' 유통 결과');
+  check(tag+' 두 의뢰 콘솔 오류 없음',!log.errors.length);
+  await ctx.close();
+}
+
 // 개발 중 일부만 돌릴 때: E2E_ONLY=mainFlow,layoutWidths
 const only = process.env.E2E_ONLY ? new Set(process.env.E2E_ONLY.split(',')) : null;
 const run = (name, fn) => (!only || only.has(name) ? fn() : undefined);
@@ -1416,6 +1475,7 @@ try {
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],
   ]) {
+    await run('foodBriefReview', () => foodBriefReview(w,hgt,tag));
     await run('movementFlow', () => movementFlow(w,hgt,tag));
     await run('purchaseFlow', () => purchaseFlow(w,hgt,tag));
     await run('companyVisitFlow', () => companyVisitFlow(w, hgt, tag));

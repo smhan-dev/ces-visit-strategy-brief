@@ -12,7 +12,7 @@ function evidence(fact) {
   const url = new URL(fact.source);
   if (!fact.text || !fact.section || url.protocol !== 'https:' || url.username || url.password)
     throw new Error('사실의 근거를 확인하십시오.');
-  return { text: fact.text, source: fact.source, section: fact.section };
+  return { text: fact.text, source: fact.source, section: fact.section, ...(fact.checked_at ? {checked:fact.checked_at.slice(0,10)} : {}) };
 }
 const rows = ledger.companies.map((row) => {
   const id = row.exhibitor_id;

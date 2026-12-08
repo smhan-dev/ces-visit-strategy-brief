@@ -109,7 +109,7 @@ const roles: Record<string, RoleReview[]> = {
       products: ['optics'],
       relatedProducts: ['food-analysis'],
       sourceField: 'participation',
-      question: '당사 식품 시료와 검사 사양으로 귀사의 광학 기술을 검증할 수 있습니까?',
+      question: '측정하려는 식품과 필요한 파장대를 기준으로 귀사의 광학 부품을 시험할 수 있습니까?',
     },
   ],
   '001Pp00002HtmPNIAZ': [

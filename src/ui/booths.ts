@@ -217,7 +217,7 @@ export const boothsView: View = (ctx) => {
   const summaryText = () => `선택한 부스 ${shape.picked}곳 · 제외 ${shape.excluded}곳 · 루트에 들어갈 필수 발표 ${shape.keptMust}개`;
   /** 버튼 문구는 실제로 루트에 들어갈 것을 말한다. 부스를 담지 않았으면 ‘발표만’이라고 밝힌다. */
   const ctaLabel = () =>
-    shape.picked > 0 ? `선택한 부스 ${shape.picked}곳${shape.keptMust ? ` · 필수 발표 ${shape.keptMust}개` : ''} 일정 보기` : shape.suggested && additional.length ? '추천 방문안 보기' : shape.hasRoute ? '발표 일정 보기' : shape.suggested || draft.companyVisits.length || draft.targets.some((t) => t.kind === 'session') ? '추천 방문안 보기' : null;
+    shape.picked > 0 ? `선택한 부스 ${shape.picked}곳${shape.keptMust ? ` · 필수 발표 ${shape.keptMust}개` : ''} 일정 보기` : shape.suggested && additional.length ? '추천 방문안 보기' : shape.hasRoute ? '발표 일정 보기' : shape.suggested || draft.companyVisits.length || draft.targets.some((t) => t.kind === 'session') ? '추천 방문안 보기' : matches.conditional.length ? '거래 조건 확인 결과 보기' : null;
   // 이 화면의 주 행동은 부스 선택다. 담을 수 있는 후보가 있는데 아직 담지 않았으면 넘어가기는 보조 링크로 낮춘다.
   const pickableCount = discovery.candidates.filter((c) => c.pickable).length;
 

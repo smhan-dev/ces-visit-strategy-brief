@@ -1,5 +1,5 @@
 // 기업·전시사 원장에서 생성합니다. 조사 시점과 원문 위치를 유지합니다.
-export const checkedVersion = "2026-12-07T18:11:08+09:00";
+export const checkedVersion = "2026-12-08T18:33:33+09:00";
 export const companies = [
   {
     "id": "0014V00003F0chPQAR",
@@ -843,9 +843,10 @@ export const companies = [
     "participation": null,
     "meeting": null,
     "business": {
-      "text": "제조사와 소매업체 사이의 조달·공급망 지원 서비스입니다. 특정 식품을 직접 구매하거나 이번 CES에서 입점을 접수한다는 근거는 미확인입니다.",
-      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002HtmPNIAZ",
-      "section": "CES 2027 전시사 프로필의 회사 소개"
+      "text": "유럽 대형 소매업체의 자체 브랜드 상품 확대를 지원한 사례가 있습니다.",
+      "source": "https://www.exertissupplychain.com/case-studies/major-retail/",
+      "section": "Major Retail Business Case Study → Introduction to the case study",
+      "checked": "2026-12-08"
     }
   },
   {

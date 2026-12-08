@@ -5,6 +5,7 @@ export interface Evidence {
   text: string;
   source: string;
   section: string;
+  checked?: string;
 }
 
 export interface Capability {
@@ -94,7 +95,13 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
       const direct = [...products].every((p) => capability.products.includes(p));
       const missing: string[] = [];
       if (!direct) missing.push('요청 제품에 적용 가능한지 확인해야 합니다.');
-      if (capability.supportingRole) missing.push('요청한 거래를 이 회사가 직접 맡는지 확인해야 합니다.');
+      if (capability.supportingRole) {
+        const product = request.description.trim();
+        const role = request.goal === 'distribute'
+          ? (product ? `‘${product}’ 같은 타사 완제품을 직접 유통하는지` : '타사 완제품을 직접 유통하는지')
+          : '요청한 거래를 직접 맡는지';
+        missing.push(`이 회사가 ${role} 확인해야 합니다.`);
+      }
       if (request.requiredMarket && !capability.markets?.includes(request.requiredMarket)) {
         missing.push(`${request.requiredMarket} 시장에서 해당 역할을 수행하는지 확인해야 합니다.`);
       }

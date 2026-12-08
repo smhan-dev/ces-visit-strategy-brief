@@ -3,7 +3,15 @@ import { h } from './dom.js';
 import { sourceLink } from './links.js';
 
 function cited(fact: Evidence) {
-  return h('p', { class: 'small' }, fact.text, ' ', sourceLink(fact.section, fact.source));
+  return h('p', { class: 'small' }, fact.text, ' ', sourceLink(fact.section, fact.source), fact.checked ? ' · 확인일 ' + fact.checked : null);
+}
+
+export function companyRationale({company, capability, missing}: CompanyMatch, questionLabel = '현장 질문') {
+  return h('div', {class:'company-rationale'},
+    cited(company.product),
+    capability.evidence !== company.product ? cited(capability.evidence) : null,
+    missing.length ? h('ul', {class:'plain-list'}, missing.map((s) => h('li',null,s))) : null,
+    h('p', {class:'ask-line'},h('strong',null,questionLabel+' '),capability.question));
 }
 
 export function companyCards(title: string, matches: CompanyMatch[], exclude?: (key: string) => void, visits?: (id: string) => HTMLElement | null) {
@@ -15,21 +23,13 @@ export function companyCards(title: string, matches: CompanyMatch[], exclude?: (
     h(
       'ul',
       { class: 'cand-list' },
-      matches.map(({ company, capability, key, missing }) =>
-        h(
+      matches.map((match) => {
+        const {company,key} = match;
+        return h(
           'li',
           { class: 'exhibit company-card', 'data-registration': company.id },
           h('h3', { class: 'cand-name' }, company.name),
-          cited(company.product),
-          capability.evidence !== company.product ? cited(capability.evidence) : null,
-          missing.length
-            ? h(
-                'ul',
-                { class: 'plain-list' },
-                missing.map((s) => h('li', null, s)),
-              )
-            : null,
-          h('p', { class: 'ask-line' }, h('strong', null, '현장 질문 '), capability.question),
+          companyRationale(match),
           h(
             'details',
             null,
@@ -45,14 +45,14 @@ export function companyCards(title: string, matches: CompanyMatch[], exclude?: (
             company.meeting
               ? cited(company.meeting)
               : h('p', { class: 'small' }, '행사 전용 미팅 신청 경로는 미확인입니다.'),
-            h('p', { class: 'small muted' }, '자료 확인일 ', company.checked),
+            h('p', { class: 'small muted' }, '행사 자료 확인일 ', company.checked),
           ),
           visits?.(company.id),
           exclude
             ? h('button', { type: 'button', class: 'btn btn-text', onclick: () => exclude(key) }, '이 기업 제외')
             : null,
-        ),
-      ),
+        );
+      }),
     ),
   );
 }
