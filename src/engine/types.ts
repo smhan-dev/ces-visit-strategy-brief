@@ -106,6 +106,7 @@ export interface Activity {
 }
 
 export interface Dataset {
+  movement?: import('./movement.js').ResolveMovement;
   label: string;
   verifiedAt: string;
   companies: Company[];
@@ -296,6 +297,7 @@ export type StopTimeKind = 'official' | 'proposed';
 export type Transition = 'start' | 'same-zone' | 'cross-zone';
 
 export interface Stop {
+  movement?: import('./movement.js').Movement;
   /** 1부터 시작하는 동선 번호. 시간표·지도·메모가 같은 번호를 쓴다. */
   number: number;
   activityId: string;

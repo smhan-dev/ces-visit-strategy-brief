@@ -1,3 +1,4 @@
+import {movementSummary} from './movement.js';
 import { BRAND } from '../config.js';
 import { COUNTERPART_LABELS, DATE_LABELS, INDUSTRY_LABELS, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS } from '../data/labels.js';
 import type { Brief, Dataset, Recommendation, RouteOption } from './types.js';
@@ -24,13 +25,17 @@ export function buildMemo(brief: Brief, rec: Recommendation, option: RouteOption
   lines.push('이 메모는 사전 준비용입니다. 미팅 요청이 접수되거나 확정된 것이 아닙니다.');
   lines.push('');
 
-  if (option.stops.length > 1) lines.push('방문 순서는 계획안입니다. 장소 사이의 실제 이동시간과 도착 여부는 미확인입니다.');
+  if (option.stops.some((s) => s.movement?.status === 'unknown')) lines.push('방문 순서는 계획안입니다. 장소 사이의 실제 이동시간과 도착 여부는 미확인입니다.');
   for (const s of option.stops) {
     const a = ds.activities.find((x) => x.id === s.activityId)!;
     const names = companyNames(a, ds);
     const timeKind = s.timeKind === 'official' ? '공식' : '방문 제안(공식 운영시간 아님)';
     lines.push(`${s.number}) 대상: ${names.length ? names.join('·') + ' — ' : ''}${activityLabel(a, ds)}`);
     lines.push(`   시각·장소: ${timeKind} ${rangeText(s.start, s.end)} · ${venueText(a)}`);
+    if (s.movement) {
+      lines.push('   이동: ' + movementSummary(s.movement));
+      for (const step of s.movement.steps) lines.push('   ' + step.text + ' ' + step.sources.map((r) => r.url).join(' '));
+    }
     lines.push(`   목적: ${OUTCOME_LABELS[brief.outcome]} — ${s.reasons.join(' ')}`);
     lines.push(`   질문: ${s.question}`);
     const next =

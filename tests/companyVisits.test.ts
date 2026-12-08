@@ -2,6 +2,7 @@ import {describe,it} from 'node:test';
 import assert from 'node:assert/strict';
 import {EXAMPLE_HANBIT} from '../src/data/examples.js';
 import type {Brief} from '../src/engine/types.js';
+import {routeBooths} from '../src/events/ces2027/movement.js';
 import {visitChoices,shuttleLeg} from '../src/events/ces2027/visits.js';
 import {planCesVisit} from '../src/events/ces2027/plan.js';
 import {CES_DATASET} from '../src/events/ces2027/program.js';
@@ -16,7 +17,7 @@ describe('추천 기업에서 방문 선택', () => {
   it('50개 기업별 배정을 유지하고 공동관은 한 곳으로 계산합니다', () => {
     assert.equal(visitFacts.length,50);
     assert.equal(visitFacts.reduce((total, r) => total + r.places.length, 0),64);
-    assert.equal(CES_DATASET.activities.filter((a)=>a.type==='booth').length,34);
+    assert.equal(CES_DATASET.activities.filter((a)=>a.type==='booth' && !routeBooths.includes(a)).length,34);
     const a = visitChoices(manti)[0]!;
     assert.match(a.label,/네덜란드 공동관 62100/);
     const paired = visitFacts.filter((r)=>r.places.some((p)=>p.number==='62100')).flatMap((r)=>visitChoices(r.id).filter((v)=>v.activityId));

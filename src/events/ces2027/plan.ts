@@ -1,6 +1,7 @@
 import { SAMPLE_EXHIBITORS } from '../../data/sample.js';
 import {quoteCesActivities} from './passPricing.js';
 import { requestedPasses } from './requestedPasses.js';
+import {routeBooths} from './movement.js';
 import { selectedVisits } from './visits.js';
 import { CES_DATASET } from './program.js';
 import { PRICING } from '../../data/pricing.js';
@@ -18,6 +19,7 @@ export function planCesVisit(brief: Brief) {
     a.facts.program?.registrations.some((r) => recommended.has(r.id))).map((a) => a.id));
   const visits = selectedVisits(brief, new Set([...recommended, ...companyMatches.conditional.map((m) => m.company.id)]));
   const additionalBooths = new Set(visits.flatMap((v) => v.activityId ? [v.activityId] : []));
+  for (const booth of routeBooths) if (brief.targets.some((t) => t.kind === 'booth' && t.refId === booth.id)) additionalBooths.add(booth.id);
   const optional = new Set(brief.optionalCompanyVisits);
   const targets = [...brief.targets, ...visits.flatMap((v) => v.activityId
     ? [{kind:'booth' as const, refId:v.activityId, priority:optional.has(v.id) ? 'nice' as const : 'must' as const}] : [])];

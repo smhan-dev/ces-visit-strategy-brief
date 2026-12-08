@@ -1,3 +1,4 @@
+import {routeBooths} from '../events/ces2027/movement.js';
 import { DATA_VERIFIED_AT, EVENT, PLAN_CONFIG } from '../config.js';
 import { COUNTERPART_LABELS, DATE_LABELS, DATE_SHORT, INDUSTRY_LABELS, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, TOPIC_LABELS } from '../data/labels.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
@@ -465,6 +466,14 @@ export const briefView: View = (ctx) => {
       return { btn, region };
     };
 
+    const booths = panel('survey-booths', '추가 전시 부스 선택', [
+      h('h3', {tabindex:'-1'}, '전시 부스'),
+      ...routeBooths.map((a) => h('div',{class:'pick-row','data-id':a.id},
+        h('div',{class:'pick-main'},h('strong',null,a.facts.title),
+          h('p',{class:'small'},venueText(a),' · ',sourceLink('공식 도면',a.facts.sources[1]!.url))),
+        priorityControl('booth',a.id,a.facts.title))),
+    ]);
+
     const dateLabel = draft.date ? DATE_LABELS[draft.date] : '선택한 방문일';
     const todayRows = groups.onDate.map(sessionRow);
     const otherRows = groups.otherDate.map(sessionRow);
@@ -591,6 +600,10 @@ export const briefView: View = (ctx) => {
           ),
         );
       }
+      for (const a of routeBooths) {
+        const priority = getPriority('booth',a.id);
+        if (priority) items.push(h('li',null, h('span',{class:'chosen-prio'},priority === 'must' ? TERMS.must : TERMS.nice),a.facts.title));
+      }
       for (const m of mtgs) {
         const name = ds.companies.find((c) => c.id === m.refId)?.name ?? m.refId;
         items.push(h('li', null, h('span', { class: 'chosen-prio' }, m.priority === 'must' ? TERMS.must : TERMS.nice), h('span', null, `${name} 담당팀 미팅 희망 · 일정 아님`)));
@@ -599,7 +612,7 @@ export const briefView: View = (ctx) => {
         items.push(h('li', null, h('span', { class: 'chosen-prio' }, u.priority === 'must' ? TERMS.must : TERMS.nice), h('span', null, `${u.name} · 자료 범위 밖, 확인 필요`)));
       }
       chosen.replaceChildren(
-        h('h3', { class: 'col-label' }, '선택한 발표·미팅'),
+        h('h3', { class: 'col-label' }, '선택한 활동'),
         items.length ? h('ul', { class: 'chosen-list' }, items) : h('p', { class: 'small' }, '선택 사항입니다.'),
       );
       submitBtn.textContent = '부스 후보 보기';
@@ -614,7 +627,8 @@ export const briefView: View = (ctx) => {
 
     return [
       chosen,
-      h('div', { class: 'panel-toggles' }, sessions.btn, meetings.btn),
+      h('div', { class: 'panel-toggles' }, sessions.btn, booths.btn, meetings.btn),
+      booths.region,
       sessions.region,
       meetings.region,
       submitBtn,

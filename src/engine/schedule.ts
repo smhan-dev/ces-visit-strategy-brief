@@ -1,5 +1,6 @@
 import type { PlanConfig } from '../config.js';
 import type { Activity, Brief, LunchSlot, ZoneId } from './types.js';
+import {assessMovement, type ResolveMovement} from './movement.js';
 import { boothWindow } from './eligibility.js';
 import { toMin } from './time.js';
 
@@ -25,12 +26,18 @@ export function bufferBetween(a: ZoneId, b: ZoneId, cfg: PlanConfig): number {
 }
 
 /** 두 활동을 한 사람이 계획용 여유를 지키며 모두 소화할 수 있는가 */
-export function compatible(x: Placed, y: Placed, cfg: PlanConfig): boolean {
-  if (x.start <= y.start) return x.end + bufferBetween(x.zone, y.zone, cfg) <= y.start;
-  return y.end + bufferBetween(y.zone, x.zone, cfg) <= x.start;
+export function transfer(previous: Placed, activity: Activity, start: number, cfg: PlanConfig, day: string, resolve?: ResolveMovement) {
+  const fallback = bufferBetween(previous.zone, activity.facts.venue.zone!, cfg);
+  return assessMovement(start - previous.end, fallback, resolve?.(previous.activity, activity, day, previous.end, start));
 }
 
-function lunchSlot(placed: Placed[], brief: Brief, cfg: PlanConfig): LunchSlot | null {
+export function compatible(x: Placed, y: Placed, cfg: PlanConfig, day = '', resolve?: ResolveMovement): boolean {
+  const [before, after] = x.start <= y.start ? [x,y] : [y,x];
+  const m = transfer(before, after.activity, after.start, cfg, day, resolve);
+  return m.status === 'unknown' || m.status === 'fits';
+}
+
+function lunchSlot(placed: Placed[], brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement): LunchSlot | null {
   const availS = toMin(brief.availStart);
   const availE = toMin(brief.availEnd);
   const lwS = toMin(cfg.lunchWindow.start);
@@ -39,7 +46,7 @@ function lunchSlot(placed: Placed[], brief: Brief, cfg: PlanConfig): LunchSlot |
     const prev = placed[i - 1];
     const next = placed[i];
     // 이동 여유를 먼저 쓰고 다음 장소 근처에서 쉰다고 가정한다.
-    const gapStart = prev ? prev.end + (next ? bufferBetween(prev.zone, next.zone, cfg) : 0) : availS;
+    const gapStart = prev ? prev.end + (next ? transfer(prev,next.activity,next.start,cfg,brief.date,resolve).required : 0) : availS;
     const gapEnd = next ? next.start : availE;
     const s = Math.max(gapStart, lwS);
     const e = s + cfg.lunchMin;
@@ -70,7 +77,7 @@ function countMoves(placed: Placed[]): { moves: number; same: number } {
  * 같은 활동 집합에 대해서는 (점심 여유 확보 → 장소 이동 최소 → 이른 시각) 순으로 가장 좋은 배치 하나만 돌려준다.
  * 배치할 수 없으면 null.
  */
-export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig): ScheduleResult | null {
+export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement): ScheduleResult | null {
   const fixed: Placed[] = [];
   const flex: Activity[] = [];
   for (const a of acts) {
@@ -82,7 +89,7 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig): Sc
   }
   for (let i = 0; i < fixed.length; i++) {
     for (let j = i + 1; j < fixed.length; j++) {
-      if (!compatible(fixed[i]!, fixed[j]!, cfg)) return null;
+      if (fixed[i]!.start < fixed[j]!.end && fixed[j]!.start < fixed[i]!.end) return null;
     }
   }
   flex.sort((a, b) => a.id.localeCompare(b.id));
@@ -92,15 +99,17 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig): Sc
   const step = cfg.slotStepMin;
   const dur = cfg.boothVisitMin;
   fixed.sort((a, b) => a.start - b.start);
-  let best: { result: ScheduleResult; key: [number, number, number] } | null = null;
+  let best: { result: ScheduleResult; key: number[] } | null = null;
   const current: Placed[] = [];
 
   const evaluate = () => {
     const placed = [...current].sort((a, b) => a.start - b.start || a.activity.id.localeCompare(b.activity.id));
-    const lunch = needLunch ? lunchSlot(placed, brief, cfg) : null;
+    const lunch = needLunch ? lunchSlot(placed, brief, cfg, resolve) : null;
     const { moves, same } = countMoves(placed);
     const sumStarts = placed.reduce((s, p) => s + (p.fixed ? 0 : p.start), 0);
-    const key: [number, number, number] = [needLunch && !lunch ? 1 : 0, moves, sumStarts];
+    const transitions = placed.slice(1).map((p,i) => transfer(placed[i]!,p.activity,p.start,cfg,brief.date,resolve));
+    const key = [needLunch && !lunch ? 1 : 0, moves, transitions.filter((m) => m.status === 'unknown').length,
+      transitions.filter((m) => !m.steps.length).length, sumStarts];
     if (!best || compareKey(key, best.key) < 0) {
       best = { result: { placed, lunch, lunchRequired: needLunch, moves, sameZoneMoves: same }, key };
     }
@@ -113,14 +122,23 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig): Sc
     const previous = current.at(-1);
     const insert = (a: Activity, fixedStop: Placed | undefined, rest: Activity[]) => {
       const zone = a.facts.venue.zone!;
-      const arrival = previous ? previous.end + bufferBetween(previous.zone, zone, cfg) : toMin(brief.availStart);
+      const arrival = previous ? previous.end + transfer(previous,a,fixedStop?.start ?? previous.end,cfg,brief.date,resolve).required : toMin(brief.availStart);
       const window = windows.get(a.id);
       const earliest = Math.max(arrival, window?.start ?? 0);
       const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
       const lunchEnd = lunchStart + cfg.lunchMin;
       const tryAt = (after: number, lunch: boolean) => {
-        const start = fixedStop?.start ?? Math.ceil(after / step) * step;
+        let start = fixedStop?.start ?? Math.ceil(after / step) * step;
         if (start < after || (!fixedStop && start + dur > window!.end)) return;
+        if (previous && resolve) {
+          let move = transfer(previous,a,start,cfg,brief.date,resolve);
+          while (move.gap < move.required) {
+            if (fixedStop) return;
+            start = Math.ceil((previous.end + move.required) / step) * step;
+            if (start + dur > window!.end) return;
+            move = transfer(previous,a,start,cfg,brief.date,resolve);
+          }
+        }
         const stop = fixedStop ?? {activity:a, start, end:start + dur, zone, fixed:false};
         current.push(stop);
         place(fixedIndex + Number(!!fixedStop), rest, lunch);

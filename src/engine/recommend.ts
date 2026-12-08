@@ -23,7 +23,8 @@ import type {
 } from './types.js';
 import { evaluateEligibility, type Eligibility } from './eligibility.js';
 import { questionFor, relevance, type Relevance } from './scoring.js';
-import { bufferBetween, compatible, scheduleSet, type Placed, type ScheduleResult } from './schedule.js';
+import {movementSummary} from './movement.js';
+import { transfer, compatible, scheduleSet, type Placed, type ScheduleResult } from './schedule.js';
 import { buildCost } from './pricing.js';
 import { budgetPolicy, comparePurchases, definitelyCheaper } from './admission.js';
 import { quoteCesActivities } from '../events/ces2027/passPricing.js';
@@ -134,7 +135,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
   const schedCache = new Map<string, ScheduleResult | null>();
   const schedOf = (acts: Activity[]) => {
     const key = acts.map((a) => a.id).sort().join('|');
-    if (!schedCache.has(key)) schedCache.set(key, scheduleSet(acts, brief, cfg));
+    if (!schedCache.has(key)) schedCache.set(key, scheduleSet(acts, brief, cfg, ds.movement));
     return schedCache.get(key)!;
   };
   const okWithLunch = (acts: Activity[], s: ScheduleResult | null): s is ScheduleResult =>
@@ -202,12 +203,12 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
     if (t.kind === 'fixed' && a.facts.venue.zone) {
       const me: Placed = { activity: a, start: toMin(t.start), end: toMin(t.end), zone: a.facts.venue.zone, fixed: true };
       for (const p of c.sched.placed) {
-        if (compatible(p, me, cfg)) continue;
+        if (compatible(p, me, cfg, brief.date, ds.movement)) continue;
         const overlap = p.start < me.end && me.start < p.end;
         const pl = `‘${label(p.activity)}’ ${rangeText(p.start, p.end)}`;
         return overlap
           ? `${pl} 일정과 시간이 겹칩니다.`
-          : `${pl} 일정과의 사이에 계획용 이동 여유(${bufferBetween(p.zone, me.zone, cfg)}분)가 부족합니다.`;
+          : `${pl} 일정과 함께 배치하기 어렵습니다. ${movementSummary(p.start <= me.start ? transfer(p,a,me.start,cfg,brief.date,ds.movement) : transfer(me,p.activity,p.start,cfg,brief.date,ds.movement))}`;
       }
       return '부스 방문 시간과 함께 배치할 수 없습니다.';
     }
@@ -229,6 +230,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       if (wishes.length > 0) {
         meetingNote = `${meetingNote ? meetingNote + ' ' : ''}담당팀 미팅 희망: 해당 기업에 직접 문의할 수 있습니다(미확정).`;
       }
+      const movement = prev ? transfer(prev,a,p.start,cfg,brief.date,ds.movement) : undefined;
       return {
         number: i + 1,
         activityId: a.id,
@@ -236,7 +238,8 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
         end: p.end,
         timeKind: p.fixed ? 'official' : 'proposed',
         transition: !prev ? 'start' : prev.zone === p.zone ? 'same-zone' : 'cross-zone',
-        bufferBeforeMin: prev ? bufferBetween(prev.zone, p.zone, cfg) : 0,
+        movement,
+        bufferBeforeMin: movement?.required ?? 0,
         isMust: isMust(a.id),
         isNice: isNice(a.id),
         reasons: e.rel.reasons,
@@ -312,7 +315,7 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
       const s2 = schedOf(acts2);
       if (hard && s2 && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed') continue;
       if (okWithLunch(acts2, s2)) {
-        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'addable', note: `계획용 여유를 적용한 후보입니다. 현장 이동시간은 미확인입니다 · ${relation}.` });
+        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'addable', note: `일정에 추가할 여유가 있습니다 · ${relation}. 도착 여부는 구간별 이동 근거를 확인해야 합니다.` });
       } else {
         extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: s2 ? `넣으면 점심·휴식 여유가 사라집니다.` : blockingReason(c, e.a) });
       }
@@ -335,22 +338,15 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
         ? `필수 목표 ${mustTotal}개를 모두 담았습니다. ${visit}`
         : `지정한 필수 목표 없이 관심 주제로 구성했습니다. ${visit}`;
 
-    const routeText = stops.map((s, i) => {
+    const routeText = stops.map((s) => {
       const a = byId.get(s.activityId)!.a;
-      const prevZone = i > 0 ? (byId.get(stops[i - 1]!.activityId)!.a.facts.venue.zone as ZoneId) : null;
-      const zone = a.facts.venue.zone as ZoneId;
-      const move =
-        s.transition === 'start'
-          ? '출발'
-          : s.transition === 'same-zone'
-            ? `같은 홀 안 이동(계획용 여유 ${s.bufferBeforeMin}분)`
-            : `건물 이동 ${(ZONE_SHORT[prevZone!] ?? prevZone)} → ${(ZONE_SHORT[zone] ?? zone)}(계획용 여유 ${s.bufferBeforeMin}분)`;
+      const move = s.movement ? movementSummary(s.movement) : '출발';
       const kind = s.timeKind === 'official' ? '공식' : '방문 제안';
       return `${s.number}. ${move} · ${kind} ${rangeText(s.start, s.end)} · ${label(a)} · ${venueText(a)}`;
     });
 
     const unverified: string[] = [];
-    if (stops.length > 1) unverified.push('방문 순서는 계획안입니다. 장소 사이의 실제 이동시간과 다음 회차 도착 여부는 미확인입니다.');
+    if (stops.some((s) => s.movement?.status === 'unknown')) unverified.push('방문 순서는 계획안입니다. 장소 사이의 실제 이동시간과 다음 회차 도착 여부는 미확인입니다.');
     for (const o of pass.options) for (const u of o.spend.unknown) {
       const t = `${u.label}: ${u.reason}`;
       if (!unverified.includes(t)) unverified.push(t);
@@ -436,10 +432,15 @@ export function recommend(brief: Brief, opts: RecommendOptions = {}): Recommenda
         const ty = y.facts.timing;
         const when = (a: Activity, t: Activity['facts']['timing']) =>
           t.kind === 'fixed' ? `‘${label(a)}’(${rangeText(toMin(t.start), toMin(t.end))})` : `‘${label(a)}’`;
-        const overlap =
-          tx.kind === 'fixed' && ty.kind === 'fixed' && toMin(tx.start) < toMin(ty.end) && toMin(ty.start) < toMin(tx.end);
+        let reason = '부스 방문 시간과 앞뒤 이동 여유를 함께 확보하기 어렵습니다.';
+        if (tx.kind === 'fixed' && ty.kind === 'fixed') {
+          const [before, after, earlier, later] = tx.start <= ty.start ? [x,y,tx,ty] as const : [y,x,ty,tx] as const;
+          const move = transfer({activity:before, zone:before.facts.venue.zone!, start:toMin(earlier.start), end:toMin(earlier.end), fixed:true},
+            after,toMin(later.start),cfg,brief.date,ds.movement);
+          reason = movementSummary(move);
+        }
         conflicts.push({
-          text: `두 일정은 한 사람이 모두 참석하기 어렵습니다. ${when(x, tx)} / ${when(y, ty)}. ${overlap ? '시간이 겹칩니다.' : '계획용 이동 여유를 둘 수 없습니다.'}`,
+          text: `두 일정은 한 사람이 모두 참석하기 어렵습니다. ${when(x, tx)} / ${when(y, ty)}. ${reason}`,
           relax: '둘 중 하나를 ‘선택’으로 낮추거나, 같은 회사의 다른 담당자 방문 조건을 따로 작성할 수 있습니다.',
         });
       }

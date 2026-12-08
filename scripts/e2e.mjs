@@ -163,6 +163,8 @@ async function fillBrief(page, v) {
       await openPanel(page, '발표 목록에서 추가');
       if (v.fromProgram) check('새로고침 후 담은 회차 유지', await page.locator(`input[name="p-${kind}-${id}"][value="nice"]`).isChecked());
       if (!(await page.locator(`input[name="p-${kind}-${id}"]`).first().isVisible())) await openPanel(page, /다른 날 발표도 보기/);
+    } else if (kind === 'booth') {
+      await openPanel(page, '추가 전시 부스 선택');
     } else await openPanel(page, '담당팀 미팅 희망 추가');
     await page.locator(`input[name="p-${kind}-${id}"][value="${pr}"]`).check({ force: true });
   }
@@ -1379,6 +1381,31 @@ async function purchaseFlow(width, height, tag) {
   await ctx.close();
 }
 
+async function movementFlow(width,height,tag) {
+  const {page,ctx,log}=await newPage(width,height,{today:'2026-12-08T20:00:00Z'});
+  const booth='ces27-booth-0013000001NBPgYAAX-B-1-20154';
+  const session='CES27-8e2bc83576d41861';
+  const input={product:'other',productName:'현장 방문',counterpart:'product-provider',nextStep:'demo',date:'2027-01-07',
+    start:'13:45',end:'15:40',heldPass:'standard',budget:1000,targets:[['booth',booth,'must'],['session',session,'nice']]};
+  await fillBrief(page,input);
+  await page.locator('.route-cta a').click();
+  const timeline=page.locator('.timeline');
+  const details=await timeline.innerText();
+  check(tag+' Insta360에서 15시 발표까지 50분 간격·도착 미확인',details.includes('20154') && details.includes('일정 사이 50분') && details.includes('도착 시각 미확인') && details.includes('Marcello 4404'));
+  check(tag+' 실제 도보·승차·하차 구간 및 근거',details.includes('Central 2 Entrance') && details.includes('Sands') && details.includes('배차 10분') && await timeline.locator('.transport-leg a').count()>=3);
+  const memo=await copyMemo(page);
+  check(tag+' 복사 메모에 같은 경로와 근거',memo.includes('배차 10분') && memo.includes('도착 시각 미확인') && memo.includes('Central Plaza'));
+  await noOverflow(page, tag+' 이동 근거');
+  await fillBrief(page,{...input,start:'14:15'});
+  await page.locator('.route-cta a').click();
+  const short=await timeline.innerText();
+  check(tag+' 계획 여유 부족 시 필수 부스만 배치',short.includes('20154') && !short.includes('The Invisible Health System'));
+  check(tag+' 남은 활동의 입장비와 최초 요청 비교', (await page.locator('.cost-table').innerText()).includes('$0') &&
+    (await page.locator('.requested-summary').textContent()).includes('Health 트랙 추가금'));
+  check(tag+' 이동 판정 콘솔',!log.errors.length,log.errors.join(' | '));
+  await ctx.close();
+}
+
 // 개발 중 일부만 돌릴 때: E2E_ONLY=mainFlow,layoutWidths
 const only = process.env.E2E_ONLY ? new Set(process.env.E2E_ONLY.split(',')) : null;
 const run = (name, fn) => (!only || only.has(name) ? fn() : undefined);
@@ -1389,6 +1416,7 @@ try {
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],
   ]) {
+    await run('movementFlow', () => movementFlow(w,hgt,tag));
     await run('purchaseFlow', () => purchaseFlow(w,hgt,tag));
     await run('companyVisitFlow', () => companyVisitFlow(w, hgt, tag));
     await run('programFlow', () => programFlow(w, hgt, tag));

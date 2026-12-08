@@ -1,3 +1,4 @@
+import {cesMovement,routeBooths} from './movement.js';
 import { exhibitHours } from './visitFacts.js';
 import { companyBooths } from './visits.js';
 import { SAMPLE_DATASET } from '../../data/sample.js';
@@ -99,5 +100,5 @@ const legacyBooths: Activity[] = SAMPLE_DATASET.activities.filter((a) => a.type 
 export const CES_DATASET: Dataset = {
   label: 'CES 2027 방문 일정', verifiedAt: programChecked,
   companies: SAMPLE_DATASET.companies, tracks: [...tracks].map(([id, name]) => ({ id, name })),
-  activities: [...sessions, ...legacyBooths, ...companyBooths],
+  activities: [...sessions, ...legacyBooths, ...companyBooths, ...routeBooths], movement:cesMovement,
 };

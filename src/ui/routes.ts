@@ -1,5 +1,5 @@
 import {purchasePanel} from './requestedPasses.js';
-import {shuttleLeg} from '../events/ces2027/visits.js';
+import {movementSummary} from '../engine/movement.js';
 import { companyCards } from './companyCards.js';
 import { scheduledBoothIds } from '../events/ces2027/companyCatalog.js';
 import { DATA_VERIFIED_AT, EVENT } from '../config.js';
@@ -529,21 +529,17 @@ export const routesView: View = (ctx) => {
       if (o.lunch && o.lunch.start >= (o.stops[i - 1]?.end ?? 0) && o.lunch.end <= st.start) items.push(pause());
       const a = act(st.activityId);
       const company = ds.companies.filter((c) => a.facts.companyIds.includes(c.id));
-      const prev = o.stops[i - 1];
-      const leg = prev && shuttleLeg(act(prev.activityId), a, brief.date, prev.end, st.start);
-      const transition =
-        st.transition === 'start'
-          ? null
-          : st.transition === 'same-zone'
-            ? `같은 홀 안 이동 · 여유 ${st.bufferBeforeMin}분`
-            : `건물 이동 ${venueText(act(prev!.activityId)).split(' ')[0]} → ${venueText(a).split(' ')[0]} · 여유 ${st.bufferBeforeMin}분`;
+      const movement = st.movement;
       const role = st.isMust ? TERMS.must : st.isNice ? TERMS.nice : '추천';
       items.push(
         h(
           'li',
           { class: `stop${selectedStop === st.number ? ' is-selected' : ''}`, 'data-stop': st.number, id: `stop-${st.number}` },
-          transition ? h('p', { class: `transition ${st.transition}` }, transition, prev ? ' · 도착 시각 미확인' : null) : null,
-          leg ? h('p', {class:'small transport-leg'}, leg.text, ' ', sourceLink('공식 셔틀 운행표',leg.url)) : null,
+          movement ? h('p', {class:`transition ${st.transition}`, 'data-arrival':movement.status},
+            movementSummary(movement),
+            movement.minutes === null && !movement.steps.length ? ' · 출입구와 연결 통로의 소요시간을 확인해야 합니다.' : null) : null,
+          movement?.steps.length ? h('ol',{class:'small transport-leg'},movement.steps.map((step) =>
+            h('li',null,step.text,' ',step.sources.map((source) => [sourceLink(source.label,source.url),' '])))) : null,
           h(
             'button',
             { type: 'button', class: 'stop-num', 'aria-pressed': String(selectedStop === st.number), 'aria-label': `${st.number}번 방문지를 지도에서 표시`, onclick: () => selectStop(st.number, 'list') },
@@ -654,6 +650,8 @@ export const routesView: View = (ctx) => {
           null,
           h('p', { class: 'exhibit-label' }, '선택한 일정'),
           h('h2', { id: 'detail-h', tabindex: '-1' }, `${o.title} · 상세 일정 및 비용`),
+          o.stops.some((s) => s.movement?.status === 'unknown') ? h('p',{class:'small arrival-note'},
+            `도착 여부를 확인해야 할 구간이 ${o.stops.filter((s) => s.movement?.status === 'unknown').length}곳 있습니다. 시간표에서 구간별 근거를 확인할 수 있습니다.`) : null,
           h(
             'nav',
             { class: 'jumps no-print', 'aria-label': '이 안에서 바로 가기' },
