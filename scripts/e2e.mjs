@@ -98,6 +98,26 @@ async function smallTargets(page, label) {
   check(`${label}: 터치 영역 44px 이상`, bad.length === 0, bad.length ? JSON.stringify(bad.slice(0, 5)) : '');
 }
 
+/** 부스 선택 화면은 첫 진입에 전체 계산(planCesVisit)을 한 번만 하고, 선택을 바꿀 때 한 번 다시 계산합니다(Codex X10: 이전에는 첫 진입 3회). */
+async function boothPlanCalls(w, hgt, tag) {
+  const { ctx, page, log } = await newPage(w, hgt, { storage: { 'cesbrief.v1.active': JSON.stringify('example') } });
+  await ctx.route('**/assets/js/events/ces2027/plan.js', async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace('export function planCesVisit(brief) {',
+      'export function planCesVisit(brief) { globalThis.__planCalls = (globalThis.__planCalls || 0) + 1;');
+    await route.fulfill({ response: res, body });
+  });
+  await page.goto(base + '/booths');
+  await page.waitForSelector('main h1');
+  const first = await page.evaluate(() => globalThis.__planCalls ?? 0);
+  check(`${tag} 부스 화면 첫 진입의 전체 계산 1회`, first === 1, `호출 ${first}회`);
+  await page.locator('main button[aria-pressed="false"]').first().click();
+  const after = await page.evaluate(() => globalThis.__planCalls ?? 0);
+  check(`${tag} 부스 선택 변경 후 다시 계산 1회`, after - first === 1, `호출 ${after - first}회`);
+  check(`${tag} 부스 화면 계산 횟수 확인 중 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
+  await ctx.close();
+}
+
 const radio = (page, field, value) => page.locator(`input[name="r-${field}"][value="${value}"]`).check({ force: true });
 const nextStep = (page) => page.getByRole('button', { name: /^다음 단계/ }).click();
 const submitBrief = (page) => page.getByRole('button', { name: /부스 후보 보기$/ }).click();
@@ -1495,6 +1515,7 @@ try {
   await run('layoutWidths', async () => layoutWidths(await seedW218()));
   await run('operatorData', () => operatorData(1280, 900, 'd1280'));
   await run('oldStorage', () => oldStorage(390, 844, 'm390'));
+  await run('boothPlanCalls', () => boothPlanCalls(1280, 900, 'd1280'));
 } finally {
   await browser.close();
   server.close();

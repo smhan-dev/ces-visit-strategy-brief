@@ -196,11 +196,15 @@ export const boothsView: View = (ctx) => {
     if (!b) return { picked: 0, excluded: 0, keptMust: 0, hasRoute: false, suggested: 0 };
     const p = planCesVisit(b);
     currentPlan = p;
+    return shapeOf(p);
+  };
+  // 첫 화면은 위에서 계산한 결과(plan)를 그대로 쓴다. 같은 입력으로 전체 계산을 반복하지 않고, 입력이 바뀔 때만 다시 계산한다.
+  function shapeOf(p: typeof plan) {
     const primary = p.rec.options[0];
     const keptMust = primary ? primary.stops.filter((s) => s.isMust && p.dataset.activities.find((a) => a.id === s.activityId)?.type !== 'booth').length : 0;
     return { picked: p.selection.picked.length, excluded: p.selection.excluded.length, keptMust, hasRoute: !!primary, suggested: p.companyMatches.priority.length };
-  };
-  let shape = routeShape();
+  }
+  let shape = shapeOf(plan);
   const summaryText = () => `선택한 부스 ${shape.picked}곳 · 제외 ${shape.excluded}곳 · 루트에 들어갈 필수 발표 ${shape.keptMust}개`;
   /** 버튼 문구는 실제로 루트에 들어갈 것을 말한다. 부스를 담지 않았으면 ‘발표만’이라고 밝힌다. */
   const ctaLabel = () =>
@@ -265,8 +269,8 @@ export const boothsView: View = (ctx) => {
   };
 
   const cards = new Map<string, HTMLElement>();
-  function refresh() {
-    shape = routeShape();
+  function refresh(recompute = true) {
+    if (recompute) shape = routeShape();
     purchaseHost.replaceChildren(purchasePanel(currentPlan.requestedPasses, currentPlan.selection.brief, changePriority, changeAccess));
     for (const btn of buttons) {
       const on = isSelected(btn.dataset.visitKind as VisitKind, btn.dataset.visitId!);
@@ -424,6 +428,6 @@ export const boothsView: View = (ctx) => {
       live,
     ),
   );
-  refresh();
+  refresh(false);
   return { title: `부스 선택 · ${productTitle()}`, node };
 };
