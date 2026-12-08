@@ -1,0 +1,244 @@
+
+### P1a nice→must
+{
+ "mustTotal": 1,
+ "stopMust": [
+  [
+   "session-vehicle-data-value",
+   false,
+   true
+  ],
+  [
+   "CES27-31f22b6abe1b5410",
+   true,
+   false
+  ]
+ ],
+ "judgment": "필수 목표 1개를 모두 담았습니다. 2곳 방문, 건물 이동 1회, 필요 패스는 보유한 Premium 패스(추가 입장비 $0)입니다.",
+ "reqGroups": [
+  [
+   "필수 방문",
+   [
+    "session-vehicle-data-value:must",
+    "CES27-31f22b6abe1b5410:must"
+   ]
+  ],
+  [
+   "필수와 선택 방문 전체",
+   [
+    "session-vehicle-data-value:nice",
+    "session-vehicle-data-value:must",
+    "CES27-31f22b6abe1b5410:must"
+   ]
+  ]
+ ]
+}
+
+### P1b must→nice
+{
+ "mustTotal": 2,
+ "stopMust": [
+  [
+   "session-vehicle-data-value",
+   true,
+   false
+  ],
+  [
+   "CES27-31f22b6abe1b5410",
+   true,
+   false
+  ]
+ ],
+ "judgment": "필수 목표 2개를 모두 담았습니다. 2곳 방문, 건물 이동 1회, 필요 패스는 보유한 Premium 패스(추가 입장비 $0)입니다.",
+ "reqGroups": [
+  [
+   "필수 방문",
+   [
+    "session-vehicle-data-value:must",
+    "CES27-31f22b6abe1b5410:must"
+   ]
+  ],
+  [
+   "필수와 선택 방문 전체",
+   [
+    "session-vehicle-data-value:must",
+    "session-vehicle-data-value:nice",
+    "CES27-31f22b6abe1b5410:must"
+   ]
+  ]
+ ]
+}
+
+### P1c nice→must + 동시간 필수
+{
+ "status": "ok",
+ "headline": "한빛모빌리티 사업개발 담당의 ‘Physical AI Moves Into the Real World’ 필수 목표에는 보유한 Premium 패스(추가 입장비 $0)로 West Hall 안에서 끝나는 루트를 권합니다.",
+ "o": [
+  [
+   [
+    "CES27-3f5258f49d1b02b4"
+   ],
+   [],
+   "필수 목표 1개를 모두 담았습니다. 1곳 방문, 건물 이동 0회, 필요 패스는 보유한 Premium 패스(추가 입장비 $0)입니다."
+  ]
+ ]
+}
+
+### P1c must→nice + 동시간 필수
+{
+ "status": "conflict",
+ "headline": "필수 목표를 모두 담는 루트가 없습니다.",
+ "o": [
+  [
+   [
+    "session-vehicle-data-value"
+   ],
+   [
+    "CES27-3f5258f49d1b02b4"
+   ],
+   "부분 충족 대안입니다(포기: ‘Physical AI Moves Into the Real World’). 1곳 방문, 건물 이동 0회, 필요 패스는 보유한 Premium 패스(추가 입장비 $0)입니다."
+  ],
+  [
+   [
+    "CES27-3f5258f49d1b02b4"
+   ],
+   [
+    "session-vehicle-data-value"
+   ],
+   "부분 충족 대안입니다(포기: ‘Turning Vehicle Data Into Value 발표(W219)’). 1곳 방문, 건물 이동 0회, 필요 패스는 보유한 Premium 패스(추가 입장비 $0)입니다."
+  ]
+ ]
+}
+
+### P2 meeting must→nice / nice→must
+[
+ [
+  "nice"
+ ],
+ [
+  "must"
+ ]
+]
+
+### P3 62100 기업 / 의뢰에서 추천된 기업
+{
+ "sharedIds": [
+  "0014V00003NBBl1QAH",
+  "001Pp00002UWP94IAH",
+  "001Pp00002UPYPFIA5",
+  "0014V00001gaXFvQAM",
+  "0014V000046PtFSQA0",
+  "001Pp00002SIj0kIAD",
+  "001Pp00002UPW9fIAH"
+ ],
+ "atPav": [
+  "0014V00001gaXFvQAM"
+ ]
+}
+
+### P3 공동관 62100에 추천 기업이 2곳 이상인 의뢰
+[
+ [
+  "product-provider/other/전력 설비 감시",
+  [
+   "001Pp00002UWP94IAH",
+   "0014V00003NBBl1QAH"
+  ]
+ ]
+]
+
+### P3 v1 필수, v2 선택
+{
+ "v1": [
+  "ExxFire",
+  "ces27-exhibit-M-1-62100"
+ ],
+ "v2": [
+  "LeydenJar",
+  "ces27-exhibit-M-1-62100"
+ ],
+ "targets": [
+  {
+   "kind": "booth",
+   "refId": "ces27-exhibit-M-1-62100",
+   "priority": "must"
+  }
+ ],
+ "stops": [
+  {
+   "id": "ces27-exhibit-M-1-62100",
+   "isMust": true,
+   "reasons": [
+    "부스 선택 단계에서 지정한 기업입니다."
+   ],
+   "meetingNote": "미팅은 확정되지 않았습니다.",
+   "question": "현장에서 확인할 수 있는 제품과 후속 상담 절차는 무엇입니까?"
+  }
+ ],
+ "stopActivityCompanyIds": [
+  []
+ ],
+ "mustTotal": 1,
+ "requested": [
+  [
+   "ExxFire · 네덜란드 공동관 62100",
+   "must"
+  ],
+  [
+   "LeydenJar · 네덜란드 공동관 62100",
+   "nice"
+  ]
+ ]
+}
+
+### P3 v1 선택, v2 필수
+{
+ "v1": [
+  "ExxFire",
+  "ces27-exhibit-M-1-62100"
+ ],
+ "v2": [
+  "LeydenJar",
+  "ces27-exhibit-M-1-62100"
+ ],
+ "targets": [
+  {
+   "kind": "booth",
+   "refId": "ces27-exhibit-M-1-62100",
+   "priority": "must"
+  }
+ ],
+ "stops": [
+  {
+   "id": "ces27-exhibit-M-1-62100",
+   "isMust": true,
+   "reasons": [
+    "부스 선택 단계에서 지정한 기업입니다."
+   ],
+   "meetingNote": "미팅은 확정되지 않았습니다.",
+   "question": "현장에서 확인할 수 있는 제품과 후속 상담 절차는 무엇입니까?"
+  }
+ ],
+ "stopActivityCompanyIds": [
+  []
+ ],
+ "mustTotal": 1,
+ "requested": [
+  [
+   "ExxFire · 네덜란드 공동관 62100",
+   "nice"
+  ],
+  [
+   "LeydenJar · 네덜란드 공동관 62100",
+   "must"
+  ]
+ ]
+}
+
+### P3 공동관 배치 불가 시 표시
+{
+ "status": "ok",
+ "headline": "한빛모빌리티 사업개발 담당의 ‘네덜란드 공동관 62100 방문’ 필수 목표에는 보유한 Standard 패스(추가 입장비 $0)로 Venetian Expo Hall G 안에서 끝나는 루트를 권합니다.",
+ "conflicts": [],
+ "exclusions": []
+}

@@ -1,0 +1,140 @@
+
+### R1 절대 상한 전환점(경로/견적/기대값)
+[
+ {
+  "case": "Standard 포함 발표, 보유 없음, 12/7 등록",
+  "expectFlip": 349,
+  "routeFlip": 349,
+  "requestedFlip": 349,
+  "agree": true
+ },
+ {
+  "case": "Standard 포함 발표, 보유 없음, 11/30 등록",
+  "expectFlip": 149,
+  "routeFlip": 149,
+  "requestedFlip": 149,
+  "agree": true
+ },
+ {
+  "case": "트랙 발표 1개, 보유 없음",
+  "expectFlip": 1750,
+  "routeFlip": 1750,
+  "requestedFlip": 1750,
+  "agree": true
+ },
+ {
+  "case": "트랙 3개, 보유 없음",
+  "expectFlip": 1750,
+  "routeFlip": 1750,
+  "requestedFlip": 1750,
+  "agree": true
+ },
+ {
+  "case": "교육 1개, 보유 없음(1/9)",
+  "expectFlip": 844,
+  "routeFlip": 844,
+  "requestedFlip": 844,
+  "agree": true
+ },
+ {
+  "case": "교육 1개, Premium 보유",
+  "expectFlip": 495,
+  "routeFlip": 495,
+  "requestedFlip": 495,
+  "agree": true
+ },
+ {
+  "case": "교육 1개 구매 완료, 보유 없음",
+  "expectFlip": 349,
+  "routeFlip": 349,
+  "requestedFlip": 349,
+  "agree": true
+ },
+ {
+  "case": "트랙 발표 1개, Standard 보유(트랙 미보유)",
+  "expectFlip": null,
+  "routeFlip": null,
+  "requestedFlip": null,
+  "agree": true
+ },
+ {
+  "case": "트랙 발표 1개, Standard+해당 트랙 보유",
+  "expectFlip": 0,
+  "routeFlip": 0,
+  "requestedFlip": 0,
+  "agree": true
+ },
+ {
+  "case": "트랙 3개, Standard+2트랙 보유",
+  "expectFlip": null,
+  "routeFlip": null,
+  "requestedFlip": null,
+  "agree": true
+ }
+]
+
+### R2 예산 없음/$0 희망/$0 절대
+{
+ "null": {
+  "status": "ok",
+  "budget": [
+   "no-budget"
+  ],
+  "req": "confirmed"
+ },
+ "0 희망": {
+  "status": "ok",
+  "budget": [
+   "over"
+  ],
+  "reasonBudget": "입장 예산 $0 기준 — Standard: 확인된 금액만으로 $349 초과.",
+  "req": "over-target"
+ },
+ "0 절대": {
+  "status": "empty",
+  "req": "over-limit"
+ }
+}
+
+### R3 트랙 수 전환
+{
+ "two": [
+  "standard-or-premium",
+  [
+   "standard-tracks:349+2",
+   "premium:1750+0"
+  ]
+ ],
+ "three": [
+  "premium-only",
+  [
+   "premium:1750+0"
+  ]
+ ],
+ "sameTrack3": [
+  "standard-or-premium",
+  [
+   "vehicle-tech"
+  ],
+  [
+   "standard-tracks:349+1",
+   "premium:1750+0"
+  ]
+ ]
+}
+
+### R4 대표단 확보 + 절대 상한
+[
+ "CES27-3f5258 $0: empty/unconfirmed/unconfirmed best=-",
+ "session-vehi $0: empty/over-limit/over-limit best=-",
+ "CES27-3f5258 $348.99: empty/unconfirmed/unconfirmed best=-",
+ "session-vehi $348.99: empty/unconfirmed/unconfirmed best=-",
+ "CES27-3f5258 $349: ok/-/confirmed best=standard:0,public-standard:349",
+ "session-vehi $349: empty/unconfirmed/unconfirmed best=-",
+ "CES27-3f5258 $1312.5: ok/-/confirmed best=standard:0,public-standard:349",
+ "session-vehi $1312.5: empty/unconfirmed/unconfirmed best=-",
+ "CES27-3f5258 $1749.99: ok/-/confirmed best=standard:0,public-standard:349",
+ "session-vehi $1749.99: empty/unconfirmed/unconfirmed best=-",
+ "CES27-3f5258 $1750: ok/-/confirmed best=standard:0,public-standard:349",
+ "session-vehi $1750: ok/-/confirmed best=standard-tracks:0,premium:1312.5,public-standard-tracks:349,public-premium:1750"
+]

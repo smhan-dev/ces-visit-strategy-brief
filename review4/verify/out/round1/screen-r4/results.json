@@ -1,0 +1,324 @@
+[
+ {
+  "tag": "d1280",
+  "name": "selected-budget",
+  "sel": "h1.verdict",
+  "text": "선택한 활동을 절대 예산 안에서 넣을 수 없습니다.",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "selected-budget",
+  "sel": ".verdict-reason",
+  "text": "최소 $349 필요해, 절대 예산을 $0.01 초과합니다.",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "selected-budget",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "selected-budget",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "training-budget",
+  "sel": "h1.verdict",
+  "text": "필수 방문과 절대 예산을 동시에 충족할 수 없습니다.",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "training-budget",
+  "sel": ".verdict-reason",
+  "text": "최소 $495로, 절대 예산을 $0.01 초과합니다.",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "training-budget",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "training-budget",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "pavilion",
+  "sel": ".timeline",
+  "text": "선택한 기업 · ExxFire(필수), LeydenJar(선택)",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "pavilion",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "pavilion",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "owned-track",
+  "sel": "#extra-h + ul",
+  "text": "Turning Vehicle Data Into Value",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "owned-track",
+  "sel": "!#extra-h + ul",
+  "text": "Vehicle Tech and Advanced Mobility 트랙 또는 Premium이 필요합니다",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "owned-track",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "owned-track",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "six-musts",
+  "sel": "body",
+  "text": "필수 목표 6개는 하루 방문 상한 5곳을 넘어 한 날에 모두 넣을 수 없습니다.",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "six-musts",
+  "sel": "body",
+  "text": "하루 5곳 상한 때문에 뺐습니다.",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "six-musts",
+  "sel": "!body",
+  "text": "건물 이동을 줄이려고 뺐습니다.",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "six-musts",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "six-musts",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "training-extra",
+  "sel": "#extra-h + ul",
+  "text": "패스와 별도로 교육 티켓($495)을 구매해야 합니다. 넣으면 확인된 입장비가 입장 예산($100)을 넘습니다. 넣으면 이 안의 다른 방문 시각이 바뀝니다.",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "training-extra",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "d1280",
+  "name": "training-extra",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "selected-budget",
+  "sel": "h1.verdict",
+  "text": "선택한 활동을 절대 예산 안에서 넣을 수 없습니다.",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "selected-budget",
+  "sel": ".verdict-reason",
+  "text": "최소 $349 필요해, 절대 예산을 $0.01 초과합니다.",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "selected-budget",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "selected-budget",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "training-budget",
+  "sel": "h1.verdict",
+  "text": "필수 방문과 절대 예산을 동시에 충족할 수 없습니다.",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "training-budget",
+  "sel": ".verdict-reason",
+  "text": "최소 $495로, 절대 예산을 $0.01 초과합니다.",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "training-budget",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "training-budget",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "pavilion",
+  "sel": ".timeline",
+  "text": "선택한 기업 · ExxFire(필수), LeydenJar(선택)",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "pavilion",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "pavilion",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "owned-track",
+  "sel": "#extra-h + ul",
+  "text": "Turning Vehicle Data Into Value",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "owned-track",
+  "sel": "!#extra-h + ul",
+  "text": "Vehicle Tech and Advanced Mobility 트랙 또는 Premium이 필요합니다",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "owned-track",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "owned-track",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "six-musts",
+  "sel": "body",
+  "text": "필수 목표 6개는 하루 방문 상한 5곳을 넘어 한 날에 모두 넣을 수 없습니다.",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "six-musts",
+  "sel": "body",
+  "text": "하루 5곳 상한 때문에 뺐습니다.",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "six-musts",
+  "sel": "!body",
+  "text": "건물 이동을 줄이려고 뺐습니다.",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "six-musts",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "six-musts",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "training-extra",
+  "sel": "#extra-h + ul",
+  "text": "패스와 별도로 교육 티켓($495)을 구매해야 합니다. 넣으면 확인된 입장비가 입장 예산($100)을 넘습니다. 넣으면 이 안의 다른 방문 시각이 바뀝니다.",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "training-extra",
+  "sel": "overflow",
+  "text": "0",
+  "ok": true
+ },
+ {
+  "tag": "m390",
+  "name": "training-extra",
+  "sel": "pageerror",
+  "text": "",
+  "ok": true
+ }
+]

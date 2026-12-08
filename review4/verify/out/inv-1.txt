@@ -1,0 +1,30 @@
+{
+ "seed": 1,
+ "n": 2500,
+ "summary": {
+  "needs-track-but-owned": 1584,
+  "track-cost-reason-but-owned": 49,
+  "headline-mentions-must-without-must": 5,
+  "addable-at-max-stops": 140,
+  "budget-unconfirmed-vs-quote-over": 1
+ }
+}
+
+## needs-track-but-owned
+{"seed":1,"k":24,"date":"2027-01-06","avail":"10:40-14:00","heldPass":"standard","ownedTracks":["Smart Home"],"budgetUsd":844,"policy":"limit","targets":["CES27-d360c070b3943d73:nice"],"id":"CES27-d7c5a1967b1699e6"}
+{"seed":1,"k":98,"date":"2027-01-06","avail":"11:00-17:40","heldPass":"standard","ownedTracks":["Robotics"],"budgetUsd":844,"policy":"target","targets":["CES27-dd07610a400dbe89:nice"],"id":"CES27-c8fffbd0c3c843a2"}
+
+## track-cost-reason-but-owned
+{"seed":1,"k":44,"date":"2027-01-06","avail":"12:00-16:50","heldPass":"standard","ownedTracks":["connect2car"],"budgetUsd":844,"policy":"target","targets":["CES27-5b49ea7d49f12c3c:must"],"id":"CES27-dd07610a400dbe89","reason":"Connect2Car: Connected Vehicle Intelligence 트랙 비용을 피하려고 뺐습니다. 넣더라도 ‘The Acquisition Era of the Creator Economy: Demand Is the Asset’ 14:00–14:30 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족"}
+{"seed":1,"k":44,"date":"2027-01-06","avail":"12:00-16:50","heldPass":"standard","ownedTracks":["connect2car"],"budgetUsd":844,"policy":"target","targets":["CES27-5b49ea7d49f12c3c:must"],"id":"CES27-b51c0b6310553571","reason":"Connect2Car: Connected Vehicle Intelligence 트랙 비용을 피하려고 뺐습니다. 넣더라도 ‘The Acquisition Era of the Creator Economy: Demand Is the Asset’ 14:00–14:30 일정과 시간이 겹칩니다."}
+
+## headline-mentions-must-without-must
+{"seed":1,"k":175,"date":"2027-01-07","avail":"12:10-19:00","heldPass":"none","budgetUsd":349,"policy":"limit","targets":["CES27-4dfdf1f532a8b118:nice"],"headline":"필수 목표를 넣을 수 있는 루트가 없습니다.","budgetIssue":"unconfirmed"}
+{"seed":1,"k":770,"date":"2027-01-07","avail":"12:10-17:10","heldPass":"none","budgetUsd":0,"policy":"limit","targets":["CES27-091e69c0f0693eda:nice"],"headline":"필수 목표를 넣을 수 있는 루트가 없습니다.","budgetIssue":"unconfirmed"}
+
+## addable-at-max-stops
+{"seed":1,"k":381,"date":"2027-01-07","avail":"10:00-17:30","heldPass":"premium","budgetUsd":1312.5,"policy":"target","targets":["CES27-e445c05de96f9efe:must"],"option":"CES27-220d0c2ce4b4c964|CES27-94448c49f40f630d|CES27-b403b96b75eca8f5|CES27-e445c05de96f9efe|session-aptiv-beyond-prompt","id":"CES27-94c4d97ea55dd0bd"}
+{"seed":1,"k":381,"date":"2027-01-07","avail":"10:00-17:30","heldPass":"premium","budgetUsd":1312.5,"policy":"target","targets":["CES27-e445c05de96f9efe:must"],"option":"CES27-220d0c2ce4b4c964|CES27-94448c49f40f630d|CES27-b403b96b75eca8f5|CES27-e445c05de96f9efe|session-aptiv-beyond-prompt","id":"CES27-0fb7254414b69233"}
+
+## budget-unconfirmed-vs-quote-over
+{"seed":1,"k":778,"date":"2027-01-08","avail":"11:40-17:20","heldPass":"none","budgetUsd":844,"policy":"limit","targets":["CES27-7cc8214dc8472f09:nice","CES27-21eaefb99af22c11:nice","CES27-990d1eb85aba36af:must","CES27-715101105f8a8afa:must","CES27-97639a7158c8947e:must","CES27-c98048987b928e7f:must"],"text":"절대 예산 안에서 구매할 수 있는 조합을 확인하지 못했습니다. 가격 또는 적용 조건을 확인해야 합니다."}

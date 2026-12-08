@@ -1,0 +1,508 @@
+PASS  비용 표시 일반 정가 — 공개 정가
+PASS  비용 구성 일반 정가: 입장비·교통비 0과 식비 미산정 유지 — 패스 선택지별 1인 비용 구성 / 항목	Standard / 입장비(패스 정가)	$149 / 현지 교통비	$0 / 입력값 $0 /  / 식비	미산정 / 확인된 항목 소계	$149 / 총액 아님 · 빠진 항목 1개 /  / 입장 예산 비교	충족 · 남는 금액 $151
+PASS  미팅 메모 일반 정가: 실제 미팅 희망과 후속 문의 연결
+PASS  비용 표시 보유 Premium — 추가 비용 없음
+PASS  비용 구성 보유 Premium: 입장비·교통비 0과 식비 미산정 유지 — 패스 선택지별 1인 비용 구성 / 항목	보유 Premium / 패스 정가	보유 · 재청구 없음 / 지금부터 입장비	$0 / 현지 교통비	$0 / 입력값 $0 /  / 식비	미산정 / 확인된 항목 소계	$0 / 총액 아님 · 빠진 항목 1개 /  / 입장 예산 비교	충족 · 남는 금액 $300
+PASS  미팅 메모 보유 Premium: 실제 미팅 희망과 후속 문의 연결
+PASS  비용 표시 보유 Standard — 추가 비용 없음
+PASS  비용 구성 보유 Standard: 입장비·교통비 0과 식비 미산정 유지 — 패스 선택지별 1인 비용 구성 / 항목	보유 Standard / 패스 정가	보유 · 재청구 없음 / 지금부터 입장비	$0 / 현지 교통비	$0 / 입력값 $0 /  / 식비	미산정 / 확인된 항목 소계	$0 / 총액 아님 · 빠진 항목 1개 /  / 입장 예산 비교	충족 · 남는 금액 $300
+PASS  미팅 메모 보유 Standard: 실제 미팅 희망과 후속 문의 연결
+PASS  비용 표시 대표단 — 조건부
+PASS  비용 구성 대표단: 입장비·교통비 0과 식비 미산정 유지 — 패스 선택지별 1인 비용 구성 / 항목	Standard / 패스 정가	$149 / 지금부터 입장비	$0 / 조건부 · 대표단 경로 가정 /  / 현지 교통비	$0 / 입력값 $0 /  / 식비	미산정 / 확인된 항목 소계	$0 / 총액 아님 · 빠진 항목 1개 /  / 입장 예산 비교	충족 · 남는 금액 $300
+PASS  미팅 메모 대표단: 실제 미팅 희망과 후속 문의 연결
+PASS  비용 표시 트랙 미확인 — 미확인
+PASS  비용 구성 트랙 미확인: 입장비·교통비 0과 식비 미산정 유지 — 패스 선택지별 1인 비용 구성 / 항목	A. Standard + Connect2Car: Connected Vehicle Intelligence	B. Premium / 입장비(패스 정가)	$149	$1,450 / 트랙·업그레이드 추가금	미확인 / Connect2Car: Connected Vehicle Intelligence 트랙 추가금 / 	— / 현지 교통비	$0 / 입력값 $0 / 	$0 / 입력값 $0 /  / 식비	미산정	미산정 / 확인된 항목 소계	$149 / 총액 아님 · 빠진 항목 2개 / 	$1,450 / 총액 아님 · 빠진 항목 1개 /  / 입장 예산 비교	확인 불가 · 추가금 미확인	확인된 금액만으로 $1,150 초과
+PASS  미팅 메모 트랙 미확인: 실제 미팅 희망과 후속 문의 연결
+PASS  비용 표시 보유 Standard 업그레이드 — 미확인
+PASS  비용 구성 보유 Standard 업그레이드: 입장비·교통비 0과 식비 미산정 유지 — 패스 선택지별 1인 비용 구성 / 항목	A. 보유 Standard + Connect2Car: Connected Vehicle Intelligence	B. 보유 Standard → Premium 업그레이드 / 패스 정가	보유 · 재청구 없음	보유 · 재청구 없음 / 지금부터 입장비	$0	$0 / 트랙·업그레이드 추가금	미확인 / Connect2Car: Connected Vehicle Intelligence 트랙 추가금 / 	미확인 / Premium 업그레이드 정산 금액 /  / 현지 교통비	$0 / 입력값 $0 / 	$0 / 입력값 $0 /  / 식비	미산정	미산정 / 확인된 항목 소계	$0 / 총액 아님 · 빠진 항목 2개 / 	$0 / 총액 아님 · 빠진 항목 2개 /  / 입장 예산 비교	확인 불가 · 추가금 미확인	확인 불가 · 추가금 미확인
+PASS  미팅 메모 보유 Standard 업그레이드: 실제 미팅 희망과 후속 문의 연결
+PASS  static 하위 경로 /ces-visit-strategy-brief/: 화면·스타일 로드 — CES 2027에서 방문할 기업과 일정을 검토합니다. / 17px
+PASS  static 하위 경로 /ces-visit-strategy-brief/brief/: 화면·스타일 로드 — 3단계 중 1단계:
+방문 목적 / 17px
+PASS  static 하위 경로 /ces-visit-strategy-brief/booths: 화면·스타일 로드 — 아직 방문 조건이 없습니다. / 17px
+PASS  static 하위 경로 /ces-visit-strategy-brief/routes: 화면·스타일 로드 — 아직 비교할 일정이 없습니다. / 17px
+PASS  static 하위 경로: 자산 4xx 없음
+PASS  static 하위 경로: 이동 주소·링크가 기준 경로 안에 있음 — /ces-visit-strategy-brief/ /ces-visit-strategy-brief/brief /ces-visit-strategy-brief/booths /ces-visit-strategy-brief/routes /ces-visit-strategy-brief/booths
+PASS  static 하위 경로: 결과 새로고침 유지
+PASS  static 하위 경로 콘솔 오류 없음
+PASS  static file://로 직접 열면 빈 화면 대신 실행 안내 — CES 2027 방문 전략 화면을 불러오는 중입니다.
+        
+ 
+PASS  m390 A 기술 통합 기업과 확인 질문
+PASS  m390 A 일정에 공동관 한 곳만 배치
+PASS  m390 A 시간표에 모듈 통합 근거와 질문 보존
+PASS  m390 A 상담 준비와 확정 비용 분리
+PASS  m390 A 메모에 기술 질문·기업 근거 보존
+PASS  m390 A 두 부스를 선택했을 때 셔틀 배차·도착 미확인과 비용 유지
+PASS  m390 B 목적 전환 후 이전 선택 제거
+PASS  m390 B 우선 후보 0곳에서도 결과 진입
+PASS  m390 B 빈 결과에 미국·유통 근거와 확인 후보 보존
+PASS  m390 B 스위트는 확인 목록·거래 질문에만 반영
+PASS  m390 유통 결과: 고객용 문체·용어 유지
+PASS  m390 유통 결과: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 두 의뢰 콘솔 오류 없음
+PASS  m390 Insta360에서 15시 발표까지 50분 간격·도착 미확인
+PASS  m390 실제 도보·승차·하차 구간 및 근거
+PASS  m390 복사 메모에 같은 경로와 근거
+PASS  m390 이동 근거: 고객용 문체·용어 유지
+PASS  m390 이동 근거: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 계획 여유 부족 시 필수 부스만 배치
+PASS  m390 남은 활동의 입장비와 최초 요청 비교
+PASS  m390 이동 판정 콘솔
+PASS  m390 희망 예산은 교육을 유지하고 195달러 초과 표시
+PASS  m390 절대 예산과 필수 교육 충돌
+PASS  m390 절대 상한 초과 교육을 일정에 추천하지 않음
+PASS  m390 필수 부스와 선택 교육의 비용 분리
+PASS  m390 새로고침 후 우선순위 유지
+PASS  m390 선택 교육 제외 후 이미 보유한 패스로 부스 방문
+PASS  m390 교육 티켓 재청구 없음
+PASS  m390 외부 행사 확인 전에는 구매 보류
+PASS  m390 개별 입장 불가
+PASS  m390 외부 승인 확보 후 별도 요금 100달러
+PASS  m390 개별 자격 보존
+PASS  m390 구매안: 고객용 문체·용어 유지
+PASS  m390 구매안: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 구매안 콘솔 오류 없음
+PASS  m390 기업 방문 선택 3건 유지
+PASS  m390 공동관·개별 부스·실제 셔틀 구간
+PASS  m390 미팅 별도·입장비 한 번
+PASS  m390 메모에도 미확정 미팅 구분
+PASS  m390 기업 방문안: 고객용 문체·용어 유지
+PASS  m390 기업 방문안: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 취소한 공동관은 시간표에서 제외
+PASS  m390 공식 시연 회차와 날짜 구분
+PASS  m390 기업에서 선택한 발표가 시간표에 반영
+PASS  m390 기업 방문 콘솔
+PASS  m390 전체 363회 열람
+PASS  m390 1월 7일 126회
+PASS  m390 발표 원문·장소·패스 차이
+PASS  전체 일정에서 담은 날짜·현재 가격 기준일 유지
+PASS  새로고침 후 담은 회차 유지
+PASS  m390 조회한 발표가 실제 시간표와 비용에 연결
+PASS  m390 빈 검색 결과
+PASS  m390 1월 9일 교육 티켓
+PASS  m390 전체 일정: 고객용 문체·용어 유지
+PASS  m390 전체 일정: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 전체 일정 콘솔 오류 없음
+PASS  m390 식품 검사기 통합 후보
+PASS  m390 조건과 미팅 근거
+PASS  m390 기업 추천: 고객용 문체·용어 유지
+PASS  m390 기업 추천: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 제외 유지
+PASS  m390 자동 방문 제안
+PASS  m390 공동관 선택 새로고침 유지
+PASS  m390 실제 공동관 일정
+PASS  m390 미팅 준비를 확인 목록에 보관
+PASS  m390 메모에 선택한 장소와 미팅 준비 반영
+PASS  m390 공동관 방문안: 고객용 문체·용어 유지
+PASS  m390 공동관 방문안: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 취소한 공동관의 시간 배정 해제
+PASS  m390 유통 목적 전환
+PASS  m390 기업 추천 콘솔
+PASS  m390 랜딩: 부스안 미리보기(Standard $149, W218 제외) — Sonatus 부스 방문 /  / Standard /  / $149 /  / 포함: / Sonatus 부스 #5925 / 제외: / W218 발표
+PASS  m390 랜딩: 발표안 미리보기(Standard + 트랙, 추가금 미확인, Premium $1,450) — 부스 방문 + CMO 발표 /  / Standard + 트랙 /  / $149 + 추가금 /  / 추가금 미확인 또는 Premium $1,450공개 정가 /  / 포함: / Sonatus 부스 #5925 / 포함: / W218 발표 입장 자격
+PASS  m390 랜딩: 서비스 설명 문구·3단 소개 없음
+PASS  m390 랜딩 첫 화면: 무엇을 비교하는지·예시 결과·‘방문 계획 작성’ — {"lead":"출장 목적에 맞는 전시 기업과 추천 이유를 확인하고, 방문 순서와 1인 입장비를 비교할 수 있습니다.","ctaIn":true,"cta":"방문 계획 작성","exampleIn":true,"brandName":"BLT & Partners CES 2027 방문 전략 (가칭) 처음으로","brandH":44,"wordmarks":1,"headerH":102,"sameLine":true,"nav":["방문 조건","부스 선택","일정 비교"]}
+PASS  m390 헤더: 발행 주체 워드마크 1회, 도구명 ‘CES 2027 방문 전략’, 메뉴 방문 조건·부스 선택·일정 비교 — BLT & Partners CES 2027 방문 전략 (가칭) 처음으로 · 44px · 헤더 102px
+PASS  m390 헤더: 좁은 화면은 워드마크와 도구명이 한 줄
+PASS  m390 랜딩: 고객용 문체·용어 유지
+PASS  m390 랜딩: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 랜딩: 터치 영역 44px 이상
+PASS  m390 예시 결과: Standard $149 — Standard 패스($149)로 필수 일정을 모두 넣을 수 있습니다.
+PASS  m390 화면 전환 후 포커스가 제목
+PASS  m390 예시 결과: 고객용 문체·용어 유지
+PASS  m390 예시 결과: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 ‘조건 확인·수정’ → 조건 목록 펼침·초점
+PASS  m390 결과 ‘수정 발표’ → 3단계 발표 목록에 초점, 이전 값(미팅 희망) 유지 — {"step":3,"panel":true,"focus":"sessions-panel-h","meeting":true}
+PASS  m390 우선순위(안 함·관심·필수): 네이티브 라디오, 반전·굵기 변화 없음 — {"dark":0,"weights":["400"],"native":true}
+PASS  m390 브리프 3단계: 고객용 문체·용어 유지
+PASS  m390 브리프 3단계: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 브리프 3단계: 터치 영역 44px 이상
+PASS  m390 방문일 변경: 필수 W218 유지 + 다른 날 경고 — 고른 발표 W218 발표(1/6(수))는 다른 날입니다. 지우지 않고 충 / 선택한 활동 필수 W218 발표 · 1/6(수) 11:00–11:40 방문일과 다른 날(1/6(수)) 빼기 W218 발표 선택 Sonatus 담
+PASS  m390 방문일 되돌리면 경고 사라짐
+PASS  m390 시간 역전 오류 설명
+PASS  m390 오류: 입력 중 새 오류 없음(1→1), 다시 제출 시 2개 — {"e1":{"summary":1,"title":"확인할 항목 1개","inline":1,"invalid":1},"e2":{"summary":1,"title":"확인할 항목 1개","inline":1,"invalid":1},"e3":{"summary":2,"title":"확인할 항목 2개","inline":2,"invalid":2}}
+PASS  m390 오류: 하나 고치면 요약·인라인·aria-invalid가 함께 2→1→0 — {"e4":{"summary":1,"title":"확인할 항목 1개","inline":1,"invalid":1},"e5":{"summary":0,"title":"","inline":0,"invalid":0}}
+PASS  m390 부스 발견: 예시 조건 후보 — Sonatus,dSPACE
+PASS  m390 예시의 Sonatus 부스는 ‘담음’ 상태
+PASS  m390 공식 사실과 추천 해석 구분 표시 — 방문 추천 이유 / 공식 전시 정보, 상대 유형(공식 자료), 미팅 질문(BLT 제안)
+PASS  m390 카드: 추천 이유 → 위치 → 부스 담기/제외, ‘추천 근거(공식 자료)와 미팅 질문’은 접힘 — {"why":372.078125,"where":486.84375,"pick":522.34375,"more":574.34375,"moreOpen":false,"summary":"추천 근거(공식 자료)와 미팅 질문"}
+PASS  m390 부스 제목: ‘검증된’ 대신 ‘부스 후보 N곳’, 검토 범위 표시 — 추천 기업 2곳
+PASS  m390 루트 버튼 문구 = 실제로 들어갈 것(부스 1곳 + 필수 발표 1개), 담은 뒤에는 주 버튼 — 선택한 부스 1곳 · 필수 발표 1개 일정 보기 / btn btn-primary
+PASS  m390 부스 발견: 고객용 문체·용어 유지
+PASS  m390 부스 발견: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 부스 발견: 터치 영역 44px 이상
+PASS  m390 제외 후 카드 상태·포커스 유지
+PASS  m390 담기·제외 버튼: 상태가 바뀌어도 문구·폭·위치 같음, aria-pressed와 상태어로 표시 — {"pick":["부스 선택",138.96875,16],"ex":["제외",107.0625,166.96875]}
+PASS  m390 부스를 담지 않으면 ‘발표 일정 보기’ 보조 링크, 부스 담기가 주 버튼 — 발표 일정 보기 / btn-text route-skip
+PASS  m390 C 제외 전: Sonatus 부스 + W218 — ["11:00–11:40 SDV at Scale: Why Standard Data Decides Who Ships Faster","13:10–13:40 Trusting AI in the Real World: Validating Physical AI at Scale, presented by Aptiv","14:10–14:35 Sonatus 부스 #5925"]
+PASS  m390 C 제외 후: 부스 빠지고 W218·패스 요건 유지 — {"headline":"W218 발표는 Standard 패스로 입장할 수 없습니다.","stops":["11:00–11:40 SDV at Scale: Why Standard Data Decides Who Ships Faster","13:10–13:40 Trusting AI in the Real World: Validating Physical AI at Scale, presented by Aptiv"],"pins":["2F W218","4F Azure Ballroom"],"cost":"$149 + 추가금미확인또는 Premium $1,450공개 정가","pass":"비용·입장 조건발표 유지·이동 최소: Standard + Connect2Car: Connected Vehicle Intelligence 또는 Premium 패스 필요. 좌석은 선착순이라 별도 확인.Connect2Car: Connected Vehicle Intelligence 트랙 추가금 미확인: $151 이하면 입장 예산 $300 안, $1,301 이상이면 Premium($1,450) 쪽이 같거나 저렴","condition":"1/6(수) 10:30–16:00 · 입장 예산 $300 · 1인 기준"}
+PASS  m390 예산 $300: 미확인 추가금이면 예산 충족 ‘확인 불가’로 단정하지 않음 — 확인 불가 | 충족 | 확인 불가 / $149 + 추가금미확인 또는 Premium $1,450공개 정가
+PASS  m390 비용·입장 조건: 어떤 추가금에서 예산 안인지, 언제 Premium이 싼지 — 비용·입장 조건 / 발표 유지·이동 최소: Standard + Connect2Car: Connected Vehicle Intelligence 또는 Premium 패스 필요. 좌석은 선착순이라 별도 확인. / Connect2Car: Connected Vehicle Intelligence 트랙 추가금 미확인: $151 이하면 입장 예산 $300 안, $1,301 이상이면 Premium($1,450) 쪽이 같거나 저렴
+PASS  m390 C 제외 후 메모에 부스 없음 — [CES 2027 미팅 준비 메모] 한빛모빌리티 · 완성차·부품 · 사업개발 담당 · 2027년 1월 6일(수) / 우리 제품: 차량 소프트웨어·데이터 · 차량 데이터 수집 소프트웨어(가상) · 만날 상대: 기술 검증 파트너 · 방문 목표: 데모 확인 / 최우선 성과: 파트너 발굴 · 선택한 안: 발표 유지
+PASS  m390 C 제외 후 인쇄물에 부스 없음
+PASS  m390 담기 두 번: 상태 ‘담음’ 유지
+PASS  m390 C 다시 담기: 한 번만 반영 — 3 stops
+PASS  m390 비교안 2~3개(열) — 3
+PASS  m390 비교안 이름: 발표 유지·비용 절감, ‘목적 우선’·‘부분 충족 대안’ 없음 — 발표 유지 | 비용 절감 | 이동 최소
+PASS  m390 비교표: 빠지는 필수 일정은 ‘포기’로 표시 — 포기
+PASS  m390 비교 행: 필수 일정·부스·발표·1인 입장비·예산 충족·건물 이동 — 필수 일정 | Sonatus 부스 #5925 | W218 발표 | 1인 입장비 | 예산 충족 | 건물 이동 | 추천 일정 | 일정
+PASS  m390 루트 비교: 고객용 문체·용어 유지
+PASS  m390 루트 비교: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 루트 비교: 터치 영역 44px 이상
+PASS  m390 결과 첫 화면: 사실 한 문장·조건·안 이름·미확인 비용·예산 충족을 나란히 — {"fact":true,"sub":true,"names":true,"unknown":true,"budget":true,"budgetBottom":818,"noReasonDup":true}
+PASS  m390 비용표 오른쪽 끝이 화면 안 — -16.0px
+PASS  m390 초청 전용 설명 중복 없음 — 1
+PASS  m390 바로 가기: 시간표·비용으로 초점 이동, 주소 그대로, 부드러운 스크롤 없음 — tl-h cost-h auto
+PASS  m390 핀 1 → 시간표 1 선택
+PASS  m390 핀 선택 후 포커스 유지
+PASS  m390 키보드로 핀 2 선택
+PASS  m390 시간표 3 → 핀 3 선택
+PASS  m390 ‘일정 보기’ → 상세 포커스
+PASS  m390 다른 안 보기: 첫 문장 그대로, 상세 제목이 그 안 — 비용 절감 · 상세 일정 및 비용
+PASS  m390 다른 안 보기: 지도·시간표·비용·메모·비교표 ‘보는 중’ 열이 그 안으로 바뀜 — {"pins":3,"stops":3,"viewing":[false,true,false]}
+PASS  m390 다른 안 인쇄: 그 안의 상세만, 비교표·조건 상자는 싣지 않음 — {"option":"booth-sonatus|session-aptiv-trusting-ai|session-ey-disposable-car","terms":false}
+PASS  m390 다른 안 인쇄 제목은 선택한 안과 일치 — 선택한 일정 · 비용 절감
+PASS  m390 ‘비교로 돌아가기’ → 보던 안의 비교표 버튼 — {"cls":"btn btn-secondary view-btn is-viewing","option":"booth-sonatus|session-aptiv-trusting-ai|session-ey-disposable-car"}
+PASS  m390 첫 안 ‘일정 보기’ → 처음 안 상세로 복귀
+PASS  m390 메모 복사(평문)
+PASS  m390 복사 안내: 요청·미팅이 잡힌 것이 아님
+PASS  m390 인쇄: 선택 루트만(비교표·다른 선택지·제외 목록·전체 출처 숨김) — {"compare":false,"terms":false,"extras":false,"exclusions":false,"basis":false,"conditions":false,"detail":true,"detailOption":"booth-sonatus|session-aptiv-trusting-ai|session-sdv-scale","details":1,"timeline":true,"map":true,"cost":true,"unverified":true,"routeSources":true,"footer":false,"wordmarks":1,"theadDisplay":"table-header-group","srcLinks":10,"stopLinks":11,"routeSourcesText":"이 안의 출처와 확인일\n회차 원문 · 확인일 2026-12-07\nschedule · 근거 1 · 확인일 2026-12-07\nregistration-information · 근거 2 · 확인일 2026-12-07\nschedule · 근거 3 · 확인일 2026-12-07\nconference-program · 근거 4 · 확인일 2026-12-07\n회차 원문 · 확인일 2026-12-07\nschedule · 근거 3 · 확인일 2026-12-07\nSonatus at CES 2027 · 확인일 2026-11-26\n전시장 운영시간 · 확인일 2026-11-26\nCES 공식 행사장 지도 · 확인일 2026-11-26","after":"\" <https://www.ces.tech/schedule/sdv-at-scale-why-standard-data-decides-who-ships-faster/>\"","wide":0}
+PASS  m390 인쇄: 출처는 이 루트 것만·확인일 표기 — 10건
+PASS  m390 인쇄: 출처 URL 출력·잘림 없음
+PASS  m390 인쇄: 발행 주체 1회, 바닥글 없음, 비용표 머리글 반복 — 1 / table-header-group
+PASS  m390 인쇄: A4 쪽수 1~5 — 5쪽
+PASS  m390 새로고침 후 결과 유지
+PASS  m390 뒤로 가기 → 부스 화면, 앞으로 → 같은 결과 — 추천 기업 2곳 / W218 발표는 Standard 패스로 입장할 수 없습니다.
+PASS  m390 본문 바로가기(#)로 화면 다시 그리지 않음
+PASS  m390 없는 경로 안내
+PASS  m390 콘솔 오류 없음
+PASS  m390 단계 순서: 목적 → 일정·예산 → 발표·미팅 — 1방문 목적 / 2일정·예산 / 3발표·미팅
+PASS  m390 1단계: 선택 사항 묶음은 접힘
+PASS  m390 1단계 상단: ‘회사 브리프’ 제목·도입문 없이 단계 제목(h1)과 질문 — {"h1":"3단계 중 1단계: 방문 목적","q":"이번 CES에서 어떤 상대를 만나 무엇을 논의하고 싶으십니까?","pageTitle":0,"why":0,"nextLegend":"방문 목표","firstChoiceTop":335,"vh":844,"save":"입력 내용은 현재 브라우저 탭에 임시 저장됩니다."}
+PASS  m390 선택해도 라벨 굵기·폭·높이·이웃 위치 불변 — {"fw":"400","w":138.42,"h":44,"x":16,"nextX":16,"ls":"normal"}
+PASS  m390 복수 선택(체크박스)도 라벨 불변 — 400,264.953125,16
+PASS  m390 키보드 초점: 선택된 라벨에 잉크 외곽선(초점)과 주황 테두리(선택)가 따로 보임 — {"checked":true,"value":"vehicle-sensor","outline":"solid 2px rgb(23, 23, 23)","border":"rgb(217, 72, 15)","bg":"rgb(255, 243, 236)","otherBorder":"rgb(169, 170, 163)","otherOutline":"none"}
+PASS  m390 마우스로 고르면 선택(주황)만, 초점 외곽선 없음 — {"outline":"none","border":"rgb(217, 72, 15)"}
+PASS  m390 1단계 오류 5개 → 하나 고치면 4개(요약·인라인·aria-invalid 일치) — {"e0":{"summary":5,"title":"확인할 항목 5개","inline":5,"invalid":5},"e1":{"summary":4,"title":"확인할 항목 4개","inline":4,"invalid":4}}
+PASS  m390 오류 요약 링크 → 그 질문으로 초점 — #f-productCategory → f-productCategory
+PASS  m390 3단계: 펼쳐진 묶음 없음, 보이는 라디오 0개 — {"panelsOpen":0,"toggles":["false","false","false","false"],"visibleRadios":0,"label":"부스 후보 보기","inView":true}
+PASS  m390 3단계: ‘부스 후보 보기’ 버튼이 첫 화면 안, 고른 것 없으면 ‘선택 사항입니다.’ — {"panelsOpen":0,"toggles":["false","false","false","false"],"visibleRadios":0,"label":"부스 후보 보기","inView":true}
+PASS  m390 발표 목록 펼침 → 목록 제목으로 초점
+PASS  m390 발표를 고르면 고른 목록에 바로 표시
+PASS  m390 새로고침 후 3단계·고른 값 유지
+PASS  m390 3단계: 고객용 문체·용어 유지
+PASS  m390 3단계: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 브리프 콘솔 오류 없음
+PASS  m390 A: 후보 dSPACE 한 곳 — dSPACE
+PASS  m390 A: 추천 이유·현장 질문 각각 표시
+PASS  m390 A: 협업·미팅 확정 표현 없음
+PASS  m390 A: 가상 제품명은 글자로 표시
+PASS  m390 A: 카드 안 부스 위치 한 번만 — 1
+PASS  m390 A: 루트 버튼은 후보 목록 뒤 한 곳, 아직 안 담았으면 보조 링크 — {"text":"발표 일정 보기","cls":"btn-text route-skip","afterList":true}
+PASS  m390 A 부스 발견: 고객용 문체·용어 유지
+PASS  m390 A 부스 발견: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 B: 우선 추천 없이 유통 지원 역할을 조건부로 표시 — 검토한 50곳에서 요청하신 해외 유통사 역할과 제품 관련성을 함께 확인한 우선 추천 기업이 없습니다.
+PASS  m390 B: A의 기술 후보를 다시 보이지 않음
+PASS  m390 B: 관심 기업에 dSPACE를 넣어도 판정 동일 — 입력한 관심 기업 dSPACE 검토한 기업입니다. 현재 조건에서 우선 추천할 근거는 미확인입니다.
+PASS  m390 B: 후보 0곳이면 ‘발표 일정 보기’가 주 버튼 — 발표 일정 보기 / btn btn-primary
+PASS  m390 B: 후보 없어도 필수 세션으로 루트 계산 계속 — W218 발표는 Standard 패스로 입장할 수 없습니다.
+PASS  m390 B: 버튼이 말한 대로 부스 없이 발표만, 필수 발표 1개 — 필수
+PASS  m390 개인정보: 외부 요청 0·이름 포함 요청 0·GET 외 요청 0 — 총 64건
+PASS  m390 개인정보: 주소·콘솔에 이름 없음
+PASS  m390 개인정보: 영구 저장소 미사용, sessionStorage에만 존재 — {"local":0,"cookie":"","idb":0,"caches":0,"sw":0,"sessionHas":true}
+PASS  m390 결과 ‘입력 지우기’: 확인 단계, 취소하면 그대로·초점 복귀 — {"hidden":true,"focus":"입력 지우기","stops":1}
+PASS  m390 입력 지우기 후 복원 없음 — ["아직 비교할 일정이 없습니다.","아직 비교할 일정이 없습니다.","아직 방문 조건이 없습니다.","아직 비교할 일정이 없습니다.","아직 방문 조건이 없습니다.",""]
+PASS  m390 지운 직후 안내 표시 — 입력을 지웠습니다.
+PASS  m390 A·B 콘솔 오류 없음
+PASS  m390 꺾쇠·따옴표 입력은 글자로 표시(요소·스크립트 생성 없음) — {"img":0,"b":0,"x":false}
+PASS  m390 꺾쇠 포함 관심 기업명은 표본 밖으로 처리
+PASS  m390 메모는 평문으로 복사
+PASS  m390 인쇄물에 글자로 표시
+PASS  m390 80자 제품명 표시
+PASS  m390 긴 제품명 부스 발견: 고객용 문체·용어 유지
+PASS  m390 긴 제품명 부스 발견: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 긴 제품명 루트 비교: 고객용 문체·용어 유지
+PASS  m390 긴 제품명 루트 비교: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  m390 81자 이상(저장값 조작)은 오류 안내, 화면 유지 — 입력에 확인할 항목이 있습니다.
+PASS  m390 특수문자 흐름 콘솔 오류 없음
+PASS  d1280 A 기술 통합 기업과 확인 질문
+PASS  d1280 A 일정에 공동관 한 곳만 배치
+PASS  d1280 A 시간표에 모듈 통합 근거와 질문 보존
+PASS  d1280 A 상담 준비와 확정 비용 분리
+PASS  d1280 A 메모에 기술 질문·기업 근거 보존
+PASS  d1280 A 두 부스를 선택했을 때 셔틀 배차·도착 미확인과 비용 유지
+PASS  d1280 B 목적 전환 후 이전 선택 제거
+PASS  d1280 B 우선 후보 0곳에서도 결과 진입
+PASS  d1280 B 빈 결과에 미국·유통 근거와 확인 후보 보존
+PASS  d1280 B 스위트는 확인 목록·거래 질문에만 반영
+PASS  d1280 유통 결과: 고객용 문체·용어 유지
+PASS  d1280 유통 결과: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 두 의뢰 콘솔 오류 없음
+PASS  d1280 Insta360에서 15시 발표까지 50분 간격·도착 미확인
+PASS  d1280 실제 도보·승차·하차 구간 및 근거
+PASS  d1280 복사 메모에 같은 경로와 근거
+PASS  d1280 이동 근거: 고객용 문체·용어 유지
+PASS  d1280 이동 근거: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 계획 여유 부족 시 필수 부스만 배치
+PASS  d1280 남은 활동의 입장비와 최초 요청 비교
+PASS  d1280 이동 판정 콘솔
+PASS  d1280 희망 예산은 교육을 유지하고 195달러 초과 표시
+PASS  d1280 절대 예산과 필수 교육 충돌
+PASS  d1280 절대 상한 초과 교육을 일정에 추천하지 않음
+PASS  d1280 필수 부스와 선택 교육의 비용 분리
+PASS  d1280 새로고침 후 우선순위 유지
+PASS  d1280 선택 교육 제외 후 이미 보유한 패스로 부스 방문
+PASS  d1280 교육 티켓 재청구 없음
+PASS  d1280 외부 행사 확인 전에는 구매 보류
+PASS  d1280 개별 입장 불가
+PASS  d1280 외부 승인 확보 후 별도 요금 100달러
+PASS  d1280 개별 자격 보존
+PASS  d1280 구매안: 고객용 문체·용어 유지
+PASS  d1280 구매안: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 구매안 콘솔 오류 없음
+PASS  d1280 기업 방문 선택 3건 유지
+PASS  d1280 공동관·개별 부스·실제 셔틀 구간
+PASS  d1280 미팅 별도·입장비 한 번
+PASS  d1280 메모에도 미확정 미팅 구분
+PASS  d1280 기업 방문안: 고객용 문체·용어 유지
+PASS  d1280 기업 방문안: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 취소한 공동관은 시간표에서 제외
+PASS  d1280 공식 시연 회차와 날짜 구분
+PASS  d1280 기업에서 선택한 발표가 시간표에 반영
+PASS  d1280 기업 방문 콘솔
+PASS  d1280 전체 363회 열람
+PASS  d1280 1월 7일 126회
+PASS  d1280 발표 원문·장소·패스 차이
+PASS  전체 일정에서 담은 날짜·현재 가격 기준일 유지
+PASS  새로고침 후 담은 회차 유지
+PASS  d1280 조회한 발표가 실제 시간표와 비용에 연결
+PASS  d1280 빈 검색 결과
+PASS  d1280 1월 9일 교육 티켓
+PASS  d1280 전체 일정: 고객용 문체·용어 유지
+PASS  d1280 전체 일정: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 전체 일정 콘솔 오류 없음
+PASS  d1280 식품 검사기 통합 후보
+PASS  d1280 조건과 미팅 근거
+PASS  d1280 기업 추천: 고객용 문체·용어 유지
+PASS  d1280 기업 추천: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 제외 유지
+PASS  d1280 자동 방문 제안
+PASS  d1280 공동관 선택 새로고침 유지
+PASS  d1280 실제 공동관 일정
+PASS  d1280 미팅 준비를 확인 목록에 보관
+PASS  d1280 메모에 선택한 장소와 미팅 준비 반영
+PASS  d1280 공동관 방문안: 고객용 문체·용어 유지
+PASS  d1280 공동관 방문안: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 취소한 공동관의 시간 배정 해제
+PASS  d1280 유통 목적 전환
+PASS  d1280 기업 추천 콘솔
+PASS  d1280 랜딩: 부스안 미리보기(Standard $149, W218 제외) — Sonatus 부스 방문 /  / Standard /  / $149 /  / 포함: / Sonatus 부스 #5925 / 제외: / W218 발표
+PASS  d1280 랜딩: 발표안 미리보기(Standard + 트랙, 추가금 미확인, Premium $1,450) — 부스 방문 + CMO 발표 /  / Standard + 트랙 /  / $149 + 추가금 /  / 추가금 미확인 또는 Premium $1,450공개 정가 /  / 포함: / Sonatus 부스 #5925 / 포함: / W218 발표 입장 자격
+PASS  d1280 랜딩: 서비스 설명 문구·3단 소개 없음
+PASS  d1280 랜딩 첫 화면: 무엇을 비교하는지·예시 결과·‘방문 계획 작성’ — {"lead":"출장 목적에 맞는 전시 기업과 추천 이유를 확인하고, 방문 순서와 1인 입장비를 비교할 수 있습니다.","ctaIn":true,"cta":"방문 계획 작성","exampleIn":true,"brandName":"BLT & Partners CES 2027 방문 전략 (가칭) 처음으로","brandH":44,"wordmarks":1,"headerH":61,"sameLine":false,"nav":["방문 조건","부스 선택","일정 비교"]}
+PASS  d1280 헤더: 발행 주체 워드마크 1회, 도구명 ‘CES 2027 방문 전략’, 메뉴 방문 조건·부스 선택·일정 비교 — BLT & Partners CES 2027 방문 전략 (가칭) 처음으로 · 44px · 헤더 61px
+PASS  d1280 헤더: 넓은 화면은 워드마크 아래 도구명
+PASS  d1280 랜딩: 고객용 문체·용어 유지
+PASS  d1280 랜딩: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 랜딩: 터치 영역 44px 이상
+PASS  d1280 예시 결과: Standard $149 — Standard 패스($149)로 필수 일정을 모두 넣을 수 있습니다.
+PASS  d1280 화면 전환 후 포커스가 제목
+PASS  d1280 예시 결과: 고객용 문체·용어 유지
+PASS  d1280 예시 결과: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 ‘조건 확인·수정’ → 조건 목록 펼침·초점
+PASS  d1280 결과 ‘수정 발표’ → 3단계 발표 목록에 초점, 이전 값(미팅 희망) 유지 — {"step":3,"panel":true,"focus":"sessions-panel-h","meeting":true}
+PASS  d1280 우선순위(안 함·관심·필수): 네이티브 라디오, 반전·굵기 변화 없음 — {"dark":0,"weights":["400"],"native":true}
+PASS  d1280 브리프 3단계: 고객용 문체·용어 유지
+PASS  d1280 브리프 3단계: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 브리프 3단계: 터치 영역 44px 이상
+PASS  d1280 방문일 변경: 필수 W218 유지 + 다른 날 경고 — 고른 발표 W218 발표(1/6(수))는 다른 날입니다. 지우지 않고 충 / 선택한 활동 필수 W218 발표 · 1/6(수) 11:00–11:40 방문일과 다른 날(1/6(수)) 빼기 W218 발표 선택 Sonatus 담
+PASS  d1280 방문일 되돌리면 경고 사라짐
+PASS  d1280 시간 역전 오류 설명
+PASS  d1280 오류: 입력 중 새 오류 없음(1→1), 다시 제출 시 2개 — {"e1":{"summary":1,"title":"확인할 항목 1개","inline":1,"invalid":1},"e2":{"summary":1,"title":"확인할 항목 1개","inline":1,"invalid":1},"e3":{"summary":2,"title":"확인할 항목 2개","inline":2,"invalid":2}}
+PASS  d1280 오류: 하나 고치면 요약·인라인·aria-invalid가 함께 2→1→0 — {"e4":{"summary":1,"title":"확인할 항목 1개","inline":1,"invalid":1},"e5":{"summary":0,"title":"","inline":0,"invalid":0}}
+PASS  d1280 부스 발견: 예시 조건 후보 — Sonatus,dSPACE
+PASS  d1280 예시의 Sonatus 부스는 ‘담음’ 상태
+PASS  d1280 공식 사실과 추천 해석 구분 표시 — 방문 추천 이유 / 공식 전시 정보, 상대 유형(공식 자료), 미팅 질문(BLT 제안)
+PASS  d1280 카드: 추천 이유 → 위치 → 부스 담기/제외, ‘추천 근거(공식 자료)와 미팅 질문’은 접힘 — {"why":305.578125,"where":391.453125,"pick":426.953125,"more":478.953125,"moreOpen":false,"summary":"추천 근거(공식 자료)와 미팅 질문"}
+PASS  d1280 부스 제목: ‘검증된’ 대신 ‘부스 후보 N곳’, 검토 범위 표시 — 추천 기업 2곳
+PASS  d1280 루트 버튼 문구 = 실제로 들어갈 것(부스 1곳 + 필수 발표 1개), 담은 뒤에는 주 버튼 — 선택한 부스 1곳 · 필수 발표 1개 일정 보기 / btn btn-primary
+PASS  d1280 부스 발견: 고객용 문체·용어 유지
+PASS  d1280 부스 발견: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 부스 발견: 터치 영역 44px 이상
+PASS  d1280 제외 후 카드 상태·포커스 유지
+PASS  d1280 담기·제외 버튼: 상태가 바뀌어도 문구·폭·위치 같음, aria-pressed와 상태어로 표시 — {"pick":["부스 선택",118.90625,100],"ex":["제외",87,230.90625]}
+PASS  d1280 부스를 담지 않으면 ‘발표 일정 보기’ 보조 링크, 부스 담기가 주 버튼 — 발표 일정 보기 / btn-text route-skip
+PASS  d1280 C 제외 전: Sonatus 부스 + W218 — ["11:00–11:40 SDV at Scale: Why Standard Data Decides Who Ships Faster","13:10–13:40 Trusting AI in the Real World: Validating Physical AI at Scale, presented by Aptiv","14:10–14:35 Sonatus 부스 #5925"]
+PASS  d1280 C 제외 후: 부스 빠지고 W218·패스 요건 유지 — {"headline":"W218 발표는 Standard 패스로 입장할 수 없습니다.","stops":["11:00–11:40 SDV at Scale: Why Standard Data Decides Who Ships Faster","13:10–13:40 Trusting AI in the Real World: Validating Physical AI at Scale, presented by Aptiv"],"pins":["2F W218","4F Azure Ballroom"],"cost":"$149 + 추가금미확인또는 Premium $1,450공개 정가","pass":"비용·입장 조건발표 유지·이동 최소: Standard + Connect2Car: Connected Vehicle Intelligence 또는 Premium 패스 필요. 좌석은 선착순이라 별도 확인.Connect2Car: Connected Vehicle Intelligence 트랙 추가금 미확인: $151 이하면 입장 예산 $300 안, $1,301 이상이면 Premium($1,450) 쪽이 같거나 저렴","condition":"1/6(수) 10:30–16:00 · 입장 예산 $300 · 1인 기준"}
+PASS  d1280 예산 $300: 미확인 추가금이면 예산 충족 ‘확인 불가’로 단정하지 않음 — 확인 불가 | 충족 | 확인 불가 / $149 + 추가금미확인 또는 Premium $1,450공개 정가
+PASS  d1280 비용·입장 조건: 어떤 추가금에서 예산 안인지, 언제 Premium이 싼지 — 비용·입장 조건 / 발표 유지·이동 최소: Standard + Connect2Car: Connected Vehicle Intelligence 또는 Premium 패스 필요. 좌석은 선착순이라 별도 확인. / Connect2Car: Connected Vehicle Intelligence 트랙 추가금 미확인: $151 이하면 입장 예산 $300 안, $1,301 이상이면 Premium($1,450) 쪽이 같거나 저렴
+PASS  d1280 C 제외 후 메모에 부스 없음 — [CES 2027 미팅 준비 메모] 한빛모빌리티 · 완성차·부품 · 사업개발 담당 · 2027년 1월 6일(수) / 우리 제품: 차량 소프트웨어·데이터 · 차량 데이터 수집 소프트웨어(가상) · 만날 상대: 기술 검증 파트너 · 방문 목표: 데모 확인 / 최우선 성과: 파트너 발굴 · 선택한 안: 발표 유지
+PASS  d1280 C 제외 후 인쇄물에 부스 없음
+PASS  d1280 담기 두 번: 상태 ‘담음’ 유지
+PASS  d1280 C 다시 담기: 한 번만 반영 — 3 stops
+PASS  d1280 비교안 2~3개(열) — 3
+PASS  d1280 비교안 이름: 발표 유지·비용 절감, ‘목적 우선’·‘부분 충족 대안’ 없음 — 발표 유지 | 비용 절감 | 이동 최소
+PASS  d1280 비교표: 빠지는 필수 일정은 ‘포기’로 표시 — 포기
+PASS  d1280 비교 행: 필수 일정·부스·발표·1인 입장비·예산 충족·건물 이동 — 필수 일정 | Sonatus 부스 #5925 | W218 발표 | 1인 입장비 | 예산 충족 | 건물 이동 | 추천 일정 | 일정
+PASS  d1280 루트 비교: 고객용 문체·용어 유지
+PASS  d1280 루트 비교: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 루트 비교: 터치 영역 44px 이상
+PASS  d1280 결과 첫 화면: 사실 한 문장·조건·안 이름·미확인 비용·예산 충족을 나란히 — {"fact":true,"sub":true,"names":true,"unknown":true,"budget":true,"budgetBottom":598,"noReasonDup":true}
+PASS  d1280 비용표 오른쪽 끝이 화면 안 — -100.0px
+PASS  d1280 초청 전용 설명 중복 없음 — 1
+PASS  d1280 바로 가기: 시간표·비용으로 초점 이동, 주소 그대로, 부드러운 스크롤 없음 — tl-h cost-h auto
+PASS  d1280 핀 1 → 시간표 1 선택
+PASS  d1280 핀 선택 후 포커스 유지
+PASS  d1280 키보드로 핀 2 선택
+PASS  d1280 시간표 3 → 핀 3 선택
+PASS  d1280 ‘일정 보기’ → 상세 포커스
+PASS  d1280 다른 안 보기: 첫 문장 그대로, 상세 제목이 그 안 — 비용 절감 · 상세 일정 및 비용
+PASS  d1280 다른 안 보기: 지도·시간표·비용·메모·비교표 ‘보는 중’ 열이 그 안으로 바뀜 — {"pins":3,"stops":3,"viewing":[false,true,false]}
+PASS  d1280 다른 안 인쇄: 그 안의 상세만, 비교표·조건 상자는 싣지 않음 — {"option":"booth-sonatus|session-aptiv-trusting-ai|session-ey-disposable-car","terms":false}
+PASS  d1280 다른 안 인쇄 제목은 선택한 안과 일치 — 선택한 일정 · 비용 절감
+PASS  d1280 ‘비교로 돌아가기’ → 보던 안의 비교표 버튼 — {"cls":"btn btn-secondary view-btn is-viewing","option":"booth-sonatus|session-aptiv-trusting-ai|session-ey-disposable-car"}
+PASS  d1280 첫 안 ‘일정 보기’ → 처음 안 상세로 복귀
+PASS  d1280 메모 복사(평문)
+PASS  d1280 복사 안내: 요청·미팅이 잡힌 것이 아님
+PASS  d1280 인쇄: 선택 루트만(비교표·다른 선택지·제외 목록·전체 출처 숨김) — {"compare":false,"terms":false,"extras":false,"exclusions":false,"basis":false,"conditions":false,"detail":true,"detailOption":"booth-sonatus|session-aptiv-trusting-ai|session-sdv-scale","details":1,"timeline":true,"map":true,"cost":true,"unverified":true,"routeSources":true,"footer":false,"wordmarks":1,"theadDisplay":"table-header-group","srcLinks":10,"stopLinks":11,"routeSourcesText":"이 안의 출처와 확인일\n회차 원문 · 확인일 2026-12-07\nschedule · 근거 1 · 확인일 2026-12-07\nregistration-information · 근거 2 · 확인일 2026-12-07\nschedule · 근거 3 · 확인일 2026-12-07\nconference-program · 근거 4 · 확인일 2026-12-07\n회차 원문 · 확인일 2026-12-07\nschedule · 근거 3 · 확인일 2026-12-07\nSonatus at CES 2027 · 확인일 2026-11-26\n전시장 운영시간 · 확인일 2026-11-26\nCES 공식 행사장 지도 · 확인일 2026-11-26","after":"\" <https://www.ces.tech/schedule/sdv-at-scale-why-standard-data-decides-who-ships-faster/>\"","wide":0}
+PASS  d1280 인쇄: 출처는 이 루트 것만·확인일 표기 — 10건
+PASS  d1280 인쇄: 출처 URL 출력·잘림 없음
+PASS  d1280 인쇄: 발행 주체 1회, 바닥글 없음, 비용표 머리글 반복 — 1 / table-header-group
+PASS  d1280 인쇄: A4 쪽수 1~5 — 5쪽
+PASS  d1280 새로고침 후 결과 유지
+PASS  d1280 뒤로 가기 → 부스 화면, 앞으로 → 같은 결과 — 추천 기업 2곳 / W218 발표는 Standard 패스로 입장할 수 없습니다.
+PASS  d1280 본문 바로가기(#)로 화면 다시 그리지 않음
+PASS  d1280 없는 경로 안내
+PASS  d1280 콘솔 오류 없음
+PASS  d1280 단계 순서: 목적 → 일정·예산 → 발표·미팅 — 1방문 목적 / 2일정·예산 / 3발표·미팅
+PASS  d1280 1단계: 선택 사항 묶음은 접힘
+PASS  d1280 1단계 상단: ‘회사 브리프’ 제목·도입문 없이 단계 제목(h1)과 질문 — {"h1":"3단계 중 1단계: 방문 목적","q":"이번 CES에서 어떤 상대를 만나 무엇을 논의하고 싶으십니까?","pageTitle":0,"why":0,"nextLegend":"방문 목표","firstChoiceTop":265,"vh":900,"save":"입력 내용은 현재 브라우저 탭에 임시 저장됩니다."}
+PASS  d1280 선택해도 라벨 굵기·폭·높이·이웃 위치 불변 — {"fw":"400","w":138.42,"h":44,"x":240,"nextX":386.42,"ls":"normal"}
+PASS  d1280 복수 선택(체크박스)도 라벨 불변 — 400,264.953125,512.953125
+PASS  d1280 키보드 초점: 선택된 라벨에 잉크 외곽선(초점)과 주황 테두리(선택)가 따로 보임 — {"checked":true,"value":"vehicle-sensor","outline":"solid 2px rgb(23, 23, 23)","border":"rgb(217, 72, 15)","bg":"rgb(255, 243, 236)","otherBorder":"rgb(216, 216, 209)","otherOutline":"none"}
+PASS  d1280 마우스로 고르면 선택(주황)만, 초점 외곽선 없음 — {"outline":"none","border":"rgb(217, 72, 15)"}
+PASS  d1280 1단계 오류 5개 → 하나 고치면 4개(요약·인라인·aria-invalid 일치) — {"e0":{"summary":5,"title":"확인할 항목 5개","inline":5,"invalid":5},"e1":{"summary":4,"title":"확인할 항목 4개","inline":4,"invalid":4}}
+PASS  d1280 오류 요약 링크 → 그 질문으로 초점 — #f-productCategory → f-productCategory
+PASS  d1280 3단계: 펼쳐진 묶음 없음, 보이는 라디오 0개 — {"panelsOpen":0,"toggles":["false","false","false","false"],"visibleRadios":0,"label":"부스 후보 보기","inView":true}
+PASS  d1280 3단계: ‘부스 후보 보기’ 버튼이 첫 화면 안, 고른 것 없으면 ‘선택 사항입니다.’ — {"panelsOpen":0,"toggles":["false","false","false","false"],"visibleRadios":0,"label":"부스 후보 보기","inView":true}
+PASS  d1280 발표 목록 펼침 → 목록 제목으로 초점
+PASS  d1280 발표를 고르면 고른 목록에 바로 표시
+PASS  d1280 새로고침 후 3단계·고른 값 유지
+PASS  d1280 3단계: 고객용 문체·용어 유지
+PASS  d1280 3단계: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 브리프 콘솔 오류 없음
+PASS  d1280 A: 후보 dSPACE 한 곳 — dSPACE
+PASS  d1280 A: 추천 이유·현장 질문 각각 표시
+PASS  d1280 A: 협업·미팅 확정 표현 없음
+PASS  d1280 A: 가상 제품명은 글자로 표시
+PASS  d1280 A: 카드 안 부스 위치 한 번만 — 1
+PASS  d1280 A: 루트 버튼은 후보 목록 뒤 한 곳, 아직 안 담았으면 보조 링크 — {"text":"발표 일정 보기","cls":"btn-text route-skip","afterList":true}
+PASS  d1280 A 부스 발견: 고객용 문체·용어 유지
+PASS  d1280 A 부스 발견: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 B: 우선 추천 없이 유통 지원 역할을 조건부로 표시 — 검토한 50곳에서 요청하신 해외 유통사 역할과 제품 관련성을 함께 확인한 우선 추천 기업이 없습니다.
+PASS  d1280 B: A의 기술 후보를 다시 보이지 않음
+PASS  d1280 B: 관심 기업에 dSPACE를 넣어도 판정 동일 — 입력한 관심 기업 dSPACE 검토한 기업입니다. 현재 조건에서 우선 추천할 근거는 미확인입니다.
+PASS  d1280 B: 후보 0곳이면 ‘발표 일정 보기’가 주 버튼 — 발표 일정 보기 / btn btn-primary
+PASS  d1280 B: 후보 없어도 필수 세션으로 루트 계산 계속 — W218 발표는 Standard 패스로 입장할 수 없습니다.
+PASS  d1280 B: 버튼이 말한 대로 부스 없이 발표만, 필수 발표 1개 — 필수
+PASS  d1280 개인정보: 외부 요청 0·이름 포함 요청 0·GET 외 요청 0 — 총 64건
+PASS  d1280 개인정보: 주소·콘솔에 이름 없음
+PASS  d1280 개인정보: 영구 저장소 미사용, sessionStorage에만 존재 — {"local":0,"cookie":"","idb":0,"caches":0,"sw":0,"sessionHas":true}
+PASS  d1280 결과 ‘입력 지우기’: 확인 단계, 취소하면 그대로·초점 복귀 — {"hidden":true,"focus":"입력 지우기","stops":1}
+PASS  d1280 입력 지우기 후 복원 없음 — ["아직 비교할 일정이 없습니다.","아직 비교할 일정이 없습니다.","아직 방문 조건이 없습니다.","아직 비교할 일정이 없습니다.","아직 방문 조건이 없습니다.",""]
+PASS  d1280 지운 직후 안내 표시 — 입력을 지웠습니다.
+PASS  d1280 A·B 콘솔 오류 없음
+PASS  d1280 꺾쇠·따옴표 입력은 글자로 표시(요소·스크립트 생성 없음) — {"img":0,"b":0,"x":false}
+PASS  d1280 꺾쇠 포함 관심 기업명은 표본 밖으로 처리
+PASS  d1280 메모는 평문으로 복사
+PASS  d1280 인쇄물에 글자로 표시
+PASS  d1280 80자 제품명 표시
+PASS  d1280 긴 제품명 부스 발견: 고객용 문체·용어 유지
+PASS  d1280 긴 제품명 부스 발견: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 긴 제품명 루트 비교: 고객용 문체·용어 유지
+PASS  d1280 긴 제품명 루트 비교: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  d1280 81자 이상(저장값 조작)은 오류 안내, 화면 유지 — 입력에 확인할 항목이 있습니다.
+PASS  d1280 특수문자 흐름 콘솔 오류 없음
+PASS  d1280 예시와 직접 입력(같은 조건) 결과 동일 — Standard 패스($149)로 필수 일정을 모두 넣을 수 있습니다.
+PASS  m390 예시와 직접 입력(같은 조건) 결과 동일 — Standard 패스($149)로 필수 일정을 모두 넣을 수 있습니다.
+PASS  m390 결과 ‘수정 입장 예산’ → 2단계 예산 칸에 초점 — f-budget
+PASS  m390 예시 ↔ 내 입력: 양쪽 값 보존 — {"product":true,"counterpart":true} / 1/6(수) 10:30–16:00 · 입장 예산 $500 · 1인 기준
+PASS  m390 ‘예시 처음 값으로’ → 예산 $300
+PASS  m390 브리프 ‘입력 지우기’: 취소하면 그대로, 확인하면 예시·내 입력 모두 지움 — 300 / 입력을 지웠습니다. / drafts 0
+PASS  m390 예시·내 입력 콘솔 오류 없음
+PASS  d1280 복사 권한 거부: 안내 + 직접 복사 칸(초점·전체 선택) — 자동 복사를 사용할 수 없습니다. 아래 메모를 선택해 복사할 수 있습니다.
+PASS  d1280 복사 권한 거부 콘솔 오류 없음
+PASS  폭 320 /: 고객용 문체·용어 유지
+PASS  폭 320 /: 가로 넘침 없음 — scrollWidth 320 / viewport 320
+PASS  폭 320 /brief: 고객용 문체·용어 유지
+PASS  폭 320 /brief: 가로 넘침 없음 — scrollWidth 320 / viewport 320
+PASS  폭 320 /booths: 고객용 문체·용어 유지
+PASS  폭 320 /booths: 가로 넘침 없음 — scrollWidth 320 / viewport 320
+PASS  폭 320 /routes: 고객용 문체·용어 유지
+PASS  폭 320 /routes: 가로 넘침 없음 — scrollWidth 320 / viewport 320
+PASS  폭 320: 패스 선택지 2개 비용표 넘침 0 — cost-table n2 -16.0px
+PASS  폭 320: 비교표 오른쪽 끝이 화면 안(안을 나란히 둬도) — -16px
+PASS  폭 320 콘솔 오류 없음
+PASS  폭 390 /: 고객용 문체·용어 유지
+PASS  폭 390 /: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  폭 390 /brief: 고객용 문체·용어 유지
+PASS  폭 390 /brief: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  폭 390 /booths: 고객용 문체·용어 유지
+PASS  폭 390 /booths: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  폭 390 /routes: 고객용 문체·용어 유지
+PASS  폭 390 /routes: 가로 넘침 없음 — scrollWidth 390 / viewport 390
+PASS  폭 390: 패스 선택지 2개 비용표 넘침 0 — cost-table n2 -16.0px
+PASS  폭 390: 비교표 오른쪽 끝이 화면 안(안을 나란히 둬도) — -16px
+PASS  폭 390: 결과 첫 화면에 안 이름·미확인 비용·예산 충족 — {"names":true,"unknown":true,"budget":true}
+PASS  폭 390 콘솔 오류 없음
+PASS  폭 1280@200% /: 고객용 문체·용어 유지
+PASS  폭 1280@200% /: 가로 넘침 없음 — scrollWidth 640 / viewport 640
+PASS  폭 1280@200% /brief: 고객용 문체·용어 유지
+PASS  폭 1280@200% /brief: 가로 넘침 없음 — scrollWidth 640 / viewport 640
+PASS  폭 1280@200% /booths: 고객용 문체·용어 유지
+PASS  폭 1280@200% /booths: 가로 넘침 없음 — scrollWidth 640 / viewport 640
+PASS  폭 1280@200% /routes: 고객용 문체·용어 유지
+PASS  폭 1280@200% /routes: 가로 넘침 없음 — scrollWidth 640 / viewport 640
+PASS  폭 1280@200%: 패스 선택지 2개 비용표 넘침 0 — cost-table n2 -25.6px
+PASS  폭 1280@200%: 비교표 오른쪽 끝이 화면 안(안을 나란히 둬도) — -26px
+PASS  폭 1280@200% 콘솔 오류 없음
+PASS  폭 768 /: 고객용 문체·용어 유지
+PASS  폭 768 /: 가로 넘침 없음 — scrollWidth 768 / viewport 768
+PASS  폭 768 /brief: 고객용 문체·용어 유지
+PASS  폭 768 /brief: 가로 넘침 없음 — scrollWidth 768 / viewport 768
+PASS  폭 768 /booths: 고객용 문체·용어 유지
+PASS  폭 768 /booths: 가로 넘침 없음 — scrollWidth 768 / viewport 768
+PASS  폭 768 /routes: 고객용 문체·용어 유지
+PASS  폭 768 /routes: 가로 넘침 없음 — scrollWidth 768 / viewport 768
+PASS  폭 768: 패스 선택지 2개 비용표 넘침 0 — cost-table n2 -30.7px
+PASS  폭 768: 비교표 오른쪽 끝이 화면 안(안을 나란히 둬도) — -31px
+PASS  폭 768: 결과 첫 화면에 안 이름·미확인 비용·예산 충족 — {"names":true,"unknown":true,"budget":true}
+PASS  폭 768 콘솔 오류 없음
+PASS  폭 1280 /: 고객용 문체·용어 유지
+PASS  폭 1280 /: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  폭 1280 /brief: 고객용 문체·용어 유지
+PASS  폭 1280 /brief: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  폭 1280 /booths: 고객용 문체·용어 유지
+PASS  폭 1280 /booths: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  폭 1280 /routes: 고객용 문체·용어 유지
+PASS  폭 1280 /routes: 가로 넘침 없음 — scrollWidth 1280 / viewport 1280
+PASS  폭 1280: 패스 선택지 2개 비용표 넘침 0 — cost-table n2 -100.0px
+PASS  폭 1280: 비교표 오른쪽 끝이 화면 안(안을 나란히 둬도) — -280px
+PASS  폭 1280: 결과 첫 화면에 안 이름·미확인 비용·예산 충족 — {"names":true,"unknown":true,"budget":true}
+PASS  고대비(forced-colors): 담은 부스 버튼에 외곽선 — solid
+PASS  폭 1280 콘솔 오류 없음
+PASS  d1280 운영 데이터 패치 적용 준비
+PASS  d1280 운영 설명의 꺾쇠·따옴표는 글자로 표시 — {"y":false,"z":false,"img":0,"b":0}
+PASS  d1280 잘못된 주소·필수 필드 누락·세션 페이지 근거 전시사는 표시 안 함 — dSPACE, Test <b>Co</b> "Q", Test unconfirmed-loc
+PASS  d1280 출처 링크는 HTTPS만 — https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001eXqrVQAS https://www.dspace.com/en/inc/home/company/events/othertradeshows/ces-2027.cfm https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001eXqrVQAS https://www.dspace.com/en/inc/home/company/events/othertradeshows/ces-2027.cfm https://www.dspace.com/en/inc/home/company/events/othertradeshows/ces-2027.cfm https://example.com/test https://example.com/test https://example.com/test https://example.com/test
+PASS  d1280 위치 미확인 후보는 담기 비활성
+PASS  d1280 운영 데이터 제외 건수 안내 — 운영 데이터 4건은 필수 항목이나 공식 출처가 맞지 않아 후보 판단에서 뺐습니다.
+PASS  d1280 후보 2곳 이상이어도 루트 버튼은 목록 뒤 한 곳
+PASS  d1280 운영 데이터 이상값에도 화면 동작
+PASS  m390 구버전 저장값: 멈추지 않고 확인 요청 — 입력에 확인할 항목이 있습니다. / 입력에 확인할 항목이 있습니다.
+PASS  m390 구버전 저장값: 브리프에서 이전 값 유지
+PASS  m390 손상된 저장값: 빈 화면 아님 — 입력에 확인할 항목이 있습니다.
+PASS  m390 저장값 이상 콘솔 오류 없음
+
+503/503 통과

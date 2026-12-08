@@ -1,0 +1,590 @@
+TAP version 13
+# Subtest: F-01 희망 목록 견적은 방문일·시간·겹침·입장 불가를 반영합니다
+    # Subtest: 방문일이 다른 회차는 이 방문일의 구매 판단에서 뺍니다
+    not ok 1 - 방문일이 다른 회차는 이 방문일의 구매 판단에서 뺍니다
+      ---
+      duration_ms: 9.307294
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:26:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'unconfirmed'
+        - 'not-on-visit'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'not-on-visit'
+      actual: 'unconfirmed'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:29:20)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 같은 시간의 선택 트랙 3개는 하나만 견적에 남기고, 필수끼리 겹치면 구매를 확정하지 않습니다
+    not ok 2 - 같은 시간의 선택 트랙 3개는 하나만 견적에 남기고, 필수끼리 겹치면 구매를 확정하지 않습니다
+      ---
+      duration_ms: 9.939329
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:34:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'premium-only'
+        - 'standard-or-premium'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'standard-or-premium'
+      actual: 'premium-only'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:38:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 입장 불가로 입력한 외부 행사의 티켓은 합산하지 않습니다
+    not ok 3 - 입장 불가로 입력한 외부 행사의 티켓은 합산하지 않습니다
+      ---
+      duration_ms: 2.973546
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:44:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'ineligible',
+        +   100,
+        +   100
+        -   0,
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'ineligible'
+        1: 0
+        2: 0
+      actual:
+        0: 'ineligible'
+        1: 100
+        2: 100
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:46:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - F-01 희망 목록 견적은 방문일·시간·겹침·입장 불가를 반영합니다
+  ---
+  duration_ms: 23.177637
+  type: 'suite'
+  location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:25:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: F-04·F-05 비용 비교와 절대 예산 탐색
+    # Subtest: 비용 관점은 확정 $1,750 Premium 안이 $349부터 가능한 안을 이기지 않습니다
+    not ok 1 - 비용 관점은 확정 $1,750 Premium 안이 $349부터 가능한 안을 이기지 않습니다
+      ---
+      duration_ms: 9.042257
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:50:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        1750 !== 349
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 349
+      actual: 1750
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:53:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 혼자서도 절대 예산을 넘는 활동이 탐색 자리를 차지해 무료 활동을 밀어내지 않습니다
+    not ok 2 - 혼자서도 절대 예산을 넘는 활동이 탐색 자리를 차지해 무료 활동을 밀어내지 않습니다
+      ---
+      duration_ms: 40.889421
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:56:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        'empty' !== 'ok'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'ok'
+      actual: 'empty'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:61:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 2 - F-04·F-05 비용 비교와 절대 예산 탐색
+  ---
+  duration_ms: 50.111048
+  type: 'suite'
+  location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:49:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: F-07 같은 건물 구역과 셔틀 운행 경계
+    # Subtest: Venetian Expo의 홀 부스와 회차는 같은 건물로 계산합니다
+    not ok 1 - Venetian Expo의 홀 부스와 회차는 같은 건물로 계산합니다
+      ---
+      duration_ms: 0.829484
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:66:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'Mandalay Bay',
+        +   'Mandalay Bay Hotel & Casino',
+            'Venetian Expo',
+        +   'Venetian Expo Hall G',
+        +   'Venetian Expo Halls A–D'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Mandalay Bay'
+        1: 'Venetian Expo'
+      actual:
+        0: 'Mandalay Bay'
+        1: 'Mandalay Bay Hotel & Casino'
+        2: 'Venetian Expo'
+        3: 'Venetian Expo Hall G'
+        4: 'Venetian Expo Halls A–D'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:68:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 운행 시간과 겹치는 구간이 배차 간격보다 짧으면 셔틀로 안내하지 않고, 방향별 승차장 경로 미확인을 밝힙니다
+    not ok 2 - 운행 시간과 겹치는 구간이 배차 간격보다 짧으면 셔틀로 안내하지 않고, 방향별 승차장 경로 미확인을 밝힙니다
+      ---
+      duration_ms: 0.486558
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:76:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + {
+        +   text: '9번 Tech Express: Central Plaza, Monorail 역 보행 연결로 근처 → Venetian Expo 앞 Sands Avenue 도로변. 1/9(토) 운행 07:30–16:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.',
+        +   url: 'https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf'
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+        text: '9번 Tech Express: Central Plaza, Monorail 역 보행 연결로 근처 → Venetian Expo 앞 Sands Avenue 도로변. 1/9(토) 운행 07:30–16:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.'
+        url: 'https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:79:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - F-07 같은 건물 구역과 셔틀 운행 경계
+  ---
+  duration_ms: 1.583864
+  type: 'suite'
+  location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:65:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: F-08·F-09·C-04·C-05·C-06 판정과 설명
+    # Subtest: 같은 부스를 필수 목표로 지정하면 선택 기업 방문이어도 견적에서 필수입니다
+    not ok 1 - 같은 부스를 필수 목표로 지정하면 선택 기업 방문이어도 견적에서 필수입니다
+      ---
+      duration_ms: 6.637486
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:90:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        'nice' !== 'must'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'must'
+      actual: 'nice'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:94:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 보유 트랙 2개에 세 번째 트랙을 더하면 개별 트랙이 아니라 Premium이 필요하다고 안내합니다
+    not ok 2 - 보유 트랙 2개에 세 번째 트랙을 더하면 개별 트랙이 아니라 Premium이 필요하다고 안내합니다
+      ---
+      duration_ms: 3.605759
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:96:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /Premium\(보유 Standard면 업그레이드\)이 필요합니다/. Input:
+        
+        'Health 트랙 또는 Premium이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 선택하십시오.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Health 트랙 또는 Premium이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 선택하십시오.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:101:20)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 대표단 조건부 교육비를 확정 금액처럼 쓰지 않습니다
+    not ok 3 - 대표단 조건부 교육비를 확정 금액처럼 쓰지 않습니다
+      ---
+      duration_ms: 4.835395
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:103:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /추가 입장비는 \$844입니다/. Input:
+        
+        '선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 $495입니다.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 $495입니다.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:106:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 교육과 유료 트랙을 함께 담으면 미확인 트랙 추가금을 함께 밝힙니다
+    ok 4 - 교육과 유료 트랙을 함께 담으면 미확인 트랙 추가금을 함께 밝힙니다
+      ---
+      duration_ms: 7.182491
+      type: 'test'
+      ...
+    # Subtest: 이미 산 트랙의 회차와 새로 사야 할 트랙의 회차를 나눠 설명합니다
+    not ok 5 - 이미 산 트랙의 회차와 새로 사야 할 트랙의 회차를 나눠 설명합니다
+      ---
+      duration_ms: 10.72513
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:116:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        The expression evaluated to a falsy value:
+        
+          assert.ok(access.some((t) => /^‘The Invisible Health System’에는 Health 트랙/.test(t)))
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:120:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 목록 밖 필수가 남으면 필수를 모두 담았다고 쓰지 않습니다
+    not ok 6 - 목록 밖 필수가 남으면 필수를 모두 담았다고 쓰지 않습니다
+      ---
+      duration_ms: 3.952435
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:125:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        undefined !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:127:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 4 - F-08·F-09·C-04·C-05·C-06 판정과 설명
+  ---
+  duration_ms: 37.293676
+  type: 'suite'
+  location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:89:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: C-01·F-10 분 단위 시각의 부스 배치
+    # Subtest: 10:31~11:31에 같은 홀 부스 두 곳을 10분 여유로 잇습니다
+    not ok 1 - 10:31~11:31에 같은 홀 부스 두 곳을 10분 여유로 잇습니다
+      ---
+      duration_ms: 5.202338
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:134:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        'conflict' !== 'ok'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'ok'
+      actual: 'conflict'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:136:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 근거 있는 이동시간이 5분 단위가 아니어도 들어갈 수 있으면 배치합니다
+    not ok 2 - 근거 있는 이동시간이 5분 단위가 아니어도 들어갈 수 있으면 배치합니다
+      ---
+      duration_ms: 0.455838
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:143:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - [
+        -   [
+        -     'talk',
+        -     600
+        -   ],
+        -   [
+        -     'booth',
+        -     637
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'talk'
+          1: 600
+        1:
+          0: 'booth'
+          1: 637
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:151:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 5 - C-01·F-10 분 단위 시각의 부스 배치
+  ---
+  duration_ms: 5.760312
+  type: 'suite'
+  location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:133:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: C-02·C-03 예산 입력과 외부 티켓 합산
+    # Subtest: 통화 기호·쉼표만 있거나 쉼표 위치가 틀린 금액을 오류로 돌려줍니다
+    not ok 1 - 통화 기호·쉼표만 있거나 쉼표 위치가 틀린 금액을 오류로 돌려줍니다
+      ---
+      duration_ms: 0.24921
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:155:5'
+      failureType: 'testCodeFailure'
+      error: '$'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: ~
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:157:20)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 외부 티켓을 더한 금액으로 각 구매 방법의 예산도 판정합니다
+    not ok 2 - 외부 티켓을 더한 금액으로 각 구매 방법의 예산도 판정합니다
+      ---
+      duration_ms: 11.296543
+      type: 'test'
+      location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:161:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            449,
+        +   'within',
+        +   51
+        -   'over',
+        -   49
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 449
+        1: 'over'
+        2: 49
+      actual:
+        0: 449
+        1: 'within'
+        2: 51
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/work/.test-build/tests/addenda.test.js:165:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 6 - C-02·C-03 예산 입력과 외부 티켓 합산
+  ---
+  duration_ms: 11.634222
+  type: 'suite'
+  location: '/projects/sandbox/review4/work/.test-build/tests/addenda.test.js:154:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..6
+# tests 17
+# suites 6
+# pass 1
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 243.289898

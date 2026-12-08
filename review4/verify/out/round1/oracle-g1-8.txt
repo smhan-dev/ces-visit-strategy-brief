@@ -1,0 +1,19 @@
+{
+ "seed": 8,
+ "n": 4000,
+ "grid": 1,
+ "stats": {
+  "cases": 3675,
+  "feasMismatch": 0,
+  "lunchMismatch": 0,
+  "movesMismatch": 0,
+  "invalid": 0,
+  "skippedEligibility": 26,
+  "feasible": 1899,
+  "needLunchFeasible": 701,
+  "lunchFeasible": 674,
+  "feasibleNoLunch": 27,
+  "multiFlexFeasible": 683,
+  "movesPositive": 1067
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "seed": 3,
+ "n": 2500,
+ "summary": {
+  "needs-track-but-owned": 1408,
+  "budget-unconfirmed-vs-quote-over": 2,
+  "addable-at-max-stops": 76,
+  "track-cost-reason-but-owned": 32,
+  "headline-mentions-must-without-must": 11
+ }
+}
+
+## needs-track-but-owned
+{"seed":3,"k":186,"date":"2027-01-06","delegation":"reviewing","interests":[],"food":true,"avail":"09:00-15:20","heldPass":"standard","ownedTracks":["Retail"],"budgetUsd":1312.5,"policy":"limit","targets":["CES27-f2261933312bcfcd:nice"],"id":"CES27-7694413f76cc8fde"}
+{"seed":3,"k":186,"date":"2027-01-06","delegation":"reviewing","interests":[],"food":true,"avail":"09:00-15:20","heldPass":"standard","ownedTracks":["Retail"],"budgetUsd":1312.5,"policy":"limit","targets":["CES27-f2261933312bcfcd:nice"],"id":"CES27-36a7ee91ff7d4af8"}
+
+## budget-unconfirmed-vs-quote-over
+{"seed":3,"k":21,"date":"2027-01-08","delegation":"secured","interests":[],"food":false,"avail":"09:20-17:00","heldPass":"none","budgetUsd":0,"policy":"limit","targets":["CES27-dc9fc5c64a0ff80b:must","CES27-7cc8214dc8472f09:must","CES27-7360164190191815:must","CES27-477854566cb72dc0:must","ces27-booth-0014V00002uhYySQAU-NN-1-3061:nice"],"text":"절대 예산 안에서 구매할 수 있는 조합을 확인하지 못했습니다. 가격 또는 적용 조건을 확인해야 합니다."}
+{"seed":3,"k":493,"date":"2027-01-07","delegation":"reviewing","interests":["sdv","mobility-business"],"food":false,"avail":"09:30-13:40","heldPass":"none","budgetUsd":1312.5,"policy":"limit","targets":["CES27-5ef2122e3d48801d:must","CES27-b754de72eff90d74:nice","CES27-9fa0c6b204efedd8:nice","CES27-a3b66de0506c0e45:must","CES27-cd7ac1e79270e453:must","CES27-22c410b4ff7ea85b:must","ces27-booth-0013000001Mf9qLAAR-NN-1-3067:must"],"text":"절대 예산 안에서 구매할 수 있는 조합을 확인하지 못했습니다. 가격 또는 적용 조건을 확인해야 합니다."}
+
+## addable-at-max-stops
+{"seed":3,"k":1432,"date":"2027-01-07","delegation":"none","interests":["sdv","mobility-business"],"food":false,"avail":"10:10-16:10","heldPass":"premium","budgetUsd":1312.5,"policy":"target","targets":["CES27-d676b46463792d58:must","booth-dspace:must"],"option":"CES27-220d0c2ce4b4c964|CES27-d676b46463792d58|booth-dspace|session-aptiv-beyond-prompt|session-vehicle-data-value","id":"CES27-9e3c7489b99acb95"}
+{"seed":3,"k":135,"date":"2027-01-06","delegation":"none","interests":["sdv","mobility-business"],"food":true,"avail":"09:10-16:30","heldPass":"none","budgetUsd":1750,"policy":"limit","targets":["CES27-3ab6745b0da56f88:nice","CES27-f2261933312bcfcd:must","ces27-booth-0013000001Mf9qLAAR-NN-1-3067:must"],"option":"CES27-3ab6745b0da56f88|CES27-f2261933312bcfcd|ces27-booth-0013000001Mf9qLAAR-NN-1-3067|ces27-exhibit-M-1-62100|session-ey-disposable-car","id":"CES27-545aabb652d98c90"}
+
+## track-cost-reason-but-owned
+{"seed":3,"k":1361,"date":"2027-01-08","delegation":"reviewing","interests":[],"food":true,"avail":"11:40-15:20","heldPass":"standard","ownedTracks":["Resilient Communities"],"budgetUsd":3000,"policy":"target","targets":["CES27-990d1eb85aba36af:nice","CES27-cb5c00f21315046d:must"],"id":"CES27-990d1eb85aba36af","reason":"Resilient Communities 트랙 비용을 피하려고 뺐습니다."}
+{"seed":3,"k":667,"date":"2027-01-07","delegation":"secured","interests":[],"food":true,"avail":"10:10-14:40","heldPass":"standard","ownedTracks":["Quantum Means Business: A Quantum World Congress Program"],"budgetUsd":1750,"policy":"limit","targets":["CES27-cbee0d04d35342a3:nice","CES27-03e9cabf7107307d:nice","CES27-ac1a311d63be226a:must"],"id":"CES27-03e9cabf7107307d","reason":"Quantum Means Business: A Quantum World Congress Program 트랙 비용을 피하려고 뺐습니다."}
+
+## headline-mentions-must-without-must
+{"seed":3,"k":287,"date":"2027-01-07","delegation":"secured","interests":[],"food":false,"avail":"10:10-14:50","heldPass":"standard","ownedTracks":["Home Entertainment and Streaming"],"budgetUsd":349,"policy":"limit","targets":["CES27-94c4d97ea55dd0bd:nice"],"headline":"필수 목표를 넣을 수 있는 루트가 없습니다.","budgetIssue":"unconfirmed"}
+{"seed":3,"k":816,"date":"2027-01-07","delegation":"none","interests":[],"food":true,"avail":"09:30-16:50","heldPass":"standard","budgetUsd":500,"policy":"limit","targets":["CES27-5fceab96c6fabd0d:nice"],"headline":"필수 목표를 넣을 수 있는 루트가 없습니다.","budgetIssue":"unconfirmed"}

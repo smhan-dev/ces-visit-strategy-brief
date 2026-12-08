@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".verify-build",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noEmitOnError": false
+  },
+  "include": ["src/engine", "src/data", "src/events", "src/config.ts", "src/store.ts", "tests/node-shim.d.ts", "verify"]
+}

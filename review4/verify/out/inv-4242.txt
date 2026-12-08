@@ -1,0 +1,25 @@
+{
+ "seed": 4242,
+ "n": 300,
+ "summary": {
+  "needs-track-but-owned": 147,
+  "addable-at-max-stops": 54,
+  "budget-unconfirmed-vs-quote-over": 1,
+  "track-cost-reason-but-owned": 4
+ }
+}
+
+## needs-track-but-owned
+{"seed":4242,"k":133,"date":"2027-01-07","avail":"09:40-17:40","heldPass":"standard","ownedTracks":["Health"],"budgetUsd":844,"policy":"limit","targets":["CES27-d5b713497899edd4:must"],"id":"CES27-22c410b4ff7ea85b"}
+{"seed":4242,"k":133,"date":"2027-01-07","avail":"09:40-17:40","heldPass":"standard","ownedTracks":["Health"],"budgetUsd":844,"policy":"limit","targets":["CES27-d5b713497899edd4:must"],"id":"CES27-4dfdf1f532a8b118"}
+
+## addable-at-max-stops
+{"seed":4242,"k":276,"date":"2027-01-07","avail":"09:40-17:40","heldPass":"premium","budgetUsd":0,"policy":"target","targets":["CES27-3e2d73889fa77cd2:nice","CES27-695c7984f9635013:nice"],"option":"CES27-220d0c2ce4b4c964|CES27-695c7984f9635013|CES27-94448c49f40f630d|session-aptiv-beyond-prompt|session-vehicle-data-value","id":"CES27-5ef2122e3d48801d"}
+{"seed":4242,"k":276,"date":"2027-01-07","avail":"09:40-17:40","heldPass":"premium","budgetUsd":0,"policy":"target","targets":["CES27-3e2d73889fa77cd2:nice","CES27-695c7984f9635013:nice"],"option":"CES27-220d0c2ce4b4c964|CES27-695c7984f9635013|CES27-94448c49f40f630d|session-aptiv-beyond-prompt|session-vehicle-data-value","id":"CES27-61ee41f4dd790a6c"}
+
+## budget-unconfirmed-vs-quote-over
+{"seed":4242,"k":104,"date":"2027-01-07","avail":"12:50-15:30","heldPass":"none","budgetUsd":500,"policy":"limit","targets":["CES27-9b088df1677a8044:must","CES27-c261d623059a56e3:must","CES27-94c4d97ea55dd0bd:must","CES27-220d0c2ce4b4c964:must","CES27-a1a42452b052c765:nice","CES27-5683fec3dd8df723:nice"],"text":"절대 예산 안에서 구매할 수 있는 조합을 확인하지 못했습니다. 가격 또는 적용 조건을 확인해야 합니다."}
+
+## track-cost-reason-but-owned
+{"seed":4242,"k":187,"date":"2027-01-06","avail":"12:30-17:40","heldPass":"standard","ownedTracks":["connect2car"],"budgetUsd":1312.5,"policy":"target","targets":["invite-sae-roundtable:must","CES27-2c7f22c381e362a8:nice"],"id":"CES27-dd07610a400dbe89","reason":"Connect2Car: Connected Vehicle Intelligence 트랙 비용을 피하려고 뺐습니다. 넣으면 점심·휴식 여유(40분)가 사라집니다."}
+{"seed":4242,"k":187,"date":"2027-01-06","avail":"12:30-17:40","heldPass":"standard","ownedTracks":["connect2car"],"budgetUsd":1312.5,"policy":"target","targets":["invite-sae-roundtable:must","CES27-2c7f22c381e362a8:nice"],"id":"CES27-b51c0b6310553571","reason":"Connect2Car: Connected Vehicle Intelligence 트랙 비용을 피하려고 뺐습니다."}

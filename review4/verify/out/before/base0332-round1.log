@@ -1,0 +1,465 @@
+TAP version 13
+# Subtest: T1 시간상 넣을 수 없는 활동은 구매 판단에서 뺍니다
+    # Subtest: 14:15 시작: 필수 부스만 남고 Health 구매를 권하지 않습니다
+    not ok 1 - 14:15 시작: 필수 부스만 남고 Health 구매를 권하지 않습니다
+      ---
+      duration_ms: 14.476234
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:35:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /옮겨도 함께 넣을 수 없습니다/. Input:
+        
+        'Health 트랙 비용을 피하려고 뺐습니다. 넣더라도 ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Health 트랙 비용을 피하려고 뺐습니다. 넣더라도 ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:42:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 13:45 시작: 두 곳을 잇는 안을 허용하되 도착 시각은 미확인이고 셔틀 10분은 배차 간격입니다
+    not ok 2 - 13:45 시작: 두 곳을 잇는 안을 허용하되 도착 시각은 미확인이고 셔틀 10분은 배차 간격입니다
+      ---
+      duration_ms: 8.72397
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:57:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        undefined !== []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:67:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..2
+not ok 1 - T1 시간상 넣을 수 없는 활동은 구매 판단에서 뺍니다
+  ---
+  duration_ms: 24.073556
+  type: 'suite'
+  location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:34:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: T2 구매안별 방문안과 예산 판정(13:45, 절대 상한 $300)
+    # Subtest: Standard 보유: Standard만 확정 $0, 트랙 추가·Premium 전환은 두 곳 배치·금액 미확인
+    not ok 1 - Standard 보유: Standard만 확정 $0, 트랙 추가·Premium 전환은 두 곳 배치·금액 미확인
+      ---
+      duration_ms: 6.812641
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:73:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'plans')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        plansFor (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:72:19)
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:74:19)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: 패스 없음·12/8 등록: Standard $349·Premium $1,750으로 세 안 모두 상한 초과
+    not ok 2 - 패스 없음·12/8 등록: Standard $349·Premium $1,750으로 세 안 모두 상한 초과
+      ---
+      duration_ms: 7.061119
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:86:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'plans')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        plansFor (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:72:19)
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:87:19)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Premium 보유는 보유 Premium 한 가지 안만 비교합니다
+    not ok 3 - Premium 보유는 보유 Premium 한 가지 안만 비교합니다
+      ---
+      duration_ms: 6.890669
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:95:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'plans')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        plansFor (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:72:19)
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:96:19)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 업그레이드 정산액이 0보다 크다는 판단은 공개 가격표에서 나옵니다
+    not ok 4 - 업그레이드 정산액이 0보다 크다는 판단은 공개 가격표에서 나옵니다
+      ---
+      duration_ms: 0.450979
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:100:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:101:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 2 - T2 구매안별 방문안과 예산 판정(13:45, 절대 상한 $300)
+  ---
+  duration_ms: 21.507095
+  type: 'suite'
+  location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:70:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: T3 미팅 준비와 입장 판단을 분리합니다
+    # Subtest: standard 보유: 공개 공동관만 일정에 넣고 추가금 $0
+    not ok 1 - standard 보유: 공개 공동관만 일정에 넣고 추가금 $0
+      ---
+      duration_ms: 7.003561
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:107:9'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'check-access'
+        - 'confirmed'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'confirmed'
+      actual: 'check-access'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:113:20)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: premium 보유: 공개 공동관만 일정에 넣고 추가금 $0
+    not ok 2 - premium 보유: 공개 공동관만 일정에 넣고 추가금 $0
+      ---
+      duration_ms: 7.169358
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:107:9'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'check-access'
+        - 'confirmed'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'confirmed'
+      actual: 'check-access'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:113:20)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - T3 미팅 준비와 입장 판단을 분리합니다
+  ---
+  duration_ms: 14.442617
+  type: 'suite'
+  location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:105:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 입장·비용 판정과 사유
+    # Subtest: 별도 교육 $495: 희망 예산 $195 초과, 절대 상한 초과, 기구매 $0. 선택으로 바꿔도 확인된 가격을 유지합니다
+    ok 1 - 별도 교육 $495: 희망 예산 $195 초과, 절대 상한 초과, 기구매 $0. 선택으로 바꿔도 확인된 가격을 유지합니다
+      ---
+      duration_ms: 22.434224
+      type: 'test'
+      ...
+    # Subtest: 외부 행사: 자격 확보는 티켓 구매가 아니며 남은 조건을 원장 기준으로 밝힙니다
+    not ok 2 - 외부 행사: 자격 확보는 티켓 구매가 아니며 남은 조건을 원장 기준으로 밝힙니다
+      ---
+      duration_ms: 2.836138
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:140:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /남은 조건: 주최자 티켓 \$100 구매\(구매 전\)/. Input:
+        
+        '‘Global Hardware Festival in Las Vegas 2027’(필수): 별도 자격은 확보했다고 입력했습니다. CES 패스의 적용 범위와 회차 입장을 별도로 확인해야 합니다.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '‘Global Hardware Festival in Las Vegas 2027’(필수): 별도 자격은 확보했다고 입력했습니다. CES 패스의 적용 범위와 회차 입장을 별도로 확인해야 합니다.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:147:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 4 - 입장·비용 판정과 사유
+  ---
+  duration_ms: 25.461605
+  type: 'suite'
+  location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:123:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 고객의 원래 선택과 현재 계산에 쓰는 선택
+    # Subtest: 목적을 유통사로 바꾸면 계산에서만 빠지고, 되돌리면 같은 선택과 필수·선택 상태가 돌아옵니다
+    not ok 1 - 목적을 유통사로 바꾸면 계산에서만 빠지고, 되돌리면 같은 선택과 필수·선택 상태가 돌아옵니다
+      ---
+      duration_ms: 11.406595
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:157:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'map')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:165:43)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 같은 공동관의 두 기업은 방문지 한 곳으로 세고 기업별 필수·선택을 유지합니다
+    ok 2 - 같은 공동관의 두 기업은 방문지 한 곳으로 세고 기업별 필수·선택을 유지합니다
+      ---
+      duration_ms: 5.428326
+      type: 'test'
+      ...
+    1..2
+not ok 5 - 고객의 원래 선택과 현재 계산에 쓰는 선택
+  ---
+  duration_ms: 16.982837
+  type: 'suite'
+  location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:156:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 구매안 비교의 후보 보존과 기존 규칙 유지
+    # Subtest: Standard로 걸러진 모빌리티 사업모델 유료 발표가 Premium 비교에서 사라지지 않습니다
+    not ok 1 - Standard로 걸러진 모빌리티 사업모델 유료 발표가 Premium 비교에서 사라지지 않습니다
+      ---
+      duration_ms: 2.407941
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:186:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'plans')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:192:41)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 초청 전용 회차는 어느 구매안에도 넣지 않습니다
+    not ok 2 - 초청 전용 회차는 어느 구매안에도 넣지 않습니다
+      ---
+      duration_ms: 6.91542
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:199:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'plans')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:201:37)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 6 - 구매안 비교의 후보 보존과 기존 규칙 유지
+  ---
+  duration_ms: 9.465517
+  type: 'suite'
+  location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:185:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 이동 판정 재사용
+    # Subtest: 출발·도착 방향과 셔틀 운행 시각을 보존합니다
+    not ok 1 - 출발·도착 방향과 셔틀 운행 시각을 보존합니다
+      ---
+      duration_ms: 0.881246
+      type: 'test'
+      location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:209:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Values have same structure but are not reference-equal:
+        
+        {
+          durationSource: undefined,
+          minutes: null,
+          steps: [
+            {
+              sources: [
+                {
+                  label: '공식 셔틀 운행표',
+                  url: 'https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf'
+                }
+              ],
+              text: '9번 Tech Express: Central Plaza, Monorail 역 보행 연결로 근처 → Venetian Expo 앞 Sands Avenue 도로변. 1/7(목) 운행 07:30–18:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.'
+            }
+          ]
+        }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        minutes: ~
+        steps:
+          0:
+            text: '9번 Tech Express: Central Plaza, Monorail 역 보행 연결로 근처 → Venetian Expo 앞 Sands Avenue 도로변. 1/7(목) 운행 07:30–18:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.'
+            sources:
+              0:
+                label: '공식 셔틀 운행표'
+                url: 'https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf'
+      actual:
+        minutes: ~
+        steps:
+          0:
+            text: '9번 Tech Express: Central Plaza, Monorail 역 보행 연결로 근처 → Venetian Expo 앞 Sands Avenue 도로변. 1/7(목) 운행 07:30–18:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.'
+            sources:
+              0:
+                label: '공식 셔틀 운행표'
+                url: 'https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:219:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 기억 장치를 써도 일정 배치 결과가 같습니다
+    ok 2 - 기억 장치를 써도 일정 배치 결과가 같습니다
+      ---
+      duration_ms: 0.780553
+      type: 'test'
+      ...
+    1..2
+not ok 7 - 이동 판정 재사용
+  ---
+  duration_ms: 1.783534
+  type: 'suite'
+  location: '/projects/sandbox/review4/base0332/.test-build/tests/round1.test.js:205:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..7
+# tests 16
+# suites 7
+# pass 3
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 234.747723

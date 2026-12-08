@@ -1,0 +1,2198 @@
+From 5ab96ce19bebdead3a2e0bbe41fe50f91bf6872e Mon Sep 17 00:00:00 2001
+From: Kiro Agent <244629292+kiro-agent@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 16:59:00 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=ED=8C=A8=EC=8A=A4=EB=B3=84=20=EB=B0=A9?=
+ =?UTF-8?q?=EB=AC=B8=EC=95=88=20=EB=B9=84=EA=B5=90=EC=99=80=20=EC=8B=9C?=
+ =?UTF-8?q?=EA=B0=84=20=EC=9A=B0=EC=84=A0=20=EA=B5=AC=EB=A7=A4=20=ED=8C=90?=
+ =?UTF-8?q?=EB=8B=A8,=20=EA=B3=A0=EA=B0=9D=20=EC=84=A0=ED=83=9D=20?=
+ =?UTF-8?q?=EB=B3=B4=EC=A1=B4=EC=9D=84=20=EC=97=94=EC=A7=84=EC=97=90=20?=
+ =?UTF-8?q?=EB=B0=98=EC=98=81?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+1·2차 독립 검토 잔여 항목
+- 목적이 바뀌어 빠진 기업 활동·부스를 계산에서만 빼고 저장값은 덮어쓰지 않음(inactiveVisits로 사유 반환)
+- 시간표에 넣을 수 없는 활동을 트랙 구매·비용 사유보다 먼저 판정(제외 사유·추가 후보·희망 목록 견적)
+- 필수 충돌·재배치 가능·하루 상한·계획용 여유 부족을 구별해 설명
+- 패스별 비교 진입점 comparePassPlans: Standard만 / 필요한 트랙 추가 / Premium 구매·업그레이드
+  - 검토 중인 패스는 입장 범위, 보유 패스·트랙·티켓은 결제액에 반영하고 구매안 가격으로 예산 판정
+  - 일정 배치와 이동 판정 결과를 구매안 사이에서 공유(방향·날짜·출발·도착 시각 열쇠)
+- 미팅 신청·시연 확인을 입장 확인과 분리, 외부 행사는 자격 확보와 티켓 구매를 따로 판정하고 남은 조건 명시
+- 같은 필수를 모두 충족하는 안은 실제로 더 담은 활동으로 이름을 붙임
+- 업그레이드 정산액 양수 판단을 공개 가격표(Premium 최저가 > Standard 최고가)에서 도출
+
+0332a31 기준 추가 검토(Antigravity F-01~F-10, Codex C-01~C-06)
+- 희망 목록 견적에 방문일·가용 시간·겹침·입장 불가 반영, 필수끼리 겹치면 구매 확정하지 않음
+- 비용 비교를 전순서로 바꿔 확정 고가안이 저가 가능안을 이기지 않게 함
+- 절대 예산에서 단독으로도 예산을 넘는 활동이 탐색 자리를 차지하지 않게 함
+- Venetian Expo·Mandalay Bay 구역 이름 통일, 셔틀 운행 경계를 배차 간격 기준으로 판정
+- 분 단위 가용 시간·이동시간에서 5분 단위가 아닌 방문 시각도 검토
+- 예산 입력의 쉼표·통화 기호 검사, 외부 티켓을 더한 금액으로 구매 방법별 예산 재판정
+- 대표단 조건부 금액·미확인 트랙 추가금·보유 트랙 회차·목록 밖 필수를 요약 문장에 구분 표시
+
+기존 테스트 기대값 변경(이유는 각 테스트에 주석)
+- 14:15 Health 발표를 희망 목록 견적에 넣던 기대값, 다른 날 회차를 견적하던 입력, ‘필수 일정 유지’ 이름
+---
+ scripts/e2e.mjs                       |   4 +-
+ src/engine/movement.ts                |  22 +++
+ src/engine/passPlans.ts               |  94 +++++++++
+ src/engine/plan.ts                    |   6 +-
+ src/engine/recommend.ts               | 273 +++++++++++++++++++-------
+ src/engine/schedule.ts                |  24 ++-
+ src/engine/types.ts                   |   5 +-
+ src/engine/validate.ts                |   9 +-
+ src/engine/verdict.ts                 |  32 ++-
+ src/events/ces2027/movement.ts        |   2 +-
+ src/events/ces2027/passPricing.ts     |  47 +++--
+ src/events/ces2027/plan.ts            |  48 ++++-
+ src/events/ces2027/program.ts         |   4 +-
+ src/events/ces2027/purchasePlans.ts   |  55 ++++++
+ src/events/ces2027/requestedPasses.ts |  99 ++++++++--
+ src/events/ces2027/visits.ts          |  44 ++++-
+ src/ui/booths.ts                      |  23 +--
+ src/ui/requestedPasses.ts             |  13 +-
+ src/ui/routes.ts                      |  14 +-
+ tests/addenda.test.ts                 | 176 +++++++++++++++++
+ tests/admission.test.ts               |  10 +-
+ tests/consistency.test.ts             |   6 +-
+ tests/movement.test.ts                |   5 +-
+ tests/round1.test.ts                  | 237 ++++++++++++++++++++++
+ tests/ux.test.ts                      |   9 +-
+ 25 files changed, 1096 insertions(+), 165 deletions(-)
+ create mode 100644 src/engine/passPlans.ts
+ create mode 100644 src/events/ces2027/purchasePlans.ts
+ create mode 100644 tests/addenda.test.ts
+ create mode 100644 tests/round1.test.ts
+
+diff --git a/scripts/e2e.mjs b/scripts/e2e.mjs
+index 056c893..38fdc1c 100644
+--- a/scripts/e2e.mjs
++++ b/scripts/e2e.mjs
+@@ -1400,8 +1400,10 @@ async function movementFlow(width,height,tag) {
+   await page.locator('.route-cta a').click();
+   const short=await timeline.innerText();
+   check(tag+' 계획 여유 부족 시 필수 부스만 배치',short.includes('20154') && !short.includes('The Invisible Health System'));
++  // 기대값 변경: 필수 부스와 함께 넣을 수 없는 Health 발표는 희망 목록 견적에서도 빼고, 뺀 이유를 따로 보입니다.
++  const requested=await page.locator('.requested-summary').textContent();
+   check(tag+' 남은 활동의 입장비와 최초 요청 비교', (await page.locator('.cost-table').innerText()).includes('$0') &&
+-    (await page.locator('.requested-summary').textContent()).includes('Health 트랙 추가금'));
++    !requested.includes('Health 트랙 추가금') && requested.includes('시간이 맞지 않아 구매 판단에서 뺀 활동') && requested.includes('The Invisible Health System'));
+   check(tag+' 이동 판정 콘솔',!log.errors.length,log.errors.join(' | '));
+   await ctx.close();
+ }
+diff --git a/src/engine/movement.ts b/src/engine/movement.ts
+index 14e7946..f6e43d5 100644
+--- a/src/engine/movement.ts
++++ b/src/engine/movement.ts
+@@ -16,6 +16,28 @@ export function assessMovement(gap: number, allowance: number, evidence?: Moveme
+ }
+ export type Movement = ReturnType<typeof assessMovement>;
+ 
++/**
++ * 같은 계산 안에서 이동 근거를 다시 쓰기 위한 기억 장치.
++ * 출발지→도착지 방향, 날짜, 출발 시각, 다음 일정 시작 시각을 모두 열쇠로 쓴다.
++ * 같은 장소 쌍이라도 셔틀 운행 시간 전후처럼 시각이 다르면 따로 계산한다.
++ */
++export function memoMovement(resolve?: ResolveMovement): ResolveMovement | undefined {
++  if (!resolve) return undefined;
++  const byDay = new Map<string, Map<Activity, Map<Activity, Map<number, MovementEvidence>>>>();
++  return (from, to, day, depart, start) => {
++    let d = byDay.get(day);
++    if (!d) byDay.set(day, (d = new Map()));
++    let f = d.get(from);
++    if (!f) d.set(from, (f = new Map()));
++    let t = f.get(to);
++    if (!t) f.set(to, (t = new Map()));
++    const key = depart * 4096 + start;
++    let evidence = t.get(key);
++    if (evidence === undefined) t.set(key, (evidence = resolve(from, to, day, depart, start)));
++    return evidence;
++  };
++}
++
+ export function movementSummary(m: Movement) {
+   if (m.status === 'overlap') return '두 방문 시간이 겹칩니다.';
+   if (m.minutes !== null) return `일정 사이 ${m.gap}분 · 확인된 이동시간 ${m.minutes}분 · ${m.status === 'fits' ? '이동 시간 확보' : '이동 시간 부족'}`;
+diff --git a/src/engine/passPlans.ts b/src/engine/passPlans.ts
+new file mode 100644
+index 0000000..7a62601
+--- /dev/null
++++ b/src/engine/passPlans.ts
+@@ -0,0 +1,94 @@
++// 같은 희망 목록을 구매안별로 다시 계산해 나란히 비교한다(행사 공통 부분).
++// 일정 배치·이동 판정·예산 비교는 여기서 하고, 상품명·트랙 전환·할인·초청 규칙은 행사 쪽 구매안 정의(PurchasePlanSpec)에 둔다.
++import { PLAN_CONFIG } from '../config.js';
++import { SAMPLE_DATASET } from '../data/sample.js';
++import type { Brief, PassOption, RouteOption, SkippedItem } from './types.js';
++import { budgetPolicy, comparePurchases } from './admission.js';
++import { evaluateEligibility } from './eligibility.js';
++import { findActivityTarget, mergeTargets, relevance } from './scoring.js';
++import { createShared, recommend, type PurchasePlanSpec, type RecommendOptions, type RecommendShared } from './recommend.js';
++
++export interface PassPlanResult {
++  id: string;
++  label: string;
++  status: 'ok' | 'conflict' | 'empty';
++  /** 지도·시간표가 그대로 쓸 수 있는 방문안(목적 우선). 넣을 수 있는 조합이 없으면 null */
++  option: RouteOption | null;
++  /** 방문 순서대로 나열한 활동 ID */
++  activityIds: string[];
++  mustTotal: number;
++  mustMet: string[];
++  mustMissed: string[];
++  skipped: SkippedItem[];
++  /** 이 구매안에서 고를 수 있는 구매 방법(보유분은 $0, 대표단 조건부·일반 등록 포함) */
++  purchases: PassOption[];
++  alreadyPurchased: string[];
++  price: {
++    /** confirmed: 예산 안 확정(예산 미정이면 금액 확정) / unconfirmed: 미확인 금액 때문에 판단 보류 / over-*: 확인된 금액만으로 초과 */
++    state: ReturnType<typeof comparePurchases>['state'] | 'no-route';
++    /** 확인된 최저 금액(미확인 추가금 제외) */
++    knownLower: number | null;
++    /** 미확인 금액 없이 확정된 최저 금액 */
++    confirmedUpper: number | null;
++    unknown: string[];
++    conditional: boolean;
++  };
++  /** 앞선 구매안과 방문 활동이 같으면 그 구매안 ID(추가로 들어갈 수 있는 활동이 없다는 뜻) */
++  sameStopsAs: string | null;
++}
++
++export interface PassPlanComparison {
++  plans: PassPlanResult[];
++  /** 같은 활동 묶음의 일정 배치를 구매안 사이에서 다시 쓴 횟수 */
++  stats: RecommendShared['stats'];
++}
++
++/**
++ * specs[0]은 실제 보유 상태에 가장 가까운 기본 구매안이다. 나머지는 기본안보다 더 많은 활동에 입장할 수 있을 때만 비교한다.
++ * 각 구매안은 같은 시간·장소·필수 조건에서 후보를 다시 고르고, 그 구매안의 가격으로 예산을 판정한다.
++ */
++export function comparePassPlans(brief: Brief, specs: readonly PurchasePlanSpec[], opts: RecommendOptions = {}): PassPlanComparison {
++  const shared = opts.shared ?? createShared();
++  const ds = opts.dataset ?? SAMPLE_DATASET;
++  const cfg = opts.config ?? PLAN_CONFIG;
++  const merged: Brief = { ...brief, targets: mergeTargets(brief.targets) };
++  const candidates = ds.activities.filter((a) => evaluateEligibility(a, merged, cfg).eligible &&
++    (findActivityTarget(merged, a.id) !== null ||
++      (a.type !== 'booth' && (!!opts.suggestedSessions?.has(a.id) || relevance(a, merged, ds).autoCandidate))));
++  const base = specs[0];
++  const meaningful = specs.filter((s, i) => i === 0 || candidates.some((a) => s.admits(a) && !base!.admits(a)));
++  const policy = budgetPolicy(brief.budgetPolicy);
++  const plans: PassPlanResult[] = [];
++  for (const spec of meaningful) {
++    const rec = recommend(brief, { ...opts, shared, purchasePlan: spec, quoteAdmission: spec.quote });
++    const option = rec.options[0] ? { ...rec.options[0], title: spec.label } : null;
++    const activityIds = option?.stops.map((s) => s.activityId) ?? [];
++    const purchases = option?.pass.options ?? [];
++    const decision = option ? comparePurchases(purchases, brief.budgetUsd, policy) : null;
++    const lowest = purchases.filter((o) => !o.unavailable).sort((x, y) => x.spend.known - y.spend.known)[0];
++    const sameKey = [...activityIds].sort().join('|');
++    const earlier = plans.find((p) => p.option && option && [...p.activityIds].sort().join('|') === sameKey);
++    plans.push({
++      id: spec.id,
++      label: spec.label,
++      status: rec.status,
++      option,
++      activityIds,
++      mustTotal: option?.mustTotal ?? rec.options[0]?.mustTotal ?? 0,
++      mustMet: option?.mustMet ?? [],
++      mustMissed: option?.mustMissed ?? [],
++      skipped: option?.skipped ?? [],
++      purchases,
++      alreadyPurchased: option?.pass.alreadyPurchased ?? [],
++      price: {
++        state: decision?.state ?? 'no-route',
++        knownLower: decision && Number.isFinite(decision.lower) ? decision.lower : null,
++        confirmedUpper: decision && Number.isFinite(decision.upper) ? decision.upper : null,
++        unknown: lowest?.spend.unknown.map((u) => u.label) ?? [],
++        conditional: !!lowest?.conditional,
++      },
++      sameStopsAs: earlier?.id ?? null,
++    });
++  }
++  return { plans, stats: shared.stats };
++}
+diff --git a/src/engine/plan.ts b/src/engine/plan.ts
+index b26f22a..e365164 100644
+--- a/src/engine/plan.ts
++++ b/src/engine/plan.ts
+@@ -39,7 +39,7 @@ export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, ex
+     const cand = discovery.candidates.find((c) => c.activityId === id);
+     const name = exhibitors.find((e) => e.activityId === id)?.name ?? id;
+     if (!cand) {
+-      dropped.push({ activityId: id, name, reason: '현재 입력(제품·상대 유형)에서는 공식 근거가 확인되지 않아 선택에서 뺐습니다.' });
++      dropped.push({ activityId: id, name, reason: '현재 입력(제품·상대 유형)에서는 공식 근거가 확인되지 않아 이번 일정 계산에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.' });
+       continue;
+     }
+     if (!cand.pickable) {
+@@ -63,6 +63,8 @@ export interface PlanOptions {
+   quoteAdmission?: RecommendOptions['quoteAdmission'];
+   additionalBooths?: ReadonlySet<string>;
+   suggestedSessions?: ReadonlySet<string>;
++  /** 구매안 비교와 일정 배치 결과를 함께 쓰려면 같은 값을 넘긴다. */
++  shared?: RecommendOptions['shared'];
+ }
+ 
+ export interface PlanResult {
+@@ -78,6 +80,6 @@ export function planFromBrief(brief: Brief, opts: PlanOptions = {}): PlanResult
+   const dataset = opts.dataset ?? (opts.exhibitors ? buildDataset(SAMPLE_BASE, exhibitors) : SAMPLE_DATASET);
+   const discovery = discoverBooths(brief, exhibitors);
+   const selection = applyBoothSelection(brief, discovery, exhibitors, opts.additionalBooths);
+-  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions, quoteAdmission: opts.quoteAdmission }), dataset);
++  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions, quoteAdmission: opts.quoteAdmission, shared: opts.shared }), dataset);
+   return { discovery, selection, dataset, rec };
+ }
+diff --git a/src/engine/recommend.ts b/src/engine/recommend.ts
+index 738a935..0731612 100644
+--- a/src/engine/recommend.ts
++++ b/src/engine/recommend.ts
+@@ -23,7 +23,7 @@ import type {
+ } from './types.js';
+ import { evaluateEligibility, type Eligibility } from './eligibility.js';
+ import { mergeTargets, questionFor, relevance, type Relevance } from './scoring.js';
+-import {movementSummary} from './movement.js';
++import {memoMovement, movementSummary, type ResolveMovement} from './movement.js';
+ import { transfer, compatible, scheduleSet, type Placed, type ScheduleResult } from './schedule.js';
+ import { buildCost } from './pricing.js';
+ import { budgetPolicy, comparePurchases, definitelyCheaper } from './admission.js';
+@@ -31,12 +31,66 @@ import { quoteCesActivities } from '../events/ces2027/passPricing.js';
+ import { activityLabel, typeNoun, usd, venueText } from './format.js';
+ import { rangeText, toMin } from './time.js';
+ 
++export type QuoteAdmission = (activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing) => PassAnalysis;
++
++/**
++ * 비교할 구매안 하나. 행사 쪽에서 상품 규칙을 담아 넘긴다.
++ * admits: 이 구매안을 갖췄을 때 입장할 수 있는 활동(입장 범위)
++ * coversTrack: 추가 결제 없이 들어갈 수 있는 트랙(보유분 또는 이 구매안에 포함)
++ * quote: 이 구매안으로 해당 활동 묶음에 실제로 내야 하는 금액(보유 패스·트랙·티켓은 다시 청구하지 않음)
++ */
++export interface PurchasePlanSpec {
++  id: string;
++  label: string;
++  admits: (a: Activity) => boolean;
++  coversTrack: (trackId: string) => boolean;
++  quote: QuoteAdmission;
++}
++
++/** 같은 의뢰를 여러 구매안으로 계산할 때 일정 배치와 이동 판정 결과를 함께 쓴다. */
++export interface RecommendShared {
++  schedules: Map<string, ScheduleResult | null>;
++  movementSource?: ResolveMovement;
++  movement?: ResolveMovement;
++  stats: { scheduleRuns: number; scheduleReuses: number };
++}
++
++export function createShared(): RecommendShared {
++  return { schedules: new Map(), stats: { scheduleRuns: 0, scheduleReuses: 0 } };
++}
++
++/** 공유 기억 장치를 쓰는 일정 배치 함수. 같은 날·같은 가용 시간·같은 활동 묶음이면 결과를 다시 쓴다. */
++export function sharedScheduler(shared: RecommendShared, brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement) {
++  if (shared.movementSource !== resolve || !shared.movement) {
++    shared.movementSource = resolve;
++    shared.movement = memoMovement(resolve);
++  }
++  const movement = shared.movement;
++  const prefix = `${brief.date}|${brief.availStart}|${brief.availEnd}|`;
++  const schedule = (acts: readonly Activity[]) => {
++    const key = prefix + acts.map((a) => a.id).sort().join('|');
++    const cached = shared.schedules.get(key);
++    if (cached !== undefined) {
++      shared.stats.scheduleReuses++;
++      return cached;
++    }
++    shared.stats.scheduleRuns++;
++    const result = scheduleSet([...acts], brief, cfg, movement);
++    shared.schedules.set(key, result);
++    return result;
++  };
++  return { schedule, movement };
++}
++
+ export interface RecommendOptions {
+   dataset?: Dataset;
+   pricing?: Pricing;
+   config?: PlanConfig;
+   suggestedSessions?: ReadonlySet<string>;
+-  quoteAdmission?: (activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing) => PassAnalysis;
++  quoteAdmission?: QuoteAdmission;
++  /** 지정하면 이 구매안의 입장 범위에서 후보를 고르고, 예산은 걸러내지 않고 상태로만 보고한다. */
++  purchasePlan?: PurchasePlanSpec;
++  shared?: RecommendShared;
+ }
+ 
+ interface Evaluated {
+@@ -66,12 +120,19 @@ export const PERSPECTIVE_LABELS: Record<Exclude<Perspective, 'must-alt'>, string
+ 
+ const MAX_POOL_HARD = 12;
+ 
+-// Compare only costs whose ordering is supported. Prefer an exact quote at a shared lower bound.
++const cmpNum = (a: number, b: number) => (a === b ? 0 : a < b ? -1 : 1);
++/**
++ * 비용 전순서: 확인된 최저액 → 같은 최저액이면 미확인 추가금이 없는 쪽 → 미확인 항목이 적은 쪽 → 확정된 금액 → 최저액이 확정인 쪽.
++ * 이전 비교는 구간이 겹치면 0을 돌려 전이성이 깨졌고, 확정 $1,750 안이 $349부터 가능한 안을 비용 관점에서 이길 수 있었다.
++ * ‘확실히 더 싸다(definitelyCheaper)’면 이 순서에서도 항상 앞선다.
++ */
++/** 확인된 최저액을 내는 구매 방법에 붙은 미확인 금액 수(같은 최저액이면 적을수록 같거나 싸다). */
++const openCount = (c: Candidate) => Math.min(Infinity, ...c.pass.options
++  .filter((o) => !o.unavailable && o.spend.known === c.price.lower).map((o) => o.spend.unknown.length));
+ function compareCost(x: Candidate, y: Candidate): number {
+-  if (definitelyCheaper(x.price, y.price)) return -1;
+-  if (definitelyCheaper(y.price, x.price)) return 1;
+-  if (x.price.lower === y.price.lower) return Number(y.price.cheapestKnown) - Number(x.price.cheapestKnown);
+-  return 0;
++  return cmpNum(x.price.lower, y.price.lower) || Number(x.price.openLower) - Number(y.price.openLower) ||
++    cmpNum(openCount(x), openCount(y)) ||
++    cmpNum(x.price.upper, y.price.upper) || Number(y.price.cheapestKnown) - Number(x.price.cheapestKnown);
+ }
+ type Cmp = (x: Candidate, y: Candidate) => number;
+ const byKey: Cmp = (x, y) => x.key.localeCompare(y.key);
+@@ -100,6 +161,9 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+   const ds = opts.dataset ?? SAMPLE_DATASET;
+   const pricing = opts.pricing ?? PRICING;
+   const cfg = opts.config ?? PLAN_CONFIG;
++  const plan = opts.purchasePlan;
++  const shared = opts.shared ?? createShared();
++  const { schedule: schedOf, movement } = sharedScheduler(shared, brief, cfg, ds.movement);
+ 
+   // 제외한 부스는 목표·후보 어디에도 넣지 않는다(같은 회사의 세션 목표는 그대로).
+   const excludedBooths = new Set(brief.excludedBooths ?? []);
+@@ -120,36 +184,40 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+ 
+   const mustEvals = evals.filter((e) => e.target?.priority === 'must');
+   const mustTotal = mustEvals.length;
++  const pendingMust = brief.unlisted.filter((u) => u.priority === 'must').length;
+   // 보유 패스·이미 산 트랙으로 들어갈 수 있는 트랙인가(후보 선별·포기 사유·추가 가능 목록이 같은 판단을 쓴다)
+-  const ownsTrack = (trackId: string) => brief.heldPass === 'premium' || (brief.heldPass === 'standard' && !!brief.ownedTracks?.includes(trackId));
++  // 구매안을 비교할 때는 그 구매안의 포함 범위를, 아니면 실제 보유 패스·트랙을 쓴다.
++  const ownsTrack = plan ? plan.coversTrack
++    : (trackId: string) => brief.heldPass === 'premium' || (brief.heldPass === 'standard' && !!brief.ownedTracks?.includes(trackId));
+   const coveredWithoutTrack = (a: Activity) => trackOf(a) === null || ownsTrack(trackOf(a)!);
++  const admits = (a: Activity) => !plan || plan.admits(a);
+ 
+   // 1) 후보 풀: 자격을 통과한 활동 중 지정 목표 + 근거 있는 자동 후보
+   //    (유료 트랙은 지정했을 때만, 부스는 부스 발견에서 담았을 때만 — 자동으로 끼워 넣지 않는다)
++  //    구매안 비교에서는 그 구매안으로 입장할 수 있는 활동만 후보로 둔다.
+   const rank = (e: Evaluated) => (e.target?.priority === 'must' ? 0 : e.target?.priority === 'nice' ? 1 : 2);
++  const quote = (acts: Activity[]) => quoteAdmission(acts, brief, ds, pricing);
++  const policy = budgetPolicy(brief.budgetPolicy);
++  // 구매안 비교에서는 절대 예산으로 조합을 버리지 않는다(각 구매안의 예산 상태로 따로 보고한다).
++  const hard = !plan && policy === 'limit' && brief.budgetUsd !== null;
++  // 절대 예산에서 혼자서도 예산 안 금액을 확인할 수 없는 활동은 어떤 조합에서도 통과하지 못하므로(활동을 더하면 금액은 줄지 않는다)
++  // 탐색 상한 안의 자리를 먼저 차지하지 않게 뒤로 보낸다.
++  const soloBlocked = new Set(hard ? evals.filter((e) => e.target && e.elig.eligible)
++    .filter((e) => comparePurchases(quote([e.a]).options, brief.budgetUsd, policy).state !== 'confirmed').map((e) => e.a.id) : []);
+   const pool = evals
+-    .filter((e) => (e.target || !brief.excludedSessions?.includes(e.a.id)) && e.elig.eligible && (e.target !== null || (e.a.type !== 'booth' && e.rel.autoCandidate && coveredWithoutTrack(e.a))))
+-    .sort((x, y) => rank(x) - rank(y) || y.rel.score - x.rel.score || x.a.id.localeCompare(y.a.id))
++    .filter((e) => (e.target || !brief.excludedSessions?.includes(e.a.id)) && e.elig.eligible && admits(e.a) && (e.target !== null || (e.a.type !== 'booth' && e.rel.autoCandidate && coveredWithoutTrack(e.a))))
++    .sort((x, y) => rank(x) - rank(y) || Number(soloBlocked.has(x.a.id)) - Number(soloBlocked.has(y.a.id)) || y.rel.score - x.rel.score || x.a.id.localeCompare(y.a.id))
+     .filter((e, i) => (e.target !== null && i < MAX_POOL_HARD) || i < cfg.maxPool);
+   const poolIds = new Set(pool.map((e) => e.a.id));
+ 
+-  // 2) 조합 탐색: 같은 활동 집합은 한 번만(순서만 바꾼 복제안 없음)
++  // 2) 조합 탐색: 같은 활동 집합은 한 번만(순서만 바꾼 복제안 없음). 구매안 비교 사이에도 배치 결과를 다시 쓴다.
+   const cands: Candidate[] = [];
+-  const schedCache = new Map<string, ScheduleResult | null>();
+-  const schedOf = (acts: Activity[]) => {
+-    const key = acts.map((a) => a.id).sort().join('|');
+-    if (!schedCache.has(key)) schedCache.set(key, scheduleSet(acts, brief, cfg, ds.movement));
+-    return schedCache.get(key)!;
+-  };
+   const okWithLunch = (acts: Activity[], s: ScheduleResult | null): s is ScheduleResult =>
+     !!s && (!s.lunchRequired || !!s.lunch || acts.every((a) => isMust(a.id)));
+ 
+-  const quote = (acts: Activity[]) => quoteAdmission(acts, brief, ds, pricing);
+-  const policy = budgetPolicy(brief.budgetPolicy);
+-  const hard = policy === 'limit' && brief.budgetUsd !== null;
+   let budgetBlocked = false;
+   // 절대 예산 때문에 뺀 조합 중 필수를 가장 많이 담는 조합(충돌 설명은 실제로 배치할 수 있는 조합의 금액만 쓴다)
+-  let blocked: { mustCount: number; overLower: number | null; unconfirmed: boolean } | null = null;
++  let blocked: { mustCount: number; overLower: number | null; unconfirmed: boolean; openLabels: string[] } | null = null;
+   for (let mask = 1; mask < 1 << pool.length; mask++) {
+     const acts = pool.filter((_, i) => mask & (1 << i)).map((e) => e.a);
+     if (acts.length > cfg.maxStops) continue;
+@@ -162,10 +230,14 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+     if (hard && price.state !== 'confirmed') {
+       budgetBlocked = true;
+       const mustCount = acts.filter((a) => isMust(a.id)).length;
+-      if (!blocked || mustCount > blocked.mustCount) blocked = { mustCount, overLower: null, unconfirmed: false };
++      if (!blocked || mustCount > blocked.mustCount) blocked = { mustCount, overLower: null, unconfirmed: false, openLabels: [] };
+       if (mustCount === blocked.mustCount) {
+-        if (price.state === 'over-limit') blocked.overLower = Math.min(blocked.overLower ?? Infinity, price.lower);
+-        else blocked.unconfirmed = true;
++        if (price.state === 'over-limit') {
++          if (price.lower < (blocked.overLower ?? Infinity)) blocked.openLabels = [];
++          blocked.overLower = Math.min(blocked.overLower ?? Infinity, price.lower);
++          if (price.lower === blocked.overLower) for (const o of pass.options) if (o.spend.known === price.lower)
++            for (const u of o.spend.unknown) if (u.positiveFee && !blocked.openLabels.includes(u.label)) blocked.openLabels.push(u.label);
++        } else blocked.unconfirmed = true;
+       }
+       continue;
+     }
+@@ -212,23 +284,48 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+   // 4) 안별 상세(시간표·비용·지도가 같은 stops를 참조)
+   const meetingCompanies = new Map(brief.targets.filter((t) => t.kind === 'meeting').map((t) => [t.refId, t.priority]));
+ 
+-  const blockingReason = (c: Candidate, a: Activity): string => {
++  /** onlyMust: 필수 활동과의 충돌만 설명한다(어떤 순서로 다시 배치해도 함께 넣을 수 없을 때). */
++  const blockingReason = (c: Candidate, a: Activity, onlyMust = false): string => {
+     const t = a.facts.timing;
+     if (t.kind === 'fixed' && a.facts.venue.zone) {
+       const me: Placed = { activity: a, start: toMin(t.start), end: toMin(t.end), zone: a.facts.venue.zone, fixed: true };
+       for (const p of c.sched.placed) {
+-        if (compatible(p, me, cfg, brief.date, ds.movement)) continue;
++        if (onlyMust && !isMust(p.activity.id)) continue;
++        if (compatible(p, me, cfg, brief.date, movement)) continue;
+         const overlap = p.start < me.end && me.start < p.end;
+         const pl = `‘${label(p.activity)}’ ${rangeText(p.start, p.end)}`;
++        const moved = onlyMust && !p.fixed ? ' 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다.' : '';
+         return overlap
+-          ? `${pl} 일정과 시간이 겹칩니다.`
+-          : `${pl} 일정과 함께 배치하기 어렵습니다. ${movementSummary(p.start <= me.start ? transfer(p,a,me.start,cfg,brief.date,ds.movement) : transfer(me,p.activity,p.start,cfg,brief.date,ds.movement))}`;
++          ? `${pl} 일정과 시간이 겹칩니다.${moved}`
++          : `${pl} 일정과 함께 배치하기 어렵습니다. ${movementSummary(p.start <= me.start ? transfer(p,a,me.start,cfg,brief.date,movement) : transfer(me,p.activity,p.start,cfg,brief.date,movement))}.${moved}`;
+       }
+-      return '부스 방문 시간과 함께 배치할 수 없습니다.';
++      return onlyMust ? '필수 일정과 앞뒤 이동 여유를 함께 확보할 수 없습니다.' : '부스 방문 시간과 함께 배치할 수 없습니다.';
+     }
+-    return `현재 일정 사이에 ${cfg.boothVisitMin}분 방문 시간을 낼 수 없습니다.`;
++    return onlyMust ? `필수 일정 사이에 ${cfg.boothVisitMin}분 방문 시간과 이동 여유를 함께 낼 수 없습니다.`
++      : `현재 일정 사이에 ${cfg.boothVisitMin}분 방문 시간을 낼 수 없습니다.`;
+   };
+ 
++  /**
++   * 시간상 넣을 수 있는지를 구매 판단보다 먼저 본다. 한 가지 방문 순서가 아니라 다시 배치한 결과로 판정한다.
++   * fits: 이 안의 활동과 함께 배치 가능 / lunch: 배치는 되지만 점심 여유가 사라짐
++   * swap: 이 안의 선택 활동 일부를 빼면 가능 / must: 필수 활동과는 어떤 순서로도 함께 넣을 수 없음
++   */
++  type Fit = { kind: 'fits' | 'lunch'; sched: ScheduleResult } | { kind: 'swap'; blocker: Activity | null } | { kind: 'must' };
++  const fitOf = (c: Candidate, a: Activity, findBlocker = false): Fit => {
++    const acts2 = [...c.acts, a];
++    const s2 = schedOf(acts2);
++    if (s2) return { kind: okWithLunch(acts2, s2) ? 'fits' : 'lunch', sched: s2 };
++    const musts = c.acts.filter((x) => isMust(x.id));
++    if (musts.length < c.acts.length && schedOf([...musts, a])) {
++      const blocker = findBlocker ? c.acts.find((x) => !isMust(x.id) && !!schedOf([...c.acts.filter((y) => y !== x), a])) ?? null : null;
++      return { kind: 'swap', blocker };
++    }
++    return { kind: 'must' };
++  };
++  const swapText = (f: { blocker: Activity | null }) => f.blocker
++    ? `이 안의 선택 활동 ‘${label(f.blocker)}’ 대신 넣는 일정은 가능합니다.`
++    : '이 안의 다른 선택 활동 일부를 빼면 넣을 수 있습니다.';
++
+   const buildOption = (c: Candidate, perspectives: Perspective[]): RouteOption => {
+     const placed = c.sched.placed;
+     const stops: Stop[] = placed.map((p, i) => {
+@@ -244,7 +341,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+       if (wishes.length > 0) {
+         meetingNote = `${meetingNote ? meetingNote + ' ' : ''}담당팀 미팅 희망: 해당 기업에 직접 문의할 수 있습니다(미확정).`;
+       }
+-      const movement = prev ? transfer(prev,a,p.start,cfg,brief.date,ds.movement) : undefined;
++      const stepMove = prev ? transfer(prev,a,p.start,cfg,brief.date,movement) : undefined;
+       return {
+         number: i + 1,
+         activityId: a.id,
+@@ -252,8 +349,8 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+         end: p.end,
+         timeKind: p.fixed ? 'official' : 'proposed',
+         transition: !prev ? 'start' : prev.zone === p.zone ? 'same-zone' : 'cross-zone',
+-        movement,
+-        bufferBeforeMin: movement?.required ?? 0,
++        movement: stepMove,
++        bufferBeforeMin: stepMove?.required ?? 0,
+         isMust: isMust(a.id),
+         isNice: isNice(a.id),
+         reasons: e.rel.reasons,
+@@ -273,25 +370,36 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+       if (inSet.has(e.a.id)) continue;
+       if (!e.target && !poolIds.has(e.a.id)) continue;
+       let reason: string;
++      const tr = trackOf(e.a);
++      const trackName = tr ? ds.tracks.find((t) => t.id === tr)?.name ?? tr : '';
+       if (!e.elig.eligible) reason = e.elig.reasons.join(' ');
++      else if (!admits(e.a)) {
++        // 이 구매안으로는 입장할 수 없는 활동. 시간상으로도 넣을 수 없으면 시간 사유를 먼저 쓴다.
++        const fit = fitOf(c, e.a);
++        reason = fit.kind === 'must' ? blockingReason(c, e.a, true)
++          : `‘${plan!.label}’ 구매안에는 ${trackName ? `${trackName} 트랙이 포함되지 않아` : '이 활동의 입장이 포함되지 않아'} 넣을 수 없습니다.`;
++      } else if (!poolIds.has(e.a.id) && soloBlocked.has(e.a.id))
++        reason = '이 활동 하나만으로도 절대 예산 안의 입장비를 확인할 수 없어 일정 조합 검토에서 뒤로 미뤘습니다.';
+       else if (!poolIds.has(e.a.id))
+         reason = `지정한 활동이 많아 일정 조합에서 함께 검토한 ${MAX_POOL_HARD}개에 들지 못했습니다. 다른 지정 활동을 빼면 이 활동도 검토합니다.`;
+       else {
+-        const acts2 = [...c.acts, e.a];
+-        const s2 = schedOf(acts2);
+-        const tr = trackOf(e.a);
++        // 시간상 방문 가능성을 먼저 판정하고, 넣을 수 있을 때만 비용·상한·이동 사유를 붙인다.
++        const fit = fitOf(c, e.a, true);
+         const rs: string[] = [];
+-        if (tr && !ownsTrack(tr) && !c.trackIds.includes(tr))
+-          rs.push(`${ds.tracks.find((t) => t.id === tr)?.name ?? tr} 트랙 비용을 피하려고 뺐습니다.`);
+-        if (hard && s2 && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed')
+-          rs.push('추가하면 절대 예산 이내의 입장비를 확인할 수 없습니다.');
+-        if (!s2) rs.push(rs.length ? `넣더라도 ${blockingReason(c, e.a)}` : blockingReason(c, e.a));
+-        else if (!okWithLunch(acts2, s2)) rs.push(`넣으면 점심·휴식 여유(${cfg.lunchMin}분)가 사라집니다.`);
+-        else if (rs.length === 0) {
+-          // 상한을 채운 안에서는 이동·관점보다 상한이 먼저 막는다.
+-          if (c.acts.length >= cfg.maxStops) rs.push(`하루 ${cfg.maxStops}곳 상한 때문에 뺐습니다.`);
+-          else if (s2.moves > c.moves) rs.push('건물 이동을 줄이려고 뺐습니다.');
+-          else rs.push('이 안의 관점에서 우선순위가 낮아 뺐습니다.');
++        if (fit.kind === 'must') rs.push(blockingReason(c, e.a, true));
++        else if (fit.kind === 'swap') rs.push(swapText(fit));
++        else if (fit.kind === 'lunch') rs.push(`넣으면 점심·휴식 여유(${cfg.lunchMin}분)가 사라집니다.`);
++        else {
++          const acts2 = [...c.acts, e.a];
++          if (tr && !ownsTrack(tr) && !c.trackIds.includes(tr)) rs.push(`${trackName} 트랙 비용을 피하려고 뺐습니다.`);
++          if (hard && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed')
++            rs.push('추가하면 절대 예산 이내의 입장비를 확인할 수 없습니다.');
++          if (rs.length === 0) {
++            // 상한을 채운 안에서는 이동·관점보다 상한이 먼저 막는다.
++            if (c.acts.length >= cfg.maxStops) rs.push(`하루 ${cfg.maxStops}곳 상한 때문에 뺐습니다.`);
++            else if (fit.sched.moves > c.moves) rs.push('건물 이동을 줄이려고 뺐습니다.');
++            else rs.push('이 안의 관점에서 우선순위가 낮아 뺐습니다.');
++          }
+         }
+         reason = rs.join(' ');
+       }
+@@ -317,6 +425,28 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+       const zone = e.a.facts.venue.zone as ZoneId;
+       const relation = routeZones.has(zone) ? `같은 홀(${(ZONE_SHORT[zone] ?? zone)})` : `다른 건물(${(ZONE_SHORT[zone] ?? zone)})`;
+       const tr = trackOf(e.a);
++      const acts2 = [...c.acts, e.a];
++      // 시간상 넣을 수 있는지 먼저 본다. 넣을 수 없는 회차에 트랙 구매를 권하지 않는다.
++      const fit = fitOf(c, e.a);
++      if (fit.kind === 'must') {
++        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: blockingReason(c, e.a, true) });
++        continue;
++      }
++      if (fit.kind === 'swap') {
++        const needs = tr && !ownsTrack(tr) && !c.trackIds.includes(tr) ? ` 넣으려면 ${ds.tracks.find((t) => t.id === tr)?.name ?? tr} 트랙 또는 Premium도 필요합니다.` : '';
++        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: swapText(fit) + needs });
++        continue;
++      }
++      if (fit.kind === 'lunch') {
++        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: '넣으면 점심·휴식 여유가 사라집니다.' });
++        continue;
++      }
++      if (c.acts.length >= cfg.maxStops) {
++        if (hard && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed') continue;
++        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict',
++          note: `하루 ${cfg.maxStops}곳 상한을 채운 일정이라 다른 활동을 뺄 때만 넣을 수 있습니다.` });
++        continue;
++      }
+       if (tr && !ownsTrack(tr) && !c.trackIds.includes(tr)) {
+         const tn = ds.tracks.find((t) => t.id === tr)?.name ?? tr;
+         extras.push({
+@@ -324,20 +454,16 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+           label: label(e.a),
+           relation,
+           status: 'needs-track',
+-          note: `${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 선택하십시오.`,
++          // 트랙을 더하면 행사 규칙상 Premium으로 바뀌는 경우(예: 서로 다른 트랙 3개)에는 개별 트랙 구매를 안내하지 않는다.
++          note: quote(acts2).mode === 'premium-only'
++            ? '시간상 넣을 수 있지만 이 활동까지 넣으면 Premium(보유 Standard면 업그레이드)이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 선택하십시오.'
++            : `시간상 넣을 수 있지만 ${tn} 트랙 또는 Premium이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 선택하십시오.`,
+         });
+         continue;
+       }
+-      const acts2 = [...c.acts, e.a];
+-      if (c.acts.length >= cfg.maxStops) {
+-        if (hard && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed') continue;
+-        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict',
+-          note: `하루 ${cfg.maxStops}곳 상한을 채운 일정이라 다른 활동을 뺄 때만 넣을 수 있습니다.` });
+-        continue;
+-      }
+-      const s2 = schedOf(acts2);
+-      if (hard && s2 && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed') continue;
+-      if (okWithLunch(acts2, s2)) {
++      const s2 = fit.sched;
++      if (hard && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed') continue;
++      {
+         const access = e.a.facts.access;
+         const ticket = access.kind === 'separate-ticket' && !brief.ownedTickets?.includes(e.a.id) ? access.amount : null;
+         const moved = c.sched.placed.some((p) => s2.placed.find((q) => q.activity.id === p.activity.id)?.start !== p.start);
+@@ -351,8 +477,6 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+           '도착 여부는 구간별 이동 근거를 확인해야 합니다.',
+         ].filter(Boolean).join(' ');
+         extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'addable', note });
+-      } else {
+-        extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: s2 ? `넣으면 점심·휴식 여유가 사라집니다.` : blockingReason(c, e.a) });
+       }
+     }
+ 
+@@ -367,11 +491,13 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+ 
+     const missedLabels = mustMissed.map((id) => `‘${label(byId.get(id)!.a)}’`).join(', ');
+     const visit = `${stops.length}곳 방문, 건물 이동 ${c.moves}회, 필요 패스는 ${pass.phrase}입니다.`;
++    // 목록 밖 필수 활동은 일정에 넣지 않으므로 ‘모두 담았다’고 쓰지 않는다.
++    const pending = pendingMust > 0 ? ` 목록 밖 필수 ${pendingMust}개는 확인 대기입니다.` : '';
+     const judgment = isPartial
+-      ? `부분 충족 대안입니다(포기: ${missedLabels}). ${visit}`
++      ? `부분 충족 대안입니다(포기: ${missedLabels}).${pending} ${visit}`
+       : mustTotal > 0
+-        ? `필수 목표 ${mustTotal}개를 모두 담았습니다. ${visit}`
+-        : `지정한 필수 목표 없이 관심 주제로 구성했습니다. ${visit}`;
++        ? pendingMust > 0 ? `공개 일정의 필수 목표 ${mustTotal}개를 담았습니다.${pending} ${visit}` : `필수 목표 ${mustTotal}개를 모두 담았습니다. ${visit}`
++        : pendingMust > 0 ? `공개 일정에는 필수 목표가 없습니다.${pending} ${visit}` : `지정한 필수 목표 없이 관심 주제로 구성했습니다. ${visit}`;
+ 
+     const routeText = stops.map((s) => {
+       const a = byId.get(s.activityId)!.a;
+@@ -432,7 +558,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+     const lower = !blocked.unconfirmed ? blocked.overLower : null;
+     const text = lower === null
+       ? '절대 예산 안에서 구매할 수 있는 조합을 확인하지 못했습니다. 가격 또는 적용 조건을 확인해야 합니다.'
+-      : lower === budget ? '확인된 금액이 절대 예산과 같으며, 유료 트랙 추가금이 더 필요합니다.'
++      : lower === budget ? `확인된 금액이 절대 예산과 같고, 미확인 추가 결제(${blocked.openLabels.join(', ') || '추가금'})가 더 필요합니다.`
+         : scope === 'must'
+           ? `필수 활동에 필요한 추가 입장비는 최소 ${usd(lower)}로, 절대 예산을 ${usd(lower - budget)} 초과합니다.`
+           : `선택한 활동을 하나라도 넣으려면 입장비가 최소 ${usd(lower)} 필요해, 절대 예산을 ${usd(lower - budget)} 초과합니다.`;
+@@ -449,7 +575,9 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+         if (code === 'other-day' && t.kind === 'fixed') relax.push(`방문일을 ${DATE_LABELS[t.date]}로 바꾸면 넣을 수 있습니다.`);
+         if (code === 'outside-hours' && t.kind === 'fixed')
+           relax.push(`방문 가능 시간에 ${rangeText(toMin(t.start), toMin(t.end))} 구간을 포함하면 배치할 수 있습니다(현재 ${availText}).`);
+-        if (code === 'conditional-access') relax.push('회차 원문에서 참가 자격과 신청 절차를 확인하십시오.');
++        if (code === 'conditional-access') relax.push(m.a.facts.access.kind === 'conditional' && m.a.facts.access.confirmed
++          ? '확보했다고 입력한 자격 외에 남은 조건은 위 사유에 적었습니다. 해당 조건은 주최 측 안내에서 확인할 수 있습니다.'
++          : '회차 원문에서 참가 자격과 신청 절차를 확인하십시오.');
+         if (code === 'invite-only') relax.push('초청을 받은 경우 주최 측 안내를 확인하십시오. 이 도구는 초청 전용 행사를 확정 일정에 넣지 않습니다. 필수에서 빼면 나머지 루트를 계산합니다.');
+         if (code === 'undisclosed-venue' && !m.elig.codes.includes('invite-only')) relax.push('장소가 공개되면 데이터를 확인한 뒤 다시 계산할 수 있습니다.');
+         if (code === 'booth-no-slot')
+@@ -473,7 +601,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+         if (tx.kind === 'fixed' && ty.kind === 'fixed') {
+           const [before, after, earlier, later] = tx.start <= ty.start ? [x,y,tx,ty] as const : [y,x,ty,tx] as const;
+           const move = transfer({activity:before, zone:before.facts.venue.zone!, start:toMin(earlier.start), end:toMin(earlier.end), fixed:true},
+-            after,toMin(later.start),cfg,brief.date,ds.movement);
++            after,toMin(later.start),cfg,brief.date,movement);
+           reason = movementSummary(move);
+         }
+         conflicts.push({
+@@ -542,7 +670,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
+   const { headline, points } = buildHeadline(brief, ds, status, options, mustEvals, conflicts, evals, cfg);
+   const reason = points.map((p) => p.text).join(' ');
+ 
+-  return { status, headline, reason, reasonPoints: points, ...(budgetIssue ? {budgetIssue} : {}), options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
++  return { status, headline, reason, reasonPoints: points, ...(pendingMust ? { pendingMustCount: pendingMust } : {}), ...(budgetIssue ? {budgetIssue} : {}), options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
+ }
+ 
+ function buildExclusions(evals: Evaluated[]): Recommendation['exclusions'] {
+@@ -660,6 +788,11 @@ function buildHeadline(
+   const stopActs = o.stops.map((s) => ds.activities.find((a) => a.id === s.activityId)!);
+   if (p.options.some((opt) => opt.tickets?.length)) {
+     add('access', '별도 구매가 필요한 교육입니다. 입장비에는 선택한 과정의 티켓 가격을 포함했습니다.');
++    // 교육과 유료 트랙을 함께 담으면 트랙 설명과 미확인 추가금도 함께 보인다.
++    if (p.mode === 'standard-or-premium') {
++      add('access', `${p.trackNames.join(' + ')} 트랙 회차에는 해당 트랙 또는 Premium이 필요합니다.`);
++      add('price', '트랙 추가금은 공개 단가를 확인하지 못해 총액과 최저가를 단정하지 않습니다.');
++    } else if (p.mode === 'premium-only') add('access', `서로 다른 유료 트랙 ${p.trackIds.length}개가 필요해 Premium으로 계산합니다.`);
+   } else if (p.mode === 'standard-only') {
+     add(
+       'access',
+@@ -671,9 +804,13 @@ function buildHeadline(
+     add('access', p.alreadyPurchased?.length ? '이미 구매한 패스와 개별 상품으로 입장할 수 있습니다.' :
+       '보유한 패스로 루트의 모든 활동에 입장할 수 있어 추가 입장비가 없습니다.');
+   } else if (p.mode === 'standard-or-premium') {
+-    const trackActs = stopActs.filter((a) => a.facts.access.kind === 'track');
++    // 이미 산 트랙의 회차와 새로 사야 하는 트랙의 회차를 나눠 설명한다.
++    const needed = new Set(p.trackIds);
++    const trackActs = stopActs.filter((a) => a.facts.access.kind === 'track' && needed.has(a.facts.access.trackId));
++    const ownedActs = stopActs.filter((a) => a.facts.access.kind === 'track' && !needed.has(a.facts.access.trackId));
+     const notes = trackActs.map((a) => `‘${goalLabel(a, ds)}’${a.facts.companyNote ? `(${a.facts.companyNote})` : ''}`).join(', ');
+     add('access', `${notes}에는 ${p.trackNames.join(' + ')} 트랙 또는 Premium이 필요합니다.`);
++    if (ownedActs.length) add('access', `${ownedActs.map((a) => `‘${goalLabel(a, ds)}’`).join(', ')} 회차는 이미 구매한 트랙으로 추가 결제 없이 입장할 수 있습니다.`);
+     if (trackActs.some((a) => a.facts.seating === 'first-come')) add('seat', '좌석은 선착순이라 패스가 좌석을 보장하지 않습니다.');
+     add('price', '트랙 추가금은 공개 단가를 확인하지 못해 총액과 최저가를 단정하지 않습니다.');
+     const prem = p.options.find((x) => x.id === 'premium');
+diff --git a/src/engine/schedule.ts b/src/engine/schedule.ts
+index 9349785..7f7ecb6 100644
+--- a/src/engine/schedule.ts
++++ b/src/engine/schedule.ts
+@@ -107,9 +107,11 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
+     const lunch = needLunch ? lunchSlot(placed, brief, cfg, resolve) : null;
+     const { moves, same } = countMoves(placed);
+     const sumStarts = placed.reduce((s, p) => s + (p.fixed ? 0 : p.start), 0);
++    // 5분 단위가 아닌 방문 제안 시각은 그 시각이어야만 일정이 성립할 때만 쓴다.
++    const offGrid = placed.filter((p) => !p.fixed && p.start % cfg.slotStepMin !== 0).length;
+     const transitions = placed.slice(1).map((p,i) => transfer(placed[i]!,p.activity,p.start,cfg,brief.date,resolve));
+     const key = [needLunch && !lunch ? 1 : 0, moves, transitions.filter((m) => m.status === 'unknown').length,
+-      transitions.filter((m) => !m.steps.length).length, sumStarts];
++      transitions.filter((m) => !m.steps.length).length, offGrid, sumStarts];
+     if (!best || compareKey(key, best.key) < 0) {
+       best = { result: { placed, lunch, lunchRequired: needLunch, moves, sameZoneMoves: same }, key };
+     }
+@@ -127,16 +129,20 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
+       const earliest = Math.max(arrival, window?.start ?? 0);
+       const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
+       const lunchEnd = lunchStart + cfg.lunchMin;
+-      const tryAt = (after: number, lunch: boolean) => {
+-        let start = fixedStop?.start ?? Math.ceil(after / step) * step;
+-        // 가용 시간이 5분 단위가 아니어도 자격 판단(연속 25분)과 같게 배치한다.
+-        if (!fixedStop && start + dur > window!.end && after + dur <= window!.end) start = after;
++      // 부스 시작은 5분 단위로 맞춘다. 가용 시간·이동 여유가 5분 단위가 아니면 맞추지 않은 시각도 함께 검토한다
++      // (올림한 시각으로는 뒤 일정이 들어가지 않아도 정확한 시각으로는 들어갈 수 있다).
++      const fitStart = (need: number) => {
++        const rounded = Math.ceil(need / step) * step;
++        return rounded + dur <= window!.end ? rounded : need;
++      };
++      const tryStart = (initial: number, after: number, lunch: boolean) => {
++        let start = initial;
+         if (start < after || (!fixedStop && start + dur > window!.end)) return;
+         if (previous && resolve) {
+           let move = transfer(previous,a,start,cfg,brief.date,resolve);
+           while (move.gap < move.required) {
+             if (fixedStop) return;
+-            start = Math.ceil((previous.end + move.required) / step) * step;
++            start = fitStart(previous.end + move.required);
+             if (start + dur > window!.end) return;
+             move = transfer(previous,a,start,cfg,brief.date,resolve);
+           }
+@@ -146,6 +152,12 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
+         place(fixedIndex + Number(!!fixedStop), rest, lunch);
+         current.pop();
+       };
++      const tryAt = (after: number, lunch: boolean) => {
++        if (fixedStop) { tryStart(fixedStop.start, after, lunch); return; }
++        const rounded = Math.ceil(after / step) * step;
++        tryStart(rounded, after, lunch);
++        if (rounded !== after) tryStart(after, after, lunch);
++      };
+       tryAt(earliest, reservedLunch);
+       if (needLunch && !reservedLunch && !fixedStop && earliest < lunchEnd && lunchEnd <= toMin(cfg.lunchWindow.end))
+         tryAt(lunchEnd, true);
+diff --git a/src/engine/types.ts b/src/engine/types.ts
+index cc8237f..7e99d41 100644
+--- a/src/engine/types.ts
++++ b/src/engine/types.ts
+@@ -56,7 +56,8 @@ export interface Venue {
+ export type Access =
+   | { kind: 'standard' }
+   | { kind: 'separate-ticket'; amount: number }
+-  | { kind: 'conditional'; reason: string }
++  /** confirmed: 고객이 해당 자격·초청을 확보했다고 입력함(남은 조건은 reason에 적는다) */
++  | { kind: 'conditional'; reason: string; confirmed?: boolean }
+   | { kind: 'track'; trackId: string }
+   | { kind: 'invite-only'; listedUnderStandardFilter: boolean };
+ 
+@@ -388,6 +389,8 @@ export interface ReasonPoint {
+ }
+ 
+ export interface Recommendation {
++  /** 목록 밖에서 직접 입력한 필수 활동 수. 일정에 넣지 않고 확인 대기로 둔다. */
++  pendingMustCount?: number;
+   /** scope: 필수를 더 담지 못한 원인이면 'must', 필수 없이 선택 활동을 하나도 넣지 못하면 'selected' */
+   budgetIssue?: {kind:'over-limit'|'unconfirmed'; scope:'must'|'selected'; text:string};
+   status: RecommendationStatus;
+diff --git a/src/engine/validate.ts b/src/engine/validate.ts
+index dedd0f6..7b53429 100644
+--- a/src/engine/validate.ts
++++ b/src/engine/validate.ts
+@@ -93,9 +93,12 @@ const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation'
+ 
+ /** 빈 칸은 null, 숫자가 아니거나 음수면 오류 문자열 */
+ export function parseUsd(text: string): { value: number | null; error: string | null } {
+-  const t = text.trim().replace(/,/g, '').replace(/^\$/, '');
+-  if (t === '') return { value: null, error: null };
+-  if (!/^-?\d+(\.\d{1,2})?$/.test(t)) return { value: null, error: '숫자(USD)로 입력하십시오. 예: 300' };
++  const raw = text.trim();
++  if (raw === '') return { value: null, error: null };
++  // 쉼표는 올바른 천 단위 구분(1,000 · 12,500.50)일 때만 지운다. ‘$’·‘,’만 있거나 100,00처럼 어긋나면 오류로 돌려준다.
++  const body = raw.replace(/^\$\s*/, '');
++  if (!/^-?(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?$/.test(body)) return { value: null, error: '숫자(USD)로 입력하십시오. 예: 300' };
++  const t = body.replace(/,/g, '');
+   const v = Number(t);
+   if (v < 0) return { value: null, error: '0 이상 금액을 입력하십시오.' };
+   if (v > 1_000_000) return { value: null, error: '1인 기준 금액은 1,000,000달러 이하로 입력하십시오.' };
+diff --git a/src/engine/verdict.ts b/src/engine/verdict.ts
+index 186e435..a3ad9b2 100644
+--- a/src/engine/verdict.ts
++++ b/src/engine/verdict.ts
+@@ -21,12 +21,25 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
+   const o = rec.options[0];
+   if (!o || rec.status !== 'ok') return rec.headline;
+   const p = o.pass;
+-  const ticket = p.options.find((opt) => opt.tickets?.length);
+-  if (ticket) return `선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 ${usd(ticket.spend.known)}입니다.`;
++  const ticketed = p.options.filter((opt) => opt.tickets?.length && !opt.unavailable);
++  if (ticketed.length) {
++    // 조건 없는 확정 금액, 대표단 조건부 금액, 미확인 추가금이 붙는 금액을 구분해 쓴다(첫 번째 구매 방법을 확정가처럼 쓰지 않는다).
++    const cheapest = (xs: typeof ticketed) => [...xs].sort((a, b) => a.spend.known - b.spend.known)[0];
++    const firm = cheapest(ticketed.filter((x) => !x.conditional && !x.spend.unknown.length));
++    const cond = cheapest(ticketed.filter((x) => x.conditional && !x.spend.unknown.length));
++    const open = cheapest(ticketed.filter((x) => x.spend.unknown.length));
++    const lines = ['선택한 교육은 별도 구매가 필요합니다.'];
++    if (firm) lines.push(`티켓을 포함한 추가 입장비는 ${usd(firm.spend.known)}입니다.`);
++    if (cond && (!firm || cond.spend.known < firm.spend.known)) lines.push(`대표단 전용 경로를 이용할 수 있으면 조건부로 ${usd(cond.spend.known)}입니다.`);
++    if (open && (!firm || open.spend.known < firm.spend.known))
++      lines.push(`미확인 금액(${open.spend.unknown.map((u) => u.label).join(', ')})이 붙는 구매 방법은 확인된 금액만 ${usd(open.spend.known)}입니다.`);
++    return lines.join(' ');
++  }
+   if (p.mode === 'standard-or-premium') {
++    const needed = new Set(p.trackIds);
+     const names = o.stops
+       .map((s) => actOf(ds, s.activityId))
+-      .filter((a): a is Activity => !!a && a.facts.access.kind === 'track')
++      .filter((a): a is Activity => !!a && a.facts.access.kind === 'track' && needed.has(a.facts.access.trackId))
+       .map((a) => shortActivityName(a, ds).replace(/ 발표$/, ''));
+     // 결론을 단정하지 않고, 선택을 가르는 사실을 말한다(추가금이 미확인이라 어느 안이 싸다고 단정할 수 없다).
+     return `${names.join('·')} 발표는 Standard 패스로 입장할 수 없습니다.`;
+@@ -41,6 +54,7 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
+   const std = p.options[0];
+   if (std?.conditional) return 'Standard 패스로 갈 수 있습니다. 대표단 전용 경로를 쓰면 조건부 무료입니다.';
+   const price = std ? usd(std.spend.known) : '';
++  if (rec.pendingMustCount) return `Standard 패스(${price})로 공개 일정의 필수 활동을 넣을 수 있습니다. 목록 밖 필수 ${rec.pendingMustCount}개는 확인이 필요합니다.`;
+   return o.mustTotal > 0 ? `Standard 패스(${price})로 필수 일정을 모두 넣을 수 있습니다.` : `Standard 패스(${price})로 일정을 구성할 수 있습니다.`;
+ }
+ 
+@@ -69,14 +83,22 @@ export function optionTitles(rec: Recommendation, ds: Dataset): Map<string, stri
+     dropped.length === 0 ? null : dropped.every((a) => a.type !== 'booth') ? '발표 유지' : dropped.every((a) => a.type === 'booth') ? '부스 유지' : '필수 일정 유지';
+   const fulls = opts.filter((o) => o.mustMissed.length === 0);
+   const fullCosts = fulls.map(purchaseRange);
++  // 같은 필수 활동을 모두 충족하는 안끼리는 ‘필수 일정 유지’로 구별되지 않으므로 실제로 더 담은 활동으로 부른다.
++  const idsOf = (o: RouteOption) => new Set(o.stops.map((s) => s.activityId));
++  const extraName = (o: RouteOption, others: RouteOption[]) => {
++    const extra = [...idsOf(o)].filter((id) => others.some((x) => !idsOf(x).has(id)));
++    if (!extra.length) return null;
++    return `${extra.slice(0, 2).map(name).join('·')}${extra.length > 2 ? ` 외 ${extra.length - 2}곳` : ''} 포함`;
++  };
+   opts.forEach((o, i) => {
+     let t: string;
+     if (o.mustMissed.length === 0) {
+-      if (i === 0) t = keepName ?? (o.mustTotal > 0 ? '필수 일정 유지' : '추천 일정');
++      if (i === 0) t = keepName ?? (fulls.length > 1 ? extraName(o, fulls.slice(1)) ?? (fulls.every((x, j) => j === 0 || o.moves < x.moves) ? '이동 최소' : '추천 일정')
++        : o.mustTotal > 0 ? '필수 일정 유지' : '추천 일정');
+       else if (o.moves < first.moves) t = '이동 최소';
+       else if (definitelyCheaper(purchaseRange(o), purchaseRange(first))) t = '비용 절감';
+       else if (o.stops.length < first.stops.length) t = '일정 간소';
+-      else t = `대안 ${i}`;
++      else t = extraName(o, [first]) ?? `대안 ${i}`;
+     } else if (fullCosts.length && fullCosts.every((cost) => definitelyCheaper(purchaseRange(o), cost))) t = '비용 절감';
+     else if (o.moves < first.moves && i > 0) t = '이동 최소';
+     else t = `${o.mustMissed.map(name).join('·')} 제외`;
+diff --git a/src/events/ces2027/movement.ts b/src/events/ces2027/movement.ts
+index 73355b9..8fa39d2 100644
+--- a/src/events/ces2027/movement.ts
++++ b/src/events/ces2027/movement.ts
+@@ -19,7 +19,7 @@ export const cesMovement: ResolveMovement = (from,to,date,depart,start) => {
+   const shuttle = shuttleLeg(from,to,date,depart,start);
+   const shuttleDetails = shuttle
+     ? {text:shuttle.text, sources:[{label:'공식 셔틀 운행표',url:shuttle.url}]}
+-    : {text:'해당 일정 간격은 공식 셔틀 정규 운행시간 밖입니다. 대체 이동편을 확인하십시오.',
++    : {text:'해당 일정 간격은 공식 셔틀 정규 운행시간 밖이거나 운행 시간과 겹치는 구간이 배차 간격보다 짧습니다. 대체 이동편을 확인하십시오.',
+        sources:[{label:'공식 셔틀 운행표',url:shuttleSchedule.source}]};
+   const steps = (edge?.steps ?? []).map((s) => {
+     if (s.mode === '셔틀') return shuttleDetails;
+diff --git a/src/events/ces2027/passPricing.ts b/src/events/ces2027/passPricing.ts
+index 31bd765..36fbf4a 100644
+--- a/src/events/ces2027/passPricing.ts
++++ b/src/events/ces2027/passPricing.ts
+@@ -5,7 +5,20 @@ import { usd } from '../../engine/format.js';
+ 
+ const round2 = (n: number) => Math.round(n * 100) / 100;
+ 
+-export function quoteCesActivities(activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing): PassAnalysis {
++/** 공개 가격표만으로 Standard→Premium 업그레이드에 추가 결제가 반드시 생기는가(Premium 최저가 > Standard 최고가). */
++export function upgradeAlwaysCosts(pricing: Pricing): boolean {
++  if (!pricing.tiers.length) return false;
++  const premiumFloor = Math.min(...pricing.tiers.map((t) => t.premium * (1 - pricing.delegation.premiumDiscountRate)));
++  const standardCeiling = Math.max(...pricing.tiers.map((t) => t.standard));
++  return premiumFloor > standardCeiling;
++}
++
++export interface CesQuoteOptions {
++  /** 트랙 수와 상관없이 Premium(보유 Standard면 업그레이드)으로 견적한다. 패스별 비교에서 Premium 구매안을 계산할 때 쓴다. */
++  forcePremium?: boolean;
++}
++
++export function quoteCesActivities(activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing, quoteOptions: CesQuoteOptions = {}): PassAnalysis {
+   const tracks = new Set<string>();
+   const alreadyPurchased = new Set<string>();
+   const tickets = new Map<string, {label:string; amount:number}>();
+@@ -20,10 +33,11 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
+     if (access.kind === 'separate-ticket' && !brief.ownedTickets?.includes(a.id))
+       tickets.set(a.id, {label:a.facts.title, amount:access.amount});
+   }
+-  const result = analyzePass([...tracks], brief, ds, pricing, [...tickets.values()]);
++  const force = !!quoteOptions.forcePremium;
++  const result = analyzePass([...tracks], brief, ds, pricing, [...tickets.values()], force);
+   if (brief.budgetPolicy === 'limit' && brief.heldPass === 'none' && brief.delegation === 'secured' &&
+       result.options.some((o) => o.conditional)) {
+-    const regular = analyzePass([...tracks], {...brief,delegation:'none'}, ds, pricing, [...tickets.values()]);
++    const regular = analyzePass([...tracks], {...brief,delegation:'none'}, ds, pricing, [...tickets.values()], force);
+     const publicIds = {standard:'public-standard','standard-tracks':'public-standard-tracks',premium:'public-premium'} as const;
+     for (const o of regular.options) {
+       if (o.id === 'standard' || o.id === 'standard-tracks' || o.id === 'premium')
+@@ -43,8 +57,8 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
+  * 0개: Standard / 1~2개: Standard + 트랙 vs Premium / 3개 이상: Premium.
+  * 트랙 단가는 확인되지 않았으므로 금액 대신 미확인 항목으로 남긴다.
+  */
+-export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, tickets: NonNullable<PassOption['tickets']> = []): PassAnalysis {
+-  const pass = analyzeBasePass(trackIdsRaw, brief, ds, pricing);
++export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, tickets: NonNullable<PassOption['tickets']> = [], forcePremium = false): PassAnalysis {
++  const pass = analyzeBasePass(trackIdsRaw, brief, ds, pricing, forcePremium);
+   if (!tickets.length) return pass;
+   const total = tickets.reduce((sum, ticket) => sum + ticket.amount, 0);
+   const options = pass.options.map((option) => {
+@@ -56,7 +70,7 @@ export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pr
+   return { ...pass, options, phrase: pass.shortLabel + ' 및 별도 티켓 ' + usd(total) };
+ }
+ 
+-function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing): PassAnalysis {
++function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, forcePremium = false): PassAnalysis {
+   const requested = [...new Set(trackIdsRaw)].sort();
+   const owned = new Set(brief.heldPass === 'standard' ? (brief.ownedTracks ?? []).filter((id) => ds.tracks.some((t) => t.id === id)) : []);
+   const trackIds = requested.filter((id) => !owned.has(id));
+@@ -90,7 +104,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
+ 
+   if (brief.heldPass === 'standard') {
+     const retro = brief.delegation === 'secured' ? ['이미 일반 등록한 Standard에는 대표단 혜택을 소급 적용하지 않습니다.'] : [];
+-    if (n === 0) {
++    if (n === 0 && !forcePremium) {
+       return {
+         mode: 'held-covers',
+         trackIds,
+@@ -118,14 +132,16 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
+       label: '보유 Standard → Premium 업그레이드',
+       shortLabel: 'Premium 업그레이드',
+       listPrice: null,
+-      // Premium이 Standard보다 비싸므로 정산액은 0보다 크다. 금액은 모르지만 $0 예산으로는 충족할 수 없다.
+-      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: true, reason: '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
++      // 정산 방식(기존 결제분 공제 여부)은 원장에서 확인되지 않았다. 다만 공개 가격표의 어느 등록 시기·대표단 할인으로도
++      // Premium 최저가가 Standard 최고가보다 높으면, 기존 결제분을 전액 공제해도 추가 결제액은 0보다 크다.
++      // 이 판단은 일반 등록·대표단 경로 가격에만 근거하며, 전시사·회원 코드 적용가는 포함하지 않는다.
++      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: upgradeAlwaysCosts(pricing), reason: '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
+       conditional: null,
+       notes: ['보유 Standard 금액은 다시 청구하지 않습니다. 업그레이드 정산 금액은 확인이 필요합니다.', ...retro],
+       unavailable: null,
+     });
+     const upgradeTracks = [...new Set([...owned, ...requested])];
+-    if (upgradeTracks.length >= passFacts.premiumFromTracks) {
++    if (upgradeTracks.length >= passFacts.premiumFromTracks || forcePremium) {
+       return {
+         mode: 'premium-only',
+         trackIds:upgradeTracks,
+@@ -134,7 +150,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
+         breakEvenAddonUsd: null,
+         phrase: owned.size
+           ? `Premium 업그레이드(이미 구매한 ${owned.size}개 포함 유료 트랙 ${upgradeTracks.length}개)`
+-          : `Premium 업그레이드(유료 트랙 ${upgradeTracks.length}개)`,
++          : upgradeTracks.length ? `Premium 업그레이드(유료 트랙 ${upgradeTracks.length}개)` : 'Premium 업그레이드',
+         shortLabel: 'Premium 업그레이드',
+         tier: null,
+       };
+@@ -169,9 +185,10 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
+   if (!tier) {
+     const reason = `등록 예정일(${brief.registrationDate})은 판매 기간(${lastUntil}까지) 밖입니다. 행사 후 구매는 계산하지 않습니다.`;
+     const none: Money = { known: 0, unknown: [{ label: '패스 가격', reason }] };
+-    const ids = n === 0 ? (['standard'] as const) : n >= passFacts.premiumFromTracks ? (['premium'] as const) : (['standard-tracks', 'premium'] as const);
++    const premiumOnly = forcePremium || n >= passFacts.premiumFromTracks;
++    const ids = premiumOnly ? (['premium'] as const) : n === 0 ? (['standard'] as const) : (['standard-tracks', 'premium'] as const);
+     return {
+-      mode: n === 0 ? 'standard-only' : n >= passFacts.premiumFromTracks ? 'premium-only' : 'standard-or-premium',
++      mode: premiumOnly ? 'premium-only' : n === 0 ? 'standard-only' : 'standard-or-premium',
+       trackIds,
+       trackNames,
+       options: ids.map((id) =>
+@@ -216,7 +233,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
+     unavailable: null,
+   });
+ 
+-  if (n === 0) {
++  if (n === 0 && !forcePremium) {
+     return {
+       mode: 'standard-only',
+       trackIds,
+@@ -228,7 +245,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
+       tier,
+     };
+   }
+-  if (n >= passFacts.premiumFromTracks) {
++  if (n >= passFacts.premiumFromTracks || forcePremium) {
+     return {
+       mode: 'premium-only',
+       trackIds,
+diff --git a/src/events/ces2027/plan.ts b/src/events/ces2027/plan.ts
+index d6aa062..b01240c 100644
+--- a/src/events/ces2027/plan.ts
++++ b/src/events/ces2027/plan.ts
+@@ -2,22 +2,46 @@ import { SAMPLE_EXHIBITORS } from '../../data/sample.js';
+ import {quoteCesActivities} from './passPricing.js';
+ import { requestedPasses } from './requestedPasses.js';
+ import {routeBooths} from './movement.js';
+-import { selectedVisits } from './visits.js';
++import { inactiveVisits, selectedVisits } from './visits.js';
+ import { CES_DATASET } from './program.js';
+ import { PRICING } from '../../data/pricing.js';
+ import { PLAN_CONFIG } from '../../config.js';
+ import { planFromBrief } from '../../engine/plan.js';
+ import { matchCompanies } from '../../engine/companyMatch.js';
+-import type { Brief } from '../../engine/types.js';
++import { comparePassPlans } from '../../engine/passPlans.js';
++import { createShared, sharedScheduler } from '../../engine/recommend.js';
++import { usd } from '../../engine/format.js';
++import type { Activity, Brief } from '../../engine/types.js';
+ import { CES_COMPANY_CATALOG, cesCompanyRequest } from './companyCatalog.js';
++import { cesPurchasePlans } from './purchasePlans.js';
++
++/**
++ * 외부 주최 행사에 자격을 확보했다고 입력했을 때 남는 조건.
++ * 자격(주최자 승인·RSVP)은 고객 입력으로, 주최자 티켓은 구매 이력으로 따로 판정한다. 자격 확보를 티켓 구매로 보지 않는다.
++ */
++function externalHold(a: Activity, brief: Brief, fee: number): string {
++  const t = a.facts.timing;
++  const when = t.kind === 'fixed' ? ` ${t.start}–${t.end}` : '';
++  const venue = (a.facts.program?.publishedVenue ?? '장소 미공개').replace(/\s*\([^)]*\)\s*$/, '');
++  const where = `장소·시간은 주최자 공개 자료 기준입니다(${venue}${when}).`;
++  const paid = brief.ownedTickets?.includes(a.id);
++  return paid
++    ? `주최자 승인과 주최자 티켓(${usd(fee)}) 구매를 입력했습니다. 주최자가 따로 운영하는 외부 행사라 CES 방문 일정에는 넣지 않습니다. ${where}`
++    : `주최자 승인은 확보했다고 입력했습니다. 남은 조건: 주최자 티켓 ${usd(fee)} 구매(구매 전). 주최자가 따로 운영하는 외부 행사라 CES 방문 일정에는 넣지 않고 구매 판단에만 반영합니다. ${where}`;
++}
+ 
+ /** CES 화면에서만 사용하는 조합. 시간표 자료와 기업 자료의 확인 범위는 다르다. */
+ export function planCesVisit(brief: Brief) {
+-  const companyMatches = matchCompanies(CES_COMPANY_CATALOG, cesCompanyRequest(brief));
++  const request = cesCompanyRequest(brief);
++  const companyMatches = matchCompanies(CES_COMPANY_CATALOG, request);
+   const recommended = new Set(companyMatches.priority.map((m) => m.company.id));
+   const suggestedSessions = new Set(CES_DATASET.activities.filter((a) =>
+     a.facts.program?.registrations.some((r) => recommended.has(r.id))).map((a) => a.id));
+-  const visits = selectedVisits(brief, new Set([...recommended, ...companyMatches.conditional.map((m) => m.company.id)]));
++  const eligibleCompanies = new Set([...recommended, ...companyMatches.conditional.map((m) => m.company.id)]);
++  const visits = selectedVisits(brief, eligibleCompanies);
++  // 현재 조건에서 빠진 기업 활동은 계산에서만 빼고 고객의 선택은 그대로 둔다.
++  const excludedCompanies = new Set(request.excluded.map((key) => key.slice(CES_COMPANY_CATALOG.edition.length + 1)));
++  const inactive = inactiveVisits(brief, eligibleCompanies, excludedCompanies);
+   const additionalBooths = new Set(visits.flatMap((v) => v.activityId ? [v.activityId] : []));
+   for (const booth of routeBooths) if (brief.targets.some((t) => t.kind === 'booth' && t.refId === booth.id)) additionalBooths.add(booth.id);
+   const optional = new Set(brief.optionalCompanyVisits);
+@@ -27,16 +51,26 @@ export function planCesVisit(brief: Brief) {
+   const dataset = confirmed.size ? {...CES_DATASET, activities: CES_DATASET.activities.map((a) => {
+     if (!confirmed.has(a.id) || brief.deniedAccess?.includes(a.id)) return a;
+     if (a.facts.program?.includedAfterApproval) return {...a, facts:{...a.facts, access:{kind:'standard' as const}}};
++    const fee = a.facts.program?.externalFee;
++    if (fee != null) return {...a, facts:{...a.facts, access:{kind:'conditional' as const, confirmed:true, reason:externalHold(a, brief, fee)}}};
+     if (a.facts.access.kind === 'invite-only' || a.facts.access.kind === 'conditional') return {...a, facts:{...a.facts,
+-      access:{kind:'conditional' as const, reason:'별도 자격은 확보했다고 입력했습니다. CES 패스의 적용 범위와 회차 입장을 별도로 확인해야 합니다.'}}};
++      access:{kind:'conditional' as const, confirmed:true, reason:'별도 자격은 확보했다고 입력했습니다. CES 패스의 적용 범위와 회차 입장을 별도로 확인해야 합니다.'}}};
+     return a;
+   })} : CES_DATASET;
++  const shared = createShared();
+   const plan = planFromBrief({...brief, targets}, {
+     additionalBooths, quoteAdmission:quoteCesActivities,
+     exhibitors: SAMPLE_EXHIBITORS,
+     dataset,
+     pricing: PRICING,
+-    config: PLAN_CONFIG, suggestedSessions,
++    config: PLAN_CONFIG, suggestedSessions, shared,
+   });
+-  return { ...plan, companyMatches, visits, requestedPasses: requestedPasses(plan.selection.brief, CES_DATASET, visits) };
++  // 같은 희망 목록을 구매안별로 다시 계산한다(일정 배치·이동 판정은 위 계산과 공유).
++  const passPlans = comparePassPlans(plan.selection.brief, cesPurchasePlans(plan.selection.brief, dataset),
++    { dataset, pricing: PRICING, config: PLAN_CONFIG, suggestedSessions, shared });
++  return { ...plan, companyMatches, visits, inactiveVisits: inactive, passPlans,
++    requestedPasses: requestedPasses(plan.selection.brief, CES_DATASET, visits, {
++      schedule: sharedScheduler(shared, plan.selection.brief, PLAN_CONFIG, dataset.movement).schedule,
++      customerMustBooths: new Set(brief.targets.filter((t) => t.kind === 'booth' && t.priority === 'must').map((t) => t.refId)),
++    }) };
+ }
+diff --git a/src/events/ces2027/program.ts b/src/events/ces2027/program.ts
+index 4cb9bd4..c94cb00 100644
+--- a/src/events/ces2027/program.ts
++++ b/src/events/ces2027/program.ts
+@@ -1,6 +1,6 @@
+ import {cesMovement,routeBooths} from './movement.js';
+ import { exhibitHours } from './visitFacts.js';
+-import { companyBooths } from './visits.js';
++import { buildingZone, companyBooths } from './visits.js';
+ import { SAMPLE_DATASET } from '../../data/sample.js';
+ import type { Access, Activity, Dataset, DateId, TopicId, Venue } from '../../engine/types.js';
+ import { usd } from '../../engine/format.js';
+@@ -41,7 +41,7 @@ function venueOf(row: ProgramRow, previous?: Activity): Venue {
+   const parts = row.location.split(',').map((s) => s.trim());
+   const area = parts[0] === 'LVCC' ? 'LVCC ' + parts[1] : parts[0]!;
+   const aliases: Record<string, string> = { 'LVCC North Hall': 'lvcc-north', 'LVCC West Hall': 'lvcc-west', Fontainebleau: 'fontainebleau' };
+-  const zone = aliases[area] ?? area;
++  const zone = buildingZone(aliases[area] ?? area);
+   const room = known?.room || known?.stage;
+   if (known?.zone === zone && room && parts.includes(room) && (!known.floor || parts.includes('Level ' + known.floor.replace('층', ''))))
+     return { ...known };
+diff --git a/src/events/ces2027/purchasePlans.ts b/src/events/ces2027/purchasePlans.ts
+new file mode 100644
+index 0000000..ccf2745
+--- /dev/null
++++ b/src/events/ces2027/purchasePlans.ts
+@@ -0,0 +1,55 @@
++// CES 2027 구매안 정의: Standard만 사용 / 필요한 트랙 추가 / Premium 구매 또는 업그레이드.
++// 검토하는 구매안은 입장 범위(admits)에, 실제 보유 패스·트랙·티켓은 결제액(quote)에 반영한다.
++import type { PurchasePlanSpec } from '../../engine/recommend.js';
++import type { Activity, Brief, Dataset, PassAnalysis } from '../../engine/types.js';
++import { usd } from '../../engine/format.js';
++import { quoteCesActivities } from './passPricing.js';
++import { passFacts } from './passFacts.js';
++
++const trackOf = (a: Activity) => (a.facts.access.kind === 'track' ? a.facts.access.trackId : null);
++
++/** 견적에서 이 구매안에 해당하는 구매 방법만 남긴다. 남는 방법이 없으면 이 구매안으로는 살 수 없는 조합이다. */
++function keep(pass: PassAnalysis, ids: readonly string[]): PassAnalysis {
++  const options = pass.options.filter((o) => ids.includes(o.id));
++  const main = options.find((o) => !o.id.startsWith('public-')) ?? options[0];
++  const tickets = main?.tickets ?? [];
++  const ticketText = tickets.length ? ` 및 별도 티켓 ${usd(tickets.reduce((s, t) => s + t.amount, 0))}` : '';
++  return { ...pass, options, breakEvenAddonUsd: null, phrase: main ? main.label + ticketText : pass.phrase };
++}
++
++const STANDARD = ['standard', 'held-standard', 'public-standard'] as const;
++const TRACKS = ['standard-tracks', 'held-standard-tracks', 'public-standard-tracks'] as const;
++const PREMIUM = ['premium', 'held-standard-upgrade', 'public-premium'] as const;
++
++export function cesPurchasePlans(brief: Brief, ds: Dataset): PurchasePlanSpec[] {
++  if (brief.heldPass === 'premium') {
++    return [{ id: 'held-premium', label: '보유 Premium', admits: () => true, coversTrack: () => true,
++      quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p), ['held-premium']) }];
++  }
++  const held = brief.heldPass === 'standard';
++  const owned = new Set(held ? brief.ownedTracks ?? [] : []);
++  const name = (id: string) => ds.tracks.find((t) => t.id === id)?.name ?? id;
++  // 희망 목록이 요구하는 유료 트랙만 ‘트랙 추가’ 대상으로 본다(지정하지 않은 트랙을 자동으로 사지 않는다).
++  const targetIds = new Set(brief.targets.filter((t) => t.kind !== 'meeting').map((t) => t.refId));
++  const needed = new Set(ds.activities.filter((a) => targetIds.has(a.id)).map(trackOf)
++    .filter((t): t is string => !!t && !owned.has(t)));
++  const neededText = needed.size <= 2 ? [...needed].map(name).join(' + ') + ' 트랙'
++    : `유료 트랙(${passFacts.premiumFromTracks - 1}개까지, ${passFacts.premiumFromTracks}개부터 Premium 전환)`;
++  const plans: PurchasePlanSpec[] = [
++    { id: 'standard', label: held ? '보유 Standard만 사용' : 'Standard 구매',
++      admits: (a) => !trackOf(a) || owned.has(trackOf(a)!), coversTrack: (id) => owned.has(id),
++      quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p), STANDARD) },
++  ];
++  if (needed.size) plans.push({
++    id: 'tracks', label: held ? `보유 Standard + ${neededText} 추가` : `Standard + ${neededText} 구매`,
++    admits: (a) => !trackOf(a) || owned.has(trackOf(a)!) || needed.has(trackOf(a)!),
++    coversTrack: (id) => owned.has(id) || needed.has(id),
++    // 서로 다른 트랙이 3개 이상이면 CES 규칙상 Premium으로 전환되므로 이 구매안에서는 살 수 없는 조합이 된다.
++    quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p), [...STANDARD, ...TRACKS]),
++  });
++  plans.push({
++    id: 'premium', label: held ? 'Premium 업그레이드' : 'Premium 구매', admits: () => true, coversTrack: () => true,
++    quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p, { forcePremium: true }), PREMIUM),
++  });
++  return plans;
++}
+diff --git a/src/events/ces2027/requestedPasses.ts b/src/events/ces2027/requestedPasses.ts
+index c1d63d8..1487334 100644
+--- a/src/events/ces2027/requestedPasses.ts
++++ b/src/events/ces2027/requestedPasses.ts
+@@ -1,7 +1,12 @@
+ import type {Activity, Brief, Dataset, PassAnalysis, Priority, SourceRef, TargetKind} from '../../engine/types.js';
+ import {budgetPolicy, comparePurchases, requestedGroups} from '../../engine/admission.js';
+ import {PRICING} from '../../data/pricing.js';
++import {PLAN_CONFIG} from '../../config.js';
++import {evaluateEligibility} from '../../engine/eligibility.js';
++import {createShared, sharedScheduler} from '../../engine/recommend.js';
++import type {ScheduleResult} from '../../engine/schedule.js';
+ import {quoteCesActivities} from './passPricing.js';
++import {checkBudget} from '../../engine/costs.js';
+ import type {VisitChoice} from './visits.js';
+ 
+ export interface RequestedItem {
+@@ -13,10 +18,25 @@ export interface RequestedItem {
+   check?: string;
+   restricted?: boolean;
+   accessAnswer?: 'confirmed' | 'denied';
++  /** 미팅 신청·현장 시연 확인처럼 입장 판단과 별도로 기업에 확인할 항목(신청 접수나 수락을 뜻하지 않는다) */
++  followUp?: 'meeting' | 'demo';
+   sources: SourceRef[];
+ }
+ 
+-export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]) {
++export interface TimeBlocked {
++  item: RequestedItem;
++  reason: string;
++}
++
++export interface RequestedPassOptions {
++  /** 일정 계산과 같은 배치 결과를 쓰려면 공유 배치 함수를 넘긴다. */
++  schedule?: (acts: readonly Activity[]) => ScheduleResult | null;
++  /** 고객이 부스 목표로 직접 필수 지정한 활동(기업 방문에서 자동으로 만든 목표는 제외) */
++  customerMustBooths?: ReadonlySet<string>;
++}
++
++export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[], opts: RequestedPassOptions = {}) {
++  const schedule = opts.schedule ?? sharedScheduler(createShared(), brief, PLAN_CONFIG, ds.movement).schedule;
+   const items: RequestedItem[] = [];
+   const byId = new Map(ds.activities.map((a) => [a.id, a]));
+   const selectedBooths = new Set(visits.map((v) => v.activityId));
+@@ -25,14 +45,17 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
+     const a = t.kind !== 'meeting' ? byId.get(t.refId) : undefined;
+     const company = t.kind === 'meeting' ? ds.companies.find((c) => c.id === t.refId) : undefined;
+     items.push({kind:t.kind, key:t.refId, title:a?.facts.title ?? company?.name ?? t.refId, priority:t.priority,
+-      activity:a, check:a ? undefined : company ? '기업의 미팅 수락과 별도 입장 조건을 확인해야 합니다.' : '해당 회차의 입장 정보를 확인해야 합니다.',
++      activity:a, check:a ? undefined : company ? '미팅 희망을 기록했습니다. 신청 접수와 기업의 수락은 확인되지 않았습니다.' : '해당 회차의 입장 정보를 확인해야 합니다.',
++      ...(company ? {followUp:'meeting' as const} : {}),
+       sources:a?.facts.sources ?? company?.sources ?? []});
+   }
+   visits.forEach((v) => items.push({
+     kind:'company', key:v.id, title:v.companyName + ' · ' + v.label,
+-    priority:brief.optionalCompanyVisits?.includes(v.id) ? 'nice' : 'must',
++    // 같은 장소를 부스 목표로 필수 지정했으면 일정 계산과 같이 필수로 본다.
++    priority:brief.optionalCompanyVisits?.includes(v.id) && !(v.activityId && opts.customerMustBooths?.has(v.activityId)) ? 'nice' : 'must',
+     activity:v.activityId ? byId.get(v.activityId) : undefined,
+     check:v.activityId ? undefined : v.note, sources:v.sources,
++    ...(v.activityId ? {} : {followUp: v.id.endsWith('/demo') ? 'demo' as const : 'meeting' as const}),
+   }));
+   brief.unlisted.forEach((t, index) => items.push({kind:'unlisted', key:String(index), title:t.name,
+     priority:t.priority, check:'등록·입장 조건을 별도로 확인해야 합니다.', sources:[]}));
+@@ -54,10 +77,54 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
+       }
+     }
+   }
++  const onDay = (a: Activity) => a.facts.timing.kind === 'fixed' ? a.facts.timing.date === brief.date : a.facts.timing.dates.includes(brief.date);
++  const placeable = (a: Activity) => !!a.facts.venue.zone && a.facts.venue.disclosed;
++  const DAY_CODES = ['other-day', 'outside-hours', 'booth-no-slot'];
++  const startOf = (a: Activity) => a.facts.timing.kind === 'fixed' ? a.facts.timing.start : '99:99';
++  /**
++   * 이 방문일의 시간표에 넣을 수 없는 활동은 구매 판단에서 뺀다(시간 판정이 구매보다 먼저).
++   * - 방문일이 다르거나 가용 시간 밖인 활동(필수·선택 모두): 날짜·시간을 바꾸면 다시 견적에 들어간다.
++   * - 필수와 함께 배치할 수 없는 선택 활동, 서로 겹치는 선택 활동: 필수를 먼저 두고 시작 시각·ID 순으로 하나씩 더해
++   *   함께 배치할 수 없는 것만 뺀다. 한 가지 방문 순서가 아니라 다시 배치한 결과로 판정한다.
++   */
++  function timeBlocked(selection: readonly RequestedItem[]): {blocked: TimeBlocked[]; mustConflict: boolean} {
++    const quoted = selection.filter((i) => i.activity && !i.check && !i.followUp && i.activity.facts.program?.externalFee == null);
++    const out: TimeBlocked[] = [];
++    const usable: RequestedItem[] = [];
++    for (const item of quoted) {
++      const a = item.activity!;
++      if (!placeable(a)) continue; // 장소 미공개 활동은 배치 여부를 판정할 수 없어 견적에 그대로 둔다.
++      const elig = evaluateEligibility(a, brief, PLAN_CONFIG);
++      const reasons = elig.codes.flatMap((c, i) => DAY_CODES.includes(c) ? [elig.reasons[i]!] : []);
++      if (reasons.length) out.push({item, reason: reasons.join(' ') + ' 이 방문일의 구매 판단에서 뺐습니다.'});
++      else if (elig.eligible && onDay(a)) usable.push(item);
++    }
++    const kept = [...new Map(usable.filter((i) => i.priority === 'must').map((i) => [i.activity!.id, i.activity!])).values()];
++    // 필수끼리 함께 배치할 수 없으면 고객이 들을 회차를 정해야 하므로 전체 구매를 확정하지 않는다.
++    if (kept.length > PLAN_CONFIG.maxStops || (kept.length && !schedule(kept))) return {blocked: out, mustConflict: true};
++    if (kept.length >= PLAN_CONFIG.maxStops) return {blocked: out, mustConflict: false};
++    const nices = usable.filter((i) => i.priority === 'nice' && !kept.some((k) => k.id === i.activity!.id))
++      .sort((x, y) => startOf(x.activity!).localeCompare(startOf(y.activity!)) || x.activity!.id.localeCompare(y.activity!.id));
++    for (const item of nices) {
++      const a = item.activity!;
++      if (kept.some((k) => k.id === a.id)) continue;
++      if (kept.length < PLAN_CONFIG.maxStops && schedule([...kept, a])) { kept.push(a); continue; }
++      const blocker = kept.find((m) => !schedule([m, a]));
++      const isMust = (x: Activity) => usable.some((i) => i.activity!.id === x.id && i.priority === 'must');
++      out.push({item, reason: kept.length >= PLAN_CONFIG.maxStops
++        ? `하루 방문 상한 ${PLAN_CONFIG.maxStops}곳을 넘어 구매 판단에서 뺐습니다.`
++        : blocker
++          ? `${isMust(blocker) ? '필수 방문' : '먼저 담은 선택 방문'} ‘${blocker.facts.title}’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.`
++          : '다른 방문 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.'});
++    }
++    return {blocked: out, mustConflict: false};
++  }
+   function quote(title: string, selection: readonly RequestedItem[]) {
+     const activities = new Map<string, Activity>();
+-    const pending = selection.filter((item) => !!item.check);
+-    for (const {activity, check} of selection) if (activity && !check && activity.facts.program?.externalFee == null) activities.set(activity.id, activity);
++    // 미팅 신청·시연 확인은 입장 판단과 별도로 기업에 확인할 항목이다.
++    const pending = selection.filter((item) => !!item.check && !item.followUp);
++    const followUps = selection.filter((item) => !!item.followUp);
++    for (const {activity, check, followUp} of selection) if (activity && !check && !followUp && activity.facts.program?.externalFee == null) activities.set(activity.id, activity);
+     const groups = new Set<string>();
+     let exclusive = false;
+     for (const a of activities.values()) {
+@@ -68,22 +135,32 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
+         groups.add(slot);
+       }
+     }
++    const timing = exclusive ? {blocked: [], mustConflict: false} : timeBlocked(selection);
++    const blocked = timing.blocked;
++    for (const b of blocked) activities.delete(b.item.activity!.id);
+     const externalFees = new Map<string, number>();
+-    for (const {activity} of selection) {
++    for (const {activity, accessAnswer} of selection) {
+       const price = activity?.facts.program?.externalFee;
+-      if (activity && price != null && !brief.ownedTickets?.includes(activity.id)) externalFees.set(activity.id,price);
++      // 입장 불가로 입력한 외부 행사는 티켓을 살 이유가 없으므로 합산하지 않는다.
++      if (activity && price != null && accessAnswer !== 'denied' && !brief.ownedTickets?.includes(activity.id)) externalFees.set(activity.id,price);
+     }
+     const externalSubtotal = [...externalFees.values()].reduce((sum, n) => sum + n, 0);
+     const pass: PassAnalysis | null = activities.size && !exclusive ? quoteCesActivities([...activities.values()], brief, ds, PRICING) : null;
+     const standalone = selection.every((i) => i.activity?.facts.program?.externalFee != null);
+     const options = pass?.options ?? [];
+-    const combined = options.map((o) => ({...o, spend:{...o.spend, known:Math.round((o.spend.known+externalSubtotal)*100)/100}}));
++    // 외부 티켓을 더한 금액으로 각 구매 방법의 예산 판정도 다시 한다(금액·잔여액·초과액의 기준 총액을 맞춘다).
++    const combined = options.map((o) => {
++      const spend = {...o.spend, known:Math.round((o.spend.known+externalSubtotal)*100)/100};
++      return {...o, spend, budget:checkBudget(spend, brief.budgetUsd, o.conditional)};
++    });
+     const decision = combined.length ? comparePurchases(combined, brief.budgetUsd, budgetPolicy(brief.budgetPolicy)) : null;
+     const lower = decision && Number.isFinite(decision.lower) ? decision.lower : externalSubtotal;
+     const over = brief.budgetUsd !== null && lower > brief.budgetUsd;
+-    const state = selection.some((i) => i.accessAnswer === 'denied') ? 'ineligible' : exclusive ? 'exclusive' : over ? (brief.budgetPolicy === 'limit' ? 'over-limit' : 'over-target')
+-      : pending.length ? 'check-access' : decision?.state ?? (standalone ? 'confirmed' : 'unconfirmed');
+-    return {title, selection, pending, pass, decision, state, lower, externalSubtotal};
++    const state = selection.some((i) => i.accessAnswer === 'denied') ? 'ineligible' : exclusive ? 'exclusive' : timing.mustConflict ? 'must-conflict' : over ? (brief.budgetPolicy === 'limit' ? 'over-limit' : 'over-target')
++      : pending.length ? 'check-access' : decision?.state ?? (standalone ? 'confirmed'
++        : !activities.size && !externalFees.size && blocked.length ? 'not-on-visit'
++        : !activities.size && !externalFees.size && followUps.length ? 'follow-up-only' : 'unconfirmed');
++    return {title, selection, pending, followUps, timeBlocked:blocked, pass, decision, state, lower, externalSubtotal};
+   }
+   return {items, groups:requestedGroups(items).map((g) => quote(g.title,g.items))};
+ }
+diff --git a/src/events/ces2027/visits.ts b/src/events/ces2027/visits.ts
+index dd4c32c..48d4375 100644
+--- a/src/events/ces2027/visits.ts
++++ b/src/events/ces2027/visits.ts
+@@ -3,7 +3,6 @@ import {DATE_SHORT} from '../../data/labels.js';
+ import {PASS_SOURCES} from '../../data/sources.js';
+ import {CES_COMPANY_CATALOG, scheduledBoothIds} from './companyCatalog.js';
+ import {exhibitHours, shuttle, visitFacts} from './visitFacts.js';
+-import {toHHMM} from '../../engine/time.js';
+ 
+ export interface VisitChoice {
+   id: string;
+@@ -15,6 +14,16 @@ export interface VisitChoice {
+   activityId?: string;
+ }
+ 
++/**
++ * 같은 건물의 구역 이름을 하나로 맞춘다. 이동 여유(같은 건물 10분·다른 건물 30분)와 건물 이동 횟수는 이 값으로 판정한다.
++ * Venetian Expo의 Hall G(1층)와 Halls A–D(2층) 부스, Venetian Expo 회차는 같은 건물이다. 층·홀 표기는 건물 설명에 남는다.
++ */
++export function buildingZone(zone: string): string {
++  if (/^Venetian Expo\b/.test(zone)) return 'Venetian Expo';
++  if (/^Mandalay Bay\b/.test(zone)) return 'Mandalay Bay';
++  return zone;
++}
++
+ const choices = new Map<string, VisitChoice[]>();
+ const stops = new Map<string, Activity>();
+ const catalog = new Map(CES_COMPANY_CATALOG.registrations.map((c) => [c.id, c]));
+@@ -38,7 +47,7 @@ for (const record of visitFacts) {
+       const title = place.shared ? label : company.name + ' · ' + label;
+       stops.set(activityId, {id: activityId, type: 'booth', facts: {
+         title, descriptionKo: place.shared ? '여러 기업이 함께 배정된 장소입니다. 기업별 미팅은 별도 확인이 필요합니다.' : '공식 전시사 명부에 배정된 부스입니다.',
+-        venue: {zone: place.zone, building: place.site, booth: place.number, disclosed: true},
++        venue: {zone: buildingZone(place.zone), building: place.site, booth: place.number, disclosed: true},
+         companyIds: [], access: {kind:'standard'}, verifiedAt: company.checked,
+         timing: {kind: 'flexible', dates: exhibitHours.map((h) => h.date as DateId), hours: exhibitHours},
+         sources: [...(place.shared ? sources.filter((s) => s.label !== '기업 등록') : sources),
+@@ -67,6 +76,25 @@ export function selectedVisits(brief: Brief, eligible: ReadonlySet<string>) {
+   return [...eligible].flatMap((id) => visitChoices(id).filter((item) => wanted.has(item.id)));
+ }
+ 
++export interface InactiveVisit extends VisitChoice {
++  reason: string;
++}
++
++/**
++ * 고객이 담았지만 현재 조건에서는 계산에 쓰지 않는 기업 활동. 고객의 원래 선택은 지우지 않고,
++ * 목적을 되돌리면 같은 선택과 필수·선택 상태가 다시 반영된다.
++ */
++export function inactiveVisits(brief: Brief, eligible: ReadonlySet<string>, excludedCompanies: ReadonlySet<string>): InactiveVisit[] {
++  const byId = new Map([...choices.values()].flat().map((v) => [v.id, v]));
++  return [...new Set(brief.companyVisits ?? [])].flatMap((id) => {
++    const v = byId.get(id);
++    if (!v || eligible.has(v.companyId)) return [];
++    return [{ ...v, reason: excludedCompanies.has(v.companyId)
++      ? '제외한 기업이라 이번 일정과 견적에서 뺐습니다. 제외를 취소하면 다시 반영합니다.'
++      : '현재 제품·상대 유형 조건에서는 추천 기업이 아니어서 이번 일정과 견적에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.' }];
++  });
++}
++
+ export function shuttleLeg(from: Activity, to: Activity, date: string, depart: number, arrive: number) {
+   const campus = (a: Activity) => {
+     const zone = a.facts.venue.zone ?? '';
+@@ -77,7 +105,15 @@ export function shuttleLeg(from: Activity, to: Activity, date: string, depart: n
+   const a = campus(from), b = campus(to);
+   if (!a || !b || a === b) return null;
+   const window = shuttle.windows.find((w) => w.dates.includes(date));
+-  if (!window || toHHMM(depart) >= window.end || toHHMM(arrive) <= window.start) return null;
++  if (!window) return null;
++  // 일정 사이 시간과 운행 시간이 겹치는 구간이 배차 간격보다 짧으면 정규 운행으로 안내하지 않는다(첫차 전·막차 뒤 경계).
++  const toMinutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
++  const overlap = Math.min(arrive, toMinutes(window.end)) - Math.max(depart, toMinutes(window.start));
++  if (overlap < shuttle.headway) return null;
+   const stops = a === 'lvcc' ? shuttle.stops : [...shuttle.stops].reverse();
+-  return {text: `${shuttle.number}번 ${shuttle.name}: ${stops.join(' → ')}. ${DATE_SHORT[date]} 운행 ${window.start}–${window.end}, 배차 ${shuttle.headway}분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.`, url: shuttle.source};
++  // 승차장은 Central Plaza라 다른 LVCC 홀에서는 승차장까지 가는 구간이 하나 더 있다.
++  const lvccHall = (x: Activity) => campus(x) === 'lvcc' && !/Central/i.test(x.facts.venue.zone ?? '') ? (x.facts.venue.zone ?? '') : null;
++  const hall = a === 'lvcc' ? lvccHall(from) : lvccHall(to);
++  const extra = hall ? (a === 'lvcc' ? ` 출발 건물(${hall})에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다.` : ` Central Plaza에서 도착 건물(${hall})까지의 경로는 확인하지 않았습니다.`) : '';
++  return {text: `${shuttle.number}번 ${shuttle.name}: ${stops.join(' → ')}. ${DATE_SHORT[date]} 운행 ${window.start}–${window.end}, 배차 ${shuttle.headway}분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.${extra}`, url: shuttle.source};
+ }
+diff --git a/src/ui/booths.ts b/src/ui/booths.ts
+index afdf2f5..6acc59d 100644
+--- a/src/ui/booths.ts
++++ b/src/ui/booths.ts
+@@ -10,7 +10,7 @@ import { EXHIBITOR_ISSUES } from '../data/sample.js';
+ import type { BoothCandidate } from '../engine/discover.js';
+ import type { VerifiedSource } from '../engine/exhibitors.js';
+ import { planCesVisit } from '../events/ces2027/plan.js';
+-import { validateAll, type BriefDraft } from '../engine/validate.js';
++import { validateAll } from '../engine/validate.js';
+ import { getActiveSlot, getDraft, isSubmitted, loadExample, saveDraft, setPendingFocus, setStep } from '../store.js';
+ import type { View, ViewContext } from '../router.js';
+ import { h } from './dom.js';
+@@ -30,12 +30,6 @@ function srcInline(sources: VerifiedSource[]): HTMLElement {
+   return h('span', { class: 'src-inline' }, ' — 출처 ', uniq.map((s, i) => [i > 0 ? ', ' : '', sourceLink(s.label, s.url)]), ` · 확인일 ${dates}`);
+ }
+ 
+-/** 이전 목적에서 담았지만 지금은 후보가 아닌 부스를 저장값에서도 뺀다. */
+-export function pruneDroppedPicks(draft: BriefDraft, droppedIds: string[]): BriefDraft {
+-  if (droppedIds.length === 0) return draft;
+-  return { ...draft, targets: draft.targets.filter((t) => !(t.kind === 'booth' && droppedIds.includes(t.refId))) };
+-}
+-
+ function goBrief(ctx: ViewContext, step: 1 | 2 | 3, focusId: string) {
+   setPendingFocus({ step, id: focusId });
+   setStep(step);
+@@ -119,16 +113,9 @@ export const boothsView: View = (ctx) => {
+     ctx.rerender({focusMain:true});
+   };
+ 
+-  // 목적이 바뀌어 근거가 사라진 이전 선택은 저장값에서도 뺀다(이전 목적의 후보를 다시 쓰지 않음).
+-  const previousVisitCount = draft.companyVisits.length;
+-  draft.companyVisits = plan.visits.map((v) => v.id);
+-  const removedVisits = previousVisitCount - draft.companyVisits.length;
+-  if (removedVisits) saveDraft(draft, slot);
++  // 목적이 바뀌어 근거가 사라진 선택은 이번 계산에서만 빼고 저장값은 그대로 둔다(조건을 되돌리면 다시 반영).
++  const removedVisits = plan.inactiveVisits.length;
+   const dropped = selection.dropped;
+-  if (dropped.length) {
+-    draft = pruneDroppedPicks(draft, dropped.map((d) => d.activityId));
+-    saveDraft(draft, slot);
+-  }
+ 
+   const stateOf = (activityId: string): PickState =>
+     draft.excludedBooths.includes(activityId) ? 'excluded' : draft.targets.some((t) => t.kind === 'booth' && t.refId === activityId) ? 'picked' : 'none';
+@@ -409,8 +396,8 @@ export const boothsView: View = (ctx) => {
+             h('p', { class: 'small' }, '관련 발표를 선택해 방문 일정을 검토할 수 있습니다.'),
+           ),
+       brief.productName ? h('p', { class: 'product-line' }, '우리 제품: ', brief.productName) : null,
+-      removedVisits ? h('p', {class:'notice',role:'status'}, `이전에 담은 기업 활동 ${removedVisits}개가 현재 추천 조건에서 빠졌습니다.`) : null,
+-      dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 선택한 ${d.name} 부스는 뺐습니다. ${d.reason}`).join(' ')) : null,
++      removedVisits ? h('p', {class:'notice',role:'status'}, `이전에 담은 기업 활동 ${removedVisits}개는 현재 추천 조건에 맞지 않아 이번 일정과 견적에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.`) : null,
++      dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 선택한 ${d.name} 부스: ${d.reason}`).join(' ')) : null,
+       discovery.candidates.length ? h('ol', { class: 'cand-list' }, discovery.candidates.map(card)) : null,
+       companyCards('우선 상담 기업', additional, key => excludeCompany(key, true), id => controls(id)),
+       companyCards('추가 확인이 필요한 기업', matches.conditional, key => excludeCompany(key, true), id => controls(id)),
+diff --git a/src/ui/requestedPasses.ts b/src/ui/requestedPasses.ts
+index 2f18751..59fdac3 100644
+--- a/src/ui/requestedPasses.ts
++++ b/src/ui/requestedPasses.ts
+@@ -12,11 +12,14 @@ interface EditPriority {
+ function conclusion(group: RequestedPasses['groups'][number], brief: Brief) {
+   const d = group.decision;
+   if (group.state === 'ineligible') return '입장할 수 없다고 입력한 활동이 있습니다. 패스를 구매해도 이 조합은 충족되지 않습니다.';
++  if (group.state === 'must-conflict') return '필수 방문끼리 시간이 겹쳐 한 사람이 모두 참석할 수 없습니다. 참석할 회차를 정하면 필요한 구매가 정해집니다. 아래 금액은 모두 담았을 때의 참고값입니다.';
++  if (group.state === 'not-on-visit') return '선택한 활동이 이 방문일·가용 시간에 들어가지 않아 계산할 구매가 없습니다. 방문일이나 가용 시간을 바꾸면 다시 견적합니다.';
++  if (group.state === 'follow-up-only') return '입장비를 계산할 방문 활동이 없습니다. 미팅·시연은 해당 기업에 따로 확인할 수 있습니다.';
+   if (group.state === 'exclusive') return '주최 측이 같은 시간의 두 교육 중 한 과정만 허용합니다. 수강할 과정을 먼저 선택하십시오.';
+   const cap = brief.budgetUsd;
+   if (group.state === 'unavailable') return '등록 예정일에 구매할 수 있는 패스를 확인하지 못했습니다.';
+   if (cap !== null && cap === group.lower && (group.state === 'over-limit' || group.state === 'over-target'))
+-    return '확인된 금액이 예산과 같고 유료 트랙 추가금이 더 필요합니다. 정확한 초과액은 단가 확인 후 알 수 있습니다.';
++    return '확인된 금액이 예산과 같고 미확인 추가 결제가 더 필요합니다. 정확한 초과액은 금액 확인 후 알 수 있습니다.';
+   if (cap !== null && group.state === 'over-limit') return `절대 예산 ${usd(cap)}으로 충족할 수 없습니다. 확인된 추가 입장비만으로 ${usd(group.lower - cap)} 초과합니다.`;
+   if (cap !== null && group.state === 'over-target') return `희망 예산 ${usd(cap)}을 최소 ${usd(group.lower - cap)} 초과합니다. 이 활동은 선택안으로 유지할 수 있습니다.`;
+   if (group.state === 'confirmed' && !d) return `주최자 별도 입장권의 추가 결제액은 ${usd(group.externalSubtotal)}입니다.`;
+@@ -59,7 +62,7 @@ export function purchasePanel(data: RequestedPasses, brief: Brief, edit?: EditPr
+   return h('section',{class:'purchase-review exhibit', 'aria-label':'선택한 활동의 패스 비교'},
+     h('h2',{class:'col-label'},'선택한 활동의 패스 비교'),
+     data.items.length ? [
+-      h('p',{class:'small'}, '입장 조건과 1인 추가 결제액을 비교합니다. 방문일과 시간은 일정 비교에서 확인합니다.'),
++      h('p',{class:'small'}, '방문일·가용 시간에 넣을 수 있는 활동의 입장 조건과 1인 추가 결제액을 비교합니다. 시간표에 넣을 수 없는 활동은 따로 표시합니다.'),
+       h('ul',{class:'plain-list'},data.items.map(itemRow)),
+       data.groups.map((g) => h('section',{class:'purchase-group','data-scope':g.title, 'data-state':g.state},
+         h('h3',null,g.title), g.pending.length && g.pass ? h('p',{class:'small'},'아래 금액은 입장 조건을 확인한 활동의 소계입니다.') : null,
+@@ -71,6 +74,10 @@ export function purchasePanel(data: RequestedPasses, brief: Brief, edit?: EditPr
+             o.conditional ? h('small',{class:'block'},o.conditional) : null,
+             o.tickets?.length ? h('small',{class:'block'},o.tickets.map((t) => t.label+' '+usd(t.amount)).join(' · ')) : null))) : null,
+         g.externalSubtotal > 0 ? h('p',{class:'small'},`주최자 별도 티켓 ${usd(g.externalSubtotal)} · 패스 가격과 별도로 계산합니다.`) : null,
++        g.timeBlocked.length ? h('details',{open:true},h('summary',null,'시간이 맞지 않아 구매 판단에서 뺀 활동'),
++          h('ul',{class:'plain-list'},g.timeBlocked.map((b) => h('li',null,h('strong',null,b.item.title),' · ',b.reason)))) : null,
++        g.followUps.length ? h('details',null,h('summary',null,'기업에 따로 확인할 미팅·시연'),
++          h('ul',{class:'plain-list'},g.followUps.map((i) => h('li',null,h('strong',null,i.title),' · ',i.check ?? '')))) : null,
+         g.pending.length ? h('details',{open:true},h('summary',null,'별도 확인이 필요한 활동'),
+           h('ul',{class:'plain-list'},g.pending.map((i) => h('li',null,
+             h('strong',null,i.title), ' · ',i.check, ' ', i.sources[0] ? sourceLink('근거',i.sources[0].url) : null)))) : null)),
+@@ -80,7 +87,7 @@ export function purchasePanel(data: RequestedPasses, brief: Brief, edit?: EditPr
+         h('p',{class:'small'},'일반 등록 및 한국 대표단 전용 경로 기준입니다. 회원·전시사 초청 코드의 적용가는 등록처 확인이 필요합니다. 확인일 ',passFacts.checked),
+         sourceLink('등록 및 패스 가격',passFacts.passSource), ' · ',sourceLink('트랙 포함 범위',passFacts.trackSource),
+         ' · ',sourceLink('대표단 조건',passFacts.delegationSource)),
+-      data.groups.some((g) => g.pass && g.state !== 'ineligible' && g.state !== 'over-limit' && g.state !== 'exclusive' &&
++      data.groups.some((g) => g.pass && g.state !== 'ineligible' && g.state !== 'over-limit' && g.state !== 'exclusive' && g.state !== 'must-conflict' &&
+         g.pass.options.some((o) => !o.unavailable && (brief.heldPass === 'none' || o.spend.known > 0 || o.spend.unknown.length)))
+         ? sourceLink('CES 공식 등록처',passFacts.purchase) : null
+     ] : h('p',{class:'small'},'방문할 부스나 발표를 담으면 필요한 패스와 추가 비용을 비교합니다.'));
+diff --git a/src/ui/routes.ts b/src/ui/routes.ts
+index 81c344b..90940c4 100644
+--- a/src/ui/routes.ts
++++ b/src/ui/routes.ts
+@@ -14,8 +14,7 @@ import { rangeText } from '../engine/time.js';
+ import type { Activity, Brief, CostBreakdown, PassOption, Recommendation, RouteOption, SourceRef } from '../engine/types.js';
+ import { briefToDraft, validateAll } from '../engine/validate.js';
+ import { shortActivityName, shortVerdict } from '../engine/verdict.js';
+-import { getActiveSlot, getDraft, getUi, isSubmitted, loadExample, saveDraft, setActiveSlot, setUi } from '../store.js';
+-import { pruneDroppedPicks } from './booths.js';
++import { getActiveSlot, getDraft, getUi, isSubmitted, loadExample, setActiveSlot, setUi } from '../store.js';
+ import { sourceLink } from './links.js';
+ import type { View, ViewContext } from '../router.js';
+ import { h, srOnly, type Child } from './dom.js';
+@@ -146,7 +145,7 @@ function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', messag
+ 
+ export const routesView: View = (ctx) => {
+   const slot = getActiveSlot();
+-  let draft = getDraft(slot);
++  const draft = getDraft(slot);
+   if (!isSubmitted(slot)) {
+     const started = draft.role !== '' || draft.interests.length > 0 || draft.targets.length > 0 || draft.companyName !== '';
+     return emptyState(ctx, started ? 'draft' : 'none');
+@@ -157,14 +156,7 @@ export const routesView: View = (ctx) => {
+   const plan = planCesVisit(v.brief);
+   const { rec, selection } = plan;
+   const brief = selection.brief;
+-  if (draft.companyVisits.length !== plan.visits.length) {
+-    draft.companyVisits = plan.visits.map((v) => v.id);
+-    saveDraft(draft, slot);
+-  }
+-  if (selection.dropped.length) {
+-    draft = pruneDroppedPicks(draft, selection.dropped.map((d) => d.activityId));
+-    saveDraft(draft, slot);
+-  }
++  // 현재 조건에서 빠진 기업 활동·부스는 계산에서만 빼고 고객의 저장값은 덮어쓰지 않는다.
+   const ui = getUi();
+   const primary = rec.options[0] ?? null;
+   let option: RouteOption | null = rec.options.find((o) => o.id === ui.optionId) ?? primary;
+diff --git a/tests/addenda.test.ts b/tests/addenda.test.ts
+new file mode 100644
+index 0000000..cca8c90
+--- /dev/null
++++ b/tests/addenda.test.ts
+@@ -0,0 +1,176 @@
++import assert from 'node:assert/strict';
++import { describe, it } from 'node:test';
++import { EXAMPLE_HANBIT } from '../src/data/examples.js';
++import { PLAN_CONFIG } from '../src/config.js';
++import type { Activity, Brief, Target } from '../src/engine/types.js';
++import type { ResolveMovement } from '../src/engine/movement.js';
++import { scheduleSet } from '../src/engine/schedule.js';
++import { parseUsd } from '../src/engine/validate.js';
++import { shortVerdict } from '../src/engine/verdict.js';
++import { routeBooths } from '../src/events/ces2027/movement.js';
++import { planCesVisit } from '../src/events/ces2027/plan.js';
++import { CES_DATASET as ds } from '../src/events/ces2027/program.js';
++import { shuttleLeg, visitChoices } from '../src/events/ces2027/visits.js';
++
++// 0332a31 기준 추가 검토(Antigravity F-01~F-10, Codex C-01~C-06)의 재현 입력을 회귀 테스트로 남깁니다.
++const S = (refId: string, priority: 'must' | 'nice' = 'must'): Target => ({ kind: 'session', refId, priority });
++const B = (refId: string, priority: 'must' | 'nice' = 'must'): Target => ({ kind: 'booth', refId, priority });
++const base = (o: Partial<Brief>): Brief => ({ ...EXAMPLE_HANBIT, interests: [], interestCompanies: [], targets: [], date: '2027-01-07', availStart: '09:00',
++  availEnd: '18:00', registrationDate: '2026-12-08', budgetUsd: null, heldPass: 'none', ...o });
++const act = (id: string) => ds.activities.find((a) => a.id === id)!;
++const HEALTH = 'CES27-8e2bc83576d41861';
++const STANDARD_TALK = 'CES27-3f5258f49d1b02b4';
++const FESTIVAL = 'CES27-2365a195cf12e640';
++const COURSE = ds.activities.find((a) => a.facts.access.kind === 'separate-ticket')!.id;
++const SWIFT = routeBooths.find((b) => b.facts.venue.booth === '3061')!.id;
++const UBER = routeBooths.find((b) => b.facts.venue.booth === '3067')!.id;
++const MANTI = visitChoices('0014V00001gaXFvQAM').find((v) => v.activityId)!;
++
++describe('F-01 희망 목록 견적은 방문일·시간·겹침·입장 불가를 반영합니다', () => {
++  it('방문일이 다른 회차는 이 방문일의 구매 판단에서 뺍니다', () => {
++    for (const priority of ['must', 'nice'] as const) {
++      const g = planCesVisit(base({ date: '2027-01-08', heldPass: 'standard', targets: [S(HEALTH, priority)] })).requestedPasses.groups[0]!;
++      assert.equal(g.state, 'not-on-visit');
++      assert.equal(g.pass, null);
++      assert.match(g.timeBlocked[0]!.reason, /방문일/);
++    }
++  });
++  it('같은 시간의 선택 트랙 3개는 하나만 견적에 남기고, 필수끼리 겹치면 구매를 확정하지 않습니다', () => {
++    const three = ['CES27-4f5a06e0bfb089cb', 'CES27-bcb79e68cbd75fbc', 'CES27-0397740295b3c6c1'];
++    const nice = planCesVisit(base({ targets: three.map((id) => S(id, 'nice')) }));
++    const g = nice.requestedPasses.groups[0]!;
++    assert.equal(g.pass!.mode, 'standard-or-premium');
++    assert.equal(g.pass!.trackIds.length, 1);
++    assert.equal(g.timeBlocked.length, 2);
++    assert.deepEqual(nice.rec.options[0]!.stops.map((s) => s.activityId), g.selection.filter((i) => !g.timeBlocked.some((b) => b.item === i)).map((i) => i.key));
++    assert.equal(planCesVisit(base({ targets: three.map((id) => S(id)) })).requestedPasses.groups[0]!.state, 'must-conflict');
++  });
++  it('입장 불가로 입력한 외부 행사의 티켓은 합산하지 않습니다', () => {
++    const g = planCesVisit(base({ targets: [S(FESTIVAL)], deniedAccess: [FESTIVAL] })).requestedPasses.groups[0]!;
++    assert.deepEqual([g.state, g.externalSubtotal, g.lower], ['ineligible', 0, 0]);
++  });
++});
++
++describe('F-04·F-05 비용 비교와 절대 예산 탐색', () => {
++  it('비용 관점은 확정 $1,750 Premium 안이 $349부터 가능한 안을 이기지 않습니다', () => {
++    const rec = planCesVisit(base({ budgetPolicy: 'target', targets: ['CES27-bcb79e68cbd75fbc', 'session-vehicle-data-value', HEALTH].map((id) => S(id, 'nice')) })).rec;
++    const cost = rec.options.find((o) => o.perspectives.includes('cost'))!;
++    assert.equal(Math.min(...cost.pass.options.map((o) => o.spend.known)), 349);
++    assert.notEqual(cost.id, rec.options.find((o) => o.pass.mode === 'premium-only')?.id);
++  });
++  it('혼자서도 절대 예산을 넘는 활동이 탐색 자리를 차지해 무료 활동을 밀어내지 않습니다', () => {
++    const paid = ds.activities.filter((a) => a.facts.timing.kind === 'fixed' && a.facts.timing.date === '2027-01-07' && a.facts.access.kind === 'track' && a.facts.venue.zone)
++      .map((a) => a.id).sort().slice(0, 12);
++    const free = 'CES27-fee0e5caee7e18c7';
++    const rec = planCesVisit(base({ heldPass: 'standard', budgetPolicy: 'limit', budgetUsd: 0, targets: [...paid, free].map((id) => S(id, 'nice')) })).rec;
++    assert.equal(rec.status, 'ok');
++    assert.deepEqual(rec.options[0]!.stops.map((s) => s.activityId), [free]);
++  });
++});
++
++describe('F-07 같은 건물 구역과 셔틀 운행 경계', () => {
++  it('Venetian Expo의 홀 부스와 회차는 같은 건물로 계산합니다', () => {
++    const zones = new Set(ds.activities.map((a) => a.facts.venue.zone).filter((z): z is string => !!z && /Venetian Expo|Mandalay/.test(z)));
++    assert.deepEqual([...zones].sort(), ['Mandalay Bay', 'Venetian Expo']);
++    const p = planCesVisit(base({ heldPass: 'standard', availStart: '09:20', productCategory: 'food-analysis', productName: '식품 검사기', counterpart: 'integration-partner',
++      companyVisits: [MANTI.id], targets: [S('CES27-598f9018db8b2b39')] }));
++    const o = p.rec.options[0]!;
++    assert.equal(o.stops.length, 2);
++    assert.equal(o.stops[1]!.transition, 'same-zone');
++    assert.equal(o.stops[1]!.movement!.required, PLAN_CONFIG.bufferSameZoneMin);
++  });
++  it('운행 시간과 겹치는 구간이 배차 간격보다 짧으면 셔틀로 안내하지 않고, 방향별 승차장 경로 미확인을 밝힙니다', () => {
++    const west = act(SWIFT);
++    const venetian = act(HEALTH);
++    assert.equal(shuttleLeg(west, venetian, '2027-01-09', 420, 455), null); // 07:00→07:35, 첫차 07:30
++    assert.ok(shuttleLeg(west, venetian, '2027-01-09', 440, 465)); // 07:20→07:45
++    assert.equal(shuttleLeg(west, venetian, '2027-01-09', 985, 1020), null); // 16:25→17:00, 막차 16:30
++    assert.ok(shuttleLeg(west, venetian, '2027-01-09', 975, 1020));
++    assert.match(shuttleLeg(west, venetian, '2027-01-07', 700, 780)!.text, /출발 건물\(lvcc-west\)에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다/);
++    const back = shuttleLeg(venetian, west, '2027-01-07', 700, 780)!.text;
++    assert.match(back, /Sands Avenue 도로변 → Central Plaza/);
++    assert.match(back, /Central Plaza에서 도착 건물\(lvcc-west\)까지/);
++  });
++});
++
++describe('F-08·F-09·C-04·C-05·C-06 판정과 설명', () => {
++  it('같은 부스를 필수 목표로 지정하면 선택 기업 방문이어도 견적에서 필수입니다', () => {
++    const p = planCesVisit(base({ productCategory: 'food-analysis', productName: '식품 검사기', counterpart: 'integration-partner', heldPass: 'standard',
++      companyVisits: [MANTI.id], optionalCompanyVisits: [MANTI.id], targets: [B(MANTI.activityId!)] }));
++    assert.equal(p.rec.options[0]!.stops[0]!.isMust, true);
++    assert.equal(p.requestedPasses.items.find((i) => i.key === MANTI.id)!.priority, 'must');
++  });
++  it('보유 트랙 2개에 세 번째 트랙을 더하면 개별 트랙이 아니라 Premium이 필요하다고 안내합니다', () => {
++    const o = planCesVisit(base({ heldPass: 'standard', ownedTracks: ['vehicle-tech', 'connect2car'], targets: [S(STANDARD_TALK)] })).rec.options[0]!;
++    const health = o.extras.filter((e) => { const x = act(e.activityId).facts.access; return x.kind === 'track' && x.trackId === 'Health' && e.status === 'needs-track'; });
++    assert.ok(health.length > 0);
++    for (const e of health) assert.match(e.note, /Premium\(보유 Standard면 업그레이드\)이 필요합니다/);
++  });
++  it('대표단 조건부 교육비를 확정 금액처럼 쓰지 않습니다', () => {
++    const b = base({ date: '2027-01-09', availStart: '08:00', availEnd: '16:00', targets: [S(COURSE)], budgetPolicy: 'limit', budgetUsd: 844 });
++    const deleg = shortVerdict(planCesVisit({ ...b, delegation: 'secured' }).rec, ds);
++    assert.match(deleg, /추가 입장비는 \$844입니다/);
++    assert.match(deleg, /대표단 전용 경로를 이용할 수 있으면 조건부로 \$495입니다/);
++    assert.equal(shortVerdict(planCesVisit(b).rec, ds), '선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 $844입니다.');
++  });
++  it('교육과 유료 트랙을 함께 담으면 미확인 트랙 추가금을 함께 밝힙니다', () => {
++    const rec = planCesVisit(base({ date: '2027-01-09', availStart: '08:00', availEnd: '16:00', heldPass: 'standard', targets: [S(COURSE)] })).rec;
++    assert.match(shortVerdict(rec, ds), /\$495/);
++    const withTrack = planCesVisit(base({ date: '2027-01-07', targets: [S('session-vehicle-data-value')] })).rec;
++    assert.match(withTrack.reason, /트랙 추가금은 공개 단가를 확인하지 못해/);
++  });
++  it('이미 산 트랙의 회차와 새로 사야 할 트랙의 회차를 나눠 설명합니다', () => {
++    const rec = planCesVisit(base({ heldPass: 'standard', ownedTracks: ['vehicle-tech'], targets: [S('session-vehicle-data-value'), S(HEALTH)] })).rec;
++    assert.deepEqual(rec.options[0]!.pass.trackIds, ['Health']);
++    const access = rec.reasonPoints.filter((x) => x.kind === 'access').map((x) => x.text);
++    assert.ok(access.some((t) => /^‘The Invisible Health System’에는 Health 트랙/.test(t)));
++    assert.ok(access.some((t) => /Turning Vehicle Data Into Value.*이미 구매한 트랙으로 추가 결제 없이/.test(t)));
++    assert.ok(access.every((t) => !/Turning Vehicle Data Into Value.*Health 트랙 또는 Premium/.test(t)));
++    assert.equal(shortVerdict(rec, ds), 'The Invisible Health System 발표는 Standard 패스로 입장할 수 없습니다.');
++  });
++  it('목록 밖 필수가 남으면 필수를 모두 담았다고 쓰지 않습니다', () => {
++    const rec = planCesVisit(base({ targets: [S(STANDARD_TALK)], unlisted: [{ name: '목록 밖 발표', kind: 'session', priority: 'must' }] })).rec;
++    assert.equal(rec.pendingMustCount, 1);
++    assert.doesNotMatch(rec.options[0]!.judgment, /모두 담았습니다/);
++    assert.match(rec.options[0]!.judgment, /목록 밖 필수 1개는 확인 대기입니다/);
++    assert.match(shortVerdict(rec, ds), /목록 밖 필수 1개는 확인이 필요합니다/);
++  });
++});
++
++describe('C-01·F-10 분 단위 시각의 부스 배치', () => {
++  it('10:31~11:31에 같은 홀 부스 두 곳을 10분 여유로 잇습니다', () => {
++    const rec = planCesVisit(base({ heldPass: 'standard', availStart: '10:31', availEnd: '11:31', targets: [B(SWIFT), B(UBER)] })).rec;
++    assert.equal(rec.status, 'ok');
++    assert.deepEqual(rec.options[0]!.stops.map((s) => [s.start, s.end]), [[631, 656], [666, 691]]);
++    // 1분 모자라면 함께 넣지 않습니다.
++    assert.equal(planCesVisit(base({ heldPass: 'standard', availStart: '10:31', availEnd: '11:30', targets: [B(SWIFT), B(UBER)] })).rec.status, 'conflict');
++    // 5분 단위로 맞출 수 있으면 지금처럼 5분 단위 시각을 씁니다.
++    assert.deepEqual(planCesVisit(base({ heldPass: 'standard', availStart: '10:31', availEnd: '12:00', targets: [B(SWIFT)] })).rec.options[0]!.stops.map((s) => s.start), [635]);
++  });
++  it('근거 있는 이동시간이 5분 단위가 아니어도 들어갈 수 있으면 배치합니다', () => {
++    const tmpl = act(STANDARD_TALK);
++    const booth0 = act('booth-sonatus');
++    const talk: Activity = { ...tmpl, id: 'talk', facts: { ...tmpl.facts, program: undefined, venue: { zone: 'X', building: 'X', disclosed: true }, timing: { kind: 'fixed', date: '2027-01-07', start: '10:00', end: '10:30' } } };
++    const booth: Activity = { ...booth0, id: 'booth', facts: { ...booth0.facts, venue: { zone: 'Y', building: 'Y', disclosed: true, booth: 'Y1' } } };
++    const src = { label: '합성 실측', url: 'https://example.org/walk' };
++    const seven: ResolveMovement = () => ({ minutes: 7, durationSource: src, steps: [{ text: '합성', sources: [src] }] });
++    const r = scheduleSet([talk, booth], base({ availStart: '10:00', availEnd: '11:04' }), PLAN_CONFIG, seven);
++    assert.deepEqual(r?.placed.map((p) => [p.activity.id, p.start]), [['talk', 600], ['booth', 637]]);
++  });
++});
++
++describe('C-02·C-03 예산 입력과 외부 티켓 합산', () => {
++  it('통화 기호·쉼표만 있거나 쉼표 위치가 틀린 금액을 오류로 돌려줍니다', () => {
++    for (const bad of ['$', ',', '100,00', '1,,000', '1,0000']) assert.ok(parseUsd(bad).error, bad);
++    for (const [good, v] of [['0', 0], ['300', 300], ['$300', 300], ['1,000', 1000], ['12,500.50', 12500.5], ['$ 1,000', 1000]] as const)
++      assert.deepEqual(parseUsd(good), { value: v, error: null }, good);
++  });
++  it('외부 티켓을 더한 금액으로 각 구매 방법의 예산도 판정합니다', () => {
++    const b = base({ budgetPolicy: 'limit', confirmedAccess: [FESTIVAL], availEnd: '23:00', targets: [S(STANDARD_TALK), S(FESTIVAL)] });
++    const at400 = planCesVisit({ ...b, budgetUsd: 400 }).requestedPasses.groups[0]!;
++    assert.equal(at400.state, 'over-limit');
++    assert.deepEqual([at400.decision!.lower, at400.decision!.best!.budget.status, at400.decision!.best!.budget.diff], [449, 'over', 49]);
++    const at449 = planCesVisit({ ...b, budgetUsd: 449 }).requestedPasses.groups[0]!;
++    assert.deepEqual([at449.state, at449.decision!.best!.budget.diff], ['confirmed', 0]);
++  });
++});
+diff --git a/tests/admission.test.ts b/tests/admission.test.ts
+index 7cdf23b..3f81d01 100644
+--- a/tests/admission.test.ts
++++ b/tests/admission.test.ts
+@@ -34,7 +34,8 @@ describe('고객이 담은 활동의 입장·구매 판단', () => {
+   });
+   it('희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다', () => {
+     const health=activities.filter((a)=>a.facts.access.kind==='track' && a.facts.access.trackId==='Health').slice(0,2);
+-    const brief=request(health.map((a)=>a.id),{heldPass:'standard',budgetPolicy:'limit',budgetUsd:0});
++    // 입력 변경: 두 Health 회차가 열리는 1/7로 방문일을 맞춥니다. 방문일이 다른 회차는 이제 그 방문일의 구매 판단에서 빠집니다.
++    const brief=request(health.map((a)=>a.id),{heldPass:'standard',budgetPolicy:'limit',budgetUsd:0,date:'2027-01-07'});
+     const open=planCesVisit(brief).requestedPasses.groups[0]!;
+     // 트랙 추가금과 Premium 업그레이드 정산액은 금액을 몰라도 0보다 크므로 $0 절대 예산은 초과입니다.
+     assert.equal(open.state,'over-limit');
+@@ -69,9 +70,12 @@ describe('고객이 담은 활동의 입장·구매 판단', () => {
+     assert.equal(cleared.state,'confirmed');
+     assert.equal(cleared.pass,null);
+     assert.equal(cleared.lower,100);
++    // 입력 변경: 1/6 19:00 리셉션은 그날 저녁 가용 시간으로 확인합니다(다른 날·가용 시간 밖 회차는 구매 판단에서 빠집니다).
+     const lounge=activities.find((a)=>a.facts.program?.includedAfterApproval)!;
+-    assert.equal(review(lounge.id,{confirmedAccess:[lounge.id]}).state,'confirmed');
+-    assert.equal(review(lounge.id,{}).state,'check-access');
++    const evening={date:'2027-01-06' as const,availEnd:'21:00'};
++    assert.equal(review(lounge.id,{...evening,confirmedAccess:[lounge.id]}).state,'confirmed');
++    assert.equal(review(lounge.id,evening).state,'check-access');
++    assert.equal(review(lounge.id,{confirmedAccess:[lounge.id]}).state,'not-on-visit');
+   });
+   it('조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다', () => {
+     const brief=request([course.id],{delegation:'secured',heldPass:'none',budgetPolicy:'limit',budgetUsd:800});
+diff --git a/tests/consistency.test.ts b/tests/consistency.test.ts
+index 0e37344..78d6868 100644
+--- a/tests/consistency.test.ts
++++ b/tests/consistency.test.ts
+@@ -26,8 +26,12 @@ describe('보유 트랙과 사유·추가 가능 목록', () => {
+     const vehicle = owned.extras.filter((e) => trackOf(e.activityId) === 'vehicle-tech');
+     assert.ok(vehicle.length > 0);
+     assert.ok(vehicle.every((e) => e.status !== 'needs-track'));
++    // 보유하지 않으면 시간상 넣을 수 있는 회차만 트랙 필요로 표시하고, 시간이 맞지 않는 회차는 충돌로 표시합니다.
+     const notOwned = planCesVisit(base({ heldPass: 'standard', targets: [S('CES27-717294bd8421df44')], availEnd: '17:00' })).rec.options[0]!;
+-    assert.ok(notOwned.extras.filter((e) => trackOf(e.activityId) === 'vehicle-tech').every((e) => e.status === 'needs-track'));
++    const vehicleExtras = notOwned.extras.filter((e) => trackOf(e.activityId) === 'vehicle-tech');
++    assert.ok(vehicleExtras.some((e) => e.status === 'needs-track'));
++    assert.ok(vehicleExtras.every((e) => e.status === 'needs-track' || e.status === 'conflict'));
++    assert.ok(vehicleExtras.filter((e) => e.status === 'conflict').every((e) => !/트랙/.test(e.note)));
+ 
+     const skipped = planCesVisit(base({ heldPass: 'standard', ownedTracks: ['vehicle-tech'], targets: [S(STANDARD_TALK), S(VEHICLE_TALK, 'nice')],
+       availStart: '10:30', availEnd: '12:00' })).rec.options[0]!.skipped.find((s) => s.activityId === VEHICLE_TALK)!;
+diff --git a/tests/movement.test.ts b/tests/movement.test.ts
+index 2a668bc..9b2982f 100644
+--- a/tests/movement.test.ts
++++ b/tests/movement.test.ts
+@@ -49,7 +49,10 @@ it('계획용 여유 부족과 실제 시간 겹침을 구별하고 빠진 발
+   const o=p.rec.options[0]!;
+   assert.deepEqual(o.stops.map((s)=>s.activityId),[insta.id]);
+   assert.deepEqual(o.pass.trackIds,[]);
+-  assert.ok(p.requestedPasses.groups.at(-1)!.pass!.trackIds.includes('Health'));
++  // 기대값 변경: 필수 부스와 시간표에 함께 넣을 수 없는 Health 발표는 구매 판단에서 뺍니다(시간 판정이 구매보다 먼저).
++  const all=p.requestedPasses.groups.at(-1)!;
++  assert.ok(!all.pass!.trackIds.includes('Health'));
++  assert.deepEqual(all.timeBlocked.map((b)=>b.item.key),[health]);
+   assert.match(o.skipped.find((s)=>s.activityId===health)!.reason,/계획용 여유 부족/);
+ });
+ it('공통 일정 계산은 전 구간 근거가 있으면 그 시간으로 앞뒤 배치를 검사합니다',()=>{
+diff --git a/tests/round1.test.ts b/tests/round1.test.ts
+new file mode 100644
+index 0000000..535bd76
+--- /dev/null
++++ b/tests/round1.test.ts
+@@ -0,0 +1,237 @@
++import assert from 'node:assert/strict';
++import { describe, it } from 'node:test';
++import { EXAMPLE_HANBIT } from '../src/data/examples.js';
++import { PLAN_CONFIG } from '../src/config.js';
++import type { Activity, Brief, Target } from '../src/engine/types.js';
++import { memoMovement } from '../src/engine/movement.js';
++import { scheduleSet } from '../src/engine/schedule.js';
++import { briefToDraft, validateAll } from '../src/engine/validate.js';
++import { sanitizeDraft } from '../src/store.js';
++import { cesMovement, routeBooths } from '../src/events/ces2027/movement.js';
++import { planCesVisit } from '../src/events/ces2027/plan.js';
++import { CES_DATASET as ds } from '../src/events/ces2027/program.js';
++import { visitChoices } from '../src/events/ces2027/visits.js';
++import { upgradeAlwaysCosts } from '../src/events/ces2027/passPricing.js';
++import { PRICING } from '../src/data/pricing.js';
++
++// 1·2차 독립 검토 잔여 항목의 회귀 테스트. 함수의 존재가 아니라 planCesVisit의 실제 반환값을 확인합니다.
++const INSTA = routeBooths.find((b) => b.facts.venue.booth === '20154')!.id;
++const HEALTH = 'CES27-8e2bc83576d41861'; // 1/7 15:00–15:40 Venetian, Health 트랙
++const MANTI = visitChoices('0014V00001gaXFvQAM').find((v) => v.activityId)!.id; // 네덜란드 공동관 62100
++const TUNOPTIX_MEETING = visitChoices('001Pp00001Q9KMmIAN').find((v) => v.id.endsWith('/meeting'))!.id;
++const INVITE_0107 = ds.activities.find((a) => a.facts.access.kind === 'invite-only' && a.facts.timing.kind === 'fixed' && a.facts.timing.date === '2027-01-07')!.id;
++const COURSE = ds.activities.find((a) => a.facts.access.kind === 'separate-ticket')!.id; // 1/9 $495 교육
++const FESTIVAL = 'CES27-2365a195cf12e640'; // Global Hardware Festival, 주최자 티켓 $100
++const act = (id: string) => ds.activities.find((a) => a.id === id)!;
++const trackOf = (id: string) => { const x = act(id).facts.access; return x.kind === 'track' ? x.trackId : null; };
++
++const healthCase = (over: Partial<Brief>): Brief => ({
++  ...EXAMPLE_HANBIT, date: '2027-01-07', interests: [], interestCompanies: [], registrationDate: '2026-12-08', budgetUsd: null,
++  availEnd: '15:40', targets: [{ kind: 'booth', refId: INSTA, priority: 'must' }, { kind: 'session', refId: HEALTH, priority: 'nice' }], ...over,
++});
++const food = (over: Partial<Brief>): Brief => ({
++  ...EXAMPLE_HANBIT, productCategory: 'food-analysis', productName: '식품 검사기', counterpart: 'integration-partner', date: '2027-01-07',
++  availStart: '09:00', availEnd: '17:00', interests: [], targets: [], heldPass: 'standard', budgetUsd: null, registrationDate: '2026-12-08', ...over,
++});
++
++describe('T1 시간상 넣을 수 없는 활동은 구매 판단에서 뺍니다', () => {
++  it('14:15 시작: 필수 부스만 남고 Health 구매를 권하지 않습니다', () => {
++    const p = planCesVisit(healthCase({ heldPass: 'standard', availStart: '14:15' }));
++    const o = p.rec.options[0]!;
++    assert.deepEqual(o.stops.map((s) => s.activityId), [INSTA]);
++    assert.deepEqual(o.pass.options.map((x) => [x.spend.known, x.spend.unknown.length]), [[0, 0]]);
++    const skipped = o.skipped.find((s) => s.activityId === HEALTH)!;
++    assert.match(skipped.reason, /계획용 여유 부족/);
++    assert.match(skipped.reason, /옮겨도 함께 넣을 수 없습니다/);
++    assert.doesNotMatch(skipped.reason, /트랙/);
++    const all = p.requestedPasses.groups.at(-1)!;
++    assert.equal(all.state, 'confirmed');
++    assert.equal(all.lower, 0);
++    assert.deepEqual(all.pass!.trackIds, []);
++    assert.deepEqual(all.timeBlocked.map((b) => b.item.key), [HEALTH]);
++    // 같은 날 다른 유료 트랙 회차도 시간이 맞지 않으면 트랙 구매 대상으로 표시하지 않습니다.
++    for (const e of o.extras.filter((x) => trackOf(x.activityId))) if (e.status === 'needs-track') assert.match(e.note, /^시간상 넣을 수 있지만/);
++    const tracks = p.passPlans.plans.find((x) => x.id === 'tracks')!;
++    assert.deepEqual(tracks.activityIds, [INSTA]);
++    assert.equal(tracks.sameStopsAs, 'standard');
++  });
++
++  it('13:45 시작: 두 곳을 잇는 안을 허용하되 도착 시각은 미확인이고 셔틀 10분은 배차 간격입니다', () => {
++    const p = planCesVisit(healthCase({ heldPass: 'standard', availStart: '13:45' }));
++    const o = p.rec.options[0]!;
++    assert.deepEqual(o.stops.map((s) => s.activityId), [INSTA, HEALTH]);
++    const m = o.stops[1]!.movement!;
++    assert.deepEqual([m.gap, m.status, m.minutes], [50, 'unknown', null]);
++    const steps = m.steps.map((s) => s.text).join(' ');
++    assert.match(steps, /배차 10분/);
++    assert.match(steps, /이동시간은 미확인/);
++    assert.ok(p.requestedPasses.groups.at(-1)!.pass!.trackIds.includes('Health'));
++    assert.deepEqual(p.requestedPasses.groups.at(-1)!.timeBlocked, []);
++  });
++});
++
++describe('T2 구매안별 방문안과 예산 판정(13:45, 절대 상한 $300)', () => {
++  const plansFor = (over: Partial<Brief>) => Object.fromEntries(planCesVisit(healthCase({ availStart: '13:45', budgetUsd: 300, budgetPolicy: 'limit', ...over }))
++    .passPlans.plans.map((x) => [x.id, x]));
++  it('Standard 보유: Standard만 확정 $0, 트랙 추가·Premium 전환은 두 곳 배치·금액 미확인', () => {
++    const p = plansFor({ heldPass: 'standard' });
++    assert.deepEqual(Object.keys(p), ['standard', 'tracks', 'premium']);
++    assert.deepEqual(p.standard!.activityIds, [INSTA]);
++    assert.deepEqual([p.standard!.price.state, p.standard!.price.confirmedUpper], ['confirmed', 0]);
++    assert.match(p.standard!.skipped.find((s) => s.activityId === HEALTH)!.reason, /Health 트랙이 포함되지 않아/);
++    assert.deepEqual(p.tracks!.activityIds, [INSTA, HEALTH]);
++    assert.deepEqual([p.tracks!.price.state, p.tracks!.price.unknown], ['unconfirmed', ['Health 트랙 추가금']]);
++    assert.deepEqual(p.premium!.activityIds, [INSTA, HEALTH]);
++    assert.deepEqual([p.premium!.price.state, p.premium!.price.unknown], ['unconfirmed', ['Premium 업그레이드 정산 금액']]);
++    for (const x of Object.values(p)) assert.equal(x.mustMissed.length, 0);
++  });
++  it('패스 없음·12/8 등록: Standard $349·Premium $1,750으로 세 안 모두 상한 초과', () => {
++    const p = plansFor({ heldPass: 'none' });
++    assert.deepEqual(Object.keys(p), ['standard', 'tracks', 'premium']);
++    assert.deepEqual([p.standard!.price.state, p.standard!.price.knownLower], ['over-limit', 349]);
++    // Health 단가를 몰라도 Standard 기본 금액만으로 초과 판정합니다.
++    assert.deepEqual([p.tracks!.price.state, p.tracks!.price.knownLower, p.tracks!.price.unknown], ['over-limit', 349, ['Health 트랙 추가금']]);
++    assert.deepEqual([p.premium!.price.state, p.premium!.price.knownLower], ['over-limit', 1750]);
++    assert.deepEqual(p.tracks!.activityIds, [INSTA, HEALTH]);
++  });
++  it('Premium 보유는 보유 Premium 한 가지 안만 비교합니다', () => {
++    const p = plansFor({ heldPass: 'premium' });
++    assert.deepEqual(Object.keys(p), ['held-premium']);
++    assert.deepEqual([p['held-premium']!.price.state, p['held-premium']!.price.confirmedUpper], ['confirmed', 0]);
++  });
++  it('업그레이드 정산액이 0보다 크다는 판단은 공개 가격표에서 나옵니다', () => {
++    assert.equal(upgradeAlwaysCosts(PRICING), true);
++    assert.equal(upgradeAlwaysCosts({ ...PRICING, tiers: PRICING.tiers.map((t) => ({ ...t, premium: t.standard })) }), false);
++  });
++});
++
++describe('T3 미팅 준비와 입장 판단을 분리합니다', () => {
++  for (const heldPass of ['standard', 'premium'] as const) it(`${heldPass} 보유: 공개 공동관만 일정에 넣고 추가금 $0`, () => {
++    const p = planCesVisit(food({ heldPass, companyVisits: [MANTI, TUNOPTIX_MEETING], targets: [{ kind: 'session', refId: INVITE_0107, priority: 'nice' }] }));
++    const o = p.rec.options[0]!;
++    assert.deepEqual(o.stops.map((s) => s.activityId), ['ces27-exhibit-M-1-62100']);
++    assert.deepEqual(o.pass.options.map((x) => [x.spend.known, x.spend.unknown.length]), [[0, 0]]);
++    const [must, all] = p.requestedPasses.groups;
++    assert.equal(must!.state, 'confirmed');
++    assert.deepEqual(must!.pending, []);
++    assert.deepEqual(must!.followUps.map((i) => [i.key, i.followUp]), [[TUNOPTIX_MEETING, 'meeting']]);
++    assert.match(must!.followUps[0]!.check ?? '', /신청|확정/);
++    // 전체 묶음의 확인 필요는 초청 회차 때문이며 미팅 때문이 아닙니다.
++    assert.equal(all!.state, 'check-access');
++    assert.deepEqual(all!.pending.map((i) => i.key), [INVITE_0107]);
++    assert.ok(o.unverified.every((u) => !/미팅.*확정되었/.test(u)));
++  });
++});
++
++describe('입장·비용 판정과 사유', () => {
++  const course = (over: Partial<Brief>) => planCesVisit({ ...EXAMPLE_HANBIT, date: '2027-01-09', availStart: '08:00', availEnd: '16:00', interests: [],
++    heldPass: 'premium', budgetUsd: 300, registrationDate: '2026-12-08', targets: [{ kind: 'session', refId: COURSE, priority: 'must' }], ...over });
++  it('별도 교육 $495: 희망 예산 $195 초과, 절대 상한 초과, 기구매 $0. 선택으로 바꿔도 확인된 가격을 유지합니다', () => {
++    for (const priority of ['must', 'nice'] as const) {
++      const targets: Target[] = [{ kind: 'session', refId: COURSE, priority }];
++      const soft = course({ targets });
++      assert.equal(soft.rec.status, 'ok');
++      assert.match(soft.rec.options[0]!.pass.options[0]!.budget.text, /\$495만으로.*\$195 넘습니다/);
++      const hard = course({ targets, budgetPolicy: 'limit' });
++      assert.equal(hard.rec.budgetIssue?.kind, 'over-limit');
++      assert.match(hard.rec.budgetIssue!.text, /\$495.*\$195 초과/);
++      assert.doesNotMatch(hard.rec.budgetIssue!.text, /확인하지 못했습니다/);
++      const paid = course({ targets, budgetPolicy: 'limit', ownedTickets: [COURSE] });
++      assert.equal(paid.rec.options[0]!.pass.options[0]!.spend.known, 0);
++    }
++  });
++  it('외부 행사: 자격 확보는 티켓 구매가 아니며 남은 조건을 원장 기준으로 밝힙니다', () => {
++    const b: Brief = { ...EXAMPLE_HANBIT, date: '2027-01-07', availStart: '09:00', availEnd: '23:00', interests: [], heldPass: 'none', budgetUsd: null,
++      registrationDate: '2026-12-08', targets: [{ kind: 'session', refId: FESTIVAL, priority: 'must' }] };
++    const cleared = planCesVisit({ ...b, confirmedAccess: [FESTIVAL] });
++    const g = cleared.requestedPasses.groups[0]!;
++    assert.deepEqual([g.state, g.lower, g.pass], ['confirmed', 100, null]);
++    const hold = cleared.rec.conflicts[0]!;
++    assert.match(hold.text, /남은 조건: 주최자 티켓 \$100 구매\(구매 전\)/);
++    assert.match(hold.text, /StarBase 13:00–22:00/);
++    assert.doesNotMatch(hold.text, /CES 패스의 적용 범위/);
++    assert.doesNotMatch(hold.relax, /참가 자격과 신청 절차를 확인하십시오/);
++    const paid = planCesVisit({ ...b, confirmedAccess: [FESTIVAL], ownedTickets: [FESTIVAL] });
++    assert.equal(paid.requestedPasses.groups[0]!.lower, 0);
++    assert.match(paid.rec.conflicts[0]!.text, /티켓\(\$100\) 구매를 입력했습니다/);
++  });
++});
++
++describe('고객의 원래 선택과 현재 계산에 쓰는 선택', () => {
++  it('목적을 유통사로 바꾸면 계산에서만 빠지고, 되돌리면 같은 선택과 필수·선택 상태가 돌아옵니다', () => {
++    const start = food({ salesMarket: '미국', companyVisits: [MANTI, TUNOPTIX_MEETING], optionalCompanyVisits: [TUNOPTIX_MEETING] });
++    const roundTrip = (b: Brief) => validateAll(sanitizeDraft(briefToDraft(b))).brief!;
++    const a = planCesVisit(roundTrip(start));
++    assert.deepEqual(a.visits.map((v) => v.id).sort(), [MANTI, TUNOPTIX_MEETING].sort());
++    const switched = roundTrip({ ...start, counterpart: 'distributor' });
++    const b = planCesVisit(switched);
++    assert.deepEqual(b.visits, []);
++    assert.deepEqual(b.inactiveVisits.map((v) => v.id).sort(), [MANTI, TUNOPTIX_MEETING].sort());
++    assert.ok(b.inactiveVisits.every((v) => /조건을 되돌리면 다시 반영합니다/.test(v.reason)));
++    assert.ok(b.rec.options.every((o) => o.stops.every((s) => s.activityId !== 'ces27-exhibit-M-1-62100')));
++    assert.ok(b.requestedPasses.items.every((i) => i.kind !== 'company'));
++    // 계산은 저장값을 바꾸지 않습니다.
++    assert.deepEqual(switched.companyVisits, [MANTI, TUNOPTIX_MEETING]);
++    const back = planCesVisit(roundTrip({ ...switched, counterpart: 'integration-partner' }));
++    assert.deepEqual(back.inactiveVisits, []);
++    assert.deepEqual(back.requestedPasses.items.filter((i) => i.kind === 'company').map((i) => [i.key, i.priority]).sort(),
++      [[MANTI, 'must'], [TUNOPTIX_MEETING, 'nice']].sort());
++    assert.deepEqual(back.rec.options[0]!.stops.map((s) => s.activityId), ['ces27-exhibit-M-1-62100']);
++  });
++  it('같은 공동관의 두 기업은 방문지 한 곳으로 세고 기업별 필수·선택을 유지합니다', () => {
++    const exx = visitChoices('001Pp00002UWP94IAH').find((v) => v.activityId)!.id;
++    const ley = visitChoices('0014V00003NBBl1QAH').find((v) => v.activityId)!.id;
++    const p = planCesVisit(food({ productCategory: 'other', counterpart: 'product-provider', productName: '전력 설비 감시', companyVisits: [exx, ley], optionalCompanyVisits: [ley] }));
++    assert.equal(p.rec.options[0]!.stops.length, 1);
++    assert.equal(p.rec.options[0]!.stops[0]!.isMust, true);
++    assert.deepEqual(p.requestedPasses.items.filter((i) => i.kind === 'company').map((i) => i.priority), ['must', 'nice']);
++  });
++});
++
++describe('구매안 비교의 후보 보존과 기존 규칙 유지', () => {
++  it('Standard로 걸러진 모빌리티 사업모델 유료 발표가 Premium 비교에서 사라지지 않습니다', () => {
++    for (const heldPass of ['none', 'standard'] as const) {
++      const p = planCesVisit({ ...EXAMPLE_HANBIT, date: '2027-01-07', availStart: '09:00', availEnd: '17:00', interests: ['mobility-business'], targets: [],
++        heldPass, budgetUsd: null, registrationDate: '2026-12-08' });
++      const tracked = (ids: string[]) => ids.filter((id) => trackOf(id) === 'vehicle-tech');
++      assert.equal(tracked(p.rec.options[0]?.stops.map((s) => s.activityId) ?? []).length, 0);
++      const premium = p.passPlans.plans.find((x) => x.id === 'premium')!;
++      assert.ok(tracked(premium.activityIds).length >= 2);
++      // 같은 트랙의 여러 발표는 트랙 하나로 셉니다.
++      assert.deepEqual(premium.option!.pass.trackIds, ['vehicle-tech']);
++      assert.ok(premium.purchases.every((o) => o.id === 'premium' || o.id === 'held-standard-upgrade'));
++    }
++  });
++  it('초청 전용 회차는 어느 구매안에도 넣지 않습니다', () => {
++    const p = planCesVisit(food({ heldPass: 'none', targets: [{ kind: 'session', refId: INVITE_0107, priority: 'must' }, { kind: 'session', refId: HEALTH, priority: 'nice' }] }));
++    for (const x of p.passPlans.plans) assert.ok(!x.activityIds.includes(INVITE_0107));
++  });
++});
++
++describe('이동 판정 재사용', () => {
++  const tmpl = act(HEALTH);
++  const fixed = (id: string, zone: string, start: string, end: string): Activity => ({ ...tmpl, id,
++    facts: { ...tmpl.facts, program: undefined, access: { kind: 'standard' }, venue: { zone, building: zone, disclosed: true }, timing: { kind: 'fixed', date: '2027-01-07', start, end } } });
++  it('출발·도착 방향과 셔틀 운행 시각을 보존합니다', () => {
++    const lv = fixed('lv', 'lvcc-west', '17:00', '18:00');
++    const ve = fixed('ve', 'Venetian', '18:30', '19:00');
++    const memo = memoMovement(cesMovement)!;
++    const during = memo(lv, ve, '2027-01-07', 1080, 1110);
++    const after = memo(lv, ve, '2027-01-07', 1120, 1150);
++    const reverse = memo(ve, lv, '2027-01-07', 1080, 1110);
++    assert.ok(during.steps.some((s) => /Tech Express/.test(s.text)));
++    assert.equal(after.steps.length, 0);
++    assert.deepEqual(reverse, cesMovement(ve, lv, '2027-01-07', 1080, 1110));
++    assert.equal(memo(lv, ve, '2027-01-07', 1080, 1110), during);
++  });
++  it('기억 장치를 써도 일정 배치 결과가 같습니다', () => {
++    const memo = memoMovement(cesMovement);
++    const brief = healthCase({ availStart: '09:00', availEnd: '18:00' });
++    const sets = [[INSTA, HEALTH], [INSTA, 'CES27-0fb7254414b69233', HEALTH], ['ces27-exhibit-M-1-62100', INSTA, 'CES27-31f22b6abe1b5410']];
++    for (const ids of sets) {
++      const acts = ids.map(act);
++      assert.deepEqual(scheduleSet(acts, brief, PLAN_CONFIG, memo)?.placed.map((x) => [x.activity.id, x.start]),
++        scheduleSet(acts, brief, PLAN_CONFIG, cesMovement)?.placed.map((x) => [x.activity.id, x.start]));
++    }
++  });
++});
+diff --git a/tests/ux.test.ts b/tests/ux.test.ts
+index 199b287..0245ed3 100644
+--- a/tests/ux.test.ts
++++ b/tests/ux.test.ts
+@@ -99,10 +99,15 @@ describe('결과 첫 문장(shortVerdict)과 비교안 이름(optionTitles)', ()
+     assert.ok(moves < rec.options[0]!.moves);
+   });
+ 
+-  it('필수를 빼는 안이 없으면 기본안은 ‘필수 일정 유지’, 이름은 서로 겹치지 않는다', () => {
++  // 기대값 변경: 두 안이 같은 필수 일정을 모두 담으면 ‘필수 일정 유지’로는 차이를 설명할 수 없으므로
++  // 기본안은 다른 안에 없는 활동으로 부른다(1·2차 검토의 안 이름 요구).
++  it('필수를 빼는 안이 없으면 기본안은 더 담은 활동으로 부르고, 이름은 서로 겹치지 않는다', () => {
+     const r = recommend(EXAMPLE_HANBIT);
+     const t = optionTitles(r, ds);
+-    assert.equal(t.get(r.options[0]!.id), '필수 일정 유지');
++    assert.equal(r.options.length, 2);
++    assert.ok(r.options.every((o) => o.mustMissed.length === 0));
++    assert.equal(t.get(r.options[0]!.id), 'Azure Ballroom 발표 포함');
++    assert.equal(t.get(r.options[1]!.id), '이동 최소');
+     assert.equal(new Set(t.values()).size, r.options.length);
+     for (const v of t.values()) assert.doesNotMatch(v, /목적 우선|부분 충족/);
+   });
+-- 
+2.50.1
+
+
+From 9820ba6f27db383445441afaca12878299e1dedf Mon Sep 17 00:00:00 2001
+From: Kiro Agent <244629292+kiro-agent@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 17:06:25 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=EB=A7=89=EC=B0=A8=20=EC=9D=B4=ED=9B=84=20?=
+ =?UTF-8?q?=EC=BA=A0=ED=8D=BC=EC=8A=A4=20=EC=82=AC=EC=9D=B4=20=EC=9D=B4?=
+ =?UTF-8?q?=EB=8F=99=EC=97=90=20=EC=85=94=ED=8B=80=20=EC=9A=B4=ED=96=89?=
+ =?UTF-8?q?=EC=8B=9C=EA=B0=84=20=EB=B0=96=20=EC=95=88=EB=82=B4=EB=A5=BC=20?=
+ =?UTF-8?q?=EB=B6=99=EC=9E=84?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- 조사 구간이 없는 LVCC↔Venetian 이동에서 셔틀 운행시간 밖이면 대체 이동편 확인 안내를 표시(R4-16)
+- 셔틀 캠퍼스 판정을 shuttleCampus로 분리해 이동 근거와 셔틀 구간이 같은 기준을 씀
+---
+ src/events/ces2027/movement.ts |  6 ++++--
+ src/events/ces2027/visits.ts   | 15 +++++++++------
+ tests/addenda.test.ts          |  8 +++++++-
+ tests/round1.test.ts           |  3 ++-
+ 4 files changed, 22 insertions(+), 10 deletions(-)
+
+diff --git a/src/events/ces2027/movement.ts b/src/events/ces2027/movement.ts
+index 8fa39d2..f4159dd 100644
+--- a/src/events/ces2027/movement.ts
++++ b/src/events/ces2027/movement.ts
+@@ -2,7 +2,7 @@ import type {Activity, DateId} from '../../engine/types.js';
+ import type {ResolveMovement} from '../../engine/movement.js';
+ import {surveyBooths, surveyEdges} from './movementFacts.js';
+ import {exhibitHours,shuttle as shuttleSchedule} from './visitFacts.js';
+-import {shuttleLeg} from './visits.js';
++import {shuttleCampus, shuttleLeg} from './visits.js';
+ 
+ export const routeBooths: Activity[] = surveyBooths.map((b) => ({
+   id:b.id,type:'booth',facts:{
+@@ -26,7 +26,9 @@ export const cesMovement: ResolveMovement = (from,to,date,depart,start) => {
+     return {text:[s.text,s.note].filter(Boolean).join('. '),
+       sources:s.sources.map((url,i) => ({label:i ? '상세 도면' : '구간 근거',url}))};
+   });
+-  if (!edge && shuttle) steps.push(shuttleDetails);
++  // 조사 구간이 없어도 두 캠퍼스 사이 이동이면 셔틀 운행 여부를 알린다(막차 이후에는 대체 이동편 확인이 필요하다).
++  const crossCampus = !!shuttleCampus(from) && !!shuttleCampus(to) && shuttleCampus(from) !== shuttleCampus(to);
++  if (!edge && (shuttle || crossCampus)) steps.push(shuttleDetails);
+   return {minutes:edge?.minutes ?? null,steps,
+     durationSource:edge?.durationSource ? {label:'전체 이동시간 근거',url:edge.durationSource} : undefined};
+ };
+diff --git a/src/events/ces2027/visits.ts b/src/events/ces2027/visits.ts
+index 48d4375..359548b 100644
+--- a/src/events/ces2027/visits.ts
++++ b/src/events/ces2027/visits.ts
+@@ -95,13 +95,16 @@ export function inactiveVisits(brief: Brief, eligible: ReadonlySet<string>, excl
+   });
+ }
+ 
++/** 9번 셔틀이 잇는 두 캠퍼스(LVCC·Venetian). 다른 장소는 null */
++export function shuttleCampus(a: Activity): 'lvcc' | 'venetian' | null {
++  const zone = a.facts.venue.zone ?? '';
++  if (/^(lvcc-|LVCC\b)/i.test(zone)) return 'lvcc';
++  if (zone === 'Venetian' || /^Venetian Expo\b/.test(zone)) return 'venetian';
++  return null;
++}
++
+ export function shuttleLeg(from: Activity, to: Activity, date: string, depart: number, arrive: number) {
+-  const campus = (a: Activity) => {
+-    const zone = a.facts.venue.zone ?? '';
+-    if (/^(lvcc-|LVCC\b)/i.test(zone)) return 'lvcc';
+-    if (zone === 'Venetian' || /^Venetian Expo\b/.test(zone)) return 'venetian';
+-    return null;
+-  };
++  const campus = shuttleCampus;
+   const a = campus(from), b = campus(to);
+   if (!a || !b || a === b) return null;
+   const window = shuttle.windows.find((w) => w.dates.includes(date));
+diff --git a/tests/addenda.test.ts b/tests/addenda.test.ts
+index cca8c90..1ade030 100644
+--- a/tests/addenda.test.ts
++++ b/tests/addenda.test.ts
+@@ -7,7 +7,7 @@ import type { ResolveMovement } from '../src/engine/movement.js';
+ import { scheduleSet } from '../src/engine/schedule.js';
+ import { parseUsd } from '../src/engine/validate.js';
+ import { shortVerdict } from '../src/engine/verdict.js';
+-import { routeBooths } from '../src/events/ces2027/movement.js';
++import { cesMovement, routeBooths } from '../src/events/ces2027/movement.js';
+ import { planCesVisit } from '../src/events/ces2027/plan.js';
+ import { CES_DATASET as ds } from '../src/events/ces2027/program.js';
+ import { shuttleLeg, visitChoices } from '../src/events/ces2027/visits.js';
+@@ -87,6 +87,12 @@ describe('F-07 같은 건물 구역과 셔틀 운행 경계', () => {
+     assert.equal(shuttleLeg(west, venetian, '2027-01-09', 985, 1020), null); // 16:25→17:00, 막차 16:30
+     assert.ok(shuttleLeg(west, venetian, '2027-01-09', 975, 1020));
+     assert.match(shuttleLeg(west, venetian, '2027-01-07', 700, 780)!.text, /출발 건물\(lvcc-west\)에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다/);
++    // R4-16: 막차(1/7 18:30) 이후 캠퍼스 사이 이동에는 운행 시간 밖이라는 안내가 붙습니다.
++    const tmpl = act(HEALTH);
++    const at = (id: string, zone: string, start: string, end: string): Activity => ({ ...tmpl, id, facts: { ...tmpl.facts, program: undefined,
++      venue: { zone, building: zone, disclosed: true }, timing: { kind: 'fixed', date: '2027-01-07', start, end } } });
++    const late = cesMovement(at('lv2', 'lvcc-west', '17:40', '18:40'), at('ve2', 'Venetian', '19:10', '19:40'), '2027-01-07', 1120, 1150);
++    assert.ok(late.steps.some((s) => /정규 운행시간 밖/.test(s.text)));
+     const back = shuttleLeg(venetian, west, '2027-01-07', 700, 780)!.text;
+     assert.match(back, /Sands Avenue 도로변 → Central Plaza/);
+     assert.match(back, /Central Plaza에서 도착 건물\(lvcc-west\)까지/);
+diff --git a/tests/round1.test.ts b/tests/round1.test.ts
+index 535bd76..24e12ca 100644
+--- a/tests/round1.test.ts
++++ b/tests/round1.test.ts
+@@ -220,7 +220,8 @@ describe('이동 판정 재사용', () => {
+     const after = memo(lv, ve, '2027-01-07', 1120, 1150);
+     const reverse = memo(ve, lv, '2027-01-07', 1080, 1110);
+     assert.ok(during.steps.some((s) => /Tech Express/.test(s.text)));
+-    assert.equal(after.steps.length, 0);
++    assert.ok(after.steps.every((s) => !/Tech Express/.test(s.text)));
++    assert.ok(after.steps.some((s) => /정규 운행시간 밖/.test(s.text)));
+     assert.deepEqual(reverse, cesMovement(ve, lv, '2027-01-07', 1080, 1110));
+     assert.equal(memo(lv, ve, '2027-01-07', 1080, 1110), during);
+   });
+-- 
+2.50.1
+

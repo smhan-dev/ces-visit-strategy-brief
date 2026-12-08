@@ -1,0 +1,932 @@
+[
+ {
+  "id": "M01",
+  "desc": "이동 여유 경계: 같으면 부족으로",
+  "compileError": false,
+  "failedTests": [
+   "같은 홀과 다른 홀에서 도면 거리와 탑승 참고값은 전체 이동시간으로 쓰지 않습니다",
+   "공통 일정 계산은 전 구간 근거가 있으면 그 시간으로 앞뒤 배치를 검사합니다"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "같은 홀과 다른 홀에서 도면 거리와 탑승 참고값은 전체 이동시간으로 쓰지 않습니다",
+   "공통 일정 계산은 전 구간 근거가 있으면 그 시간으로 앞뒤 배치를 검사합니다"
+  ],
+  "verifyChanged": [
+   "p2",
+   "p4"
+  ]
+ },
+ {
+  "id": "M02",
+  "desc": "맞닿은 일정을 겹침으로",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p2"
+  ]
+ },
+ {
+  "id": "M03",
+  "desc": "부스 창 끝 경계 뒤집기",
+  "compileError": false,
+  "failedTests": [
+   "전시장 개장일과 마지막 날 16시 폐장을 지킵니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "전시장 개장일과 마지막 날 16시 폐장을 지킵니다",
+   "추천 기업에서 방문 선택"
+  ],
+  "verifyChanged": [
+   "p2",
+   "oracle"
+  ]
+ },
+ {
+  "id": "M04",
+  "desc": "고정 일정 겹침 경계(맞닿음=겹침)",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M05",
+  "desc": "점심 40분 끝 경계",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "oracle",
+   "inv"
+  ]
+ },
+ {
+  "id": "M06",
+  "desc": "점심 계산에서 이동 여유 무시",
+  "compileError": false,
+  "failedTests": [
+   "다른 일정안을 선택하면 해당 안의 방문 순서로 미팅 기업을 안내한다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "다른 일정안을 선택하면 해당 안의 방문 순서로 미팅 기업을 안내한다",
+   "선택 일정의 미팅 준비 메모"
+  ],
+  "verifyChanged": [
+   "oracle",
+   "inv"
+  ]
+ },
+ {
+  "id": "M07",
+  "desc": "점심 필요 조건 300분 경계",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "oracle"
+  ]
+ },
+ {
+  "id": "M08",
+  "desc": "점심 뒤로 부스 미루기 탐색 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "oracle",
+   "inv"
+  ]
+ },
+ {
+  "id": "M09",
+  "desc": "같은 홀 이동도 건물 이동으로 셈",
+  "compileError": false,
+  "failedTests": [
+   "발표를 빼는 더 싼 안이 있으면 ‘발표 유지’와 ‘비용 절감’으로 부른다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "발표를 빼는 더 싼 안이 있으면 ‘발표 유지’와 ‘비용 절감’으로 부른다",
+   "결과 첫 문장(shortVerdict)과 비교안 이름(optionTitles)"
+  ],
+  "verifyChanged": [
+   "p2",
+   "p3",
+   "oracle",
+   "inv"
+  ]
+ },
+ {
+  "id": "M10",
+  "desc": "다른 건물 여유 30분→10분",
+  "compileError": false,
+  "failedTests": [
+   "다른 일정안을 선택하면 해당 안의 방문 순서로 미팅 기업을 안내한다",
+   "계획용 여유 부족과 실제 시간 겹침을 구별하고 빠진 발표의 유료 트랙을 다시 계산합니다"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "다른 일정안을 선택하면 해당 안의 방문 순서로 미팅 기업을 안내한다",
+   "선택 일정의 미팅 준비 메모",
+   "계획용 여유 부족과 실제 시간 겹침을 구별하고 빠진 발표의 유료 트랙을 다시 계산합니다"
+  ],
+  "verifyChanged": [
+   "p2",
+   "p3",
+   "p4",
+   "oracle",
+   "inv"
+  ]
+ },
+ {
+  "id": "M11",
+  "desc": "부스 25분 창 경계",
+  "compileError": false,
+  "failedTests": [
+   "전시장 개장일과 마지막 날 16시 폐장을 지킵니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "전시장 개장일과 마지막 날 16시 폐장을 지킵니다",
+   "추천 기업에서 방문 선택"
+  ],
+  "verifyChanged": [
+   "p2",
+   "oracle"
+  ]
+ },
+ {
+  "id": "M12",
+  "desc": "발표 종료=가용 종료 경계",
+  "compileError": false,
+  "failedTests": [
+   "20154번에서 15시 Health 발표까지 배차·승차장만 안내하고 도착 여부는 보류합니다",
+   "계획용 여유 부족과 실제 시간 겹침을 구별하고 빠진 발표의 유료 트랙을 다시 계산합니다"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "20154번에서 15시 Health 발표까지 배차·승차장만 안내하고 도착 여부는 보류합니다",
+   "계획용 여유 부족과 실제 시간 겹침을 구별하고 빠진 발표의 유료 트랙을 다시 계산합니다"
+  ],
+  "verifyChanged": [
+   "p2",
+   "p3",
+   "p4",
+   "oracle",
+   "inv"
+  ]
+ },
+ {
+  "id": "M13",
+  "desc": "전시장 폐장 시각 무시",
+  "compileError": false,
+  "failedTests": [
+   "전시장 개장일과 마지막 날 16시 폐장을 지킵니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "전시장 개장일과 마지막 날 16시 폐장을 지킵니다",
+   "추천 기업에서 방문 선택"
+  ],
+  "verifyChanged": []
+ },
+ {
+  "id": "M14",
+  "desc": "트랙 중복 제거 끄기(분석 단계) + 견적 단계 트랙 중복 제거 끄기(M14와 함께)",
+  "compileError": false,
+  "failedTests": [
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다",
+   "1/7 Vehicle Tech 발표 두 개는 유료 트랙 한 개로 센다"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다",
+   "고객이 담은 활동의 입장·구매 판단",
+   "1/7 Vehicle Tech 발표 두 개는 유료 트랙 한 개로 센다",
+   "사례 3: 트랙 수·시간 충돌·초청 행사"
+  ],
+  "verifyChanged": [
+   "p5"
+  ]
+ },
+ {
+  "id": "M15",
+  "desc": "트랙 추가금을 양수로 보지 않음",
+  "compileError": false,
+  "failedTests": [
+   "발표를 빼는 더 싼 안이 있으면 ‘발표 유지’와 ‘비용 절감’으로 부른다",
+   "이동이 실제로 적은 안만 ‘이동 최소’"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "발표를 빼는 더 싼 안이 있으면 ‘발표 유지’와 ‘비용 절감’으로 부른다",
+   "이동이 실제로 적은 안만 ‘이동 최소’",
+   "결과 첫 문장(shortVerdict)과 비교안 이름(optionTitles)"
+  ],
+  "verifyChanged": [
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M16",
+  "desc": "상한=확인액+미확인 추가금 초과 판정 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M17",
+  "desc": "미확인 금액을 0으로 처리(확정 취급)",
+  "compileError": false,
+  "failedTests": [
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": [
+   "p2",
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M18",
+  "desc": "확정액=상한 경계",
+  "compileError": false,
+  "failedTests": [
+   "같은 교육은 희망 예산이면 선택할 수 있고 절대 상한이면 필수 일정과 동시에 충족할 수 없습니다",
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "같은 교육은 희망 예산이면 선택할 수 있고 절대 상한이면 필수 일정과 동시에 충족할 수 없습니다",
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": [
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M19",
+  "desc": "안별 예산 초과 경계",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M20",
+  "desc": "안별 같음+양수 추가금 분기 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M21",
+  "desc": "가격 적용일 마지막 날 경계",
+  "compileError": false,
+  "failedTests": [
+   "11/30까지 149/1450, 12/1부터 349/1750, 행사 후는 구매 불가"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "11/30까지 149/1450, 12/1부터 349/1750, 행사 후는 구매 불가",
+   "사례 4: 가격 경계·대표단·보유 패스·예외 입력"
+  ],
+  "verifyChanged": [
+   "p5"
+  ]
+ },
+ {
+  "id": "M22",
+  "desc": "이미 산 교육 티켓 재청구",
+  "compileError": false,
+  "failedTests": [
+   "같은 교육은 희망 예산이면 선택할 수 있고 절대 상한이면 필수 일정과 동시에 충족할 수 없습니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "같은 교육은 희망 예산이면 선택할 수 있고 절대 상한이면 필수 일정과 동시에 충족할 수 없습니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": [
+   "p5"
+  ]
+ },
+ {
+  "id": "M23",
+  "desc": "보유 트랙 무시(재청구)",
+  "compileError": false,
+  "failedTests": [
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": [
+   "p2",
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M24",
+  "desc": "3트랙 Premium 전환 경계",
+  "compileError": false,
+  "failedTests": [
+   "서로 다른 유료 트랙 3개면 Premium으로 전환한다(테스트 전용 합성 데이터)"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "서로 다른 유료 트랙 3개면 Premium으로 전환한다(테스트 전용 합성 데이터)",
+   "사례 3: 트랙 수·시간 충돌·초청 행사"
+  ],
+  "verifyChanged": [
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M25",
+  "desc": "대표단 Premium 할인 누락",
+  "compileError": false,
+  "failedTests": [
+   "대표단 검토 중이면 할인하지 않고, 확보 시에만 조건부 적용한다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "대표단 검토 중이면 할인하지 않고, 확보 시에만 조건부 적용한다",
+   "사례 4: 가격 경계·대표단·보유 패스·예외 입력"
+  ],
+  "verifyChanged": [
+   "p5"
+  ]
+ },
+ {
+  "id": "M26",
+  "desc": "대표단 Standard 무료 누락",
+  "compileError": false,
+  "failedTests": [
+   "조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다",
+   "대표단 검토 중이면 할인하지 않고, 확보 시에만 조건부 적용한다"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다",
+   "고객이 담은 활동의 입장·구매 판단",
+   "대표단 검토 중이면 할인하지 않고, 확보 시에만 조건부 적용한다",
+   "사례 4: 가격 경계·대표단·보유 패스·예외 입력"
+  ],
+  "verifyChanged": [
+   "p5"
+  ]
+ },
+ {
+  "id": "M27",
+  "desc": "절대 상한에서 일반 등록 비교 제거",
+  "compileError": false,
+  "failedTests": [
+   "조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": [
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M28",
+  "desc": "교육 티켓 이중 합산",
+  "compileError": false,
+  "failedTests": [
+   "같은 교육은 희망 예산이면 선택할 수 있고 절대 상한이면 필수 일정과 동시에 충족할 수 없습니다",
+   "우선순위를 바꾸면 필수 방문 견적이 달라지고 두 동시 교육을 함께 구매하도록 권하지 않습니다",
+   "조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다",
+   "1월 9일 별도 교육은 Premium에도 495달러이며 겹치는 두 회차에 중복 청구하지 않습니다"
+  ],
+  "failedCount": 4,
+  "allFails": [
+   "같은 교육은 희망 예산이면 선택할 수 있고 절대 상한이면 필수 일정과 동시에 충족할 수 없습니다",
+   "우선순위를 바꾸면 필수 방문 견적이 달라지고 두 동시 교육을 함께 구매하도록 권하지 않습니다",
+   "조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다",
+   "고객이 담은 활동의 입장·구매 판단",
+   "1월 9일 별도 교육은 Premium에도 495달러이며 겹치는 두 회차에 중복 청구하지 않습니다",
+   "CES 공개 일정에서 고객 방문안까지"
+  ],
+  "verifyChanged": [
+   "p2",
+   "p5"
+  ]
+ },
+ {
+  "id": "M29",
+  "desc": "비용표 입장비 행에 티켓 중복",
+  "compileError": false,
+  "failedTests": [
+   "1월 9일 별도 교육은 Premium에도 495달러이며 겹치는 두 회차에 중복 청구하지 않습니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "1월 9일 별도 교육은 Premium에도 495달러이며 겹치는 두 회차에 중복 청구하지 않습니다",
+   "CES 공개 일정에서 고객 방문안까지"
+  ],
+  "verifyChanged": []
+ },
+ {
+  "id": "M30",
+  "desc": "필수만 있는 날 점심 면제 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M31",
+  "desc": "지정 목표 후보 상한 12→7",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p3"
+  ]
+ },
+ {
+  "id": "M32",
+  "desc": "하루 5곳 상한 1 늘리기",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p2",
+   "p3",
+   "inv"
+  ]
+ },
+ {
+  "id": "M33",
+  "desc": "목적 우선에서 필수 충족 수 비교 제거",
+  "compileError": false,
+  "failedTests": [
+   "20154번에서 15시 Health 발표까지 배차·승차장만 안내하고 도착 여부는 보류합니다",
+   "같은 홀과 다른 홀에서 도면 거리와 탑승 참고값은 전체 이동시간으로 쓰지 않습니다",
+   "계획용 여유 부족과 실제 시간 겹침을 구별하고 빠진 발표의 유료 트랙을 다시 계산합니다"
+  ],
+  "failedCount": 3,
+  "allFails": [
+   "20154번에서 15시 Health 발표까지 배차·승차장만 안내하고 도착 여부는 보류합니다",
+   "같은 홀과 다른 홀에서 도면 거리와 탑승 참고값은 전체 이동시간으로 쓰지 않습니다",
+   "계획용 여유 부족과 실제 시간 겹침을 구별하고 빠진 발표의 유료 트랙을 다시 계산합니다"
+  ],
+  "verifyChanged": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M34",
+  "desc": "절대 상한에서 미확인 금액 허용",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p2",
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M35",
+  "desc": "자동 후보에서 보유 트랙 무시",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "inv"
+  ]
+ },
+ {
+  "id": "M36",
+  "desc": "제외 부스 다시 목표로",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M37",
+  "desc": "부스 필수를 선택으로 낮춤",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p1",
+   "p2",
+   "p3",
+   "inv"
+  ]
+ },
+ {
+  "id": "M38",
+  "desc": "선택 기업 방문을 필수로",
+  "compileError": false,
+  "failedTests": [
+   "우선순위를 바꾸면 필수 방문 견적이 달라지고 두 동시 교육을 함께 구매하도록 권하지 않습니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "우선순위를 바꾸면 필수 방문 견적이 달라지고 두 동시 교육을 함께 구매하도록 권하지 않습니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": [
+   "inv"
+  ]
+ },
+ {
+  "id": "M39",
+  "desc": "동시간 교육 배타 판정 제거",
+  "compileError": false,
+  "failedTests": [
+   "우선순위를 바꾸면 필수 방문 견적이 달라지고 두 동시 교육을 함께 구매하도록 권하지 않습니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "우선순위를 바꾸면 필수 방문 견적이 달라지고 두 동시 교육을 함께 구매하도록 권하지 않습니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": [
+   "p2"
+  ]
+ },
+ {
+  "id": "M40",
+  "desc": "외부 티켓 구매 이력 무시",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M41",
+  "desc": "입장 확인 필요 상태 제거",
+  "compileError": false,
+  "failedTests": [
+   "초청 확보와 가격 확인을 독립적으로 판정하고, 입장 불가 회차나 외부 티켓에 기본 패스를 강매하지 않습니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "초청 확보와 가격 확인을 독립적으로 판정하고, 입장 불가 회차나 외부 티켓에 기본 패스를 강매하지 않습니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": []
+ },
+ {
+  "id": "M42",
+  "desc": "마지막 셔틀 경계",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M43",
+  "desc": "이동 근거 방향 무시",
+  "compileError": false,
+  "failedTests": [
+   "같은 홀과 다른 홀에서 도면 거리와 탑승 참고값은 전체 이동시간으로 쓰지 않습니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "같은 홀과 다른 홀에서 도면 거리와 탑승 참고값은 전체 이동시간으로 쓰지 않습니다"
+  ],
+  "verifyChanged": []
+ },
+ {
+  "id": "M44",
+  "desc": "출처 없는 이동시간을 실제 근거로",
+  "compileError": false,
+  "failedTests": [
+   "공통 일정 계산은 전 구간 근거가 있으면 그 시간으로 앞뒤 배치를 검사합니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "공통 일정 계산은 전 구간 근거가 있으면 그 시간으로 앞뒤 배치를 검사합니다"
+  ],
+  "verifyChanged": []
+ },
+ {
+  "id": "M46",
+  "desc": "같은 확인액+양수 추가금 비교 제거",
+  "compileError": false,
+  "failedTests": [
+   "발표를 빼는 더 싼 안이 있으면 ‘발표 유지’와 ‘비용 절감’으로 부른다",
+   "이동이 실제로 적은 안만 ‘이동 최소’"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "발표를 빼는 더 싼 안이 있으면 ‘발표 유지’와 ‘비용 절감’으로 부른다",
+   "이동이 실제로 적은 안만 ‘이동 최소’",
+   "결과 첫 문장(shortVerdict)과 비교안 이름(optionTitles)"
+  ],
+  "verifyChanged": []
+ },
+ {
+  "id": "M47",
+  "desc": "추가 가능 목록에서 절대 상한 무시",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M49",
+  "desc": "필수 1개 포기를 충족으로",
+  "compileError": false,
+  "failedTests": [
+   "15:00 발표와 15:15 Aptiv를 한 사람이 모두 듣는 안은 없다",
+   "1/6 SAE 라운드테이블은 Premium 보유여도 초청 행사로 남는다",
+   "필수 발표가 가용 시간 밖이면 넓힐 시간을 알려준다",
+   "1월 9일 별도 교육은 Premium에도 495달러이며 겹치는 두 회차에 중복 청구하지 않습니다"
+  ],
+  "failedCount": 4,
+  "allFails": [
+   "15:00 발표와 15:15 Aptiv를 한 사람이 모두 듣는 안은 없다",
+   "1/6 SAE 라운드테이블은 Premium 보유여도 초청 행사로 남는다",
+   "사례 3: 트랙 수·시간 충돌·초청 행사",
+   "필수 발표가 가용 시간 밖이면 넓힐 시간을 알려준다",
+   "사례 4: 가격 경계·대표단·보유 패스·예외 입력",
+   "1월 9일 별도 교육은 Premium에도 495달러이며 겹치는 두 회차에 중복 청구하지 않습니다",
+   "CES 공개 일정에서 고객 방문안까지"
+  ],
+  "verifyChanged": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M50",
+  "desc": "초청 전용 제외 제거",
+  "compileError": false,
+  "failedTests": [
+   "1/6 SAE 라운드테이블은 Premium 보유여도 초청 행사로 남는다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "1/6 SAE 라운드테이블은 Premium 보유여도 초청 행사로 남는다",
+   "사례 3: 트랙 수·시간 충돌·초청 행사"
+  ],
+  "verifyChanged": [
+   "p2"
+  ]
+ },
+ {
+  "id": "M51",
+  "desc": "조건부 입장 제외 제거",
+  "compileError": false,
+  "failedTests": [
+   "363회가 날짜별로 한 번씩 연결되고 기존 선택 8개가 유지됩니다",
+   "Premium 보유자가 각 회차를 하나씩 지정하면 312회가 방문안에 들어가고 51회는 근거와 함께 보류됩니다",
+   "초청 리셉션·미디어 전용·층 상충은 회차를 선택해도 확정 일정에서 빠집니다"
+  ],
+  "failedCount": 3,
+  "allFails": [
+   "363회가 날짜별로 한 번씩 연결되고 기존 선택 8개가 유지됩니다",
+   "Premium 보유자가 각 회차를 하나씩 지정하면 312회가 방문안에 들어가고 51회는 근거와 함께 보류됩니다",
+   "초청 리셉션·미디어 전용·층 상충은 회차를 선택해도 확정 일정에서 빠집니다",
+   "CES 공개 일정에서 고객 방문안까지"
+  ],
+  "verifyChanged": [
+   "p2",
+   "oracle"
+  ]
+ },
+ {
+  "id": "M52",
+  "desc": "판매 시장 확인 조건 제거",
+  "compileError": false,
+  "failedTests": [
+   "CES의 같은 검사기 의뢰에서 필요한 상대만 바꾸면 서로 다른 근거를 반환한다",
+   "다른 회차의 ID·부스가 같아도 그 회차의 거래 역할, 시장, 제외 여부로만 판단한다"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "CES의 같은 검사기 의뢰에서 필요한 상대만 바꾸면 서로 다른 근거를 반환한다",
+   "다른 회차의 ID·부스가 같아도 그 회차의 거래 역할, 시장, 제외 여부로만 판단한다",
+   "행사 자료를 사용하는 기업 추천"
+  ],
+  "verifyChanged": []
+ },
+ {
+  "id": "M53",
+  "desc": "보조 역할 확인 조건 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M54",
+  "desc": "고객 제외 기업 무시",
+  "compileError": false,
+  "failedTests": [
+   "고객 제외를 보존하고 기타 제품의 자유 입력에도 같은 어휘를 적용한다",
+   "다른 회차의 ID·부스가 같아도 그 회차의 거래 역할, 시장, 제외 여부로만 판단한다",
+   "50개 기업별 배정을 유지하고 공동관은 한 곳으로 계산합니다"
+  ],
+  "failedCount": 3,
+  "allFails": [
+   "고객 제외를 보존하고 기타 제품의 자유 입력에도 같은 어휘를 적용한다",
+   "다른 회차의 ID·부스가 같아도 그 회차의 거래 역할, 시장, 제외 여부로만 판단한다",
+   "행사 자료를 사용하는 기업 추천",
+   "50개 기업별 배정을 유지하고 공동관은 한 곳으로 계산합니다",
+   "추천 기업에서 방문 선택"
+  ],
+  "verifyChanged": []
+ },
+ {
+  "id": "M58",
+  "desc": "점심 뒤 미루기 창 끝 경계",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M59",
+  "desc": "부스 제안 시작 10:30 무시",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p4",
+   "oracle",
+   "inv"
+  ]
+ },
+ {
+  "id": "M60",
+  "desc": "추가 가능 목록의 트랙 필요 표시 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p2",
+   "inv"
+  ]
+ },
+ {
+  "id": "M61",
+  "desc": "비용 관점 후보 필터 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": []
+ },
+ {
+  "id": "M62",
+  "desc": "승인 후 포함 행사 확보 반영 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "p2"
+  ]
+ },
+ {
+  "id": "M68",
+  "desc": "배치 선택에서 건물 이동 최소화 제거",
+  "compileError": false,
+  "failedTests": [],
+  "failedCount": 0,
+  "allFails": [],
+  "verifyChanged": [
+   "oracle"
+  ]
+ },
+ {
+  "id": "M69",
+  "desc": "배치 선택에서 점심 확보 우선 제거",
+  "compileError": false,
+  "failedTests": [
+   "다른 일정안을 선택하면 해당 안의 방문 순서로 미팅 기업을 안내한다",
+   "이동이 실제로 적은 안만 ‘이동 최소’"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "다른 일정안을 선택하면 해당 안의 방문 순서로 미팅 기업을 안내한다",
+   "선택 일정의 미팅 준비 메모",
+   "이동이 실제로 적은 안만 ‘이동 최소’",
+   "결과 첫 문장(shortVerdict)과 비교안 이름(optionTitles)"
+  ],
+  "verifyChanged": [
+   "oracle",
+   "inv"
+  ]
+ },
+ {
+  "id": "M70",
+  "desc": "근거 없는 이동을 확보로 표시",
+  "compileError": false,
+  "failedTests": [
+   "20154번에서 15시 Health 발표까지 배차·승차장만 안내하고 도착 여부는 보류합니다",
+   "같은 홀과 다른 홀에서 도면 거리와 탑승 참고값은 전체 이동시간으로 쓰지 않습니다",
+   "공통 일정 계산은 전 구간 근거가 있으면 그 시간으로 앞뒤 배치를 검사합니다"
+  ],
+  "failedCount": 3,
+  "allFails": [
+   "20154번에서 15시 Health 발표까지 배차·승차장만 안내하고 도착 여부는 보류합니다",
+   "같은 홀과 다른 홀에서 도면 거리와 탑승 참고값은 전체 이동시간으로 쓰지 않습니다",
+   "공통 일정 계산은 전 구간 근거가 있으면 그 시간으로 앞뒤 배치를 검사합니다"
+  ],
+  "verifyChanged": [
+   "p4"
+  ]
+ },
+ {
+  "id": "M71",
+  "desc": "견적 상한 같음 경계",
+  "compileError": false,
+  "failedTests": [
+   "같은 교육은 희망 예산이면 선택할 수 있고 절대 상한이면 필수 일정과 동시에 충족할 수 없습니다",
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다"
+  ],
+  "failedCount": 2,
+  "allFails": [
+   "같은 교육은 희망 예산이면 선택할 수 있고 절대 상한이면 필수 일정과 동시에 충족할 수 없습니다",
+   "희망 목록 전체를 먼저 견적 내고, 패스와 개별 트랙은 중복 청구하지 않습니다",
+   "고객이 담은 활동의 입장·구매 판단"
+  ],
+  "verifyChanged": [
+   "p2",
+   "p5",
+   "inv"
+  ]
+ },
+ {
+  "id": "M74",
+  "desc": "Venetian 리조트 구역 셔틀 인식 제거",
+  "compileError": false,
+  "failedTests": [
+   "20154번에서 15시 Health 발표까지 배차·승차장만 안내하고 도착 여부는 보류합니다"
+  ],
+  "failedCount": 1,
+  "allFails": [
+   "20154번에서 15시 Health 발표까지 배차·승차장만 안내하고 도착 여부는 보류합니다"
+  ],
+  "verifyChanged": [
+   "p4"
+  ]
+ }
+]

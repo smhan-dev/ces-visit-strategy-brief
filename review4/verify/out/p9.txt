@@ -1,0 +1,7 @@
+P7 494.99 empty {"kind":"over-limit","text":"필수 활동에 필요한 추가 입장비는 최소 $990로, 절대 예산을 $495.01 초과합니다."} 
+P7 495 conflict null CES27-4fa390b2900577d4 / CES27-6ac5bb8acc6a53b9
+P8 348.99 empty 필수 목표를 넣을 수 있는 루트가 없습니다. {"kind":"unconfirmed","text":"절대 예산 안에서 구매할 수 있는 조합을 확인하지 못했습니다. 가격 또는 적용 조건을 확인해야 합니다."}
+P8 349 ok 한빛모빌리티 사업개발 담당의 파트너 발굴 목표에는 Standard 패스($349)로 West Hall 안에서 끝나는 루트를 권합니다. null
+P17 0 standard-held: empty unconfirmed | no-pass: empty -
+P17 1750 standard-held: empty unconfirmed | no-pass: ok standard-tracks:349,premium:1750
+P17 1000000 standard-held: empty unconfirmed | no-pass: ok standard-tracks:349,premium:1750

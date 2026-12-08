@@ -1,0 +1,180 @@
+
+### C1 other / integration-partner / 식품 검사기
+{
+ "priority": [
+  "MantiSpectra BV"
+ ],
+ "conditional": [
+  "Tunoptix, Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C1 other / product-provider / 식품 검사기
+{
+ "priority": [
+  "Allergen Alert",
+  "MantiSpectra BV"
+ ],
+ "conditional": []
+}
+
+### C1 other / integration-partner / 식품 검사 키트(양성·음성 판정)
+{
+ "priority": [],
+ "conditional": [
+  "MantiSpectra BV (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Tunoptix, Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Whispp B.V. (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C1 other / product-provider / 식품 검사 키트(양성·음성 판정)
+{
+ "priority": [],
+ "conditional": [
+  "AALIA.TECH (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Allergen Alert (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Audible Sight Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "DeepMentor Inc (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Fraunhofer IIS (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "MantiSpectra BV (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Whispp B.V. (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C1 other / integration-partner / 병원 급식용 식품 검사기
+{
+ "priority": [],
+ "conditional": [
+  "MantiSpectra BV (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Tunoptix, Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C1 other / product-provider / 병원 급식용 식품 검사기
+{
+ "priority": [],
+ "conditional": [
+  "AALIA.TECH (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Abbott (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Allergen Alert (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Hygieia Group Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "MantiSpectra BV (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "NuraLogix Corporation (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Nuvilab (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Serve Robotics (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Springhouse Technologies Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "UNTRACKED Inc (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Withings (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Xenco Medical (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C1 other / integration-partner / 충전식 식품 검사기
+{
+ "priority": [],
+ "conditional": [
+  "MantiSpectra BV (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Tunoptix, Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C1 other / product-provider / 충전식 식품 검사기
+{
+ "priority": [],
+ "conditional": [
+  "Allergen Alert (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Analog Devices (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Channel Well Technology Co., Ltd. (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "ExxFire (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "FARK LABS (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "LeydenJar (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "MantiSpectra BV (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Ninewatt (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C1 other / integration-partner / 식품 품질 검사용 로봇
+{
+ "priority": [],
+ "conditional": [
+  "MantiSpectra BV (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Tunoptix, Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C1 other / product-provider / 식품 품질 검사용 로봇
+{
+ "priority": [],
+ "conditional": [
+  "Allergen Alert (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Elephant Robotics (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "MantiSpectra BV (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Revimo (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Robotman Inc. (요청 제품에 적용 가능한지 확인해야 합니다.)",
+  "Serve Robotics (요청 제품에 적용 가능한지 확인해야 합니다.)"
+ ]
+}
+
+### C2 integration-partner
+{
+ "visits": [
+  "ces27/0014V00001gaXFvQAM/M/1/62100"
+ ],
+ "dropped": [],
+ "stops": [
+  "ces27-exhibit-M-1-62100"
+ ],
+ "mustTotal": 1,
+ "headline": "한빛모빌리티 사업개발 담당의 ‘네덜란드 공동관 62100 방문’ 필수 목표에는 보유한 Standard 패스(추가 입장비 $0)로 Venetian Expo Hall G 안에서 끝나는 루트를 권합니다.",
+ "reqItems": [
+  "ces27/0014V00001gaXFvQAM/M/1/62100"
+ ],
+ "needsCheck": [
+  "CES 2027 Investor and Startup Breakfast — 초청 전용",
+  "CES 2027 Transportation and Advanced Mobility Executive Breakfast, produced in partnership with FM Capital — 초청 전용",
+  "Shelly Palmer Innovation Series Breakfast — 초청 전용",
+  "CTA Communications Committee Meet and Greet — 초청 전용",
+  "The AI House @ CES 2027 — 초청 전용",
+  "Innovation For All Curated Conversations — 초청 전용",
+  "CES 2027 Investor Networking Reception — 초청 전용",
+  "LGBTQ+ & Allies Reception, hosted by CTA and LGBT Tech — 초청 전용"
+ ]
+}
+
+### C2 distributor
+{
+ "visits": [],
+ "dropped": [],
+ "stops": [],
+ "headline": "추천할 활동을 고를 근거가 아직 없습니다.",
+ "reqItems": [],
+ "needsCheck": [
+  "CES 2027 Investor and Startup Breakfast — 초청 전용",
+  "CES 2027 Transportation and Advanced Mobility Executive Breakfast, produced in partnership with FM Capital — 초청 전용",
+  "Shelly Palmer Innovation Series Breakfast — 초청 전용",
+  "CTA Communications Committee Meet and Greet — 초청 전용",
+  "The AI House @ CES 2027 — 초청 전용",
+  "Innovation For All Curated Conversations — 초청 전용",
+  "CES 2027 Investor Networking Reception — 초청 전용",
+  "LGBTQ+ & Allies Reception, hosted by CTA and LGBT Tech — 초청 전용"
+ ]
+}
+
+### C3 선택 초청 행사 거부 입력
+{
+ "invite": "CES 2027 Investor and Startup Breakfast",
+ "groups": [
+  [
+   "필수 방문",
+   "confirmed",
+   349
+  ],
+  [
+   "필수와 선택 방문 전체",
+   "ineligible",
+   349
+  ]
+ ],
+ "route": "ok"
+}

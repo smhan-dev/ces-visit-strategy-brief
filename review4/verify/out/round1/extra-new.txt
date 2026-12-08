@@ -1,0 +1,63 @@
+
+### F-01a 1/8 방문 + 1/7 Health 선택
+[{"t":"선택 방문","state":"not-on-visit","lower":0,"ext":0,"blocked":["CES27-8e2bc83576d41861"]}]
+
+### F-01a 1/8 방문 + 1/7 Health 필수
+[{"t":"필수 방문","state":"not-on-visit","lower":0,"ext":0,"blocked":["CES27-8e2bc83576d41861"]}]
+
+### F-01b 09:00 동시 트랙 3개(nice)
+{"rec":["CES27-0397740295b3c6c1"],"recMode":"standard-or-premium","req":[{"t":"선택 방문","state":"confirmed","lower":349,"ext":0,"tracks":["The Spoon: Food Tech Summit"],"mode":"standard-or-premium","blocked":["CES27-4f5a06e0bfb089cb","CES27-bcb79e68cbd75fbc"]}]}
+
+### F-01b 09:00 동시 트랙 3개(must)
+{"rec":["CES27-0397740295b3c6c1"],"recMode":"standard-or-premium","req":[{"t":"필수 방문","state":"confirmed","lower":1750,"ext":0,"tracks":["Novaspace: Exploring Tomorrow's Space Technologies","The Spoon: Food Tech Summit","vehicle-tech"],"mode":"premium-only","blocked":[]}]}
+
+### F-01c 외부 행사 입장 불가 입력
+[{"t":"필수 방문","state":"ineligible","lower":0,"ext":0,"blocked":[]}]
+
+### F-02 미팅 준비
+[{"t":"필수 방문","state":"confirmed","lower":0,"ext":0,"tracks":[],"mode":"held-covers","blocked":[]}]
+
+### F-04 비용 관점
+[{"p":["purpose"],"stops":["CES27-bcb79e68cbd75fbc","session-vehicle-data-value","CES27-8e2bc83576d41861"],"pass":["premium:1750+0"]},{"p":["cost","moves"],"stops":["CES27-bcb79e68cbd75fbc","session-vehicle-data-value"],"pass":["standard-tracks:349+2","premium:1750+0"]}]
+
+### F-05 유료 12개 + 무료 1개, 절대 $0
+{"status":"ok","stops":["CES27-fee0e5caee7e18c7"],"paidReason":"XR and Spatial Computing 트랙 비용을 피하려고 뺐습니다. 추가하면 절대 예산 이내의 입장비를 확인할 수 없습니다."}
+
+### F-07 Hall G 부스 → 같은 건물 Venetian Expo 회차(15분 간격)
+{"session":["CES27-598f9018db8b2b39","09:20"],"status":"ok","stops":[["CES27-598f9018db8b2b39",560,600,"start",null],["ces27-exhibit-M-1-62100",630,655,"same-zone",10]]}
+
+### F-07 구역 이름
+["Mandalay Bay","Venetian Expo"]
+
+### F-07 셔틀 경계 1/9
+{"07:00→07:35":false,"07:20→07:45":true,"16:25→17:00":false,"16:15→17:00":true}
+
+### F-07 West Hall 출발/역방향 문구
+{"forward":"9번 Tech Express: Central Plaza, Monorail 역 보행 연결로 근처 → Venetian Expo 앞 Sands Avenue 도로변. 1/7(목) 운행 07:30–18:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다. 출발 건물(lvcc-west)에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다.","reverse":"9번 Tech Express: Venetian Expo 앞 Sands Avenue 도로변 → Central Plaza, Monorail 역 보행 연결로 근처. 1/7(목) 운행 07:30–18:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다. Central Plaza에서 도착 건물(lvcc-west)까지의 경로는 확인하지 않았습니다."}
+
+### F-08 같은 부스 must 목표 + 선택 기업 방문
+{"rec":[["ces27-exhibit-M-1-62100",true]],"req":[["ces27/0014V00001gaXFvQAM/M/1/62100","must"]]}
+
+### F-09a 보유 2트랙 + Health 추가 가능 표시
+[["needs-track","시간상 넣을 수 있지만 이 활동까지 넣으면 Premium(보유 Standard면 업그레이드)이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 선택하십시오."],["needs-track","시간상 넣을 수 있지만 이 활동까지 넣으면 Premium(보유 Standard면 업그레이드)이 필요합니다. 넣으려면 방문 조건 3단계에서 ‘선택’이나 ‘필수’로 선택하십시오."]]
+
+### F-09c / C-04 교육만
+{"verdict":"선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 $844입니다."}
+
+### C-04 대표단 확보 + 절대 $844
+{"verdict":"선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 $844입니다. 대표단 전용 경로를 이용할 수 있으면 조건부로 $495입니다.","opts":["standard:495:cond","public-standard:844:"]}
+
+### C-01 두 부스 분 단위 가용 시간
+{"10:31-11:31":{"status":"ok","stops":[[631,656],[666,691]]},"10:32-11:32":{"status":"ok","stops":[[632,657],[667,692]]},"10:30-11:30":{"status":"ok","stops":[[630,655],[665,690]]},"10:31-11:30":{"status":"conflict","stops":[[635,660]]}}
+
+### C-02 예산 입력
+{"0":{"value":0,"error":null},"300":{"value":300,"error":null},"$":{"value":null,"error":"숫자(USD)로 입력하십시오. 예: 300"},",":{"value":null,"error":"숫자(USD)로 입력하십시오. 예: 300"},"100,00":{"value":null,"error":"숫자(USD)로 입력하십시오. 예: 300"},"1,,000":{"value":null,"error":"숫자(USD)로 입력하십시오. 예: 300"},"$300":{"value":300,"error":null},"1,000":{"value":1000,"error":null},"12,500.50":{"value":12500.5,"error":null},"$ 1,000":{"value":1000,"error":null},"1000.5":{"value":1000.5,"error":null}}
+
+### C-03 $349 + 외부 $100, 절대 $400
+{"state":"over-limit","best":{"known":449,"budget":{"status":"over","budget":400,"diff":49,"text":"확인된 입장비 $449만으로 입장 예산($400)을 $49 넘습니다."}},"lower":449}
+
+### C-05 보유 차량 트랙 + Health
+{"stops":["session-vehicle-data-value","CES27-8e2bc83576d41861"],"tracks":["Health"],"reason":["‘The Invisible Health System’에는 Health 트랙 또는 Premium이 필요합니다.","‘Turning Vehicle Data Into Value 발표(W219, 11:00)’ 회차는 이미 구매한 트랙으로 추가 결제 없이 입장할 수 있습니다."],"verdict":"The Invisible Health System 발표는 Standard 패스로 입장할 수 없습니다."}
+
+### C-06 목록 밖 필수
+{"status":"ok","judgment":"공개 일정의 필수 목표 1개를 담았습니다. 목록 밖 필수 1개는 확인 대기입니다. 1곳 방문, 건물 이동 0회, 필요 패스는 Standard 패스($349)입니다.","verdict":"Standard 패스($349)로 공개 일정의 필수 활동을 넣을 수 있습니다. 목록 밖 필수 1개는 확인이 필요합니다.","req":[{"t":"필수 방문","state":"check-access","lower":349,"ext":0,"tracks":[],"mode":"standard-only","blocked":[]}]}

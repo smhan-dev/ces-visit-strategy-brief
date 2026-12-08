@@ -1,0 +1,2 @@
+{"seed":77,"cases":800,"diffsPerm":0,"diffsDup":666,"dupKeys":{"req":666}}
+req example {"a":[["필수 방문","confirmed",0,["session-simulating-roadmust"]],["필수와 선택 방문 전체","confirmed",0,["CES27-4a42afbd7e745d48nice","session-simulating-roadmust"]]],"c":[["필수 방문","confirmed",0,["session-simulating-roadmust","session-simulating-roadmust"]],["필수와 선택 방문 전체","confirmed",0,["CES27-4a42afbd7e745d48nice","CES27-4a42afbd7e745d48nice","session-simulating-roadmust","session-simulating-roadmust"]]]}
