@@ -81,41 +81,55 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
   const placeable = (a: Activity) => !!a.facts.venue.zone && a.facts.venue.disclosed;
   const DAY_CODES = ['other-day', 'outside-hours', 'booth-no-slot'];
   const startOf = (a: Activity) => a.facts.timing.kind === 'fixed' ? a.facts.timing.start : '99:99';
+  // 자격 확보를 입력해 패스에 포함되는 승인 행사(includedAfterApproval)는 일정 계산과 같이 유효 입장 상태로 판정한다.
+  const effectiveActivity = (item: RequestedItem): Activity => {
+    const a = item.activity!;
+    return item.accessAnswer === 'confirmed' && a.facts.program?.includedAfterApproval
+      ? { ...a, facts: { ...a.facts, access: { kind: 'standard' } } }
+      : a;
+  };
   /**
    * 이 방문일의 시간표에 넣을 수 없는 활동은 구매 판단에서 뺀다(시간 판정이 구매보다 먼저).
-   * - 방문일이 다르거나 가용 시간 밖인 활동(필수·선택 모두): 날짜·시간을 바꾸면 다시 견적에 들어간다.
-   * - 필수와 함께 배치할 수 없는 선택 활동, 서로 겹치는 선택 활동: 필수를 먼저 두고 시작 시각·ID 순으로 하나씩 더해
-   *   함께 배치할 수 없는 것만 뺀다. 한 가지 방문 순서가 아니라 다시 배치한 결과로 판정한다.
+   * - 방문일이 다르거나 가용 시간 밖인 활동(필수·선택 모두, 장소 미공개 포함): 날짜·시간을 바꾸면 다시 견적에 들어간다.
+   * - 필수와 함께 배치할 수 없는 선택 활동, 점심 여유를 없애는 선택 활동, 서로 겹치는 선택 활동: 필수를 먼저 두고
+   *   시작 시각·ID 순으로 하나씩 더해 함께 배치할 수 없는 것만 뺀다.
    */
   function timeBlocked(selection: readonly RequestedItem[]): {blocked: TimeBlocked[]; mustConflict: boolean} {
     const quoted = selection.filter((i) => i.activity && !i.check && !i.followUp && i.activity.facts.program?.externalFee == null);
     const out: TimeBlocked[] = [];
     const usable: RequestedItem[] = [];
     for (const item of quoted) {
-      const a = item.activity!;
-      if (!placeable(a)) continue; // 장소 미공개 활동은 배치 여부를 판정할 수 없어 견적에 그대로 둔다.
+      const a = effectiveActivity(item);
       const elig = evaluateEligibility(a, brief, PLAN_CONFIG);
       const reasons = elig.codes.flatMap((c, i) => DAY_CODES.includes(c) ? [elig.reasons[i]!] : []);
-      if (reasons.length) out.push({item, reason: reasons.join(' ') + ' 이 방문일의 구매 판단에서 뺐습니다.'});
-      else if (elig.eligible && onDay(a)) usable.push(item);
+      if (reasons.length) {
+        out.push({item, reason: reasons.join(' ') + ' 이 방문일의 구매 판단에서 뺐습니다.'});
+        continue;
+      }
+      if (!placeable(a)) continue; // 당일·가용 시간 안의 장소 미공개 활동은 배치 여부를 판정할 수 없어 견적에 그대로 둔다.
+      if (elig.eligible && onDay(a)) usable.push(item);
     }
-    const kept = [...new Map(usable.filter((i) => i.priority === 'must').map((i) => [i.activity!.id, i.activity!])).values()];
+    const kept = [...new Map(usable.filter((i) => i.priority === 'must').map((i) => [i.activity!.id, effectiveActivity(i)])).values()];
     // 필수끼리 함께 배치할 수 없으면 고객이 들을 회차를 정해야 하므로 전체 구매를 확정하지 않는다.
     if (kept.length > PLAN_CONFIG.maxStops || (kept.length && !schedule(kept))) return {blocked: out, mustConflict: true};
     if (kept.length >= PLAN_CONFIG.maxStops) return {blocked: out, mustConflict: false};
     const nices = usable.filter((i) => i.priority === 'nice' && !kept.some((k) => k.id === i.activity!.id))
       .sort((x, y) => startOf(x.activity!).localeCompare(startOf(y.activity!)) || x.activity!.id.localeCompare(y.activity!.id));
     for (const item of nices) {
-      const a = item.activity!;
+      const a = effectiveActivity(item);
       if (kept.some((k) => k.id === a.id)) continue;
-      if (kept.length < PLAN_CONFIG.maxStops && schedule([...kept, a])) { kept.push(a); continue; }
-      const blocker = kept.find((m) => !schedule([m, a]));
+      const nextSched = kept.length < PLAN_CONFIG.maxStops ? schedule([...kept, a]) : null;
+      const lunchLost = !!nextSched && nextSched.lunchRequired && !nextSched.lunch;
+      if (nextSched && !lunchLost) { kept.push(a); continue; }
+      const blocker = !lunchLost ? kept.find((m) => !schedule([m, a])) : undefined;
       const isMust = (x: Activity) => usable.some((i) => i.activity!.id === x.id && i.priority === 'must');
       out.push({item, reason: kept.length >= PLAN_CONFIG.maxStops
         ? `하루 방문 상한 ${PLAN_CONFIG.maxStops}곳을 넘어 구매 판단에서 뺐습니다.`
-        : blocker
-          ? `${isMust(blocker) ? '필수 방문' : '먼저 담은 선택 방문'} ‘${blocker.facts.title}’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.`
-          : '다른 방문 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.'});
+        : lunchLost
+          ? `넣으면 점심·휴식 여유(${PLAN_CONFIG.lunchMin}분)가 사라져 구매 판단에서 뺐습니다.`
+          : blocker
+            ? `${isMust(blocker) ? '필수 방문' : '먼저 담은 선택 방문'} ‘${blocker.facts.title}’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.`
+            : '다른 방문 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.'});
     }
     return {blocked: out, mustConflict: false};
   }
@@ -125,9 +139,14 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
     const pending = selection.filter((item) => !!item.check && !item.followUp);
     const followUps = selection.filter((item) => !!item.followUp);
     for (const {activity, check, followUp} of selection) if (activity && !check && !followUp && activity.facts.program?.externalFee == null) activities.set(activity.id, activity);
+    const dayBlockedIds = new Set(selection
+      .filter((i) => i.activity && evaluateEligibility(effectiveActivity(i), brief, PLAN_CONFIG).codes.some((c) => DAY_CODES.includes(c)))
+      .map((i) => i.activity!.id));
     const groups = new Set<string>();
     let exclusive = false;
     for (const a of activities.values()) {
+      // 방문일·가용 시간 밖의 동시간대 교육은 먼저 시간 사유로 빠지므로 당일 유효 견적을 막지 않는다.
+      if (dayBlockedIds.has(a.id)) continue;
       const t = a.facts.timing;
       if (t.kind === 'fixed' && a.facts.program?.conditions.includes('동시간대 두 과정 중 하나 선택')) {
         const slot = [t.date,t.start,t.end].join('/');
@@ -135,7 +154,9 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
         groups.add(slot);
       }
     }
-    const timing = exclusive ? {blocked: [], mustConflict: false} : timeBlocked(selection);
+    const timing = exclusive
+      ? {blocked: timeBlocked(selection.filter((i) => i.activity && dayBlockedIds.has(i.activity.id))).blocked, mustConflict: false}
+      : timeBlocked(selection);
     const blocked = timing.blocked;
     for (const b of blocked) activities.delete(b.item.activity!.id);
     const externalFees = new Map<string, number>();
