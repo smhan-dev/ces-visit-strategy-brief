@@ -2,6 +2,7 @@
 // 일정 배치·이동 판정·예산 비교는 여기서 하고, 상품명·트랙 전환·할인·초청 규칙은 행사 쪽 구매안 정의(PurchasePlanSpec)에 둔다.
 import { PLAN_CONFIG } from '../config.js';
 import { SAMPLE_DATASET } from '../data/sample.js';
+import { PRICING } from '../data/pricing.js';
 import type { Activity, Brief, PassOption, RouteOption, SkippedItem } from './types.js';
 import { budgetPolicy, comparePurchases } from './admission.js';
 import { evaluateEligibility } from './eligibility.js';
@@ -115,7 +116,9 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
     let budgetAlternative: PassPlanAlternative | null = null;
     // 절대 예산: 같은 구매안으로 같은 수의 필수를 충족하는 예산 내 안이 있으면 그 안을 대표로 두고, 초과안은 대안으로 보존한다.
     // 확인된 금액만으로 초과할 때만 바꾼다. 미확인 추가금(unconfirmed)인 안은 그 구매로 얻는 방문을 보여야 하므로 그대로 둔다.
-    if (limited && option && priceOf(option, brief.budgetUsd, policy).state === 'over-limit') {
+    // 활동 없이 이 구매안만 사도 확인된 금액이 상한을 넘으면(활동을 더해도 금액은 줄지 않는다) 예산 내 안은 없으므로 찾지 않는다.
+    const floorOver = () => comparePurchases(spec.quote([], brief, ds, opts.pricing ?? PRICING).options, brief.budgetUsd, policy).state === 'over-limit';
+    if (limited && option && priceOf(option, brief.budgetUsd, policy).state === 'over-limit' && !floorOver()) {
       const within = recommend(brief, { ...recOpts, enforceBudgetLimit: true }).options[0];
       if (within && within.id !== option.id) {
         const alt = (o: RouteOption, kind: PassPlanAlternative['kind']): PassPlanAlternative => ({
