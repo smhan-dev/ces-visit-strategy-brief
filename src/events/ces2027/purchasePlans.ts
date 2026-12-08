@@ -21,7 +21,11 @@ const STANDARD = ['standard', 'held-standard', 'public-standard'] as const;
 const TRACKS = ['standard-tracks', 'held-standard-tracks', 'public-standard-tracks'] as const;
 const PREMIUM = ['premium', 'held-standard-upgrade', 'public-premium'] as const;
 
-export function cesPurchasePlans(brief: Brief, ds: Dataset): PurchasePlanSpec[] {
+/**
+ * candidates: 구매안 비교가 검토하는 후보 활동(지정 목표 + 엔진이 근거를 들어 자동 추천한 활동).
+ * 넘기지 않으면 희망 목록의 지정 목표만으로 필요한 트랙을 정한다.
+ */
+export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonly Activity[]): PurchasePlanSpec[] {
   if (brief.heldPass === 'premium') {
     return [{ id: 'held-premium', label: '보유 Premium', admits: () => true, coversTrack: () => true,
       quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p), ['held-premium']) }];
@@ -29,9 +33,11 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset): PurchasePlanSpec[] 
   const held = brief.heldPass === 'standard';
   const owned = new Set(held ? brief.ownedTracks ?? [] : []);
   const name = (id: string) => ds.tracks.find((t) => t.id === id)?.name ?? id;
-  // 희망 목록이 요구하는 유료 트랙만 ‘트랙 추가’ 대상으로 본다(지정하지 않은 트랙을 자동으로 사지 않는다).
+  // ‘트랙 추가’ 대상: 희망 목록이 요구하는 유료 트랙 + 엔진이 자동 추천해 Premium 안에 들어가는 회차의 트랙.
+  // Premium 안만 자동 추천 회차를 담으면 같은 회차에 더 싼 구매 방법(Standard + 트랙)이 비교에서 빠진다.
+  // 기본(보유 패스) 추천은 이전과 같이 지정하지 않은 트랙 회차를 자동으로 넣지 않는다.
   const targetIds = new Set(brief.targets.filter((t) => t.kind !== 'meeting').map((t) => t.refId));
-  const needed = new Set(ds.activities.filter((a) => targetIds.has(a.id)).map(trackOf)
+  const needed = new Set([...ds.activities.filter((a) => targetIds.has(a.id)), ...(candidates ?? [])].map(trackOf)
     .filter((t): t is string => !!t && !owned.has(t)));
   const neededText = needed.size <= 2 ? [...needed].map(name).join(' + ') + ' 트랙'
     : `유료 트랙(${passFacts.premiumFromTracks - 1}개까지, ${passFacts.premiumFromTracks}개부터 Premium 전환)`;

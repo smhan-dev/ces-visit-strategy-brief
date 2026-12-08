@@ -65,11 +65,17 @@ describe('고객이 담은 활동의 입장·구매 판단', () => {
     const review=(id:string, extra:Partial<Brief>)=>planCesVisit(request([id],extra)).requestedPasses.groups[0]!;
     assert.equal(review(invite.id,{confirmedAccess:[invite.id]}).state,'check-access');
     assert.equal(review(invite.id,{deniedAccess:[invite.id]}).state,'ineligible');
-    assert.equal(review(foreign.id,{budgetPolicy:'limit',budgetUsd:80}).state,'over-limit');
-    const cleared=review(foreign.id,{confirmedAccess:[foreign.id],heldPass:'none'});
+    // 입력 변경(round2, Codex X6): 이 외부 행사는 1/7에 열립니다. 이전 기대값은 1/9 방문의 견적에 1/7 티켓 $100을 합산했는데,
+    // 다른 날 회차를 이 방문일 견적에서 빼는 현재 정책과 맞지 않아 해당 날짜로 맞추고, 다른 날이면 합산하지 않는지 따로 확인합니다.
+    const festDay={date:'2027-01-07' as const};
+    assert.equal(review(foreign.id,{...festDay,budgetPolicy:'limit',budgetUsd:80}).state,'over-limit');
+    const cleared=review(foreign.id,{...festDay,confirmedAccess:[foreign.id],heldPass:'none'});
     assert.equal(cleared.state,'confirmed');
     assert.equal(cleared.pass,null);
     assert.equal(cleared.lower,100);
+    const otherDay=review(foreign.id,{confirmedAccess:[foreign.id],heldPass:'none'});
+    assert.equal(otherDay.state,'not-on-visit');
+    assert.equal(otherDay.lower,0);
     // 입력 변경: 1/6 19:00 리셉션은 그날 저녁 가용 시간으로 확인합니다(다른 날·가용 시간 밖 회차는 구매 판단에서 빠집니다).
     const lounge=activities.find((a)=>a.facts.program?.includedAfterApproval)!;
     const evening={date:'2027-01-06' as const,availEnd:'21:00'};

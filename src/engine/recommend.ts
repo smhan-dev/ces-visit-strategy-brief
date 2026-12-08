@@ -90,6 +90,8 @@ export interface RecommendOptions {
   quoteAdmission?: QuoteAdmission;
   /** 지정하면 이 구매안의 입장 범위에서 후보를 고르고, 예산은 걸러내지 않고 상태로만 보고한다. */
   purchasePlan?: PurchasePlanSpec;
+  /** 구매안 비교에서도 절대 예산 안으로 확인된 조합만 남긴다(그 구매안의 예산 내 방문안을 찾을 때). */
+  enforceBudgetLimit?: boolean;
   shared?: RecommendShared;
 }
 
@@ -199,7 +201,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
   const quote = (acts: Activity[]) => quoteAdmission(acts, brief, ds, pricing);
   const policy = budgetPolicy(brief.budgetPolicy);
   // 구매안 비교에서는 절대 예산으로 조합을 버리지 않는다(각 구매안의 예산 상태로 따로 보고한다).
-  const hard = !plan && policy === 'limit' && brief.budgetUsd !== null;
+  const hard = (!plan || !!opts.enforceBudgetLimit) && policy === 'limit' && brief.budgetUsd !== null;
   // 절대 예산에서 혼자서도 예산 안 금액을 확인할 수 없는 활동은 어떤 조합에서도 통과하지 못하므로(활동을 더하면 금액은 줄지 않는다)
   // 탐색 상한 안의 자리를 먼저 차지하지 않게 뒤로 보낸다.
   const soloBlocked = new Set(hard ? evals.filter((e) => e.target && e.elig.eligible)

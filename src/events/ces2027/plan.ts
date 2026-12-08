@@ -66,11 +66,13 @@ export function planCesVisit(brief: Brief) {
     config: PLAN_CONFIG, suggestedSessions, shared,
   });
   // 같은 희망 목록을 구매안별로 다시 계산한다(일정 배치·이동 판정은 위 계산과 공유).
-  const passPlans = comparePassPlans(plan.selection.brief, cesPurchasePlans(plan.selection.brief, dataset),
+  const passPlans = comparePassPlans(plan.selection.brief, (candidates) => cesPurchasePlans(plan.selection.brief, dataset, candidates),
     { dataset, pricing: PRICING, config: PLAN_CONFIG, suggestedSessions, shared });
   return { ...plan, companyMatches, visits, inactiveVisits: inactive, passPlans,
     requestedPasses: requestedPasses(plan.selection.brief, CES_DATASET, visits, {
       schedule: sharedScheduler(shared, plan.selection.brief, PLAN_CONFIG, dataset.movement).schedule,
       customerMustBooths: new Set(brief.targets.filter((t) => t.kind === 'booth' && t.priority === 'must').map((t) => t.refId)),
+      // 견적이 고객에게 제시한 방문안(시간표·지도)과 같은 활동을 쓰게 한다.
+      preferredActivityIds: plan.rec.options[0]?.stops.map((s) => s.activityId) ?? [],
     }) };
 }
