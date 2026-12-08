@@ -135,7 +135,10 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
       // 정산 방식(기존 결제분 공제 여부)은 원장에서 확인되지 않았다. 다만 공개 가격표의 어느 등록 시기·대표단 할인으로도
       // Premium 최저가가 Standard 최고가보다 높으면, 기존 결제분을 전액 공제해도 추가 결제액은 0보다 크다.
       // 이 판단은 일반 등록·대표단 경로 가격에만 근거하며, 전시사·회원 코드 적용가는 포함하지 않는다.
-      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: upgradeAlwaysCosts(pricing), reason: '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
+      // 이미 산 트랙이 있으면 기존 결제분에 트랙 결제액이 더해지는데 트랙 단가가 가격표에 없어, 전액 공제 후에도 양수인지 보일 수 없다.
+      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: owned.size === 0 && upgradeAlwaysCosts(pricing),
+        reason: owned.size ? '기존 Standard와 이미 구매한 트랙 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.'
+          : '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
       conditional: null,
       notes: ['보유 Standard 금액은 다시 청구하지 않습니다. 업그레이드 정산 금액은 확인이 필요합니다.', ...retro],
       unavailable: null,
