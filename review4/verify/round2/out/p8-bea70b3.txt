@@ -1,0 +1,2 @@
+{"today":"2026-12-08","accepted":true,"errors":[]}
+{"exampleRegistration":"2026-11-26","price":["standard:149"],"headline":"한빛모빌리티 사업개발 담당의 ‘Sonatus 부스 #5925 방문’ 필수 목표에는 Standard 패스($149)로 West Hall–Fontainebleau 연결 루트(건물 이동 2회)를 권합니다."}

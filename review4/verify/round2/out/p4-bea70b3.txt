@@ -1,0 +1,140 @@
+
+### B1 이동 여유 경계(고정-고정)
+[
+ {
+  "zone": "X",
+  "gap": 9,
+  "schedule": false,
+  "status": "conflict",
+  "conflict": "두 일정은 한 사람이 모두 참석하기 어렵습니다. ‘Physical AI in Action 발표(장소 미공개)’(10:00–10:40) / ‘Physical AI in Action 발표(장소 미공개)’(10:49–11:19). 일정 사이 9분 · 계획용 여유 10분 · 계획용 여유 부족",
+  "skipped": [
+   "‘Physical AI in Action 발표(장소 미공개)’ 10:00–10:40 일정과 함께 배치하기 어렵습니다. 일정 사이 9분 · 계획용 여유 10분 · 계획용 여유 부족."
+  ]
+ },
+ {
+  "zone": "X",
+  "gap": 10,
+  "schedule": true,
+  "status": "ok",
+  "skipped": [],
+  "movement": "unknown"
+ },
+ {
+  "zone": "X",
+  "gap": 11,
+  "schedule": true,
+  "status": "ok",
+  "skipped": [],
+  "movement": "unknown"
+ },
+ {
+  "zone": "Y",
+  "gap": 29,
+  "schedule": false,
+  "status": "conflict",
+  "conflict": "두 일정은 한 사람이 모두 참석하기 어렵습니다. ‘Physical AI in Action 발표(장소 미공개)’(10:00–10:40) / ‘Physical AI in Action 발표(장소 미공개)’(11:09–11:39). 일정 사이 29분 · 계획용 여유 30분 · 계획용 여유 부족",
+  "skipped": [
+   "‘Physical AI in Action 발표(장소 미공개)’ 10:00–10:40 일정과 함께 배치하기 어렵습니다. 일정 사이 29분 · 계획용 여유 30분 · 계획용 여유 부족."
+  ]
+ },
+ {
+  "zone": "Y",
+  "gap": 30,
+  "schedule": true,
+  "status": "ok",
+  "skipped": [],
+  "movement": "unknown"
+ },
+ {
+  "zone": "Y",
+  "gap": 31,
+  "schedule": true,
+  "status": "ok",
+  "skipped": [],
+  "movement": "unknown"
+ }
+]
+
+### B1b 부스→같은 홀 발표 경계
+[
+ {
+  "fixedStart": "11:04",
+  "placed": null
+ },
+ {
+  "fixedStart": "11:05",
+  "placed": [
+   "bx@10:30",
+   "f@11:05"
+  ]
+ },
+ {
+  "fixedStart": "11:06",
+  "placed": [
+   "bx@10:30",
+   "f@11:06"
+  ]
+ }
+]
+
+### B2 비FIFO 이동 근거: 엔진 / 전수 확인
+{
+ "engine": null,
+ "feasibleStarts": [
+  "11:35-12:00 → 도착 12:10",
+  "11:40-12:05 → 도착 12:15",
+  "11:45-12:10 → 도착 12:20",
+  "11:50-12:15 → 도착 12:25",
+  "11:55-12:20 → 도착 12:30"
+ ]
+}
+
+### B2b FIFO 대기형 근거
+[
+ "bx@11:30",
+ "f@12:30"
+]
+
+### B3 쌍별 가능·전체 불가
+{
+ "status": "conflict",
+ "conflicts": [
+  "두 일정은 한 사람이 모두 참석하기 어렵습니다. ‘Physical AI in Action 발표(장소 미공개)’(11:20–12:00) / ‘sonatus 부스 by’. 부스 방문 시간과 앞뒤 이동 여유를 함께 확보하기 어렵습니다."
+ ],
+ "opts": [
+  [
+   [
+    "f1",
+    "by"
+   ],
+   [
+    "‘sonatus 부스 by’ 11:10–11:35 일정과 시간이 겹칩니다. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다."
+   ]
+  ],
+  [
+   [
+    "f1",
+    "f2"
+   ],
+   [
+    "필수 일정 사이에 25분 방문 시간과 이동 여유를 함께 낼 수 없습니다."
+   ]
+  ]
+ ]
+}
+
+### B4 셔틀 운행 중(18:00 출발) / 종료 후(18:40 출발)
+{
+ "during": {
+  "ok": true,
+  "steps": [
+   "9번 Tech Express: Central Plaza, Monorail 역 보행 연결로 근처 → Venetian Expo 앞 Sands Avenue 도로변. 1/7(목) 운행 07:30–18:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다. 출발 건물(lvcc-west)에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다."
+  ]
+ },
+ "after": {
+  "ok": true,
+  "steps": [
+   "해당 일정 간격은 공식 셔틀 정규 운행시간 밖이거나 운행 시간과 겹치는 구간이 배차 간격보다 짧습니다. 대체 이동편을 확인하십시오."
+  ]
+ }
+}

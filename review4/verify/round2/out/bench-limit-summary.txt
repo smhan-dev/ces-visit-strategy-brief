@@ -1,0 +1,8 @@
+9820ba6 limit300 standard median 1569.4 moveCalls 23027 stats {"scheduleRuns":1804,"scheduleReuses":4914} plans [["standard",5,"confirmed"],["tracks",5,"confirmed"],["premium",5,"unconfirmed"]]
+46f51fd limit300 standard median 1593.7 moveCalls 23027 stats {"scheduleRuns":1804,"scheduleReuses":4914} plans [["standard",5,"confirmed"],["tracks",5,"confirmed"],["premium",5,"unconfirmed"]]
+9820ba6 limit300 standard median 1564.8 moveCalls 23027 stats {"scheduleRuns":1804,"scheduleReuses":4914} plans [["standard",5,"confirmed"],["tracks",5,"confirmed"],["premium",5,"unconfirmed"]]
+46f51fd limit300 standard median 1593.7 moveCalls 23027 stats {"scheduleRuns":1804,"scheduleReuses":4914} plans [["standard",5,"confirmed"],["tracks",5,"confirmed"],["premium",5,"unconfirmed"]]
+9820ba6 limit300 none median 2141.2 moveCalls 23027 stats {"scheduleRuns":1804,"scheduleReuses":4694} plans [["standard",5,"over-limit"],["tracks",5,"over-limit"],["premium",5,"over-limit"]]
+46f51fd limit300 none median 2784 moveCalls 23027 stats {"scheduleRuns":1804,"scheduleReuses":8932} plans [["standard",5,"over-limit"],["tracks",5,"over-limit"],["premium",5,"over-limit"]]
+9820ba6 limit300 none median 2123.6 moveCalls 23027 stats {"scheduleRuns":1804,"scheduleReuses":4694} plans [["standard",5,"over-limit"],["tracks",5,"over-limit"],["premium",5,"over-limit"]]
+46f51fd limit300 none median 2792.7 moveCalls 23027 stats {"scheduleRuns":1804,"scheduleReuses":8932} plans [["standard",5,"over-limit"],["tracks",5,"over-limit"],["premium",5,"over-limit"]]

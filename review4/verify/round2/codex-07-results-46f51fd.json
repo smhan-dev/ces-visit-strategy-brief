@@ -1,0 +1,1002 @@
+{
+  "cap": {
+    "rec": [
+      {
+        "stops": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "cost": [
+          [
+            "held-standard",
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "map": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "mustTotal": 5,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "tracks",
+        "label": "보유 Standard + Health 트랙 추가",
+        "stops": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "map": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "mustTotal": 5,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": "standard"
+      },
+      {
+        "id": "premium",
+        "label": "Premium 업그레이드",
+        "stops": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "map": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "mustTotal": 5,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 0,
+          "confirmedUpper": null,
+          "unknown": [
+            "Premium 업그레이드 정산 금액"
+          ],
+          "conditional": false
+        },
+        "same": "standard"
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": []
+      },
+      {
+        "scope": "필수와 선택 방문 전체",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": [
+          "CES27-8e2bc83576d41861"
+        ]
+      }
+    ]
+  },
+  "capFour": {
+    "rec": [
+      {
+        "stops": [
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "cost": [
+          [
+            "held-standard",
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "map": [
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "mustTotal": 4,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "tracks",
+        "label": "보유 Standard + Health 트랙 추가",
+        "stops": [
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "map": [
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "mustTotal": 4,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": "standard"
+      },
+      {
+        "id": "premium",
+        "label": "Premium 업그레이드",
+        "stops": [
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "map": [
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "mustTotal": 4,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 0,
+          "confirmedUpper": null,
+          "unknown": [
+            "Premium 업그레이드 정산 금액"
+          ],
+          "conditional": false
+        },
+        "same": "standard"
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": []
+      },
+      {
+        "scope": "필수와 선택 방문 전체",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": [
+          "CES27-8e2bc83576d41861"
+        ]
+      }
+    ]
+  },
+  "capFiveOnly": {
+    "rec": [
+      {
+        "stops": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "cost": [
+          [
+            "held-standard",
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "map": [
+          "CES27-d398c1baf5343b2b",
+          "session-vehicle-data-value",
+          "CES27-220d0c2ce4b4c964",
+          "CES27-b403b96b75eca8f5",
+          "session-simulating-road"
+        ],
+        "mustTotal": 5,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": []
+      }
+    ]
+  },
+  "emptyRequired": {
+    "rec": [
+      {
+        "stops": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "cost": [
+          [
+            "held-standard-tracks",
+            0,
+            1
+          ],
+          [
+            "held-standard-upgrade",
+            0,
+            1
+          ]
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [],
+        "map": [],
+        "mustTotal": 1,
+        "missed": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "no-route",
+          "knownLower": null,
+          "confirmedUpper": null,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "tracks",
+        "label": "보유 Standard + Health 트랙 추가",
+        "stops": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "map": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 0,
+          "confirmedUpper": null,
+          "unknown": [
+            "Health 트랙 추가금"
+          ],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "premium",
+        "label": "Premium 업그레이드",
+        "stops": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "map": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 0,
+          "confirmedUpper": null,
+          "unknown": [
+            "Premium 업그레이드 정산 금액"
+          ],
+          "conditional": false
+        },
+        "same": "tracks"
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "unconfirmed",
+        "lower": 0,
+        "tracks": [
+          "Health"
+        ],
+        "blocked": []
+      }
+    ]
+  },
+  "budget": {
+    "rec": [
+      {
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "cost": [
+          [
+            "held-standard",
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "map": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [
+          "CES27-4fa390b2900577d4"
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": []
+      },
+      {
+        "scope": "필수와 선택 방문 전체",
+        "state": "over-limit",
+        "lower": 495,
+        "tracks": [],
+        "blocked": []
+      }
+    ]
+  },
+  "deadUpgrade": {
+    "rec": [
+      {
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "cost": [
+          [
+            "held-standard",
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "map": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "tracks",
+        "label": "보유 Standard + Health 트랙 추가",
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "map": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": "standard"
+      },
+      {
+        "id": "premium",
+        "label": "Premium 업그레이드",
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "map": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 0,
+          "confirmedUpper": null,
+          "unknown": [
+            "Premium 업그레이드 정산 금액"
+          ],
+          "conditional": false
+        },
+        "same": "standard"
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": []
+      },
+      {
+        "scope": "필수와 선택 방문 전체",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": [
+          "CES27-8e2bc83576d41861"
+        ]
+      }
+    ]
+  },
+  "goodUpgrade": {
+    "rec": [
+      {
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "cost": [
+          [
+            "held-standard",
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "map": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 0,
+          "confirmedUpper": 0,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "tracks",
+        "label": "보유 Standard + Health 트랙 추가",
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+          "CES27-8e2bc83576d41861"
+        ],
+        "map": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+          "CES27-8e2bc83576d41861"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 0,
+          "confirmedUpper": null,
+          "unknown": [
+            "Health 트랙 추가금"
+          ],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "premium",
+        "label": "Premium 업그레이드",
+        "stops": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+          "CES27-8e2bc83576d41861"
+        ],
+        "map": [
+          "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+          "CES27-8e2bc83576d41861"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 0,
+          "confirmedUpper": null,
+          "unknown": [
+            "Premium 업그레이드 정산 금액"
+          ],
+          "conditional": false
+        },
+        "same": "tracks"
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "confirmed",
+        "lower": 0,
+        "tracks": [],
+        "blocked": []
+      },
+      {
+        "scope": "필수와 선택 방문 전체",
+        "state": "unconfirmed",
+        "lower": 0,
+        "tracks": [
+          "Health"
+        ],
+        "blocked": []
+      }
+    ]
+  },
+  "afterHours": {
+    "rec": [],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [],
+        "map": [],
+        "mustTotal": 1,
+        "missed": [
+          "CES27-2365a195cf12e640"
+        ],
+        "skip": [
+          "CES27-2365a195cf12e640"
+        ],
+        "price": {
+          "state": "no-route",
+          "knownLower": null,
+          "confirmedUpper": null,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "not-on-visit",
+        "lower": 0,
+        "blocked": [
+          "CES27-2365a195cf12e640"
+        ]
+      }
+    ]
+  },
+  "food": [
+    [
+      "integration-partner",
+      [
+        "MantiSpectra BV"
+      ],
+      [
+        "Tunoptix, Inc."
+      ]
+    ],
+    [
+      "distributor",
+      [],
+      [
+        "Exertis Supply Chain Services Limited"
+      ]
+    ]
+  ],
+  "ownedThreshold": {
+    "rec": [],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "보유 Standard만 사용",
+        "stops": [],
+        "map": [],
+        "mustTotal": 1,
+        "missed": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "no-route",
+          "knownLower": null,
+          "confirmedUpper": null,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "tracks",
+        "label": "보유 Standard + Health 트랙 추가",
+        "stops": [],
+        "map": [],
+        "mustTotal": 1,
+        "missed": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "skip": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "price": {
+          "state": "no-route",
+          "knownLower": null,
+          "confirmedUpper": null,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "premium",
+        "label": "Premium 업그레이드",
+        "stops": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "map": [
+          "CES27-8e2bc83576d41861"
+        ],
+        "mustTotal": 1,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 0,
+          "confirmedUpper": null,
+          "unknown": [
+            "Premium 업그레이드 정산 금액"
+          ],
+          "conditional": false
+        },
+        "same": null
+      }
+    ],
+    "quote": [
+      {
+        "scope": "필수 방문",
+        "state": "unconfirmed",
+        "lower": 0,
+        "tracks": [
+          "vehicle-tech",
+          "connect2car",
+          "Health"
+        ],
+        "blocked": []
+      }
+    ]
+  },
+  "inferredTrack": {
+    "rec": [],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "Standard 구매",
+        "stops": [],
+        "map": [],
+        "mustTotal": 0,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "no-route",
+          "knownLower": null,
+          "confirmedUpper": null,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "tracks",
+        "label": "Standard + Vehicle Tech and Advanced Mobility 트랙 구매",
+        "stops": [
+          "session-vehicle-data-value"
+        ],
+        "map": [
+          "session-vehicle-data-value"
+        ],
+        "mustTotal": 0,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 349,
+          "confirmedUpper": null,
+          "unknown": [
+            "Vehicle Tech and Advanced Mobility 트랙 추가금"
+          ],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "premium",
+        "label": "Premium 구매",
+        "stops": [
+          "session-vehicle-data-value"
+        ],
+        "map": [
+          "session-vehicle-data-value"
+        ],
+        "mustTotal": 0,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 1750,
+          "confirmedUpper": 1750,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": "tracks"
+      }
+    ],
+    "quote": []
+  },
+  "selectedTrack": {
+    "rec": [
+      {
+        "stops": [
+          "session-vehicle-data-value"
+        ],
+        "cost": [
+          [
+            "standard-tracks",
+            349,
+            1
+          ],
+          [
+            "premium",
+            1750,
+            0
+          ]
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "id": "standard",
+        "label": "Standard 구매",
+        "stops": [],
+        "map": [],
+        "mustTotal": 0,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "no-route",
+          "knownLower": null,
+          "confirmedUpper": null,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "tracks",
+        "label": "Standard + Vehicle Tech and Advanced Mobility 트랙 구매",
+        "stops": [
+          "session-vehicle-data-value"
+        ],
+        "map": [
+          "session-vehicle-data-value"
+        ],
+        "mustTotal": 0,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "unconfirmed",
+          "knownLower": 349,
+          "confirmedUpper": null,
+          "unknown": [
+            "Vehicle Tech and Advanced Mobility 트랙 추가금"
+          ],
+          "conditional": false
+        },
+        "same": null
+      },
+      {
+        "id": "premium",
+        "label": "Premium 구매",
+        "stops": [
+          "session-vehicle-data-value"
+        ],
+        "map": [
+          "session-vehicle-data-value"
+        ],
+        "mustTotal": 0,
+        "missed": [],
+        "skip": [],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 1750,
+          "confirmedUpper": 1750,
+          "unknown": [],
+          "conditional": false
+        },
+        "same": "tracks"
+      }
+    ],
+    "quote": [
+      {
+        "scope": "선택 방문",
+        "state": "confirmed",
+        "lower": 349,
+        "tracks": [
+          "vehicle-tech"
+        ],
+        "blocked": []
+      }
+    ]
+  },
+  "simultaneous": {
+    "tested": 85,
+    "disagreements": []
+  }
+}

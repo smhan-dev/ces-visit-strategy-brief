@@ -1,0 +1,7 @@
+P7 494.99 empty {"kind":"over-limit","scope":"must","text":"필수 활동에 필요한 추가 입장비는 최소 $495로, 절대 예산을 $0.01 초과합니다."} 
+P7 495 conflict null CES27-4fa390b2900577d4 / CES27-6ac5bb8acc6a53b9
+P8 348.99 empty 입력한 조건 안에 넣을 수 있는 활동이 없습니다. {"kind":"over-limit","scope":"selected","text":"선택한 활동을 하나라도 넣으려면 입장비가 최소 $349 필요해, 절대 예산을 $0.01 초과합니다."}
+P8 349 ok 한빛모빌리티 사업개발 담당의 파트너 발굴 목표에는 Standard 패스($349)로 West Hall 안에서 끝나는 루트를 권합니다. null
+P17 0 standard-held: empty over-limit | no-pass: empty -
+P17 1750 standard-held: empty unconfirmed | no-pass: ok standard-tracks:349,premium:1750
+P17 1000000 standard-held: empty unconfirmed | no-pass: ok standard-tracks:349,premium:1750

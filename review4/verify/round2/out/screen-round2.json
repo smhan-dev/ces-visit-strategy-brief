@@ -1,0 +1,42 @@
+{
+ "festivalOtherDay/desktop": {
+  "lines": [
+   "선택한 활동이 이 방문일·가용 시간에 들어가지 않아 계산할 구매가 없습니다. 방문일이나 가용 시간을 바꾸면 다시 견적합니다.",
+   "Global Hardware Festival in Las Vegas 2027 · 1/7(목) 일정이라 선택한 방문일(1/8(금))과 다릅니다. 이 방문일의 구매 판단에서 뺐습니다."
+  ],
+  "overflow": false,
+  "badCopy": [],
+  "errors": []
+ },
+ "festivalOtherDay/mobile": {
+  "lines": [
+   "선택한 활동이 이 방문일·가용 시간에 들어가지 않아 계산할 구매가 없습니다. 방문일이나 가용 시간을 바꾸면 다시 견적합니다.",
+   "Global Hardware Festival in Las Vegas 2027 · 1/7(목) 일정이라 선택한 방문일(1/8(금))과 다릅니다. 이 방문일의 구매 판단에서 뺐습니다."
+  ],
+  "overflow": false,
+  "badCopy": [],
+  "errors": []
+ },
+ "ownedTracksUpgrade/desktop": {
+  "lines": [
+   "Premium 업그레이드 정산 금액 미확인. 공식 단가를 찾지 못했습니다.",
+   "Premium 업그레이드 정산 금액",
+   "Premium 업그레이드 정산 금액: 기존 Standard와 이미 구매한 트랙 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.",
+   "보유 Standard 금액은 다시 청구하지 않습니다. 업그레이드 정산 금액은 확인이 필요합니다."
+  ],
+  "overflow": false,
+  "badCopy": [],
+  "errors": []
+ },
+ "ownedTracksUpgrade/mobile": {
+  "lines": [
+   "Premium 업그레이드 정산 금액 미확인. 공식 단가를 찾지 못했습니다.",
+   "Premium 업그레이드 정산 금액",
+   "Premium 업그레이드 정산 금액: 기존 Standard와 이미 구매한 트랙 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.",
+   "보유 Standard 금액은 다시 청구하지 않습니다. 업그레이드 정산 금액은 확인이 필요합니다."
+  ],
+  "overflow": false,
+  "badCopy": [],
+  "errors": []
+ }
+}

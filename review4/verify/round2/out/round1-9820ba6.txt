@@ -1,0 +1,652 @@
+
+### R2 14:15 Standard 보유
+{
+ "status": "ok",
+ "stops": [
+  "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+ ],
+ "pass": [
+  "held-standard:0+0"
+ ],
+ "movement": null,
+ "skipped": [
+  "CES27-8e2bc83576d41861: ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다."
+ ],
+ "trackExtras": [
+  "conflict: ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다.",
+  "conflict: ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다.",
+  "conflict: ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다.",
+  "conflict: ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다."
+ ],
+ "requested": [
+  {
+   "t": "필수 방문",
+   "state": "confirmed",
+   "lower": 0,
+   "tracks": [],
+   "blocked": []
+  },
+  {
+   "t": "필수와 선택 방문 전체",
+   "state": "confirmed",
+   "lower": 0,
+   "tracks": [],
+   "blocked": [
+    "CES27-8e2bc83576d41861: 필수 방문 ‘Insta360 · 부스 20154’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다."
+   ]
+  }
+ ],
+ "plans": [
+  {
+   "id": "standard",
+   "label": "보유 Standard만 사용",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "confirmed",
+    "knownLower": 0,
+    "confirmedUpper": 0,
+    "unknown": [],
+    "conditional": false
+   },
+   "sameStopsAs": null,
+   "purchases": [
+    "held-standard:0+[]"
+   ],
+   "skipped": [
+    "CES27-8e2bc83576d41861: ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다."
+   ]
+  },
+  {
+   "id": "tracks",
+   "label": "보유 Standard + Health 트랙 추가",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "confirmed",
+    "knownLower": 0,
+    "confirmedUpper": 0,
+    "unknown": [],
+    "conditional": false
+   },
+   "sameStopsAs": "standard",
+   "purchases": [
+    "held-standard:0+[]"
+   ],
+   "skipped": [
+    "CES27-8e2bc83576d41861: ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다."
+   ]
+  },
+  {
+   "id": "premium",
+   "label": "Premium 업그레이드",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "unconfirmed",
+    "knownLower": 0,
+    "confirmedUpper": null,
+    "unknown": [
+     "Premium 업그레이드 정산 금액"
+    ],
+    "conditional": false
+   },
+   "sameStopsAs": "standard",
+   "purchases": [
+    "held-standard-upgrade:0+[Premium 업그레이드 정산 금액]"
+   ],
+   "skipped": [
+    "CES27-8e2bc83576d41861: ‘Insta360 · 부스 20154’ 14:15–14:40 일정과 함께 배치하기 어렵습니다. 일정 사이 20분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다."
+   ]
+  }
+ ]
+}
+
+### R2 13:45 Standard 보유
+{
+ "status": "ok",
+ "stops": [
+  "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+  "CES27-8e2bc83576d41861"
+ ],
+ "pass": [
+  "held-standard-tracks:0+1",
+  "held-standard-upgrade:0+1"
+ ],
+ "movement": {
+  "gap": 50,
+  "status": "unknown",
+  "minutes": null,
+  "steps": [
+   "20154 → Central 2 Entrance(홀과 로비 사이) → Central Plaza의 9번 셔틀 승차 구역. Freeman 도면에서 50×50ft 20154가 Central 2 Entrance와 인접함을 확인. 홀 입구와 옥외 셔틀 승차점은 다른 지점.",
+   "9번 Tech Express: Central Plaza, Monorail 역 보행 연결로 근처 → Venetian Expo 앞 Sands Avenue 도로변. 1/7(목) 운행 07:30–18:30, 배차 10분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.",
+   "Sands Ave. 도로변 → Venetian 회의동 4층 → Marcello 4404. 시설 도면에서 4404와 4층 엘리베이터·에스컬레이터 표기 확인. 하차 베이·도로변부터 승강기까지의 연결 및 좌석까지 거리 미확인."
+  ]
+ },
+ "skipped": [],
+ "trackExtras": [
+  "conflict: 이 안의 다른 선택 활동 일부를 빼면 넣을 수 있습니다. 넣으려면 Home Entertainment and Streaming 트랙 또는 Premium도 필요합니다.",
+  "conflict: 이 안의 다른 선택 활동 일부를 빼면 넣을 수 있습니다. 넣으려면 Quantum Means Business: A Quantum World Congress Program 트랙 또는 Premium도 필요합니다.",
+  "conflict: 이 안의 다른 선택 활동 일부를 빼면 넣을 수 있습니다. 넣으려면 Vehicle Tech and Advanced Mobility 트랙 또는 Premium도 필요합니다.",
+  "conflict: 이 안의 다른 선택 활동 일부를 빼면 넣을 수 있습니다. 넣으려면 The Spoon: Food Tech Summit 트랙 또는 Premium도 필요합니다."
+ ],
+ "requested": [
+  {
+   "t": "필수 방문",
+   "state": "confirmed",
+   "lower": 0,
+   "tracks": [],
+   "blocked": []
+  },
+  {
+   "t": "필수와 선택 방문 전체",
+   "state": "unconfirmed",
+   "lower": 0,
+   "tracks": [
+    "Health"
+   ],
+   "blocked": []
+  }
+ ],
+ "plans": [
+  {
+   "id": "standard",
+   "label": "보유 Standard만 사용",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "confirmed",
+    "knownLower": 0,
+    "confirmedUpper": 0,
+    "unknown": [],
+    "conditional": false
+   },
+   "sameStopsAs": null,
+   "purchases": [
+    "held-standard:0+[]"
+   ],
+   "skipped": [
+    "CES27-8e2bc83576d41861: ‘보유 Standard만 사용’ 구매안에는 Health 트랙이 포함되지 않아 넣을 수 없습니다."
+   ]
+  },
+  {
+   "id": "tracks",
+   "label": "보유 Standard + Health 트랙 추가",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+    "CES27-8e2bc83576d41861"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "unconfirmed",
+    "knownLower": 0,
+    "confirmedUpper": null,
+    "unknown": [
+     "Health 트랙 추가금"
+    ],
+    "conditional": false
+   },
+   "sameStopsAs": null,
+   "purchases": [
+    "held-standard-tracks:0+[Health 트랙 추가금]"
+   ],
+   "skipped": []
+  },
+  {
+   "id": "premium",
+   "label": "Premium 업그레이드",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+    "CES27-8e2bc83576d41861"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "unconfirmed",
+    "knownLower": 0,
+    "confirmedUpper": null,
+    "unknown": [
+     "Premium 업그레이드 정산 금액"
+    ],
+    "conditional": false
+   },
+   "sameStopsAs": "tracks",
+   "purchases": [
+    "held-standard-upgrade:0+[Premium 업그레이드 정산 금액]"
+   ],
+   "skipped": []
+  }
+ ]
+}
+
+### R3 13:45 standard · 절대 상한 $300
+{
+ "rec": "ok",
+ "plans": [
+  {
+   "id": "standard",
+   "label": "보유 Standard만 사용",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "confirmed",
+    "knownLower": 0,
+    "confirmedUpper": 0,
+    "unknown": [],
+    "conditional": false
+   },
+   "sameStopsAs": null,
+   "purchases": [
+    "held-standard:0+[]"
+   ],
+   "skipped": [
+    "CES27-8e2bc83576d41861: ‘보유 Standard만 사용’ 구매안에는 Health 트랙이 포함되지 않아 넣을 수 없습니다."
+   ]
+  },
+  {
+   "id": "tracks",
+   "label": "보유 Standard + Health 트랙 추가",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+    "CES27-8e2bc83576d41861"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "unconfirmed",
+    "knownLower": 0,
+    "confirmedUpper": null,
+    "unknown": [
+     "Health 트랙 추가금"
+    ],
+    "conditional": false
+   },
+   "sameStopsAs": null,
+   "purchases": [
+    "held-standard-tracks:0+[Health 트랙 추가금]"
+   ],
+   "skipped": []
+  },
+  {
+   "id": "premium",
+   "label": "Premium 업그레이드",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+    "CES27-8e2bc83576d41861"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "unconfirmed",
+    "knownLower": 0,
+    "confirmedUpper": null,
+    "unknown": [
+     "Premium 업그레이드 정산 금액"
+    ],
+    "conditional": false
+   },
+   "sameStopsAs": "tracks",
+   "purchases": [
+    "held-standard-upgrade:0+[Premium 업그레이드 정산 금액]"
+   ],
+   "skipped": []
+  }
+ ]
+}
+
+### R3 13:45 none · 절대 상한 $300
+{
+ "rec": "empty",
+ "budgetIssue": {
+  "kind": "over-limit",
+  "scope": "must",
+  "text": "필수 활동에 필요한 추가 입장비는 최소 $349로, 절대 예산을 $49 초과합니다."
+ },
+ "plans": [
+  {
+   "id": "standard",
+   "label": "Standard 구매",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "over-limit",
+    "knownLower": 349,
+    "confirmedUpper": 349,
+    "unknown": [],
+    "conditional": false
+   },
+   "sameStopsAs": null,
+   "purchases": [
+    "standard:349+[]"
+   ],
+   "skipped": [
+    "CES27-8e2bc83576d41861: ‘Standard 구매’ 구매안에는 Health 트랙이 포함되지 않아 넣을 수 없습니다."
+   ]
+  },
+  {
+   "id": "tracks",
+   "label": "Standard + Health 트랙 구매",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+    "CES27-8e2bc83576d41861"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "over-limit",
+    "knownLower": 349,
+    "confirmedUpper": null,
+    "unknown": [
+     "Health 트랙 추가금"
+    ],
+    "conditional": false
+   },
+   "sameStopsAs": null,
+   "purchases": [
+    "standard-tracks:349+[Health 트랙 추가금]"
+   ],
+   "skipped": []
+  },
+  {
+   "id": "premium",
+   "label": "Premium 구매",
+   "stops": [
+    "ces27-booth-0013000001NBPgYAAX-B-1-20154",
+    "CES27-8e2bc83576d41861"
+   ],
+   "mustMissed": [],
+   "price": {
+    "state": "over-limit",
+    "knownLower": 1750,
+    "confirmedUpper": 1750,
+    "unknown": [],
+    "conditional": false
+   },
+   "sameStopsAs": "tracks",
+   "purchases": [
+    "premium:1750+[]"
+   ],
+   "skipped": []
+  }
+ ]
+}
+
+### R4 미팅 · standard
+{
+ "stops": [
+  "ces27-exhibit-M-1-62100"
+ ],
+ "known": [
+  0
+ ],
+ "unknown": [
+  0
+ ],
+ "requested": [
+  {
+   "t": "필수 방문",
+   "state": "confirmed",
+   "lower": 0,
+   "pending": [],
+   "followUps": [
+    "001Pp00001Q9KMmIAN/meeting"
+   ]
+  },
+  {
+   "t": "필수와 선택 방문 전체",
+   "state": "check-access",
+   "lower": 0,
+   "pending": [
+    "CES27-b70c0062f1dbbec2"
+   ],
+   "followUps": [
+    "001Pp00001Q9KMmIAN/meeting"
+   ]
+  }
+ ]
+}
+
+### R4 미팅 · premium
+{
+ "stops": [
+  "ces27-exhibit-M-1-62100"
+ ],
+ "known": [
+  0
+ ],
+ "unknown": [
+  0
+ ],
+ "requested": [
+  {
+   "t": "필수 방문",
+   "state": "confirmed",
+   "lower": 0,
+   "pending": [],
+   "followUps": [
+    "001Pp00001Q9KMmIAN/meeting"
+   ]
+  },
+  {
+   "t": "필수와 선택 방문 전체",
+   "state": "check-access",
+   "lower": 0,
+   "pending": [
+    "CES27-b70c0062f1dbbec2"
+   ],
+   "followUps": [
+    "001Pp00001Q9KMmIAN/meeting"
+   ]
+  }
+ ]
+}
+
+### R4 별도 교육
+{
+ "must/target/미구매": {
+  "status": "ok",
+  "optBudget": "확인된 입장비 $495만으로 입장 예산($300)을 $195 넘습니다.",
+  "known": 495,
+  "req": [
+   "over-target:495"
+  ]
+ },
+ "must/target/구매함": {
+  "status": "ok",
+  "optBudget": "입장 예산($300) 안입니다. 남는 금액은 $300입니다.",
+  "known": 0,
+  "req": [
+   "confirmed:0"
+  ]
+ },
+ "must/limit/미구매": {
+  "status": "empty",
+  "issue": "필수 활동에 필요한 추가 입장비는 최소 $495로, 절대 예산을 $195 초과합니다.",
+  "req": [
+   "over-limit:495"
+  ]
+ },
+ "must/limit/구매함": {
+  "status": "ok",
+  "optBudget": "입장 예산($300) 안입니다. 남는 금액은 $300입니다.",
+  "known": 0,
+  "req": [
+   "confirmed:0"
+  ]
+ },
+ "nice/target/미구매": {
+  "status": "ok",
+  "optBudget": "확인된 입장비 $495만으로 입장 예산($300)을 $195 넘습니다.",
+  "known": 495,
+  "req": [
+   "over-target:495"
+  ]
+ },
+ "nice/target/구매함": {
+  "status": "ok",
+  "optBudget": "입장 예산($300) 안입니다. 남는 금액은 $300입니다.",
+  "known": 0,
+  "req": [
+   "confirmed:0"
+  ]
+ },
+ "nice/limit/미구매": {
+  "status": "empty",
+  "issue": "선택한 활동을 하나라도 넣으려면 입장비가 최소 $495 필요해, 절대 예산을 $195 초과합니다.",
+  "req": [
+   "over-limit:495"
+  ]
+ },
+ "nice/limit/구매함": {
+  "status": "ok",
+  "optBudget": "입장 예산($300) 안입니다. 남는 금액은 $300입니다.",
+  "known": 0,
+  "req": [
+   "confirmed:0"
+  ]
+ }
+}
+
+### R4 외부 행사 · 확보 전
+{
+ "status": "empty",
+ "conflicts": [
+  "‘Global Hardware Festival in Las Vegas 2027’(필수): 주최자 별도 조건 · 제품 데모와 피치. 외부 주최, 별도 RSVP/티켓. CES 배지만으로 입장 확인 안 됨. 일반권 $100, 주최자 승인 필요. $50 얼리버드 기간 경과. · 입장 조건 확인 후 방문할 수 있습니다. / 회차 원문에서 참가 자격과 신청 절차를 확인하십시오."
+ ],
+ "req": [
+  {
+   "state": "check-access",
+   "lower": 100,
+   "external": 100,
+   "pending": [
+    "주최자 별도 조건 · 제품 데모와 피치. 외부 주최, 별도 RSVP/티켓. CES 배지만으로 입장 확인 안 됨. 일반권 $100, 주최자 승인 필요. $50 얼리버드 기간 경과. · 입장 조건 확인 후 방문할 수 있습니다."
+   ]
+  }
+ ]
+}
+
+### R4 외부 행사 · 자격 확보
+{
+ "status": "empty",
+ "conflicts": [
+  "‘Global Hardware Festival in Las Vegas 2027’(필수): 주최자 승인은 확보했다고 입력했습니다. 남은 조건: 주최자 티켓 $100 구매(구매 전). 주최자가 따로 운영하는 외부 행사라 CES 방문 일정에는 넣지 않고 구매 판단에만 반영합니다. 장소·시간은 주최자 공개 자료 기준입니다(StarBase 13:00–22:00). / 확보했다고 입력한 자격 외에 남은 조건은 위 사유에 적었습니다. 해당 조건은 주최 측 안내에서 확인할 수 있습니다."
+ ],
+ "req": [
+  {
+   "state": "confirmed",
+   "lower": 100,
+   "external": 100,
+   "pending": []
+  }
+ ]
+}
+
+### R4 외부 행사 · 자격+티켓 구매
+{
+ "status": "empty",
+ "conflicts": [
+  "‘Global Hardware Festival in Las Vegas 2027’(필수): 주최자 승인과 주최자 티켓($100) 구매를 입력했습니다. 주최자가 따로 운영하는 외부 행사라 CES 방문 일정에는 넣지 않습니다. 장소·시간은 주최자 공개 자료 기준입니다(StarBase 13:00–22:00). / 확보했다고 입력한 자격 외에 남은 조건은 위 사유에 적었습니다. 해당 조건은 주최 측 안내에서 확인할 수 있습니다."
+ ],
+ "req": [
+  {
+   "state": "confirmed",
+   "lower": 0,
+   "external": 0,
+   "pending": []
+  }
+ ]
+}
+
+### R5 모빌리티 사업모델 관심 · none
+{
+ "recTracks": [],
+ "plans": [
+  {
+   "id": "standard",
+   "tracks": [],
+   "price": {
+    "state": "no-route",
+    "knownLower": null,
+    "confirmedUpper": null,
+    "unknown": [],
+    "conditional": false
+   }
+  },
+  {
+   "id": "premium",
+   "tracks": [
+    "CES27-4f5a06e0bfb089cb",
+    "session-vehicle-data-value",
+    "CES27-220d0c2ce4b4c964",
+    "CES27-b403b96b75eca8f5",
+    "CES27-94448c49f40f630d"
+   ],
+   "trackIds": [
+    "vehicle-tech"
+   ],
+   "price": {
+    "state": "confirmed",
+    "knownLower": 1750,
+    "confirmedUpper": 1750,
+    "unknown": [],
+    "conditional": false
+   }
+  }
+ ],
+ "stats": {
+  "scheduleRuns": 255,
+  "scheduleReuses": 0
+ }
+}
+
+### R5 모빌리티 사업모델 관심 · standard
+{
+ "recTracks": [],
+ "plans": [
+  {
+   "id": "standard",
+   "tracks": [],
+   "price": {
+    "state": "no-route",
+    "knownLower": null,
+    "confirmedUpper": null,
+    "unknown": [],
+    "conditional": false
+   }
+  },
+  {
+   "id": "premium",
+   "tracks": [
+    "CES27-4f5a06e0bfb089cb",
+    "session-vehicle-data-value",
+    "CES27-220d0c2ce4b4c964",
+    "CES27-b403b96b75eca8f5",
+    "CES27-94448c49f40f630d"
+   ],
+   "trackIds": [
+    "vehicle-tech"
+   ],
+   "price": {
+    "state": "unconfirmed",
+    "knownLower": 0,
+    "confirmedUpper": null,
+    "unknown": [
+     "Premium 업그레이드 정산 금액"
+    ],
+    "conditional": false
+   }
+  }
+ ],
+ "stats": {
+  "scheduleRuns": 255,
+  "scheduleReuses": 0
+ }
+}

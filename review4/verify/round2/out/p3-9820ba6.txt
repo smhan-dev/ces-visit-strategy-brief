@@ -1,0 +1,112 @@
+
+### P4c 필수 6개(1개만 North)
+{
+ "status": "conflict",
+ "conflicts": [
+  "필수 목표 6개는 하루 방문 상한 5곳을 넘어 한 날에 모두 넣을 수 없습니다. / 필수 목표를 5개 이하로 줄이거나, 다른 방문일의 조건을 따로 작성할 수 있습니다."
+ ],
+ "stops": [
+  "CES27-4f5a06e0bfb089cb",
+  "CES27-220d0c2ce4b4c964",
+  "CES27-b403b96b75eca8f5",
+  "session-simulating-road",
+  "CES27-94448c49f40f630d"
+ ],
+ "skipped": [
+  "필수 발표 포기: Agentic AI: Building the Next Digital Economy => 하루 5곳 상한 때문에 뺐습니다."
+ ],
+ "options": [
+  [
+   "Agentic AI: Building the Next Digital Economy 제외",
+   [
+    "CES27-4f5a06e0bfb089cb",
+    "CES27-220d0c2ce4b4c964",
+    "CES27-b403b96b75eca8f5",
+    "session-simulating-road",
+    "CES27-94448c49f40f630d"
+   ],
+   [
+    "CES27-f250de347e7f39b9"
+   ]
+  ],
+  [
+   "5G Lite: Expanding Automotive Connectivity Horizons 제외",
+   [
+    "CES27-f250de347e7f39b9",
+    "CES27-220d0c2ce4b4c964",
+    "CES27-b403b96b75eca8f5",
+    "session-simulating-road",
+    "CES27-94448c49f40f630d"
+   ],
+   [
+    "CES27-4f5a06e0bfb089cb"
+   ]
+  ]
+ ]
+}
+
+### P5b 겹치는 선택 12개 + 빈 시간대 1개
+{
+ "clashCount": 15,
+ "late": "CES27-fee0e5caee7e18c7",
+ "lateSortsAfterAll": true,
+ "stops": [
+  "CES27-0607d7fc7aabb997"
+ ],
+ "lateSkipped": {
+  "activityId": "CES27-fee0e5caee7e18c7",
+  "label": "선택 발표 제외: Agentic AI at the Edge: The Next Computing Frontier",
+  "isMust": false,
+  "isNice": true,
+  "reason": "지정한 활동이 많아 일정 조합에서 함께 검토한 12개에 들지 못했습니다. 다른 지정 활동을 빼면 이 활동도 검토합니다."
+ },
+ "stopsWithout12th": [
+  "CES27-611b9ac283c9abac",
+  "CES27-fee0e5caee7e18c7"
+ ]
+}
+
+### P3b 공동관 배치 불가
+{
+ "v": [
+  "ExxFire",
+  "LeydenJar"
+ ],
+ "status": "empty",
+ "headline": "필수 목표를 넣을 수 있는 루트가 없습니다.",
+ "conflicts": [
+  "‘네덜란드 공동관 62100’(필수): 가용 시간과 부스 방문 제안 범위(10:30–16:30, 공식 운영시간 아님)가 겹치는 시간이 25분보다 짧습니다."
+ ],
+ "exclusions": [
+  [
+   "ces27-exhibit-M-1-62100",
+   "must",
+   [
+    "가용 시간과 부스 방문 제안 범위(10:30–16:30, 공식 운영시간 아님)가 겹치는 시간이 25분보다 짧습니다."
+   ]
+  ]
+ ]
+}
+
+### P3c 공동관과 Venetian 발표 충돌
+{
+ "status": "conflict",
+ "opts": [
+  [
+   [
+    "CES27-0fb7254414b69233"
+   ],
+   [
+    "필수 부스 포기: 네덜란드 공동관 62100 => 필수 일정 사이에 25분 방문 시간과 이동 여유를 함께 낼 수 없습니다."
+   ]
+  ],
+  [
+   [
+    "ces27-exhibit-M-1-62100"
+   ],
+   [
+    "필수 발표 포기: The Science of Connection: Technology, Community, and Healthy Aging => ‘네덜란드 공동관 62100’ 10:30–10:55 일정과 함께 배치하기 어렵습니다. 일정 사이 5분 · 계획용 여유 30분 · 계획용 여유 부족. 부스 방문 시각을 옮겨도 함께 넣을 수 없습니다."
+   ]
+  ]
+ ]
+}
