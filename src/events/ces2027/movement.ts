@@ -2,7 +2,7 @@ import type {Activity, DateId} from '../../engine/types.js';
 import type {ResolveMovement} from '../../engine/movement.js';
 import {surveyBooths, surveyEdges} from './movementFacts.js';
 import {exhibitHours,shuttle as shuttleSchedule} from './visitFacts.js';
-import {shuttleLeg} from './visits.js';
+import {shuttleCampus, shuttleLeg} from './visits.js';
 
 export const routeBooths: Activity[] = surveyBooths.map((b) => ({
   id:b.id,type:'booth',facts:{
@@ -26,7 +26,9 @@ export const cesMovement: ResolveMovement = (from,to,date,depart,start) => {
     return {text:[s.text,s.note].filter(Boolean).join('. '),
       sources:s.sources.map((url,i) => ({label:i ? '상세 도면' : '구간 근거',url}))};
   });
-  if (!edge && shuttle) steps.push(shuttleDetails);
+  // 조사 구간이 없어도 두 캠퍼스 사이 이동이면 셔틀 운행 여부를 알린다(막차 이후에는 대체 이동편 확인이 필요하다).
+  const crossCampus = !!shuttleCampus(from) && !!shuttleCampus(to) && shuttleCampus(from) !== shuttleCampus(to);
+  if (!edge && (shuttle || crossCampus)) steps.push(shuttleDetails);
   return {minutes:edge?.minutes ?? null,steps,
     durationSource:edge?.durationSource ? {label:'전체 이동시간 근거',url:edge.durationSource} : undefined};
 };

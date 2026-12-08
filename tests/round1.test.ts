@@ -220,7 +220,8 @@ describe('이동 판정 재사용', () => {
     const after = memo(lv, ve, '2027-01-07', 1120, 1150);
     const reverse = memo(ve, lv, '2027-01-07', 1080, 1110);
     assert.ok(during.steps.some((s) => /Tech Express/.test(s.text)));
-    assert.equal(after.steps.length, 0);
+    assert.ok(after.steps.every((s) => !/Tech Express/.test(s.text)));
+    assert.ok(after.steps.some((s) => /정규 운행시간 밖/.test(s.text)));
     assert.deepEqual(reverse, cesMovement(ve, lv, '2027-01-07', 1080, 1110));
     assert.equal(memo(lv, ve, '2027-01-07', 1080, 1110), during);
   });

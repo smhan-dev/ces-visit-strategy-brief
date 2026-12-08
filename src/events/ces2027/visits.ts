@@ -95,13 +95,16 @@ export function inactiveVisits(brief: Brief, eligible: ReadonlySet<string>, excl
   });
 }
 
+/** 9번 셔틀이 잇는 두 캠퍼스(LVCC·Venetian). 다른 장소는 null */
+export function shuttleCampus(a: Activity): 'lvcc' | 'venetian' | null {
+  const zone = a.facts.venue.zone ?? '';
+  if (/^(lvcc-|LVCC\b)/i.test(zone)) return 'lvcc';
+  if (zone === 'Venetian' || /^Venetian Expo\b/.test(zone)) return 'venetian';
+  return null;
+}
+
 export function shuttleLeg(from: Activity, to: Activity, date: string, depart: number, arrive: number) {
-  const campus = (a: Activity) => {
-    const zone = a.facts.venue.zone ?? '';
-    if (/^(lvcc-|LVCC\b)/i.test(zone)) return 'lvcc';
-    if (zone === 'Venetian' || /^Venetian Expo\b/.test(zone)) return 'venetian';
-    return null;
-  };
+  const campus = shuttleCampus;
   const a = campus(from), b = campus(to);
   if (!a || !b || a === b) return null;
   const window = shuttle.windows.find((w) => w.dates.includes(date));

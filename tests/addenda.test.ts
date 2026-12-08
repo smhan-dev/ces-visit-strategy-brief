@@ -7,7 +7,7 @@ import type { ResolveMovement } from '../src/engine/movement.js';
 import { scheduleSet } from '../src/engine/schedule.js';
 import { parseUsd } from '../src/engine/validate.js';
 import { shortVerdict } from '../src/engine/verdict.js';
-import { routeBooths } from '../src/events/ces2027/movement.js';
+import { cesMovement, routeBooths } from '../src/events/ces2027/movement.js';
 import { planCesVisit } from '../src/events/ces2027/plan.js';
 import { CES_DATASET as ds } from '../src/events/ces2027/program.js';
 import { shuttleLeg, visitChoices } from '../src/events/ces2027/visits.js';
@@ -87,6 +87,12 @@ describe('F-07 같은 건물 구역과 셔틀 운행 경계', () => {
     assert.equal(shuttleLeg(west, venetian, '2027-01-09', 985, 1020), null); // 16:25→17:00, 막차 16:30
     assert.ok(shuttleLeg(west, venetian, '2027-01-09', 975, 1020));
     assert.match(shuttleLeg(west, venetian, '2027-01-07', 700, 780)!.text, /출발 건물\(lvcc-west\)에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다/);
+    // R4-16: 막차(1/7 18:30) 이후 캠퍼스 사이 이동에는 운행 시간 밖이라는 안내가 붙습니다.
+    const tmpl = act(HEALTH);
+    const at = (id: string, zone: string, start: string, end: string): Activity => ({ ...tmpl, id, facts: { ...tmpl.facts, program: undefined,
+      venue: { zone, building: zone, disclosed: true }, timing: { kind: 'fixed', date: '2027-01-07', start, end } } });
+    const late = cesMovement(at('lv2', 'lvcc-west', '17:40', '18:40'), at('ve2', 'Venetian', '19:10', '19:40'), '2027-01-07', 1120, 1150);
+    assert.ok(late.steps.some((s) => /정규 운행시간 밖/.test(s.text)));
     const back = shuttleLeg(venetian, west, '2027-01-07', 700, 780)!.text;
     assert.match(back, /Sands Avenue 도로변 → Central Plaza/);
     assert.match(back, /Central Plaza에서 도착 건물\(lvcc-west\)까지/);
