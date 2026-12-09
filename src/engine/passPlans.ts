@@ -110,7 +110,8 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
   for (const [index, spec] of meaningful.entries()) {
     const recOpts = { ...opts, shared, purchasePlan: spec, quoteAdmission: spec.quote };
     const rec = recommend(brief, recOpts);
-    let option = rec.options[0] ? { ...rec.options[0], title: spec.label } : null;
+    const titled = (o: RouteOption): RouteOption => ({ ...o, title: spec.labelFor?.(o) ?? spec.label });
+    let option = rec.options[0] ? titled(rec.options[0]) : null;
     let budgetAlternative: PassPlanAlternative | null = null;
     // 절대 예산: 같은 구매안으로 같은 수의 필수를 충족하는 예산 내 안이 있으면 그 안을 대표로 두고, 초과안은 대안으로 보존한다.
     // 확인된 금액만으로 초과할 때만 바꾼다. 미확인 추가금(unconfirmed)인 안은 그 구매로 얻는 방문을 보여야 하므로 그대로 둔다.
@@ -120,19 +121,14 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
       const within = recommend(brief, { ...recOpts, enforceBudgetLimit: true }).options[0];
       if (within && within.id !== option.id) {
         const alt = (o: RouteOption, kind: PassPlanAlternative['kind']): PassPlanAlternative => ({
-          kind, option: { ...o, title: spec.label }, activityIds: o.stops.map((s) => s.activityId),
+          kind, option: o, activityIds: o.stops.map((s) => s.activityId),
           mustMet: o.mustMet, mustMissed: o.mustMissed, price: priceOf(o, brief.budgetUsd, policy),
         });
         if (within.mustMet.length >= option.mustMet.length) {
           budgetAlternative = alt(option, 'over-limit');
-          option = { ...within, title: spec.label };
-        } else budgetAlternative = alt(within, 'within-limit');
+          option = titled(within);
+        } else budgetAlternative = alt(titled(within), 'within-limit');
       }
-    }
-    const planLabel = spec.labelFor ? spec.labelFor(option) : spec.label;
-    if (option && option.title !== planLabel) option = { ...option, title: planLabel };
-    if (budgetAlternative && budgetAlternative.option.title !== planLabel) {
-      budgetAlternative = { ...budgetAlternative, option: { ...budgetAlternative.option, title: planLabel } };
     }
     const activityIds = option?.stops.map((s) => s.activityId) ?? [];
     const purchases = option?.pass.options ?? [];
@@ -152,7 +148,7 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
     }).sort((x, y) => Number(y.isMust) - Number(x.isMust));
     plans.push({
       id: spec.id,
-      label: planLabel,
+      label: option?.title ?? spec.label,
       status: rec.status,
       option,
       activityIds,

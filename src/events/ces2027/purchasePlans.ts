@@ -48,8 +48,9 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
     return held ? `보유 Standard + ${text} 추가` : `Standard + ${text} 구매`;
   };
   const neededList = [...needed];
+  const standardLabel = held ? '보유 Standard만 사용' : 'Standard 구매';
   const plans: PurchasePlanSpec[] = [
-    { id: 'standard', label: held ? '보유 Standard만 사용' : 'Standard 구매',
+    { id: 'standard', label: standardLabel,
       admits: (a) => !trackOf(a) || owned.has(trackOf(a)!), coversTrack: (id) => owned.has(id),
       quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p), STANDARD) },
   ];
@@ -57,8 +58,7 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
     id: 'tracks', label: tracksLabel(neededList),
     labelFor: (option) => {
       const used = option?.pass.trackIds.filter((t) => !owned.has(t)) ?? [];
-      const capped = option?.skipped.some((s) => s.reason.includes('상위 패스 전환'));
-      return used.length > 0 && !capped ? tracksLabel(used) : tracksLabel(neededList);
+      return used.length ? tracksLabel(used) : standardLabel;
     },
     admits: (a) => !trackOf(a) || owned.has(trackOf(a)!) || needed.has(trackOf(a)!),
     coversTrack: (id) => owned.has(id) || needed.has(id),

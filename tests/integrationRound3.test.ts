@@ -83,6 +83,35 @@ describe('I-02 다중 유료 회차 교체안 및 트랙 구매안 제목 일관
     assert.doesNotMatch(tracks.label, /3개부터 Premium 전환/);
   });
 
+  for (const budgetUsd of [348, 349, 350]) {
+    it(`절대 상한 ${budgetUsd}달러에서 구매명·일정·견적이 같은 방문안을 설명합니다`, () => {
+      const p = run({ heldPass: 'none', budgetPolicy: 'limit', budgetUsd, availEnd: '09:40',
+        targets: [target(FREE_09), target(FOOD_09), target(AUTO_09)] });
+      const tracks = p.passPlans.plans.find((x) => x.id === 'tracks')!;
+      const split = budgetUsd === 349;
+      const food = 'The Spoon: Food Tech Summit';
+      const paidTitle = `Standard + ${food} 트랙 구매`;
+      assert.equal(tracks.label, tracks.option!.title);
+      assert.equal(tracks.option!.title, split ? 'Standard 구매' : paidTitle);
+      assert.deepEqual(tracks.activityIds, [split ? FREE_09 : FOOD_09]);
+      assert.equal(tracks.purchaseLabel, split ? 'Standard' : `Standard + ${food}`);
+      assert.equal(tracks.price.knownLower, 349);
+      assert.equal(tracks.price.confirmedUpper, split ? 349 : null);
+      assert.equal(tracks.price.state, split ? 'confirmed' : budgetUsd < 349 ? 'over-limit' : 'unconfirmed');
+      const alt = tracks.budgetAlternative;
+      if (split) {
+        assert.ok(alt);
+        assert.equal(alt.kind, 'over-limit');
+        assert.equal(alt.option.title, paidTitle);
+        assert.deepEqual(alt.activityIds, [FOOD_09]);
+        assert.deepEqual(alt.option.pass.trackIds, [food]);
+        assert.equal(alt.price.knownLower, 349);
+        assert.equal(alt.price.confirmedUpper, null);
+        assert.equal(alt.price.state, 'over-limit');
+      } else assert.equal(alt, null);
+    });
+  }
+
   it('15:00 Health와 양립 가능한 1/7 동시간 무료·유료 52쌍 전수에서 트랙 추가안이 유료 발표 교체 일정을 제시합니다', () => {
     const eligible07 = ds.activities.filter(
       (a) => a.facts.venue.disclosed && a.facts.timing.kind === 'fixed' && a.facts.timing.date === '2027-01-07',
