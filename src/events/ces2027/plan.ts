@@ -72,7 +72,8 @@ export function planCesVisit(brief: Brief) {
     requestedPasses: requestedPasses(plan.selection.brief, CES_DATASET, visits, {
       schedule: sharedScheduler(shared, plan.selection.brief, PLAN_CONFIG, dataset.movement).schedule,
       customerMustBooths: new Set(brief.targets.filter((t) => t.kind === 'booth' && t.priority === 'must').map((t) => t.refId)),
-      // 견적이 고객에게 제시한 방문안(시간표·지도)과 같은 활동을 쓰게 한다.
-      preferredActivityIds: plan.rec.options[0]?.stops.map((s) => s.activityId) ?? [],
+      // 견적이 고객에게 제시한 방문안(시간표·지도)과 같은 활동을 쓰게 한다(예산 상한으로 추천이 비면 기본 구매안 기준).
+      preferredActivityIds: plan.rec.options[0]?.stops.map((s) => s.activityId)
+        ?? passPlans.plans.find((p) => p.activityIds.length > 0)?.activityIds ?? [],
     }) };
 }

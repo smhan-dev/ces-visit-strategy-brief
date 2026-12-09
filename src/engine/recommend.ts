@@ -42,6 +42,8 @@ export type QuoteAdmission = (activities: readonly Activity[], brief: Brief, ds:
 export interface PurchasePlanSpec {
   id: string;
   label: string;
+  /** 선택된 방문안이 실제로 쓰는 구성에 맞춰 구매안 표시 이름을 다듬을 때 쓴다. */
+  labelFor?: (option: RouteOption | null) => string;
   admits: (a: Activity) => boolean;
   coversTrack: (trackId: string) => boolean;
   /** 이 구매안을 검토하는 고객이 직접 지정한 활동 중 추가 구매로 방문할 수 있는 것. */
@@ -111,6 +113,7 @@ interface Candidate {
   mustIds: string[];
   score: number;
   trackIds: string[];
+  extraTracks: number;
   pass: PassAnalysis;
   price: ReturnType<typeof comparePurchases>;
   moves: number;
@@ -136,7 +139,8 @@ const openCount = (c: Candidate) => Math.min(Infinity, ...c.pass.options
 function compareCost(x: Candidate, y: Candidate): number {
   return cmpNum(x.price.lower, y.price.lower) || Number(x.price.openLower) - Number(y.price.openLower) ||
     cmpNum(openCount(x), openCount(y)) ||
-    cmpNum(x.price.upper, y.price.upper) || Number(y.price.cheapestKnown) - Number(x.price.cheapestKnown);
+    cmpNum(x.price.upper, y.price.upper) || Number(y.price.cheapestKnown) - Number(x.price.cheapestKnown) ||
+    cmpNum(x.extraTracks, y.extraTracks);
 }
 type Cmp = (x: Candidate, y: Candidate) => number;
 const byKey: Cmp = (x, y) => x.key.localeCompare(y.key);
@@ -252,6 +256,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
       mustIds: acts.filter((a) => isMust(a.id)).map((a) => a.id),
       score: acts.reduce((s, a) => s + (byId.get(a.id)?.rel.score ?? 0), 0),
       trackIds,
+      extraTracks: trackIds.filter((t) => !ownsTrack(t)).length,
       pass, price,
       moves: sched.moves,
     });
@@ -268,10 +273,12 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
   };
   let purpose = best(cands, cmpPurpose);
   const prefersActivity = plan?.prefersActivity;
-  if (purpose && prefersActivity && !purpose.acts.some(prefersActivity)) {
+  if (purpose && prefersActivity) {
     const required = purpose.mustIds;
-    const alternatives = cands.filter((c) => required.every((id) => c.mustIds.includes(id)) && c.acts.some(prefersActivity));
-    purpose = best(alternatives, cmpPurpose) ?? purpose;
+    const prefCount = (c: Candidate) => c.acts.filter(prefersActivity).length;
+    const cmpPreferred: Cmp = (x, y) => prefCount(y) - prefCount(x) || cmpPurpose(x, y);
+    const alternatives = cands.filter((c) => required.every((id) => c.mustIds.includes(id)));
+    purpose = best(alternatives, cmpPreferred) ?? purpose;
   }
   add(purpose, 'purpose');
   const lowestConfirmed = cands.reduce((lowest, c) => Math.min(lowest, c.price.upper), Infinity);

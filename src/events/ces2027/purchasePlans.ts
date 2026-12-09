@@ -42,15 +42,24 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
     .filter((t): t is string => !!t && !owned.has(t)));
   // 새 상품으로 방문할 수 있는 회차 중 고객이 직접 담은 회차를 교체안에서 우선한다.
   const prefersActivity = (a: Activity) => targetIds.has(a.id) && a.facts.access.kind === 'track' && needed.has(a.facts.access.trackId);
-  const neededText = needed.size <= 2 ? [...needed].map(name).join(' + ') + ' 트랙'
-    : `유료 트랙(${passFacts.premiumFromTracks - 1}개까지, ${passFacts.premiumFromTracks}개부터 Premium 전환)`;
+  const tracksLabel = (ids: readonly string[]) => {
+    const text = ids.length <= 2 ? ids.map(name).join(' + ') + ' 트랙'
+      : `유료 트랙(${passFacts.premiumFromTracks - 1}개까지, ${passFacts.premiumFromTracks}개부터 Premium 전환)`;
+    return held ? `보유 Standard + ${text} 추가` : `Standard + ${text} 구매`;
+  };
+  const neededList = [...needed];
   const plans: PurchasePlanSpec[] = [
     { id: 'standard', label: held ? '보유 Standard만 사용' : 'Standard 구매',
       admits: (a) => !trackOf(a) || owned.has(trackOf(a)!), coversTrack: (id) => owned.has(id),
       quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p), STANDARD) },
   ];
   if (needed.size) plans.push({
-    id: 'tracks', label: held ? `보유 Standard + ${neededText} 추가` : `Standard + ${neededText} 구매`,
+    id: 'tracks', label: tracksLabel(neededList),
+    labelFor: (option) => {
+      const used = option?.pass.trackIds.filter((t) => !owned.has(t)) ?? [];
+      const capped = option?.skipped.some((s) => s.reason.includes('상위 패스 전환'));
+      return used.length > 0 && !capped ? tracksLabel(used) : tracksLabel(neededList);
+    },
     admits: (a) => !trackOf(a) || owned.has(trackOf(a)!) || needed.has(trackOf(a)!),
     coversTrack: (id) => owned.has(id) || needed.has(id),
     prefersActivity,

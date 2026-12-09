@@ -107,8 +107,18 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
     if (kept.length > PLAN_CONFIG.maxStops || (kept.length && !schedule(kept))) return {blocked: out, mustConflict: true};
     // 필수만으로 하루 상한을 채워도 남은 선택 활동을 판정한다(여기서 바로 돌아가면 선택 활동이 견적에 그대로 남았다).
     const preferred = new Set(opts.preferredActivityIds ?? []);
+    const ownedTracks = new Set(brief.heldPass === 'standard' ? brief.ownedTracks ?? [] : []);
+    const ownedTickets = new Set(brief.ownedTickets ?? []);
+    const extraRank = (a: Activity) => {
+      const acc = a.facts.access;
+      if (acc.kind === 'separate-ticket') return ownedTickets.has(a.id) ? 0 : 2;
+      if (acc.kind === 'track') return brief.heldPass === 'premium' || ownedTracks.has(acc.trackId) ? 0 : 1;
+      return 0;
+    };
+    const orderOf = new Map(usable.map((item, idx) => [item.activity!.id, idx]));
     const nices = usable.filter((i) => i.priority === 'nice' && !kept.some((k) => k.id === i.activity!.id))
       .sort((x, y) => Number(preferred.has(y.activity!.id)) - Number(preferred.has(x.activity!.id)) ||
+        extraRank(x.activity!) - extraRank(y.activity!) ||
         startOf(x.activity!).localeCompare(startOf(y.activity!)) || x.activity!.id.localeCompare(y.activity!.id));
     for (const item of nices) {
       const a = effectiveActivity(item);
@@ -127,7 +137,9 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
       let reason = '다른 방문 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.';
       if (blocker) {
         const must = usable.some((i) => i.activity!.id === blocker.id && i.priority === 'must');
-        reason = `${must ? '필수 방문' : '먼저 담은 선택 방문'} ‘${blocker.facts.title}’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.`;
+        const earlier = (orderOf.get(blocker.id) ?? 0) <= (orderOf.get(a.id) ?? 0);
+        const nicePrefix = earlier ? '먼저 담은 선택 방문' : preferred.has(blocker.id) ? '추천 일정에 포함된 선택 방문' : '선택 방문';
+        reason = `${must ? '필수 방문' : nicePrefix} ‘${blocker.facts.title}’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.`;
       } else if (kept.length >= PLAN_CONFIG.maxStops) {
         reason = `하루 방문 상한 ${PLAN_CONFIG.maxStops}곳을 넘어 구매 판단에서 뺐습니다.`;
       }

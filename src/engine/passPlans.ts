@@ -129,6 +129,11 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
         } else budgetAlternative = alt(within, 'within-limit');
       }
     }
+    const planLabel = spec.labelFor ? spec.labelFor(option) : spec.label;
+    if (option && option.title !== planLabel) option = { ...option, title: planLabel };
+    if (budgetAlternative && budgetAlternative.option.title !== planLabel) {
+      budgetAlternative = { ...budgetAlternative, option: { ...budgetAlternative.option, title: planLabel } };
+    }
     const activityIds = option?.stops.map((s) => s.activityId) ?? [];
     const purchases = option?.pass.options ?? [];
     const sameKey = [...activityIds].sort().join('|');
@@ -147,7 +152,7 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
     }).sort((x, y) => Number(y.isMust) - Number(x.isMust));
     plans.push({
       id: spec.id,
-      label: spec.label,
+      label: planLabel,
       status: rec.status,
       option,
       activityIds,
