@@ -37,8 +37,11 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
   // Premium 안만 자동 추천 회차를 담으면 같은 회차에 더 싼 구매 방법(Standard + 트랙)이 비교에서 빠진다.
   // 기본(보유 패스) 추천은 이전과 같이 지정하지 않은 트랙 회차를 자동으로 넣지 않는다.
   const targetIds = new Set(brief.targets.filter((t) => t.kind !== 'meeting').map((t) => t.refId));
-  const needed = new Set([...ds.activities.filter((a) => targetIds.has(a.id)), ...(candidates ?? [])].map(trackOf)
+  const relevant = candidates ?? ds.activities.filter((a) => targetIds.has(a.id));
+  const needed = new Set(relevant.map(trackOf)
     .filter((t): t is string => !!t && !owned.has(t)));
+  // 새 상품으로 방문할 수 있는 회차 중 고객이 직접 담은 회차를 교체안에서 우선한다.
+  const prefersActivity = (a: Activity) => targetIds.has(a.id) && a.facts.access.kind === 'track' && needed.has(a.facts.access.trackId);
   const neededText = needed.size <= 2 ? [...needed].map(name).join(' + ') + ' 트랙'
     : `유료 트랙(${passFacts.premiumFromTracks - 1}개까지, ${passFacts.premiumFromTracks}개부터 Premium 전환)`;
   const plans: PurchasePlanSpec[] = [
@@ -50,11 +53,13 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
     id: 'tracks', label: held ? `보유 Standard + ${neededText} 추가` : `Standard + ${neededText} 구매`,
     admits: (a) => !trackOf(a) || owned.has(trackOf(a)!) || needed.has(trackOf(a)!),
     coversTrack: (id) => owned.has(id) || needed.has(id),
+    prefersActivity,
     // 서로 다른 트랙이 3개 이상이면 CES 규칙상 Premium으로 전환되므로 이 구매안에서는 살 수 없는 조합이 된다.
     quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p), [...STANDARD, ...TRACKS]),
   });
   plans.push({
     id: 'premium', label: held ? 'Premium 업그레이드' : 'Premium 구매', admits: () => true, coversTrack: () => true,
+    prefersActivity,
     quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p, { forcePremium: true }), PREMIUM),
   });
   return plans;

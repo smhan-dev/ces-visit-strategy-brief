@@ -86,7 +86,8 @@ describe('F-07 같은 건물 구역과 셔틀 운행 경계', () => {
     assert.ok(shuttleLeg(west, venetian, '2027-01-09', 440, 465)); // 07:20→07:45
     assert.equal(shuttleLeg(west, venetian, '2027-01-09', 985, 1020), null); // 16:25→17:00, 막차 16:30
     assert.ok(shuttleLeg(west, venetian, '2027-01-09', 975, 1020));
-    assert.match(shuttleLeg(west, venetian, '2027-01-07', 700, 780)!.text, /출발 건물\(lvcc-west\)에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다/);
+    // 고객에게 노출되는 문구에는 내부 구역 ID(lvcc-west) 대신 공식 건물명을 쓴다(AGENTS.md).
+    assert.match(shuttleLeg(west, venetian, '2027-01-07', 700, 780)!.text, /출발 건물\(LVCC West Hall\)에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다/);
     // R4-16: 막차(1/7 18:30) 이후 캠퍼스 사이 이동에는 운행 시간 밖이라는 안내가 붙습니다.
     const tmpl = act(HEALTH);
     const at = (id: string, zone: string, start: string, end: string): Activity => ({ ...tmpl, id, facts: { ...tmpl.facts, program: undefined,
@@ -95,7 +96,7 @@ describe('F-07 같은 건물 구역과 셔틀 운행 경계', () => {
     assert.ok(late.steps.some((s) => /정규 운행시간 밖/.test(s.text)));
     const back = shuttleLeg(venetian, west, '2027-01-07', 700, 780)!.text;
     assert.match(back, /Sands Avenue 도로변 → Central Plaza/);
-    assert.match(back, /Central Plaza에서 도착 건물\(lvcc-west\)까지/);
+    assert.match(back, /Central Plaza에서 도착 건물\(LVCC West Hall\)까지/);
   });
 });
 

@@ -19,7 +19,7 @@ const INSTA = routeBooths.find((b) => b.facts.venue.booth === '20154')!.id;
 const HEALTH = 'CES27-8e2bc83576d41861'; // 1/7 15:00–15:40 Venetian, Health 트랙
 const MANTI = visitChoices('0014V00001gaXFvQAM').find((v) => v.activityId)!.id; // 네덜란드 공동관 62100
 const TUNOPTIX_MEETING = visitChoices('001Pp00001Q9KMmIAN').find((v) => v.id.endsWith('/meeting'))!.id;
-const INVITE_0107 = ds.activities.find((a) => a.facts.access.kind === 'invite-only' && a.facts.timing.kind === 'fixed' && a.facts.timing.date === '2027-01-07')!.id;
+const INVITE_0107 = 'CES27-0b587282af76aea6'; // 고객 가용 시간 안에 열리는 1/7 10:00~12:00 초청 회차
 const COURSE = ds.activities.find((a) => a.facts.access.kind === 'separate-ticket')!.id; // 1/9 $495 교육
 const FESTIVAL = 'CES27-2365a195cf12e640'; // Global Hardware Festival, 주최자 티켓 $100
 const act = (id: string) => ds.activities.find((a) => a.id === id)!;

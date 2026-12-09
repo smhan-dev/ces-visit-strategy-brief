@@ -2,13 +2,13 @@ import type {Activity, DateId} from '../../engine/types.js';
 import type {ResolveMovement} from '../../engine/movement.js';
 import {surveyBooths, surveyEdges} from './movementFacts.js';
 import {exhibitHours,shuttle as shuttleSchedule} from './visitFacts.js';
-import {shuttleCampus, shuttleLeg} from './visits.js';
+import {buildingZone, shuttleCampus, shuttleLeg} from './visits.js';
 
 export const routeBooths: Activity[] = surveyBooths.map((b) => ({
   id:b.id,type:'booth',facts:{
     title:b.name+' · 부스 '+b.number, descriptionKo:'공식 도면에 배정된 전시 부스입니다.', companyIds:[],
     timing:{kind:'flexible',dates:exhibitHours.map((w) => w.date as DateId),hours:exhibitHours},
-    venue:{zone:b.zone, building:b.site,booth:b.number,disclosed:true},access:{kind:'standard'},
+    venue:{zone:buildingZone(b.zone), building:b.site,booth:b.number,disclosed:true},access:{kind:'standard'},
     sources:[{label:'전시사 등록',url:b.source},{label:'부스 도면',url:b.map},{label:'전시장 운영시간',url:exhibitHours[0]!.source}],
     verifiedAt:surveyEdges[0]!.checked,
   }, planner:{topics:[],roles:[],outcomes:[],question:{default:'현장에서 확인할 제품과 후속 상담 절차는 무엇입니까?'}},

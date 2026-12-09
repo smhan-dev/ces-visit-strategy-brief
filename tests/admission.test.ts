@@ -60,11 +60,13 @@ describe('고객이 담은 활동의 입장·구매 판단', () => {
     assert.equal(m.requestedPasses.items.find((i)=>i.key===v.id)!.priority,'nice');
   });
   it('초청 확보와 가격 확인을 독립적으로 판정하고, 입장 불가 회차나 외부 티켓에 기본 패스를 강매하지 않습니다', () => {
-    const invite=activities.find((a)=>a.facts.access.kind==='invite-only')!;
+    // 등록 상태를 확인하는 검사는 초청 행사가 실제 열리는 1/5 10:00~12:00을 포함한다.
+    const invite=activities.find((a)=>a.id==='CES27-7eab133f76367d2c')!;
+    const inviteDay={date:'2027-01-05' as const};
     const foreign=activities.find((a)=>a.facts.program?.externalFee===100)!;
     const review=(id:string, extra:Partial<Brief>)=>planCesVisit(request([id],extra)).requestedPasses.groups[0]!;
-    assert.equal(review(invite.id,{confirmedAccess:[invite.id]}).state,'check-access');
-    assert.equal(review(invite.id,{deniedAccess:[invite.id]}).state,'ineligible');
+    assert.equal(review(invite.id,{...inviteDay,confirmedAccess:[invite.id]}).state,'check-access');
+    assert.equal(review(invite.id,{...inviteDay,deniedAccess:[invite.id]}).state,'ineligible');
     // 입력 변경(round2, Codex X6): 이 외부 행사는 1/7에 열립니다. 이전 기대값은 1/9 방문의 견적에 1/7 티켓 $100을 합산했는데,
     // 다른 날 회차를 이 방문일 견적에서 빼는 현재 정책과 맞지 않아 해당 날짜로 맞추고, 다른 날이면 합산하지 않는지 따로 확인합니다.
     const festDay={date:'2027-01-07' as const};

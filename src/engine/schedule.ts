@@ -121,6 +121,15 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
   // Try reserving lunch in each gap once, instead of enumerating every five-minute slot.
   const place = (fixedIndex: number, remaining: Activity[], reservedLunch: boolean) => {
     if (fixedIndex === fixed.length && !remaining.length) { evaluate(); return; }
+    if (best && best.key[0] === 0) {
+      const { moves: movesSoFar } = countMoves(current);
+      const remZones = new Set<ZoneId>();
+      for (const r of remaining) remZones.add(r.facts.venue.zone!);
+      for (let i = fixedIndex; i < fixed.length; i++) remZones.add(fixed[i]!.zone);
+      const lastZone = current.at(-1)?.zone;
+      const minExtra = remZones.size === 0 ? 0 : lastZone === undefined ? remZones.size - 1 : remZones.has(lastZone) ? remZones.size - 1 : remZones.size;
+      if (movesSoFar + minExtra > best.key[1]) return;
+    }
     const previous = current.at(-1);
     const insert = (a: Activity, fixedStop: Placed | undefined, rest: Activity[]) => {
       const zone = a.facts.venue.zone!;
@@ -129,21 +138,20 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
       const earliest = Math.max(arrival, window?.start ?? 0);
       const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
       const lunchEnd = lunchStart + cfg.lunchMin;
-      // 부스 시작은 5분 단위로 맞춘다. 가용 시간·이동 여유가 5분 단위가 아니면 맞추지 않은 시각도 함께 검토한다
-      // (올림한 시각으로는 뒤 일정이 들어가지 않아도 정확한 시각으로는 들어갈 수 있다).
-      const fitStart = (need: number) => {
-        const rounded = Math.ceil(need / step) * step;
-        return rounded + dur <= window!.end ? rounded : need;
-      };
-      const tryStart = (initial: number, after: number, lunch: boolean) => {
+      // 부스 시작은 5분 단위로 먼저 맞추고, 가용 시간이나 이동 여유가 5분 단위가 아니면 정확한 시각도 함께 검토한다
+      // (올림한 시각으로는 뒤 고정 일정·가용 시간 안에 들어가지 않아도 정확한 시각으로는 들어갈 수 있다).
+      const tryStart = (initial: number, after: number, lunch: boolean, snap: boolean): boolean => {
         let start = initial;
-        if (start < after || (!fixedStop && start + dur > window!.end)) return;
+        let sawOffGridNeed = false;
+        if (start < after || (!fixedStop && start + dur > window!.end)) return false;
         if (previous && resolve) {
           let move = transfer(previous,a,start,cfg,brief.date,resolve);
           while (move.gap < move.required) {
-            if (fixedStop) return;
-            start = fitStart(previous.end + move.required);
-            if (start + dur > window!.end) return;
+            if (fixedStop) return sawOffGridNeed;
+            const need = previous.end + move.required;
+            if (need % step !== 0) sawOffGridNeed = true;
+            start = snap ? Math.ceil(need / step) * step : need;
+            if (start + dur > window!.end) return sawOffGridNeed;
             move = transfer(previous,a,start,cfg,brief.date,resolve);
           }
         }
@@ -151,12 +159,18 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
         current.push(stop);
         place(fixedIndex + Number(!!fixedStop), rest, lunch);
         current.pop();
+        return sawOffGridNeed;
       };
       const tryAt = (after: number, lunch: boolean) => {
-        if (fixedStop) { tryStart(fixedStop.start, after, lunch); return; }
+        if (fixedStop) { tryStart(fixedStop.start, after, lunch, false); return; }
         const rounded = Math.ceil(after / step) * step;
-        tryStart(rounded, after, lunch);
-        if (rounded !== after) tryStart(after, after, lunch);
+        // 직전 유연 부스가 5분 격자에 들어갈 수 있었는데도 비격자 시각을 택한 경로에서는,
+        // 이번 부스를 다시 5분 격자로 올리는 배치가 직전 부스부터 격자에 맞춘 배치에 지배되므로 중복 분기(2^k)를 생략한다.
+        const prevVoluntaryOffGrid = !!previous && !previous.fixed && previous.start % step !== 0 &&
+          dur % step === 0 && (after - previous.end) % step === 0 &&
+          Math.ceil(previous.start / step) * step + dur <= (windows.get(previous.activity.id)?.end ?? 0);
+        const sawOffGridNeed = prevVoluntaryOffGrid ? false : tryStart(rounded, after, lunch, true);
+        if (rounded !== after || sawOffGridNeed) tryStart(after, after, lunch, false);
       };
       tryAt(earliest, reservedLunch);
       if (needLunch && !reservedLunch && !fixedStop && earliest < lunchEnd && lunchEnd <= toMin(cfg.lunchWindow.end))
@@ -164,7 +178,11 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     };
     const next = fixed[fixedIndex];
     if (next) insert(next.activity, next, remaining);
-    for (const a of remaining) insert(a, undefined, remaining.filter((r) => r !== a));
+    // 같은 구역 부스를 먼저 이어 배치해 최소 이동 상한을 일찍 찾고 불필요한 왕복 순열을 가지치기한다.
+    const ordered = previous
+      ? [...remaining.filter((r) => r.facts.venue.zone === previous.zone), ...remaining.filter((r) => r.facts.venue.zone !== previous.zone)]
+      : remaining;
+    for (const a of ordered) insert(a, undefined, remaining.filter((r) => r !== a));
   };
   place(0, flex, false);
   return best ? (best as { result: ScheduleResult }).result : null;

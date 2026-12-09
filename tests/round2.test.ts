@@ -146,6 +146,22 @@ describe('X5 추가 구매가 방문을 바꾸지 않으면 그렇게 표시합�
 });
 
 describe('X6 방문일과 다른 날 외부 행사 티켓은 이 방문일 견적에서 뺍니다', () => {
+  it('지난 외부 행사의 승인 미입력·입장 불가가 오늘의 필수 방문 구매를 막지 않습니다', () => {
+    const today = 'CES27-4164b8583de22918';
+    const festival = 'CES27-2365a195cf12e640';
+    const brief = { date: '2027-01-08' as const, availStart: '07:30', availEnd: '20:00',
+      heldPass: 'standard' as const, confirmedAccess: [today], targets: [target(today), target(festival, 'nice')] };
+    for (const deniedAccess of [[], [festival]]) {
+      const all = lastGroup(run({...brief, deniedAccess}));
+      assert.equal(all.state, 'confirmed');
+      assert.equal(all.lower, 0);
+      assert.deepEqual(all.pending, []);
+      assert.deepEqual(all.timeBlocked.map((b) => b.item.key), [festival]);
+    }
+    const onlyPast = lastGroup(run({...brief, targets:[target(festival)]}));
+    assert.equal(onlyPast.state, 'not-on-visit');
+  });
+
   it('1/8 방문에 1/7 Global Hardware Festival 필수·자격 확보: $100을 견적하지 않습니다', () => {
     const p = run({ date: '2027-01-08', targets: [target(FESTIVAL)], confirmedAccess: [FESTIVAL] });
     const g = p.requestedPasses.groups[0]!;

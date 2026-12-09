@@ -92,9 +92,13 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
   const ds = opts.dataset ?? SAMPLE_DATASET;
   const cfg = opts.config ?? PLAN_CONFIG;
   const merged: Brief = { ...brief, targets: mergeTargets(brief.targets) };
+  const excludedBooths = new Set(merged.excludedBooths);
+  const targetOf = (a: Activity) => a.type === 'booth' && excludedBooths.has(a.id) ? null : findActivityTarget(merged, a.id);
+  const desired = ds.activities.filter((a) => targetOf(a));
+  const requiredIds = desired.filter((a) => targetOf(a)?.priority === 'must').map((a) => a.id);
   // recommend의 후보 풀과 같은 기준: 지정 목표, 또는 고객이 빼지 않은 근거 있는 자동 후보(부스 제외)
   const candidates = ds.activities.filter((a) => evaluateEligibility(a, merged, cfg).eligible &&
-    (findActivityTarget(merged, a.id) !== null ||
+    (targetOf(a) !== null ||
       (a.type !== 'booth' && !merged.excludedSessions?.includes(a.id) &&
         (!!opts.suggestedSessions?.has(a.id) || relevance(a, merged, ds).autoCandidate))));
   const specs = typeof source === 'function' ? source(candidates) : source;
@@ -102,12 +106,6 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
   const meaningful = specs.filter((s, i) => i === 0 || candidates.some((a) => s.admits(a) && !base!.admits(a)));
   const policy = budgetPolicy(brief.budgetPolicy);
   const limited = policy === 'limit' && brief.budgetUsd !== null;
-  // 필수 활동(recommend의 필수 목표와 같은 기준: 고객이 뺀 부스는 목표가 아니다)
-  const excludedBooths = new Set(merged.excludedBooths ?? []);
-  const mustActs = ds.activities.filter((a) => findActivityTarget(merged, a.id)?.priority === 'must' &&
-    !(a.type === 'booth' && excludedBooths.has(a.id)));
-  const trackName = (a: Activity) => a.facts.access.kind === 'track'
-    ? ds.tracks.find((t) => t.id === (a.facts.access as { trackId: string }).trackId)?.name ?? (a.facts.access as { trackId: string }).trackId : '';
   const plans: PassPlanResult[] = [];
   for (const [index, spec] of meaningful.entries()) {
     const recOpts = { ...opts, shared, purchasePlan: spec, quoteAdmission: spec.quote };
@@ -136,22 +134,26 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
     const sameKey = [...activityIds].sort().join('|');
     const earlier = plans.find((p) => p.option && option && [...p.activityIds].sort().join('|') === sameKey);
     // 넣을 수 있는 조합이 없을 때도 필수 활동과 사유를 남긴다(구매안 사이에서 필수 수를 같은 기준으로 센다).
-    const skipped: SkippedItem[] = option?.skipped ?? mustActs.map((a) => {
-      const elig = evaluateEligibility(a, merged, cfg);
-      const reason = !elig.eligible ? elig.reasons.join(' ')
-        : !spec.admits(a) ? `‘${spec.label}’ 구매안에는 ${trackName(a) ? `${trackName(a)} 트랙이 포함되지 않아` : '이 활동의 입장이 포함되지 않아'} 넣을 수 없습니다.`
+    const skipped: SkippedItem[] = option?.skipped ?? desired.map((a) => {
+      const eligibility = evaluateEligibility(a, merged, cfg);
+      const access = a.facts.access;
+      const track = access.kind === 'track' ? ds.tracks.find((t) => t.id === access.trackId)?.name ?? access.trackId : '';
+      const reason = !eligibility.eligible ? eligibility.reasons.join(' ')
+        : !spec.admits(a) ? `‘${spec.label}’ 구매안에는 ${track ? `${track} 트랙이 포함되지 않아` : '이 활동의 입장이 포함되지 않아'} 넣을 수 없습니다.`
           : rec.conflicts[0]?.text ?? '이 구매안으로 함께 배치할 수 있는 조합이 없습니다.';
-      return { activityId: a.id, label: `필수 ${typeNoun(a)} 포기: ${activityLabel(a, ds)}`, isMust: true, isNice: false, reason };
-    });
+      const isMust = targetOf(a)?.priority === 'must';
+      const label = `${isMust ? '필수' : '선택'} ${typeNoun(a)} ${isMust ? '포기' : '제외'}: ${activityLabel(a, ds)}`;
+      return { activityId: a.id, label, isMust, isNice: !isMust, reason };
+    }).sort((x, y) => Number(y.isMust) - Number(x.isMust));
     plans.push({
       id: spec.id,
       label: spec.label,
       status: rec.status,
       option,
       activityIds,
-      mustTotal: option?.mustTotal ?? mustActs.length,
+      mustTotal: option?.mustTotal ?? requiredIds.length,
       mustMet: option?.mustMet ?? [],
-      mustMissed: option?.mustMissed ?? mustActs.map((a) => a.id),
+      mustMissed: option?.mustMissed ?? requiredIds,
       skipped,
       purchases,
       purchaseLabel: cheapest(purchases)?.label ?? null,

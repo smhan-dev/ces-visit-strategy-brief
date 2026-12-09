@@ -82,38 +82,27 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
       }
     }
   }
-  const onDay = (a: Activity) => a.facts.timing.kind === 'fixed' ? a.facts.timing.date === brief.date : a.facts.timing.dates.includes(brief.date);
   const placeable = (a: Activity) => !!a.facts.venue.zone && a.facts.venue.disclosed;
   const DAY_CODES = ['other-day', 'outside-hours', 'booth-no-slot'];
   const startOf = (a: Activity) => a.facts.timing.kind === 'fixed' ? a.facts.timing.start : '99:99';
+  // 자격 확보를 입력해 패스에 포함되는 승인 행사(includedAfterApproval)는 일정 계산과 같이 유효 입장 상태로 판정한다.
+  const effectiveActivity = (item: RequestedItem): Activity => {
+    const a = item.activity!;
+    return item.accessAnswer === 'confirmed' && a.facts.program?.includedAfterApproval
+      ? { ...a, facts: { ...a.facts, access: { kind: 'standard' } } }
+      : a;
+  };
   /**
    * 이 방문일의 시간표에 넣을 수 없는 활동은 구매 판단에서 뺀다(시간 판정이 구매보다 먼저).
-   * - 방문일이 다르거나 가용 시간 밖인 활동(필수·선택 모두): 날짜·시간을 바꾸면 다시 견적에 들어간다.
-   * - 필수와 함께 배치할 수 없는 선택 활동, 서로 겹치는 선택 활동: 필수를 먼저 두고 시작 시각·ID 순으로 하나씩 더해
-   *   함께 배치할 수 없는 것만 뺀다. 한 가지 방문 순서가 아니라 다시 배치한 결과로 판정한다.
-   *   고객에게 제시한 방문안의 활동(preferredActivityIds)을 먼저 더해, 추천 일정이 고른 회차와 견적의 회차를 맞춘다.
-   * - 외부 주최 행사(주최자 티켓)는 CES 일정에 넣지 않으므로 배치 판정은 하지 않고, 방문일이 다를 때만 뺀다.
+   * 날짜·시간 자격은 장소 공개 여부와 독립적으로 확인한다. 외부 주최 티켓은 방문일만 대조한다.
+   * 필수 활동을 먼저 배치한 뒤 추천 일정에 포함된 선택 활동을 우선한다.
+   * 나머지는 시작 시각·ID 순으로 시도하고 이동, 점심 여유, 하루 방문 수를 확인한다.
    */
   function timeBlocked(selection: readonly RequestedItem[]): {blocked: TimeBlocked[]; mustConflict: boolean} {
-    const quoted = selection.filter((i) => i.activity && !i.check && !i.followUp && i.activity.facts.program?.externalFee == null);
     const out: TimeBlocked[] = [];
-    for (const item of selection) {
-      const a = item.activity;
-      if (!a || a.facts.program?.externalFee == null || item.accessAnswer === 'denied' || onDay(a)) continue;
-      const elig = evaluateEligibility(a, brief, PLAN_CONFIG);
-      const reason = elig.codes.flatMap((c, i) => c === 'other-day' ? [elig.reasons[i]!] : []).join(' ');
-      out.push({item, reason: (reason || '방문일과 다른 날 열리는 행사입니다.') + ' 이 방문일의 구매 판단에서 뺐습니다.'});
-    }
-    const usable: RequestedItem[] = [];
-    for (const item of quoted) {
-      const a = item.activity!;
-      if (!placeable(a)) continue; // 장소 미공개 활동은 배치 여부를 판정할 수 없어 견적에 그대로 둔다.
-      const elig = evaluateEligibility(a, brief, PLAN_CONFIG);
-      const reasons = elig.codes.flatMap((c, i) => DAY_CODES.includes(c) ? [elig.reasons[i]!] : []);
-      if (reasons.length) out.push({item, reason: reasons.join(' ') + ' 이 방문일의 구매 판단에서 뺐습니다.'});
-      else if (elig.eligible && onDay(a)) usable.push(item);
-    }
-    const kept = [...new Map(usable.filter((i) => i.priority === 'must').map((i) => [i.activity!.id, i.activity!])).values()];
+    const usable = selection.filter((item) => item.activity && !item.check && !item.followUp &&
+      item.activity.facts.program?.externalFee == null && placeable(item.activity));
+    const kept = [...new Map(usable.filter((i) => i.priority === 'must').map((i) => [i.activity!.id, effectiveActivity(i)])).values()];
     // 필수끼리 함께 배치할 수 없으면 고객이 들을 회차를 정해야 하므로 전체 구매를 확정하지 않는다.
     if (kept.length > PLAN_CONFIG.maxStops || (kept.length && !schedule(kept))) return {blocked: out, mustConflict: true};
     // 필수만으로 하루 상한을 채워도 남은 선택 활동을 판정한다(여기서 바로 돌아가면 선택 활동이 견적에 그대로 남았다).
@@ -122,26 +111,53 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
       .sort((x, y) => Number(preferred.has(y.activity!.id)) - Number(preferred.has(x.activity!.id)) ||
         startOf(x.activity!).localeCompare(startOf(y.activity!)) || x.activity!.id.localeCompare(y.activity!.id));
     for (const item of nices) {
-      const a = item.activity!;
+      const a = effectiveActivity(item);
       if (kept.some((k) => k.id === a.id)) continue;
-      if (kept.length < PLAN_CONFIG.maxStops && schedule([...kept, a])) { kept.push(a); continue; }
-      // 시간 판정을 상한보다 먼저 설명한다.
+      const next = kept.length < PLAN_CONFIG.maxStops ? schedule([...kept, a]) : null;
+      if (next && (!next.lunchRequired || next.lunch)) {
+        kept.push(a);
+        continue;
+      }
+      if (next) {
+        out.push({item, reason: `넣으면 점심·휴식 여유(${PLAN_CONFIG.lunchMin}분)가 사라져 구매 판단에서 뺐습니다.`});
+        continue;
+      }
+      // 현재 필수 일정을 지킬 때, 시간 충돌이 있으면 하루 상한보다 먼저 설명한다.
       const blocker = kept.find((m) => !schedule([m, a]));
-      const isMust = (x: Activity) => usable.some((i) => i.activity!.id === x.id && i.priority === 'must');
-      out.push({item, reason: blocker
-        ? `${isMust(blocker) ? '필수 방문' : '먼저 담은 선택 방문'} ‘${blocker.facts.title}’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.`
-        : kept.length >= PLAN_CONFIG.maxStops
-          ? `하루 방문 상한 ${PLAN_CONFIG.maxStops}곳을 넘어 구매 판단에서 뺐습니다.`
-          : '다른 방문 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.'});
+      let reason = '다른 방문 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.';
+      if (blocker) {
+        const must = usable.some((i) => i.activity!.id === blocker.id && i.priority === 'must');
+        reason = `${must ? '필수 방문' : '먼저 담은 선택 방문'} ‘${blocker.facts.title}’ 일정과 계획용 이동 여유를 지키며 함께 넣을 수 없어 구매 판단에서 뺐습니다.`;
+      } else if (kept.length >= PLAN_CONFIG.maxStops) {
+        reason = `하루 방문 상한 ${PLAN_CONFIG.maxStops}곳을 넘어 구매 판단에서 뺐습니다.`;
+      }
+      out.push({item, reason});
     }
     return {blocked: out, mustConflict: false};
   }
   function quote(title: string, selection: readonly RequestedItem[]) {
     const activities = new Map<string, Activity>();
+    const today: RequestedItem[] = [];
+    const outsideVisit: TimeBlocked[] = [];
+    for (const item of selection) {
+      if (item.activity) {
+        const a = effectiveActivity(item);
+        const eligibility = evaluateEligibility(a, brief, PLAN_CONFIG);
+        // 외부 행사 티켓은 방문일만 대조한다. 개별 행사에서 보낼 시간은 일정에 배치하지 않는다.
+        const external = a.facts.program?.externalFee != null;
+        const reasons = eligibility.codes.flatMap((code, index) =>
+          (external ? code === 'other-day' : DAY_CODES.includes(code)) ? [eligibility.reasons[index]!] : []);
+        if (reasons.length) {
+          outsideVisit.push({item, reason: reasons.join(' ') + ' 이 방문일의 구매 판단에서 뺐습니다.'});
+          continue;
+        }
+      }
+      today.push(item);
+    }
     // 미팅 신청·시연 확인은 입장 판단과 별도로 기업에 확인할 항목이다.
-    const pending = selection.filter((item) => !!item.check && !item.followUp);
-    const followUps = selection.filter((item) => !!item.followUp);
-    for (const {activity, check, followUp} of selection) if (activity && !check && !followUp && activity.facts.program?.externalFee == null) activities.set(activity.id, activity);
+    const pending = today.filter((item) => !!item.check && !item.followUp);
+    const followUps = today.filter((item) => !!item.followUp);
+    for (const {activity, check, followUp} of today) if (activity && !check && !followUp && activity.facts.program?.externalFee == null) activities.set(activity.id, activity);
     const groups = new Set<string>();
     let exclusive = false;
     for (const a of activities.values()) {
@@ -152,19 +168,18 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
         groups.add(slot);
       }
     }
-    const timing = exclusive ? {blocked: [], mustConflict: false} : timeBlocked(selection);
-    const blocked = timing.blocked;
+    const timing = exclusive ? {blocked: [], mustConflict: false} : timeBlocked(today);
+    const blocked = [...outsideVisit, ...timing.blocked];
     for (const b of blocked) activities.delete(b.item.activity!.id);
     const externalFees = new Map<string, number>();
-    const blockedIds = new Set(blocked.map((b) => b.item.activity?.id));
-    for (const {activity, accessAnswer} of selection) {
+    for (const {activity, accessAnswer} of today) {
       const price = activity?.facts.program?.externalFee;
       // 입장 불가로 입력한 외부 행사, 방문일과 다른 날 열리는 외부 행사는 이 방문일에 티켓을 살 이유가 없으므로 합산하지 않는다.
-      if (activity && price != null && accessAnswer !== 'denied' && !blockedIds.has(activity.id) && !brief.ownedTickets?.includes(activity.id)) externalFees.set(activity.id,price);
+      if (activity && price != null && accessAnswer !== 'denied' && !brief.ownedTickets?.includes(activity.id)) externalFees.set(activity.id,price);
     }
     const externalSubtotal = [...externalFees.values()].reduce((sum, n) => sum + n, 0);
     const pass: PassAnalysis | null = activities.size && !exclusive ? quoteCesActivities([...activities.values()], brief, ds, PRICING) : null;
-    const standalone = selection.every((i) => i.activity?.facts.program?.externalFee != null && !blockedIds.has(i.activity.id));
+    const standalone = today.length > 0 && today.every((i) => i.activity?.facts.program?.externalFee != null);
     const options = pass?.options ?? [];
     // 외부 티켓을 더한 금액으로 각 구매 방법의 예산 판정도 다시 한다(금액·잔여액·초과액의 기준 총액을 맞춘다).
     const combined = options.map((o) => {
@@ -174,7 +189,7 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
     const decision = combined.length ? comparePurchases(combined, brief.budgetUsd, budgetPolicy(brief.budgetPolicy)) : null;
     const lower = decision && Number.isFinite(decision.lower) ? decision.lower : externalSubtotal;
     const over = brief.budgetUsd !== null && lower > brief.budgetUsd;
-    const state = selection.some((i) => i.accessAnswer === 'denied') ? 'ineligible' : exclusive ? 'exclusive' : timing.mustConflict ? 'must-conflict' : over ? (brief.budgetPolicy === 'limit' ? 'over-limit' : 'over-target')
+    const state = today.some((i) => i.accessAnswer === 'denied') ? 'ineligible' : exclusive ? 'exclusive' : timing.mustConflict ? 'must-conflict' : over ? (brief.budgetPolicy === 'limit' ? 'over-limit' : 'over-target')
       : pending.length ? 'check-access' : decision?.state ?? (standalone ? 'confirmed'
         : !activities.size && !externalFees.size && blocked.length ? 'not-on-visit'
         : !activities.size && !externalFees.size && followUps.length ? 'follow-up-only' : 'unconfirmed');

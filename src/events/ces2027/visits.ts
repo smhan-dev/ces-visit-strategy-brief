@@ -1,5 +1,5 @@
 import type {Activity, Brief, DateId} from '../../engine/types.js';
-import {DATE_SHORT} from '../../data/labels.js';
+import {DATE_SHORT, ZONE_LABELS} from '../../data/labels.js';
 import {PASS_SOURCES} from '../../data/sources.js';
 import {CES_COMPANY_CATALOG, scheduledBoothIds} from './companyCatalog.js';
 import {exhibitHours, shuttle, visitFacts} from './visitFacts.js';
@@ -114,8 +114,11 @@ export function shuttleLeg(from: Activity, to: Activity, date: string, depart: n
   const overlap = Math.min(arrive, toMinutes(window.end)) - Math.max(depart, toMinutes(window.start));
   if (overlap < shuttle.headway) return null;
   const stops = a === 'lvcc' ? shuttle.stops : [...shuttle.stops].reverse();
-  // 승차장은 Central Plaza라 다른 LVCC 홀에서는 승차장까지 가는 구간이 하나 더 있다.
-  const lvccHall = (x: Activity) => campus(x) === 'lvcc' && !/Central/i.test(x.facts.venue.zone ?? '') ? (x.facts.venue.zone ?? '') : null;
+  // 승차장은 Central Plaza라 다른 LVCC 홀에서는 승차장까지 가는 구간이 하나 더 있다(내부 구역 ID 대신 공식 건물명을 표시).
+  const lvccHall = (x: Activity) => {
+    const z = x.facts.venue.zone ?? '';
+    return campus(x) === 'lvcc' && !/Central/i.test(z) ? (ZONE_LABELS[z] ?? z) : null;
+  };
   const hall = a === 'lvcc' ? lvccHall(from) : lvccHall(to);
   const extra = hall ? (a === 'lvcc' ? ` 출발 건물(${hall})에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다.` : ` Central Plaza에서 도착 건물(${hall})까지의 경로는 확인하지 않았습니다.`) : '';
   return {text: `${shuttle.number}번 ${shuttle.name}: ${stops.join(' → ')}. ${DATE_SHORT[date]} 운행 ${window.start}–${window.end}, 배차 ${shuttle.headway}분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.${extra}`, url: shuttle.source};

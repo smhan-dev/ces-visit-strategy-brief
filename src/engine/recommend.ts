@@ -44,6 +44,8 @@ export interface PurchasePlanSpec {
   label: string;
   admits: (a: Activity) => boolean;
   coversTrack: (trackId: string) => boolean;
+  /** 이 구매안을 검토하는 고객이 직접 지정한 활동 중 추가 구매로 방문할 수 있는 것. */
+  prefersActivity?: (activity: Activity) => boolean;
   quote: QuoteAdmission;
 }
 
@@ -264,7 +266,14 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
       if (!found.p.includes(p)) found.p.push(p);
     } else picks.push({ c, p: [p] });
   };
-  add(best(cands, cmpPurpose), 'purpose');
+  let purpose = best(cands, cmpPurpose);
+  const prefersActivity = plan?.prefersActivity;
+  if (purpose && prefersActivity && !purpose.acts.some(prefersActivity)) {
+    const required = purpose.mustIds;
+    const alternatives = cands.filter((c) => required.every((id) => c.mustIds.includes(id)) && c.acts.some(prefersActivity));
+    purpose = best(alternatives, cmpPurpose) ?? purpose;
+  }
+  add(purpose, 'purpose');
   const lowestConfirmed = cands.reduce((lowest, c) => Math.min(lowest, c.price.upper), Infinity);
   const costChoices = cands.filter((c) => !definitelyCheaper({upper:lowestConfirmed}, c.price));
   add(best(costChoices, cmpCost), 'cost');
@@ -391,15 +400,21 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
         if (fit.kind === 'must') rs.push(blockingReason(c, e.a, true));
         else if (fit.kind === 'swap') rs.push(swapText(fit));
         else if (fit.kind === 'lunch') rs.push(`넣으면 점심·휴식 여유(${cfg.lunchMin}분)가 사라집니다.`);
+        else if (c.acts.length >= cfg.maxStops) rs.push(`하루 ${cfg.maxStops}곳 상한 때문에 뺐습니다.`);
         else {
           const acts2 = [...c.acts, e.a];
-          if (tr && !ownsTrack(tr) && !c.trackIds.includes(tr)) rs.push(`${trackName} 트랙 비용을 피하려고 뺐습니다.`);
-          if (hard && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed')
-            rs.push('추가하면 절대 예산 이내의 입장비를 확인할 수 없습니다.');
+          const nextPrice = comparePurchases(quote(acts2).options, brief.budgetUsd, policy);
+          if (nextPrice.state === 'unavailable') {
+            rs.push(plan
+              ? `이 활동까지 넣으면 ‘${plan.label}’ 구매안 범위를 넘어 상위 패스 전환이 필요하므로 이 구매안에서는 넣을 수 없습니다.`
+              : '이 활동까지 넣으면 현재 등록 조건으로 구매할 수 있는 패스가 없습니다.');
+          } else {
+            if (tr && !ownsTrack(tr) && !c.trackIds.includes(tr)) rs.push(`${trackName} 트랙 비용을 피하려고 뺐습니다.`);
+            if (hard && nextPrice.state !== 'confirmed')
+              rs.push('추가하면 절대 예산 이내의 입장비를 확인할 수 없습니다.');
+          }
           if (rs.length === 0) {
-            // 상한을 채운 안에서는 이동·관점보다 상한이 먼저 막는다.
-            if (c.acts.length >= cfg.maxStops) rs.push(`하루 ${cfg.maxStops}곳 상한 때문에 뺐습니다.`);
-            else if (fit.sched.moves > c.moves) rs.push('건물 이동을 줄이려고 뺐습니다.');
+            if (fit.sched.moves > c.moves) rs.push('건물 이동을 줄이려고 뺐습니다.');
             else rs.push('이 안의 관점에서 우선순위가 낮아 뺐습니다.');
           }
         }
@@ -435,7 +450,12 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
         continue;
       }
       if (fit.kind === 'swap') {
-        const needs = tr && !ownsTrack(tr) && !c.trackIds.includes(tr) ? ` 넣으려면 ${ds.tracks.find((t) => t.id === tr)?.name ?? tr} 트랙 또는 Premium도 필요합니다.` : '';
+        const swapActs = fit.blocker ? [...c.acts.filter((y) => y !== fit.blocker), e.a] : [...c.acts.filter((x) => isMust(x.id)), e.a];
+        const needs = tr && !ownsTrack(tr) && !c.trackIds.includes(tr)
+          ? (quote(swapActs).mode === 'premium-only'
+            ? ' 넣으려면 Premium(보유 Standard면 업그레이드)도 필요합니다.'
+            : ` 넣으려면 ${ds.tracks.find((t) => t.id === tr)?.name ?? tr} 트랙 또는 Premium도 필요합니다.`)
+          : '';
         extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: swapText(fit) + needs });
         continue;
       }
@@ -450,6 +470,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
         continue;
       }
       if (tr && !ownsTrack(tr) && !c.trackIds.includes(tr)) {
+        if (hard && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed') continue;
         const tn = ds.tracks.find((t) => t.id === tr)?.name ?? tr;
         extras.push({
           activityId: e.a.id,

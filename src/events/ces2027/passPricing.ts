@@ -5,9 +5,12 @@ import { usd } from '../../engine/format.js';
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-/** 공개 가격표만으로 Standard→Premium 업그레이드에 추가 결제가 반드시 생기는가(Premium 최저가 > Standard 최고가). */
-export function upgradeAlwaysCosts(pricing: Pricing): boolean {
-  if (!pricing.tiers.length) return false;
+/**
+ * 공개 가격표만으로 Standard→Premium 업그레이드에 추가 결제가 반드시 생기는가(Premium 최저가 > Standard 최고가).
+ * 이미 구매한 유료 트랙이 있으면 그 결제액(단가 미확인)까지 공제될 수 있으므로 가격표만으로 양수를 단정하지 않는다.
+ */
+export function upgradeAlwaysCosts(pricing: Pricing, ownedTracksCount = 0): boolean {
+  if (!pricing.tiers.length || ownedTracksCount > 0) return false;
   const premiumFloor = Math.min(...pricing.tiers.map((t) => t.premium * (1 - pricing.delegation.premiumDiscountRate)));
   const standardCeiling = Math.max(...pricing.tiers.map((t) => t.standard));
   return premiumFloor > standardCeiling;
@@ -136,7 +139,7 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
       // Premium 최저가가 Standard 최고가보다 높으면, 기존 결제분을 전액 공제해도 추가 결제액은 0보다 크다.
       // 이 판단은 일반 등록·대표단 경로 가격에만 근거하며, 전시사·회원 코드 적용가는 포함하지 않는다.
       // 이미 산 트랙이 있으면 기존 결제분에 트랙 결제액이 더해지는데 트랙 단가가 가격표에 없어, 전액 공제 후에도 양수인지 보일 수 없다.
-      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: owned.size === 0 && upgradeAlwaysCosts(pricing),
+      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: upgradeAlwaysCosts(pricing, owned.size),
         reason: owned.size ? '기존 Standard와 이미 구매한 트랙 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.'
           : '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
       conditional: null,
