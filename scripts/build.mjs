@@ -18,6 +18,11 @@ if (!existsSync(join(dist, 'assets', 'js', 'main.js'))) {
 }
 
 mkdirSync(join(dist, 'assets'), { recursive: true });
+const { directory } = await import('./current-ces-directory.mjs');
+writeFileSync(join(dist, 'assets', 'ces-directory.json'), JSON.stringify({
+  checked: directory.checked.slice(0, 10),
+  rows: directory.exhibitors.map(row => [row.exhibitor_id, row.official_name]),
+}));
 copyFileSync(join(root, 'src', 'styles', 'app.css'), join(dist, 'assets', 'app.css'));
 
 // 새로고침·직접 접근 시 빈 화면이 되지 않도록 각 경로에 같은 셸을 둔다.

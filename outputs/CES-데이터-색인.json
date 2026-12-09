@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-07T18:12:34+09:00",
+  "as_of": "2026-12-09T14:54:59+09:00",
   "purpose": "서비스를 설계할 때 어느 원장과 수집 계획을 참조할지 찾는 내부 색인. 경로는 outputs 기준. 업무 데이터의 원본은 각 원장.",
   "datasets": [
     {
       "id": "directory",
       "label": "전시 등록",
       "status": "수집됨",
-      "file": "CES2027-전시사명부-20261207/전시사명부.json",
+      "file": "CES2027-명부재조회-20261209/현재명부.json",
       "collection": "exhibitors",
-      "count": 4057,
+      "count": 4087,
       "unit": "등록 ID 한 개",
       "lookup_by": "연도 + 전시 등록 ID",
       "used_by": "방문 기업 후보",
-      "limit": "안내용 등록 포함. 영구 법인 식별자는 별도 확인.",
+      "limit": "등록명과 분야 기준. 장소는 assignments 원장의 별도 확인일을 참조합니다.",
       "evidence_reference": "데이터 출처.md#lookup-directory"
     },
     {

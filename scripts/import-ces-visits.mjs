@@ -1,3 +1,4 @@
+import {activeCompanies} from './current-ces-directory.mjs';
 // Project CES location, event and transport evidence into a client-side catalogue.
 import {readFileSync, writeFileSync} from 'node:fs';
 
@@ -16,7 +17,7 @@ for (const a of maps.assignments) {
   if (!destinations.has(key)) destinations.set(key, new Set());
   destinations.get(key).add(a.exhibitor_id);
 }
-const visits = companies.companies.map((c) => {
+const visits = activeCompanies(companies).map((c) => {
   const places = maps.assignments.filter((a) => a.exhibitor_id === c.exhibitor_id).map((a) => {
     if (a.detail_url !== c.directory_url) throw new Error('서로 다른 전시 등록의 장소입니다.');
     const shared = destinations.get(JSON.stringify([a.map_area, a.map_url, a.location])).size > 1;
