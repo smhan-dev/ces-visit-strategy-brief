@@ -22,6 +22,11 @@ const styleDir = join(root, 'src', 'styles');
 const styles = ['app.css', ...readdirSync(styleDir).filter(name => name.endsWith('.css') && name !== 'app.css').sort()];
 writeFileSync(join(dist, 'assets', 'app.css'), styles.map(name => readFileSync(join(styleDir, name), 'utf8')).join('\n'));
 cpSync(join(root, 'public', 'images'), join(dist, 'assets', 'images'), {recursive: true});
+const { directory } = await import('./current-ces-directory.mjs');
+writeFileSync(join(dist, 'assets', 'ces-directory.json'), JSON.stringify({
+  checked: directory.checked.slice(0, 10),
+  rows: directory.exhibitors.map(row => [row.exhibitor_id, row.official_name]),
+}));
 
 // 새로고침·직접 접근 시 빈 화면이 되지 않도록 각 경로에 같은 셸을 둔다.
 // 자산 경로는 상대 경로라 도메인 루트와 하위 경로(GitHub Pages 프로젝트 사이트 등) 모두에서 동작한다.

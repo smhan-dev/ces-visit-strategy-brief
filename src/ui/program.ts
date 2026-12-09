@@ -1,3 +1,4 @@
+import { directorySearch } from './directory.js';
 import { EVENT } from '../config.js';
 import { DATE_LABELS } from '../data/labels.js';
 import { venueText } from '../engine/format.js';
@@ -59,6 +60,7 @@ export const programView: View = (ctx) => {
   return {title: 'CES 2027 전체 일정', node: h('section', {class:'page band-paper'},
     h('div', {class:'wrap narrow'}, h('h1', {class:'page-title'}, 'CES 2027 전체 일정'),
       h('p', {class:'lead-sm'}, `${CES_DATASET.verifiedAt}에 확인한 발표·행사 ${sessions.length}회입니다.`),
+      directorySearch(),
       h('div', {class:'inline-fields'}, h('div', {class:'field'}, h('label', {for:'program-date'}, '행사일'), day),
         h('div', {class:'field grow'}, h('label', {for:'program-query'}, '발표·행사명, 트랙, 장소 검색'), query)),
       count, result))};

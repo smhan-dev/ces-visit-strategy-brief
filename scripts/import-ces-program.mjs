@@ -1,3 +1,4 @@
+import {activeCompanies} from './current-ces-directory.mjs';
 // node scripts/import-ces-program.mjs <방문활동.json> <목적지-대조.json> <기업근거.json>
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -10,7 +11,7 @@ if (ledger.timezone !== 'America/Los_Angeles' || ledger.currency !== 'USD' || pl
 const companies = read(companyPath);
 if (companies.edition !== places.event) throw new Error('기업 원장의 행사 회차가 다릅니다.');
 const references = new Map();
-for (const company of companies.companies) {
+for (const company of activeCompanies(companies)) {
   for (const ref of company.occurrence_refs) {
     const links = references.get(ref.id) ?? [];
     links.push({ id: company.exhibitor_id, name: company.name, ref });

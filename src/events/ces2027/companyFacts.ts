@@ -1,5 +1,5 @@
 // 기업·전시사 원장에서 생성합니다. 조사 시점과 원문 위치를 유지합니다.
-export const checkedVersion = "2026-12-08T18:33:33+09:00";
+export const checkedVersion = "2026-12-08T18:33:33+09:00 / 명부 2026-12-09";
 export const companies = [
   {
     "id": "0014V00003F0chPQAR",
