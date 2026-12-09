@@ -173,6 +173,7 @@ const goals: Record<Brief['counterpart'], CompanyGoal> = {
   'validation-partner': 'validate',
   distributor: 'distribute',
   buyer: 'buy',
+  other: 'other',
 };
 export function cesCompanyRequest(b: Brief) {
   return {

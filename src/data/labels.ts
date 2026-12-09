@@ -72,6 +72,7 @@ export const COUNTERPART_LABELS: Record<CounterpartId, string> = {
   buyer: '바이어',
   distributor: '해외 유통사',
   'validation-partner': '기술 검증 파트너',
+  other: '기타 (직접 입력)',
 };
 
 /** 상대 유형 근거가 무엇을 뜻하는지(근거 부족 문구에도 쓴다) */
@@ -81,10 +82,12 @@ export const COUNTERPART_EVIDENCE: Record<CounterpartId, string> = {
   buyer: '구매·조달 역할',
   distributor: '유통·판매 대행 역할',
   'validation-partner': '검증 환경·도구 보유',
+  other: '기타 (직접 입력)',
 };
 
 export const NEXT_STEP_LABELS: Record<NextStepId, string> = {
   demo: '데모 확인',
   'sample-supply': '샘플 공급 협의',
   'joint-validation': '공동 검증 논의',
+  other: '기타 (직접 입력)',
 };

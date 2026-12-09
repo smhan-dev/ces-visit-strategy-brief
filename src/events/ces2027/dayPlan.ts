@@ -7,7 +7,7 @@ import { CES_DATASET } from './program.js';
 import { PRICING } from '../../data/pricing.js';
 import { PLAN_CONFIG } from '../../config.js';
 import { planFromBrief } from '../../engine/plan.js';
-import { matchCompanies } from '../../engine/companyMatch.js';
+import { matchObjectives } from './objectives.js';
 import { comparePassPlans } from '../../engine/passPlans.js';
 import { createShared, sharedScheduler } from '../../engine/recommend.js';
 import { usd } from '../../engine/format.js';
@@ -32,7 +32,7 @@ function externalHold(a: Activity, brief: Brief, fee: number): string {
 
 export function prepareCesVisit(brief: Brief) {
   const request = cesCompanyRequest(brief);
-  const companyMatches = matchCompanies(CES_COMPANY_CATALOG, request);
+  const {companyMatches, groups:objectiveGroups} = matchObjectives(brief);
   const recommended = new Set(companyMatches.priority.map((m) => m.company.id));
   const suggestedSessions = new Set(CES_DATASET.activities.filter((a) =>
     a.facts.program?.registrations.some((r) => recommended.has(r.id))).map((a) => a.id));
@@ -56,11 +56,11 @@ export function prepareCesVisit(brief: Brief) {
       access:{kind:'conditional' as const, confirmed:true, reason:'별도 자격은 확보했다고 입력했습니다. CES 패스의 적용 범위와 회차 입장을 별도로 확인해야 합니다.'}}};
     return a;
   })} : CES_DATASET;
-  return { companyMatches, visits, inactive, dataset, targets, suggestedSessions, additionalBooths };
+  return { companyMatches, objectiveGroups, visits, inactive, dataset, targets, suggestedSessions, additionalBooths };
 }
 
 export function planCesDay(brief: Brief) {
-  const { companyMatches, visits, inactive, dataset, targets, suggestedSessions, additionalBooths } = prepareCesVisit(brief);
+  const { companyMatches, objectiveGroups, visits, inactive, dataset, targets, suggestedSessions, additionalBooths } = prepareCesVisit(brief);
   const shared = createShared();
   const plan = planFromBrief({...brief, targets}, {
     additionalBooths, quoteAdmission:quoteCesActivities,
@@ -72,7 +72,7 @@ export function planCesDay(brief: Brief) {
   // 같은 희망 목록을 구매안별로 다시 계산한다(일정 배치·이동 판정은 위 계산과 공유).
   const passPlans = comparePassPlans(plan.selection.brief, (candidates) => cesPurchasePlans(plan.selection.brief, dataset, candidates),
     { dataset, pricing: PRICING, config: PLAN_CONFIG, suggestedSessions, shared });
-  return { ...plan, companyMatches, visits, inactiveVisits: inactive, passPlans,
+  return { ...plan, companyMatches, objectiveGroups, visits, inactiveVisits: inactive, passPlans,
     requestedPasses: requestedPasses(plan.selection.brief, CES_DATASET, visits, {
       schedule: sharedScheduler(shared, plan.selection.brief, PLAN_CONFIG, dataset.movement).schedule,
       customerMustBooths: new Set(brief.targets.filter((t) => t.kind === 'booth' && t.priority === 'must').map((t) => t.refId)),

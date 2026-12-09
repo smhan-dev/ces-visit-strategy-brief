@@ -1,7 +1,7 @@
 import { PRODUCT_LABELS, COUNTERPART_LABELS } from '../data/labels.js';
 import { DATA_VERIFIED_AT, registrationToday, EVENT } from '../config.js';
 import type {
-  Brief,
+  Brief, VisitObjective,
   CounterpartId,
   DateId,
   Delegation,
@@ -22,6 +22,9 @@ export { isIsoDate };
 
 /** 폼 입력 상태. 숫자 칸은 잘못된 값도 단계 이동 중에 유지하려고 문자열로 둔다. */
 export interface BriefDraft {
+  additionalObjectives?: VisitObjective[];
+  companyContext?: string;
+  primaryNote?: string;
   companyName: string;
   productCategory: ProductCategoryId | '';
   productName: string;
@@ -91,7 +94,7 @@ export interface FieldError {
 
 const PRODUCT_IDS: ProductCategoryId[] = Object.keys(PRODUCT_LABELS) as ProductCategoryId[];
 const COUNTERPART_IDS: CounterpartId[] = Object.keys(COUNTERPART_LABELS) as CounterpartId[];
-const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation'];
+const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation', 'other'];
 
 /** 빈 칸은 null, 숫자가 아니거나 음수면 오류 문자열 */
 export function parseUsd(text: string): { value: number | null; error: string | null } {
@@ -190,8 +193,18 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
 
   if (draft.companyName.length > 60) push('companyName', 1, '회사명·별칭은 60자 이내로 입력하십시오.');
   if (!PRODUCT_IDS.includes(draft.productCategory as ProductCategoryId)) push('productCategory', 1, '우리 제품 또는 기술 분류를 하나 선택하십시오.');
+  const additional = draft.additionalObjectives ?? [];
+  for (const [i, goal] of additional.entries()) {
+    if (!PRODUCT_IDS.includes(goal.productCategory) || !COUNTERPART_IDS.includes(goal.counterpart) ||
+        !NEXT_STEP_IDS.includes(goal.nextStep) || goal.productName.length > 80 || goal.salesMarket.length > 160 ||
+        goal.note.length > 400 || ((goal.counterpart === 'other' || goal.nextStep === 'other') && !goal.note.trim())) {
+      push('counterpart', 1, `${i + 2}순위의 제품·상대·방문 목표와 기타 목적 설명을 확인하십시오.`);
+    }
+  }
+  if ((draft.counterpart === 'other' || draft.nextStep === 'other') && !(draft.primaryNote?.trim() || draft.companyContext?.trim()))
+    push('counterpart', 1, '직접 입력한 목적을 회사 특성·기타 목적에 적어 주십시오.');
   const salesMarket = (draft.salesMarket ?? '').trim();
-  if (salesMarket.length > 40) push('salesMarket', 1, '판매 대상 시장은 40자 이내로 입력하십시오.');
+  if (salesMarket.length > 160) push('salesMarket', 1, '판매 대상 시장은 160자 이내로 입력하십시오.');
   if (draft.productName.length > 80) push('productName', 1, '제품명·설명은 80자 이내로 입력하십시오.');
   if (!COUNTERPART_IDS.includes(draft.counterpart as CounterpartId)) push('counterpart', 1, '만나고 싶은 상대 유형을 하나 선택하십시오.');
   if (!NEXT_STEP_IDS.includes(draft.nextStep as NextStepId)) push('nextStep', 1, '현장에서 얻고 싶은 다음 단계를 하나 선택하십시오.');
@@ -251,6 +264,9 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
     companyName: draft.companyName.trim(),
     productCategory: draft.productCategory as ProductCategoryId,
     productName: draft.productName.trim(),
+    ...(additional.length ? {additionalObjectives: additional.map(g => ({...g}))} : {}),
+    ...(draft.primaryNote?.trim() ? {primaryNote:draft.primaryNote.trim()} : {}),
+    ...(draft.companyContext?.trim() ? {companyContext:draft.companyContext.trim()} : {}),
     ...(salesMarket ? { salesMarket } : {}),
     counterpart: draft.counterpart as CounterpartId,
     nextStep: draft.nextStep as NextStepId,
@@ -290,6 +306,9 @@ export function briefToDraft(b: Brief): BriefDraft {
     companyName: b.companyName,
     productCategory: b.productCategory,
     productName: b.productName,
+    ...(b.additionalObjectives?.length ? {additionalObjectives:b.additionalObjectives.map(g=>({...g}))} : {}),
+    ...(b.primaryNote ? {primaryNote:b.primaryNote} : {}),
+    ...(b.companyContext ? {companyContext:b.companyContext} : {}),
     salesMarket: b.salesMarket ?? '',
     counterpart: b.counterpart,
     nextStep: b.nextStep,

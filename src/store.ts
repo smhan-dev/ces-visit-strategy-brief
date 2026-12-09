@@ -83,6 +83,10 @@ export function sanitizeDraft(raw: unknown): BriefDraft {
     }
   }
   // Preserve incomplete day rows for form validation. A malformed trip must not silently become a one-day trip.
+  if (typeof r.primaryNote === 'string') out.primaryNote=r.primaryNote.slice(0,400);
+  if (typeof r.companyContext === 'string') out.companyContext = r.companyContext.slice(0,400);
+  if (Array.isArray(r.additionalObjectives)) out.additionalObjectives = r.additionalObjectives.filter(g =>
+    g && ['productCategory','counterpart','productName','salesMarket','nextStep','note'].every(k => typeof g[k] === 'string'));
   if ('visitDays' in r) {
     out.visitDays = Array.isArray(r.visitDays) ? r.visitDays.map(day => ({
       date: typeof day?.date === 'string' ? day.date : '',

@@ -7,7 +7,7 @@ import { evaluateEligibility } from '../../engine/eligibility.js';
 import { applyBoothSelection } from '../../engine/plan.js';
 import { priceOfPurchases, type PassPlanPrice } from '../../engine/passPlans.js';
 import { createShared, sharedScheduler } from '../../engine/recommend.js';
-import { mergeTargets, relevance } from '../../engine/scoring.js';
+import { mergeTargets, questionFor, relevance } from '../../engine/scoring.js';
 import { transfer } from '../../engine/schedule.js';
 import type { Brief, LunchSlot, PassAnalysis, Stop } from '../../engine/types.js';
 import { briefToDraft, validateAll, type BriefDraft, type FieldError } from '../../engine/validate.js';
@@ -18,7 +18,7 @@ import { cesPurchasePlans } from './purchasePlans.js';
 
 export type VisitDay = Pick<Brief, 'date' | 'availStart' | 'availEnd'>;
 export type CesTripBrief = Omit<Brief, keyof VisitDay> & { visitDays: readonly VisitDay[] };
-type TripStop = Pick<Stop, 'activityId' | 'start' | 'end' | 'timeKind' | 'movement'>;
+type TripStop = Stop;
 interface TripDay extends VisitDay {
   activityIds: string[];
   stops: TripStop[];
@@ -240,15 +240,15 @@ function multipleDays(briefs: Brief[]): TripPlan[] {
           lunch: schedule?.lunch ?? null,
           lunchWarning:
             schedule?.lunchRequired && !schedule.lunch ? '점심·휴식 시간을 별도로 확보해야 합니다.' : null,
-          stops: placed.map((p, j) => ({
-            activityId: p.activity.id,
-            start: p.start,
-            end: p.end,
-            timeKind: p.fixed ? 'official' : 'proposed',
-            movement: j
-              ? transfer(placed[j - 1]!, p.activity, p.start, cfg, b.date, schedulers[i]!.movement)
-              : undefined,
-          })),
+          stops: placed.map((p,j): Stop => {
+            const previous = placed[j-1];
+            const movement = previous ? transfer(previous,p.activity,p.start,cfg,b.date,schedulers[i]!.movement) : undefined;
+            return { number:j+1, activityId:p.activity.id, start:p.start, end:p.end, timeKind:p.fixed ? 'official':'proposed',
+              transition: !previous ? 'start' : previous.zone === p.zone ? 'same-zone' : 'cross-zone',
+              movement, bufferBeforeMin:movement?.required ?? 0, isMust:priorities.get(p.activity.id)==='must',
+              isNice:priorities.get(p.activity.id)==='nice', reasons:relevance(p.activity,brief,dataset).reasons,
+              question:questionFor(p.activity,brief), meetingNote:p.activity.type==='booth' ? '담당자 면담은 별도 확인이 필요합니다.' : null };
+          }),
         };
       });
       const missedMust = required
@@ -356,11 +356,23 @@ function planDays(briefs: Brief[]) {
           p.price.confirmedUpper !== best.price.confirmedUpper,
       ));
   const recommendationState = !best ? 'no-eligible-plan' : needsPrice ? 'check-price' : 'selected';
+  const complete = plans.filter(p => p.pass && !p.missedMust.length);
+  const fullWithin = complete.filter(p => first.budgetPolicy !== 'limit' || p.price.state === 'confirmed');
+  const review = needsPrice && best ? ranked.filter(p => p.missedMust.length === best.missedMust.length &&
+    p.requestedCount === best.requestedCount && (p.price.knownLower ?? Infinity) <= (best.price.confirmedUpper ?? Infinity)) : [];
+  const decision = {
+    baseMissedGoals: plans[0]?.missedMust ?? [],
+    fullWithinBudget: fullWithin.length > 0,
+    fullPlanIds: complete.map(p => p.id),
+    compareIds: review.length ? review.map(p=>p.id) : best ? [best.id] : complete.map(p=>p.id),
+    unknownFees: [...new Set(review.flatMap(p=>p.price.unknown))],
+  };
   return {
     editionId: 'ces-2027',
     currency: 'USD',
     timezone: 'America/Los_Angeles',
     recommendationState,
+    decision,
     recommendedPlanId: recommendationState === 'selected' ? best!.id : null,
     plans,
   };
