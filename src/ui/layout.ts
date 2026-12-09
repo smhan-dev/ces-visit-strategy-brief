@@ -23,16 +23,17 @@ const STEPS: [string, string][] = [
  *   모바일에서는 둘째 줄로 내려 제목을 밀어내지 않는다.
  */
 export function layout(path: string, content: Node): Node {
+  const intro = path === '/' || path === '/apply';
   const operator = path === '/operator';
   const navItems: [string,string][] = operator ? [['/operator','운영자 대시보드'], ['/','고객 화면']] : STEPS;
-  const onDark = path === '/' || operator;
+  const onDark = intro || operator;
   return h(
     'div',
     { class: 'shell' },
     h('a', { class: 'skip-link', href: '#main' }, '본문 바로가기'),
     h(
       'header',
-      { class: `site-header${onDark ? ' on-ink' : ''}` },
+      { class: `site-header${intro ? ' intro-header' : ''}${onDark ? ' on-ink' : ''}` },
       h(
         'div',
         { class: 'wrap header-inner' },
@@ -43,7 +44,7 @@ export function layout(path: string, content: Node): Node {
           h('span', { class: 'wordmark' }, BRAND.operatorName),
           h('span', { class: 'product' }, operator ? 'CES 운영자 미리보기' : BRAND.productName),
         ),
-        h(
+        intro ? null : h(
           'nav',
           { class: 'site-nav no-print', 'aria-label': operator ? '운영 메뉴' : '진행 단계' },
           h(
@@ -63,7 +64,7 @@ export function layout(path: string, content: Node): Node {
       h(
         'div',
         { class: 'wrap footer-inner' },
-        h('div', {class:'foot-links'}, h('a',{href:'https://bnp.ac/'},'BLT & Partners 홈페이지 ↗'), onDark && !operator && isLocalDemo() ? h('button',{
+        h('div', {class:'foot-links'}, h('a',{href:appHref('/program'),'data-link':true},'CES 전체 일정 보기'), h('a',{href:appHref('/tour'),'data-link':true},'부스·발표 동선 예시'), h('a',{href:'https://bnp.ac/'},'BLT & Partners 홈페이지 ↗'), onDark && !operator && isLocalDemo() ? h('button',{
           type:'button',class:'mobile-preview',onclick:() => window.open(appHref('/'),'_blank','popup,width=390,height=844,noopener'),
         },'모바일 크기로 처음부터 보기') : null, isLocalDemo() ? h('a',{href:appHref('/operator'),'data-link':true},'운영자 미리보기') : null),
         h('p', null, `${BRAND.operatorName} · CES 비즈니스 방문 계획 서비스. CES·CTA와 독립적으로 운영합니다.`),

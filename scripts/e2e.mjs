@@ -60,6 +60,14 @@ async function newPage(width, height, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, locale: 'ko-KR', deviceScaleFactor: opts.scale || 1, reducedMotion: opts.reducedMotion || 'no-preference' });
   if (!process.env.E2E_NO_PROXY_FONT && !opts.noProxyFont) await useHangulProxy(ctx);
   await ctx.addInitScript(clipboardStub, opts.clipboard || 'ok');
+  // Existing planner regressions start with an approved customer. The admission journey below starts empty.
+  if (!opts.newApplicant) await ctx.addInitScript(prefix => {
+    const path = location.pathname.startsWith(prefix) ? prefix : '/';
+    const key = 'ces-consult.v1.' + path + 'ces2027-access';
+    if (!sessionStorage.getItem(key)) sessionStorage.setItem(key, JSON.stringify({
+      company:'검수 기업', email:'contact@example.com', purpose:'부스 방문', status:'approved',
+    }));
+  }, PREFIX);
   if (opts.storage) {
     await ctx.addInitScript((d) => {
       if (sessionStorage.getItem('__seeded')) return;
@@ -295,39 +303,43 @@ async function inFirstScreen(page, selector) {
 }
 
 /* ---------- E + C: 랜딩 예시 → 조건 수정 → 부스 발견 → 담기·제외 → 루트 비교 → 메모·인쇄 ---------- */
+async function applicationFlow(width,height,tag) {
+  const {ctx,page}=await newPage(width,height,{newApplicant:true});
+  await page.goto(base+'/');
+  await page.getByRole('link',{name:'방문 계획 신청',exact:true}).click();
+  await page.getByLabel('기업명',{exact:true}).fill('센서 검토팀');
+  await page.getByLabel('방문 목적',{exact:true}).fill('차량 센서의 시험 파트너를 찾습니다.');
+  await page.getByRole('button',{name:'예시 신청 접수'}).click();
+  await page.goto(base+'/brief');
+  check(tag+' 검토 대기 단계 보존',await page.locator('h1').innerText()==='신청 내용을 검토 중입니다.');
+  await page.getByRole('link',{name:'공개 방문안 예시'}).click();
+  check(tag+' 승인 전 공개 사례 이용',await page.locator('.cand[data-activity="booth-dspace"]').count()===1);
+  await page.goto(base+'/apply');
+  await page.getByRole('link',{name:'운영자 승인 미리보기'}).click();
+  await page.getByRole('button',{name:'이용 승인'}).click();
+  await page.getByRole('link',{name:'승인된 고객 화면 열기'}).click();
+  await page.getByRole('button',{name:'방문 조건 입력'}).click();
+  await page.reload();
+  check(tag+' 승인 후 방문 조건 입력과 회사명 인계',await page.locator('.step-title').count()===1 &&
+    await page.evaluate(()=>JSON.parse(sessionStorage.getItem('cesbrief.v1.draft.own')).companyName)==='센서 검토팀');
+  await ctx.close();
+}
+
 async function mainFlow(width, height, tag) {
   const { ctx, page, log } = await newPage(width, height);
   await page.goto(base + '/');
-  const cols = await page.locator('.hero-preview .pv-col').allInnerTexts();
-  check(`${tag} 차량 센서 예시의 기본안은 Standard $349·dSPACE 부스·W232 발표`,
-    cols.length === 2 && ['Standard','$349','dSPACE','W232'].every(part => cols[0].includes(part)), cols[0]);
-  check(`${tag} 같은 의뢰의 유료안은 Connect2Car·W218 발표와 미확인 추가금을 표시`,
-    ['Connect2Car','$349','추가금 미확인','W218'].every(part => cols[1]?.includes(part)), cols[1]);
-  const landingText = await page.locator('main').innerText();
-  check(`${tag} 랜딩: 서비스 설명 문구·3단 소개 없음`, !/한 명의 CES 하루|이 브리프가 답하는 질문|핵심 판단 예시|결과 화면과 같은 계산/.test(landingText));
-  const landing = await page.evaluate(() => {
-    const vh = window.innerHeight;
-    const r = (sel) => document.querySelector(sel)?.getBoundingClientRect();
-    return {
-      lead: document.querySelector('.hero .lead')?.textContent || '',
-      ctaIn: r('.hero .btn-primary').bottom <= vh,
-      cta: document.querySelector('.hero .btn-primary')?.textContent,
-      exampleIn: r('.hero-example').bottom <= vh,
-      brandName: document.querySelector('.site-header .brand')?.getAttribute('aria-label'),
-      brandH: r('.site-header .brand').height,
-      wordmarks: document.querySelectorAll('.wordmark').length,
-      headerH: r('.site-header').height,
-      sameLine: Math.abs(r('.wordmark').top - r('.brand .product').top) < 8,
-      nav: [...document.querySelectorAll('.site-nav a')].map((a) => a.textContent),
-    };
-  });
-  check(`${tag} 랜딩 첫 화면: 무엇을 비교하는지·예시 결과·‘방문 계획 작성’`, landing.lead === '출장 목적에 맞는 전시 기업과 추천 이유를 확인하고, 방문 순서와 1인 입장비를 비교할 수 있습니다.' && landing.ctaIn && landing.cta === '방문 계획 작성' && landing.exampleIn, JSON.stringify(landing));
-  check(
-    `${tag} 헤더: 발행 주체 워드마크 1회, 도구명 ‘CES 2027 방문 전략’, 메뉴 방문 조건·기업·활동·패스 비교·최종 방문안`,
-    landing.wordmarks === 1 && landing.brandName === 'BLT & Partners CES 2027 방문 전략 (가칭) 처음으로' && landing.brandH >= 44 && landing.nav.join('|') === '방문 조건|기업·활동|패스 비교|최종 방문안',
-    `${landing.brandName} · ${Math.round(landing.brandH)}px · 헤더 ${Math.round(landing.headerH)}px`,
-  );
-  check(`${tag} 헤더: ${width < 760 ? '좁은 화면은 워드마크와 도구명이 한 줄' : '넓은 화면은 워드마크 아래 도구명'}`, width < 760 ? landing.sameLine : !landing.sameLine);
+  const intro = page.locator('.event-intro');
+  const cta = page.getByRole('link',{name:'방문 계획 신청',exact:true});
+  check(tag+' 행사 소개에 전시일·주최자·사전 행사 표기',
+    (await intro.innerText()).includes('미디어 데이는 1월 4~5일'));
+  const introText = await intro.innerText();
+  check(tag+' 행사명과 날짜', ['CES 2027','1월 6일–9일','CTA'].every(x=>introText.includes(x)));
+  check(tag+' 공식 자료가 검은 소개 영역에 모임',await intro.locator('.event-sources a[href^="https://www.ces.tech/"]').count()===4);
+  const introBox = await intro.boundingBox();
+  const applyBox = await page.locator('.event-apply').boundingBox();
+  check(tag+' 짧은 신청 영역은 행사 소개 아래에 배치',applyBox.y>=introBox.y+introBox.height-1 && applyBox.height<introBox.height);
+  check(tag+' 신청과 공개 예시 분리',await cta.getAttribute('href')==='/apply' && await page.locator('.event-actions a[href="/vehicles"]').count()===1);
+  check(tag+' 홈에 워드마크 한 개',await page.locator('.wordmark').count()===1);
   await noOverflow(page, `${tag} 랜딩`);
   await smallTargets(page, `${tag} 랜딩`);
   await page.screenshot({ path: join(outDir, `${tag}-1-landing.png`), fullPage: true });
@@ -1545,6 +1557,7 @@ try {
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],
   ]) {
+    await run('application',()=>applicationFlow(w,hgt,tag));
     await run('passUI', async () => {
       const {ctx, page} = await newPage(w,hgt);
       try {

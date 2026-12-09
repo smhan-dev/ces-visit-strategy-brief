@@ -1,5 +1,6 @@
 import { createRouter, type View } from './router.js';
-import { landingView } from './ui/landing.js';
+import { cesIntroduction } from './events/ces2027/introduction.js';
+import { eventLanding } from './ui/landing.js';
 import { programView } from './ui/program.js';
 import { briefView } from './ui/brief.js';
 import { boothsView } from './ui/booths.js';
@@ -7,7 +8,7 @@ import { routesView } from './ui/routes.js';
 import { layout, productTitle } from './ui/layout.js';
 import { h } from './ui/dom.js';
 import { compareView, finalView } from './ui/passComparison.js';
-import { consultView, operatorView, isLocalDemo } from './ui/consultation.js';
+import { applicationView, withApprovedRequest, consultView, operatorView, isLocalDemo } from './ui/consultation.js';
 import { loadExample, type ExampleSlot } from './store.js';
 import { appHref } from './base.js';
 
@@ -39,8 +40,8 @@ if (root) {
     return path === '/booths' ? boothsView(ctx) : compareView(ctx);
   };
   const routes: Record<string, View> = {
-    '/': landingView, '/program': programView, '/brief': briefView, '/booths': boothsView,
-    '/routes': routesView, '/compare': compareView, '/plan': finalView, '/example': exampleView('sensor-example'), '/vehicles': exampleView('sensor-example', '/booths'), '/tour': exampleView('tour-example'),
+    '/': eventLanding(cesIntroduction), '/program': programView, '/apply': applicationView, '/brief': withApprovedRequest(briefView), '/booths': withApprovedRequest(boothsView),
+    '/routes': withApprovedRequest(routesView), '/compare': withApprovedRequest(compareView), '/plan': withApprovedRequest(finalView), '/example': exampleView('sensor-example'), '/vehicles': exampleView('sensor-example', '/booths'), '/tour': exampleView('tour-example'),
   };
   if (isLocalDemo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
   const router = createRouter(root, routes, notFound, layout);

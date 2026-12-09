@@ -1,6 +1,6 @@
 import { appHref, BASE_PATH } from '../base.js';
 import { COUNTERPART_LABELS } from '../data/labels.js';
-import { getDraft } from '../store.js';
+import { getActiveSlot, getDraft, saveDraft, setActiveSlot } from '../store.js';
 import type { View } from '../router.js';
 import { h } from './dom.js';
 import { sourceReview } from './sourceReview.js';
@@ -142,7 +142,65 @@ function localTime(iso: string) {
   });
 }
 
-export const operatorView: View = () => {
+interface AccessRequest {
+  company: string;
+  email: string;
+  purpose: string;
+  status: 'pending' | 'approved';
+}
+
+const accessKey = 'ces2027-access';
+function accessRequest(): AccessRequest | null {
+  const value = read(accessKey) as Partial<AccessRequest> | null;
+  return value && typeof value.company === 'string' && typeof value.email === 'string' &&
+    typeof value.purpose === 'string' && (value.status === 'pending' || value.status === 'approved')
+    ? value as AccessRequest : null;
+}
+
+/** 로컬 시연에서 공개 예시와 고객의 신청 상태를 연결한다. 운영 인증은 서버에서 처리해야 한다. */
+export function withApprovedRequest(view: View): View {
+  return ctx => {
+    if (getActiveSlot() !== 'own' || (isLocalDemo() && accessRequest()?.status === 'approved')) return view(ctx);
+    window.history.replaceState({}, '', appHref('/apply'));
+    return applicationView(ctx);
+  };
+}
+
+export const applicationView: View = ctx => {
+  if (!isLocalDemo()) return frame('방문 계획 신청', '현재 기업 신청은 운영 준비 중입니다. 차량용 센서 기업의 방문안 예시를 살펴볼 수 있습니다.',link('/vehicles','방문안 예시 보기'));
+  const request = accessRequest();
+  if (request?.status === 'approved') return frame('방문 계획을 작성할 수 있습니다.',
+    request.company + ' · ' + request.purpose,
+    h('button',{class:'btn btn-primary',type:'button',onclick:()=>{setActiveSlot('own');ctx.navigate('/brief');}},'방문 조건 입력'));
+  if (request) return frame('신청 내용을 검토 중입니다.',request.company + ' · ' + request.purpose,
+    h('p',null,'이 탭에서 승인 과정을 시연할 수 있습니다. 승인 후 방문 조건 입력이 열립니다.'),
+    link('/operator','운영자 승인 미리보기'),link('/vehicles','공개 방문안 예시'));
+  const company = h('input',{id:'apply-company',required:true,maxLength:60,value:getDraft('own').companyName});
+  const email = h('input',{id:'apply-email',type:'email',required:true,maxLength:180,value:'contact@example.com'});
+  const purpose = h('textarea',{id:'apply-purpose',required:true,maxLength:400,rows:3,placeholder:'예: 차량용 센서의 시험 환경을 제공하는 기업을 찾습니다.'});
+  return frame('방문 계획 신청','BNP가 방문 목적을 검토한 뒤 맞춤 방문 계획을 이용할 수 있습니다.',
+    h('form',{class:'ops-box ops-form application-form',onsubmit:(event:SubmitEvent)=>{
+      event.preventDefault();
+      for (const input of [company,purpose]) {
+        if (!input.value.trim()) {
+          input.setCustomValidity('내용을 입력하십시오.'); input.reportValidity();
+          input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});
+          return;
+        }
+      }
+      write(accessKey,{company:company.value.trim(),email:email.value.trim(),purpose:purpose.value.trim(),status:'pending'});
+      saveDraft({...getDraft('own'),companyName:company.value.trim()},'own');
+      setActiveSlot('own');
+      ctx.rerender({focusMain:true});
+    }},
+      h('label',{for:'apply-company'},'기업명'),company,
+      h('label',{for:'apply-email'},'업무 이메일'),email,
+      h('label',{for:'apply-purpose'},'방문 목적'),purpose,
+      h('p',{class:'small'},'로컬 시연입니다. 예시 연락처를 사용하십시오. 신청 내용은 이 탭에만 저장됩니다.'),
+      h('button',{class:'btn btn-primary',type:'submit'},'예시 신청 접수')));
+};
+
+export const operatorView: View = ctx => {
   if (!isLocalDemo()) return frame('운영 안내', '운영자 시연은 로컬 미리보기에서 이용할 수 있습니다.', link('/', '처음 화면'));
   const section = h('div', {class:'ops-content'});
   const inboxButton = h('button', {type:'button', onclick:() => showSection(false)}, '상담 접수함');
@@ -190,7 +248,14 @@ export const operatorView: View = () => {
     section.replaceChildren(h('div', {class:'ops-inbox'}, list, detail));
     if (focus) heading.focus();
   }
+  const request = accessRequest();
+  const review = request ? h('section',{class:'ops-box access-review'},h('h2',null,'방문 계획 이용 신청'),
+    h('h3',null,request.company),h('p',null,request.purpose),h('p',{class:'small'},request.email),
+    request.status === 'approved' ? link('/apply','승인된 고객 화면 열기') :
+      h('button',{type:'button',class:'btn btn-primary',onclick:()=>{
+        write(accessKey,{...request,status:'approved'});ctx.rerender({focusMain:true});
+      }},'이용 승인')) : null;
   showSection(false);
   return frame('상담 운영', '로컬 시연 화면입니다. 이 탭에서 접수한 상담과 행사 자료를 확인합니다.',
-    h('nav', {class:'ops-tabs','aria-label':'운영 업무'}, inboxButton, dataButton), section);
+    ...(review ? [review] : []), h('nav', {class:'ops-tabs','aria-label':'운영 업무'}, inboxButton, dataButton), section);
 };
