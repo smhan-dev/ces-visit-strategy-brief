@@ -76,7 +76,8 @@ export async function passUiFlow(page, base) {
   assert.equal(await page.getByLabel('진행 상태').inputValue(),'검토 중');
   assert.equal(await page.getByLabel('담당자', {exact:true}).inputValue(),'예시 담당자');
   await page.goto(base + '/tour');
-  assert.equal(await stops.getAttribute('data-activity-id'), 'ces27-booth-0013000001NBPgYAAX-B-1-20154');
+  assert.match(await page.locator('.trip-answer').innerText(), /가격 확인/);
+  assert.equal(await stops.first().getAttribute('data-activity-id'), 'ces27-booth-0013000001NBPgYAAX-B-1-20154');
   await page.locator('[data-pass-choice="tracks"]').click();
   assert.equal(await stops.count(), 2);
   assert.match(await stops.last().innerText(), /The Invisible Health System/);

@@ -74,8 +74,8 @@ export function setConsultPlan(plan: ConsultPlan) {
   if (!isLocalDemo()) return;
   const b = getDraft();
   write('selection', {
-    id: crypto.randomUUID(), plan, company: b.companyName || '', visit: [b.date, b.availStart && b.availEnd && b.availStart + '–' + b.availEnd].filter(Boolean).join(' · '),
-    purpose: [b.productName, b.counterpart && COUNTERPART_LABELS[b.counterpart], b.salesMarket].filter(Boolean).join(' · '),
+    id: crypto.randomUUID(), plan, company: b.companyName || '', visit: (b.visitDays??[b]).map(w=>w.date+' '+w.availStart+'–'+w.availEnd).join(' / '),
+    purpose: [b.productName, b.counterpart && COUNTERPART_LABELS[b.counterpart], b.salesMarket,b.primaryNote,b.companyContext,...(b.additionalObjectives??[]).map(g=>[g.productName,COUNTERPART_LABELS[g.counterpart],g.salesMarket,g.note].filter(Boolean).join(' · '))].filter(Boolean).join(' · '),
   });
 }
 
@@ -210,7 +210,7 @@ export const applicationView: View = ctx => {
         }
       }
       write(accessKey,{company:company.value.trim(),email:email.value.trim(),purpose:purpose.value.trim(),status:'pending'});
-      saveDraft({...getDraft('own'),companyName:company.value.trim()},'own');
+      saveDraft({...getDraft('own'),companyName:company.value.trim(),companyContext:purpose.value.trim()},'own');
       setActiveSlot('own');
       ctx.rerender({focusMain:true});
     }},

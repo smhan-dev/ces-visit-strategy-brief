@@ -81,7 +81,7 @@ export function answerItems(d: BriefDraft, opts: { picked?: string[]; include?: 
       step: 1,
       focusId: 'f-interests',
     },
-    { key: 'date', label: '방문', value: d.date ? `${DATE_SHORT[d.date]} ${d.availStart}–${d.availEnd}` : '—', step: 2, focusId: 'f-date' },
+    { key: 'date', label: '방문', value: (d.visitDays ?? [d]).map(w=>w.date ? `${DATE_SHORT[w.date]} ${w.availStart}–${w.availEnd}` : '—').join(' / '), step: 2, focusId: 'f-date' },
     { key: 'budget', label: '입장 예산', value: d.budgetUndecided ? TERMS.undecided : d.budgetText ? `${d.budgetPolicy === 'limit' ? '절대 상한' : '희망 예산'} $${d.budgetText}` : '—', step: 2, focusId: 'f-budget' },
     {
       key: 'pass',

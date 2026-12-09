@@ -1,0 +1,83 @@
+import { SAMPLE_EXHIBITORS } from '../../data/sample.js';
+import {quoteCesActivities} from './passPricing.js';
+import { requestedPasses } from './requestedPasses.js';
+import {routeBooths} from './movement.js';
+import { inactiveVisits, selectedVisits } from './visits.js';
+import { CES_DATASET } from './program.js';
+import { PRICING } from '../../data/pricing.js';
+import { PLAN_CONFIG } from '../../config.js';
+import { planFromBrief } from '../../engine/plan.js';
+import { matchObjectives } from './objectives.js';
+import { comparePassPlans } from '../../engine/passPlans.js';
+import { createShared, sharedScheduler } from '../../engine/recommend.js';
+import { usd } from '../../engine/format.js';
+import type { Activity, Brief } from '../../engine/types.js';
+import { CES_COMPANY_CATALOG, cesCompanyRequest } from './companyCatalog.js';
+import { cesPurchasePlans } from './purchasePlans.js';
+
+/**
+ * 외부 주최 행사에 자격을 확보했다고 입력했을 때 남는 조건.
+ * 자격(주최자 승인·RSVP)은 고객 입력으로, 주최자 티켓은 구매 이력으로 따로 판정한다. 자격 확보를 티켓 구매로 보지 않는다.
+ */
+function externalHold(a: Activity, brief: Brief, fee: number): string {
+  const t = a.facts.timing;
+  const when = t.kind === 'fixed' ? ` ${t.start}–${t.end}` : '';
+  const venue = (a.facts.program?.publishedVenue ?? '장소 미공개').replace(/\s*\([^)]*\)\s*$/, '');
+  const where = `장소·시간은 주최자 공개 자료 기준입니다(${venue}${when}).`;
+  const paid = brief.ownedTickets?.includes(a.id);
+  return paid
+    ? `주최자 승인과 주최자 티켓(${usd(fee)}) 구매를 입력했습니다. 주최자가 따로 운영하는 외부 행사라 CES 방문 일정에는 넣지 않습니다. ${where}`
+    : `주최자 승인은 확보했다고 입력했습니다. 남은 조건: 주최자 티켓 ${usd(fee)} 구매(구매 전). 주최자가 따로 운영하는 외부 행사라 CES 방문 일정에는 넣지 않고 구매 판단에만 반영합니다. ${where}`;
+}
+
+export function prepareCesVisit(brief: Brief) {
+  const request = cesCompanyRequest(brief);
+  const {companyMatches, groups:objectiveGroups} = matchObjectives(brief);
+  const recommended = new Set(companyMatches.priority.map((m) => m.company.id));
+  const suggestedSessions = new Set(CES_DATASET.activities.filter((a) =>
+    a.facts.program?.registrations.some((r) => recommended.has(r.id))).map((a) => a.id));
+  const eligibleCompanies = new Set([...recommended, ...companyMatches.conditional.map((m) => m.company.id)]);
+  const visits = selectedVisits(brief, eligibleCompanies);
+  // 현재 조건에서 빠진 기업 활동은 계산에서만 빼고 고객의 선택은 그대로 둔다.
+  const excludedCompanies = new Set(request.excluded.map((key) => key.slice(CES_COMPANY_CATALOG.edition.length + 1)));
+  const inactive = inactiveVisits(brief, eligibleCompanies, excludedCompanies);
+  const additionalBooths = new Set(visits.flatMap((v) => v.activityId ? [v.activityId] : []));
+  for (const booth of routeBooths) if (brief.targets.some((t) => t.kind === 'booth' && t.refId === booth.id)) additionalBooths.add(booth.id);
+  const optional = new Set(brief.optionalCompanyVisits);
+  const targets = [...brief.targets, ...visits.flatMap((v) => v.activityId
+    ? [{kind:'booth' as const, refId:v.activityId, priority:optional.has(v.id) ? 'nice' as const : 'must' as const}] : [])];
+  const confirmed = new Set(brief.confirmedAccess);
+  const dataset = confirmed.size ? {...CES_DATASET, activities: CES_DATASET.activities.map((a) => {
+    if (!confirmed.has(a.id) || brief.deniedAccess?.includes(a.id)) return a;
+    if (a.facts.program?.includedAfterApproval) return {...a, facts:{...a.facts, access:{kind:'standard' as const}}};
+    const fee = a.facts.program?.externalFee;
+    if (fee != null) return {...a, facts:{...a.facts, access:{kind:'conditional' as const, confirmed:true, reason:externalHold(a, brief, fee)}}};
+    if (a.facts.access.kind === 'invite-only' || a.facts.access.kind === 'conditional') return {...a, facts:{...a.facts,
+      access:{kind:'conditional' as const, confirmed:true, reason:'별도 자격은 확보했다고 입력했습니다. CES 패스의 적용 범위와 회차 입장을 별도로 확인해야 합니다.'}}};
+    return a;
+  })} : CES_DATASET;
+  return { companyMatches, objectiveGroups, visits, inactive, dataset, targets, suggestedSessions, additionalBooths };
+}
+
+export function planCesDay(brief: Brief) {
+  const { companyMatches, objectiveGroups, visits, inactive, dataset, targets, suggestedSessions, additionalBooths } = prepareCesVisit(brief);
+  const shared = createShared();
+  const plan = planFromBrief({...brief, targets}, {
+    additionalBooths, quoteAdmission:quoteCesActivities,
+    exhibitors: SAMPLE_EXHIBITORS,
+    dataset,
+    pricing: PRICING,
+    config: PLAN_CONFIG, suggestedSessions, shared,
+  });
+  // 같은 희망 목록을 구매안별로 다시 계산한다(일정 배치·이동 판정은 위 계산과 공유).
+  const passPlans = comparePassPlans(plan.selection.brief, (candidates) => cesPurchasePlans(plan.selection.brief, dataset, candidates),
+    { dataset, pricing: PRICING, config: PLAN_CONFIG, suggestedSessions, shared });
+  return { ...plan, companyMatches, objectiveGroups, visits, inactiveVisits: inactive, passPlans,
+    requestedPasses: requestedPasses(plan.selection.brief, CES_DATASET, visits, {
+      schedule: sharedScheduler(shared, plan.selection.brief, PLAN_CONFIG, dataset.movement).schedule,
+      customerMustBooths: new Set(brief.targets.filter((t) => t.kind === 'booth' && t.priority === 'must').map((t) => t.refId)),
+      // 견적이 고객에게 제시한 방문안(시간표·지도)과 같은 활동을 쓰게 한다(예산 상한으로 추천이 비면 기본 구매안 기준).
+      preferredActivityIds: plan.rec.options[0]?.stops.map((s) => s.activityId)
+        ?? passPlans.plans.find((p) => p.activityIds.length > 0)?.activityIds ?? [],
+    }) };
+}

@@ -34,7 +34,7 @@ function conclusion(group: RequestedPasses['groups'][number], brief: Brief) {
 }
 
 export function purchasePanel(data: RequestedPasses, brief: Brief, edit?: EditPriority,
-  accessChange?: (id:string, value:string) => void) {
+  accessChange?: (id:string, value:string) => void, multiDay = false) {
   const itemRow = (item: RequestedItem, i: number) => {
     const a = item.activity;
     const t = a?.facts.timing;
@@ -94,6 +94,6 @@ export function purchasePanel(data: RequestedPasses, brief: Brief, edit?: EditPr
       h('p',{class:'small'},edit ? '꼭 방문할 활동과 시간이 맞으면 방문할 활동을 구분합니다.' :
         '방문일·가용 시간에 넣을 수 있는 활동의 입장 조건과 1인 추가 결제액을 비교합니다.'),
       h('ul',{class:'plain-list'},data.items.map(itemRow)),
-      edit ? h('details',null,h('summary',null,'선택한 활동의 입장·견적 근거'),breakdown) : breakdown,
+      multiDay ? h('p',{class:'small'},'출장 전체의 입장비와 날짜별 일정은 패스 비교에서 확인할 수 있습니다.') : edit ? h('details',null,h('summary',null,'선택한 활동의 입장·견적 근거'),breakdown) : breakdown,
     ] : h('p',{class:'small'},'기업의 방문 활동을 담거나 전체 발표에서 원하는 회차를 추가할 수 있습니다.'));
 }

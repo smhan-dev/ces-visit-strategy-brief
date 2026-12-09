@@ -12,6 +12,7 @@ import { buildMemo } from '../engine/memo.js';
 import { planCesVisit } from '../events/ces2027/plan.js';
 import { rangeText } from '../engine/time.js';
 import type { Activity, Brief, CostBreakdown, PassOption, Recommendation, RouteOption, SourceRef } from '../engine/types.js';
+import { compareView } from './passComparison.js';
 import { briefToDraft, validateAll } from '../engine/validate.js';
 import { shortActivityName, shortVerdict } from '../engine/verdict.js';
 import { getActiveSlot, getDraft, getUi, isSubmitted, loadExample, setActiveSlot, setUi } from '../store.js';
@@ -150,6 +151,7 @@ export const routesView: View = (ctx) => {
     const started = draft.role !== '' || draft.interests.length > 0 || draft.targets.length > 0 || draft.companyName !== '';
     return emptyState(ctx, started ? 'draft' : 'none');
   }
+  if ((draft.visitDays?.length ?? 0) > 1) return compareView(ctx);
   const v = validateAll(draft);
   if (!v.brief) return emptyState(ctx, 'invalid', v.errors.map((e) => e.message).join(' '));
   // 부스 발견과 같은 계산 경로: 발견 → 선택한 부스 정리 → 루트 계산

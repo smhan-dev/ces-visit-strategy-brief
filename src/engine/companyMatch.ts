@@ -1,5 +1,5 @@
 // Product vocabulary, registrations and the scope of each claim belong to one event edition.
-export type CompanyGoal = 'explore' | 'integrate' | 'validate' | 'distribute' | 'buy';
+export type CompanyGoal = 'explore' | 'integrate' | 'validate' | 'distribute' | 'buy' | 'other';
 
 export interface Evidence {
   text: string;
@@ -54,10 +54,7 @@ export interface CompanyMatch {
   missing: string[];
 }
 
-export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest) {
-  if (!catalog.edition || !catalog.version || request.edition !== catalog.edition) {
-    throw new Error('요청한 행사와 기업 자료의 개최 회차가 일치하지 않습니다.');
-  }
+export function productKeys(catalog: CompanyCatalog, request: Pick<CompanyRequest,'description'|'product'>) {
   const normalize = (s: string) =>
     s
       .normalize('NFKC')
@@ -71,6 +68,14 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
       if (aliases.some((alias) => normalize(alias) && description.includes(normalize(alias)))) products.add(key);
     }
   }
+  return products;
+}
+
+export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest) {
+  if (!catalog.edition || !catalog.version || request.edition !== catalog.edition) {
+    throw new Error('요청한 행사와 기업 자료의 개최 회차가 일치하지 않습니다.');
+  }
+  const products = productKeys(catalog, request);
   const priority: CompanyMatch[] = [];
   const conditional: CompanyMatch[] = [];
   const seen = new Set<string>();

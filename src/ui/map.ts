@@ -4,13 +4,14 @@ import { buildMapModel } from '../engine/mapModel.js';
 import type { RouteOption } from '../engine/types.js';
 import { venueText } from '../engine/format.js';
 import { rangeText } from '../engine/time.js';
-import { h, s } from './dom.js';
+import { h, s, nextId } from './dom.js';
 
 /**
  * 비축척 SVG 개략도. 핀 번호 = 시간표 번호. 실제 거리·통로·도보 시간을 그리지 않는다.
  * onSelect는 핀을 눌렀을 때 시간표와 선택 상태를 맞추는 데 쓴다.
  */
-export function renderMap(option: RouteOption, onSelect: (n: number) => void, focusVenues = false): SVGSVGElement {
+export function renderMap(option: Pick<RouteOption, 'stops' | 'moves'>, onSelect: (n: number) => void, focusVenues = false): SVGSVGElement {
+  const uid=nextId('route-map');
   const model = buildMapModel(option, CES_DATASET);
   const used = new Set(model.usedZones);
   const zones = focusVenues ? model.zones.filter(z => used.has(z.id)) : model.zones;
@@ -22,13 +23,13 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void, fo
     viewBox,
     'data-map-mode': model.orderOnly ? 'order' : 'schematic',
     role: 'group',
-    'aria-labelledby': 'map-svg-title map-svg-desc',
+    'aria-labelledby': `${uid}-title ${uid}-desc`,
   });
   svg.append(
-    s('title', { id: 'map-svg-title' }, model.orderOnly ? '방문 순서도' : '동선 개략도(비축척)'),
+    s('title', { id: `${uid}-title` }, model.orderOnly ? '방문 순서도' : '동선 개략도(비축척)'),
     s(
       'desc',
-      { id: 'map-svg-desc' },
+      { id: `${uid}-desc` },
       `핀 번호는 시간표 번호와 같습니다. 구역 배치와 핀 위치는 도식용이며 실제 거리나 통로가 아닙니다. 정차지 ${model.pins.length}곳, 건물 간 이동 ${option.moves}회.`,
     ),
     s(
@@ -36,12 +37,12 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void, fo
       null,
       s(
         'marker',
-        { id: 'arrow-cross', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' },
+        { id: `${uid}-cross`, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' },
         s('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#171717' }),
       ),
       s(
         'marker',
-        { id: 'arrow-same', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' },
+        { id: `${uid}-same`, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' },
         s('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#555853' }),
       ),
     ),
@@ -87,7 +88,7 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void, fo
         x2,
         y2,
         class: cross ? 'seg seg-cross' : 'seg seg-same',
-        'marker-end': cross ? 'url(#arrow-cross)' : 'url(#arrow-same)',
+        'marker-end': cross ? `url(#${uid}-cross)` : `url(#${uid}-same)`,
       }),
     );
   }

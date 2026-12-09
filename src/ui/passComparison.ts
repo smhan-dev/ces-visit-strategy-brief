@@ -1,3 +1,5 @@
+import {multiDayResult, purchaseConclusion, priceText} from './tripComparison.js';
+import {planCesTripFromDraft} from '../events/ces2027/trip.js';
 import { appHref } from '../base.js';
 import { BRAND } from '../config.js';
 import { DATE_SHORT } from '../data/labels.js';
@@ -50,13 +52,6 @@ function choicesFor(plans: PassPlanResult[]): Choice[] {
 function budgetLabel(price: PassPlanPrice) {
   return {confirmed:'금액 확인', unconfirmed:'예산 충족 여부 미확인', unavailable:'구매 가능 여부 확인 필요',
     'over-limit':'예산 상한 초과', 'over-target':'희망 예산 초과', 'no-route':'방문 일정 없음'}[price.state];
-}
-
-function priceText(price: PassPlanPrice) {
-  if (price.knownLower === null) return price.state === 'no-route' ? '일정 없음' : '금액 미확인';
-  if (price.unknown.length) return usd(price.knownLower) + ' + 추가금 미확인';
-  if (price.conditional) return usd(price.knownLower) + ' (조건부)';
-  return usd(price.knownLower);
 }
 
 function link(text: string, path: string, cls='btn btn-secondary') {
@@ -131,7 +126,7 @@ function difference(choice: Choice, base: Choice) {
     h('div',{class:'switch-event'},h('span',null,term),h('time',null,toHHMM(st.start)),
       h('strong',null,activityTitle(st.activityId)),h('small',null,stopPlace(st)));
   return h('section',{class:'pc-diff','aria-label':'선택한 안과 기본안의 차이'},
-    h('h2',null,choice.title),
+    h('p',{class:'pc-caption'},'현재 보는 안'),h('h2',null,choice.title),
     h('dl',{class:'switch-facts'},
       cell('1인 추가 입장비',priceText(choice.price),budgetLabel(choice.price)),
       cell('기본안 대비 지출',spendChange(choice,base)),
@@ -176,17 +171,25 @@ export const compareView: View = ctx => {
   const brief = readBrief();
   if (!brief) return changeConditions();
   const plan = planCesVisit(brief);
+  const draft=getDraft();
+  const trip=planCesTripFromDraft(draft).trip;
+  if(!trip) return changeConditions();
+  const signature=JSON.stringify(draft.visitDays?.length ? {...brief,visitDays:draft.visitDays} : brief);
+  if((draft.visitDays?.length ?? 0)>1) return multiDayResult(trip,plan,signature,ctx,false);
   const choices = choicesFor(plan.passPlans.plans);
   if (!choices[0]) return empty('비교할 구매안이 없습니다.','방문 조건 또는 담은 활동을 조정할 수 있습니다.','/booths','기업·활동 다시 선택');
   const base = choices[0];
-  let current = choices.find(c=>c.key === getPassChoice()?.key) ?? choices.find(c=>c.option) ?? base;
+  const saved=getPassChoice();
+  const remembered=saved?.viewedFor===signature || saved?.confirmedFor===signature ? saved.key : null;
+  let current = choices.find(c=>c.key===remembered) ?? choices.find(c=>c.key===trip.recommendedPlanId)
+    ?? choices.find(c=>trip.decision.compareIds.includes(c.key)) ?? choices.find(c=>c.option) ?? base;
   const controls = h('div',{class:'pc-choices','aria-label':'비교할 구매안',role:'group'});
   const detail = h('div',{class:'pc-detail'});
   const buttons = new Map<string,HTMLButtonElement>();
   const announcement = h('p',{class:'sr-only',role:'status'});
   function activate(c: Choice) {
     current = c;
-    setPassChoice(c.key);
+    setPassChoice(c.key,null,signature);
     update();
     announcement.textContent = c.title+' · '+priceText(c.price)+' · 방문 '+c.activityIds.length+'곳';
   }
@@ -215,7 +218,7 @@ export const compareView: View = ctx => {
     const notes = notesFor(plan,c);
     const next = c.option && c.price.state !== 'unavailable'
       ? h('button',{type:'button',class:'btn btn-primary',onclick:()=>{
-        setPassChoice(c.key,JSON.stringify(brief));
+        setPassChoice(c.key,signature);
         ctx.navigate('/plan');
       }}, c.price.state === 'over-limit' ? '예산 초과 대안 자세히 보기' : '이 방문안 선택') : null;
     detail.replaceChildren(h('section',{class:'pc-selected','data-current-choice':c.key},
@@ -228,7 +231,7 @@ export const compareView: View = ctx => {
   }
   update();
   return result('패스별 방문안 비교', h('section',{class:'wrap pc-page'},header('패스별 방문안 비교',brief),
-    h('p',{class:'pc-lead'},'1인 추가 입장비와 방문할 활동을 비교합니다.'),
+    purchaseConclusion(trip,brief.budgetPolicy==='limit'),
     controls, announcement, detail));
 };
 
@@ -236,7 +239,14 @@ export const finalView: View = ctx => {
   const brief = readBrief();
   if (!brief) return changeConditions();
   const saved = getPassChoice();
-  if (!saved || saved.confirmedFor !== JSON.stringify(brief)) return empty('방문안을 선택하십시오','현재 방문 조건으로 비교한 뒤 현장에서 사용할 방문안을 선택할 수 있습니다.','/compare','패스별 방문안 비교');
+  const draft=getDraft();
+  const signature=JSON.stringify(draft.visitDays?.length ? {...brief,visitDays:draft.visitDays} : brief);
+  if((draft.visitDays?.length ?? 0)>1){
+    const trip=planCesTripFromDraft(draft).trip;
+    if(!trip) return changeConditions();
+    return multiDayResult(trip,planCesVisit(brief),signature,ctx,true);
+  }
+  if (!saved || saved.confirmedFor !== signature) return empty('방문안을 선택하십시오','현재 방문 조건으로 비교한 뒤 현장에서 사용할 방문안을 선택할 수 있습니다.','/compare','패스별 방문안 비교');
   const plan = planCesVisit(brief);
   const choice = choicesFor(plan.passPlans.plans).find(c => c.key === saved.key);
   if (!choice?.option) return empty('방문안을 다시 선택하십시오','현재 조건으로 이용할 수 있는 구매안을 확인할 수 있습니다.','/compare','패스별 방문안 비교');

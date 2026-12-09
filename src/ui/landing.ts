@@ -34,7 +34,7 @@ export function eventLanding(event: EventIntroduction): View {
             h('figcaption',null,h('span',null,photo.caption),h('span',null,sourceLink(photo.credit,photo.source),' · ',sourceLink(photo.license,photo.licenseUrl),' · 크롭')))),
         h('nav',{class:'event-sources','aria-label':'행사 공식 자료'},event.links.map(link=>sourceLink(link.label+' ↗',link.href))))),
       h('section',{class:'event-apply','aria-labelledby':'apply-title'},h('div',{class:'wrap event-apply-inner'},
-        h('div',null,h('h2',{id:'apply-title'},'BNP 기업 방문 계획'),h('p',null,'출장 목적에 맞는 방문 기업과 패스별 비용, 하루 일정을 검토합니다.')),
+        h('div',null,h('h2',{id:'apply-title'},'BNP 기업 방문 계획'),h('p',null,'출장 목적에 맞는 방문 기업과 패스별 비용, 날짜별 일정을 검토합니다.')),
         h('div',{class:'event-actions'},h('a',{class:'btn btn-primary',href:appHref('/apply'),'data-link':true},'방문 계획 신청'),
           h('a',{href:appHref(event.example.path),'data-link':true},event.example.label)))) )};
   };

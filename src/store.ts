@@ -84,6 +84,18 @@ export function sanitizeDraft(raw: unknown): BriefDraft {
       out[k] = typeof rv === 'string' ? rv.slice(0, 2000) : rv;
     }
   }
+  // Preserve incomplete day rows for form validation. A malformed trip must not silently become a one-day trip.
+  if (typeof r.primaryNote === 'string') out.primaryNote=r.primaryNote.slice(0,400);
+  if (typeof r.companyContext === 'string') out.companyContext = r.companyContext.slice(0,400);
+  if (Array.isArray(r.additionalObjectives)) out.additionalObjectives = r.additionalObjectives.filter(g =>
+    g && ['productCategory','counterpart','productName','salesMarket','nextStep','note'].every(k => typeof g[k] === 'string'));
+  if ('visitDays' in r) {
+    out.visitDays = Array.isArray(r.visitDays) ? r.visitDays.map(day => ({
+      date: typeof day?.date === 'string' ? day.date : '',
+      availStart: typeof day?.availStart === 'string' ? day.availStart : '',
+      availEnd: typeof day?.availEnd === 'string' ? day.availEnd : '',
+    })) : [];
+  }
   return out as unknown as BriefDraft;
 }
 
@@ -134,15 +146,15 @@ export function setUi(ui: UiState): void {
 }
 
 /** 결과 비교에서 고른 구매안과 최종 방문안을 현재 의뢰에만 연결한다. */
-export function getPassChoice(): { key: string; confirmedFor: string | null } | null {
-  const value = read<{ key?: unknown; confirmedFor?: unknown }>(`passChoice.${getActiveSlot()}`);
+export function getPassChoice(): { key: string; confirmedFor: string | null; viewedFor:string|null } | null {
+  const value = read<{ key?: unknown; confirmedFor?: unknown; viewedFor?:unknown }>(`passChoice.${getActiveSlot()}`);
   return typeof value?.key === 'string'
-    ? { key: value.key, confirmedFor: typeof value.confirmedFor === 'string' ? value.confirmedFor : null }
+    ? { key: value.key, viewedFor:typeof value.viewedFor === 'string' ? value.viewedFor : null, confirmedFor: typeof value.confirmedFor === 'string' ? value.confirmedFor : null }
     : null;
 }
 
-export function setPassChoice(key: string, confirmedFor: string | null = null): void {
-  write(`passChoice.${getActiveSlot()}`, { key, confirmedFor });
+export function setPassChoice(key: string, confirmedFor: string | null = null, viewedFor = confirmedFor): void {
+  write(`passChoice.${getActiveSlot()}`, { key, confirmedFor, viewedFor });
 }
 
 /**

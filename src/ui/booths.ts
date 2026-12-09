@@ -160,7 +160,7 @@ export const boothsView: View = (ctx) => {
     live.textContent = remove ? '선택을 취소했습니다.' : '방문 계획에 담았습니다.';
   };
   const controls = (companyId: string, legacyBooth?: string) => {
-    const panel = visitPanel(companyId, brief.date, isSelected, toggleVisit, legacyBooth);
+    const panel = visitPanel(companyId, (draft.visitDays??[draft]).map(d=>d.date), isSelected, toggleVisit, legacyBooth);
     if (panel) buttons.push(...panel.querySelectorAll<HTMLElement>('button[data-visit-kind]'));
     return panel;
   };
@@ -202,7 +202,7 @@ export const boothsView: View = (ctx) => {
       if (next) currentPlan = planCesVisit(next);
     }
     locationHost.replaceChildren(candidateLocations(currentPlan.requestedPasses.items));
-    purchaseHost.replaceChildren(purchasePanel(currentPlan.requestedPasses, currentPlan.selection.brief, changePriority, changeAccess));
+    purchaseHost.replaceChildren(purchasePanel(currentPlan.requestedPasses, currentPlan.selection.brief, changePriority, changeAccess,(draft.visitDays?.length??0)>1));
     for (const btn of buttons) {
       const on = isSelected(btn.dataset.visitKind as VisitKind, btn.dataset.visitId!);
       btn.setAttribute('aria-pressed', String(on));
@@ -330,6 +330,18 @@ export const boothsView: View = (ctx) => {
             h('p', { class: 'shortfall-line' }, `검토한 ${matches.reviewed}곳에서 요청하신 ${COUNTERPART_LABELS[brief.counterpart]} 역할과 제품 관련성을 함께 확인한 우선 추천 기업이 없습니다.`),
             h('p', { class: 'small' }, '관련 발표를 선택해 방문 일정을 검토할 수 있습니다.'),
           ),
+      h('details',{class:'pc-disclosure',open:!!brief.additionalObjectives?.length || !!brief.companyContext || !!brief.primaryNote},
+        h('summary',null,'추천에 반영한 조건과 BNP 확인 사항'),
+        brief.companyContext ? h('p',null,'BNP 확인 요청 · '+brief.companyContext):null,
+        plan.objectiveGroups.map(g=>h('section',null,h('h3',null,g.rank+'순위 · '+PRODUCT_LABELS[g.objective.productCategory]+' · '+COUNTERPART_LABELS[g.objective.counterpart]),
+          g.matches.map(m=>h('p',null,(m.market ? m.market+' 시장 · ' : '')+'근거 확인 '+m.priority.length+'곳'+
+            (m.priority.length?' · '+m.priority.map(x=>x.company.name).join(', '):'')+' / 추가 확인 '+m.conditional.length+'곳'+
+            (m.conditional.length?' · '+m.conditional.map(x=>x.company.name).join(', '):''))),
+          h('p',{class:'small'},'현장에서 논의할 목표 · '+NEXT_STEP_LABELS[g.objective.nextStep]),
+          g.objective.productCategory==='other' && g.objective.productName ? h('p',{class:'small'},
+            g.productTerms.length ? '추천에 반영한 제품 용어 · '+g.productTerms.join(', ') : 'BNP 제품 범위 확인 요청 · '+g.objective.productName):null,
+          g.objective.note ? h('p',null,'BNP 확인 요청 · '+g.objective.note):null,
+          g.objective.salesMarket && !g.matches.some(m=>m.market) ? h('p',null,'BNP 확인 요청 · 해당 역할의 활동 시장 '+g.objective.salesMarket):null))),
       brief.productName ? h('p', { class: 'product-line' }, '우리 제품 · ', brief.productName) : null,
       removedVisits ? h('p', {class:'notice',role:'status'}, `이전에 담은 기업 활동 ${removedVisits}개는 현재 추천 조건에 맞지 않아 이번 일정과 견적에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.`) : null,
       dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 선택한 ${d.name} 부스: ${d.reason}`).join(' ')) : null,

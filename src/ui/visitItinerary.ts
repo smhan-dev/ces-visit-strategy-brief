@@ -42,7 +42,7 @@ export function stopQuestions(plan: VisitPlan, st: Stop): string[] {
   return matches.length ? matches.map(m => m.company.name + ' · ' + m.capability.question) : [st.question];
 }
 
-export function itinerary(plan: VisitPlan, option: RouteOption, fieldMode = false) {
+export function itinerary(plan: VisitPlan, option: Pick<RouteOption, 'stops' | 'moves' | 'lunch'>, fieldMode = false) {
   const timeline = h('ol', { class: 'pc-timeline' });
   const caption = h('p', { class: 'pc-caption', 'aria-live': 'polite' }, '지도에서 번호를 선택하면 해당 방문지를 확인할 수 있습니다.');
   const fieldStop = h('section',{class:'pc-field-stop no-print', 'aria-label':'현장 방문 순서'});

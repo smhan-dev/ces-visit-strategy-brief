@@ -32,7 +32,7 @@ export interface MapModel {
 }
 
 /** 선택한 안의 stops만으로 지도 모델을 만든다. 시간표와 같은 번호를 쓴다. */
-export function buildMapModel(option: RouteOption, ds: Dataset): MapModel {
+export function buildMapModel(option: Pick<RouteOption, 'stops'>, ds: Dataset): MapModel {
   const routeZones = option.stops.map((s) => ds.activities.find((a) => a.id === s.activityId)?.facts.venue.zone);
   const orderOnly = routeZones.some((zone) => zone && !ZONE_FALLBACK[zone]) ||
     option.stops.some((s) => !PIN_POSITIONS[s.activityId] && ds.activities.find((a) => a.id === s.activityId)?.type === 'booth');

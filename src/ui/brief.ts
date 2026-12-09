@@ -1,3 +1,5 @@
+import {visitWindows, extraDates, objectiveFields, contextField} from './tripFields.js';
+import {validateCesTripDraft} from '../events/ces2027/trip.js';
 import {routeBooths} from '../events/ces2027/movement.js';
 import { DATA_VERIFIED_AT, EVENT, PLAN_CONFIG } from '../config.js';
 import { COUNTERPART_LABELS, DATE_LABELS, DATE_SHORT, INDUSTRY_LABELS, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, TOPIC_LABELS } from '../data/labels.js';
@@ -5,7 +7,7 @@ import { CES_DATASET } from '../events/ces2027/program.js';
 import { venueText } from '../engine/format.js';
 import { classifySessions, type SessionChoice } from '../engine/sessionPicker.js';
 import type { CounterpartId, IndustryId, NextStepId, Priority, ProductCategoryId, TargetKind, TopicId } from '../engine/types.js';
-import { reconcileErrors, validateAll, validateStep, type BriefDraft, type FieldError, type FieldId } from '../engine/validate.js';
+import { reconcileErrors, validateStep, type BriefDraft, type FieldError, type FieldId } from '../engine/validate.js';
 import { shortActivityName } from '../engine/verdict.js';
 import { getActiveSlot, getDraft, getStep, markSubmitted, resetExample, saveDraft, setActiveSlot, setStep, setUi, takePendingFocus } from '../store.js';
 import type { View } from '../router.js';
@@ -47,6 +49,7 @@ export const briefView: View = (ctx) => {
   const save = () => saveDraft(draft, slot);
   const set = <K extends keyof BriefDraft>(k: K, v: BriefDraft[K]) => {
     draft = { ...draft, [k]: v };
+    if(draft.visitDays && ['date','availStart','availEnd'].includes(k)) draft.visitDays=visitWindows(draft);
     save();
     if (shown.length) {
       const before = shown.length;
@@ -131,11 +134,12 @@ export const briefView: View = (ctx) => {
     otherInput.hidden = !draft.interestOtherOn;
     const industryOther = textField('industryOther', '기타 업종', draft.industryOther, (v) => set('industryOther', v), { maxlength: 40, autocomplete: 'off' });
     industryOther.hidden = draft.industry !== 'other';
+    const update=(patch:Partial<BriefDraft>,redraw=false)=>{draft={...draft,...patch};save();if(redraw) renderStep(false);};
     const optionalFilled = !!(draft.companyName || draft.industry || draft.interestCompaniesText);
     return [
       radioGroup(
         'productCategory',
-        '우리 제품 또는 기술',
+        '1순위 출장 목적 · 주력 제품 또는 기술',
         (Object.keys(PRODUCT_LABELS) as ProductCategoryId[]).map((k) => [k, PRODUCT_LABELS[k]]),
         draft.productCategory,
         (v) => set('productCategory', v as ProductCategoryId),
@@ -149,8 +153,8 @@ export const briefView: View = (ctx) => {
         draft.counterpart,
         (v) => set('counterpart', v as CounterpartId),
       ),
-      textField('salesMarket', '판매 대상 시장 (선택)', draft.salesMarket, v => set('salesMarket', v),
-        { maxlength: 40, placeholder: '예: 미국' }, '바이어 또는 유통사를 찾을 때 해당 시장의 거래 근거를 함께 확인합니다.'),
+      textField('salesMarket', '희망 시장 (여러 곳은 쉼표로 구분)', draft.salesMarket, v => set('salesMarket', v),
+        { maxlength: 160, placeholder: '예: 미국, 일본' }, '바이어·유통사는 입력한 시장별로 근거를 확인합니다. 한 시장에서라도 근거가 확인되면 해당 시장의 후보로 표시합니다.'),
       radioGroup(
         'nextStep',
         '방문 목표',
@@ -158,9 +162,11 @@ export const briefView: View = (ctx) => {
         draft.nextStep,
         (v) => set('nextStep', v as NextStepId),
       ),
+      contextField(()=>draft,update),
+      objectiveFields(()=>draft,update),
       radioGroup(
         'role',
-        '방문자 역할',
+        '대표 방문자의 주 역할',
         (Object.keys(ROLE_LABELS) as (keyof typeof ROLE_LABELS)[]).map((k) => [k, ROLE_LABELS[k]]),
         draft.role,
         (v) => set('role', v as BriefDraft['role']),
@@ -258,7 +264,7 @@ export const briefView: View = (ctx) => {
     const off = draft.targets
       .filter((t) => t.kind === 'session')
       .map((t) => ds.activities.find((a) => a.id === t.refId))
-      .filter((a) => a && a.facts.timing.kind === 'fixed' && draft.date && a.facts.timing.date !== draft.date);
+      .filter((a) => a && a.facts.timing.kind === 'fixed' && draft.date && !visitWindows(draft).some(d=>d.date===(a.facts.timing as {date:string}).date));
     otherDayNote.textContent = off.length
       ? `고른 발표 ${off.map((a) => `${shortActivityName(a!, ds)}(${DATE_SHORT[(a!.facts.timing as { date: string }).date]})`).join(', ')}는 다른 날입니다. 지우지 않고 충돌로 표시합니다.`
       : '';
@@ -288,7 +294,7 @@ export const briefView: View = (ctx) => {
     return [
       radioGroup(
         'date',
-        '방문일 (CES 2027, 하루)',
+        '첫 방문일 (CES 2027)',
         EVENT.supportedDates.map((day) => [day, DATE_LABELS[day]!]),
         draft.date,
         (v) => {
@@ -322,6 +328,7 @@ export const briefView: View = (ctx) => {
           ),
         ),
       ),
+      extraDates(()=>draft,days=>{set('visitDays',days?.map((r,i)=>i?r:{date:draft.date,availStart:draft.availStart,availEnd:draft.availEnd}));updateDateNote();}),
       h(
         'div',
         { class: 'field' },
@@ -422,7 +429,11 @@ export const briefView: View = (ctx) => {
   };
 
   const activityFields = (): Child[] => {
-    const classify = () => classifySessions({ date: draft.date, availStart: draft.availStart, availEnd: draft.availEnd, targets: draft.targets }, ds, PLAN_CONFIG);
+    const classify = () => {
+      const days=visitWindows(draft);
+      const lists=days.map(d=>classifySessions({...d,targets:draft.targets},ds,PLAN_CONFIG));
+      return {onDate:lists.flatMap(l=>l.onDate),otherDate:lists[0]!.otherDate.filter(c=>!days.some(d=>d.date===(c.activity.facts.timing as {date:string}).date))};
+    };
     const sessionRow = (c: SessionChoice): HTMLElement => {
       const a = c.activity;
       const t = a.facts.timing as { start: string; end: string };
@@ -432,7 +443,7 @@ export const briefView: View = (ctx) => {
         h(
           'div',
           { class: 'pick-main' },
-          h('p', { class: 'pick-title' }, h('span', { class: 'num pick-time' }, `${c.onDate ? '' : DATE_SHORT[(a.facts.timing as {date: string}).date] + ' '}${t.start}–${t.end}`), a.facts.title),
+          h('p', { class: 'pick-title' }, h('span', { class: 'num pick-time' }, `${c.onDate && visitWindows(draft).length===1 ? '' : DATE_SHORT[(a.facts.timing as {date: string}).date] + ' '}${t.start}–${t.end}`), a.facts.title),
           h('p', { class: 'pick-meta' }, `${venueText(a)} · ${accessLabel(a.id)}${a.facts.companyNote ? ` · ${a.facts.companyNote}` : ''}`),
           a.facts.program ? h('div', { class: 'small muted' },
             a.facts.program.conditions.join(' · '), ' ', sourceLink('회차 원문', a.facts.sources[0]!.url)) : null,
@@ -480,7 +491,7 @@ export const briefView: View = (ctx) => {
         priorityControl('booth',a.id,a.facts.title))),
     ]);
 
-    const dateLabel = draft.date ? DATE_LABELS[draft.date] : '선택한 방문일';
+    const dateLabel = visitWindows(draft).map(d=>d.date ? DATE_SHORT[d.date] : '선택한 방문일').join(', ');
     const todayRows = groups.onDate.map(sessionRow);
     const otherRows = groups.otherDate.map(sessionRow);
     const searchable = [...groups.onDate, ...groups.otherDate].map(({activity: a}) =>
@@ -773,7 +784,7 @@ export const briefView: View = (ctx) => {
 
   const onSubmit = (e: Event) => {
     e.preventDefault();
-    const errors = step === 2 ? validateStep(draft, step) : validateAll(draft).errors;
+    const errors = validateCesTripDraft(draft).errors.filter(e=>step!==2 || e.step===2).map(e=>({...e,message:e.step===2 && visitWindows(draft).length>1 ? (e.dayIndex+1)+'번째 방문일 · '+e.message:e.message}));
     if (errors.length) {
       const first = STEP_ORDER.find(section => errors.some(error => error.step === section))!;
       if (first !== step) goTo(first, false);

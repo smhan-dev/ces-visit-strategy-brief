@@ -71,8 +71,12 @@ const cheapest = (purchases: readonly PassOption[]) => purchases.filter((o) => !
   .sort((x, y) => x.spend.known - y.spend.known || x.spend.unknown.length - y.spend.unknown.length)[0];
 
 function priceOf(option: RouteOption | null, budget: number | null, policy: ReturnType<typeof budgetPolicy>): PassPlanPrice {
-  const purchases = option?.pass.options ?? [];
-  const decision = option ? comparePurchases(purchases, budget, policy) : null;
+  return priceOfPurchases(option?.pass.options ?? null, budget, policy);
+}
+
+export function priceOfPurchases(options: readonly PassOption[] | null, budget: number | null, policy: ReturnType<typeof budgetPolicy>): PassPlanPrice {
+  const purchases = options ?? [];
+  const decision = options ? comparePurchases(purchases, budget, policy) : null;
   const lowest = cheapest(purchases);
   return {
     state: decision?.state ?? 'no-route',

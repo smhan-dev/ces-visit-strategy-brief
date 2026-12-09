@@ -150,3 +150,10 @@
  .pc-final .pc-actions .btn-primary {grid-column:1/-1;}
  .pc-final .pc-actions .btn-secondary {padding-inline:7px;}
 }
+
+.trip-answer { margin: 1.2rem 0 1.8rem; padding: 1rem 1.25rem; border-left: 3px solid currentColor; background: var(--paper, #f6f7f5); }
+.trip-answer h2 { margin: 0 0 .6rem; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.trip-answer ul { padding-left: 1.2rem; }
+.secondary-objective, .extra-dates fieldset { margin-block: 1rem; }
+.objective-fields label, .extra-dates label { display: grid; gap: .35rem; min-width: 0; }
+.objective-fields select, .objective-fields input { max-width: 100%; }

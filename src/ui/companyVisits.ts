@@ -8,7 +8,7 @@ import {h} from './dom.js';
 import {sourceLink} from './links.js';
 
 export type VisitKind = 'company' | 'session';
-export function visitPanel(companyId: string, date: string,
+export function visitPanel(companyId: string, dates: readonly string[],
   selected: (kind: VisitKind, id: string) => boolean, toggle: (kind: VisitKind, id: string) => void,
   existingBooth?: string) {
   const sessions = CES_DATASET.activities.filter((a) => a.facts.program?.registrations.some((r) => r.id === companyId));
@@ -31,7 +31,7 @@ export function visitPanel(companyId: string, date: string,
         ? h('p', {class:'small'}, '기업이 시연을 예고한 회차입니다.') : null,
       h('p', {class:'small'}, `${DATE_SHORT[t.date]} ${t.start}–${t.end} · ${venueText(a)} · ${program.admission}`),
       conditions ? h('p', {class:'small'}, conditions) : null,
-      date !== t.date ? h('p', {class:'small'}, '현재 방문일과 다른 날짜입니다.') : null,
+      !dates.includes(t.date) ? h('p', {class:'small'}, '현재 방문일과 다른 날짜입니다.') : null,
       sourceLink('회차 원문', a.facts.sources[0]!.url), ' ', button('session', a.id));
   }
   return h('details', {class:'company-visits'}, h('summary', null, '방문 활동 선택'),

@@ -14,9 +14,9 @@ export type TargetKind = 'booth' | 'session' | 'meeting';
 /** 고객 제품·기술 분류(부스 발견의 제품 관련성 판단에 쓴다) */
 export type ProductCategoryId = 'vehicle-sensor' | 'vehicle-software' | 'physical-ai' | 'food-analysis' | 'other';
 /** 만나고 싶은 상대 유형 */
-export type CounterpartId = 'buyer' | 'distributor' | 'validation-partner' | 'integration-partner' | 'product-provider';
+export type CounterpartId = 'buyer' | 'distributor' | 'validation-partner' | 'integration-partner' | 'product-provider' | 'other';
 /** 현장에서 얻고 싶은 다음 단계 */
-export type NextStepId = 'demo' | 'sample-supply' | 'joint-validation';
+export type NextStepId = 'demo' | 'sample-supply' | 'joint-validation' | 'other';
 
 export interface SourceRef {
   label: string;
@@ -142,7 +142,19 @@ export interface UnlistedTarget {
   priority: Priority;
 }
 
+export interface VisitObjective {
+  productCategory: ProductCategoryId;
+  productName: string;
+  counterpart: CounterpartId;
+  salesMarket: string;
+  nextStep: NextStepId;
+  note: string;
+}
+
 export interface Brief {
+  additionalObjectives?: VisitObjective[];
+  companyContext?: string;
+  primaryNote?: string;
   companyName: string;
   /** 우리 제품·기술 분류. 부스 후보의 제품 관련성 판단에 쓴다. */
   productCategory: ProductCategoryId;
