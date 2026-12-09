@@ -1,0 +1,322 @@
+{
+  "edition": "CES 2027",
+  "start": "2026-12-09T14:48:02+09:00",
+  "end": "2026-12-09T14:48:53+09:00",
+  "url": "https://exhibitors.ces.tech/8_0/explore/exhibitor-gallery.cfm?featured=false",
+  "baseline": "비교기준-1444.json",
+  "count": 4087,
+  "from_today": {
+    "added": [],
+    "removed": []
+  },
+  "from_dec7": {
+    "count_before": 4057,
+    "added": [
+      {
+        "id": "0013000001KYVE2AAP",
+        "name": "Korea Electronics Association",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVE2AAP"
+      },
+      {
+        "id": "0013A00001Ql4j9QAB",
+        "name": "Barsys",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001Ql4j9QAB"
+      },
+      {
+        "id": "0013A00001Tq8O6QAJ",
+        "name": "AAC Acoustic Technologies (Shanghai) Co., Ltd.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001Tq8O6QAJ"
+      },
+      {
+        "id": "0013A00001YUdZRQA1",
+        "name": "Chungnam Univ",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YUdZRQA1"
+      },
+      {
+        "id": "0013A00001YWUlXQAX",
+        "name": "Henka LLC",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWUlXQAX"
+      },
+      {
+        "id": "0013A00001eYSPYQA4",
+        "name": "Tonal",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001eYSPYQA4"
+      },
+      {
+        "id": "0013A00001egfbuQAA",
+        "name": "FrontLane",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001egfbuQAA"
+      },
+      {
+        "id": "0014V000046P7seQAC",
+        "name": "Naqi Logix Inc.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V000046P7seQAC"
+      },
+      {
+        "id": "001Pp00000cROy1IAG",
+        "name": "Tulip Tech",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cROy1IAG"
+      },
+      {
+        "id": "001Pp00000i32trIAA",
+        "name": "Basis",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000i32trIAA"
+      },
+      {
+        "id": "001Pp00000mzsb7IAA",
+        "name": "Advanced Systems USA Inc.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000mzsb7IAA"
+      },
+      {
+        "id": "001Pp00001UUXZSIA5",
+        "name": "DORO",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001UUXZSIA5"
+      },
+      {
+        "id": "001Pp00001XmSM1IAN",
+        "name": "Shure Inc.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001XmSM1IAN"
+      },
+      {
+        "id": "001Pp00001YUmOCIA1",
+        "name": "ALPES Co., Ltd.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001YUmOCIA1"
+      },
+      {
+        "id": "001Pp00002Le0xVIAR",
+        "name": "Mediview XR",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Le0xVIAR"
+      },
+      {
+        "id": "001Pp00002Msi1bIAB",
+        "name": "Cala Health",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Msi1bIAB"
+      },
+      {
+        "id": "001Pp00002WKyCiIAL",
+        "name": "Fluid Wire Robotics srl",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002WKyCiIAL"
+      },
+      {
+        "id": "001Pp00002X2xCsIAJ",
+        "name": "Cogit AI S.r.l.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002X2xCsIAJ"
+      },
+      {
+        "id": "001Pp00002bWBuWIAW",
+        "name": "CAF-Chile Pavilion",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002bWBuWIAW"
+      },
+      {
+        "id": "001Pp00002bw66kIAA",
+        "name": "Elink Realities (Shenzhen) Technology Co., Ltd.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002bw66kIAA"
+      },
+      {
+        "id": "001Pp00002d3fX2IAI",
+        "name": "Harvey's Consultancy Services Zrt.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002d3fX2IAI"
+      },
+      {
+        "id": "001Pp00002dC1kcIAC",
+        "name": "Mizuho",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dC1kcIAC"
+      },
+      {
+        "id": "001Pp00002dG3P7IAK",
+        "name": "Burro",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dG3P7IAK"
+      },
+      {
+        "id": "001Pp00002dUFFBIA4",
+        "name": "Eyeson Co., Ltd",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dUFFBIA4"
+      },
+      {
+        "id": "001Pp00002dVrBrIAK",
+        "name": "PATHFINDER",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dVrBrIAK"
+      },
+      {
+        "id": "001Pp00002dgcPbIAI",
+        "name": "ZYKRR Technologies Pvt. Ltd",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dgcPbIAI"
+      },
+      {
+        "id": "001Pp00002dt7HuIAI",
+        "name": "KEP Inc.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dt7HuIAI"
+      },
+      {
+        "id": "001Pp00002dtGG0IAM",
+        "name": "TAB",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dtGG0IAM"
+      },
+      {
+        "id": "001Pp00002dtTRkIAM",
+        "name": "Space Quarters Inc.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dtTRkIAM"
+      },
+      {
+        "id": "001Pp00002dta51IAA",
+        "name": "SECA",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dta51IAA"
+      },
+      {
+        "id": "001Pp00002dwrCZIAY",
+        "name": "NEUBREZE Inc.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dwrCZIAY"
+      },
+      {
+        "id": "001Pp00002dzwruIAA",
+        "name": "Dongguan Tobon Screws Co., Ltd",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002dzwruIAA"
+      },
+      {
+        "id": "001Pp00002e0BBVIA2",
+        "name": "Jiangsu Netinfor Technology Group Co.,Ltd.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002e0BBVIA2"
+      }
+    ],
+    "removed": [
+      {
+        "id": "0013000001KaNOFAA3",
+        "name": "Shenzhen Premier Exhibition Services Co., Ltd.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNOFAA3"
+      },
+      {
+        "id": "001Pp000027GvzmIAC",
+        "name": "Metaron Co.,Ltd.",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000027GvzmIAC"
+      },
+      {
+        "id": "001Pp00002Wr1yfIAB",
+        "name": "LOOPBOT",
+        "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Wr1yfIAB"
+      }
+    ],
+    "display_name_differences": [
+      {
+        "id": "0013000001KYV8jAAH",
+        "old": "Sirius XM Radio LLC",
+        "current": "SiriusXM"
+      },
+      {
+        "id": "001Pp00001K71bHIAR",
+        "old": "Fanyu Intelligent",
+        "current": "Vanyu Intelligent Technology"
+      },
+      {
+        "id": "001Pp00002POiTfIAL",
+        "old": "Bitsea GmbH",
+        "current": "Bitsea"
+      },
+      {
+        "id": "001Pp00002TKWncIAH",
+        "old": "Aladdin Robotics Holding Inc.",
+        "current": "ALDR Ai Inc."
+      },
+      {
+        "id": "001Pp00002XgPgEIAV",
+        "old": "Beijing Jingbangda Trade Co., Ltd.",
+        "current": "JD Logistics United States Company"
+      },
+      {
+        "id": "001Pp00002dG01PIAS",
+        "old": "Kiwii Move",
+        "current": "Kiwii ai"
+      }
+    ]
+  },
+  "category_count": 49,
+  "category_membership_changes": {
+    "1|191": {
+      "prior": "Artificial Intelligence",
+      "current": "Artificial Intelligence",
+      "added": [
+        "001Pp00002NE3uGIAT"
+      ],
+      "removed": []
+    },
+    "1|218": {
+      "prior": "Sourcing & Manufacturing",
+      "current": "Sourcing & Manufacturing",
+      "added": [
+        "001Pp00002NE3uGIAT"
+      ],
+      "removed": []
+    },
+    "1|215": {
+      "prior": "Robotics",
+      "current": "Robotics",
+      "added": [
+        "001Pp00002NE3uGIAT"
+      ],
+      "removed": []
+    },
+    "1|200": {
+      "prior": "EdTech",
+      "current": "EdTech",
+      "added": [
+        "001Pp00002NE3uGIAT"
+      ],
+      "removed": []
+    }
+  },
+  "categories": {
+    "Accessibility": 112,
+    "Accessories": 505,
+    "Additive Manufacturing & 3D Printing": 61,
+    "AgTech": 76,
+    "Artificial Intelligence": 1373,
+    "Audio": 313,
+    "Beauty Tech": 82,
+    "Biotech": 78,
+    "Blockchain & Digital Assets": 30,
+    "Cloud Computing": 162,
+    "Computing": 211,
+    "Construction & Industrial Tech": 232,
+    "Content & Entertainment": 208,
+    "Cybersecurity": 110,
+    "Drones": 148,
+    "EdTech": 135,
+    "Energy Future": 267,
+    "Enterprise": 340,
+    "Fashion Tech": 85,
+    "Fintech": 54,
+    "Fitness": 187,
+    "Food Tech": 70,
+    "Gaming & Esports": 247,
+    "Health": 496,
+    "Home Entertainment & Office Hardware": 350,
+    "Imaging": 166,
+    "Investment & Venture Capital": 25,
+    "IoT/Sensors": 751,
+    "Lifestyle": 557,
+    "Longevity": 124,
+    "Marketing & Advertising": 157,
+    "Next G & Wireless": 125,
+    "Pet & Animal Tech": 66,
+    "Quantum": 42,
+    "Retail/E-Commerce": 272,
+    "Robotics": 669,
+    "Smart Communities": 222,
+    "Smart Home & Appliances": 729,
+    "Sourcing & Manufacturing": 424,
+    "Space Tech": 72,
+    "Sports": 140,
+    "Startups": 681,
+    "Streaming": 92,
+    "Supply & Logistics": 115,
+    "Sustainability": 291,
+    "Travel & Tourism": 90,
+    "Vehicle Tech & Advanced Mobility": 610,
+    "Video & Display": 283,
+    "XR & Spatial Computing": 199
+  },
+  "updated_category_registration": {
+    "id": "001Pp00002NE3uGIAT",
+    "name": "Agilex Robotics Co., Limited",
+    "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002NE3uGIAT"
+  }
+}
