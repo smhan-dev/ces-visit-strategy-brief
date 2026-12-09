@@ -217,7 +217,6 @@ export const applicationView: View = ctx => {
       h('div',{class:'apply-field'},h('label',{for:'apply-company'},'기업명'),company),
       h('div',{class:'apply-field'},h('label',{for:'apply-email'},'업무 이메일'),email),
       h('div',{class:'apply-field'},h('label',{for:'apply-purpose'},'방문 목적'),purpose),
-      h('p',{class:'apply-privacy'},'로컬 시연용입니다. 예시 이메일을 입력하십시오. 신청 내용은 현재 탭에만 저장됩니다.'),
       h('div',{class:'apply-actions'},h('button',{class:'btn btn-primary',type:'submit'},'방문 계획 신청'),link('/','행사 소개로 돌아가기'))));
 };
 

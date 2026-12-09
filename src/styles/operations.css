@@ -50,7 +50,6 @@
 .application-form {gap:17px;}
 .apply-field {display:grid;gap:6px;}
 .application-form .apply-field :is(input,textarea) {display:block;width:100%;max-width:none;margin:0;}
-.apply-privacy {font-size:.85rem;color:var(--muted);margin:0;}
 .apply-actions {display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;}
 .apply-actions .btn {min-height:46px;}
 .application-receipt {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;border-block:1px solid var(--line);padding:20px 0;margin:0 0 24px;}
