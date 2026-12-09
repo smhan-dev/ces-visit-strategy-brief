@@ -36,7 +36,8 @@ describe('고객이 담은 활동의 입장·구매 판단', () => {
     const health=activities.filter((a)=>a.facts.access.kind==='track' && a.facts.access.trackId==='Health').slice(0,2);
     const brief=request(health.map((a)=>a.id),{heldPass:'standard',budgetPolicy:'limit',budgetUsd:0});
     const open=planCesVisit(brief).requestedPasses.groups[0]!;
-    assert.equal(open.state,'unconfirmed');
+    // 트랙 추가금과 Premium 업그레이드 정산액은 금액을 몰라도 0보다 크므로 $0 절대 예산은 초과입니다.
+    assert.equal(open.state,'over-limit');
     assert.equal(open.pass!.options[0]!.spend.unknown.length,1);
     const paid=planCesVisit({...brief,ownedTracks:['Health']}).requestedPasses.groups[0]!;
     assert.equal(paid.pass!.options[0]!.spend.known,0);

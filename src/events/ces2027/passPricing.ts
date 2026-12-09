@@ -118,7 +118,8 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
       label: '보유 Standard → Premium 업그레이드',
       shortLabel: 'Premium 업그레이드',
       listPrice: null,
-      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', reason: '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
+      // Premium이 Standard보다 비싸므로 정산액은 0보다 크다. 금액은 모르지만 $0 예산으로는 충족할 수 없다.
+      spend: { known: 0, unknown: [{ label: 'Premium 업그레이드 정산 금액', positiveFee: true, reason: '기존 Standard 결제분을 어떻게 정산하는지 공식 금액을 확인하지 못했습니다.' }] },
       conditional: null,
       notes: ['보유 Standard 금액은 다시 청구하지 않습니다. 업그레이드 정산 금액은 확인이 필요합니다.', ...retro],
       unavailable: null,
@@ -131,7 +132,9 @@ function analyzeBasePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, prici
         trackNames:upgradeTracks.map((id) => ds.tracks.find((t) => t.id === id)?.name ?? id),
         options: [upgrade],
         breakEvenAddonUsd: null,
-        phrase: `Premium 업그레이드(기존 구매 포함 유료 트랙 ${upgradeTracks.length}개)`,
+        phrase: owned.size
+          ? `Premium 업그레이드(이미 구매한 ${owned.size}개 포함 유료 트랙 ${upgradeTracks.length}개)`
+          : `Premium 업그레이드(유료 트랙 ${upgradeTracks.length}개)`,
         shortLabel: 'Premium 업그레이드',
         tier: null,
       };

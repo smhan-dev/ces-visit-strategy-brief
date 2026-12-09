@@ -388,7 +388,8 @@ export interface ReasonPoint {
 }
 
 export interface Recommendation {
-  budgetIssue?: {kind:'over-limit'|'unconfirmed'; text:string};
+  /** scope: 필수를 더 담지 못한 원인이면 'must', 필수 없이 선택 활동을 하나도 넣지 못하면 'selected' */
+  budgetIssue?: {kind:'over-limit'|'unconfirmed'; scope:'must'|'selected'; text:string};
   status: RecommendationStatus;
   headline: string;
   reason: string;

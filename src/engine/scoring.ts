@@ -11,6 +11,17 @@ export interface Relevance {
   target: Target | null;
 }
 
+/** 같은 종류·ID를 여러 번 지정하면 하나로 합친다. 하나라도 필수면 필수(입력 순서와 무관). */
+export function mergeTargets(targets: readonly Target[]): Target[] {
+  const out: Target[] = [];
+  for (const t of targets) {
+    const i = out.findIndex((x) => x.kind === t.kind && x.refId === t.refId);
+    if (i < 0) out.push({ ...t });
+    else if (t.priority === 'must') out[i] = { ...out[i]!, priority: 'must' };
+  }
+  return out;
+}
+
 export function findActivityTarget(brief: Brief, activityId: string): Target | null {
   return brief.targets.find((t) => (t.kind === 'booth' || t.kind === 'session') && t.refId === activityId) ?? null;
 }
