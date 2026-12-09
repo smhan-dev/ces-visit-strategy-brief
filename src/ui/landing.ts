@@ -1,70 +1,41 @@
 import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 import { BRAND } from '../config.js';
-import { EXAMPLE_HANBIT } from '../data/examples.js';
+import { EXAMPLE_PASS_COMPARE } from '../data/examples.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { activityLabel, usd } from '../engine/format.js';
 import { planCesVisit } from '../events/ces2027/plan.js';
-import type { Brief, RouteOption } from '../engine/types.js';
-import { shortActivityName } from '../engine/verdict.js';
-import { loadExample, setActiveSlot } from '../store.js';
+import type { RouteOption } from '../engine/types.js';
+import type { PassPlanPrice } from '../engine/passPlans.js';
+import { rangeText } from '../engine/time.js';
+import { setActiveSlot } from '../store.js';
 import type { View } from '../router.js';
-import { h, type Child } from './dom.js';
+import { h } from './dom.js';
 import { appHref } from '../base.js';
 import { productTitle } from './layout.js';
-import { moneyNode } from './shared.js';
 
 const ds = CES_DATASET;
-const BOOTH = 'booth-sonatus';
-const TALK = 'session-sdv-scale';
-
-/** 예시 두 안: 부스만 / 부스 + CMO 발표. 결과 화면과 같은 계산 경로로 만든다. */
-const EXAMPLES: { goal: string; brief: Brief }[] = [
-  { goal: 'Sonatus 부스 방문', brief: EXAMPLE_HANBIT },
-  { goal: '부스 방문 + CMO 발표', brief: { ...EXAMPLE_HANBIT, targets: [...EXAMPLE_HANBIT.targets, { kind: 'session', refId: TALK, priority: 'must' }] } },
-];
-
-function passName(o: RouteOption): string {
-  const m = o.pass.mode;
-  return m === 'standard-only' ? 'Standard' : m === 'standard-or-premium' ? 'Standard + 트랙' : m === 'premium-only' ? 'Premium' : (o.pass.options[0]?.label ?? '');
-}
-
-/** 예시 한 열: 목표 → 패스 → 금액(상태어) → 무엇이 들어가고 빠지는지 */
-function exampleColumn(goal: string, brief: Brief): HTMLElement | null {
-  const o = planCesVisit(brief).rec.options[0];
-  if (!o) return null;
-  const [p0, p1] = o.pass.options;
-  const inRoute = (id: string) => o.stops.some((s) => s.activityId === id);
-  const booth = ds.activities.find((a) => a.id === BOOTH)!;
-  const talk = ds.activities.find((a) => a.id === TALK)!;
-  const item = (ok: boolean, text: string) =>
-    h('li', { class: ok ? 'is-in' : 'is-out' }, h('span', { class: `mk ${ok ? 'mk-check' : 'mk-cross'}`, 'aria-hidden': 'true' }), h('span', { class: 'sr-only' }, ok ? '포함: ' : '제외: '), text);
-  const price: Child = p0 ? [h('span', { class: 'num' }, usd(p0.spend.known)), p0.spend.unknown.length ? ' + 추가금' : ''] : '—';
-  return h(
-    'section',
-    { class: 'pv-col' },
-    h('h3', { class: 'pv-goal' }, goal),
-    h('p', { class: 'pv-pass' }, passName(o)),
-    h('p', { class: 'pv-price' }, price),
-    p0 && p0.spend.unknown.length
-      ? h('p', { class: 'pv-note' }, h('span', { class: 'amt-s is-unknown' }, '추가금 미확인'), p1 ? [' 또는 ', `${p1.label} `, moneyNode(p1)] : null)
-      : null,
-    h(
-      'ul',
-      { class: 'pv-items' },
-      item(inRoute(BOOTH), activityLabel(booth, ds)),
-      inRoute(TALK) ? item(true, `${shortActivityName(talk, ds)} 입장 자격`) : item(false, `${shortActivityName(talk, ds)}`),
-    ),
-  );
+function exampleColumn(option: RouteOption, price: PassPlanPrice) {
+  const cost = price.knownLower === null ? '금액 미확인' : usd(price.knownLower);
+  return h('section', {class:'pv-col'},
+    h('h3',{class:'pv-goal'},option.title),
+    h('p',{class:'pv-price'},cost,price.unknown.length ? h('small',null,' + 추가금 미확인') : null),
+    h('ul',{class:'pv-items'},option.stops.map(stop => {
+      const activity = ds.activities.find(a => a.id === stop.activityId)!;
+      const venue = activity.facts.venue;
+      const name = activity.type === 'booth' ? activityLabel(activity,ds) : (venue.room ?? '') + ' · ' + activity.facts.title;
+      return h('li',null,h('time',null,rangeText(stop.start,stop.end)), h('span',null,name,
+        activity.type === 'booth' ? ' · 방문 제안' : ''));
+    })));
 }
 
 export const landingView: View = (ctx) => {
   const boothCount = ds.activities.filter((a) => a.type === 'booth').length;
   const sessionCount = ds.activities.length - boothCount;
-
-  const openExample = () => {
-    loadExample();
-    ctx.navigate('/routes');
-  };
+  const engine = planCesVisit(EXAMPLE_PASS_COMPARE);
+  const base = engine.passPlans.plans[0];
+  const track = engine.passPlans.plans.find(p => p.id === 'tracks');
+  const alternate = track?.budgetAlternative ?? track;
+  const partner = engine.companyMatches.priority.find(m => m.company.id === '0013A00001eXqrVQAS');
   const openOwn = (e: Event) => {
     e.preventDefault();
     setActiveSlot('own');
@@ -93,15 +64,14 @@ export const landingView: View = (ctx) => {
     ),
     h('section', {class:'band-ink case-study', 'aria-labelledby':'preview-title'},
       h('div', {class:'wrap'},
-        // 서비스 설명 대신 결과물을 미리 보여 준다: 목표 하나가 바뀌면 패스와 금액이 어떻게 달라지는지
         h(
           'aside',
           { class: 'hero-preview', 'aria-labelledby': 'preview-title' },
-          h('h2', { id: 'preview-title', class: 'preview-title' }, '모빌리티 기업 방문 예시'),
-          h('p', { class: 'preview-sub' }, 'CES 2027 · 2026년 11월 26일 등록 가정 · 1인 기준'),
-          h('div', { class: 'pv-cols' }, EXAMPLES.map((x) => exampleColumn(x.goal, x.brief))),
-          h('button', { type: 'button', class: 'btn btn-text btn-on-ink-text', onclick: openExample }, '전체 방문 계획 예시 보기'),
-          h('p', { class: 'preview-foot' }, `CES 2027 공개 일정·전시사 자료 기준 · ${ds.verifiedAt} 확인`),
+          h('h2', { id: 'preview-title', class: 'preview-title' }, '차량용 센서 검증 파트너를 찾는다면'),
+          h('p', { class: 'preview-sub' }, partner ? `센서 시험 환경을 제공하는 ${partner.company.name}를 추천합니다. 부스에서 자사 센서 데이터를 입력하는 방식과 공동 시험 조건을 확인합니다.` : '차량용 센서 제조사의 조건으로 추천 기업을 확인합니다.'),
+          h('div', { class: 'pv-cols' }, base?.option ? exampleColumn(base.option, base.price) : null, alternate?.option ? exampleColumn(alternate.option, alternate.price) : null),
+          h('a', {class:'btn btn-text btn-on-ink-text', href:appHref('/vehicles'), 'data-link':true}, '추천 기업과 근거 보기'),
+          h('p', { class: 'preview-foot' }, '가상 고객 사례 · 12월 8일 등록 가정 · 1인 기준'),
         ),
       ),
     ),

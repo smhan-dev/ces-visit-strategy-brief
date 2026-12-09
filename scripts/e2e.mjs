@@ -126,6 +126,10 @@ const routeCta = (page) => page.locator('.route-cta a[href$="/compare"]');
 const openActivities = (page) => page.getByRole('link',{name:'전체 발표·활동에서 추가'}).click();
 // Preserve the legacy report's price, map, memo and print regression cases on its own URL.
 const openLegacyReport = (page) => page.goto(base + '/routes');
+async function openLegacyExample(page, baseUrl = base + '/') {
+  await page.goto(baseUrl + 'routes');
+  await page.getByRole('button', { name: '방문 계획 예시 보기', exact: true }).click();
+}
 const activeId = (page) => page.evaluate(() => document.activeElement?.id || '');
 
 async function openPanel(page, name) {
@@ -295,8 +299,10 @@ async function mainFlow(width, height, tag) {
   const { ctx, page, log } = await newPage(width, height);
   await page.goto(base + '/');
   const cols = await page.locator('.hero-preview .pv-col').allInnerTexts();
-  check(`${tag} 랜딩: 부스안 미리보기(Standard $149, W218 제외)`, cols.length === 2 && /Standard\n/.test(cols[0]) && cols[0].includes('$149') && cols[0].includes('Sonatus 부스 #5925') && cols[0].includes('W218 발표'), cols[0]?.replace(/\n/g, ' / '));
-  check(`${tag} 랜딩: 발표안 미리보기(Standard + 트랙, 추가금 미확인, Premium $1,450)`, cols[1]?.includes('Standard + 트랙') && cols[1].includes('$149 + 추가금') && cols[1].includes('추가금 미확인') && cols[1].includes('Premium') && cols[1].includes('$1,450') && cols[1].includes('W218 발표 입장 자격'), cols[1]?.replace(/\n/g, ' / '));
+  check(`${tag} 차량 센서 예시의 기본안은 Standard $349·dSPACE 부스·W232 발표`,
+    cols.length === 2 && ['Standard','$349','dSPACE','W232'].every(part => cols[0].includes(part)), cols[0]);
+  check(`${tag} 같은 의뢰의 유료안은 Connect2Car·W218 발표와 미확인 추가금을 표시`,
+    ['Connect2Car','$349','추가금 미확인','W218'].every(part => cols[1]?.includes(part)), cols[1]);
   const landingText = await page.locator('main').innerText();
   check(`${tag} 랜딩: 서비스 설명 문구·3단 소개 없음`, !/한 명의 CES 하루|이 브리프가 답하는 질문|핵심 판단 예시|결과 화면과 같은 계산/.test(landingText));
   const landing = await page.evaluate(() => {
@@ -326,7 +332,7 @@ async function mainFlow(width, height, tag) {
   await smallTargets(page, `${tag} 랜딩`);
   await page.screenshot({ path: join(outDir, `${tag}-1-landing.png`), fullPage: true });
 
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(page);
   await page.waitForURL('**/routes');
   const exampleHeadline = await page.locator('main h1').innerText();
   check(`${tag} 예시 결과: Standard $149`, exampleHeadline.includes('Standard 패스($149)') && !exampleHeadline.includes('Premium'), exampleHeadline);
@@ -875,7 +881,7 @@ async function scenarioAB(width, height, tag) {
 async function exampleEqualsManual(width, height, tag) {
   const ex = await newPage(width, height);
   await ex.page.goto(base + '/');
-  await ex.page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(ex.page);
   await ex.page.waitForURL('**/routes');
   const exH = await ex.page.locator('main h1').innerText();
   const exT = await ex.page.locator('table.compare').innerText();
@@ -914,7 +920,7 @@ async function exampleOwn(width, height, tag) {
   await radio(page, 'productCategory', 'vehicle-sensor');
   await radio(page, 'counterpart', 'distributor');
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(page);
   await page.waitForURL('**/routes');
   // 예시를 고친다: 입장 예산 $300 → $500
   await page.getByRole('button', { name: '조건 확인·수정' }).click();
@@ -929,7 +935,7 @@ async function exampleOwn(width, height, tag) {
     counterpart: await page.locator('input[name="r-counterpart"][value="distributor"]').isChecked(),
   };
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(page);
   await page.waitForURL('**/routes');
   const exBudget = await page.locator('.verdict-sub').innerText();
   check(`${tag} 예시 ↔ 내 입력: 양쪽 값 보존`, own.product && own.counterpart && exBudget.includes('$500'), `${JSON.stringify(own)} / ${exBudget.slice(0, 60)}`);
@@ -955,7 +961,7 @@ async function exampleOwn(width, height, tag) {
 async function clipboardDenied(tag) {
   const { ctx, page, log } = await newPage(1280, 900, { clipboard: 'deny' });
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(page);
   await page.waitForURL('**/routes');
   await page.getByRole('button', { name: '미팅 준비 메모 복사' }).click();
   await page.locator('.copy-status').filter({ hasText: /막았습니다/ }).waitFor({ timeout: 5000 }).catch(() => {});
@@ -1188,13 +1194,28 @@ async function hosting(tag) {
     check(`${tag} 하위 경로 ${PREFIX}${p}: 화면·스타일 로드`, h1.includes(want) && css === '17px', `${h1.slice(0, 30)} / ${css}`);
   }
   check(`${tag} 하위 경로: 자산 4xx 없음`, bad.length === 0, bad.join(' '));
-  await page.goto(sub);
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
-  await page.waitForURL(`**${PREFIX}routes`);
+  await openLegacyExample(page, sub);
+  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === PREFIX + 'routes');
   const navHrefs = await page.locator('.site-nav a, .site-header .brand, .jumps a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   check(`${tag} 하위 경로: 이동 주소·링크가 기준 경로 안에 있음`, navHrefs.every((h) => h.startsWith(PREFIX)), navHrefs.join(' '));
   await page.reload();
   check(`${tag} 하위 경로: 결과 새로고침 유지`, (await page.locator('main h1').innerText()).includes('Standard 패스($149)'));
+  await page.goto(sub + 'example/');
+  await page.waitForURL(`**${PREFIX}compare`);
+  const selected = page.locator('.pc-timeline');
+  const comparisonText = await selected.innerText();
+  check(`${tag} 하위 경로 패스 예시에서 차량 센서 고객의 실제 부스와 발표 표시`,
+    ['dSPACE','W232'].every(term => comparisonText.includes(term)));
+  await page.reload();
+  check(`${tag} 하위 경로 패스 비교 새로고침 유지`, (await selected.innerText()).includes('W232'));
+  await page.goto(sub + 'vehicles/');
+  await page.waitForURL(`**${PREFIX}booths`);
+  check(`${tag} 하위 경로 추천 예시에서 차량용 센서 조건과 dSPACE 기업 카드 표시`,
+    (await page.locator('.context-line').innerText()).includes('차량용 센서') &&
+    (await candNames(page)).includes('dSPACE'));
+  await page.reload();
+  check(`${tag} 하위 경로 차량 센서 기업 선택 새로고침 유지`, (await candNames(page)).includes('dSPACE'));
+  check(`${tag} 새 예시 하위 경로 자산 4xx 없음`, bad.length === 0, bad.join(' '));
   check(`${tag} 하위 경로 콘솔 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
   await ctx.close();
   srv.close();

@@ -38,3 +38,8 @@
   .venue-photo figcaption {font-size:11px;}
 }
 @media print {.foot-links {display:none;}}
+
+.case-study .preview-sub {line-height:1.65; margin-top:12px;}
+.case-study .pv-price small {font-size:.64em;}
+.case-study .pv-items li {display:block;margin-top:10px;}
+.case-study .pv-items time {display:block;color:var(--ink-muted);font-size:.85em;font-variant-numeric:tabular-nums;}

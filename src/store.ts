@@ -7,7 +7,7 @@ import type { Target, UnlistedTarget } from './engine/types.js';
  * sessionStorage를 쓸 수 없는 환경에서는 메모리에만 둔다(새로고침 시 사라짐).
  */
 
-const examples = {example:EXAMPLE_HANBIT, 'pass-example':EXAMPLE_PASS_COMPARE, 'tour-example':EXAMPLE_VENUE_VISITS};
+const examples = {example:EXAMPLE_HANBIT, 'sensor-example':EXAMPLE_PASS_COMPARE, 'tour-example':EXAMPLE_VENUE_VISITS};
 export type ExampleSlot = keyof typeof examples;
 export type Slot = 'own' | ExampleSlot;
 
@@ -88,7 +88,8 @@ export function sanitizeDraft(raw: unknown): BriefDraft {
 }
 
 export function getActiveSlot(): Slot {
-  const slot = read<Slot>('active');
+  const slot = read<Slot | 'pass-example'>('active');
+  if (slot === 'pass-example') return 'sensor-example';
   return typeof slot === 'string' && Object.hasOwn(examples, slot) ? slot : 'own';
 }
 

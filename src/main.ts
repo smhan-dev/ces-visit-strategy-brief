@@ -33,14 +33,14 @@ const notFound: View = (ctx) => ({
 
 const root = document.getElementById('app');
 if (root) {
-  const exampleView = (sample: ExampleSlot): View => (ctx) => {
+  const exampleView = (sample: ExampleSlot, path = '/compare'): View => (ctx) => {
     loadExample(sample);
-    window.history.replaceState({}, '', appHref('/compare'));
-    return compareView(ctx);
+    window.history.replaceState({}, '', appHref(path));
+    return path === '/booths' ? boothsView(ctx) : compareView(ctx);
   };
   const routes: Record<string, View> = {
     '/': landingView, '/program': programView, '/brief': briefView, '/booths': boothsView,
-    '/routes': routesView, '/compare': compareView, '/plan': finalView, '/example': exampleView('pass-example'), '/tour': exampleView('tour-example'),
+    '/routes': routesView, '/compare': compareView, '/plan': finalView, '/example': exampleView('sensor-example'), '/vehicles': exampleView('sensor-example', '/booths'), '/tour': exampleView('tour-example'),
   };
   if (isLocalDemo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
   const router = createRouter(root, routes, notFound, layout);
