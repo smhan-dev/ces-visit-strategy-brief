@@ -48,7 +48,7 @@ export const programView: View = (ctx) => {
             if (!draft.date) draft.date = timing.date;
             setActiveSlot('own');
             saveDraft(draft);
-            setStep(1);
+            setStep(2);
             ctx.navigate('/brief');
           }}, '방문 계획에 담기'))
       ));

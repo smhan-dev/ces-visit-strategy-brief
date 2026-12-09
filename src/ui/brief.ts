@@ -15,9 +15,15 @@ import { productTitle } from './layout.js';
 import { answerItems, answersList, clearControl, TERMS, takeFlash } from './shared.js';
 
 const ds = CES_DATASET;
-const STEP_TITLES = ['방문 목적', '일정·예산', '발표·미팅'] as const;
+// Store and validation use stable section IDs. Customer-facing order is conditions first.
+const STEP_ORDER = [2, 1, 3] as const;
+const STEP_TITLES = { 1: '방문 목적', 2: '방문 조건', 3: '방문 활동 추가' } as const;
 /** 단계 제목 아래 한 줄: 서비스 설명이 아니라 사용자에게 묻는 말 */
-const STEP_QUESTIONS = ['이번 CES에서 어떤 상대를 만나 무엇을 논의하고 싶으십니까?', '방문 일정과 예산을 입력합니다.', '참석할 발표나 만나고 싶은 기업이 있습니까?'] as const;
+const STEP_QUESTIONS = {
+  1: '어떤 기업을 만나 무엇을 논의하고 싶으십니까?',
+  2: '방문일과 시간을 정하고, 이미 구매한 패스와 추가 입장 예산을 입력합니다.',
+  3: '방문하고 싶은 부스와 발표를 담고 우선순위를 정합니다.',
+} as const;
 
 function errorSlot(field: FieldId): HTMLElement {
   return h('p', { class: 'field-error', id: `err-${field}`, 'data-error-for': field, hidden: true });
@@ -35,7 +41,7 @@ export const briefView: View = (ctx) => {
   const errorBox = h('div', { class: 'error-summary', role: 'alert', tabindex: '-1', 'aria-labelledby': 'err-title', hidden: true });
   const stepHost = h('div', { class: 'step-host' });
   const live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
-  /** 3단계에서 값이 바뀔 때 요약·버튼 문구를 다시 맞춘다 */
+  /** 활동 선택에서 값이 바뀔 때 요약·버튼 문구를 다시 맞춘다 */
   let onDraftChange: (() => void) | null = null;
 
   const save = () => saveDraft(draft, slot);
@@ -118,9 +124,9 @@ export const briefView: View = (ctx) => {
     );
   };
 
-  /* ---------- 1단계: 방문 목적 ---------- */
+  /* ---------- 방문 목적 ---------- */
 
-  const step1 = (): Child[] => {
+  const purposeFields = (): Child[] => {
     const otherInput = textField('interestOther', '기타 관심 분야', draft.interestOther, (v) => set('interestOther', v), { maxlength: 40, autocomplete: 'off' });
     otherInput.hidden = !draft.interestOtherOn;
     const industryOther = textField('industryOther', '기타 업종', draft.industryOther, (v) => set('industryOther', v), { maxlength: 40, autocomplete: 'off' });
@@ -245,7 +251,7 @@ export const briefView: View = (ctx) => {
     ];
   };
 
-  /* ---------- 2단계: 일정·예산 ---------- */
+  /* ---------- 방문 조건 ---------- */
 
   const otherDayNote = h('p', { class: 'field-note', id: 'date-note', 'aria-live': 'polite' });
   const updateDateNote = () => {
@@ -259,7 +265,7 @@ export const briefView: View = (ctx) => {
     otherDayNote.hidden = off.length === 0;
   };
 
-  const step2 = (): Child[] => {
+  const conditionFields = (): Child[] => {
     updateDateNote();
     const budgetInput = h('input', {
       id: 'f-budget',
@@ -272,7 +278,7 @@ export const briefView: View = (ctx) => {
     });
     const budgetPolicy = radioGroup('budgetPolicy', '입장 예산 적용 방식',
       [['target','희망 예산'],['limit','절대 상한']], draft.budgetPolicy, (v) => set('budgetPolicy',v as BriefDraft['budgetPolicy']),
-      '희망 예산은 초과액을 함께 보여줍니다. 절대 상한은 예산 안에서 금액이 확인된 일정만 제안합니다.');
+      '희망 예산을 넘으면 초과액을 표시합니다. 절대 상한을 선택하면 예산 이내에서 확인된 방문안을 우선합니다.');
     budgetPolicy.hidden = draft.budgetUndecided;
     const receipts = (field: 'ownedTracks' | 'ownedTickets', options: {id:string;name:string}[]) => options.map((o) =>
       h('label',{class:'choice-opt'}, h('input',{type:'checkbox',value:o.id,checked:draft[field].includes(o.id),
@@ -296,7 +302,7 @@ export const briefView: View = (ctx) => {
         'fieldset',
         { class: 'field', id: 'f-avail', 'aria-describedby': 'why-avail' },
         h('legend', null, '방문 가능 시간 (현지 PST)'),
-        h('p', { class: 'why', id: 'why-avail' }, `부스 방문은 ${PLAN_CONFIG.boothWindow.start}–${PLAN_CONFIG.boothWindow.end} 사이 한 곳당 ${PLAN_CONFIG.boothVisitMin}분으로 제안합니다(공식 운영시간 아님).`),
+        h('p', { class: 'why', id: 'why-avail' }, `부스 한 곳당 방문 시간은 ${PLAN_CONFIG.boothVisitMin}분으로 계획합니다. 행사장 운영시간은 부스별로 확인합니다.`),
         h(
           'div',
           { class: 'inline-fields' },
@@ -396,7 +402,7 @@ export const briefView: View = (ctx) => {
     ];
   };
 
-  /* ---------- 3단계: 발표·미팅(필요할 때만) ---------- */
+  /* ---------- 추가 활동 선택 ---------- */
 
   const flagsText = (c: SessionChoice): string => {
     const f: string[] = [];
@@ -415,7 +421,7 @@ export const briefView: View = (ctx) => {
     return f.join(' · ');
   };
 
-  const step3 = (): Child[] => {
+  const activityFields = (): Child[] => {
     const classify = () => classifySessions({ date: draft.date, availStart: draft.availStart, availEnd: draft.availEnd, targets: draft.targets }, ds, PLAN_CONFIG);
     const sessionRow = (c: SessionChoice): HTMLElement => {
       const a = c.activity;
@@ -615,7 +621,7 @@ export const briefView: View = (ctx) => {
         h('h3', { class: 'col-label' }, '선택한 활동'),
         items.length ? h('ul', { class: 'chosen-list' }, items) : h('p', { class: 'small' }, '선택 사항입니다.'),
       );
-      submitBtn.textContent = '부스 후보 보기';
+      submitBtn.textContent = '기업·활동 선택으로 돌아가기';
       // 패널 안 행의 충돌·다른 날 표시만 갱신(다시 그리지 않아 초점 유지)
       for (const c of [...g.onDate, ...g.otherDate]) {
         const el = stepHost.querySelector<HTMLElement>(`[data-flag-for="${c.activity.id}"]`);
@@ -718,10 +724,10 @@ export const briefView: View = (ctx) => {
 
   function renderStepper() {
     stepper.replaceChildren(
-      ...STEP_TITLES.map((t, i) => {
-        const n = (i + 1) as 1 | 2 | 3;
-        const state = n === step ? 'current' : n < step ? 'done' : 'todo';
-        const labelNode = [h('span', { class: 'step-num num' }, String(n)), h('span', null, t), state === 'done' ? h('span', { class: 'sr-only' }, ' (입력함, 눌러서 수정)') : null];
+      ...STEP_ORDER.map((n, i) => {
+        const t = n === 3 ? '기업·활동 선택' : STEP_TITLES[n];
+        const state = n === step ? 'current' : i < STEP_ORDER.indexOf(step) ? 'done' : 'todo';
+        const labelNode = [h('span', { class: 'step-num num' }, String(i + 1)), h('span', null, t), state === 'done' ? h('span', { class: 'sr-only' }, ' (입력함, 눌러서 수정)') : null];
         return h(
           'li',
           { class: `step ${state}`, 'aria-current': state === 'current' ? 'step' : null },
@@ -734,40 +740,22 @@ export const briefView: View = (ctx) => {
   function renderStep(focus: boolean) {
     onDraftChange = null;
     renderStepper();
-    const body = step === 1 ? step1() : step === 2 ? step2() : step3();
-    // 단계 제목이 이 화면의 h1이다(번호는 위 단계 표시가 보여 준다)
-    const heading = h('h1', { class: 'step-title', tabindex: '-1', 'data-step': String(step) }, h('span', { class: 'sr-only' }, `3단계 중 ${step}단계: `), STEP_TITLES[step - 1]);
-    const question = h('p', { class: 'step-q' }, STEP_QUESTIONS[step - 1]);
-    const nextLabel = step === 1 ? '다음: 일정·예산' : '다음: 발표·미팅';
-    const nav = h(
-      'div',
-      { class: 'form-nav' },
-      step > 1 ? h('button', { type: 'button', class: 'btn btn-text', onclick: () => goTo((step - 1) as 1 | 2) }, '이전 단계') : null,
-      step < 3
-        ? h(
-            'button',
-            {
-              type: 'button',
-              class: 'btn btn-primary',
-              onclick: () => {
-                const errs = validateStep(draft, step);
-                if (errs.length) {
-                  shown = errs.filter((e, i) => errs.findIndex((x) => x.field === e.field) === i);
-                  renderErrors(true);
-                } else goTo((step + 1) as 2 | 3);
-              },
-            },
-            nextLabel.replace('다음: ', '다음 단계 · '),
-          )
-        : null,
-    );
+    const body = step === 1 ? purposeFields() : step === 2 ? conditionFields() : activityFields();
+    const screenNumber = STEP_ORDER.indexOf(step) + 1;
+    const heading = h('h1', { class: 'step-title', tabindex: '-1', 'data-step': String(step) },
+      h('span', { class: 'sr-only' }, `${screenNumber}단계 · `), STEP_TITLES[step]);
+    const question = h('p', { class: 'step-q' }, STEP_QUESTIONS[step]);
+    const nav = h('div', {class:'form-nav'},
+      step === 1 ? h('button', { type: 'button', class: 'btn btn-text', onclick: () => goTo(2) }, '이전 단계') : null,
+      step === 3 ? null : h('button', { type:'submit', class:'btn btn-primary' },
+        step === 2 ? '다음 단계 · 방문 목적' : '추천 기업·활동 보기'));
     const answers =
-      step > 1
+      step !== 2
         ? h(
             'section',
             { class: 'answers-box', 'aria-labelledby': 'answers-h' },
             h('h2', { id: 'answers-h', class: 'col-label' }, '입력한 조건'),
-            answersList(answerItems(draft, { include: step === 2 ? [1] : [1, 2] }), ctx, (it) => {
+            answersList(answerItems(draft, { include: step === 1 ? [2] : [2, 1] }), ctx, (it) => {
               if (typeof it.step === 'number') {
                 goTo(it.step, false);
                 focusField(it.focusId);
@@ -778,21 +766,24 @@ export const briefView: View = (ctx) => {
           )
         : null;
     stepHost.replaceChildren(heading, question, h('div', { class: 'step-body' }, body), nav, answers ?? '');
-    document.title = `${STEP_TITLES[step - 1]} · 방문 조건 · ${productTitle()}`;
+    document.title = `${STEP_TITLES[step]} · 방문 조건 · ${productTitle()}`;
     renderErrors(false);
     if (focus) heading.focus();
   }
 
   const onSubmit = (e: Event) => {
     e.preventDefault();
-    if (step < 3) return;
-    const { errors } = validateAll(draft);
+    const errors = step === 2 ? validateStep(draft, step) : validateAll(draft).errors;
     if (errors.length) {
-      const first = Math.min(...errors.map((x) => x.step)) as 1 | 2 | 3;
+      const first = STEP_ORDER.find(section => errors.some(error => error.step === section))!;
       if (first !== step) goTo(first, false);
       const errs = errors.filter((x) => x.step === first);
       shown = errs.filter((er, i) => errs.findIndex((x) => x.field === er.field) === i);
       renderErrors(true);
+      return;
+    }
+    if (step === 2) {
+      goTo(1);
       return;
     }
     markSubmitted(slot);
@@ -807,7 +798,7 @@ export const briefView: View = (ctx) => {
     h(
       'div',
       { class: 'wrap narrow' },
-      slot === 'example'
+      slot !== 'own'
         ? h(
             'div',
             { class: 'notice' },
@@ -849,7 +840,7 @@ export const briefView: View = (ctx) => {
 
   renderStep(false);
   return {
-    title: `${STEP_TITLES[step - 1]} · 방문 조건 · ${productTitle()}`,
+    title: `${STEP_TITLES[step]} · 방문 조건 · ${productTitle()}`,
     node,
     afterMount: () => (pending ? focusField(pending.id) : false),
   };

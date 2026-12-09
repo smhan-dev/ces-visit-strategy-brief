@@ -1,4 +1,4 @@
-import { EXAMPLE_HANBIT } from './data/examples.js';
+import { EXAMPLE_HANBIT, EXAMPLE_PASS_COMPARE, EXAMPLE_VENUE_VISITS } from './data/examples.js';
 import { briefToDraft, emptyDraft, type BriefDraft } from './engine/validate.js';
 import type { Target, UnlistedTarget } from './engine/types.js';
 
@@ -7,7 +7,9 @@ import type { Target, UnlistedTarget } from './engine/types.js';
  * sessionStorage를 쓸 수 없는 환경에서는 메모리에만 둔다(새로고침 시 사라짐).
  */
 
-export type Slot = 'own' | 'example';
+const examples = {example:EXAMPLE_HANBIT, 'pass-example':EXAMPLE_PASS_COMPARE, 'tour-example':EXAMPLE_VENUE_VISITS};
+export type ExampleSlot = keyof typeof examples;
+export type Slot = 'own' | ExampleSlot;
 
 export interface UiState {
   optionId: string | null;
@@ -86,7 +88,8 @@ export function sanitizeDraft(raw: unknown): BriefDraft {
 }
 
 export function getActiveSlot(): Slot {
-  return read<Slot>('active') === 'example' ? 'example' : 'own';
+  const slot = read<Slot>('active');
+  return typeof slot === 'string' && Object.hasOwn(examples, slot) ? slot : 'own';
 }
 
 export function setActiveSlot(slot: Slot): void {
@@ -95,7 +98,7 @@ export function setActiveSlot(slot: Slot): void {
 
 export function getDraft(slot: Slot = getActiveSlot()): BriefDraft {
   const raw = read<unknown>(`draft.${slot}`);
-  if (raw === null) return slot === 'example' ? briefToDraft(EXAMPLE_HANBIT) : emptyDraft();
+  if (raw === null) return slot === 'own' ? emptyDraft() : briefToDraft(examples[slot]);
   return sanitizeDraft(raw);
 }
 
@@ -104,7 +107,7 @@ export function saveDraft(draft: BriefDraft, slot: Slot = getActiveSlot()): void
 }
 
 export function isSubmitted(slot: Slot = getActiveSlot()): boolean {
-  return slot === 'example' ? true : read<boolean>(`submitted.${slot}`) === true;
+  return slot !== 'own' || read<boolean>(`submitted.${slot}`) === true;
 }
 
 export function markSubmitted(slot: Slot = getActiveSlot()): void {
@@ -113,7 +116,7 @@ export function markSubmitted(slot: Slot = getActiveSlot()): void {
 
 export function getStep(): 1 | 2 | 3 {
   const n = read<number>(`step.${getActiveSlot()}`);
-  return n === 2 || n === 3 ? n : 1;
+  return n === 1 || n === 3 ? n : 2;
 }
 
 export function setStep(step: 1 | 2 | 3): void {
@@ -129,20 +132,35 @@ export function setUi(ui: UiState): void {
   write(`ui.${getActiveSlot()}`, ui);
 }
 
+/** 결과 비교에서 고른 구매안과 최종 방문안을 현재 의뢰에만 연결한다. */
+export function getPassChoice(): { key: string; confirmedFor: string | null } | null {
+  const value = read<{ key?: unknown; confirmedFor?: unknown }>(`passChoice.${getActiveSlot()}`);
+  return typeof value?.key === 'string'
+    ? { key: value.key, confirmedFor: typeof value.confirmedFor === 'string' ? value.confirmedFor : null }
+    : null;
+}
+
+export function setPassChoice(key: string, confirmedFor: string | null = null): void {
+  write(`passChoice.${getActiveSlot()}`, { key, confirmedFor });
+}
+
 /**
  * 예시 보기: 예시 칸을 활성화한다. 이 탭에서 예시를 이미 고쳤다면 그 값을 보존한다
  * (예시 ↔ 내 입력을 오가도 양쪽 값이 남는다). 처음 값이 필요하면 resetExample을 쓴다.
  */
-export function loadExample(): void {
-  if (read<unknown>('draft.example') === null) resetExample();
-  setActiveSlot('example');
+export function loadExample(slot: ExampleSlot = 'example'): void {
+  setActiveSlot(slot);
+  if (read<unknown>(`draft.${slot}`) === null) resetExample();
 }
 
 /** 예시를 가상 프로필 처음 값으로 되돌린다. */
 export function resetExample(): void {
-  write('draft.example', briefToDraft(EXAMPLE_HANBIT));
-  write('step.example', 1);
-  write('ui.example', { optionId: null, stopNumber: null });
+  const active = getActiveSlot();
+  const slot = active === 'own' ? 'example' : active;
+  saveDraft(briefToDraft(examples[slot]), slot);
+  write(`step.${slot}`, 2);
+  st.removeItem(PREFIX + 'passChoice.' + slot);
+  write(`ui.${slot}`, { optionId: null, stopNumber: null });
 }
 
 /** 결과·부스 화면의 ‘수정’ 링크가 가리킬 질문. 화면 상태일 뿐 고객 입력 값은 아니다. */
@@ -164,8 +182,8 @@ export function takePendingFocus(): PendingFocus | null {
 
 /** 입력 지우기: 이 탭에 저장한 브리프·예시 수정값·화면 상태를 모두 지운다. */
 export function clearAll(): void {
-  for (const slot of ['own', 'example'] as const) {
-    for (const k of ['draft', 'submitted', 'step', 'ui']) st.removeItem(`${PREFIX}${k}.${slot}`);
+  for (const slot of ['own', ...Object.keys(examples)]) {
+    for (const k of ['draft', 'submitted', 'step', 'ui', 'passChoice']) st.removeItem(`${PREFIX}${k}.${slot}`);
   }
   st.removeItem(PREFIX + 'focus');
   setActiveSlot('own');

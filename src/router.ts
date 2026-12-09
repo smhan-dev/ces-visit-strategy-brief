@@ -19,11 +19,11 @@ export function createRouter(root: HTMLElement, routes: Record<string, View>, no
   let lastPath = '';
   const render = (opts: { focusMain?: boolean } = {}) => {
     const path = normalizePath(toAppPath(window.location.pathname));
-    lastPath = path;
     const view = routes[path] ?? notFound;
     const out = view(ctx);
     document.title = out.title;
-    root.replaceChildren(wrap(path, out.node));
+    lastPath = normalizePath(toAppPath(window.location.pathname));
+    root.replaceChildren(wrap(lastPath, out.node));
     const handled = out.afterMount?.() === true;
     if (opts.focusMain && !handled) {
       const h1 = root.querySelector<HTMLElement>('main h1');

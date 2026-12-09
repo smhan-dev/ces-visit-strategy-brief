@@ -1,0 +1,196 @@
+import { appHref, BASE_PATH } from '../base.js';
+import { COUNTERPART_LABELS } from '../data/labels.js';
+import { getDraft } from '../store.js';
+import type { View } from '../router.js';
+import { h } from './dom.js';
+import { sourceReview } from './sourceReview.js';
+
+export interface ConsultPlan {
+  title: string;
+  purchase: string;
+  cost: string;
+  stops: string[];
+  notes?: string[];
+}
+
+interface ConsultDraft {
+  id: string;
+  plan: ConsultPlan;
+  company: string;
+  visit: string;
+  purpose: string;
+}
+
+const stages = ['신규 접수', '검토 중', '회신 대기', '상담 완료'] as const;
+interface Inquiry extends ConsultDraft {
+  email: string;
+  request: string;
+  created: string;
+  assignee: string;
+  stage: string;
+  memo: string;
+}
+
+export function isLocalDemo(): boolean {
+  return ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
+}
+
+const memory = new Map<string, string>();
+let usingMemory = false;
+const storageKey = (key: string) => 'ces-consult.v1.' + BASE_PATH + key;
+function read(key: string): unknown {
+  try {
+    const name = storageKey(key);
+    const raw = usingMemory ? memory.get(name) : window.sessionStorage.getItem(name);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+function write(key: string, value: unknown) {
+  const name = storageKey(key);
+  const raw = JSON.stringify(value);
+  memory.set(name, raw);
+  try { window.sessionStorage.setItem(name, raw); }
+  catch { usingMemory = true; }
+}
+
+function validDraft(v: unknown): v is ConsultDraft {
+  if (!v || typeof v !== 'object') return false;
+  const draft = v as ConsultDraft;
+  const p = draft.plan;
+  return ['id','company','visit','purpose'].every(k => typeof (v as Record<string, unknown>)[k] === 'string')
+    && !!p && typeof p.title === 'string' && typeof p.purchase === 'string' && typeof p.cost === 'string'
+    && Array.isArray(p.stops) && p.stops.every(s => typeof s === 'string')
+    && (p.notes === undefined || (Array.isArray(p.notes) && p.notes.every(s => typeof s === 'string')));
+}
+
+function inquiries(): Inquiry[] {
+  const saved = read('inquiries');
+  return Array.isArray(saved) ? saved.filter((v): v is Inquiry => validDraft(v) &&
+    ['email','request','created','assignee','stage','memo'].every(k => typeof (v as unknown as Record<string, unknown>)[k] === 'string')) : [];
+}
+
+export function setConsultPlan(plan: ConsultPlan) {
+  if (!isLocalDemo()) return;
+  const b = getDraft();
+  write('selection', {
+    id: crypto.randomUUID(), plan, company: b.companyName || '', visit: [b.date, b.availStart && b.availEnd && b.availStart + '–' + b.availEnd].filter(Boolean).join(' · '),
+    purpose: [b.productName, b.counterpart && COUNTERPART_LABELS[b.counterpart], b.salesMarket].filter(Boolean).join(' · '),
+  });
+}
+
+const link = (path: string, label: string, primary = false) => h('a', {
+  href: appHref(path), 'data-link': true, class: 'btn ' + (primary ? 'btn-primary' : 'btn-secondary'),
+}, label);
+
+function frame(title: string, lead: string, ...children: HTMLElement[]) {
+  return { title: title + ' · BLT & Partners', node: h('section', {class:'page band-paper ops-page'},
+    h('div', {class:'wrap'}, h('h1', {class:'page-title'}, title), h('p', {class:'lead-sm ops-lead'}, lead), children)) };
+}
+
+function planSummary(draft: ConsultDraft) {
+  const {plan} = draft;
+  return h('section', {class:'ops-box ops-plan'}, h('h2', null, '신청 방문안'), h('h3', null, plan.title),
+    h('dl', {class:'ops-facts'},
+      h('dt', null, '방문 일정'), h('dd', null, draft.visit || '미지정'),
+      draft.purpose ? [h('dt', null, '방문 목적'), h('dd', null, draft.purpose)] : null,
+      h('dt', null, '구매 항목'), h('dd', null, plan.purchase),
+      h('dt', null, '입장비'), h('dd', null, plan.cost)),
+    plan.stops.length ? h('ol', {class:'ops-stops'}, plan.stops.map(s => h('li', null, s))) : null,
+    plan.notes?.length ? h('details', null, h('summary', null, '현장 확인 사항'), h('ul', null, plan.notes.map(s => h('li', null, s)))) : null);
+}
+
+export const consultView: View = (ctx) => {
+  if (!isLocalDemo()) return frame('상담 안내', '상담 접수는 로컬 미리보기에서 체험할 수 있습니다.', link('/plan', '최종 방문안'));
+  const chosen = read('selection');
+  if (!validDraft(chosen)) return frame('방문 상담', '패스별 방문안을 비교하고 상담할 방문안을 선택하십시오.', link('/compare', '방문안 비교', true));
+  if (inquiries().some(i => i.id === chosen.id)) {
+    return frame('예시 접수를 마쳤습니다.', '신청 당시 방문안과 요청 사항을 이 탭에 저장했습니다. BLT에 전송된 내용은 없습니다.',
+      h('div', {class:'ops-actions'}, link('/operator', '운영자 접수함 보기', true), link('/plan', '방문안으로 돌아가기')));
+  }
+
+  const company = h('input', {id:'consult-company', required:true, maxLength:80, value: chosen.company || '예시 고객사', autocomplete:'off'});
+  const email = h('input', {id:'consult-email', value:'contact@example.com', readOnly:true, type:'email'});
+  const request = h('textarea', {id:'consult-request', required:true, maxLength:650, rows:4, placeholder:'예: 방문할 기업에 제품 검증 절차를 문의하고 싶습니다.'});
+  const form = h('form', {class:'ops-box ops-form', onsubmit:(e:SubmitEvent) => {
+    e.preventDefault();
+    if (!company.value.trim() || !request.value.trim()) {
+      const empty = !company.value.trim() ? company : request;
+      empty.setCustomValidity('내용을 입력하십시오.'); empty.reportValidity();
+      empty.addEventListener('input', () => empty.setCustomValidity(''), {once:true});
+      return;
+    }
+    const saved = inquiries();
+    if (!saved.some(i => i.id === chosen.id)) write('inquiries', [{
+      ...chosen, company:company.value.trim(), email:email.value, request:request.value.trim(), created:new Date().toISOString(),
+      assignee:'', stage:stages[0], memo:'',
+    }, ...saved]);
+    ctx.rerender({focusMain:true});
+  }}, h('h2', null, '상담 요청'),
+    h('label', {for:'consult-company'}, '기업명'), company,
+    h('label', {for:'consult-email'}, '예시 회신 이메일'), email,
+    h('label', {for:'consult-request'}, '요청 사항'), request,
+    h('button', {class:'btn btn-primary', type:'submit'}, '예시 상담 접수'));
+  return frame('방문 상담', '로컬 시연입니다. 예시 연락처를 사용하며, 요청은 현재 탭에만 저장됩니다.',
+    h('div', {class:'ops-grid'}, planSummary(chosen), form), h('div', {class:'ops-actions'}, link('/plan','방문안으로 돌아가기')));
+};
+
+function localTime(iso: string) {
+  const time = new Date(iso);
+  return Number.isNaN(time.valueOf()) ? '접수일 미상' : time.toLocaleString('ko-KR', {
+    timeZone:'Asia/Seoul', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false,
+  });
+}
+
+export const operatorView: View = () => {
+  if (!isLocalDemo()) return frame('운영 안내', '운영자 시연은 로컬 미리보기에서 이용할 수 있습니다.', link('/', '처음 화면'));
+  const section = h('div', {class:'ops-content'});
+  const inboxButton = h('button', {type:'button', onclick:() => showSection(false)}, '상담 접수함');
+  const dataButton = h('button', {type:'button', onclick:() => showSection(true)}, '행사 자료 검토');
+  function showSection(data: boolean) {
+    inboxButton.setAttribute('aria-pressed', String(!data));
+    dataButton.setAttribute('aria-pressed', String(data));
+    if (data) {
+      const ids = read('marked-sources');
+      const marked = new Set<string>(Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : []);
+      section.replaceChildren(sourceReview(marked, updated => write('marked-sources', updated)));
+    } else showInbox();
+  }
+  function showInbox(selected?: string, focus = false) {
+    const entries = inquiries();
+    const selectedEntry = entries.find(i => i.id === selected) ?? entries[0];
+    if (!selectedEntry) {
+      section.replaceChildren(h('section', {class:'ops-empty ops-box'}, h('h2', null, '접수된 상담이 없습니다.'),
+        h('p', null, '최종 방문안에서 예시 상담을 접수하면 고객 요청과 방문안을 이곳에서 확인할 수 있습니다.'),
+        link('/compare', '방문안 비교로 이동')));
+      return;
+    }
+    const heading = h('h2', {tabindex:'-1'}, selectedEntry.company);
+    const stage = h('select', {id:'ops-stage'}, stages.map(s => h('option', {value:s, selected:s===selectedEntry.stage}, s)));
+    const assignee = h('input', {id:'ops-owner', maxLength:60, value:selectedEntry.assignee, placeholder:'담당자 이름'});
+    const memo = h('textarea', {id:'ops-memo', rows:3, maxLength:1200}, selectedEntry.memo);
+    const message = h('p', {role:'status', class:'small'});
+    const list = h('section', {class:'ops-box ops-list'}, h('h2', null, '접수 목록 · ' + entries.length),
+      entries.map(i => h('button', {type:'button','aria-pressed': String(i.id === selectedEntry.id), onclick:() => showInbox(i.id, true)},
+        h('strong', null, i.company), h('span', null, i.stage + ' · ' + (i.assignee || '미배정')), h('small', null, localTime(i.created)))) );
+    const detail = h('section', {class:'ops-detail'},
+      h('div', {class:'ops-box'}, heading, h('p', {class:'small'}, localTime(selectedEntry.created) + ' 접수 · 한국 시각'),
+        h('dl', {class:'ops-facts'}, h('dt', null, '예시 연락처'), h('dd', null, selectedEntry.email),
+          h('dt', null, '고객 요청'), h('dd', {class:'ops-verbatim'}, selectedEntry.request))),
+      planSummary(selectedEntry), h('form', {class:'ops-box ops-form', onsubmit:(e:SubmitEvent) => {
+        e.preventDefault();
+        write('inquiries', inquiries().map(i => i.id === selectedEntry.id
+          ? {...i, stage:stage.value, assignee:assignee.value.trim(), memo:memo.value.trim()} : i));
+        const row = list.querySelector('button[aria-pressed="true"] span');
+        if (row) row.textContent = stage.value + ' · ' + (assignee.value.trim() || '미배정');
+        message.textContent = '처리 내용을 저장했습니다.';
+      }}, h('h2', null, '처리 기록'), h('label', {for:'ops-owner'}, '담당자'), assignee,
+        h('label', {for:'ops-stage'}, '진행 상태'), stage, h('label', {for:'ops-memo'}, '내부 메모'), memo,
+        h('button', {class:'btn btn-primary', type:'submit'}, '처리 내용 저장'), message));
+    section.replaceChildren(h('div', {class:'ops-inbox'}, list, detail));
+    if (focus) heading.focus();
+  }
+  showSection(false);
+  return frame('상담 운영', '로컬 시연 화면입니다. 이 탭에서 접수한 상담과 행사 자료를 확인합니다.',
+    h('nav', {class:'ops-tabs','aria-label':'운영 업무'}, inboxButton, dataButton), section);
+};

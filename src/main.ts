@@ -6,6 +6,9 @@ import { boothsView } from './ui/booths.js';
 import { routesView } from './ui/routes.js';
 import { layout, productTitle } from './ui/layout.js';
 import { h } from './ui/dom.js';
+import { compareView, finalView } from './ui/passComparison.js';
+import { consultView, operatorView, isLocalDemo } from './ui/consultation.js';
+import { loadExample, type ExampleSlot } from './store.js';
 import { appHref } from './base.js';
 
 const notFound: View = (ctx) => ({
@@ -30,6 +33,16 @@ const notFound: View = (ctx) => ({
 
 const root = document.getElementById('app');
 if (root) {
-  const router = createRouter(root, { '/': landingView, '/program': programView, '/brief': briefView, '/booths': boothsView, '/routes': routesView }, notFound, layout);
+  const exampleView = (sample: ExampleSlot): View => (ctx) => {
+    loadExample(sample);
+    window.history.replaceState({}, '', appHref('/compare'));
+    return compareView(ctx);
+  };
+  const routes: Record<string, View> = {
+    '/': landingView, '/program': programView, '/brief': briefView, '/booths': boothsView,
+    '/routes': routesView, '/compare': compareView, '/plan': finalView, '/example': exampleView('pass-example'), '/tour': exampleView('tour-example'),
+  };
+  if (isLocalDemo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
+  const router = createRouter(root, routes, notFound, layout);
   router.render();
 }

@@ -1,6 +1,6 @@
 // 정적 빌드 마무리: HTML·CSS 복사, SPA 경로용 index.html 복제, 폰트 CSS 생성.
 // 사용: node scripts/build.mjs --clean (tsc 전에 dist 비우기) / node scripts/build.mjs (tsc 후 자산 복사)
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,7 +18,10 @@ if (!existsSync(join(dist, 'assets', 'js', 'main.js'))) {
 }
 
 mkdirSync(join(dist, 'assets'), { recursive: true });
-copyFileSync(join(root, 'src', 'styles', 'app.css'), join(dist, 'assets', 'app.css'));
+const styleDir = join(root, 'src', 'styles');
+const styles = ['app.css', ...readdirSync(styleDir).filter(name => name.endsWith('.css') && name !== 'app.css').sort()];
+writeFileSync(join(dist, 'assets', 'app.css'), styles.map(name => readFileSync(join(styleDir, name), 'utf8')).join('\n'));
+cpSync(join(root, 'public', 'images'), join(dist, 'assets', 'images'), {recursive: true});
 
 // 새로고침·직접 접근 시 빈 화면이 되지 않도록 각 경로에 같은 셸을 둔다.
 // 자산 경로는 상대 경로라 도메인 루트와 하위 경로(GitHub Pages 프로젝트 사이트 등) 모두에서 동작한다.
@@ -27,7 +30,7 @@ if (!shell.includes('"./assets/')) {
   console.error('index.html의 자산 경로는 ./assets/ 로 시작해야 합니다.');
   process.exit(1);
 }
-for (const route of ['', 'brief', 'booths', 'routes', 'program']) {
+for (const route of ['', 'brief', 'booths', 'routes', 'program', 'compare', 'plan', 'example', 'tour', 'consult', 'operator']) {
   const dir = join(dist, route);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), route ? shell.replaceAll('"./assets/', '"../assets/') : shell);

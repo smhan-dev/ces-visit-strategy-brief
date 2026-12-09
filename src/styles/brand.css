@@ -1,0 +1,40 @@
+/* bnp.ac의 검정·주황 대비, Poppins 영문 제목, Pretendard 한글 본문을 따른다. */
+.hero-ces, .site-header.on-ink {background:#0c0c0d;}
+.hero-ces {padding:0;}
+.ces-hero-grid {display:grid;grid-template-columns:minmax(0, .94fr) minmax(0, 1.06fr);align-items:center;gap:clamp(32px,5vw,80px);padding-block:clamp(35px,5vw,76px) clamp(35px,4vw,64px);}
+.edition-line {margin:0 0 26px;font-family:var(--font-display);font-size:12px;letter-spacing:.14em;font-weight:600;color:#eee;}
+.edition-line span {color:var(--orange);margin-inline:8px;}
+.hero-ces h1.display {font-size:clamp(52px,6.2vw,90px);line-height:1.03;letter-spacing:-.064em;margin:0 0 25px;}
+.hero-ces h1 span {display:block;}
+.hero-ces h1 .accent {font-size:.85em;margin-top:8px;letter-spacing:-.075em;}
+.hero-ces .lead {max-width:24em;color:#d7d6d4;font-size:clamp(16px,1.4vw,19px);line-height:1.65;}
+.hero-ces .cta-row {margin-top:26px;}
+.hero-example {border:1px solid #999;color:white;}
+.hero-example:hover {background:#29292b;}
+.venue-photo {position:relative;margin:0;background:#373332;}
+.venue-photo img {display:block;width:100%;height:clamp(320px,34vw,490px);object-fit:cover;object-position:center;}
+.venue-photo figcaption {padding:10px 0 0;background:#0c0c0d;color:#d8d8d8;display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:13px/1.5 var(--font-display);}
+.venue-photo figcaption span {color:#fff;font-weight:600;}
+.case-study {border-top:1px solid #424244;padding:32px 0 40px;}
+.case-study .hero-preview {display:grid;grid-template-columns:minmax(200px,.72fr) minmax(0,1.7fr);column-gap:clamp(24px,5vw,85px);align-items:start;}
+.case-study .preview-title {font-size:clamp(19px,2vw,28px)!important;letter-spacing:-.045em;margin:0;}
+.case-study .preview-sub {grid-column:1;grid-row:2;margin:4px 0 0;}
+.case-study .pv-cols {grid-column:2;grid-row:1 / span 4;}
+.case-study .pv-goal {color:#eee!important;}
+.case-study .preview-foot {grid-column:1;}
+.case-study .hero-preview>.btn {grid-column:1;justify-self:start;}
+.foot-links {display:flex;gap:24px;flex-wrap:wrap;font-weight:650;margin-bottom:10px;}
+.foot-links a {display:inline-flex;align-items:center;min-height:44px;}
+.site-header {background:#fff;}
+.site-header .wordmark {font-size:19px;letter-spacing:-.06em;}
+.site-header .site-nav a[aria-current=page] {border-color:var(--orange-ui);}
+@media(max-width:759px) {
+  .ces-hero-grid {grid-template-columns:1fr;gap:26px;}
+  .hero-ces h1.display {font-size:clamp(49px,10.5vw,72px);}
+  .edition-line {margin-bottom:18px;}
+  .venue-photo img {height:auto;aspect-ratio:1.95;}
+  .case-study .hero-preview {display:block;}
+  .case-study .preview-sub {margin:4px 0 17px;}
+  .venue-photo figcaption {font-size:11px;}
+}
+@media print {.foot-links {display:none;}}

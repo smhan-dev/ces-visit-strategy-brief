@@ -2,6 +2,7 @@ import { MAP_VIEWBOX, WEST_FLOOR_SPLIT_X } from '../data/map.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { buildMapModel } from '../engine/mapModel.js';
 import type { RouteOption } from '../engine/types.js';
+import { venueText } from '../engine/format.js';
 import { rangeText } from '../engine/time.js';
 import { h, s } from './dom.js';
 
@@ -14,7 +15,8 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void): S
   const used = new Set(model.usedZones);
   const svg = s('svg', {
     class: 'route-map',
-    viewBox: `0 0 ${MAP_VIEWBOX.w} ${MAP_VIEWBOX.h}`,
+    viewBox: `0 0 ${MAP_VIEWBOX.w} ${model.orderOnly ? Math.max(72, model.pins.length * 72) : MAP_VIEWBOX.h}`,
+    'data-map-mode': model.orderOnly ? 'order' : 'schematic',
     role: 'group',
     'aria-labelledby': 'map-svg-title map-svg-desc',
   });
@@ -113,7 +115,7 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void): S
     if (model.orderOnly) {
       g.querySelectorAll('.pin-label,.pin-label-bg').forEach((el) => el.remove());
       const a = CES_DATASET.activities.find((activity) => activity.id === p.activityId)!;
-      g.append(s('text', {x: p.x + 30, y: p.y + 5, class: 'zone-label'}, a.facts.venue.booth ? p.zone + ' · ' + a.facts.venue.booth : a.facts.venue.building));
+      g.append(s('text', {x: p.x + 30, y: p.y + 5, class: 'zone-label'}, venueText(a)));
     }
     svg.append(g);
   }

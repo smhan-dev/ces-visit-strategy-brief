@@ -59,11 +59,7 @@ export function purchasePanel(data: RequestedPasses, brief: Brief, edit?: EditPr
         h('option',{value:'nice',selected:item.priority==='nice'},'선택 방문'))
         : h('span', {class:'small'}, item.priority === 'must' ? '필수 방문' : '선택 방문'));
   };
-  return h('section',{class:'purchase-review exhibit', 'aria-label':'선택한 활동의 패스 비교'},
-    h('h2',{class:'col-label'},'선택한 활동의 패스 비교'),
-    data.items.length ? [
-      h('p',{class:'small'}, '방문일·가용 시간에 넣을 수 있는 활동의 입장 조건과 1인 추가 결제액을 비교합니다. 시간표에 넣을 수 없는 활동은 따로 표시합니다.'),
-      h('ul',{class:'plain-list'},data.items.map(itemRow)),
+  const breakdown = data.items.length ? [
       data.groups.map((g) => h('section',{class:'purchase-group','data-scope':g.title, 'data-state':g.state},
         h('h3',null,g.title), g.pending.length && g.pass ? h('p',{class:'small'},'아래 금액은 입장 조건을 확인한 활동의 소계입니다.') : null,
         h('p',{class:'purchase-conclusion'},conclusion(g,brief)),
@@ -90,5 +86,14 @@ export function purchasePanel(data: RequestedPasses, brief: Brief, edit?: EditPr
       data.groups.some((g) => g.pass && g.state !== 'ineligible' && g.state !== 'over-limit' && g.state !== 'exclusive' && g.state !== 'must-conflict' &&
         g.pass.options.some((o) => !o.unavailable && (brief.heldPass === 'none' || o.spend.known > 0 || o.spend.unknown.length)))
         ? sourceLink('CES 공식 등록처',passFacts.purchase) : null
-    ] : h('p',{class:'small'},'방문할 부스나 발표를 담으면 필요한 패스와 추가 비용을 비교합니다.'));
+    ] : [];
+  const heading = edit ? '선택한 활동' : '선택한 활동의 패스 비교';
+  return h('section',{class:'purchase-review exhibit','aria-label':heading},
+    h('h2',{class:'col-label'},heading),
+    data.items.length ? [
+      h('p',{class:'small'},edit ? '꼭 방문할 활동과 시간이 맞으면 방문할 활동을 구분합니다.' :
+        '방문일·가용 시간에 넣을 수 있는 활동의 입장 조건과 1인 추가 결제액을 비교합니다.'),
+      h('ul',{class:'plain-list'},data.items.map(itemRow)),
+      edit ? h('details',null,h('summary',null,'선택한 활동의 입장·견적 근거'),breakdown) : breakdown,
+    ] : h('p',{class:'small'},'기업의 방문 활동을 담거나 전체 발표에서 원하는 회차를 추가할 수 있습니다.'));
 }
