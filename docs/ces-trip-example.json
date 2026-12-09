@@ -1,0 +1,333 @@
+{
+  "input": {
+    "companyName": "한빛모빌리티",
+    "productCategory": "vehicle-software",
+    "productName": "차량 데이터 수집 소프트웨어(가상)",
+    "counterpart": "validation-partner",
+    "nextStep": "demo",
+    "interestCompanies": [],
+    "excludedBooths": [],
+    "industry": "oem-parts",
+    "industryOther": "",
+    "interests": [],
+    "interestOther": "",
+    "role": "bizdev",
+    "outcome": "partner",
+    "targets": [
+      {
+        "kind": "session",
+        "refId": "session-ey-disposable-car",
+        "priority": "must"
+      },
+      {
+        "kind": "booth",
+        "refId": "booth-sonatus",
+        "priority": "must"
+      }
+    ],
+    "unlisted": [],
+    "registrationDate": "2026-12-08",
+    "budgetUsd": 349,
+    "heldPass": "none",
+    "delegation": "none",
+    "transportUsd": null,
+    "mealsUsd": null,
+    "budgetPolicy": "limit",
+    "visitDays": [
+      {
+        "date": "2027-01-06",
+        "availStart": "11:00",
+        "availEnd": "11:40"
+      },
+      {
+        "date": "2027-01-07",
+        "availStart": "10:30",
+        "availEnd": "10:55"
+      }
+    ]
+  },
+  "output": {
+    "editionId": "ces-2027",
+    "currency": "USD",
+    "timezone": "America/Los_Angeles",
+    "recommendationState": "selected",
+    "recommendedPlanId": "standard",
+    "plans": [
+      {
+        "id": "standard",
+        "purchasePlanId": "standard",
+        "label": "Standard",
+        "days": [
+          {
+            "date": "2027-01-06",
+            "availStart": "11:00",
+            "availEnd": "11:40",
+            "activityIds": [
+              "session-ey-disposable-car"
+            ],
+            "lunch": null,
+            "lunchWarning": null,
+            "stops": [
+              {
+                "activityId": "session-ey-disposable-car",
+                "start": 660,
+                "end": 700,
+                "timeKind": "official"
+              }
+            ]
+          },
+          {
+            "date": "2027-01-07",
+            "availStart": "10:30",
+            "availEnd": "10:55",
+            "activityIds": [
+              "booth-sonatus"
+            ],
+            "lunch": null,
+            "lunchWarning": null,
+            "stops": [
+              {
+                "activityId": "booth-sonatus",
+                "start": 630,
+                "end": 655,
+                "timeKind": "proposed"
+              }
+            ]
+          }
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 349,
+          "confirmedUpper": 349,
+          "unknown": [],
+          "conditional": false
+        },
+        "pass": {
+          "mode": "standard-only",
+          "trackIds": [],
+          "trackNames": [],
+          "options": [
+            {
+              "id": "standard",
+              "label": "Standard",
+              "shortLabel": "Standard",
+              "listPrice": {
+                "known": 349,
+                "unknown": []
+              },
+              "spend": {
+                "known": 349,
+                "unknown": []
+              },
+              "conditional": null,
+              "notes": [],
+              "unavailable": null,
+              "budget": {
+                "status": "within",
+                "budget": 349,
+                "diff": 0,
+                "text": "입장 예산($349) 안입니다. 남는 금액은 $0입니다."
+              }
+            }
+          ],
+          "breakEvenAddonUsd": null,
+          "phrase": "Standard",
+          "shortLabel": "Standard",
+          "tier": {
+            "label": "2026-12-01~2027-01-09 등록 정가",
+            "standard": 349,
+            "premium": 1750
+          }
+        },
+        "requestedCount": 2,
+        "missedMust": [],
+        "searchLimited": false,
+        "separateTickets": []
+      },
+      {
+        "id": "tracks",
+        "purchasePlanId": "tracks",
+        "label": "Standard",
+        "days": [
+          {
+            "date": "2027-01-06",
+            "availStart": "11:00",
+            "availEnd": "11:40",
+            "activityIds": [
+              "session-ey-disposable-car"
+            ],
+            "lunch": null,
+            "lunchWarning": null,
+            "stops": [
+              {
+                "activityId": "session-ey-disposable-car",
+                "start": 660,
+                "end": 700,
+                "timeKind": "official"
+              }
+            ]
+          },
+          {
+            "date": "2027-01-07",
+            "availStart": "10:30",
+            "availEnd": "10:55",
+            "activityIds": [
+              "booth-sonatus"
+            ],
+            "lunch": null,
+            "lunchWarning": null,
+            "stops": [
+              {
+                "activityId": "booth-sonatus",
+                "start": 630,
+                "end": 655,
+                "timeKind": "proposed"
+              }
+            ]
+          }
+        ],
+        "price": {
+          "state": "confirmed",
+          "knownLower": 349,
+          "confirmedUpper": 349,
+          "unknown": [],
+          "conditional": false
+        },
+        "pass": {
+          "mode": "standard-only",
+          "trackIds": [],
+          "trackNames": [],
+          "options": [
+            {
+              "id": "standard",
+              "label": "Standard",
+              "shortLabel": "Standard",
+              "listPrice": {
+                "known": 349,
+                "unknown": []
+              },
+              "spend": {
+                "known": 349,
+                "unknown": []
+              },
+              "conditional": null,
+              "notes": [],
+              "unavailable": null,
+              "budget": {
+                "status": "within",
+                "budget": 349,
+                "diff": 0,
+                "text": "입장 예산($349) 안입니다. 남는 금액은 $0입니다."
+              }
+            }
+          ],
+          "breakEvenAddonUsd": null,
+          "phrase": "Standard",
+          "shortLabel": "Standard",
+          "tier": {
+            "label": "2026-12-01~2027-01-09 등록 정가",
+            "standard": 349,
+            "premium": 1750
+          }
+        },
+        "requestedCount": 2,
+        "missedMust": [],
+        "searchLimited": false,
+        "separateTickets": []
+      },
+      {
+        "id": "premium",
+        "purchasePlanId": "premium",
+        "label": "Premium",
+        "days": [
+          {
+            "date": "2027-01-06",
+            "availStart": "11:00",
+            "availEnd": "11:40",
+            "activityIds": [
+              "session-ey-disposable-car"
+            ],
+            "lunch": null,
+            "lunchWarning": null,
+            "stops": [
+              {
+                "activityId": "session-ey-disposable-car",
+                "start": 660,
+                "end": 700,
+                "timeKind": "official"
+              }
+            ]
+          },
+          {
+            "date": "2027-01-07",
+            "availStart": "10:30",
+            "availEnd": "10:55",
+            "activityIds": [
+              "booth-sonatus"
+            ],
+            "lunch": null,
+            "lunchWarning": null,
+            "stops": [
+              {
+                "activityId": "booth-sonatus",
+                "start": 630,
+                "end": 655,
+                "timeKind": "proposed"
+              }
+            ]
+          }
+        ],
+        "price": {
+          "state": "over-limit",
+          "knownLower": 1750,
+          "confirmedUpper": 1750,
+          "unknown": [],
+          "conditional": false
+        },
+        "pass": {
+          "mode": "premium-only",
+          "trackIds": [],
+          "trackNames": [],
+          "options": [
+            {
+              "id": "premium",
+              "label": "Premium",
+              "shortLabel": "Premium",
+              "listPrice": {
+                "known": 1750,
+                "unknown": []
+              },
+              "spend": {
+                "known": 1750,
+                "unknown": []
+              },
+              "conditional": null,
+              "notes": [
+                "Premium은 트랙 세션 입장을 포함합니다. 좌석·개별 초청은 보장하지 않습니다."
+              ],
+              "unavailable": null,
+              "budget": {
+                "status": "over",
+                "budget": 349,
+                "diff": 1401,
+                "text": "확인된 입장비 $1,750만으로 입장 예산($349)을 $1,401 넘습니다."
+              }
+            }
+          ],
+          "breakEvenAddonUsd": null,
+          "phrase": "Premium",
+          "shortLabel": "Premium",
+          "tier": {
+            "label": "2026-12-01~2027-01-09 등록 정가",
+            "standard": 349,
+            "premium": 1750
+          }
+        },
+        "requestedCount": 2,
+        "missedMust": [],
+        "searchLimited": false,
+        "separateTickets": []
+      }
+    ]
+  }
+}

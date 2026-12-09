@@ -15,3 +15,4 @@ export { createCatalogPlanner } from './planner.js';
 export type { EventCatalog, EventRequest, VisitActivity, EventPass, EventOffer, EventRules } from './catalog.js';
 export type { CompanyCatalog, CompanyRequest, CompanyRegistration, Capability, Evidence } from '../engine/companyMatch.js';
 export type { VisitTiming, MovementLeg } from './schedule.js';
+export { allocateTrip, type TripCandidate } from './trip.js';

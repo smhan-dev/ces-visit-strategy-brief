@@ -41,6 +41,8 @@ export interface BriefDraft {
   outcome: OutcomeId | '';
   targets: Target[];
   unlisted: UnlistedTarget[];
+  /** New trip form. Missing on existing single-day drafts. */
+  visitDays?: {date: DateId | ''; availStart: string; availEnd: string}[];
   date: DateId | '';
   availStart: string;
   availEnd: string;

@@ -53,3 +53,5 @@ console.log(chosen.price.confirmedUpper, result.currency, chosen.schedule.stops.
 ## 기존 CES 결과 대조
 
 저장소 안에서는 `src/events/ces2027/headless.ts`의 `ces2027Planner`를 선택해 `planEvent(ces2027Planner, { editionId: 'ces-2027', brief })`로 호출합니다. `brief`는 기존 CES 의뢰 타입입니다. 사이트의 입력 검사와 추천 함수를 그대로 거쳐 기존 결과를 반환합니다. 이 CES 전용 연결 코드는 사이트 저장소에서 사용합니다. 별도 행사로 전달하는 `dist-headless/`는 공통 코드만 담습니다.
+
+공통 패키지의 `allocateTrip`은 후보마다 방문 가능한 날짜를 받아, 하루 일정이 성립하는지와 출장 전체의 구매 조건을 행사 연결부에 확인하며 날짜별로 한 번씩 배치합니다. 단일 날짜용 `createCatalogPlanner`와 별도로 호출할 수 있습니다. CES 연결 예시와 UI 필드는 소스 저장소의 `docs/CES-복수일-UI-인계.md`에 있습니다.

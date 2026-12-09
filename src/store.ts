@@ -82,6 +82,14 @@ export function sanitizeDraft(raw: unknown): BriefDraft {
       out[k] = typeof rv === 'string' ? rv.slice(0, 2000) : rv;
     }
   }
+  // Preserve incomplete day rows for form validation. A malformed trip must not silently become a one-day trip.
+  if ('visitDays' in r) {
+    out.visitDays = Array.isArray(r.visitDays) ? r.visitDays.map(day => ({
+      date: typeof day?.date === 'string' ? day.date : '',
+      availStart: typeof day?.availStart === 'string' ? day.availStart : '',
+      availEnd: typeof day?.availEnd === 'string' ? day.availEnd : '',
+    })) : [];
+  }
   return out as unknown as BriefDraft;
 }
 
