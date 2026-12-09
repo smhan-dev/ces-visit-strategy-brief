@@ -15,7 +15,7 @@ import { h } from './dom.js';
 import { companyRationale } from './companyCards.js';
 import { sourceLink } from './links.js';
 import { moneyNode } from './shared.js';
-import { activityTitle, itinerary, stopQuestions, stopSummary, type VisitPlan } from './visitItinerary.js';
+import { stopPlace, activityTitle, itinerary, stopQuestions, stopSummary, type VisitPlan } from './visitItinerary.js';
 
 interface Choice {
   key: string;
@@ -105,16 +105,41 @@ function notesFor(plan: VisitPlan, choice: Choice) {
   ])];
 }
 
+function exactPrice(price: PassPlanPrice) {
+  return !price.conditional && !price.unknown.length && price.confirmedUpper === price.knownLower
+    ? price.knownLower : null;
+}
+
+function spendChange(choice: Choice, base: Choice) {
+  if (!choice.option || !base.option) return '비교할 일정 없음';
+  if (choice.key === base.key) return '기준 금액';
+  const from = exactPrice(base.price);
+  const to = exactPrice(choice.price);
+  if (from === null || to === null) return '차액 확인 필요';
+  const change = to - from;
+  return change ? usd(Math.abs(change)) + (change > 0 ? ' 추가' : ' 절감') : '차이 없음';
+}
+
 function difference(choice: Choice, base: Choice) {
-  if (choice.key === base.key) return null;
-  const added = choice.activityIds.filter(id => !base.activityIds.includes(id));
-  const lost = base.activityIds.filter(id => !choice.activityIds.includes(id));
-  return h('section',{class:'pc-diff','aria-label':'기본안 대비 방문 변화'},
-    h('h3',null,'기본안과 달라지는 방문'),
-    added.length || lost.length ? h('dl',null,
-      added.length ? [h('dt',null,'추가'),h('dd',null,added.map(id => h('div',null,activityTitle(id))))] : null,
-      lost.length ? [h('dt',null,'제외'),h('dd',null,lost.map(id=>h('div',null,activityTitle(id))))] : null) :
-      h('p',null,'방문할 활동이 기본안과 같습니다.'));
+  const added = choice.option?.stops.filter(st => !base.activityIds.includes(st.activityId)) ?? [];
+  const lost = base.option?.stops.filter(st => !choice.activityIds.includes(st.activityId)) ?? [];
+  const missedIds = choice.option?.mustMissed ?? choice.plan.mustMissed;
+  const first = choice.option?.stops[0];
+  const cell = (term: string, value: string, note?: string) =>
+    h('div',null,h('dt',null,term),h('dd',null,value),note ? h('dd',{class:'switch-note'},note) : null);
+  const row = (term: string, st: NonNullable<Choice['option']>['stops'][number]) =>
+    h('div',{class:'switch-event'},h('span',null,term),h('time',null,toHHMM(st.start)),
+      h('strong',null,activityTitle(st.activityId)),h('small',null,stopPlace(st)));
+  return h('section',{class:'pc-diff','aria-label':'선택한 안과 기본안의 차이'},
+    h('h2',null,choice.title),
+    h('dl',{class:'switch-facts'},
+      cell('1인 추가 입장비',priceText(choice.price),budgetLabel(choice.price)),
+      cell('기본안 대비 지출',spendChange(choice,base)),
+      cell('빠지는 필수 방문',missedIds.length ? missedIds.map(activityTitle).join(' · ') : '없음')),
+    first ? h('div',{class:'mobile-first-stop'},h('strong',null,'첫 방문'),toHHMM(first.start),' · ',stopPlace(first)) : null,
+    added.map(st=>row('추가',st)),
+    lost.map(st=>row(added.some(other=>other.start < st.end && st.start < other.end) ? '겹쳐 제외' : '제외',st)),
+    choice.key !== base.key && first && !added.length && !lost.length ? h('p',{class:'pc-caption'},'기본안과 방문 활동이 같습니다.') : null);
 }
 
 function missed(choice: Choice) {
@@ -170,14 +195,17 @@ export const compareView: View = ctx => {
     const stops = c.option?.stops ?? [];
     const added = c.key !== base.key ? stops.find(st => !base.activityIds.includes(st.activityId)) : undefined;
     const highlight = added ?? stops[0];
-    const btn = h('button',{type:'button', class:'pc-choice', 'data-pass-choice':c.key, onclick:()=>activate(c)},
+    const btn = h('button',{type:'button', class:'pc-choice', 'data-pass-choice':c.key, 'aria-label':c.title+' · '+priceText(c.price)+' · '+budgetLabel(c.price), onclick:()=>activate(c)},
       h('span',{class:'pc-choice-kind'},c.alternate ? (c.price.state === 'over-limit' ? '예산 초과 대안' : '예산 내 대안') :
         (c.plan.id === 'tracks' ? '개별 트랙 검토' : c.key === base.key ? '기본안' : '패스 전환 검토')),
-      h('strong',null,c.title),
-      highlight ? h('span',{class:'pc-pick-activity'},h('b',null,toHHMM(highlight.start)),' ',activityTitle(highlight.activityId)) : null,
+      h('strong',{class:'full-pass-name'},c.title),
+      h('strong',{class:'mobile-pass-name','aria-hidden':'true'},
+        c.key === base.key ? '기본안' : c.plan.id === 'premium' ? 'Premium' :
+          c.plan.id === 'tracks' ? '트랙 추가' : c.title),
       h('span',{class:'pc-price'},priceText(c.price)),
-      h('span',{class:'pc-choice-foot'},budgetLabel(c.price),' · 방문 ',c.activityIds.length,'곳',
-        c.plan.mustTotal ? ` · 필수 ${subtotal}/${c.plan.mustTotal}` : ''));
+      highlight ? h('span',{class:'pc-pick-activity'},h('b',null,toHHMM(highlight.start)),' ',activityTitle(highlight.activityId)) : null,
+      h('span',{class:'pc-choice-foot'},budgetLabel(c.price),h('span',{class:'pc-counts'},' · 방문 ',c.activityIds.length,'곳',
+        c.plan.mustTotal ? ` · 필수 ${subtotal}/${c.plan.mustTotal}` : '')));
     buttons.set(c.key,btn);
     controls.append(btn);
   }
@@ -223,7 +251,10 @@ export const finalView: View = ctx => {
     h('button',{type:'button',class:'btn btn-secondary',onclick:()=>window.print()},'인쇄 / PDF 저장'),
     isLocalDemo() ? h('button',{type:'button',class:'btn btn-primary',onclick:()=>{setConsultPlan(snapshot);ctx.navigate('/consult');}},'BLT 상담 신청') : null);
   return result(title,h('section',{class:'wrap pc-page pc-final'},header(title,brief),
-    h('div',{class:'pc-selected-head'},h('div',null,h('p',{class:'pc-caption'},'선택한 구매안'),h('h2',null,purchaseLabel(choice))),
-      h('div',{class:'pc-selected-cost'},h('span',null,'1인 추가 입장비'), h('strong',null,priceText(choice.price)),h('small',null,budgetLabel(choice.price)))),
+    h('section',{class:'final-cover'},h('div',{class:'pc-selected-head'},h('div',null,h('p',{class:'pc-caption'},'선택한 구매안'),h('h2',null,purchaseLabel(choice))),
+      h('div',{class:'pc-selected-cost'},h('span',null,'1인 추가 입장비'), h('strong',null,priceText(choice.price)),h('small',null,budgetLabel(choice.price))),
+      o.stops[0] ? h('div',{class:'final-first'},h('span',null,'첫 방문지'),h('strong',null,stopPlace(o.stops[0])),h('p',null,toHHMM(o.stops[0].start),' · ',activityTitle(o.stops[0].activityId))) : null),
+      h('figure', {class:'final-photo'}, h('img',{src:appHref('/assets/images/las-vegas-west-hall.webp'),alt:'라스베이거스 컨벤션센터 웨스트홀 전경'}),
+        h('figcaption',null,'LVCC West Hall · CES 2025 · ',sourceLink('Xuthoria','https://commons.wikimedia.org/wiki/File:CES_2025_-_LVCC_01.jpg'),' · ',sourceLink('CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'),' · 크롭'))),
     itinerary(plan,o,true), purchaseDetails(choice,brief),missed(choice),companyFollowUp(plan,choice),noticeList(notes),actions));
 };

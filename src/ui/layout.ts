@@ -63,7 +63,9 @@ export function layout(path: string, content: Node): Node {
       h(
         'div',
         { class: 'wrap footer-inner' },
-        h('div', {class:'foot-links'}, h('a',{href:'https://bnp.ac/'},'BLT & Partners 홈페이지 ↗'), isLocalDemo() ? h('a',{href:appHref('/operator'),'data-link':true},'운영자 미리보기') : null),
+        h('div', {class:'foot-links'}, h('a',{href:'https://bnp.ac/'},'BLT & Partners 홈페이지 ↗'), onDark && !operator && isLocalDemo() ? h('button',{
+          type:'button',class:'mobile-preview',onclick:() => window.open(appHref('/'),'_blank','popup,width=390,height=844,noopener'),
+        },'모바일 크기로 처음부터 보기') : null, isLocalDemo() ? h('a',{href:appHref('/operator'),'data-link':true},'운영자 미리보기') : null),
         h('p', null, `${BRAND.operatorName} · CES 비즈니스 방문 계획 서비스. CES·CTA와 독립적으로 운영합니다.`),
         h(
           'p',

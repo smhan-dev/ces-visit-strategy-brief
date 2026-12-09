@@ -165,7 +165,7 @@ export const boothsView: View = (ctx) => {
     return panel;
   };
   const purchaseHost = h('div', {class:'purchase-host'});
-  const locationHost = h('div', {class:'location-host'});
+  const locationHost = h('div', {class:'location-host', id:'picked-locations', tabindex:'-1'});
   let currentPlan = plan;
   function changePriority(item: RequestedItem, priority: Priority) {
     if (item.kind === 'company') {
@@ -339,7 +339,10 @@ export const boothsView: View = (ctx) => {
             h('a', {href:appHref('/brief'), class:'btn btn-secondary', onclick:(e:Event) => {
               e.preventDefault();
               goBrief(ctx, 3, 'sessions-panel-h');
-            }}, '전체 발표·활동에서 추가')),
+            }}, '전체 발표·활동에서 추가'),
+            h('a',{class:'btn btn-text',href:'#picked-locations',onclick:(e:Event)=>{
+              e.preventDefault(); locationHost.focus(); locationHost.scrollIntoView({block:'start'});
+            }},'담은 위치 보기')),
           discovery.candidates.length ? h('ol', { class: 'cand-list' }, discovery.candidates.map(card)) : null,
           companyCards('우선 방문 기업', additional, key => excludeCompany(key, true), id => controls(id)),
           companyCards('추가 확인이 필요한 기업', matches.conditional, key => excludeCompany(key, true), id => controls(id)),

@@ -47,3 +47,27 @@
   .selected-area rect { stroke:Highlight; }
   .map-area text { fill:CanvasText; }
 }
+.brief-form .step-body > fieldset,.brief-form .step-body > .field {border-top:1px solid var(--line);padding-block:14px;margin:0 0 12px;}
+.brief-form .step-body > fieldset legend {padding-right:12px;background:white;font-size:1.15rem;}
+.brief-form .choice-opt {border-radius:3px;}
+.booths .cand-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:13px;padding:0;}
+.booths .cand-list > li {min-width:0;border:1px solid var(--line);border-top:2px solid var(--ink);padding:20px;background:white;}
+.booths .cand-list > li[data-state=picked] {border-top-color:var(--orange-ui);}
+.booths .cand-name {font-family:var(--font-display);font-size:clamp(21px,2.1vw,30px);color:var(--ink);margin:0;}
+.booths .cand-fit {font-size:.97rem;line-height:1.55;margin:.7rem 0;}
+.booths .cand-loc {display:block;border-top:1px solid var(--line);padding-top:8px;font-weight:600;margin-bottom:10px;}
+.booths .company-card>details {margin-top:9px;}
+.booths .activity-search {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.candidate-aside {border-top:2px solid var(--ink);background:#f8f8f6;}
+.candidate-map .candidate-point circle {fill:var(--ink);stroke:white;stroke-width:2;}
+.candidate-map .candidate-point text {fill:white;font:700 18px var(--font-sans);}
+.candidate-key {display:inline-grid;place-items:center;min-width:21px;height:21px;margin-right:6px;background:var(--ink);color:white;font:700 12px var(--font-display);border-radius:50%;}
+@media(max-width:760px){
+ .brief .step-q {margin-bottom:1.4rem;}
+ .brief .step-body .choice-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+ .brief .step-body .choice-opt {width:100%;line-height:1.35;min-height:46px;padding:8px;}
+ .brief .choice-row .choice-text {font-size:.96rem;}
+ .brief .form-nav .btn-primary {width:100%;}
+ .brief .step-body > fieldset,.brief .step-body > .field {padding-block:10px;}
+ .booths .cand-list>li {padding:15px;}
+}

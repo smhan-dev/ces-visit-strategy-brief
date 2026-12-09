@@ -10,12 +10,16 @@ import { h, s } from './dom.js';
  * 비축척 SVG 개략도. 핀 번호 = 시간표 번호. 실제 거리·통로·도보 시간을 그리지 않는다.
  * onSelect는 핀을 눌렀을 때 시간표와 선택 상태를 맞추는 데 쓴다.
  */
-export function renderMap(option: RouteOption, onSelect: (n: number) => void): SVGSVGElement {
+export function renderMap(option: RouteOption, onSelect: (n: number) => void, focusVenues = false): SVGSVGElement {
   const model = buildMapModel(option, CES_DATASET);
   const used = new Set(model.usedZones);
+  const zones = focusVenues ? model.zones.filter(z => used.has(z.id)) : model.zones;
+  const single = focusVenues && zones.length === 1 ? zones[0] : null;
+  const viewBox = single ? `${single.x - 12} ${single.y - 12} ${single.w + 24} ${single.h + 24}`
+    : `0 0 ${MAP_VIEWBOX.w} ${model.orderOnly ? Math.max(72, model.pins.length * 72) : MAP_VIEWBOX.h}`;
   const svg = s('svg', {
     class: 'route-map',
-    viewBox: `0 0 ${MAP_VIEWBOX.w} ${model.orderOnly ? Math.max(72, model.pins.length * 72) : MAP_VIEWBOX.h}`,
+    viewBox,
     'data-map-mode': model.orderOnly ? 'order' : 'schematic',
     role: 'group',
     'aria-labelledby': 'map-svg-title map-svg-desc',
@@ -43,7 +47,7 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void): S
     ),
   );
 
-  for (const z of model.zones) {
+  for (const z of zones) {
     const g = s('g', { class: `zone${used.has(z.id) ? ' in-route' : ''}` });
     g.append(
       s('rect', { x: z.x, y: z.y, width: z.w, height: z.h, rx: 2 }),
@@ -56,6 +60,10 @@ export function renderMap(option: RouteOption, onSelect: (n: number) => void): S
         s('text', { x: z.x + 12, y: z.y + z.h - 14, class: 'zone-sub' }, '1층 · 전시장·Mobility Stage'),
         s('text', { x: WEST_FLOOR_SPLIT_X + 12, y: z.y + z.h - 14, class: 'zone-sub' }, '2층 · 회의실'),
       );
+    }
+    if (focusVenues && z.id === 'lvcc-west') {
+      for (const [x, label] of [[WEST_FLOOR_SPLIT_X - 12,'1F'],[z.x + z.w - 12,'2F']] as const)
+        g.append(s('text',{x,y:z.y + z.h - 10, class:'map-floor-number','text-anchor':'end'},label));
     }
     svg.append(g);
   }

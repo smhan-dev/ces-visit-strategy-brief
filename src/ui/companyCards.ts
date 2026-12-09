@@ -29,11 +29,16 @@ export function companyCards(title: string, matches: CompanyMatch[], exclude?: (
           'li',
           { class: 'exhibit company-card', 'data-registration': company.id },
           h('h3', { class: 'cand-name' }, company.name),
-          companyRationale(match),
+          h('p', {class:'cand-fit'},company.product.text),
+          h('p', {class:'cand-loc'},company.locations.join(' / ') || '세부 장소 미확인'),
+          match.missing.length ? h('ul',{class:'plain-list'},match.missing.map(reason=>h('li',null,reason))) : null,
+          h('p',{class:'ask-line'},h('strong',null,'현장 질문 '),match.capability.question),
           h(
             'details',
             null,
             h('summary', null, '위치·참여·미팅 근거'),
+            cited(company.product),
+            match.capability.evidence !== company.product ? cited(match.capability.evidence) : null,
             h(
               'p',
               null,

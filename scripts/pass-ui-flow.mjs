@@ -6,7 +6,12 @@ export async function passUiFlow(page, base) {
   await page.goto(base + '/');
   await page.locator('main a[href$="/vehicles"]').first().click();
   await page.waitForURL('**/booths');
-  assert.match(await page.locator('main').innerText(), /dSPACE/);
+  const booth = page.locator('.cand[data-activity="booth-dspace"]');
+  await booth.locator('[data-act="none"]').click();
+  assert.equal(await page.locator('.candidate-point title').allTextContents().then(rows=>rows.some(text => text.includes('dSPACE'))),false);
+  await booth.locator('[data-act="picked"]').click();
+  assert.match(await page.locator('.loc-zones').innerText(), /dSPACE/);
+  assert.ok((await page.locator('.candidate-point title').allTextContents()).some(text => text.includes('dSPACE')));
   await page.getByRole('link', {name:'패스별 방문안 비교', exact:true}).click();
   await page.waitForURL('**/compare');
   const stops = page.locator('.pc-timeline [data-activity-id]');
@@ -19,6 +24,8 @@ export async function passUiFlow(page, base) {
   await page.goto(base + '/example');
   await page.waitForURL('**/compare');
   assert.deepEqual(await stopIds(), basicStops);
+  await page.locator('[data-pass-choice="premium"]').click();
+  assert.match(await page.locator('.switch-facts').innerText(), /\$1,401 추가/);
   const budgetOption = page.locator('[data-pass-choice="tracks/over-limit"]');
   await budgetOption.click();
   assert.equal(await budgetOption.getAttribute('aria-pressed'), 'true');
@@ -27,6 +34,10 @@ export async function passUiFlow(page, base) {
   assert.match(await stops.last().innerText(), /4401/);
   assert.match(await budgetOption.innerText(), /\$349[\s\S]*미확인/);
   assert.match(await budgetOption.innerText(), /상한 초과/);
+  assert.match(await page.locator('.switch-facts').innerText(), /차액 확인 필요/);
+  assert.match(await page.locator('.switch-event').filter({hasText:'겹쳐 제외'}).innerText(), /W232/);
+  assert.match(await page.locator('.switch-event').filter({hasText:'W218'}).innerText(), /추가/);
+  assert.match(await page.locator('.pc-stop .pc-leg').first().innerText(), /이동시간 확인 필요/);
   assert.equal(await page.locator('.pc-venue-map .pin').count(), await stops.count());
   assert.equal(await overflow(), false);
 
