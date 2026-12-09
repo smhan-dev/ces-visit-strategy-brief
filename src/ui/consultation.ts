@@ -150,6 +150,9 @@ interface AccessRequest {
 }
 
 const accessKey = 'ces2027-access';
+function isSharedPreview(): boolean {
+  return window.location.origin === 'https://bnp-ces-2027-visit-preview.smhan225.chatgpt.site';
+}
 function accessRequest(): AccessRequest | null {
   const value = read(accessKey) as Partial<AccessRequest> | null;
   return value && typeof value.company === 'string' && typeof value.email === 'string' &&
@@ -160,7 +163,7 @@ function accessRequest(): AccessRequest | null {
 /** 로컬 시연에서 공개 예시와 고객의 신청 상태를 연결한다. 운영 인증은 서버에서 처리해야 한다. */
 export function withApprovedRequest(view: View): View {
   return ctx => {
-    if (getActiveSlot() !== 'own' || (isLocalDemo() && accessRequest()?.status === 'approved')) return view(ctx);
+    if (getActiveSlot() !== 'own' || ((isLocalDemo() || isSharedPreview()) && accessRequest()?.status === 'approved')) return view(ctx);
     window.history.replaceState({}, '', appHref('/apply'));
     return applicationView(ctx);
   };
@@ -183,7 +186,8 @@ function submittedInformation(request: AccessRequest) {
 }
 
 export const applicationView: View = ctx => {
-  if (!isLocalDemo()) return frame('방문 계획 신청', '현재 기업 신청은 운영 준비 중입니다. 차량용 센서 기업의 방문안 예시를 살펴볼 수 있습니다.',link('/vehicles','방문안 예시 보기'));
+  const shared = isSharedPreview();
+  if (!isLocalDemo() && !shared) return frame('방문 계획 신청', '현재 기업 신청은 운영 준비 중입니다. 차량용 센서 기업의 방문안 예시를 살펴볼 수 있습니다.',link('/vehicles','방문안 예시 보기'));
   const request = accessRequest();
   if (request?.status === 'approved') return applicationScreen(2, '방문 계획을 작성할 수 있습니다.',
     '방문일과 보유 패스를 입력하면 추천 기업과 패스별 방문안을 확인할 수 있습니다.',
@@ -191,15 +195,19 @@ export const applicationView: View = ctx => {
     h('div',{class:'apply-actions'},h('button',{class:'btn btn-primary',type:'button',onclick:()=>{
       setActiveSlot('own');ctx.navigate('/brief');
     }},'방문 조건 입력')));
-  if (request) return applicationScreen(1, '신청 내용을 검토 중입니다.',
-    'BNP 검토를 거쳐 승인되면 맞춤 방문 계획을 작성할 수 있습니다.',
+  if (request) return applicationScreen(1, shared ? '신청 내용을 확인했습니다.' : '신청 내용을 검토 중입니다.',
+    shared ? '이 탭에서 승인 후의 맞춤 방문 계획을 체험할 수 있습니다.' : 'BNP 검토를 거쳐 승인되면 맞춤 방문 계획을 작성할 수 있습니다.',
     submittedInformation(request),
-    h('div',{class:'apply-actions'},link('/vehicles','공개 방문안 예시')),
-    h('div',{class:'application-demo'},h('span',null,'로컬 시연'),link('/operator','운영자 승인 미리보기')));
+    h('div',{class:'apply-actions'},
+      shared ? h('button',{class:'btn btn-primary',type:'button',onclick:()=>{
+        write(accessKey,{...request,status:'approved'});ctx.rerender({focusMain:true});
+      }},'승인 후 화면 체험') : null,
+      link('/vehicles','공개 방문안 예시')),
+    ...(shared ? [] : [h('div',{class:'application-demo'},h('span',null,'로컬 시연'),link('/operator','운영자 승인 미리보기'))]));
   const company = h('input',{id:'apply-company',required:true,maxLength:60,value:getDraft('own').companyName,placeholder:'기업명',autocomplete:'off'});
   const email = h('input',{id:'apply-email',type:'email',required:true,maxLength:180,placeholder:'name@example.com',autocomplete:'off'});
   const purpose = h('textarea',{id:'apply-purpose',required:true,maxLength:400,rows:3,placeholder:'예: 차량용 센서를 시험할 수 있는 파트너를 찾습니다.'});
-  return applicationScreen(0,'CES 2027 방문 계획 신청','어떤 기업을 만나 무엇을 확인하고 싶은지 알려주십시오. BNP 승인 후 방문일과 예산에 맞는 기업·패스 추천을 이용할 수 있습니다.',
+  return applicationScreen(0,'CES 2027 방문 계획 신청',shared ? '공유용 신청 체험입니다. 예시 정보를 입력하면 이 탭에서 다음 단계로 이어집니다.' : '어떤 기업을 만나 무엇을 확인하고 싶은지 알려주십시오. BNP 승인 후 방문일과 예산에 맞는 기업·패스 추천을 이용할 수 있습니다.',
     h('form',{class:'ops-form application-form',onsubmit:(event:SubmitEvent)=>{
       event.preventDefault();
       for (const input of [company,purpose]) {
