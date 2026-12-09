@@ -1,0 +1,55 @@
+# 다른 행사에서 방문 추천 엔진 사용하기
+
+`npm run build:headless`로 **`dist-headless/`** 폴더를 만듭니다. 이 폴더 하나에 자바스크립트 모듈과 TypeScript 타입 선언이 들어 있습니다. 필요할 때 다른 Node.js 20 이상 프로젝트로 복사하고, 그 프로젝트에서 `npm install --offline ./dist-headless`로 연결합니다. 브라우저·서버·CES 명부 설치가 필요하지 않습니다.
+
+## 첫 실행
+
+아래 예시는 검수용 가상 행사입니다. 새 프로젝트에 `example.mjs`로 저장하고 `node example.mjs`를 실행합니다.
+
+```js
+import { createCatalogPlanner, planEvent } from 'event-visit-planner';
+
+const editionId = 'example-2027', version = '1', date = '2027-06-15';
+const planner = createCatalogPlanner({
+  companies: { edition: editionId, version, registrations: [], vocabulary: {} },
+  dates: [date], timezone: 'Asia/Seoul', currency: 'KRW',
+  sources: [{ id: 'guide', url: 'https://example.org/guide', section: '가상 입장표·시간표', asOf: '2027-06-01' }],
+  passes: [{ id: 'day', name: '하루 입장권',
+    sales: [{ from: '2027-06-01', through: date, amount: 20000, sourceId: 'guide' }] }],
+  places: [{ id: 'room-a', name: '발표실 A', sourceId: 'guide' }], legs: [],
+  activities: [{ id: 'talk', name: '공개 발표', date, companyIds: [], placeId: 'room-a',
+    timing: { kind: 'fixed', start: 540, end: 570 }, admission: ['day'], approvalRequired: false, sourceId: 'guide' }],
+});
+
+const result = planEvent(planner, {
+  editionId, version, date, registrationDate: '2027-06-08',
+  window: { start: 540, end: 600 },
+  company: { goal: 'explore', product: '', description: '' },
+  targets: [{ id: 'talk', priority: 'must' }],
+  heldPassIds: ['day'], budget: { currency: 'KRW', amount: 0 },
+});
+const chosen = result.plans.find(p => p.id === result.recommendedPlanId);
+console.log(chosen.price.confirmedUpper, result.currency, chosen.schedule.stops.map(s => s.id));
+// 0 KRW [ 'talk' ]
+```
+
+## 행사 자료를 넣을 때
+
+- 의뢰의 개최 회차와 자료 버전은 명부와 일치해야 합니다. 기업의 제품·거래 역할·시장 근거를 등록하고, 해당 회차의 참가 기업 ID를 실제 방문 활동에 연결합니다. 제외 기업은 `회차/기업ID`, 방문 활동·패스·장소는 해당 회차 안의 ID를 사용합니다.
+- 방문일 하루, 현지 자정 기준 분 단위로 입력합니다. 예컨대 오전 9시는 540입니다. 고정 회차에는 시작·종료를, 부스처럼 시각을 선택할 수 있는 활동에는 운영시간과 체류 분수를 입력합니다. 장소 ID 하나는 실제 한 지점입니다. 서로 다른 장소를 연결하려면 해당 날짜·방향의 전체 이동시간과 근거가 필요합니다.
+- 기본 구매 비교는 보유 패스와 추가로 살 수 있는 개별 패스를 다룹니다. 절대 예산에는 행사 통화를 씁니다. 미확인 가격은 `null`로, 별도 승인이 필요한 활동은 `approvalRequired`로 표시합니다. 조합 할인이나 업그레이드는 아래와 같이 해당 행사의 계산 규칙을 연결합니다.
+- 일정 계산은 출발 장소가 지정되지 않은 하루 방문 기준입니다. 유동적인 부스가 많아 탐색 범위를 제한한 안은 `schedule.searchLimited`를 확인합니다. 자료 버전이 바뀌면 새 자료로 `createCatalogPlanner`를 다시 호출합니다.
+
+## 묶음 상품이나 특수 할인이 있는 행사
+
+`createCatalogPlanner(catalog, { additionalOffers(catalog, request) { /* … */ } })`로 행사별 추가 구매안을 공급할 수 있습니다. 함수는 판매 기간, 고객의 보유 상품과 적용 자격을 확인한 뒤 유효한 구매안의 배열을 반환합니다. 각 항목은 `{ id, name, passIds, amount, sourceId }`입니다. `passIds`는 이번 구매로 새로 확보하는 패스 ID 배열, `amount`는 보유분을 제외하고 지금 추가로 내야 할 **전체 금액**입니다. 정산액 미확인은 `null`로 둡니다. 개별 패스와 보유분으로만 방문하는 안도 함께 비교합니다.
+
+## 결과 해석
+
+`recommendedPlanId`는 확정된 금액으로 예산을 지키며 적어도 한 곳을 방문할 수 있는 안 중에서 고릅니다. 필수 방문과 직접 선택한 방문을 가장 많이 충족하는 안을 우선하고, 동률이면 추가 지출이 작은 안을 고릅니다. 일부 필수가 빠질 수 있으므로 각 안의 `missedMust`도 함께 표시하십시오. 추천할 수 있는 안이 없으면 ID는 `null`이며, 가격이 미확인이거나 예산을 넘는 안은 `plans`에서 따로 살펴볼 수 있습니다.
+
+`omitted`에는 제외한 활동과 사유가 들어 있습니다. `movement-unverified`이면 `missingLegs`의 출발지·도착지 사이 이동시간을 확인해야 합니다. 자료에 배차 간격만 있다면 구간 소요시간을 입력하지 마십시오. 같은 장소 ID는 같은 실제 지점을 뜻합니다. 진행 중인 승인 요청은 `approvedActivityIds`에서 제외합니다. 한 회차의 `admission`에 여러 패스를 나열하면 그중 하나로 입장할 수 있다는 뜻입니다.
+
+## 기존 CES 결과 대조
+
+저장소 안에서는 `src/events/ces2027/headless.ts`의 `ces2027Planner`를 선택해 `planEvent(ces2027Planner, { editionId: 'ces-2027', brief })`로 호출합니다. `brief`는 기존 CES 의뢰 타입입니다. 사이트의 입력 검사와 추천 함수를 그대로 거쳐 기존 결과를 반환합니다. 이 CES 전용 연결 코드는 사이트 저장소에서 사용합니다. 별도 행사로 전달하는 `dist-headless/`는 공통 코드만 담습니다.

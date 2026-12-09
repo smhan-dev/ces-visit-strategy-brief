@@ -15,5 +15,6 @@
     "rootDir": "src",
     "outDir": "dist/assets/js"
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/headless", "src/events/ces2027/headless.ts"]
 }
