@@ -247,9 +247,11 @@ export const finalView: View = ctx => {
     cost:priceText(choice.price)+' · '+budgetLabel(choice.price), stops:o.stops.map(stopSummary),
     notes:[...notes, ...o.stops.flatMap(st => stopQuestions(plan,st).map(q => `${st.number}번 현장 질문 · ${q}`)),
       ...o.skipped.map(sk => sk.label+' · '+sk.reason)] };
-  const actions = h('div',{class:'pc-actions no-print'},link('패스 비교로 돌아가기','/compare'),
-    h('button',{type:'button',class:'btn btn-secondary',onclick:()=>window.print()},'인쇄 / PDF 저장'),
-    isLocalDemo() ? h('button',{type:'button',class:'btn btn-primary',onclick:()=>{setConsultPlan(snapshot);ctx.navigate('/consult');}},'BLT 상담 신청') : null);
+  const actions = h('div',{class:'pc-actions no-print'},
+    isLocalDemo() ? h('button',{type:'button',class:'btn btn-primary',onclick:()=>{setConsultPlan(snapshot);ctx.navigate('/consult');}},'BLT 상담 신청') : null,
+    link('패스 비교로 돌아가기','/compare'),
+    h('button',{type:'button',class:'btn btn-secondary',onclick:()=>window.print()},'인쇄 / PDF 저장'));
+
   return result(title,h('section',{class:'wrap pc-page pc-final'},header(title,brief),
     h('section',{class:'final-cover'},h('div',{class:'pc-selected-head'},h('div',null,h('p',{class:'pc-caption'},'선택한 구매안'),h('h2',null,purchaseLabel(choice))),
       h('div',{class:'pc-selected-cost'},h('span',null,'1인 추가 입장비'), h('strong',null,priceText(choice.price)),h('small',null,budgetLabel(choice.price))),

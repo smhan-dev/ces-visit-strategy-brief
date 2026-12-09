@@ -71,3 +71,11 @@
  .brief .step-body > fieldset,.brief .step-body > .field {padding-block:10px;}
  .booths .cand-list>li {padding:15px;}
 }
+@media(max-width:600px){
+ .booths .cand-actions {display:grid;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+ .booths .cand-actions:not(:has([data-act=none]:not([hidden]))) {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .booths .cand-actions .btn {padding:8px 3px;min-width:0;width:100%;}
+ .booths .cand-actions .block-reason {grid-column:1/-1;}
+}
+
+@media(max-width:359px){.booths .cand-actions .btn {font-size:.86rem;gap:3px;white-space:nowrap;}}

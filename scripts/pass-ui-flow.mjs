@@ -12,6 +12,9 @@ export async function passUiFlow(page, base) {
   await booth.locator('[data-act="picked"]').click();
   assert.match(await page.locator('.loc-zones').innerText(), /dSPACE/);
   assert.ok((await page.locator('.candidate-point title').allTextContents()).some(text => text.includes('dSPACE')));
+  const boothButtons = await booth.locator('.cand-actions button:visible').evaluateAll(buttons=>
+    buttons.map(b=>Math.round(b.getBoundingClientRect().top)));
+  assert.equal(new Set(boothButtons).size,1,'부스 선택·제외·취소 버튼은 같은 줄을 사용합니다.');
   await page.getByRole('link', {name:'패스별 방문안 비교', exact:true}).click();
   await page.waitForURL('**/compare');
   const stops = page.locator('.pc-timeline [data-activity-id]');
@@ -28,6 +31,8 @@ export async function passUiFlow(page, base) {
   assert.match(await page.locator('.switch-facts').innerText(), /\$1,401 추가/);
   const budgetOption = page.locator('[data-pass-choice="tracks/over-limit"]');
   await budgetOption.click();
+  const prices = await page.locator('.pc-price').evaluateAll(prices => prices.map(price=>Math.round(price.getBoundingClientRect().top)));
+  assert.equal(new Set(prices).size,1,'세 가지 패스의 금액은 같은 높이에서 시작합니다.');
   assert.equal(await budgetOption.getAttribute('aria-pressed'), 'true');
   assert.deepEqual(await stopIds(), trackStops);
   assert.match(await stops.first().innerText(), /W218/);
@@ -48,6 +53,12 @@ export async function passUiFlow(page, base) {
   assert.match(await stops.first().innerText(), /W218/);
   assert.match(await stops.last().innerText(), /4401/);
   assert.match(await page.locator('.pc-selected-head h2').innerText(), /Connect2Car/);
+  if (page.viewportSize().width <= 600) {
+    const [consult,back,print] = await page.locator('.pc-final .pc-actions .btn').evaluateAll(actions=>
+      actions.map(el=>{const r=el.getBoundingClientRect();return {y:r.y,width:r.width,height:r.height};}));
+    assert.ok(consult.y < back.y && consult.width > back.width,'모바일의 상담 버튼은 독립된 첫 줄입니다.');
+    assert.ok(back.y === print.y && back.height === print.height && Math.abs(back.width-print.width)<1);
+  }
   await page.getByRole('button',{name:'BLT 상담 신청'}).click();
   const contactPlan = await page.locator('.ops-plan').innerText();
   assert.match(contactPlan, /SDV at Scale/);

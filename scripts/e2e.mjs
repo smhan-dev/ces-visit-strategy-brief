@@ -309,7 +309,10 @@ async function applicationFlow(width,height,tag) {
   await page.getByRole('link',{name:'방문 계획 신청',exact:true}).click();
   await page.getByLabel('기업명',{exact:true}).fill('센서 검토팀');
   await page.getByLabel('방문 목적',{exact:true}).fill('차량 센서의 시험 파트너를 찾습니다.');
-  await page.getByRole('button',{name:'예시 신청 접수'}).click();
+  const email = page.getByLabel('업무 이메일',{exact:true});
+  check(tag+' 이메일 예시는 빈 입력칸에 표시',await email.inputValue()==='');
+  await email.fill('sensor@example.com');
+  await page.getByRole('button',{name:'방문 계획 신청',exact:true}).click();
   await page.goto(base+'/brief');
   check(tag+' 검토 대기 단계 보존',await page.locator('h1').innerText()==='신청 내용을 검토 중입니다.');
   await page.getByRole('link',{name:'공개 방문안 예시'}).click();

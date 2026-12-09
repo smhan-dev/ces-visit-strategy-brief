@@ -112,13 +112,13 @@
 .final-photo figcaption {font-size:11px;color:var(--muted);margin-top:5px;}
 @media(max-width:760px) {
   .pc-page .pc-head {padding-bottom:11px;} .pc-page {padding-top:25px;}
-  .pc-choices {display:flex;overflow-x:auto;gap:6px;padding:3px 2px 7px;}
-  .pc-choice {display:flex;flex-direction:column;gap:4px;flex:1 0 30%;padding:9px 7px;align-items:flex-start;}
+  .pc-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr));gap:5px 6px;padding:3px 2px 7px;}
+  .pc-choice {display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start;padding:9px 7px;}
   .pc-choice strong {font-size:.84rem;line-height:1.24;}
   .pc-choice .pc-choice-kind {font-size:.69rem;line-height:1.2;min-height:1.3em;}
   .pc-choice .pc-pick-activity,.pc-choice .pc-counts {display:none;}
   .pc-choice .pc-choice-foot {font-size:.72rem;}
-  .pc-choice .pc-price {font-size:.93rem;margin-top:auto;padding-top:6px;}
+  .pc-choice .pc-price {font-size:.93rem;margin:0;padding-top:4px;}
   .pc-choice[aria-pressed=true]::after {top:6px;right:6px;font-size:.76rem;}
   .pc-selected {margin-top:14px;} .pc-page .pc-lead {font-size:.86rem;margin:10px 0;}
   .pc-diff {padding:12px;margin:0 0 15px;}
@@ -138,8 +138,15 @@
 .map-floor-number {font:600 33px var(--font-display);fill:#696963;}
 @media(max-width:760px){
  .pc-choice .full-pass-name {display:none;}
- .pc-choice .mobile-pass-name {display:block;}
- .pc-choice .pc-choice-kind {font-size:0;min-height:0;padding:0;}
- .pc-choice {padding:12px 8px;gap:4px;}
+ .pc-choice .mobile-pass-name {display:block;padding-inline-end:9px;}
+ .pc-choice .pc-choice-kind {display:none;}
+ .pc-choice {padding:12px 8px;}
  .mobile-first-stop {border-top:1px solid var(--line);padding-top:8px;}
+}
+@media(max-width:600px){
+ .pc-actions {display:grid;grid-template-columns:minmax(0,1fr);}
+ .pc-actions .btn {width:100%;min-width:0;min-height:46px;}
+ .pc-final .pc-actions {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .pc-final .pc-actions .btn-primary {grid-column:1/-1;}
+ .pc-final .pc-actions .btn-secondary {padding-inline:7px;}
 }

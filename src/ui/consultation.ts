@@ -166,20 +166,41 @@ export function withApprovedRequest(view: View): View {
   };
 }
 
+function applicationScreen(step: number, title: string, description: string, ...content: HTMLElement[]) {
+  const stages = ['이용 신청', 'BNP 검토', '방문 계획 작성'];
+  return {title:title+' · BLT & Partners', node:h('section',{class:'application-page'},
+    h('div',{class:'application-wrap'},
+      h('ol',{class:'application-progress','aria-label':'이용 신청 진행 단계'},stages.map((stage,i)=>
+        h('li',{'aria-current':step === i ? 'step' : null},stage))),
+      h('h1',null,title), h('p',{class:'application-lead'},description), ...content))};
+}
+
+function submittedInformation(request: AccessRequest) {
+  return h('dl',{class:'application-receipt'},
+    h('dt',null,'신청 기업'),h('dd',null,request.company),
+    h('dt',null,'업무 이메일'),h('dd',null,request.email),
+    h('dt',null,'방문 목적'),h('dd',null,request.purpose));
+}
+
 export const applicationView: View = ctx => {
   if (!isLocalDemo()) return frame('방문 계획 신청', '현재 기업 신청은 운영 준비 중입니다. 차량용 센서 기업의 방문안 예시를 살펴볼 수 있습니다.',link('/vehicles','방문안 예시 보기'));
   const request = accessRequest();
-  if (request?.status === 'approved') return frame('방문 계획을 작성할 수 있습니다.',
-    request.company + ' · ' + request.purpose,
-    h('button',{class:'btn btn-primary',type:'button',onclick:()=>{setActiveSlot('own');ctx.navigate('/brief');}},'방문 조건 입력'));
-  if (request) return frame('신청 내용을 검토 중입니다.',request.company + ' · ' + request.purpose,
-    h('p',null,'이 탭에서 승인 과정을 시연할 수 있습니다. 승인 후 방문 조건 입력이 열립니다.'),
-    link('/operator','운영자 승인 미리보기'),link('/vehicles','공개 방문안 예시'));
-  const company = h('input',{id:'apply-company',required:true,maxLength:60,value:getDraft('own').companyName});
-  const email = h('input',{id:'apply-email',type:'email',required:true,maxLength:180,value:'contact@example.com'});
-  const purpose = h('textarea',{id:'apply-purpose',required:true,maxLength:400,rows:3,placeholder:'예: 차량용 센서의 시험 환경을 제공하는 기업을 찾습니다.'});
-  return frame('방문 계획 신청','BNP가 방문 목적을 검토한 뒤 맞춤 방문 계획을 이용할 수 있습니다.',
-    h('form',{class:'ops-box ops-form application-form',onsubmit:(event:SubmitEvent)=>{
+  if (request?.status === 'approved') return applicationScreen(2, '방문 계획을 작성할 수 있습니다.',
+    '방문일과 보유 패스를 입력하면 추천 기업과 패스별 방문안을 확인할 수 있습니다.',
+    submittedInformation(request),
+    h('div',{class:'apply-actions'},h('button',{class:'btn btn-primary',type:'button',onclick:()=>{
+      setActiveSlot('own');ctx.navigate('/brief');
+    }},'방문 조건 입력')));
+  if (request) return applicationScreen(1, '신청 내용을 검토 중입니다.',
+    'BNP 검토를 거쳐 승인되면 맞춤 방문 계획을 작성할 수 있습니다.',
+    submittedInformation(request),
+    h('div',{class:'apply-actions'},link('/vehicles','공개 방문안 예시')),
+    h('div',{class:'application-demo'},h('span',null,'로컬 시연'),link('/operator','운영자 승인 미리보기')));
+  const company = h('input',{id:'apply-company',required:true,maxLength:60,value:getDraft('own').companyName,placeholder:'기업명',autocomplete:'off'});
+  const email = h('input',{id:'apply-email',type:'email',required:true,maxLength:180,placeholder:'name@example.com',autocomplete:'off'});
+  const purpose = h('textarea',{id:'apply-purpose',required:true,maxLength:400,rows:3,placeholder:'예: 차량용 센서를 시험할 수 있는 파트너를 찾습니다.'});
+  return applicationScreen(0,'CES 2027 방문 계획 신청','어떤 기업을 만나 무엇을 확인하고 싶은지 알려주십시오. BNP 승인 후 방문일과 예산에 맞는 기업·패스 추천을 이용할 수 있습니다.',
+    h('form',{class:'ops-form application-form',onsubmit:(event:SubmitEvent)=>{
       event.preventDefault();
       for (const input of [company,purpose]) {
         if (!input.value.trim()) {
@@ -193,11 +214,11 @@ export const applicationView: View = ctx => {
       setActiveSlot('own');
       ctx.rerender({focusMain:true});
     }},
-      h('label',{for:'apply-company'},'기업명'),company,
-      h('label',{for:'apply-email'},'업무 이메일'),email,
-      h('label',{for:'apply-purpose'},'방문 목적'),purpose,
-      h('p',{class:'small'},'로컬 시연입니다. 예시 연락처를 사용하십시오. 신청 내용은 이 탭에만 저장됩니다.'),
-      h('button',{class:'btn btn-primary',type:'submit'},'예시 신청 접수')));
+      h('div',{class:'apply-field'},h('label',{for:'apply-company'},'기업명'),company),
+      h('div',{class:'apply-field'},h('label',{for:'apply-email'},'업무 이메일'),email),
+      h('div',{class:'apply-field'},h('label',{for:'apply-purpose'},'방문 목적'),purpose),
+      h('p',{class:'apply-privacy'},'로컬 시연용입니다. 예시 이메일을 입력하십시오. 신청 내용은 현재 탭에만 저장됩니다.'),
+      h('div',{class:'apply-actions'},h('button',{class:'btn btn-primary',type:'submit'},'방문 계획 신청'),link('/','행사 소개로 돌아가기'))));
 };
 
 export const operatorView: View = ctx => {

@@ -39,3 +39,27 @@
   .ops-grid, .ops-inbox { grid-template-columns:1fr; }
   .ops-source { align-items:start; flex-direction:column; gap:.5rem; }
 }
+
+/* 신청과 결과는 같은 본문 폭을 유지한다. */
+.application-wrap {max-width:680px;margin:auto;padding:clamp(28px,5vw,64px) var(--gutter) clamp(40px,6vw,80px);}
+.application-wrap h1 {font-size:clamp(29px,3.1vw,46px);line-height:1.2;letter-spacing:-.055em;margin:0;}
+.application-lead {margin:12px 0 26px;color:var(--muted);line-height:1.65;}
+.application-progress {display:flex;gap:0;padding:0;list-style:none;margin:0 0 24px;}
+.application-progress li {padding:0 15px 8px 0;font-size:.86rem;border-bottom:2px solid var(--line);color:var(--muted);}
+.application-progress [aria-current=step] {border-color:var(--orange-ui);font-weight:700;color:var(--ink);}
+.application-form {gap:17px;}
+.apply-field {display:grid;gap:6px;}
+.application-form .apply-field :is(input,textarea) {display:block;width:100%;max-width:none;margin:0;}
+.apply-privacy {font-size:.85rem;color:var(--muted);margin:0;}
+.apply-actions {display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;}
+.apply-actions .btn {min-height:46px;}
+.application-receipt {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;border-block:1px solid var(--line);padding:20px 0;margin:0 0 24px;}
+.application-receipt dt {color:var(--muted);}
+.application-receipt dd {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.application-demo {border-top:1px solid var(--line);padding-top:12px;margin-top:28px;display:flex;gap:12px;align-items:center;color:var(--muted);font-size:.85rem;}
+.application-demo .btn {border:0;padding:0;text-decoration:underline;font-size:inherit;}
+@media(max-width:600px){
+ .apply-actions {display:grid;grid-template-columns:1fr;}
+ .apply-actions .btn {width:100%;}
+ .ops-actions {display:grid;grid-template-columns:1fr;}
+}
