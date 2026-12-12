@@ -1,8 +1,10 @@
-import {activeCompanies} from './current-ces-directory.mjs';
+import {emitFacts} from './ces-facts-output.mjs';
+import {activeCompanies, ledgerPath} from './current-ces-directory.mjs';
 // node scripts/import-ces-program.mjs <방문활동.json> <목적지-대조.json> <기업근거.json>
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
-const [activitiesPath, placesPath, companyPath] = process.argv.slice(2);
+const [activitiesPath = ledgerPath('occurrences'), placesPath = ledgerPath('mapped_activities'),
+  companyPath = ledgerPath('company_evidence_2027')] = process.argv.slice(2);
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const ledger = read(activitiesPath);
 const places = read(placesPath);
@@ -12,7 +14,7 @@ const companies = read(companyPath);
 if (companies.edition !== places.event) throw new Error('기업 원장의 행사 회차가 다릅니다.');
 const references = new Map();
 for (const company of activeCompanies(companies)) {
-  for (const ref of company.occurrence_refs) {
+  for (const ref of company.occurrence_refs ?? []) {
     const links = references.get(ref.id) ?? [];
     links.push({ id: company.exhibitor_id, name: company.name, ref });
     references.set(ref.id, links);
@@ -36,11 +38,14 @@ const rows = ledger.activities.map((row) => {
       typeof place.hold_location !== 'boolean' || (!place.hold_location && !row.location))
     throw new Error('방문 회차와 장소 원장의 식별자·시각·장소를 확인하십시오.');
   seen.add(row.id);
+  const topics = row.topics ?? [];
+  if (!Array.isArray(topics) || topics.some(topic => typeof topic !== 'string' || !topic.trim()))
+    throw new Error('활동의 공식 주제 분류를 확인하십시오. ' + row.id);
   const sources = [...new Set([row.url, ...row.sources].map(publicLink))];
   return {
     id: row.id, title: row.title, date: row.date, start: row.start, end: row.end,
     location: row.location, locationHold: place.hold_location ? place.lookup : null,
-    access: row.access, conditions: row.conditions, track: row.track, eventType: row.event_type,
+    access: row.access, conditions: row.conditions, track: row.track, topics: [...new Set(topics)], eventType: row.event_type,
     standardExtra: row.standard_extra_usd, premiumExtra: row.premium_extra_usd,
     registrations: (references.get(row.id) ?? []).map(({ id, name, ref }) => {
       if (ref.date !== row.date || ref.location !== row.location || !sources.includes(publicLink(ref.source)))
@@ -58,4 +63,4 @@ const output = '// 방문 활동·목적지 원장에서 생성합니다. 수정
   "import type { ProgramRow } from './programTypes.js';\n" +
   'export const programChecked = ' + quote(ledger.as_of.slice(0, 10)) + ';\n' +
   'export const programRows: ProgramRow[] = [\n' + rows.map((row) => '  ' + quote(row)).join(',\n') + '\n];\n';
-writeFileSync(new URL('../src/events/ces2027/programFacts.ts', import.meta.url), output);
+emitFacts('programFacts.ts', output);

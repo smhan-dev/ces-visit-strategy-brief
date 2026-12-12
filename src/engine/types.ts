@@ -2,7 +2,8 @@
 
 export type DateId = (typeof import('../config.js').EVENT.supportedDates)[number];
 export type ZoneId = string;
-export type TopicId = 'sdv' | 'simulation' | 'physical-ai' | 'ai-engineering' | 'mobility-business';
+export type TopicId = 'sdv' | 'simulation' | 'physical-ai' | 'ai-engineering' | 'mobility-business'
+  | keyof typeof import('../data/labels.js').PROGRAM_TOPIC_LABELS;
 export type RoleId = 'bizdev' | 'tech' | 'exec';
 export type OutcomeId = 'partner' | 'tech-review' | 'market';
 export type IndustryId = 'oem-parts' | 'vehicle-software' | 'sensor-semi' | 'robotics' | 'other';

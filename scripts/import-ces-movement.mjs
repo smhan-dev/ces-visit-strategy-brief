@@ -1,10 +1,10 @@
+import {emitFacts} from './ces-facts-output.mjs';
 // Project the checked endpoint pairs. A headway, a partial distance or a typical ride duration cannot become a total duration.
-import {readFileSync, writeFileSync} from 'node:fs';
+import {registration, checkRegistrationLink, readLedger} from './current-ces-directory.mjs';
 
-const read = (path) => JSON.parse(readFileSync(new URL('../outputs/' + path, import.meta.url), 'utf8'));
-const routes = read('CES2027-동선-20261207/검증-세경로.json');
-const places = read('CES2027-동선-20261207/목적지-대조.json');
-const program = read('CES2027-방문활동-20261207/방문활동.json');
+const routes = readLedger('movement');
+const places = readLedger('mapped_booths');
+const program = readLedger('occurrences');
 if (routes.event !== 'CES 2027' || routes.event !== places.event) throw new Error('동선 자료의 행사 회차를 확인하십시오.');
 const booths = new Map();
 function endpoint(point) {
@@ -14,6 +14,9 @@ function endpoint(point) {
       throw new Error('목적지 회차가 변경되었습니다.');
     return point.id;
   }
+  const active = registration(point.exhibitor_id);
+  if (!active) return null;
+  checkRegistrationLink(point.exhibitor_id, point.detail_url);
   const matches = places.assignments.filter((a) => a.exhibitor_id === point.exhibitor_id && a.location === point.location &&
     a.map_url === point.map_url && a.detail_url === point.detail_url);
   if (matches.length !== 1 || matches[0].status !== '배정 및 같은 도면에서 동일 번호 확인')
@@ -23,11 +26,15 @@ function endpoint(point) {
   const id = ['ces27-booth',point.exhibitor_id,hall,level,point.location].join('-');
   const zone = {NN:'lvcc-west',B:'LVCC Central Hall'}[hall];
   if (!zone || !level) throw new Error('행사장 구역을 확인하십시오.');
-  booths.set(id,{id,name:matches[0].name,number:point.location,site:matches[0].site,zone,map:point.map_url,source:point.detail_url});
+  booths.set(id,{id,name:active.official_name,number:point.location,site:matches[0].site,zone,map:point.map_url,source:point.detail_url});
   return id;
 }
 
-const edges = routes.routes.map((r) => {
+const edges = routes.routes.flatMap((r) => {
+  // A retired endpoint invalidates its edges. Retain the other booth when its assignment is still verified.
+  const from = endpoint(r.start);
+  const to = endpoint(r.end);
+  if (!from || !to) return [];
   const steps = r.legs.map((leg) => {
     const sources = [leg.source,leg.secondary_source,leg.room_plan].filter(Boolean);
     const distance = leg.drawing_estimated_crossing_m == null ? '' :
@@ -43,9 +50,11 @@ const edges = routes.routes.map((r) => {
     mode:'도보 대안',text:'도보 대안 · ' + r.walk_alternative.segments.join(' → '),
     note:r.walk_alternative.note, sources:r.walk_alternative.sources,
   });
-  return {from:endpoint(r.start),to:endpoint(r.end),date:r.end.date ?? null,steps,
-    minutes:r.total_minutes, durationSource:r.total_duration_source ?? null, checked:routes.checked_kst.slice(0,10)};
+  return [{from,to,date:r.end.date ?? null,steps,
+    minutes:r.total_minutes, durationSource:r.total_duration_source ?? null, checked:routes.checked_kst.slice(0,10)}];
 });
-const contents = [['surveyBooths',[...booths.values()]],['surveyEdges',edges]].map(([key,value]) =>
-  'export const ' + key + ' = ' + JSON.stringify(value,null,2) + ';').join('\n');
-writeFileSync(new URL('../src/events/ces2027/movementFacts.ts',import.meta.url),'// 검증 경로 및 목적지 원장에서 생성합니다.\n'+contents+'\n');
+const contents = `import type { SurveyBooth, SurveyEdge } from './movement.js';
+export const surveyChecked = ${JSON.stringify(routes.checked_kst.slice(0,10))};
+export const surveyBooths: SurveyBooth[] = ${JSON.stringify([...booths.values()],null,2)};
+export const surveyEdges: SurveyEdge[] = ${JSON.stringify(edges,null,2)};`;
+emitFacts('movementFacts.ts','// 검증 경로 및 목적지 원장에서 생성합니다.\n'+contents+'\n');

@@ -1,8 +1,28 @@
 import type {Activity, DateId} from '../../engine/types.js';
 import type {ResolveMovement} from '../../engine/movement.js';
-import {surveyBooths, surveyEdges} from './movementFacts.js';
+import {surveyBooths, surveyEdges, surveyChecked} from './movementFacts.js';
 import {exhibitHours,shuttle as shuttleSchedule} from './visitFacts.js';
 import {shuttleLeg} from './visits.js';
+
+// Either list may be empty when the directory is refreshed before the map evidence.
+export interface SurveyBooth {
+  id: string;
+  name: string;
+  number: string;
+  site: string;
+  zone: string;
+  map: string;
+  source: string;
+}
+export interface SurveyEdge {
+  from: string;
+  to: string;
+  date: string | null;
+  steps: {mode: string; text: string; note: string; sources: string[]}[];
+  minutes: number | null;
+  durationSource: string | null;
+  checked: string;
+}
 
 export const routeBooths: Activity[] = surveyBooths.map((b) => ({
   id:b.id,type:'booth',facts:{
@@ -10,7 +30,7 @@ export const routeBooths: Activity[] = surveyBooths.map((b) => ({
     timing:{kind:'flexible',dates:exhibitHours.map((w) => w.date as DateId),hours:exhibitHours},
     venue:{zone:b.zone, building:b.site,booth:b.number,disclosed:true},access:{kind:'standard'},
     sources:[{label:'전시사 등록',url:b.source},{label:'부스 도면',url:b.map},{label:'전시장 운영시간',url:exhibitHours[0]!.source}],
-    verifiedAt:surveyEdges[0]!.checked,
+    verifiedAt:surveyChecked,
   }, planner:{topics:[],roles:[],outcomes:[],question:{default:'현장에서 확인할 제품과 후속 상담 절차는 무엇입니까?'}},
 }));
 export const cesMovement: ResolveMovement = (from,to,date,depart,start) => {

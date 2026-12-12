@@ -1,6 +1,7 @@
 import {cesMovement,routeBooths} from './movement.js';
 import { exhibitHours } from './visitFacts.js';
 import { companyBooths } from './visits.js';
+import { PROGRAM_TOPIC_LABELS } from '../../data/labels.js';
 import { SAMPLE_DATASET } from '../../data/sample.js';
 import type { Access, Activity, Dataset, DateId, TopicId, Venue } from '../../engine/types.js';
 import { usd } from '../../engine/format.js';
@@ -53,6 +54,20 @@ const topicsByTrack: Record<string, TopicId[]> = {
   'Vehicle Tech and Advanced Mobility': ['mobility-business'],
   'Artificial Intelligence': ['ai-engineering'],
 };
+// Keep the specialist interest narrower than the general AI category. The official
+// topic and the published session title must both support an engineering connection.
+function sessionTopics(row: ProgramRow, previous?: Activity): TopicId[] {
+  const topics = new Set<TopicId>(previous?.planner.topics ?? topicsByTrack[row.track ?? ''] ?? []);
+  for (const topic of row.topics) {
+    if (Object.hasOwn(PROGRAM_TOPIC_LABELS, topic)) topics.add(topic as keyof typeof PROGRAM_TOPIC_LABELS);
+  }
+  if (topics.has('Artificial Intelligence') &&
+      /\b(?:AI (?:stack|infrastructure|engineering)|AI at the edge|intelligent edge|data centers?|physical AI development|AI factory|AI inference)\b/i.test(row.title)) {
+    topics.add('ai-engineering');
+  }
+  return [...topics];
+}
+
 // Eight selections saved by the original site use older identifiers. Match the verified occurrence, including repeat sessions at the same URL.
 const savedIds: Record<string, string> = {
   'CES27-6df64c29cd8eb6a6': 'session-ai-factory', 'CES27-74f11a6f24778434': 'session-sdv-scale',
@@ -86,9 +101,11 @@ const sessions: Activity[] = programRows.map((row) => {
         label: index === 0 ? '회차 원문' : new URL(url).pathname.replace(/\/$/, '').split('/').at(-1) + ' · 근거 ' + index, url,
       })),
     },
-    planner: previous?.planner ?? {
-      topics: topicsByTrack[row.track ?? ''] ?? [], roles: [], outcomes: [],
+    planner: {
+      roles: [], outcomes: [],
       question: { default: '이 활동에서 확인한 내용 중 당사 사업에 적용할 수 있는 부분은 무엇입니까?' },
+      ...previous?.planner,
+      topics: sessionTopics(row, previous),
     },
   };
 });

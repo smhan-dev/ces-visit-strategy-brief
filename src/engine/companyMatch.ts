@@ -1,5 +1,5 @@
 // Product vocabulary, registrations and the scope of each claim belong to one event edition.
-export type CompanyGoal = 'explore' | 'integrate' | 'validate' | 'distribute' | 'buy';
+export type CompanyGoal = 'explore' | 'integrate' | 'validate' | 'distribute' | 'buy' | 'other';
 
 export interface Evidence {
   text: string;
@@ -54,23 +54,31 @@ export interface CompanyMatch {
   missing: string[];
 }
 
+export function productKeys(catalog: CompanyCatalog, request: Pick<CompanyRequest,'description'|'product'>) {
+  if (Object.hasOwn(catalog.vocabulary, request.product)) return new Set([request.product]);
+  const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[\s·-]+/g, ' ').trim();
+  const description = normalize(request.description);
+  const compact = description.replaceAll(' ', '');
+  const products = new Set<string>();
+  for (const [key, aliases] of Object.entries(catalog.vocabulary)) {
+    const matched = aliases.some((value) => {
+      const alias = normalize(value);
+      if (!alias) return false;
+      // Abbreviations such as IoT must not match the end of an unrelated English word.
+      if (/^[a-z0-9 ]+$/.test(alias))
+        return new RegExp(`(^|[^a-z0-9])${alias.replaceAll(' ', ' ?')}($|[^a-z0-9])`).test(description);
+      return compact.includes(alias.replaceAll(' ', ''));
+    });
+    if (matched) products.add(key);
+  }
+  return products;
+}
+
 export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest) {
   if (!catalog.edition || !catalog.version || request.edition !== catalog.edition) {
     throw new Error('요청한 행사와 기업 자료의 개최 회차가 일치하지 않습니다.');
   }
-  const normalize = (s: string) =>
-    s
-      .normalize('NFKC')
-      .toLowerCase()
-      .replace(/[\s·-]+/g, '');
-  const description = normalize(request.description);
-  const products = new Set<string>();
-  if (Object.hasOwn(catalog.vocabulary, request.product)) products.add(request.product);
-  else {
-    for (const [key, aliases] of Object.entries(catalog.vocabulary)) {
-      if (aliases.some((alias) => normalize(alias) && description.includes(normalize(alias)))) products.add(key);
-    }
-  }
+  const products = productKeys(catalog, request);
   const priority: CompanyMatch[] = [];
   const conditional: CompanyMatch[] = [];
   const seen = new Set<string>();

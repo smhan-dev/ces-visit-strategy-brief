@@ -1,6 +1,7 @@
+import {emitFacts} from './ces-facts-output.mjs';
 // Refresh CES product prices and purchase references from the checked ledger.
-import {readFileSync, writeFileSync} from 'node:fs';
-const ledger = JSON.parse(readFileSync(new URL('../outputs/CES2027-방문활동-20261207/입장상품과할인.json', import.meta.url), 'utf8'));
+import {readLedger} from './current-ces-directory.mjs';
+const ledger = readLedger('pass_prices');
 if (ledger.currency !== 'USD' || !ledger.public_prices.length || !ledger.as_of) throw new Error('가격 원장의 통화·판매 기간·확인일을 점검하십시오.');
 const tiers = ledger.public_prices.map((r) => {
   if (!r.through || ![r.standard,r.premium].every((p) => Number.isFinite(p) && p >= 0)) throw new Error('판매 기간별 패스 가격을 확인하십시오.');
@@ -20,5 +21,5 @@ const facts = {premiumFromTracks:ledger.premium_from_distinct_tracks, checked:le
 for (const link of [facts.purchase, facts.passSource, facts.trackSource, facts.delegationSource]) {
   const u = new URL(link); if (u.protocol !== 'https:' || u.username || u.password) throw new Error('공식 구매 안내 주소를 확인하십시오.');
 }
-writeFileSync(new URL('../src/events/ces2027/passFacts.ts',import.meta.url),
+emitFacts('passFacts.ts',
   '// CES 입장 상품 원장에서 생성합니다.\nexport const passFacts = '+JSON.stringify(facts,null,2)+';\n');

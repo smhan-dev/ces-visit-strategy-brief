@@ -1,3 +1,4 @@
+import { TOPIC_LABELS } from './data/labels.js';
 import { EXAMPLE_HANBIT } from './data/examples.js';
 import { briefToDraft, emptyDraft, type BriefDraft } from './engine/validate.js';
 import type { Target, UnlistedTarget } from './engine/types.js';
@@ -75,6 +76,7 @@ export function sanitizeDraft(raw: unknown): BriefDraft {
     if (Array.isArray(bv)) {
       if (!Array.isArray(rv)) continue;
       if (k === 'targets') out[k] = rv.filter(isTarget).slice(0, 60);
+      else if (k === 'interests') out[k] = [...new Set(rv.filter(id => typeof id === 'string' && Object.hasOwn(TOPIC_LABELS,id)))];
       else if (['companyVisits','optionalCompanyVisits','excludedSessions','ownedTracks','ownedTickets','confirmedAccess','deniedAccess'].includes(k)) out[k] = [...new Set(rv.filter((s) => typeof s === 'string' && s.length <= 240))].slice(0, 400);
       else if (k === 'unlisted') out[k] = rv.filter(isUnlisted).slice(0, 20);
       else out[k] = rv.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, k === 'excludedBooths' ? 100 : 40);
