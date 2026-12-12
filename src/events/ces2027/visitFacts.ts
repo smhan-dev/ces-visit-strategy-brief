@@ -1181,6 +1181,106 @@ export const visitFacts = [
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
     "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YWGF4QAP",
+    "places": [
+      {
+        "number": "15835",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000cRQrnIAG",
+    "places": [
+      {
+        "number": "62100",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": "네덜란드 공동관",
+        "pavilionSource": "https://nlplatform.com/mission-ces"
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002JIK5CQAX",
+    "places": [
+      {
+        "number": "6774",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaNGeAAN",
+    "places": [
+      {
+        "number": "14116",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMvDAAV",
+    "places": [
+      {
+        "number": "Bellagio Hospitality Suites",
+        "site": "Bellagio Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=MM",
+        "floor": "MM",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
   }
 ];
 export const shuttle = {

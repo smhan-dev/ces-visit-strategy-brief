@@ -52,6 +52,7 @@
     "timezone": "America/Los_Angeles",
     "recommendationState": "selected",
     "decision": {
+      "priceChecks": [],
       "baseMissedGoals": [],
       "fullWithinBudget": true,
       "fullPlanIds": [
@@ -59,10 +60,19 @@
         "tracks",
         "premium"
       ],
+      "confirmedIds": [
+        "standard",
+        "tracks"
+      ],
+      "conditionalIds": [],
+      "partialIds": [],
       "compareIds": [
         "standard"
       ],
-      "unknownFees": []
+      "unknownFees": [],
+      "previewPlanId": "standard",
+      "budgetUsd": 349,
+      "limit": true
     },
     "recommendedPlanId": "standard",
     "plans": [
@@ -178,7 +188,8 @@
         "requestedCount": 2,
         "missedMust": [],
         "searchLimited": false,
-        "separateTickets": []
+        "separateTickets": [],
+        "withExternal": null
       },
       {
         "id": "tracks",
@@ -292,7 +303,8 @@
         "requestedCount": 2,
         "missedMust": [],
         "searchLimited": false,
-        "separateTickets": []
+        "separateTickets": [],
+        "withExternal": null
       },
       {
         "id": "premium",
@@ -408,8 +420,11 @@
         "requestedCount": 2,
         "missedMust": [],
         "searchLimited": false,
-        "separateTickets": []
+        "separateTickets": [],
+        "withExternal": null
       }
-    ]
+    ],
+    "pendingChecks": [],
+    "externalTickets": []
   }
 }

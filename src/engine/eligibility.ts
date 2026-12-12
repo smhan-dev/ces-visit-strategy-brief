@@ -28,6 +28,14 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
   const reasons: string[] = [];
   const f = a.facts;
 
+  if (brief.deniedAccess?.includes(a.id)) {
+    codes.push('denied');
+    reasons.push('입장 자격을 확보하지 못했다고 입력했습니다.');
+  }
+  if (brief.excludedSessions?.includes(a.id) || brief.excludedBooths?.includes(a.id)) {
+    codes.push('excluded');
+    reasons.push('고객이 제외한 활동입니다.');
+  }
   if (f.access.kind === 'invite-only') {
     codes.push('invite-only');
     reasons.push(

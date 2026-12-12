@@ -33,6 +33,8 @@ export interface PassPlanAlternative {
 }
 
 export interface PassPlanResult {
+  searchLimited: boolean;
+  conflictOptions: RouteOption[];
   id: string;
   label: string;
   status: 'ok' | 'conflict' | 'empty';
@@ -117,12 +119,15 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
     const titled = (o: RouteOption): RouteOption => ({ ...o, title: spec.labelFor?.(o) ?? spec.label });
     let option = rec.options[0] ? titled(rec.options[0]) : null;
     let budgetAlternative: PassPlanAlternative | null = null;
+    let searchLimited = !!rec.searchLimited;
     // 절대 예산: 같은 구매안으로 같은 수의 필수를 충족하는 예산 내 안이 있으면 그 안을 대표로 두고, 초과안은 대안으로 보존한다.
-    // 확인된 금액만으로 초과할 때만 바꾼다. 미확인 추가금(unconfirmed)인 안은 그 구매로 얻는 방문을 보여야 하므로 그대로 둔다.
+    // 미확인 가격을 예산 초과로 단정하지 않는다.
     // 활동 없이 이 구매안만 사도 확인된 금액이 상한을 넘으면(활동을 더해도 금액은 줄지 않는다) 예산 내 안은 없으므로 찾지 않는다.
     const floorOver = () => comparePurchases(spec.quote([], brief, ds, opts.pricing ?? PRICING).options, brief.budgetUsd, policy).state === 'over-limit';
     if (limited && option && priceOf(option, brief.budgetUsd, policy).state === 'over-limit' && !floorOver()) {
-      const within = recommend(brief, { ...recOpts, enforceBudgetLimit: true }).options[0];
+      const constrained = recommend(brief, { ...recOpts, enforceBudgetLimit: true });
+      searchLimited ||= !!constrained.searchLimited;
+      const within = constrained.options[0];
       if (within && within.id !== option.id) {
         const alt = (o: RouteOption, kind: PassPlanAlternative['kind']): PassPlanAlternative => ({
           kind, option: o, activityIds: o.stops.map((s) => s.activityId),
@@ -154,6 +159,9 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
       id: spec.id,
       label: option?.title ?? spec.label,
       status: rec.status,
+      searchLimited,
+      conflictOptions: rec.options.filter(o => o.id !== option?.id && o.id !== budgetAlternative?.option.id &&
+        o.mustMet.some(id => option?.mustMissed.includes(id))).map(titled),
       option,
       activityIds,
       mustTotal: option?.mustTotal ?? requiredIds.length,

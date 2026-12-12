@@ -4,6 +4,9 @@ import type { EventCatalog, EventRequest, EventRules, VisitActivity } from './ca
 import { missingMovementForVisit, scheduleVisits, type ScheduleCandidate } from './schedule.js';
 import { validateCatalog, validateRequest } from './validate.js';
 
+// Node 20 and modern browsers expose this global. Keep the standalone build independent of DOM types.
+declare function structuredClone<T>(value: T): T;
+
 type Omission = 'other-day' | 'excluded' | 'approval-required' | 'access-unverified' | 'pass-required'
   | 'time-or-place-unverified' | 'movement-unverified' | 'not-scheduled';
 
@@ -23,7 +26,7 @@ function purchaseChoices(c: EventCatalog, r: EventRequest, rules: EventRules) {
     if (sale) choices.push({ id: 'buy/' + pass.id, purchasePassIds: [pass.id], name: pass.name, amount: sale.amount, sourceId: sale.sourceId });
   }
   const ids = new Set<string>();
-  for (const offer of rules.additionalOffers?.(c, r) ?? []) {
+  for (const offer of rules.additionalOffers?.(structuredClone(c), structuredClone(r)) ?? []) {
     if (!offer.id.trim() || ids.has(offer.id) || !offer.name.trim() ||
       !offer.passIds.length || new Set(offer.passIds).size !== offer.passIds.length ||
       offer.passIds.some(id => r.heldPassIds.includes(id) || !c.passes.some(p => p.id === id)) ||
@@ -46,7 +49,8 @@ function quote(choice: Purchase, request: EventRequest) {
 }
 
 // The catalog is one immutable edition snapshot. A price or program update requires a new version.
-export function createCatalogPlanner(catalog: EventCatalog, rules: EventRules = {}) {
+export function createCatalogPlanner(source: EventCatalog, rules: EventRules = {}) {
+  const catalog = structuredClone(source);
   const keys = validateCatalog(catalog);
   return {
     editionId: catalog.companies.edition,
@@ -104,9 +108,9 @@ export function createCatalogPlanner(catalog: EventCatalog, rules: EventRules = 
         .sort((a, b) => a.missedMust.length - b.missedMust.length || b.requestedVisits - a.requestedVisits ||
           a.price.knownLower - b.price.knownLower || b.schedule.stops.length - a.schedule.stops.length ||
           a.purchasePassIds.length - b.purchasePassIds.length || a.id.localeCompare(b.id))[0];
-      return { editionId: request.editionId, version: request.version, date: request.date, timezone: catalog.timezone,
+      return structuredClone({ editionId: request.editionId, version: request.version, date: request.date, timezone: catalog.timezone,
         currency: catalog.currency, companyMatches, plans, recommendedPlanId: best?.id ?? null,
-        activities: wanted, places: catalog.places, sources: catalog.sources };
+        activities: wanted, places: catalog.places, sources: catalog.sources });
     },
   };
 }

@@ -55,3 +55,11 @@ console.log(chosen.price.confirmedUpper, result.currency, chosen.schedule.stops.
 저장소 안에서는 `src/events/ces2027/headless.ts`의 `ces2027Planner`를 선택해 `planEvent(ces2027Planner, { editionId: 'ces-2027', brief })`로 호출합니다. `brief`는 기존 CES 의뢰 타입입니다. 사이트의 입력 검사와 추천 함수를 그대로 거쳐 기존 결과를 반환합니다. 이 CES 전용 연결 코드는 사이트 저장소에서 사용합니다. 별도 행사로 전달하는 `dist-headless/`는 공통 코드만 담습니다.
 
 공통 패키지의 `allocateTrip`은 후보마다 방문 가능한 날짜를 받아, 하루 일정이 성립하는지와 출장 전체의 구매 조건을 행사 연결부에 확인하며 날짜별로 한 번씩 배치합니다. 단일 날짜용 `createCatalogPlanner`와 별도로 호출할 수 있습니다. CES 연결 예시와 UI 필드는 소스 저장소의 `docs/CES-복수일-UI-인계.md`에 있습니다.
+
+## 여러 날의 입장권과 우선순위
+
+`allocateTrip(dayCount, candidates, fits, costOrder)`의 가격 함수는 `costOrder(ids, days)`로 호출됩니다. `ids`는 출장 전체의 활동 번호이며 `days[i]`에는 방문일 순서에 따른 해당 날짜의 활동 번호가 들어 있습니다. 날짜별 입장권을 계산할 때는 제안된 날짜별 배치를 사용합니다. 기존의 `costOrder(ids)`도 사용할 수 있습니다. 반환값은 낮은 값부터 비교할 숫자 배열입니다. 이후 활동을 더해도 구매할 수 없는 경우에만 `null`로 그 조합을 제외합니다.
+
+필수·선택 방문 수가 각각 같은 경우 직접 선택한 활동의 `objectiveRank`가 1인 목적부터 우선합니다. 순위를 생략한 활동은 순위가 지정된 활동 다음으로 비교합니다. 중간 조합을 128개로 제한한 결과는 `searchLimited`가 참입니다.
+
+`createCatalogPlanner`는 생성 시 행사 원장을 복사하며 호출별 결과도 독립적으로 반환합니다. 가격이나 시간표를 갱신할 때 새 버전의 원장으로 계산기를 다시 생성하십시오.

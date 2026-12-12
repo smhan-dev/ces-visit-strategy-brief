@@ -11,6 +11,7 @@ export interface ProgramRow {
   access: '패스 포함' | '유료 트랙' | '패스 등재·추가 조건' | '미디어 전용' | '주최자 별도 조건' | '별도 교육' | '별도 유료 행사';
   conditions: string[];
   track: string | null;
+  topics: string[];
   eventType: string;
   registrations: {id: string; name: string}[];
   standardExtra: number | null;

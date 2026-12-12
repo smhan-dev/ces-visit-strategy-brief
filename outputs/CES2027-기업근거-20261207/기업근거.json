@@ -1,11 +1,11 @@
 {
   "edition": "CES 2027",
-  "checked": "2026-12-08T18:33:33+09:00",
+  "checked": "2026-12-12T14:00:23+09:00",
   "counts": {
     "registrations": 4057,
     "profiles_read": 450,
     "profiles_unread": 3607,
-    "deep_reviewed": 50,
+    "deep_reviewed": 55,
     "live_demo_announced": 12,
     "meeting_requests": 12,
     "rep_contact_only": 1,
@@ -15,8 +15,8 @@
     "linked_card_conflicts": 2,
     "topic_count": 49,
     "zones": 42,
-    "deep_unreviewed": 4007,
-    "screened_only": 400
+    "deep_unreviewed": 4002,
+    "screened_only": 395
   },
   "definitions": {
     "unit": "기업 수는 고유 CES 2027 전시 등록 ID 수. 공동관 75행은 주최자 명단 기준으로 별도 집계.",
@@ -25,7 +25,8 @@
     "unknown": "null은 이번 검토로 확인하지 못한 값. 부스 방문 예정은 개별 회차 미지정. 전시사·바이어·유통사 지위를 상호 추론하지 않음.",
     "conflict": "상세 검토 기업 중 연결한 사실에 명시적 출처 충돌이 발견된 기업 수. 명부 연결 전 단서의 충돌은 별도.",
     "product_or_role": "제품·기술·참여 역할을 해당 원문이 뒷받침하는 범위에서 기록. 사업화 단계, 판매 계약, 조달·유통 의향은 별도 근거 없이 추정하지 않음.",
-    "06_scope": "공식 필터의 177개 프로필에 기업 자가기재 카테고리가 있는지 재확인. 심층 사례 수와 필터 건수는 별개. 기존 25행을 전수 대조했으며 명부에 연결된 적 없는 단서를 신규 전시사로 추가하지 않음."
+    "06_scope": "공식 필터의 177개 프로필에 기업 자가기재 카테고리가 있는지 재확인. 심층 사례 수와 필터 건수는 별개. 기존 25행을 전수 대조했으며 명부에 연결된 적 없는 단서를 신규 전시사로 추가하지 않음.",
+    "20261212-review": "12월 7일 1차 열람한 CES 회사 소개를 12월 12일에 재검토해 12월 9일 현재 등록 ID와 대조한 5곳입니다. checked_at은 원문 조회 시각이며 reviewed_at은 분류 검토 시각입니다. 전체 등록·미검토·지도 영역의 분모는 12월 7일 4,057건입니다."
   },
   "companies": [
     {
@@ -1613,6 +1614,191 @@
       },
       "buyer_intent_at_ces": null,
       "added_round": "06"
+    },
+    {
+      "exhibitor_id": "0013A00001YWGF4QAP",
+      "name": "Shenzhen Jimi IoT Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
+      "industry": "IoT 시스템 통합",
+      "checked_at": "2026-12-07T17:23:56+09:00",
+      "product_or_role": {
+        "text": "IoT 하드웨어 연구개발과 플랫폼 구축·배포, 시스템 통합을 제공합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · IoT 시스템 통합과 차량·콜드체인 적용 분야",
+        "checked_at": "2026-12-07T17:23:56+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "15835"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "notes": "CES 명부의 참가 등록과 배정 위치를 확인했습니다. 특정 회차·부스 시연·면담 가능 여부는 미확인입니다.",
+      "business_role_evidence": {
+        "text": "차량 관제, 영상 텔레매틱스와 콜드체인 관리 솔루션을 다룹니다. 고객별 통합 조건은 확인이 필요합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · IoT 시스템 통합과 차량·콜드체인 적용 분야",
+        "checked_at": "2026-12-07T17:23:56+09:00"
+      },
+      "buyer_intent_at_ces": null,
+      "added_round": "20261212-review",
+      "reviewed_products": [
+        "iot",
+        "fleet",
+        "cold-chain"
+      ],
+      "reviewed_at": "2026-12-12T14:00:23+09:00",
+      "profile_description_sha256": "48115d3e8cd20f2fd07f34648b60682b9b24e055e3c8e4a27123e8dcefc52531"
+    },
+    {
+      "exhibitor_id": "001Pp00000cRQrnIAG",
+      "name": "Liion Power",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+      "industry": "충전 기술·배터리 데이터 라이선스",
+      "checked_at": "2026-12-07T18:00:26+09:00",
+      "product_or_role": {
+        "text": "LiionIQ는 충전 알고리즘과 여러 기기의 배터리 데이터를 제품에 연결합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2·4문장 · LiionIQ 도입 제품과 라이선스 파트너 모집",
+        "checked_at": "2026-12-07T18:00:26+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "62100"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "notes": "CES 명부의 참가 등록과 배정 위치를 확인했습니다. 특정 회차·부스 시연·면담 가능 여부는 미확인입니다.",
+      "business_role_evidence": {
+        "text": "하드웨어 브랜드가 충전기와 배터리 구동 제품에 LiionIQ를 도입하며, 신규 라이선스 파트너를 모집합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2·4문장 · LiionIQ 도입 제품과 라이선스 파트너 모집",
+        "checked_at": "2026-12-07T18:00:26+09:00"
+      },
+      "buyer_intent_at_ces": null,
+      "added_round": "20261212-review",
+      "reviewed_products": [
+        "charging",
+        "battery-data"
+      ],
+      "reviewed_at": "2026-12-12T14:00:23+09:00",
+      "profile_description_sha256": "5f81cb503d39e9a5b7d1c4c0e4e728cca3f27946c5a7120e33327831bc19aa7b"
+    },
+    {
+      "exhibitor_id": "0014V00002JIK5CQAX",
+      "name": "Element",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
+      "industry": "자동차·의료기기·연결 기기 시험",
+      "checked_at": "2026-12-07T18:00:20+09:00",
+      "product_or_role": {
+        "text": "연결 기술, 자동차, 의료기기, 항공우주, 산업 및 에너지 분야의 시험·검사·인증 서비스를 제공합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 시험·검사·인증 서비스와 대상 산업",
+        "checked_at": "2026-12-07T18:00:20+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "6774"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "notes": "CES 명부의 참가 등록과 배정 위치를 확인했습니다. 특정 회차·부스 시연·면담 가능 여부는 미확인입니다.",
+      "business_role_evidence": {
+        "text": "자동차 분야의 시험·인증을 명시했습니다. 개별 차량 센서나 소프트웨어에 적용할 수 있는 시험 항목은 확인이 필요합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 시험·검사·인증 서비스와 대상 산업",
+        "checked_at": "2026-12-07T18:00:20+09:00"
+      },
+      "buyer_intent_at_ces": null,
+      "added_round": "20261212-review",
+      "reviewed_products": [
+        "automotive-testing",
+        "medical-device-testing",
+        "connected-testing"
+      ],
+      "reviewed_at": "2026-12-12T14:00:23+09:00",
+      "profile_description_sha256": "774eccb6cfa255dcdb451137203a48c693e7cddc8b8a5fb683e1076ca08c90ba"
+    },
+    {
+      "exhibitor_id": "0013000001KaNGeAAN",
+      "name": "Intertek",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
+      "industry": "제품 성능 검증·시험·인증",
+      "checked_at": "2026-12-07T18:00:09+09:00",
+      "product_or_role": {
+        "text": "제조사를 대상으로 시험·검사·인증과 규정 준수 지원 서비스를 제공합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조사 시험·인증과 제품 성능 검증",
+        "checked_at": "2026-12-07T18:00:09+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "14116"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "notes": "CES 명부의 참가 등록과 배정 위치를 확인했습니다. 특정 회차·부스 시연·면담 가능 여부는 미확인입니다.",
+      "business_role_evidence": {
+        "text": "제조사의 제품 성능 주장을 검증합니다. 특정 제품의 시험 가능 여부와 적용 규격은 확인이 필요합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조사 시험·인증과 제품 성능 검증",
+        "checked_at": "2026-12-07T18:00:09+09:00"
+      },
+      "buyer_intent_at_ces": null,
+      "added_round": "20261212-review",
+      "reviewed_products": [
+        "product-testing"
+      ],
+      "reviewed_at": "2026-12-12T14:00:23+09:00",
+      "profile_description_sha256": "cdbbc536d7b087a6085b849383ac8a1351242850f464c5f77a8e411e498ac22b"
+    },
+    {
+      "exhibitor_id": "0013000001KaMvDAAV",
+      "name": "Libratel Inc.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
+      "industry": "휴대전화 액세서리 제조·유통",
+      "checked_at": "2026-12-07T17:23:36+09:00",
+      "product_or_role": {
+        "text": "휴대전화 액세서리를 제조·유통하며 TUFF8, LBT, Amaze 세 브랜드를 소개합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조·유통 역할과 취급 브랜드",
+        "checked_at": "2026-12-07T17:23:36+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "Bellagio Hospitality Suites"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "notes": "CES 명부의 참가 등록과 배정 위치를 확인했습니다. 특정 회차·부스 시연·면담 가능 여부는 미확인입니다.",
+      "business_role_evidence": {
+        "text": "휴대전화 액세서리 유통을 명시했습니다. 다른 제조사의 완제품을 대행 판매하는지와 국가별 취급 범위는 확인이 필요합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
+        "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조·유통 역할과 취급 브랜드",
+        "checked_at": "2026-12-07T17:23:36+09:00"
+      },
+      "buyer_intent_at_ces": null,
+      "added_round": "20261212-review",
+      "reviewed_products": [
+        "phone-accessory"
+      ],
+      "reviewed_at": "2026-12-12T14:00:23+09:00",
+      "profile_description_sha256": "82806fdcd78457f5955fef8c84c36c651d28637fc7f20c415ee2064245e00e7c"
     }
   ],
   "profiles": [
@@ -2208,7 +2394,7 @@
       "exhibitor_id": "0013000001KaMvDAAV",
       "profile_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
       "checked": "2026-12-07T17:23:36+09:00",
-      "status": "프로필 1차 열람",
+      "status": "상세 근거 검토",
       "official_topics": [],
       "has_description": true,
       "official_domain": null
@@ -2256,7 +2442,7 @@
       "exhibitor_id": "0013000001KaNGeAAN",
       "profile_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
       "checked": "2026-12-07T18:00:09+09:00",
-      "status": "프로필 1차 열람",
+      "status": "상세 근거 검토",
       "official_topics": [
         "Cybersecurity",
         "Energy Future",
@@ -2980,7 +3166,7 @@
       "exhibitor_id": "0013A00001YWGF4QAP",
       "profile_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
       "checked": "2026-12-07T17:23:56+09:00",
-      "status": "프로필 1차 열람",
+      "status": "상세 근거 검토",
       "official_topics": [
         "IoT/Sensors",
         "Sourcing & Manufacturing",
@@ -3477,7 +3663,7 @@
       "exhibitor_id": "0014V00002JIK5CQAX",
       "profile_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
       "checked": "2026-12-07T18:00:20+09:00",
-      "status": "프로필 1차 열람",
+      "status": "상세 근거 검토",
       "official_topics": [
         "Fitness",
         "IoT/Sensors",
@@ -4187,7 +4373,7 @@
       "exhibitor_id": "001Pp00000cRQrnIAG",
       "profile_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
       "checked": "2026-12-07T18:00:26+09:00",
-      "status": "프로필 1차 열람",
+      "status": "상세 근거 검토",
       "official_topics": [
         "Accessories",
         "Artificial Intelligence",
@@ -9370,7 +9556,7 @@
       "area": "Bellagio Hospitality Suites",
       "registered": 9,
       "profile_read": 3,
-      "deep_reviewed": 0
+      "deep_reviewed": 1
     },
     {
       "area": "C Space Campus ARIA - East Level 2",
@@ -9502,7 +9688,7 @@
       "area": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
       "registered": 345,
       "profile_read": 30,
-      "deep_reviewed": 6
+      "deep_reviewed": 8
     },
     {
       "area": "LVCC, North Level 2 Meeting Rooms",
@@ -9526,7 +9712,7 @@
       "area": "LVCC, West Hall and Diamond Lot",
       "registered": 224,
       "profile_read": 22,
-      "deep_reviewed": 2
+      "deep_reviewed": 3
     },
     {
       "area": "LVCC, West Level 2, Meeting Rooms",
@@ -9556,7 +9742,7 @@
       "area": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
       "registered": 1058,
       "profile_read": 167,
-      "deep_reviewed": 26
+      "deep_reviewed": 27
     },
     {
       "area": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
@@ -9628,7 +9814,7 @@
     {
       "official_topic": "Accessories",
       "profile_read": 30,
-      "deep_reviewed": 2
+      "deep_reviewed": 3
     },
     {
       "official_topic": "Additive Manufacturing & 3D Printing",
@@ -9643,7 +9829,7 @@
     {
       "official_topic": "Artificial Intelligence",
       "profile_read": 178,
-      "deep_reviewed": 22
+      "deep_reviewed": 23
     },
     {
       "official_topic": "Audio",
@@ -9688,7 +9874,7 @@
     {
       "official_topic": "Cybersecurity",
       "profile_read": 15,
-      "deep_reviewed": 3
+      "deep_reviewed": 4
     },
     {
       "official_topic": "Drones",
@@ -9703,7 +9889,7 @@
     {
       "official_topic": "Energy Future",
       "profile_read": 21,
-      "deep_reviewed": 1
+      "deep_reviewed": 3
     },
     {
       "official_topic": "Enterprise",
@@ -9723,7 +9909,7 @@
     {
       "official_topic": "Fitness",
       "profile_read": 15,
-      "deep_reviewed": 2
+      "deep_reviewed": 3
     },
     {
       "official_topic": "Food Tech",
@@ -9738,7 +9924,7 @@
     {
       "official_topic": "Health",
       "profile_read": 91,
-      "deep_reviewed": 12
+      "deep_reviewed": 13
     },
     {
       "official_topic": "Home Entertainment & Office Hardware",
@@ -9758,7 +9944,7 @@
     {
       "official_topic": "IoT/Sensors",
       "profile_read": 84,
-      "deep_reviewed": 13
+      "deep_reviewed": 16
     },
     {
       "official_topic": "Lifestyle",
@@ -9778,7 +9964,7 @@
     {
       "official_topic": "Next G & Wireless",
       "profile_read": 14,
-      "deep_reviewed": 2
+      "deep_reviewed": 3
     },
     {
       "official_topic": "Pet & Animal Tech",
@@ -9808,12 +9994,12 @@
     {
       "official_topic": "Smart Home & Appliances",
       "profile_read": 85,
-      "deep_reviewed": 12
+      "deep_reviewed": 14
     },
     {
       "official_topic": "Sourcing & Manufacturing",
       "profile_read": 24,
-      "deep_reviewed": 4
+      "deep_reviewed": 5
     },
     {
       "official_topic": "Space Tech",
@@ -9838,12 +10024,12 @@
     {
       "official_topic": "Supply & Logistics",
       "profile_read": 11,
-      "deep_reviewed": 1
+      "deep_reviewed": 2
     },
     {
       "official_topic": "Sustainability",
       "profile_read": 28,
-      "deep_reviewed": 2
+      "deep_reviewed": 3
     },
     {
       "official_topic": "Travel & Tourism",
@@ -9853,12 +10039,12 @@
     {
       "official_topic": "Vehicle Tech & Advanced Mobility",
       "profile_read": 77,
-      "deep_reviewed": 7
+      "deep_reviewed": 10
     },
     {
       "official_topic": "Video & Display",
       "profile_read": 27,
-      "deep_reviewed": 4
+      "deep_reviewed": 5
     },
     {
       "official_topic": "XR & Spatial Computing",

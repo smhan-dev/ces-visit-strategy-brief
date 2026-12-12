@@ -53,7 +53,9 @@ export function relevance(a: Activity, brief: Brief, ds: Dataset): Relevance {
   const noun = typeNoun(a);
 
   if (target?.priority === 'must') reasons.push(a.type === 'booth' ? '부스 선택 단계에서 지정한 기업입니다.' : `필수로 지정한 ${noun}입니다.`);
-  const fit = a.planner.fitByProduct?.[brief.productCategory];
+  const objective = objectiveFor(a,brief);
+  const fit = a.planner.fitByProduct?.[objective.productCategory];
+  if (a.planner.objectiveRank) reasons.push(`${a.planner.objectiveRank}순위 출장 목적과 연결된 활동입니다.`);
   if (a.type === 'booth' && target && fit) reasons.push(fit);
   if (target?.priority === 'nice') {
     score += 6;
@@ -85,7 +87,12 @@ export function relevance(a: Activity, brief: Brief, ds: Dataset): Relevance {
   return { score, reasons, autoCandidate: overlap.length > 0 || related.length > 0, target };
 }
 
+function objectiveFor(a: Activity, brief: Brief) {
+  const rank = a.planner.objectiveRank;
+  return rank && rank > 1 ? brief.additionalObjectives?.[rank - 2] ?? brief : brief;
+}
+
 /** 부스는 고객이 원하는 다음 단계별 질문을 먼저 쓰고, 세션은 역할별 질문을 쓴다. */
 export function questionFor(a: Activity, brief: Brief): string {
-  return a.planner.question.byNextStep?.[brief.nextStep] ?? a.planner.question[brief.role] ?? a.planner.question.default;
+  return a.planner.question.byNextStep?.[objectiveFor(a, brief).nextStep] ?? a.planner.question[brief.role] ?? a.planner.question.default;
 }

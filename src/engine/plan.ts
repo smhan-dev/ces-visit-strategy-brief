@@ -80,6 +80,14 @@ export function planFromBrief(brief: Brief, opts: PlanOptions = {}): PlanResult 
   const dataset = opts.dataset ?? (opts.exhibitors ? buildDataset(SAMPLE_BASE, exhibitors) : SAMPLE_DATASET);
   const discovery = discoverBooths(brief, exhibitors);
   const selection = applyBoothSelection(brief, discovery, exhibitors, opts.additionalBooths);
+  return planFromSelection({ discovery, selection, dataset }, opts);
+}
+
+/** Use the identical selected visits for the day view and the whole-trip search. */
+export function planFromSelection(
+  { discovery, selection, dataset }: Pick<PlanResult, 'discovery' | 'selection' | 'dataset'>,
+  opts: Pick<PlanOptions, 'pricing' | 'config' | 'suggestedSessions' | 'quoteAdmission' | 'shared'>,
+): PlanResult {
   const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions, quoteAdmission: opts.quoteAdmission, shared: opts.shared }), dataset);
   return { discovery, selection, dataset, rec };
 }

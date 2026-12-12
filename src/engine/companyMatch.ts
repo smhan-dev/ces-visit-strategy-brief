@@ -55,18 +55,21 @@ export interface CompanyMatch {
 }
 
 export function productKeys(catalog: CompanyCatalog, request: Pick<CompanyRequest,'description'|'product'>) {
-  const normalize = (s: string) =>
-    s
-      .normalize('NFKC')
-      .toLowerCase()
-      .replace(/[\s·-]+/g, '');
+  if (Object.hasOwn(catalog.vocabulary, request.product)) return new Set([request.product]);
+  const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[\s·-]+/g, ' ').trim();
   const description = normalize(request.description);
+  const compact = description.replaceAll(' ', '');
   const products = new Set<string>();
-  if (Object.hasOwn(catalog.vocabulary, request.product)) products.add(request.product);
-  else {
-    for (const [key, aliases] of Object.entries(catalog.vocabulary)) {
-      if (aliases.some((alias) => normalize(alias) && description.includes(normalize(alias)))) products.add(key);
-    }
+  for (const [key, aliases] of Object.entries(catalog.vocabulary)) {
+    const matched = aliases.some((value) => {
+      const alias = normalize(value);
+      if (!alias) return false;
+      // Abbreviations such as IoT must not match the end of an unrelated English word.
+      if (/^[a-z0-9 ]+$/.test(alias))
+        return new RegExp(`(^|[^a-z0-9])${alias.replaceAll(' ', ' ?')}($|[^a-z0-9])`).test(description);
+      return compact.includes(alias.replaceAll(' ', ''));
+    });
+    if (matched) products.add(key);
   }
   return products;
 }

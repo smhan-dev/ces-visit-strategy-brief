@@ -1,5 +1,27 @@
 // 기업·전시사 원장에서 생성합니다. 조사 시점과 원문 위치를 유지합니다.
-export const checkedVersion = "2026-12-08T18:33:33+09:00";
+export const checkedVersion = "2026-12-12T14:00:23+09:00 / 명부 2026-12-09";
+export const reviewedProducts: Readonly<Record<string, string[]>> = {
+  "0013A00001YWGF4QAP": [
+    "iot",
+    "fleet",
+    "cold-chain"
+  ],
+  "001Pp00000cRQrnIAG": [
+    "charging",
+    "battery-data"
+  ],
+  "0014V00002JIK5CQAX": [
+    "automotive-testing",
+    "medical-device-testing",
+    "connected-testing"
+  ],
+  "0013000001KaNGeAAN": [
+    "product-testing"
+  ],
+  "0013000001KaMvDAAV": [
+    "phone-accessory"
+  ]
+};
 export const companies = [
   {
     "id": "0014V00003F0chPQAR",
@@ -1140,6 +1162,121 @@ export const companies = [
       "text": "호스피탈리티 운영사 대상 소프트웨어 공급사입니다. 고객 구매 데이터를 다룬다는 설명은 이 기업이 식품 바이어라는 근거가 아닙니다.",
       "source": "https://nlplatform.com/mission-ces",
       "section": "YourBI 카드"
+    }
+  },
+  {
+    "id": "0013A00001YWGF4QAP",
+    "name": "Shenzhen Jimi IoT Co., Ltd.",
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
+    "checked": "2026-12-07",
+    "locations": [
+      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 15835"
+    ],
+    "product": {
+      "text": "IoT 하드웨어 연구개발과 플랫폼 구축·배포, 시스템 통합을 제공합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · IoT 시스템 통합과 차량·콜드체인 적용 분야",
+      "checked": "2026-12-07"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "차량 관제, 영상 텔레매틱스와 콜드체인 관리 솔루션을 다룹니다. 고객별 통합 조건은 확인이 필요합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · IoT 시스템 통합과 차량·콜드체인 적용 분야",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "001Pp00000cRQrnIAG",
+    "name": "Liion Power",
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+    "checked": "2026-12-07",
+    "locations": [
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+    ],
+    "product": {
+      "text": "LiionIQ는 충전 알고리즘과 여러 기기의 배터리 데이터를 제품에 연결합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2·4문장 · LiionIQ 도입 제품과 라이선스 파트너 모집",
+      "checked": "2026-12-07"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "하드웨어 브랜드가 충전기와 배터리 구동 제품에 LiionIQ를 도입하며, 신규 라이선스 파트너를 모집합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2·4문장 · LiionIQ 도입 제품과 라이선스 파트너 모집",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "0014V00002JIK5CQAX",
+    "name": "Element",
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
+    "checked": "2026-12-07",
+    "locations": [
+      "LVCC, West Hall and Diamond Lot · 6774"
+    ],
+    "product": {
+      "text": "연결 기술, 자동차, 의료기기, 항공우주, 산업 및 에너지 분야의 시험·검사·인증 서비스를 제공합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 시험·검사·인증 서비스와 대상 산업",
+      "checked": "2026-12-07"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "자동차 분야의 시험·인증을 명시했습니다. 개별 차량 센서나 소프트웨어에 적용할 수 있는 시험 항목은 확인이 필요합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 시험·검사·인증 서비스와 대상 산업",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "0013000001KaNGeAAN",
+    "name": "Intertek",
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
+    "checked": "2026-12-07",
+    "locations": [
+      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 14116"
+    ],
+    "product": {
+      "text": "제조사를 대상으로 시험·검사·인증과 규정 준수 지원 서비스를 제공합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조사 시험·인증과 제품 성능 검증",
+      "checked": "2026-12-07"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "제조사의 제품 성능 주장을 검증합니다. 특정 제품의 시험 가능 여부와 적용 규격은 확인이 필요합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조사 시험·인증과 제품 성능 검증",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "0013000001KaMvDAAV",
+    "name": "Libratel Inc.",
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
+    "checked": "2026-12-07",
+    "locations": [
+      "Bellagio Hospitality Suites · Bellagio Hospitality Suites"
+    ],
+    "product": {
+      "text": "휴대전화 액세서리를 제조·유통하며 TUFF8, LBT, Amaze 세 브랜드를 소개합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조·유통 역할과 취급 브랜드",
+      "checked": "2026-12-07"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "휴대전화 액세서리 유통을 명시했습니다. 다른 제조사의 완제품을 대행 판매하는지와 국가별 취급 범위는 확인이 필요합니다.",
+      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
+      "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조·유통 역할과 취급 브랜드",
+      "checked": "2026-12-07"
     }
   }
 ];

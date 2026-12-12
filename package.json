@@ -8,11 +8,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "research:refresh": "node scripts/import-ces-companies.mjs outputs/CES2027-기업근거-20261207/기업근거.json outputs/CES2027-전시사명부-20261207/전시사명부.json && node scripts/import-ces-program.mjs outputs/CES2027-방문활동-20261207/방문활동.json outputs/CES2027-동선-20261207/목적지-대조.json outputs/CES2027-기업근거-20261207/기업근거.json && node scripts/import-ces-visits.mjs && node scripts/import-ces-prices.mjs && node scripts/import-ces-movement.mjs",
+    "research:refresh": "node scripts/refresh-ces.mjs",
     "build": "node scripts/build.mjs --clean && tsc -p tsconfig.json && node scripts/build.mjs",
     "build:headless": "tsc -p tsconfig.headless.json && node -e \"const fs=require('node:fs'); fs.copyFileSync('src/headless/package.json', 'dist-headless/package.json'); fs.copyFileSync('docs/headless.md', 'dist-headless/README.md')\"",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js",
+    "test": "tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js tests/ces-refresh.test.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
     "e2e": "node scripts/e2e.mjs"

@@ -111,6 +111,8 @@ interface Candidate {
   acts: Activity[];
   sched: ScheduleResult;
   mustIds: string[];
+  requestedCount: number;
+  objectiveRanks: number[];
   score: number;
   trackIds: string[];
   extraTracks: number;
@@ -145,8 +147,18 @@ function compareCost(x: Candidate, y: Candidate): number {
 type Cmp = (x: Candidate, y: Candidate) => number;
 const byKey: Cmp = (x, y) => x.key.localeCompare(y.key);
 /** 필수 목표 충족 → 역할·목적·주제 → 비용 → 이동 */
+const compareRequests: Cmp = (x, y) => {
+  const count = y.mustIds.length - x.mustIds.length;
+  if (count) return count;
+  // With multiple objectives, compare their explicit priorities in order.
+  for (let i = 0; i < Math.max(x.objectiveRanks.length, y.objectiveRanks.length); i++) {
+    const order = cmpNum(x.objectiveRanks[i] ?? Infinity, y.objectiveRanks[i] ?? Infinity);
+    if (order) return order;
+  }
+  return 0;
+};
 const cmpPurpose: Cmp = (x, y) =>
-  y.mustIds.length - x.mustIds.length || y.score - x.score || compareCost(x, y) || x.moves - y.moves || byKey(x, y);
+  compareRequests(x, y) || y.score - x.score || compareCost(x, y) || x.moves - y.moves || byKey(x, y);
 const cmpMoves: Cmp = (x, y) =>
   y.mustIds.length - x.mustIds.length || x.moves - y.moves || y.score - x.score || compareCost(x, y) || byKey(x, y);
 /** 비용 우선. 필수 목표를 포기할 수 있으며, 그 경우 부분 충족 대안으로만 표시한다. */
@@ -212,10 +224,26 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
   // 탐색 상한 안의 자리를 먼저 차지하지 않게 뒤로 보낸다.
   const soloBlocked = new Set(hard ? evals.filter((e) => e.target && e.elig.eligible)
     .filter((e) => comparePurchases(quote([e.a]).options, brief.budgetUsd, policy).state !== 'confirmed').map((e) => e.a.id) : []);
-  const pool = evals
+  const eligiblePool = evals
     .filter((e) => (e.target || !brief.excludedSessions?.includes(e.a.id)) && e.elig.eligible && admits(e.a) && (e.target !== null || (e.a.type !== 'booth' && e.rel.autoCandidate && coveredWithoutTrack(e.a))))
-    .sort((x, y) => rank(x) - rank(y) || Number(soloBlocked.has(x.a.id)) - Number(soloBlocked.has(y.a.id)) || y.rel.score - x.rel.score || x.a.id.localeCompare(y.a.id))
-    .filter((e, i) => (e.target !== null && i < MAX_POOL_HARD) || i < cfg.maxPool);
+    .sort((x, y) => rank(x) - rank(y) || Number(soloBlocked.has(x.a.id)) - Number(soloBlocked.has(y.a.id)) || cmpNum(x.a.planner.objectiveRank ?? Infinity, y.a.planner.objectiveRank ?? Infinity)
+      || y.rel.score - x.rel.score || x.a.id.localeCompare(y.a.id));
+  // Keep distinct time slots represented when many choices overlap in one part of the day.
+  if (eligiblePool.length > MAX_POOL_HARD) {
+    const slots = new Set<string>();
+    const firstAtTime = new Set(eligiblePool.filter(({a, target}) => {
+      const t = a.facts.timing;
+      if (t.kind !== 'fixed') return true;
+      const slot = String(target?.priority) + '/' + t.start;
+      if (slots.has(slot)) return false;
+      slots.add(slot);
+      return true;
+    }));
+    eligiblePool.sort((x,y) => rank(x) - rank(y) || Number(soloBlocked.has(x.a.id)) - Number(soloBlocked.has(y.a.id))
+      || Number(firstAtTime.has(y)) - Number(firstAtTime.has(x)));
+  }
+  const pool = eligiblePool.filter((e, i) => (e.target !== null && i < MAX_POOL_HARD) || i < cfg.maxPool);
+  const searchLimited = pool.length < eligiblePool.length;
   const poolIds = new Set(pool.map((e) => e.a.id));
 
   // 2) 조합 탐색: 같은 활동 집합은 한 번만(순서만 바꾼 복제안 없음). 구매안 비교 사이에도 배치 결과를 다시 쓴다.
@@ -254,6 +282,8 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
       acts,
       sched,
       mustIds: acts.filter((a) => isMust(a.id)).map((a) => a.id),
+      requestedCount: acts.filter(a => isMust(a.id) || isNice(a.id)).length,
+      objectiveRanks: acts.flatMap(a => a.planner.objectiveRank && (isMust(a.id) || isNice(a.id)) ? [a.planner.objectiveRank] : []).sort(cmpNum),
       score: acts.reduce((s, a) => s + (byId.get(a.id)?.rel.score ?? 0), 0),
       trackIds,
       extraTracks: trackIds.filter((t) => !ownsTrack(t)).length,
@@ -274,11 +304,10 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
   let purpose = best(cands, cmpPurpose);
   const prefersActivity = plan?.prefersActivity;
   if (purpose && prefersActivity) {
-    const required = purpose.mustIds;
     const prefCount = (c: Candidate) => c.acts.filter(prefersActivity).length;
-    const cmpPreferred: Cmp = (x, y) => prefCount(y) - prefCount(x) || cmpPurpose(x, y);
-    const alternatives = cands.filter((c) => required.every((id) => c.mustIds.includes(id)));
-    purpose = best(alternatives, cmpPreferred) ?? purpose;
+    const cmpPreferred: Cmp = (x, y) => compareRequests(x,y) || y.requestedCount - x.requestedCount || prefCount(y) - prefCount(x) || cmpPurpose(x, y);
+    // Equal numbers of conflicting mandatory sessions can represent different customer choices.
+    purpose = best(cands, cmpPreferred) ?? purpose;
   }
   add(purpose, 'purpose');
   const lowestConfirmed = cands.reduce((lowest, c) => Math.min(lowest, c.price.upper), Infinity);
@@ -700,7 +729,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
   const { headline, points } = buildHeadline(brief, ds, status, options, mustEvals, conflicts, evals, cfg);
   const reason = points.map((p) => p.text).join(' ');
 
-  return { status, headline, reason, reasonPoints: points, ...(pendingMust ? { pendingMustCount: pendingMust } : {}), ...(budgetIssue ? {budgetIssue} : {}), options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
+  return { status, searchLimited, headline, reason, reasonPoints: points, ...(pendingMust ? { pendingMustCount: pendingMust } : {}), ...(budgetIssue ? {budgetIssue} : {}), options, conflicts, exclusions: buildExclusions(evals), needsCheck, meetings, assumptions };
 }
 
 function buildExclusions(evals: Evaluated[]): Recommendation['exclusions'] {

@@ -6,7 +6,7 @@
 
 1. 설문에서 `visitDays` 배열에 행사 현지 날짜와 가용 시간(`date`, `availStart`, `availEnd`)을 보관합니다. 날짜는 중복 없이, 같은 날의 시간대는 한 구간으로 입력합니다. 보유권, 구매 이력, 등록 예정일, 희망 목록과 1인 추가 입장 예산은 출장당 한 번 입력합니다.
 2. 저장한 폼은 `src/events/ces2027/trip.ts`의 `planCesTripFromDraft(getDraft())`에 전달합니다. 반환값 `errors`의 `dayIndex`는 입력 순서의 0부터 시작하는 행 번호입니다. 통과하면 `trip`에 전체 결과가 있습니다. 이미 정규화한 의뢰는 `planCesTrip(brief)`로 계산합니다. 엔진만 사용하는 앱은 `planEvent(ces2027TripPlanner, { editionId: 'ces-2027', brief })`를 사용할 수 있습니다.
-3. 기본 선택은 `recommendedPlanId`로 초기화합니다. `check-price`는 미확인 추가금 확인이 필요한 경우이며 `no-eligible-plan`은 현재 조건에 맞는 기본 제안이 없는 경우입니다. 두 경우 모두 비교 목록을 보여 주고 고객이 선택할 수 있게 합니다. 날짜나 희망 목록을 수정하면 다시 계산하고 선택한 ID가 여전히 유효한지 확인합니다.
+3. 구매 권고는 `recommendedPlanId`, 처음 보여 줄 안은 `decision.previewPlanId`로 읽습니다. `check-price`는 가격이나 적용 조건 확인, `partial`은 필수 일부만 충족, `no-eligible-plan`은 가능한 구매안이 없는 상태입니다. 이 세 경우 구매 권고 ID는 비어 있습니다. 날짜나 희망 목록을 수정하면 다시 계산하고 선택한 ID가 여전히 유효한지 확인합니다.
 4. 비교 화면과 최종 화면 모두 `trip.plans.find(p => p.id === selectedId)`가 반환한 같은 객체를 사용합니다. 한 구매안에 예산 대안이 있으면 각각의 `id`가 다릅니다. `purchasePlanId`는 같은 상품을 검토한 안을 묶는 용도입니다.
 
 | 선택한 안에서 읽을 값 | 고객에게 보여 줄 내용 |
@@ -16,7 +16,14 @@
 | `separateTickets[]` | 회차별 `activityId`, 날짜, 기구매 여부와 해당 회차 추가금. 해당 비용은 전체 견적에 이미 포함됩니다. |
 | `days[].date`, `activityIds`, `stops` | 날짜별 방문 순서 및 지도에 표시할 활동 ID. `start`·`end`는 현지 자정부터의 분입니다. 발표의 공식 시간과 부스의 제안 시간은 `timeKind`로 구분합니다. 장소·제목은 같은 버전의 `CES_DATASET.activities`에서 조회합니다. |
 | `days[].stops[].movement`, `lunchWarning` | 같은 날 직전 방문에서의 이동 근거·계획 여유, 점심 확보 여부. 다음 날 첫 활동은 새 출발점입니다. |
-| `missedMust[]`, `searchLimited` | 출장 전체에서 빠진 필수 목표 ID와 사유. 다른 날 방문한 부스는 여기에 표시되지 않습니다. 미확정 미팅·목록 밖 목표도 확인 대기로 남습니다. |
+| `missedMust[]`, `searchLimited` | 출장 전체에서 빠진 필수 목표 ID와 사유. 다른 날 방문한 부스는 충족으로 집계합니다. 미확정 미팅·목록 밖 요청은 출장 단위의 `pendingChecks`에 남습니다. |
+
+## 구매 판단과 고객 인계
+
+- `compareCesDraft`는 날짜별 입력을 검증하고, 같은 계산에서 나온 `trip`과 지도·현장 질문에 필요한 `context`를 반환합니다. 하루 일정에서는 `day`도 재사용할 수 있습니다.
+- `decision.fullPlanIds`는 필수 방문을 모두 담은 안입니다. `confirmedIds`, `conditionalIds`, `partialIds`에서 금액과 필수 충족 여부를 확인합니다. `decision.priceChecks`에는 예산 상한을 지키는 최대 추가금과 같은 방문 목록의 확정 구매안과 비용이 같아지는 지점이 들어 있습니다. 비교할 근거가 부족하면 해당 값은 비어 있습니다.
+- `externalTickets`는 방문 시간과 겹치는 외부 주최 행사입니다. 각 안의 `price`는 배치된 일정의 입장비, `withExternal`은 외부 행사 티켓까지 구입할 경우의 별도 합계입니다. 초청과 티켓 소유 여부는 별개로 읽습니다.
+- 절대 상한을 초과하거나 상한 충족이 미확인인 안은 대안 열람으로 저장합니다. 상담에도 대안 상태와 예산을 표시합니다. 지원하지 않는 만남을 확정 일정으로 세지 않습니다.
 
 ## 검수한 의뢰
 
