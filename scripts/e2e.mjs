@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { extname, resolve } from 'node:path';
 import { startServer } from './serve.mjs';
+import {reviewDecisionFlow} from './decision-review-flow.mjs';
 import {tripSurveyFlow} from './trip-survey-flow.mjs';
 import { passUiFlow } from './pass-ui-flow.mjs';
 import { useHangulProxy } from './hangul-proxy-font.mjs';
@@ -1568,6 +1569,10 @@ try {
         await passUiFlow(page, base);
         check(tag + ' 새 패스 비교·최종안·상담 흐름', true);
       } finally { await ctx.close(); }
+    });
+    await run('decisionReview', async () => {
+      const {ctx,page}=await newPage(w,hgt);
+      try { await reviewDecisionFlow(page,base); check(tag+' 예산 경계·미팅·대안 상담 상태',true); } finally { await ctx.close(); }
     });
     await run('tripSurvey', async () => {
       const {ctx,page}=await newPage(w,hgt);

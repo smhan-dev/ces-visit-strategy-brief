@@ -42,7 +42,7 @@ export interface DiscoveryResult {
   sampleSize: number;
 }
 
-function productOk(ex: VerifiedExhibitor, brief: Brief): boolean {
+function productOk(ex: VerifiedExhibitor, brief: Pick<Brief, 'productCategory'>): boolean {
   return brief.productCategory !== 'other' && ex.operator.productLinks.some((l) => l.product === brief.productCategory);
 }
 
@@ -64,12 +64,16 @@ export function discoverBooths(brief: Brief, exhibitors: readonly VerifiedExhibi
   const counterpart = COUNTERPART_LABELS[brief.counterpart];
   const step = NEXT_STEP_LABELS[brief.nextStep];
 
-  const candidates: (BoothCandidate & { rank: number })[] = [];
+  const objectives = [brief, ...(brief.additionalObjectives ?? [])];
+  const candidates: (BoothCandidate & { rank: number; order: number })[] = [];
   for (const ex of exhibitors) {
-    if (!productOk(ex, brief)) continue;
-    const evidence = roleEvidence(ex, brief.counterpart);
-    if (evidence.length === 0) continue;
-    const idx = ex.operator.nextSteps.indexOf(brief.nextStep);
+    // A product and the trading role must match the same objective. Use its follow-up question too.
+    const order = objectives.findIndex(o => productOk(ex, o) && roleEvidence(ex, o.counterpart).length > 0);
+    if (order < 0) continue;
+    const objective = objectives[order]!;
+    const desiredStep = NEXT_STEP_LABELS[objective.nextStep];
+    const evidence = roleEvidence(ex, objective.counterpart);
+    const idx = ex.operator.nextSteps.indexOf(objective.nextStep);
     const nextStepMatch = idx >= 0;
     candidates.push({
       exhibitorId: ex.id,
@@ -80,20 +84,21 @@ export function discoverBooths(brief: Brief, exhibitors: readonly VerifiedExhibi
       locationConfirmed: ex.location.confirmed,
       locationSources: ex.location.confirmed ? [...ex.location.sources] : [],
       roleEvidence: evidence.map((r) => ({ text: r.text, basis: r.basis, sources: [...r.sources] })),
-      whyFit: fitSentence(ex, brief.productCategory)!,
-      fitNote: ex.operator.productLinks.find((l) => l.product === brief.productCategory)?.text ?? '',
-      question: ex.operator.questions[brief.nextStep] ?? ex.operator.questions.default,
+      whyFit: fitSentence(ex, objective.productCategory)!,
+      fitNote: ex.operator.productLinks.find((l) => l.product === objective.productCategory)?.text ?? '',
+      question: ex.operator.questions[objective.nextStep] ?? ex.operator.questions.default,
       nextStepMatch,
       nextStepNote: nextStepMatch
-        ? `BLT 제안으로 ‘${step}’ 논의에 적합한 후보입니다.`
-        : `‘${step}’ 논의에 대한 관련성이 낮아 후순위로 추천합니다.`,
+        ? `BLT 제안으로 ‘${desiredStep}’ 논의에 적합한 후보입니다.`
+        : `‘${desiredStep}’ 논의에 대한 관련성이 낮아 후순위로 추천합니다.`,
       namedByCustomer: isNamed(ex),
       pickable: ex.location.confirmed,
       pickBlockReason: ex.location.confirmed ? null : `${ex.location.reason} 확정 동선에 넣지 않습니다.`,
+      order,
       rank: nextStepMatch ? idx : 99,
     });
   }
-  candidates.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
+  candidates.sort((a, b) => a.order - b.order || a.rank - b.rank || a.name.localeCompare(b.name));
 
   let shortfall: string | null = null;
   if (candidates.length === 0) {
@@ -134,8 +139,9 @@ export function discoverBooths(brief: Brief, exhibitors: readonly VerifiedExhibi
   return {
     status: candidates.length > 0 ? 'ok' : 'insufficient',
     candidates: candidates.map((c) => {
-      const out: BoothCandidate & { rank?: number } = { ...c };
+      const out: BoothCandidate & { rank?: number; order?: number } = { ...c };
       delete out.rank;
+      delete out.order;
       return out;
     }),
     shortfall,

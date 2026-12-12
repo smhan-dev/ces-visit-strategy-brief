@@ -2,7 +2,7 @@ import {visitWindows, extraDates, objectiveFields, contextField} from './tripFie
 import {validateCesTripDraft} from '../events/ces2027/trip.js';
 import {routeBooths} from '../events/ces2027/movement.js';
 import { DATA_VERIFIED_AT, EVENT, PLAN_CONFIG } from '../config.js';
-import { COUNTERPART_LABELS, DATE_LABELS, DATE_SHORT, INDUSTRY_LABELS, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, TOPIC_LABELS } from '../data/labels.js';
+import { COUNTERPART_LABELS, DATE_LABELS, DATE_SHORT, INDUSTRY_LABELS, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, PROGRAM_TOPIC_LABELS, TOPIC_LABELS } from '../data/labels.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { venueText } from '../engine/format.js';
 import { classifySessions, type SessionChoice } from '../engine/sessionPicker.js';
@@ -129,6 +129,15 @@ export const briefView: View = (ctx) => {
 
   /* ---------- 방문 목적 ---------- */
 
+  const topicOption = (topic: TopicId) =>
+    h('label', {class:'choice-opt'},
+      h('input', {type:'checkbox', value:topic, checked:draft.interests.includes(topic),
+        onchange:(e:Event) => {
+          const other = draft.interests.filter(t => t !== topic);
+          set('interests', (e.target as HTMLInputElement).checked ? [...other,topic] : other);
+        }}),
+      h('span', {class:'choice-text'}, TOPIC_LABELS[topic]));
+
   const purposeFields = (): Child[] => {
     const otherInput = textField('interestOther', '기타 관심 분야', draft.interestOther, (v) => set('interestOther', v), { maxlength: 40, autocomplete: 'off' });
     otherInput.hidden = !draft.interestOtherOn;
@@ -185,22 +194,7 @@ export const briefView: View = (ctx) => {
         h(
           'div',
           { class: 'choice-row' },
-          (Object.keys(TOPIC_LABELS) as TopicId[]).map((t) =>
-            h(
-              'label',
-              { class: 'choice-opt' },
-              h('input', {
-                type: 'checkbox',
-                value: t,
-                checked: draft.interests.includes(t),
-                onchange: (e: Event) => {
-                  const on = (e.target as HTMLInputElement).checked;
-                  set('interests', on ? [...draft.interests.filter((x) => x !== t), t] : draft.interests.filter((x) => x !== t));
-                },
-              }),
-              h('span', { class: 'choice-text' }, TOPIC_LABELS[t]),
-            ),
-          ),
+          (Object.keys(TOPIC_LABELS) as TopicId[]).filter(t => !Object.hasOwn(PROGRAM_TOPIC_LABELS, t)).map(topicOption),
           h(
             'label',
             { class: 'choice-opt' },
@@ -217,6 +211,11 @@ export const briefView: View = (ctx) => {
             h('span', { class: 'choice-text' }, '그 외 관심 분야'),
           ),
         ),
+        h('details', { class: 'optional', open: draft.interests.some(t => Object.hasOwn(PROGRAM_TOPIC_LABELS, t)) },
+          h('summary', null, 'CES 공식 발표 분야에서 더 선택'),
+          h('p', {class:'hint'}, '발표·시연에 등록된 분야를 기준으로 관련 회차를 찾습니다.'),
+          h('div', {class:'choice-row'}, (Object.keys(PROGRAM_TOPIC_LABELS) as (keyof typeof PROGRAM_TOPIC_LABELS)[])
+            .sort((a,b) => TOPIC_LABELS[a].localeCompare(TOPIC_LABELS[b], 'ko')).map(topicOption))),
       ),
       otherInput,
       h(

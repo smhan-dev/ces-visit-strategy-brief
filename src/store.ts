@@ -1,3 +1,4 @@
+import { TOPIC_LABELS } from './data/labels.js';
 import { EXAMPLE_HANBIT, EXAMPLE_PASS_COMPARE, EXAMPLE_VENUE_VISITS } from './data/examples.js';
 import { briefToDraft, emptyDraft, type BriefDraft } from './engine/validate.js';
 import type { Target, UnlistedTarget } from './engine/types.js';
@@ -77,6 +78,7 @@ export function sanitizeDraft(raw: unknown): BriefDraft {
     if (Array.isArray(bv)) {
       if (!Array.isArray(rv)) continue;
       if (k === 'targets') out[k] = rv.filter(isTarget).slice(0, 60);
+      else if (k === 'interests') out[k] = [...new Set(rv.filter(id => typeof id === 'string' && Object.hasOwn(TOPIC_LABELS,id)))];
       else if (['companyVisits','optionalCompanyVisits','excludedSessions','ownedTracks','ownedTickets','confirmedAccess','deniedAccess'].includes(k)) out[k] = [...new Set(rv.filter((s) => typeof s === 'string' && s.length <= 240))].slice(0, 400);
       else if (k === 'unlisted') out[k] = rv.filter(isUnlisted).slice(0, 20);
       else out[k] = rv.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, k === 'excludedBooths' ? 100 : 40);
@@ -146,15 +148,19 @@ export function setUi(ui: UiState): void {
 }
 
 /** 결과 비교에서 고른 구매안과 최종 방문안을 현재 의뢰에만 연결한다. */
-export function getPassChoice(): { key: string; confirmedFor: string | null; viewedFor:string|null } | null {
-  const value = read<{ key?: unknown; confirmedFor?: unknown; viewedFor?:unknown }>(`passChoice.${getActiveSlot()}`);
+export function getPassChoice(): { key: string; confirmedFor: string | null; viewedFor:string|null; previewFor:string|null } | null {
+  const value = read<{ key?: unknown; confirmedFor?: unknown; viewedFor?:unknown; previewFor?:unknown }>(`passChoice.${getActiveSlot()}`);
   return typeof value?.key === 'string'
-    ? { key: value.key, viewedFor:typeof value.viewedFor === 'string' ? value.viewedFor : null, confirmedFor: typeof value.confirmedFor === 'string' ? value.confirmedFor : null }
+    ? { key: value.key, previewFor:typeof value.previewFor==='string'?value.previewFor:null, viewedFor:typeof value.viewedFor === 'string' ? value.viewedFor : null, confirmedFor: typeof value.confirmedFor === 'string' ? value.confirmedFor : null }
     : null;
 }
 
 export function setPassChoice(key: string, confirmedFor: string | null = null, viewedFor = confirmedFor): void {
   write(`passChoice.${getActiveSlot()}`, { key, confirmedFor, viewedFor });
+}
+
+export function openPlanDetail(key:string, signature:string, preview:boolean) {
+  write(`passChoice.${getActiveSlot()}`,{key, viewedFor:signature, confirmedFor:preview?null:signature, previewFor:preview?signature:null});
 }
 
 /**

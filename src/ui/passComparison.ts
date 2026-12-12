@@ -1,5 +1,5 @@
-import {multiDayResult, purchaseConclusion, priceText} from './tripComparison.js';
-import {planCesTripFromDraft} from '../events/ces2027/trip.js';
+import {multiDayResult, purchaseConclusion, priceText, actionLabel, budgetLabel, costSummary, outstanding, pendingNotice, planHeading, reviewOnly} from './tripComparison.js';
+import {compareCesDraft} from '../events/ces2027/trip.js';
 import { appHref } from '../base.js';
 import { BRAND } from '../config.js';
 import { DATE_SHORT } from '../data/labels.js';
@@ -8,10 +8,8 @@ import { usd } from '../engine/format.js';
 import type { PassPlanPrice, PassPlanResult } from '../engine/passPlans.js';
 import type { Brief, RouteOption } from '../engine/types.js';
 import { toHHMM } from '../engine/time.js';
-import { validateAll } from '../engine/validate.js';
-import { planCesVisit } from '../events/ces2027/plan.js';
 import type { View } from '../router.js';
-import { getActiveSlot, getDraft, getPassChoice, isSubmitted, setPassChoice } from '../store.js';
+import { getActiveSlot, getDraft, getPassChoice, isSubmitted, setPassChoice, openPlanDetail } from '../store.js';
 import { isLocalDemo, setConsultPlan } from './consultation.js';
 import { h } from './dom.js';
 import { companyRationale } from './companyCards.js';
@@ -19,6 +17,7 @@ import { sourceLink } from './links.js';
 import { moneyNode } from './shared.js';
 import { stopPlace, activityTitle, itinerary, stopQuestions, stopSummary, type VisitPlan } from './visitItinerary.js';
 
+type Trip = NonNullable<ReturnType<typeof compareCesDraft>>['trip'];
 interface Choice {
   key: string;
   plan: PassPlanResult;
@@ -27,6 +26,7 @@ interface Choice {
   price: PassPlanPrice;
   activityIds: string[];
   alternate: boolean;
+  tripPlan:Trip['plans'][number];
 }
 
 // 트랙을 검토한 결과도 기본 패스만 필요한 경우가 있다. 방문·금액·조건이
@@ -36,22 +36,19 @@ function representativeKey(p: PassPlanResult) {
     p.option?.unverified, p.mustMet, p.mustMissed, p.purchases, p.price, p.alreadyPurchased]);
 }
 
-function choicesFor(plans: PassPlanResult[]): Choice[] {
-  return plans.flatMap(plan => {
-    const choices: Choice[] = [{ key:plan.id, plan, title:plan.label, option:plan.option,
-      price:plan.price, activityIds:plan.activityIds, alternate:false }];
+function choicesFor(plans: PassPlanResult[], trip:Trip): Choice[] {
+  const choices:Choice[]=[];
+  for(const tripPlan of trip.plans) {
+    const plan=plans.find(p=>p.id===tripPlan.purchasePlanId)!;
+    const key=tripPlan.id;
     const earlier = plan.noExtraBenefit && plans.find(p => p.id === plan.sameStopsAs);
-    if (earlier && representativeKey(plan) === representativeKey(earlier)) choices.length = 0;
-    const alt = plan.budgetAlternative;
-    if (alt) choices.push({ key:plan.id + '/' + alt.kind, plan, title:alt.option.title,
-      option:alt.option, price:alt.price, activityIds:alt.activityIds, alternate:true });
-    return choices;
-  });
-}
-
-function budgetLabel(price: PassPlanPrice) {
-  return {confirmed:'금액 확인', unconfirmed:'예산 충족 여부 미확인', unavailable:'구매 가능 여부 확인 필요',
-    'over-limit':'예산 상한 초과', 'over-target':'희망 예산 초과', 'no-route':'방문 일정 없음'}[price.state];
+    if (key===plan.id && earlier && representativeKey(plan)===representativeKey(earlier)) continue;
+    const option = key===plan.id ? plan.option : key.includes('/conflict/')
+      ? plan.conflictOptions.find(o=>key===plan.id+'/conflict/'+o.id) : plan.budgetAlternative?.option;
+    choices.push({key,plan,title:tripPlan.label,option:option??null,price:tripPlan.price,
+      activityIds:tripPlan.days[0]!.activityIds,alternate:key!==plan.id,tripPlan});
+  }
+  return choices;
 }
 
 function link(text: string, path: string, cls='btn btn-secondary') {
@@ -118,7 +115,7 @@ function spendChange(choice: Choice, base: Choice) {
 function difference(choice: Choice, base: Choice) {
   const added = choice.option?.stops.filter(st => !base.activityIds.includes(st.activityId)) ?? [];
   const lost = base.option?.stops.filter(st => !choice.activityIds.includes(st.activityId)) ?? [];
-  const missedIds = choice.option?.mustMissed ?? choice.plan.mustMissed;
+  const missedIds = choice.tripPlan.missedMust.map(m=>m.id);
   const first = choice.option?.stops[0];
   const cell = (term: string, value: string, note?: string) =>
     h('div',null,h('dt',null,term),h('dd',null,value),note ? h('dd',{class:'switch-note'},note) : null);
@@ -138,7 +135,12 @@ function difference(choice: Choice, base: Choice) {
 }
 
 function missed(choice: Choice) {
-  const skipped = choice.option?.skipped ?? choice.plan.skipped;
+  const skipped = [...(choice.option?.skipped ?? choice.plan.skipped)];
+  for (const missing of choice.tripPlan.missedMust) {
+    if (!skipped.some(s=>s.activityId===missing.id)) {
+      skipped.push({activityId:missing.id, label:activityTitle(missing.id),reason:missing.reason,isMust:true,isNice:false});
+    }
+  }
   return skipped.length ? h('details',{class:'pc-disclosure'},h('summary',null,`일정에서 빠진 활동과 이유 · ${skipped.length}건`),
     h('ul',null,skipped.map(s=>h('li',null,h('strong',null,s.label),h('p',null,s.reason))))) : null;
 }
@@ -159,8 +161,14 @@ function noticeList(items: string[]) {
     h('ul',null,items.map(t=>h('li',null,t)))) : null;
 }
 
-function readBrief() {
-  return isSubmitted() ? validateAll(getDraft()).brief : null;
+function readComparison() {
+  if (!isSubmitted()) return null;
+  const draft=getDraft();
+  const result=compareCesDraft(draft);
+  if(!result) return null;
+  const brief=result.normalized;
+  const signature=JSON.stringify(draft.visitDays?.length ? {...brief,visitDays:draft.visitDays} : brief);
+  return { ...result, brief, signature };
 }
 
 function changeConditions() {
@@ -168,20 +176,16 @@ function changeConditions() {
 }
 
 export const compareView: View = ctx => {
-  const brief = readBrief();
-  if (!brief) return changeConditions();
-  const plan = planCesVisit(brief);
-  const draft=getDraft();
-  const trip=planCesTripFromDraft(draft).trip;
-  if(!trip) return changeConditions();
-  const signature=JSON.stringify(draft.visitDays?.length ? {...brief,visitDays:draft.visitDays} : brief);
-  if((draft.visitDays?.length ?? 0)>1) return multiDayResult(trip,plan,signature,ctx,false);
-  const choices = choicesFor(plan.passPlans.plans);
+  const display=readComparison();
+  if(!display) return changeConditions();
+  const {trip,day:plan,brief,signature}=display;
+  if(!plan) return multiDayResult(trip,display.context,signature,ctx,false);
+  const choices=choicesFor(plan.passPlans.plans,trip);
   if (!choices[0]) return empty('비교할 구매안이 없습니다.','방문 조건 또는 담은 활동을 조정할 수 있습니다.','/booths','기업·활동 다시 선택');
   const base = choices[0];
   const saved=getPassChoice();
   const remembered=saved?.viewedFor===signature || saved?.confirmedFor===signature ? saved.key : null;
-  let current = choices.find(c=>c.key===remembered) ?? choices.find(c=>c.key===trip.recommendedPlanId)
+  let current = choices.find(c=>c.key===remembered) ?? choices.find(c=>c.key===trip.decision.previewPlanId)
     ?? choices.find(c=>trip.decision.compareIds.includes(c.key)) ?? choices.find(c=>c.option) ?? base;
   const controls = h('div',{class:'pc-choices','aria-label':'비교할 구매안',role:'group'});
   const detail = h('div',{class:'pc-detail'});
@@ -195,11 +199,12 @@ export const compareView: View = ctx => {
   }
   for (const c of choices) {
     const subtotal = c.option?.mustMet.length ?? 0;
+    const total = subtotal + c.tripPlan.missedMust.length;
     const stops = c.option?.stops ?? [];
     const added = c.key !== base.key ? stops.find(st => !base.activityIds.includes(st.activityId)) : undefined;
     const highlight = added ?? stops[0];
     const btn = h('button',{type:'button', class:'pc-choice', 'data-pass-choice':c.key, 'aria-label':c.title+' · '+priceText(c.price)+' · '+budgetLabel(c.price), onclick:()=>activate(c)},
-      h('span',{class:'pc-choice-kind'},c.alternate ? (c.price.state === 'over-limit' ? '예산 초과 대안' : '예산 내 대안') :
+      h('span',{class:'pc-choice-kind'},c.key.includes('/conflict/') ? '필수 방문 교체' : c.alternate ? (c.price.state === 'over-limit' ? '예산 초과 대안' : '예산 내 대안') :
         (c.plan.id === 'tracks' ? '개별 트랙 검토' : c.key === base.key ? '기본안' : '패스 전환 검토')),
       h('strong',{class:'full-pass-name'},c.title),
       h('strong',{class:'mobile-pass-name','aria-hidden':'true'},
@@ -208,54 +213,49 @@ export const compareView: View = ctx => {
       h('span',{class:'pc-price'},priceText(c.price)),
       highlight ? h('span',{class:'pc-pick-activity'},h('b',null,toHHMM(highlight.start)),' ',activityTitle(highlight.activityId)) : null,
       h('span',{class:'pc-choice-foot'},budgetLabel(c.price),h('span',{class:'pc-counts'},' · 방문 ',c.activityIds.length,'곳',
-        c.plan.mustTotal ? ` · 필수 ${subtotal}/${c.plan.mustTotal}` : '')));
+        total ? ` · 필수 ${subtotal}/${total}` : '')));
     buttons.set(c.key,btn);
     controls.append(btn);
   }
-  function update() {
+  const update = () => {
     const c = current;
     buttons.forEach((btn,key)=>btn.setAttribute('aria-pressed',String(key === c.key)));
     const notes = notesFor(plan,c);
     const next = c.option && c.price.state !== 'unavailable'
       ? h('button',{type:'button',class:'btn btn-primary',onclick:()=>{
-        setPassChoice(c.key,signature);
+        openPlanDetail(c.key,signature,reviewOnly(trip,c.tripPlan));
         ctx.navigate('/plan');
-      }}, c.price.state === 'over-limit' ? '예산 초과 대안 자세히 보기' : '이 방문안 선택') : null;
+      }}, actionLabel(trip,c.tripPlan)) : null;
     detail.replaceChildren(h('section',{class:'pc-selected','data-current-choice':c.key},
-      difference(c,base),
+      difference(c,base),pendingNotice(trip,c.tripPlan),
+      c.tripPlan.searchLimited ? h('p',{class:'small'},'방문 후보가 많아 일부 조합만 검토했습니다.') : null,
       !c.alternate && c.plan.noExtraBenefit && c.plan.sameStopsAs !== base.plan.id
         ? h('p',{class:'pc-caption'},'앞서 제시한 구매안과 방문 활동이 같습니다.') : null,
       c.option ? itinerary(plan,c.option) : h('p',null,'현재 조건으로 이 구매안에 배치할 수 있는 방문이 없습니다.'),
       h('div',{class:'pc-actions no-print'},next,link('기업·활동 수정','/booths')),
-      purchaseDetails(c,brief!),missed(c),companyFollowUp(plan,c),noticeList(notes)));
+      purchaseDetails(c,brief),missed(c),companyFollowUp(plan,c),noticeList(notes)));
   }
   update();
   return result('패스별 방문안 비교', h('section',{class:'wrap pc-page'},header('패스별 방문안 비교',brief),
-    purchaseConclusion(trip,brief.budgetPolicy==='limit'),
+    purchaseConclusion(trip),
     controls, announcement, detail));
 };
 
 export const finalView: View = ctx => {
-  const brief = readBrief();
-  if (!brief) return changeConditions();
-  const saved = getPassChoice();
-  const draft=getDraft();
-  const signature=JSON.stringify(draft.visitDays?.length ? {...brief,visitDays:draft.visitDays} : brief);
-  if((draft.visitDays?.length ?? 0)>1){
-    const trip=planCesTripFromDraft(draft).trip;
-    if(!trip) return changeConditions();
-    return multiDayResult(trip,planCesVisit(brief),signature,ctx,true);
-  }
-  if (!saved || saved.confirmedFor !== signature) return empty('방문안을 선택하십시오','현재 방문 조건으로 비교한 뒤 현장에서 사용할 방문안을 선택할 수 있습니다.','/compare','패스별 방문안 비교');
-  const plan = planCesVisit(brief);
-  const choice = choicesFor(plan.passPlans.plans).find(c => c.key === saved.key);
-  if (!choice?.option) return empty('방문안을 다시 선택하십시오','현재 조건으로 이용할 수 있는 구매안을 확인할 수 있습니다.','/compare','패스별 방문안 비교');
+  const display=readComparison();
+  if(!display) return changeConditions();
+  const {trip,day:plan,brief,signature}=display;
+  if(!plan) return multiDayResult(trip,display.context,signature,ctx,true);
+  const saved=getPassChoice();
+  const choice=choicesFor(plan.passPlans.plans,trip).find(c=>c.key===saved?.key);
+  if(!choice?.option || !saved || (reviewOnly(trip,choice.tripPlan)?saved.previewFor:saved.confirmedFor)!==signature)
+    return empty('방문안을 선택하십시오','현재 방문 조건으로 비교한 뒤 현장에서 사용할 방문안을 선택할 수 있습니다.','/compare','패스별 방문안 비교');
   const o = choice.option;
-  const title = choice.price.state === 'over-limit' ? '예산 초과 대안' : '최종 방문안';
+  const title = planHeading(trip,choice.tripPlan);
   const notes = notesFor(plan,choice);
-  const snapshot = { title:DATE_SHORT[brief.date]+' · '+o.title, purchase:purchaseLabel(choice),
-    cost:priceText(choice.price)+' · '+budgetLabel(choice.price), stops:o.stops.map(stopSummary),
-    notes:[...notes, ...o.stops.flatMap(st => stopQuestions(plan,st).map(q => `${st.number}번 현장 질문 · ${q}`)),
+  const snapshot = { title:title+' · '+DATE_SHORT[brief.date]+' · '+o.title, purchase:purchaseLabel(choice),
+    cost:costSummary(trip,choice.tripPlan), stops:o.stops.map(stopSummary),
+    notes:[...new Set([...notes,...outstanding(trip)]), ...o.stops.flatMap(st => stopQuestions(plan,st).map(q => `${st.number}번 현장 질문 · ${q}`)),
       ...o.skipped.map(sk => sk.label+' · '+sk.reason)] };
   const actions = h('div',{class:'pc-actions no-print'},
     isLocalDemo() ? h('button',{type:'button',class:'btn btn-primary',onclick:()=>{setConsultPlan(snapshot);ctx.navigate('/consult');}},'BLT 상담 신청') : null,
@@ -263,10 +263,10 @@ export const finalView: View = ctx => {
     h('button',{type:'button',class:'btn btn-secondary',onclick:()=>window.print()},'인쇄 / PDF 저장'));
 
   return result(title,h('section',{class:'wrap pc-page pc-final'},header(title,brief),
-    h('section',{class:'final-cover'},h('div',{class:'pc-selected-head'},h('div',null,h('p',{class:'pc-caption'},'선택한 구매안'),h('h2',null,purchaseLabel(choice))),
+    h('section',{class:'final-cover'},h('div',{class:'pc-selected-head'},h('div',null,h('p',{class:'pc-caption'},reviewOnly(trip,choice.tripPlan)?'검토 중인 대안':'선택한 구매안'),h('h2',null,purchaseLabel(choice))),
       h('div',{class:'pc-selected-cost'},h('span',null,'1인 추가 입장비'), h('strong',null,priceText(choice.price)),h('small',null,budgetLabel(choice.price))),
       o.stops[0] ? h('div',{class:'final-first'},h('span',null,'첫 방문지'),h('strong',null,stopPlace(o.stops[0])),h('p',null,toHHMM(o.stops[0].start),' · ',activityTitle(o.stops[0].activityId))) : null),
       h('figure', {class:'final-photo'}, h('img',{src:appHref('/assets/images/las-vegas-west-hall.webp'),alt:'라스베이거스 컨벤션센터 웨스트홀 전경'}),
         h('figcaption',null,'LVCC West Hall · CES 2025 · ',sourceLink('Xuthoria','https://commons.wikimedia.org/wiki/File:CES_2025_-_LVCC_01.jpg'),' · ',sourceLink('CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'),' · 크롭'))),
-    itinerary(plan,o,true), purchaseDetails(choice,brief),missed(choice),companyFollowUp(plan,choice),noticeList(notes),actions));
+    pendingNotice(trip,choice.tripPlan), itinerary(plan,o,true), purchaseDetails(choice,brief),missed(choice),companyFollowUp(plan,choice),noticeList(notes),actions));
 };

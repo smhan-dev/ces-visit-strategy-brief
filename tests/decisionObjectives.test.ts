@@ -59,7 +59,9 @@ it('예산 상한 때문에 필수 발표를 빠뜨린 안을 전체 충족으�
   assert.equal(trip.decision.fullWithinBudget, false);
   assert.ok(trip.decision.baseMissedGoals.some((g) => g.id === 'session-sdv-scale'));
   assert.ok(trip.decision.fullPlanIds.includes('premium'));
-  assert.ok(trip.plans.find((p) => p.id === trip.recommendedPlanId)?.missedMust.length);
+  assert.equal(trip.recommendationState, 'partial');
+  assert.equal(trip.recommendedPlanId, null);
+  assert.ok(trip.plans.find((p) => p.id === trip.decision.previewPlanId)?.missedMust.length);
 });
 
 it('주력 목적을 교체하면 근거가 확인된 두 기업의 추천 순서가 바뀝니다', () => {

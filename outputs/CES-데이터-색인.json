@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09T14:54:59+09:00",
+  "as_of": "2026-12-12T14:00:23+09:00",
   "purpose": "서비스를 설계할 때 어느 원장과 수집 계획을 참조할지 찾는 내부 색인. 경로는 outputs 기준. 업무 데이터의 원본은 각 원장.",
   "datasets": [
     {
@@ -213,24 +213,25 @@
     {
       "id": "company_evidence_2027",
       "label": "기업별 제품·현장 활동·미팅 근거",
-      "status": "1·2차 수집",
+      "status": "1·2차 수집 및 기존 프로필 역할 재검토",
       "file": "CES2027-기업근거-20261207/기업근거.json",
       "collection": "companies",
-      "count": 50,
+      "count": 55,
       "unit": "전시 등록 ID",
       "lookup_by": "exhibitor_id, occurrence_refs[].id",
       "used_by": "회사별 방문 이유와 문의 안내",
       "limit": "사전 발표·공개 요청 경로만 검토. 실제 시연·예약 이행은 미확인.",
-      "evidence_reference": "데이터 출처.md#companies-06",
+      "evidence_reference": "데이터 출처.md#company-review-20261212",
       "evidence_references": [
         "데이터 출처.md#companies-05",
-        "데이터 출처.md#companies-06"
+        "데이터 출처.md#companies-06",
+        "데이터 출처.md#company-review-20261212"
       ]
     },
     {
       "id": "company_profiles_2027",
       "label": "전시사 프로필 1차 조사 범위",
-      "status": "1·2차 수집",
+      "status": "1·2차 수집 및 기존 프로필 역할 재검토",
       "file": "CES2027-기업근거-20261207/기업근거.json",
       "collection": "profiles",
       "count": 450,
@@ -241,7 +242,8 @@
       "evidence_reference": "데이터 출처.md#companies-06",
       "evidence_references": [
         "데이터 출처.md#companies-05",
-        "데이터 출처.md#companies-06"
+        "데이터 출처.md#companies-06",
+        "데이터 출처.md#company-review-20261212"
       ]
     },
     {

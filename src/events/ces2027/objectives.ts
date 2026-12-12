@@ -34,20 +34,21 @@ export function matchObjectives(brief: Brief) {
       productTerms: [...productKeys(catalog, req)].map((key) => catalog.vocabulary[key]?.[0] ?? key),
     };
   });
-  const seen = new Set<string>();
+  const rankByRegistration = new Map<string, number>();
   function collect(kind: 'priority' | 'conditional') {
     const out: CompanyMatch[] = [];
     for (const g of groups)
       for (const m of g.matches)
         for (const candidate of m[kind]) {
-          if (seen.has(candidate.key)) continue;
-          seen.add(candidate.key);
+          if (rankByRegistration.has(candidate.company.id)) continue;
+          rankByRegistration.set(candidate.company.id, g.rank);
           out.push(candidate);
         }
     return out;
   }
   return {
     groups,
+    rankByRegistration,
     companyMatches: {
       edition: catalog.edition,
       version: catalog.version,

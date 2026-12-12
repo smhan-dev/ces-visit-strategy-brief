@@ -67,6 +67,10 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
 
   for (const item of items) {
     const access = item.activity?.facts.access;
+    if (item.activity && (brief.excludedSessions?.includes(item.activity.id) || brief.deniedAccess?.includes(item.activity.id))) {
+      item.check = '제외했거나 입장할 수 없는 활동입니다.';
+      if (brief.deniedAccess?.includes(item.activity.id)) item.accessAnswer = 'denied';
+    }
     if (access?.kind === 'invite-only') item.check = '주최자의 초청이 필요합니다. 패스만으로 입장이 확정되지 않습니다.';
     if (access?.kind === 'conditional') item.check = access.reason;
     if (item.activity && (access?.kind === 'invite-only' || access?.kind === 'conditional')) {
@@ -94,7 +98,7 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
   };
   /**
    * 이 방문일의 시간표에 넣을 수 없는 활동은 구매 판단에서 뺀다(시간 판정이 구매보다 먼저).
-   * 날짜·시간 자격은 장소 공개 여부와 독립적으로 확인한다. 외부 주최 티켓은 방문일만 대조한다.
+   * 날짜·시간 자격은 장소 공개 여부와 독립적으로 확인한다. 외부 주최 티켓은 가용 시간과 겹치는 경우에만 검토한다.
    * 필수 활동을 먼저 배치한 뒤 추천 일정에 포함된 선택 활동을 우선한다.
    * 나머지는 시작 시각·ID 순으로 시도하고 이동, 점심 여유, 하루 방문 수를 확인한다.
    */
@@ -155,10 +159,13 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
       if (item.activity) {
         const a = effectiveActivity(item);
         const eligibility = evaluateEligibility(a, brief, PLAN_CONFIG);
-        // 외부 행사 티켓은 방문일만 대조한다. 개별 행사에서 보낼 시간은 일정에 배치하지 않는다.
+        // 자유 입장 외부 행사는 참여 가능한 시간이 일부라도 겹쳐야 한다.
         const external = a.facts.program?.externalFee != null;
+        const timing = a.facts.timing;
+        const overlaps = timing.kind === 'fixed' && timing.date === brief.date &&
+          timing.start < brief.availEnd && brief.availStart < timing.end;
         const reasons = eligibility.codes.flatMap((code, index) =>
-          (external ? code === 'other-day' : DAY_CODES.includes(code)) ? [eligibility.reasons[index]!] : []);
+          (external ? code === 'other-day' || (code === 'outside-hours' && !overlaps) : DAY_CODES.includes(code)) ? [eligibility.reasons[index]!] : []);
         if (reasons.length) {
           outsideVisit.push({item, reason: reasons.join(' ') + ' 이 방문일의 구매 판단에서 뺐습니다.'});
           continue;
@@ -187,7 +194,7 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
     for (const {activity, accessAnswer} of today) {
       const price = activity?.facts.program?.externalFee;
       // 입장 불가로 입력한 외부 행사, 방문일과 다른 날 열리는 외부 행사는 이 방문일에 티켓을 살 이유가 없으므로 합산하지 않는다.
-      if (activity && price != null && accessAnswer !== 'denied' && !brief.ownedTickets?.includes(activity.id)) externalFees.set(activity.id,price);
+      if (activity && price != null && !brief.excludedSessions?.includes(activity.id) && accessAnswer !== 'denied' && !brief.ownedTickets?.includes(activity.id)) externalFees.set(activity.id,price);
     }
     const externalSubtotal = [...externalFees.values()].reduce((sum, n) => sum + n, 0);
     const pass: PassAnalysis | null = activities.size && !exclusive ? quoteCesActivities([...activities.values()], brief, ds, PRICING) : null;

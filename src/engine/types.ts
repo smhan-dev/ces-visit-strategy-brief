@@ -2,7 +2,8 @@
 
 export type DateId = (typeof import('../config.js').EVENT.supportedDates)[number];
 export type ZoneId = string;
-export type TopicId = 'sdv' | 'simulation' | 'physical-ai' | 'ai-engineering' | 'mobility-business';
+export type TopicId = 'sdv' | 'simulation' | 'physical-ai' | 'ai-engineering' | 'mobility-business'
+  | keyof typeof import('../data/labels.js').PROGRAM_TOPIC_LABELS;
 export type RoleId = 'bizdev' | 'tech' | 'exec';
 export type OutcomeId = 'partner' | 'tech-review' | 'market';
 export type IndustryId = 'oem-parts' | 'vehicle-software' | 'sensor-semi' | 'robotics' | 'other';
@@ -91,6 +92,8 @@ export interface ActivityFacts {
 
 /** 기획자가 제안한 필드. 공개 사실과 섞지 않는다. */
 export interface ActivityPlanner {
+  /** 요청한 목적에 등록 또는 회차 근거로 연결된 우선순위. 1이 가장 높습니다. */
+  objectiveRank?: number;
   topics: TopicId[];
   roles: RoleId[];
   outcomes: OutcomeId[];
@@ -199,6 +202,8 @@ export interface Brief {
 /* ---------- 엔진 결과 ---------- */
 
 export type ExclusionCode =
+  | 'denied'
+  | 'excluded'
   | 'conditional-access'
   | 'other-day'
   | 'invite-only'
@@ -401,6 +406,7 @@ export interface ReasonPoint {
 }
 
 export interface Recommendation {
+  searchLimited?: boolean;
   /** 목록 밖에서 직접 입력한 필수 활동 수. 일정에 넣지 않고 확인 대기로 둔다. */
   pendingMustCount?: number;
   /** scope: 필수를 더 담지 못한 원인이면 'must', 필수 없이 선택 활동을 하나도 넣지 못하면 'selected' */

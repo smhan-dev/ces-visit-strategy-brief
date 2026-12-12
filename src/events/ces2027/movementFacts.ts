@@ -1,5 +1,7 @@
 // 검증 경로 및 목적지 원장에서 생성합니다.
-export const surveyBooths = [
+import type { SurveyBooth, SurveyEdge } from './movement.js';
+export const surveyChecked = "2026-12-07";
+export const surveyBooths: SurveyBooth[] = [
   {
     "id": "ces27-booth-0014V00002uhYySQAU-NN-1-3061",
     "name": "Swift Navigation",
@@ -28,7 +30,7 @@ export const surveyBooths = [
     "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001NBPgYAAX"
   }
 ];
-export const surveyEdges = [
+export const surveyEdges: SurveyEdge[] = [
   {
     "from": "ces27-booth-0014V00002uhYySQAU-NN-1-3061",
     "to": "ces27-booth-0013000001Mf9qLAAR-NN-1-3067",

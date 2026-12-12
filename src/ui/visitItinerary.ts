@@ -19,7 +19,7 @@ export function activityTitle(id: string) {
   return a.type === 'booth' ? activityLabel(a, CES_DATASET) : a.facts.title;
 }
 
-function matchForStop(plan: VisitPlan, a: Activity) {
+function matchForStop(plan: Pick<VisitPlan,'companyMatches'|'visits'>, a: Activity) {
   const companyIds = new Set([
     ...plan.visits.filter(v => v.activityId === a.id).map(v => v.companyId),
     ...(a.facts.program?.registrations ?? []).map(r => r.id),
@@ -37,12 +37,12 @@ export function stopSummary(st: Stop) {
   return `${st.number}. ${rangeText(st.start, st.end)} · ${st.timeKind === 'official' ? '공식 시각' : '제안 시각'} · ${activityTitle(a.id)} · ${venueText(a)}`;
 }
 
-export function stopQuestions(plan: VisitPlan, st: Stop): string[] {
+export function stopQuestions(plan: Pick<VisitPlan,'companyMatches'|'visits'>, st: Stop): string[] {
   const matches = matchForStop(plan, activities.get(st.activityId)!);
   return matches.length ? matches.map(m => m.company.name + ' · ' + m.capability.question) : [st.question];
 }
 
-export function itinerary(plan: VisitPlan, option: Pick<RouteOption, 'stops' | 'moves' | 'lunch'>, fieldMode = false) {
+export function itinerary(plan: Pick<VisitPlan,'companyMatches'|'visits'>, option: Pick<RouteOption, 'stops' | 'moves' | 'lunch'>, fieldMode = false) {
   const timeline = h('ol', { class: 'pc-timeline' });
   const caption = h('p', { class: 'pc-caption', 'aria-live': 'polite' }, '지도에서 번호를 선택하면 해당 방문지를 확인할 수 있습니다.');
   const fieldStop = h('section',{class:'pc-field-stop no-print', 'aria-label':'현장 방문 순서'});

@@ -103,11 +103,15 @@ export const boothsView: View = (ctx) => {
   const legacyCards = new Set(discovery.candidates.map(c => c.activityId));
   const additional = matches.priority.filter(m => !legacyCards.has(scheduledBoothIds[m.company.id] ?? ''));
   const priorityCount = matches.priority.length;
-  const restoreCompanies = CES_COMPANY_CATALOG.registrations.filter(c => draft.excludedBooths.includes(matches.edition + '/' + c.id));
+  const restoreCompanies = CES_COMPANY_CATALOG.registrations.filter(c => {
+    const booth = scheduledBoothIds[c.id];
+    return draft.excludedBooths.includes(matches.edition + '/' + c.id) ||
+      (booth && !legacyCards.has(booth) && draft.excludedBooths.includes(booth));
+  });
   const excludeCompany = (key: string, remove: boolean) => {
-    const excluded = draft.excludedBooths.filter(x => x !== key);
-    if (remove) excluded.push(key);
     const companyId = key.slice(matches.edition.length + 1);
+    const excluded = draft.excludedBooths.filter(x => x !== key && x !== scheduledBoothIds[companyId]);
+    if (remove) excluded.push(key);
     const removedChoices = new Set(visitChoices(companyId).map((item) => item.id));
     saveDraft({...draft, excludedBooths:excluded, companyVisits:remove ? draft.companyVisits.filter((id) => !removedChoices.has(id)) : draft.companyVisits}, slot);
     ctx.rerender({focusMain:true});
@@ -117,14 +121,22 @@ export const boothsView: View = (ctx) => {
   const removedVisits = plan.inactiveVisits.length;
   const dropped = selection.dropped;
 
+  // Earlier drafts stored a fixed booth as either its route ID or a company visit ID.
+  // A change of objective can switch the card used to edit the same physical visit.
+  const boothByVisit = new Map<string,string>();
+  for (const [registration,booth] of Object.entries(scheduledBoothIds)) {
+    for (const v of visitChoices(registration)) if (v.activityId === booth) boothByVisit.set(v.id, booth);
+  }
   const stateOf = (activityId: string): PickState =>
-    draft.excludedBooths.includes(activityId) ? 'excluded' : draft.targets.some((t) => t.kind === 'booth' && t.refId === activityId) ? 'picked' : 'none';
+    draft.excludedBooths.includes(activityId) ? 'excluded' : currentPlan.selection.picked.includes(activityId) ? 'picked' : 'none';
 
   const live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
   const setState = (c: BoothCandidate, next: PickState) => {
     const id = c.activityId;
     const targets = draft.targets.filter((t) => !(t.kind === 'booth' && t.refId === id));
     const excludedBooths = draft.excludedBooths.filter((x) => x !== id);
+    draft.companyVisits = draft.companyVisits.filter(v => boothByVisit.get(v) !== id);
+    draft.optionalCompanyVisits = draft.optionalCompanyVisits.filter(v => boothByVisit.get(v) !== id);
     if (next === 'picked') targets.push({ kind: 'booth', refId: id, priority: 'must' });
     if (next === 'excluded') {
       excludedBooths.push(id);
@@ -142,12 +154,17 @@ export const boothsView: View = (ctx) => {
 
   /** 지금 상태로 루트를 계산하면 실제로 무엇이 들어가는지(버튼 문구가 실제 행동과 맞도록) */
   const buttons: HTMLElement[] = [];
-  const isSelected = (kind: VisitKind, id: string) => kind === 'company' ? draft.companyVisits.includes(id) :
-    draft.targets.some((t) => t.kind === 'session' && t.refId === id);
+  const isSelected = (kind: VisitKind, id: string) => {
+    if (kind === 'session') return draft.targets.some(t => t.kind === 'session' && t.refId === id);
+    const booth = boothByVisit.get(id);
+    return draft.companyVisits.includes(id) || Boolean(booth && currentPlan.selection.picked.includes(booth));
+  };
   const toggleVisit = (kind: VisitKind, id: string) => {
     const remove = isSelected(kind, id);
-    if (kind === 'company') draft.optionalCompanyVisits = draft.optionalCompanyVisits.filter((v) => v !== id);
     if (kind === 'company') {
+      const booth = boothByVisit.get(id);
+      if (booth) draft.targets = draft.targets.filter(t => t.kind !== 'booth' || t.refId !== booth);
+      draft.optionalCompanyVisits = draft.optionalCompanyVisits.filter((v) => v !== id);
       draft.companyVisits = remove ? draft.companyVisits.filter((v) => v !== id) : [...draft.companyVisits, id];
     } else {
       draft.targets = draft.targets.filter((t) => t.kind !== 'session' || t.refId !== id);
@@ -169,6 +186,8 @@ export const boothsView: View = (ctx) => {
   let currentPlan = plan;
   function changePriority(item: RequestedItem, priority: Priority) {
     if (item.kind === 'company') {
+      const booth = boothByVisit.get(item.key);
+      if (booth) draft.targets = draft.targets.filter(t => t.kind !== 'booth' || t.refId !== booth);
       draft.optionalCompanyVisits = draft.optionalCompanyVisits.filter((id) => id !== item.key);
       if (priority === 'nice') draft.optionalCompanyVisits.push(item.key);
     } else if (item.kind === 'unlisted') {
@@ -288,6 +307,19 @@ export const boothsView: View = (ctx) => {
     return el;
   };
 
+  function priorityCards() {
+    const byBooth = new Map([...plan.rankByRegistration].map(([id, rank]) => [scheduledBoothIds[id],rank]));
+    return plan.objectiveGroups.map(({rank}) => {
+      const booths = discovery.candidates.filter(c => (byBooth.get(c.activityId) ?? 1) === rank);
+      const companies = additional.filter(m => plan.rankByRegistration.get(m.company.id) === rank);
+      const label = plan.objectiveGroups.length > 1 ? rank + '순위 목적 · 우선 방문 기업' : '우선 방문 기업';
+      return [
+        booths.length ? h('ol', { class:'cand-list' }, booths.map(c => card(c,discovery.candidates.indexOf(c)))) : null,
+        companyCards(label, companies, key => excludeCompany(key, true), id => controls(id)),
+      ];
+    });
+  }
+
   const companyInterest = (input: string) => {
     const name = input.trim().toLocaleLowerCase();
     const company = CES_COMPANY_CATALOG.registrations.find(c => c.name.toLocaleLowerCase() === name || c.id === input);
@@ -337,6 +369,10 @@ export const boothsView: View = (ctx) => {
           g.matches.map(m=>h('p',null,(m.market ? m.market+' 시장 · ' : '')+'근거 확인 '+m.priority.length+'곳'+
             (m.priority.length?' · '+m.priority.map(x=>x.company.name).join(', '):'')+' / 추가 확인 '+m.conditional.length+'곳'+
             (m.conditional.length?' · '+m.conditional.map(x=>x.company.name).join(', '):''))),
+          ['buyer','distributor'].includes(g.objective.counterpart) && !g.matches.some(m=>m.priority.length)
+            ? h('p',{class:'small'},g.objective.counterpart === 'buyer'
+              ? '이 제품의 구매 역할을 확인한 바이어가 없습니다. BNP의 개별 검토가 필요합니다.'
+              : '이 제품을 직접 유통한다는 근거가 부족합니다. 조달 지원과 판매 대행 여부는 별도로 확인해야 합니다.') : null,
           h('p',{class:'small'},'현장에서 논의할 목표 · '+NEXT_STEP_LABELS[g.objective.nextStep]),
           g.objective.productCategory==='other' && g.objective.productName ? h('p',{class:'small'},
             g.productTerms.length ? '추천에 반영한 제품 용어 · '+g.productTerms.join(', ') : 'BNP 제품 범위 확인 요청 · '+g.objective.productName):null,
@@ -355,8 +391,7 @@ export const boothsView: View = (ctx) => {
             h('a',{class:'btn btn-text',href:'#picked-locations',onclick:(e:Event)=>{
               e.preventDefault(); locationHost.focus(); locationHost.scrollIntoView({block:'start'});
             }},'담은 위치 보기')),
-          discovery.candidates.length ? h('ol', { class: 'cand-list' }, discovery.candidates.map(card)) : null,
-          companyCards('우선 방문 기업', additional, key => excludeCompany(key, true), id => controls(id)),
+          priorityCards(),
           companyCards('추가 확인이 필요한 기업', matches.conditional, key => excludeCompany(key, true), id => controls(id)),
           restoreCompanies.length ? h('section', null, h('h2', {class:'col-label'}, '제외한 기업'),
             restoreCompanies.map(c => h('button', {type:'button', class:'btn btn-text',
