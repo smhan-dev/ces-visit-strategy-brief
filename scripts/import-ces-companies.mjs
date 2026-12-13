@@ -1,7 +1,7 @@
 import {emitFacts} from './ces-facts-output.mjs';
 // Usage: node scripts/import-ces-companies.mjs <기업근거.json> <전시사명부.json>
 import fs from 'node:fs';
-import {activeCompanies, ledgerPath, directory as current} from './current-ces-directory.mjs';
+import {activeCompanies, ledgerPath, registration, directory as current} from './current-ces-directory.mjs';
 const [factsPath = ledgerPath('company_evidence_2027'), directoryPath = ledgerPath('assignments')] = process.argv.slice(2);
 const ledger = JSON.parse(fs.readFileSync(factsPath, 'utf8'));
 const directory = JSON.parse(fs.readFileSync(directoryPath, 'utf8'));
@@ -31,6 +31,7 @@ const rows = activeCompanies(ledger).map((row) => {
   return {
     id,
     name: row.name,
+    categories: registration(id)?.categories ?? [],
     directory: row.directory_url,
     checked: row.checked_at.slice(0, 10),
     locations: (reg?.locations ?? []).map((location) =>
