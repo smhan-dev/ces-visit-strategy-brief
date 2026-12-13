@@ -52,10 +52,10 @@ describe('F-01 희망 목록 견적은 방문일·시간·겹침·입장 불가�
 });
 
 describe('F-04·F-05 비용 비교와 절대 예산 탐색', () => {
-  it('비용 관점은 확정 $1,750 Premium 안이 $349부터 가능한 안을 이기지 않습니다', () => {
+  it('비용 관점은 확정 $1,750 Premium 안이 $350부터 가능한 안을 이기지 않습니다', () => {
     const rec = planCesVisit(base({ budgetPolicy: 'target', targets: ['CES27-bcb79e68cbd75fbc', 'session-vehicle-data-value', HEALTH].map((id) => S(id, 'nice')) })).rec;
     const cost = rec.options.find((o) => o.perspectives.includes('cost'))!;
-    assert.equal(Math.min(...cost.pass.options.map((o) => o.spend.known)), 349);
+    assert.equal(Math.min(...cost.pass.options.map((o) => o.spend.known)), 350);
     assert.notEqual(cost.id, rec.options.find((o) => o.pass.mode === 'premium-only')?.id);
   });
   it('혼자서도 절대 예산을 넘는 활동이 탐색 자리를 차지해 무료 활동을 밀어내지 않습니다', () => {
@@ -114,11 +114,11 @@ describe('F-08·F-09·C-04·C-05·C-06 판정과 설명', () => {
     for (const e of health) assert.match(e.note, /Premium\(보유 Standard면 업그레이드\)이 필요합니다/);
   });
   it('대표단 조건부 교육비를 확정 금액처럼 쓰지 않습니다', () => {
-    const b = base({ date: '2027-01-09', availStart: '08:00', availEnd: '16:00', targets: [S(COURSE)], budgetPolicy: 'limit', budgetUsd: 844 });
+    const b = base({ date: '2027-01-09', availStart: '08:00', availEnd: '16:00', targets: [S(COURSE)], budgetPolicy: 'limit', budgetUsd: 845 });
     const deleg = shortVerdict(planCesVisit({ ...b, delegation: 'secured' }).rec, ds);
-    assert.match(deleg, /추가 입장비는 \$844입니다/);
+    assert.match(deleg, /추가 입장비는 \$845입니다/);
     assert.match(deleg, /대표단 전용 경로를 이용할 수 있으면 조건부로 \$495입니다/);
-    assert.equal(shortVerdict(planCesVisit(b).rec, ds), '선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 $844입니다.');
+    assert.equal(shortVerdict(planCesVisit(b).rec, ds), '선택한 교육은 별도 구매가 필요합니다. 티켓을 포함한 추가 입장비는 $845입니다.');
   });
   it('교육과 유료 트랙을 함께 담으면 미확인 트랙 추가금을 함께 밝힙니다', () => {
     const rec = planCesVisit(base({ date: '2027-01-09', availStart: '08:00', availEnd: '16:00', heldPass: 'standard', targets: [S(COURSE)] })).rec;
@@ -176,8 +176,8 @@ describe('C-02·C-03 예산 입력과 외부 티켓 합산', () => {
     const b = base({ budgetPolicy: 'limit', confirmedAccess: [FESTIVAL], availEnd: '23:00', targets: [S(STANDARD_TALK), S(FESTIVAL)] });
     const at400 = planCesVisit({ ...b, budgetUsd: 400 }).requestedPasses.groups[0]!;
     assert.equal(at400.state, 'over-limit');
-    assert.deepEqual([at400.decision!.lower, at400.decision!.best!.budget.status, at400.decision!.best!.budget.diff], [449, 'over', 49]);
-    const at449 = planCesVisit({ ...b, budgetUsd: 449 }).requestedPasses.groups[0]!;
-    assert.deepEqual([at449.state, at449.decision!.best!.budget.diff], ['confirmed', 0]);
+    assert.deepEqual([at400.decision!.lower, at400.decision!.best!.budget.status, at400.decision!.best!.budget.diff], [450, 'over', 50]);
+    const at450 = planCesVisit({ ...b, budgetUsd: 450 }).requestedPasses.groups[0]!;
+    assert.deepEqual([at450.state, at450.decision!.best!.budget.diff], ['confirmed', 0]);
   });
 });

@@ -57,7 +57,7 @@ describe('X1 동시간대 발표: 견적은 추천 일정이 고른 발표를 �
           disagreements.push(`${included.id}/${paid.id}: 일정 ${stops.join(',')} · 견적 ${quotedIds(g).join(',')} · 트랙 ${g.pass?.trackIds.join(',')}`);
       }
     }
-    assert.equal(tested, 85);
+    assert.equal(tested, 95);
     assert.deepEqual(disagreements, []);
   });
 
@@ -187,7 +187,7 @@ describe('X7 엔진이 자동 추천한 유료 발표에도 트랙 구매안을 
     const tracks = planOf(p, 'tracks');
     assert.ok(tracks, 'Standard + 트랙 구매안이 있어야 합니다');
     assert.deepEqual(tracks!.activityIds, [VEHICLE]);
-    assert.equal(tracks!.price.knownLower, 349);
+    assert.equal(tracks!.price.knownLower, 350);
     assert.ok(tracks!.price.unknown.some((u) => /Vehicle Tech/.test(u)));
     assert.deepEqual(planOf(p, 'premium')!.activityIds, [VEHICLE]);
   });

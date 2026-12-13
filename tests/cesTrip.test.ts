@@ -12,7 +12,7 @@ const ey = 'session-ey-disposable-car',
 const input: CesTripBrief = {
   ...EXAMPLE_HANBIT,
   registrationDate: '2026-12-08',
-  budgetUsd: 349,
+  budgetUsd: 350,
   budgetPolicy: 'limit',
   interests: [],
   targets: [target(ey), target(booth, 'booth')],
@@ -36,7 +36,7 @@ it('첫날 발표와 충돌하는 필수 부스를 둘째 날에 배치하고 �
     [[[660, 700]], [[630, 655]]],
   );
   assert.deepEqual(plan.missedMust, []);
-  assert.equal(plan.price.confirmedUpper, 349);
+  assert.equal(plan.price.confirmedUpper, 350);
   assert.deepEqual(
     plan.pass!.options.map((o) => o.id),
     ['standard'],
@@ -62,7 +62,7 @@ it('서로 다른 날의 트랙 3개를 모으면 Premium만 세 필수를 충�
   assert.equal(tracks.missedMust.length, 1);
   assert.equal(tracks.pass!.trackIds.length, 2);
   assert.equal(tracks.price.unknown.length, 2);
-  const capped = run({ ...b, budgetUsd: 349, budgetPolicy: 'limit' });
+  const capped = run({ ...b, budgetUsd: 350, budgetPolicy: 'limit' });
   assert.equal(capped.plans.find((p) => p.id === 'premium')!.price.state, 'over-limit');
   assert.notEqual(capped.recommendedPlanId, 'premium');
 });
@@ -76,17 +76,17 @@ it('별도 교육 티켓은 선택된 회차만 계산하고, 다른 회차 소�
     visitDays: [input.visitDays[0]!, { date: '2027-01-09', availStart: '09:00', availEnd: '12:00' }],
   };
   for (const [ownedTickets, expected] of [
-    [[], 844],
-    [['CES27-6ac5bb8acc6a53b9'], 844],
-    [[ticket], 349],
+    [[], 845],
+    [['CES27-6ac5bb8acc6a53b9'], 845],
+    [[ticket], 350],
   ] as const) {
     const p = run({ ...b, ownedTickets: [...ownedTickets] }).plans[0]!;
     assert.deepEqual(p.missedMust, []);
     assert.equal(p.price.confirmedUpper, expected);
-    assert.equal(p.pass!.options[0]!.tickets?.length ?? 0, Number(expected === 844));
+    assert.equal(p.pass!.options[0]!.tickets?.length ?? 0, Number(expected === 845));
     assert.deepEqual(
       p.separateTickets.map((t) => [t.activityId, t.date, t.additional]),
-      [[ticket, '2027-01-09', expected - 349]],
+      [[ticket, '2027-01-09', expected - 350]],
     );
   }
 });
@@ -131,7 +131,7 @@ it('기존 탭 저장본과 날짜별 저장본을 복원하고 잘못된 날짜
   assert.ok(invalid.errors.some((e) => e.dayIndex === 1 && e.field === 'date'));
 });
 
-it('상한 349달러에서 무료 회차를 담는 출장 대안과 유료 트랙 교체안을 별도 ID와 견적으로 반환합니다', () => {
+it('상한 350달러에서 무료 회차를 담는 출장 대안과 유료 트랙 교체안을 별도 ID와 견적으로 반환합니다', () => {
   const r = run({
     ...input,
     targets: [
@@ -148,7 +148,7 @@ it('상한 349달러에서 무료 회차를 담는 출장 대안과 유료 트�
     free.days.map((d) => d.activityIds),
     [[ey], [booth]],
   );
-  assert.equal(free.price.confirmedUpper, 349);
+  assert.equal(free.price.confirmedUpper, 350);
   assert.equal(free.price.state, 'confirmed');
   assert.deepEqual(free.pass!.trackIds, []);
   assert.ok(r.recommendedPlanId);

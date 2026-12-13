@@ -85,12 +85,12 @@ describe('T2 구매안별 방문안과 예산 판정(13:45, 절대 상한 $300)'
     assert.deepEqual([p.premium!.price.state, p.premium!.price.unknown], ['unconfirmed', ['Premium 업그레이드 정산 금액']]);
     for (const x of Object.values(p)) assert.equal(x.mustMissed.length, 0);
   });
-  it('패스 없음·12/8 등록: Standard $349·Premium $1,750으로 세 안 모두 상한 초과', () => {
+  it('패스 없음·12/8 등록: Standard $350·Premium $1,750으로 세 안 모두 상한 초과', () => {
     const p = plansFor({ heldPass: 'none' });
     assert.deepEqual(Object.keys(p), ['standard', 'tracks', 'premium']);
-    assert.deepEqual([p.standard!.price.state, p.standard!.price.knownLower], ['over-limit', 349]);
+    assert.deepEqual([p.standard!.price.state, p.standard!.price.knownLower], ['over-limit', 350]);
     // Health 단가를 몰라도 Standard 기본 금액만으로 초과 판정합니다.
-    assert.deepEqual([p.tracks!.price.state, p.tracks!.price.knownLower, p.tracks!.price.unknown], ['over-limit', 349, ['Health 트랙 추가금']]);
+    assert.deepEqual([p.tracks!.price.state, p.tracks!.price.knownLower, p.tracks!.price.unknown], ['over-limit', 350, ['Health 트랙 추가금']]);
     assert.deepEqual([p.premium!.price.state, p.premium!.price.knownLower], ['over-limit', 1750]);
     assert.deepEqual(p.tracks!.activityIds, [INSTA, HEALTH]);
   });

@@ -222,18 +222,18 @@ describe('사례 3: 트랙 수·시간 충돌·초청 행사', () => {
 });
 
 describe('사례 4: 가격 경계·대표단·보유 패스·예외 입력', () => {
-  it('11/30까지 149/1450, 12/1부터 349/1750, 행사 후는 구매 불가', () => {
+  it('11/30까지 149/1450, 12/1부터 350/1750, 행사 후는 구매 불가', () => {
     assert.deepEqual(priceTier('2026-11-30', PRICING), { label: '2026-11-30까지 등록 정가', standard: 149, premium: 1450 });
-    assert.equal(priceTier('2026-12-01', PRICING)?.standard, 349);
+    assert.equal(priceTier('2026-12-01', PRICING)?.standard, 350);
     assert.equal(priceTier('2026-12-01', PRICING)?.premium, 1750);
-    assert.equal(priceTier('2027-01-09', PRICING)?.standard, 349);
+    assert.equal(priceTier('2027-01-09', PRICING)?.standard, 350);
     assert.equal(priceTier('2027-01-10', PRICING), null);
     const after = analyzePass([], b({ registrationDate: '2027-01-10' }), ds, PRICING);
     assert.ok(after.options.every((o) => o.unavailable !== null));
     const dec1 = recommend(withSessionMust(b({ registrationDate: '2026-12-01' }))).options[0]!;
-    assert.equal(dec1.pass.options.find((o) => o.id === 'standard-tracks')!.spend.known, 349);
+    assert.equal(dec1.pass.options.find((o) => o.id === 'standard-tracks')!.spend.known, 350);
     assert.equal(dec1.pass.options.find((o) => o.id === 'premium')!.spend.known, 1750);
-    assert.equal(dec1.pass.breakEvenAddonUsd, 1401);
+    assert.equal(dec1.pass.breakEvenAddonUsd, 1400);
   });
 
   it('대표단 검토 중이면 할인하지 않고, 확보 시에만 조건부 적용한다', () => {
@@ -253,7 +253,7 @@ describe('사례 4: 가격 경계·대표단·보유 패스·예외 입력', () 
     assert.ok(st.conditional && pr.conditional);
     const securedDec = analyzePass([], b({ delegation: 'secured', registrationDate: '2026-12-01' }), ds, PRICING);
     assert.equal(securedDec.options[0]!.spend.known, 0);
-    assert.equal(securedDec.options[0]!.listPrice?.known, 349);
+    assert.equal(securedDec.options[0]!.listPrice?.known, 350);
   });
 
   it('이미 일반 등록한 패스에는 대표단 할인을 소급·중복 적용하지 않는다', () => {

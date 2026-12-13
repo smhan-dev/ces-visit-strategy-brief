@@ -2,6 +2,7 @@ import type { CounterpartId, IndustryId, NextStepId, OutcomeId, ProductCategoryI
 
 // The original topic names are the keys published for individual CES sessions.
 export const PROGRAM_TOPIC_LABELS = {
+  Audio: '오디오',
   'Accessibility': '접근성',
   'AgTech': '농업 기술',
   'Artificial Intelligence': '인공지능',

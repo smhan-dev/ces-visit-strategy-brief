@@ -1,7 +1,7 @@
 // CES 입장 상품 원장에서 생성합니다.
 export const passFacts = {
   "premiumFromTracks": 3,
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "tiers": [
     {
       "from": null,
@@ -12,7 +12,7 @@ export const passFacts = {
     {
       "from": "2026-12-01",
       "until": "2027-01-09",
-      "standard": 349,
+      "standard": 350,
       "premium": 1750
     }
   ],

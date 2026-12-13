@@ -88,9 +88,9 @@ describe('고객이 담은 활동의 입장·구매 판단', () => {
   it('조건부 할인만으로 절대 예산을 충족했다고 표시하지 않고 일반 구매도 비교합니다', () => {
     const brief=request([course.id],{delegation:'secured',heldPass:'none',budgetPolicy:'limit',budgetUsd:800});
     assert.equal(planCesVisit(brief).requestedPasses.groups[0]!.state,'unconfirmed');
-    const confirmed=planCesVisit({...brief,budgetUsd:844}).requestedPasses.groups[0]!;
+    const confirmed=planCesVisit({...brief,budgetUsd:845}).requestedPasses.groups[0]!;
     assert.equal(confirmed.decision!.best!.id,'public-standard');
-    assert.equal(confirmed.decision!.upper,844);
+    assert.equal(confirmed.decision!.upper,845);
   });
   it('예산·구매 입력은 새로고침 후 유지되고 이전 버전의 숫자 예산은 희망 예산으로 이어집니다', () => {
     const d=briefToDraft(request([course.id],{budgetPolicy:'limit',ownedTickets:[course.id]}));

@@ -1,5 +1,5 @@
 // 기업·전시사 원장에서 생성합니다. 조사 시점과 원문 위치를 유지합니다.
-export const checkedVersion = "2026-12-12T14:00:23+09:00 / 명부 2026-12-09";
+export const checkedVersion = "2026-12-12T14:00:23+09:00 / 명부 2026-12-14";
 export const reviewedProducts: Readonly<Record<string, string[]>> = {
   "0013A00001YWGF4QAP": [
     "iot",
@@ -79,7 +79,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001N9idyAAB",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 16138"
+      "LVCC, North Hall · 16138"
     ],
     "product": {
       "text": "로봇·드론 충전 및 AI 장비 전원 솔루션.",
@@ -104,7 +104,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMCFAA3",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 3 Meeting Rooms · Murano 3201B"
+      "Venetian, Lvl 3 · Murano 3201B"
     ],
     "product": {
       "text": "소비자 IoT·산업·모바일용 실리콘 및 소프트웨어 IP.",
@@ -129,7 +129,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003OuDeHQAV",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 56226"
+      "Venetian Expo, Halls A-D · 56226"
     ],
     "product": {
       "text": "스마트 안경·반지·휴대폰 등 웨어러블을 잇는 Wi-R 칩.",
@@ -154,7 +154,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001Q9KMmIAN",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, South Halls 1-2, Ground Level · 36830"
+      "LVCC, South Hall 2 · 36830"
     ],
     "product": {
       "text": "소형 분광·열화상 기기의 웨이퍼 단위 메타광학 기술.",
@@ -175,14 +175,14 @@ export const companies = [
   },
   {
     "id": "0013000001KaLvDAAV",
-    "name": "Analog Devices",
+    "name": "Analog Devices, Inc",
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaLvDAAV",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 15503",
-      "Venetian Campus, Venetian and Palazzo, Hospitality Suites · Suite 34-203",
-      "LVCC, West Level 2, Meeting Rooms · W237",
-      "LVCC, West Level 2, Meeting Rooms · W238"
+      "LVCC, North Hall · 15503",
+      "Venetian Tower · Suite 34-203",
+      "LVCC, West Hall Mtg Rms · W237",
+      "LVCC, West Hall Mtg Rms · W238"
     ],
     "product": {
       "text": "전력·센싱·오디오·신호처리 반도체 및 시스템 솔루션.",
@@ -203,7 +203,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWKaPQAX",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 11235"
+      "LVCC, North Hall · 11235"
     ],
     "product": {
       "text": "Mercury B1 로봇 및 로봇팔.",
@@ -228,8 +228,8 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000000JA0suAAD",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30 · Suite 29-106",
-      "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30 · Suite 29-110"
+      "Venetian Tower · Suite 29-106",
+      "Venetian Tower · Suite 29-110"
     ],
     "product": {
       "text": "음성 코덱과 몰입형 오디오 신호처리 연구·기술 제공.",
@@ -254,11 +254,11 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMcEAAV",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · Bassano 2601",
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · Bassano 2602",
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · Bassano 2605",
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · Bassano 2706",
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · Bassano 2707",
+      "Venetian, Lvl 2 · Bassano 2601",
+      "Venetian, Lvl 2 · Bassano 2602",
+      "Venetian, Lvl 2 · Bassano 2605",
+      "Venetian, Lvl 2 · Bassano 2706",
+      "Venetian, Lvl 2 · Bassano 2707",
       "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · Bassano 2708"
     ],
     "product": {
@@ -284,7 +284,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001W62OhQAJ",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 14107"
+      "LVCC, North Hall · 14107"
     ],
     "product": {
       "text": "모빌리티·전동화·산업 기술 혁신 지원.",
@@ -309,8 +309,8 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMTiAAN",
     "checked": "2026-12-07",
     "locations": [
-      "Westgate, Hospitality Suites · Westgate Hospitality Suites",
-      "Venetian Campus, Venetian and Palazzo, Hospitality Suites · Venetian Palazzo Hospitality Suites"
+      "Venetian Tower, Hospitality · Venetian Palazzo Hospitality Suites",
+      "Westgate, Hospitality Suites · Westgate Hospitality Suites"
     ],
     "product": {
       "text": "이미징 솔루션을 제공하는 전시사입니다.",
@@ -335,8 +335,8 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001TRnBZIA1",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 13512",
-      "Fontainebleau, CES Foundry, Level 4 · FT-07"
+      "LVCC, North Hall · 13512",
+      "Fontainebleau, Meeting Rooms · FT-07"
     ],
     "product": {
       "text": "광자 기반 컴퓨팅·센싱·통신 솔루션.",
@@ -357,8 +357,8 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001eZMptQAG",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 11506",
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 54123a"
+      "LVCC, North Hall · 11506",
+      "Venetian Expo, Halls A-D · 54123a"
     ],
     "product": {
       "text": "CES Health Hub의 공식 제시 기업(presented by Abbott)입니다.",
@@ -379,7 +379,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000004s9GvIAI",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 54123d"
+      "Venetian Expo, Halls A-D · 54123d"
     ],
     "product": {
       "text": "멸균 포장 임플란트와 일회용 수술 기구를 소개합니다.",
@@ -400,8 +400,8 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000XAjk5IAD",
     "checked": "2026-12-07",
     "locations": [
-      "C Space Campus, ARIA, Hospitality Suites · Aria Hospitality Suites 2",
-      "C Space Campus, ARIA, Hospitality Suites · Aria Hospitality Suites"
+      "ARIA, Hospitality Suites · Aria Hospitality Suites",
+      "ARIA, Hospitality Suites · Aria Hospitality Suites 2"
     ],
     "product": {
       "text": "소비자 구매행동과 옴니채널 데이터 분석을 제공합니다.",
@@ -422,8 +422,8 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVUxAAP",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 53818",
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 53423"
+      "Venetian Expo, Halls A-D · 53423",
+      "Venetian Expo, Halls A-D · 53818"
     ],
     "product": {
       "text": "스마트 체중계·시계·혈압계 등 연결형 건강기기를 소개합니다.",
@@ -440,7 +440,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001a14TiQAI",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 54109"
+      "Venetian Expo, Halls A-D · 54109"
     ],
     "product": {
       "text": "카메라 영상과 광학 신호처리를 이용한 TOI 기술을 개발합니다.",
@@ -461,7 +461,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003sqC7EQAU",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 51244"
+      "Venetian Expo, Halls A-D · 51244"
     ],
     "product": {
       "text": "조명·도어록·센서·카메라 및 Matter 호환 스마트홈 기기를 제공합니다.",
@@ -478,7 +478,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002VSxrxIAD",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 63432"
+      "Venetian Expo, Hall G · 63432"
     ],
     "product": {
       "text": "토지·규제·전력망·기상·경제성 정보를 한데 분석해 태양광 개발 후보지를 찾는 적지분석 플랫폼.",
@@ -499,7 +499,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001ZobREIAZ",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 63432"
+      "Venetian Expo, Hall G · 63432"
     ],
     "product": {
       "text": "JIGPU(직퍼): 음악성분 조합 검색 엔진을 탑재한 저작권 특화 콘텐츠 플랫폼.",
@@ -520,7 +520,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002VUouAIAT",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 63432"
+      "Venetian Expo, Hall G · 63432"
     ],
     "product": {
       "text": "VIIK: LiDAR·RGB 비전·온디바이스 AI를 쓰는 휴대형 3D 스캐너.",
@@ -541,7 +541,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Wi6uJIAR",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60215"
+      "Venetian Expo, Hall G · 60215"
     ],
     "product": {
       "text": "Physical AI Massage Robot: 로봇팔과 마사지 의자를 사용하는 신체 케어 로봇 콘셉트. 기업의 역할은 서비스 기획·사업화.",
@@ -562,7 +562,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001UHW8AIAX",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60215"
+      "Venetian Expo, Hall G · 60215"
     ],
     "product": {
       "text": "StA²BLE2.0-HE. StA²BLE 계열은 신체·감각 기능을 기반으로 낙상 위험을 평가하는 기술이다.",
@@ -583,7 +583,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000o2Te4IAE",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62501"
+      "Venetian Expo, Hall G · 62501"
     ],
     "product": {
       "text": "부스: 실시간 음성→음성 멀티모달 엣지 AI IP. 별도 무대: OmniXPC 드론 미션 컴퓨터와 DeepMEzer 칩 설계·FPGA 프로토타이핑 도구.",
@@ -604,7 +604,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Z4kofIAB",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60400"
+      "Venetian Expo, Hall G · 60400"
     ],
     "product": {
       "text": "의료진과 환자의 의사소통을 돕는 실시간 다국어 음성 지원 기술.",
@@ -625,7 +625,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JHsRJQA1",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60400"
+      "Venetian Expo, Hall G · 60400"
     ],
     "product": {
       "text": "Check’In: 엣지 AI 기반 기반시설 IoT 감시·경보. Predict by Artifeel: 고장 징후를 감지하는 예지정비 솔루션.",
@@ -650,7 +650,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003NBBl1QAH",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+      "Venetian Expo, Hall G · 62100"
     ],
     "product": {
       "text": "리튬이온 배터리용 실리콘 음극을 개발·제조합니다.",
@@ -671,7 +671,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UWP94IAH",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+      "Venetian Expo, Hall G · 62100"
     ],
     "product": {
       "text": "데이터센터·배터리 저장 설비 등을 위한 질소 기반 화재 감지·진압 시스템을 개발합니다.",
@@ -692,7 +692,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UPYPFIA5",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+      "Venetian Expo, Hall G · 62100"
     ],
     "product": {
       "text": "공개 정보를 분석해 기업 리스크·컴플라이언스 팀의 제3자 위험 평가를 지원합니다.",
@@ -713,7 +713,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002NRk3yIAD",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60243"
+      "Venetian Expo, Hall G · 60243"
     ],
     "product": {
       "text": "가정용 온도 제어 발효기 FermentPro를 제조·판매합니다.",
@@ -738,7 +738,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001gaXFvQAM",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+      "Venetian Expo, Hall G · 62100"
     ],
     "product": {
       "text": "ChipSense로 물질을 비파괴 분석하는 소형 분광 센서를 공급합니다.",
@@ -763,7 +763,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002WtCTLIA3",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 63701"
+      "Venetian Expo, Hall G · 63701"
     ],
     "product": {
       "text": "신선 농산물 저장을 위한 팔레트 단위 대기 제어·무선 감지 기술을 제공합니다.",
@@ -788,7 +788,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002GX9rxIAD",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60237"
+      "Venetian Expo, Hall G · 60237"
     ],
     "product": {
       "text": "식재료 재고와 신선도를 기록하고 조리법을 제안하는 주방 소프트웨어를 개발합니다.",
@@ -809,7 +809,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001egVjNQAU",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, South Halls 1-2, Ground Level · 35902"
+      "LVCC, South Hall 2 · 35902"
     ],
     "product": {
       "text": "식사 전후 식판 이미지를 분석하는 병원 급식용 Nutri-Guard AI를 소개합니다.",
@@ -855,7 +855,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002HtmPNIAZ",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30 · Suite 29-221"
+      "Venetian Tower · Suite 29-221"
     ],
     "product": {
       "text": "브랜드와 소매업체에 자체상표 기획·조달 지원·수입 및 통관 서비스를 제공합니다.",
@@ -877,7 +877,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000nkM1KIAU",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 61015"
+      "Venetian Expo, Hall G · 61015"
     ],
     "product": {
       "text": "식품 속 알레르겐·글루텐 검사를 위한 휴대형 분석 장치를 개발합니다.",
@@ -894,7 +894,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UlNmwIAF",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60836"
+      "Venetian Expo, Hall G · 60832"
     ],
     "product": {
       "text": "이동이 불편한 사용자가 기존 여닫이문을 자동 개폐하도록 돕는 Theodoor.",
@@ -915,7 +915,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001XpprNIAR",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60637"
+      "Venetian Expo, Hall G · 60637"
     ],
     "product": {
       "text": "침대와 휠체어 등 사이의 이동을 돕는 Niko 로봇 리프트.",
@@ -936,7 +936,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UldZtIAJ",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60834"
+      "Venetian Expo, Hall G · 60834"
     ],
     "product": {
       "text": "착석 운동·미국 수어 수업·자막을 지원하는 피트니스 앱.",
@@ -957,7 +957,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UldbXIAR",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60832"
+      "Venetian Expo, Hall G · 60836"
     ],
     "product": {
       "text": "콘텐츠를 수어 영상으로 변환해 웹·영상·교통 안내에 적용하는 기술.",
@@ -986,7 +986,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Rkwq3IAB",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60633"
+      "Venetian Expo, Hall G · 60633"
     ],
     "product": {
       "text": "정밀하게 정렬하기 어려운 사용자를 위한 자석식 전원 플러그·콘센트.",
@@ -1007,7 +1007,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002bwfsWIAQ",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60866"
+      "Venetian Expo, Hall G · 60866"
     ],
     "product": {
       "text": "AI가 영상 음성해설 초안을 만들고 제작팀이 검토·승인하는 도구입니다.",
@@ -1032,7 +1032,8 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003NBBl9QAH",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian and Palazzo, Hospitality Suites · Venetian Palazzo Hospitality Suites"
+      "Venetian Expo, Hall G · 60822",
+      "Venetian Tower, Hospitality · Venetian Palazzo Hospitality Suites"
     ],
     "product": {
       "text": "작은 목소리를 기기 내에서 자연스러운 음성으로 재구성하는 WhisppWAVE 개발도구입니다.",
@@ -1061,7 +1062,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000002LDHFIA4",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 55629"
+      "Venetian Expo, Halls A-D · 55629"
     ],
     "product": {
       "text": "저시력·시각장애인을 위한 보행 보조 기기 Glide를 개발합니다.",
@@ -1082,7 +1083,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002ZsTUXIA3",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62649"
+      "Venetian Expo, Hall G · 62649"
     ],
     "product": {
       "text": "휠체어의 항공 운송을 위한 접이식 보호 케이스를 제공합니다.",
@@ -1103,7 +1104,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V000046PtFSQA0",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+      "Venetian Expo, Hall G · 62100"
     ],
     "product": {
       "text": "보안·돌봄·현장 기술 인력을 위한 웨어러블 카메라와 양방향 지원 기능을 소개합니다.",
@@ -1124,7 +1125,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002SIj0kIAD",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+      "Venetian Expo, Hall G · 62100"
     ],
     "product": {
       "text": "점·질감·버튼을 표현하는 프로그래머블 촉각 표면 기술을 개발합니다.",
@@ -1145,7 +1146,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UPW9fIAH",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+      "Venetian Expo, Hall G · 62100"
     ],
     "product": {
       "text": "다점포 호스피탈리티 사업자의 매출·인력·구매 운영 분석 소프트웨어입니다.",
@@ -1170,7 +1171,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 15835"
+      "LVCC, North Hall · 15835"
     ],
     "product": {
       "text": "IoT 하드웨어 연구개발과 플랫폼 구축·배포, 시스템 통합을 제공합니다.",
@@ -1193,7 +1194,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
     "checked": "2026-12-07",
     "locations": [
-      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 62100"
+      "Venetian Expo, Hall G · 62100"
     ],
     "product": {
       "text": "LiionIQ는 충전 알고리즘과 여러 기기의 배터리 데이터를 제품에 연결합니다.",
@@ -1216,7 +1217,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, West Hall and Diamond Lot · 6774"
+      "LVCC, West Hall · 6774"
     ],
     "product": {
       "text": "연결 기술, 자동차, 의료기기, 항공우주, 산업 및 에너지 분야의 시험·검사·인증 서비스를 제공합니다.",
@@ -1239,7 +1240,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
     "checked": "2026-12-07",
     "locations": [
-      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 14116"
+      "LVCC, North Hall · 14116"
     ],
     "product": {
       "text": "제조사를 대상으로 시험·검사·인증과 규정 준수 지원 서비스를 제공합니다.",
@@ -1262,7 +1263,7 @@ export const companies = [
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
     "checked": "2026-12-07",
     "locations": [
-      "Bellagio Hospitality Suites · Bellagio Hospitality Suites"
+      "Bellagio, Hospitality Suites · Bellagio Hospitality Suites"
     ],
     "product": {
       "text": "휴대전화 액세서리를 제조·유통하며 TUFF8, LBT, Amaze 세 브랜드를 소개합니다.",

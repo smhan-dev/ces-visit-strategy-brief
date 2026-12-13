@@ -349,22 +349,22 @@ export const visitFacts = [
     "id": "0013000001KaMTiAAN",
     "places": [
       {
-        "number": "Westgate Hospitality Suites",
-        "site": "Westgate, Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
-        "floor": "N",
-        "level": "0",
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
         "zone": null,
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
       },
       {
-        "number": "Venetian Palazzo Hospitality Suites",
-        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
-        "floor": "U",
-        "level": null,
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
         "zone": null,
         "shared": true,
         "pavilion": null,
@@ -464,7 +464,7 @@ export const visitFacts = [
     "id": "001Pp00000XAjk5IAD",
     "places": [
       {
-        "number": "Aria Hospitality Suites 2",
+        "number": "Aria Hospitality Suites",
         "site": "C Space Campus, ARIA, Hospitality Suites",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AA",
         "floor": "AA",
@@ -475,7 +475,7 @@ export const visitFacts = [
         "pavilionSource": null
       },
       {
-        "number": "Aria Hospitality Suites",
+        "number": "Aria Hospitality Suites 2",
         "site": "C Space Campus, ARIA, Hospitality Suites",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AA",
         "floor": "AA",
@@ -495,17 +495,6 @@ export const visitFacts = [
     "id": "0013000001KYVUxAAP",
     "places": [
       {
-        "number": "53818",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
         "number": "53423",
         "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
@@ -513,6 +502,17 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "53818",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -946,7 +946,7 @@ export const visitFacts = [
     "id": "001Pp00002UlNmwIAF",
     "places": [
       {
-        "number": "60836",
+        "number": "60832",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -1006,7 +1006,7 @@ export const visitFacts = [
     "id": "001Pp00002UldbXIAR",
     "places": [
       {
-        "number": "60832",
+        "number": "60836",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -1065,6 +1065,17 @@ export const visitFacts = [
   {
     "id": "0014V00003NBBl9QAH",
     "places": [
+      {
+        "number": "60822",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
       {
         "number": "Venetian Palazzo Hospitality Suites",
         "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",

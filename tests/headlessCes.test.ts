@@ -23,10 +23,10 @@ it('같은 CES 의뢰의 기업 매칭·부스 추천·이동·구매 결과가 
   assert.ok(result.rec.options.some((option) => option.stops.some((s) => s.activityId === 'booth-sonatus')));
 });
 
-it('CES 349달러 상한의 대표안과 트랙 대안이 동일한 전체 결과에 보존됩니다', () => {
+it('CES 350달러 상한의 대표안과 트랙 대안이 동일한 전체 결과에 보존됩니다', () => {
   const result = compareToSite({
     ...EXAMPLE_HANBIT, date: '2027-01-07', registrationDate: '2026-12-08',
-    availStart: '09:00', availEnd: '09:40', heldPass: 'none', budgetPolicy: 'limit', budgetUsd: 349,
+    availStart: '09:00', availEnd: '09:40', heldPass: 'none', budgetPolicy: 'limit', budgetUsd: 350,
     productCategory: 'other', productName: '현장 조사', counterpart: 'product-provider',
     interests: [], interestCompanies: [],
     targets: ['CES27-2e14f8ec4cbb2abc', 'CES27-0397740295b3c6c1', 'CES27-4f5a06e0bfb089cb']
@@ -35,7 +35,7 @@ it('CES 349달러 상한의 대표안과 트랙 대안이 동일한 전체 결�
   const tracks = result.passPlans.plans.find((p) => p.id === 'tracks');
   assert.ok(tracks?.option);
   assert.equal(tracks.option.title, 'Standard 구매');
-  assert.equal(tracks.price.confirmedUpper, 349);
+  assert.equal(tracks.price.confirmedUpper, 350);
   assert.ok(tracks.budgetAlternative);
   assert.equal(tracks.budgetAlternative.option.title, 'Standard + The Spoon: Food Tech Summit 트랙 구매');
   assert.equal(tracks.budgetAlternative.price.state, 'over-limit');
