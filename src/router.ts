@@ -1,5 +1,5 @@
 /** afterMount가 true를 돌려주면 화면이 초점을 직접 옮긴 것이므로 제목 초점을 건너뛴다. */
-export type View = (ctx: ViewContext) => { title: string; node: Node; afterMount?: () => boolean | void };
+export type View = (ctx: ViewContext) => { title: string; node: Node; navigation?: HTMLElement; afterMount?: () => boolean | void };
 
 export interface ViewContext {
   navigate: (path: string) => void;
@@ -15,7 +15,7 @@ export function normalizePath(p: string): string {
 
 import { appHref, toAppPath } from './base.js';
 
-export function createRouter(root: HTMLElement, routes: Record<string, View>, notFound: View, wrap: (path: string, node: Node) => Node) {
+export function createRouter(root: HTMLElement, routes: Record<string, View>, notFound: View, wrap: (path: string, node: Node, navigation?: HTMLElement) => Node) {
   let lastPath = '';
   const render = (opts: { focusMain?: boolean } = {}) => {
     const path = normalizePath(toAppPath(window.location.pathname));
@@ -23,7 +23,7 @@ export function createRouter(root: HTMLElement, routes: Record<string, View>, no
     const out = view(ctx);
     document.title = out.title;
     lastPath = normalizePath(toAppPath(window.location.pathname));
-    root.replaceChildren(wrap(lastPath, out.node));
+    root.replaceChildren(wrap(lastPath, out.node, out.navigation));
     const handled = out.afterMount?.() === true;
     if (opts.focusMain && !handled) {
       const h1 = root.querySelector<HTMLElement>('main h1');

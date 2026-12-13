@@ -274,7 +274,7 @@ export const boothsView: View = (ctx) => {
       ),
       c.namedByCustomer ? h('p', { class: 'cand-tagline' }, '관심 기업으로 입력한 회사입니다. 공식 전시 자료를 근거로 추천했습니다.') : null,
       // 추천 이유(BLT 해석)와 공식 사실(위치·전시 정보)을 나눠 둔다
-      h('p', { class: 'why-line cand-fit' }, h('strong', null, '방문 추천 이유'), c.fitNote),
+      h('p', { class: 'why-line cand-fit' }, h('strong', {class:'sr-only'}, '방문 추천 이유'), c.fitNote),
       h('p', { class: 'cand-loc' }, c.locationConfirmed ? h('span', { class: 'loc num' }, c.locationText.replace(/ #/, ' · #')) : h('span', { class: 'loc' }, '부스 위치 미확인')),
       h(
         'div',
@@ -287,7 +287,7 @@ export const boothsView: View = (ctx) => {
       h(
         'details',
         { class: 'cand-more' },
-        h('summary', null, '추천 근거(공식 자료)와 미팅 질문'),
+        h('summary', null, '추천 근거와 현장 질문'),
         h(
           'dl',
           null,
@@ -295,7 +295,7 @@ export const boothsView: View = (ctx) => {
           h('dd', { class: 'cand-fact' }, `${c.products.map((p) => p.text).join(', ')} 전시`, srcInline(factSources)),
           h('dt', null, '상대 유형(공식 자료)'),
           h('dd', null, c.roleEvidence.map((r, i) => [i > 0 ? h('br') : null, r.text, srcInline(r.sources)])),
-          h('dt', null, '미팅 질문(BLT 제안)'),
+          h('dt', null, '현장 질문(BLT 제안)'),
           h('dd', { class: 'ask-line' }, c.question),
           c.nextStepMatch ? null : [h('dt', null, '방문 목표'), h('dd', null, c.nextStepNote)],
         ),
@@ -339,7 +339,9 @@ export const boothsView: View = (ctx) => {
       h(
         'p',
         { class: 'context-line' },
-        `${PRODUCT_LABELS[brief.productCategory]} · ${COUNTERPART_LABELS[brief.counterpart]} · ${NEXT_STEP_LABELS[brief.nextStep]} `,
+        h('span', {class:'product-line'}, PRODUCT_LABELS[brief.productCategory],
+          brief.productName && brief.productName !== PRODUCT_LABELS[brief.productCategory] ? ` (${brief.productName})` : null),
+        ` · ${COUNTERPART_LABELS[brief.counterpart]} · ${NEXT_STEP_LABELS[brief.nextStep]} `,
         h(
           'a',
           {
@@ -353,7 +355,7 @@ export const boothsView: View = (ctx) => {
         ),
       ),
       h('h1', { class: 'page-title' }, priorityCount ? `추천 기업 ${priorityCount}곳` : matches.conditional.length ? '거래 조건 확인이 필요합니다' : '조건에 맞는 기업이 없습니다'),
-      h('p', { class: 'criteria-line' }, `전시사 ${matches.reviewed}곳의 자료에서 제품과 협력 역할을 검토했습니다. 방문하려는 기업의 부스나 발표를 담을 수 있습니다.`),
+      h('p', { class: 'criteria-line' }, `전시사 ${matches.reviewed}곳의 제품과 협력 분야를 검토했습니다.`),
       priorityCount > 0
         ? null
         : h(
@@ -362,8 +364,8 @@ export const boothsView: View = (ctx) => {
             h('p', { class: 'shortfall-line' }, `검토한 ${matches.reviewed}곳에서 요청하신 ${COUNTERPART_LABELS[brief.counterpart]} 역할과 제품 관련성을 함께 확인한 우선 추천 기업이 없습니다.`),
             h('p', { class: 'small' }, '관련 발표를 선택해 방문 일정을 검토할 수 있습니다.'),
           ),
-      h('details',{class:'pc-disclosure',open:!!brief.additionalObjectives?.length || !!brief.companyContext || !!brief.primaryNote},
-        h('summary',null,'추천에 반영한 조건과 BNP 확인 사항'),
+      h('details',{class:'pc-disclosure',open:!!brief.additionalObjectives?.length || !priorityCount},
+        h('summary',null,'추천 기준과 확인 요청'),
         brief.companyContext ? h('p',null,'BNP 확인 요청 · '+brief.companyContext):null,
         plan.objectiveGroups.map(g=>h('section',null,h('h3',null,g.rank+'순위 · '+PRODUCT_LABELS[g.objective.productCategory]+' · '+COUNTERPART_LABELS[g.objective.counterpart]),
           g.matches.map(m=>h('p',null,(m.market ? m.market+' 시장 · ' : '')+'근거 확인 '+m.priority.length+'곳'+
@@ -378,7 +380,6 @@ export const boothsView: View = (ctx) => {
             g.productTerms.length ? '추천에 반영한 제품 용어 · '+g.productTerms.join(', ') : 'BNP 제품 범위 확인 요청 · '+g.objective.productName):null,
           g.objective.note ? h('p',null,'BNP 확인 요청 · '+g.objective.note):null,
           g.objective.salesMarket && !g.matches.some(m=>m.market) ? h('p',null,'BNP 확인 요청 · 해당 역할의 활동 시장 '+g.objective.salesMarket):null))),
-      brief.productName ? h('p', { class: 'product-line' }, '우리 제품 · ', brief.productName) : null,
       removedVisits ? h('p', {class:'notice',role:'status'}, `이전에 담은 기업 활동 ${removedVisits}개는 현재 추천 조건에 맞지 않아 이번 일정과 견적에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.`) : null,
       dropped.length ? h('p', { class: 'notice', role: 'status' }, dropped.map((d) => `이전에 선택한 ${d.name} 부스: ${d.reason}`).join(' ')) : null,
       h('div', {class:'candidate-layout'},

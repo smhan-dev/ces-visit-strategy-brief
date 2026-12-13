@@ -6,6 +6,16 @@ export async function tripSurveyFlow(page, base) {
   await page.goto(base + '/brief');
   const reset = page.getByRole('button', { name: '예시 처음 값으로' });
   await reset.click();
+  await page.getByRole('button', { name: '방문일 추가' }).click();
+  await page.getByRole('link', { name: '패스 비교', exact:true }).click();
+  assert.equal(await page.locator('.pc-choice .full-pass-name').filter({hasText:/^Standard$/}).count(), 1);
+  await page.locator('[data-pass-choice="tracks"]').click();
+  assert.match(await page.locator('.switch-event').filter({hasText:'추가'}).innerText(), /W218/);
+  assert.match(await page.locator('.switch-event').filter({hasText:'겹쳐 제외'}).innerText(), /W232/);
+  await page.reload();
+  assert.equal(await page.locator('[data-pass-choice="tracks"]').getAttribute('aria-pressed'), 'true');
+  await page.getByRole('link', {name:'방문 조건', exact:true}).click();
+  await reset.click();
   await page.locator('#f-budget-undecided').check();
   await page.getByRole('button', { name: '다음 단계 · 방문 목적' }).click();
   await page.getByRole('button', { name: '추천 기업·활동 보기' }).click();

@@ -28,6 +28,10 @@ function matchForStop(plan: Pick<VisitPlan,'companyMatches'|'visits'>, a: Activi
     .filter(m => companyIds.has(m.company.id) || scheduledBoothIds[m.company.id] === a.id);
 }
 
+export function stopZone(st: Stop) {
+  return activities.get(st.activityId)?.facts.venue.zone;
+}
+
 export function stopPlace(st: Stop) {
   return venueText(activities.get(st.activityId)!);
 }
@@ -44,7 +48,7 @@ export function stopQuestions(plan: Pick<VisitPlan,'companyMatches'|'visits'>, s
 
 export function itinerary(plan: Pick<VisitPlan,'companyMatches'|'visits'>, option: Pick<RouteOption, 'stops' | 'moves' | 'lunch'>, fieldMode = false) {
   const timeline = h('ol', { class: 'pc-timeline' });
-  const caption = h('p', { class: 'pc-caption', 'aria-live': 'polite' }, '지도에서 번호를 선택하면 해당 방문지를 확인할 수 있습니다.');
+  const caption = h('p', { class:'pc-caption map-selection', 'aria-live':'polite' });
   const fieldStop = h('section',{class:'pc-field-stop no-print', 'aria-label':'현장 방문 순서'});
   function selectStop(n: number) {
     const st = option.stops.find(s => s.number === n);
@@ -54,7 +58,7 @@ export function itinerary(plan: Pick<VisitPlan,'companyMatches'|'visits'>, optio
       el.classList.toggle('is-selected', selected);
       el.setAttribute('aria-pressed', String(selected));
     }
-    caption.textContent = stopSummary(st);
+    caption.textContent = `${st.number}번 · ${rangeText(st.start,st.end)} · ${stopPlace(st)}`;
     if (fieldMode) {
       const index = option.stops.indexOf(st);
       const prev = option.stops[index-1];
@@ -84,10 +88,11 @@ export function itinerary(plan: Pick<VisitPlan,'companyMatches'|'visits'>, optio
         h('p',{class:'pc-venue'},venueText(a)),
         previous && (st.movement?.minutes == null)
           ? h('div',{class:'pc-leg'},h('strong',null,'이동시간 확인 필요'),
-              h('p',null,stopPlace(previous),' → ',stopPlace(st)),
-              st.movement ? h('small',null,movementSummary(st.movement)) : null)
+              st.movement ? h('small',null,`일정 간격 ${st.movement.gap}분`, st.movement.status === 'insufficient' ? ' · 여유 부족' : '') : null)
           : st.movement ? h('p',{class:'pc-leg'},movementSummary(st.movement)) : null,
         h('details',null,h('summary',null,'방문 이유와 현장 정보'),
+          previous && st.movement?.minutes == null ? h('p',null,stopPlace(previous),' → ',stopPlace(st),
+            st.movement ? h('small',{class:'block'},movementSummary(st.movement)) : null) : null,
           st.reasons.map(text => h('p',null,text)),
           stopQuestions(plan,st).map(q => h('p',null,h('strong', null,'현장 질문 '),q)),
           st.meetingNote ? h('p',null,'기업 담당자와의 미팅은 사전 확인이 필요합니다.') : null,
@@ -98,6 +103,6 @@ export function itinerary(plan: Pick<VisitPlan,'companyMatches'|'visits'>, optio
     h('div', {class:'pc-agenda'},h('h2',null,'방문 시간표'),h('p',{class:'pc-caption'},'라스베이거스 현지 시각'),timeline,
       option.lunch ? h('p',{class:'pc-caption'},'점심·휴식 ',rangeText(option.lunch.start,option.lunch.end)) : null),
     h('div',{class:'pc-venue-map'},h('h2',null,'방문 동선'),h('p',{class:'pc-caption'},map.dataset.mapMode === 'order'
-        ? '실내 좌표가 확인되지 않은 구간은 행사장과 방문 순서로 표시합니다.' : '번호는 방문 순서입니다. 구역과 위치는 개략적으로 표시합니다.'),
-      map,mapLegend(),caption,sourceLink('CES 공식 행사장 지도 ↗', EVENT.officialMapUrl)));
+        ? '실내 위치 미확인 · 방문 순서만 표시합니다.' : '방문 순서와 구역을 표시한 개략도입니다.'),
+      map,mapLegend(map),caption,sourceLink('CES 공식 행사장 지도 ↗', EVENT.officialMapUrl)));
 }

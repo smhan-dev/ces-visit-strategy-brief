@@ -1,80 +1,89 @@
 import { BRAND } from '../config.js';
+import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
+import { isSubmitted, setStep } from '../store.js';
 import { isLocalDemo } from './consultation.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
+import { sourceLink } from './links.js';
 
 export function productTitle(): string {
   return BRAND.productName;
 }
 
-const STEPS: [string, string][] = [
-  ['/brief', '방문 조건'],
-  ['/booths', '기업·활동'],
-  ['/compare', '패스 비교'],
-  ['/plan', '최종 방문안'],
-];
+const steps = [
+  { path: '/brief', label: '방문 조건', section: 2 },
+  { path: '/brief', label: '방문 목적', section: 1 },
+  { path: '/booths', label: '기업·활동 선택', section: 3 },
+  { path: '/compare', label: '패스 비교' },
+  { path: '/plan', label: '최종 방문안' },
+] as const;
 
-/**
- * 헤더의 세 역할을 분리한다.
- * - 발행 주체: BLT & Partners 텍스트 워드마크(공식 로고 파일이 저장소에 없어 기존 워드마크를 쓴다). 홈 링크.
- * - 도구명: CES 2027 방문 전략. 넓은 화면은 워드마크 아래 작은 줄, 좁은 화면은 워드마크와 한 줄.
- * - 탐색: 순서 목록(ol)으로 된 세 화면. 브리프 안의 1·2·3단계 번호와 겹치지 않도록 숫자는 붙이지 않는다.
- *   모바일에서는 둘째 줄로 내려 제목을 밀어내지 않는다.
- */
-export function layout(path: string, content: Node): Node {
+export function plannerSteps(path: string, form?: {step: number; goTo: (n: 1 | 2) => void}) {
+  const active = steps.findIndex(item => form ? 'section' in item && item.section === form.step : item.path === path);
+  const submitted = isSubmitted();
+  return steps.map((item, index) => {
+    const current = index === active;
+    const label = item.label === '기업·활동 선택'
+      ? ['기업·활동', h('span', {class: 'sr-only'}, ' 선택')] : item.label;
+    const previous = form && item.path === '/brief' && index < active;
+    let control: HTMLElement;
+    if (previous) {
+      control = h('button', {class:'step-btn', type:'button', onclick:() => form.goTo(item.section)}, label);
+    } else if (current || (form && !submitted && index > active)) {
+      control = h('span', {class:'step-btn'}, label);
+    } else {
+      control = h('a', {
+        class:'step-btn', href:appHref(item.path), 'data-link':true,
+        onclick:item.path === '/brief' ? () => setStep(item.section) : undefined,
+      }, label);
+    }
+    return h('li', {class:current ? 'step current' : 'step', 'aria-current':current ? 'step' : null}, control);
+  });
+}
+
+function footer(path: string) {
+  const { links, photo } = cesIntroduction;
+  const showLinks = path !== '/apply' && path !== '/operator';
+  return h('footer', {class:'site-footer no-print'},
+    h('div', {class:'wrap footer-inner'},
+      h('div', {class:'footer-row'},
+        h('a', {href:'https://bnp.ac/', class:'footer-brand'}, BRAND.operatorName),
+        showLinks && path !== '/program' ? h('a', {href:appHref('/program'),'data-link':true}, 'CES 전체 일정 보기') : null,
+        h('details', {class:'service-info'},
+          h('summary', null, '이용 안내 및 출처'),
+          h('div', {class:'service-notes'},
+            h('p', null, 'BLT & Partners가 CES·CTA와 독립적으로 운영합니다. 입력 내용은 현재 탭에 임시 저장됩니다.'),
+            h('p', null, CES_DATASET.label, ' · 일정 확인일 ', CES_DATASET.verifiedAt),
+            h('nav', {class:'event-sources','aria-label':'CES 공식 자료'},
+              links.map(link => sourceLink(link.label, link.href))),
+            h('p', null, '사진 · ', photo.caption, ' / ', sourceLink(photo.credit, photo.source),
+              ' / ', sourceLink(photo.license, photo.licenseUrl), ' (일부 잘라 사용)'),
+            showLinks ? h('div',{class:'foot-links'},
+              h('a',{href:appHref('/tour'),'data-link':true}, '부스·발표 동선 예시'),
+              isLocalDemo() ? h('a',{href:appHref('/operator'),'data-link':true}, '운영자 미리보기') : null,
+              isLocalDemo() && path === '/' ? h('button', {
+                type:'button', class:'mobile-preview',
+                onclick:() => window.open(appHref('/'),'_blank','popup,width=390,height=844,noopener'),
+              }, '모바일 크기로 처음부터 보기') : null) : null)))));
+}
+
+export function layout(path: string, content: Node, navigation?: HTMLElement): Node {
   const intro = path === '/' || path === '/apply';
   const operator = path === '/operator';
-  const navItems: [string,string][] = operator ? [['/operator','운영자 대시보드'], ['/','고객 화면']] : STEPS;
-  const onDark = intro || operator;
-  return h(
-    'div',
-    { class: 'shell' },
-    h('a', { class: 'skip-link', href: '#main' }, '본문 바로가기'),
-    h(
-      'header',
-      { class: `site-header${intro ? ' intro-header' : ''}${onDark ? ' on-ink' : ''}` },
-      h(
-        'div',
-        { class: 'wrap header-inner' },
-        h(
-          'a',
-          // 접근 가능한 이름은 이전과 같게 유지한다(가칭 표기 포함). 화면에서 ‘가칭’은 바닥글로 옮겼다.
-          { class: 'brand', href: appHref('/'), 'data-link': true, 'aria-label': `${BRAND.operatorName} ${BRAND.productName}${BRAND.productNameNote ? ` (${BRAND.productNameNote})` : ''} 처음으로` },
-          h('span', { class: 'wordmark' }, BRAND.operatorName),
-          h('span', { class: 'product' }, operator ? 'CES 운영자 미리보기' : BRAND.productName),
-        ),
-        intro ? null : h(
-          'nav',
-          { class: 'site-nav no-print', 'aria-label': operator ? '운영 메뉴' : '진행 단계' },
-          h(
-            'ol',
-            null,
-            navItems.map(([href, label]) =>
-              h('li', null, h('a', { href: appHref(href), 'data-link': true, 'aria-current': path === href ? 'page' : null }, label)),
-            ),
-          ),
-        ),
-      ),
-    ),
-    h('main', { id: 'main' }, content),
-    h(
-      'footer',
-      { class: 'site-footer no-print' },
-      h(
-        'div',
-        { class: 'wrap footer-inner' },
-        path === '/apply' ? null : h('div', {class:'foot-links'}, h('a',{href:appHref('/program'),'data-link':true},'CES 전체 일정 보기'), h('a',{href:appHref('/tour'),'data-link':true},'부스·발표 동선 예시'), h('a',{href:'https://bnp.ac/'},'BLT & Partners 홈페이지 ↗'), onDark && !operator && isLocalDemo() ? h('button',{
-          type:'button',class:'mobile-preview',onclick:() => window.open(appHref('/'),'_blank','popup,width=390,height=844,noopener'),
-        },'모바일 크기로 처음부터 보기') : null, isLocalDemo() ? h('a',{href:appHref('/operator'),'data-link':true},'운영자 미리보기') : null),
-        h('p', null, `${BRAND.operatorName} · CES 비즈니스 방문 계획 서비스. CES·CTA와 독립적으로 운영합니다.`),
-        h(
-          'p',
-          null,
-          `${CES_DATASET.label} · 일정 자료 확인일 ${CES_DATASET.verifiedAt} · 입력 내용은 현재 브라우저 탭에 임시 저장됩니다.`,
-          BRAND.productNameNote ? ` ‘${BRAND.productName}’ 명칭은 ${BRAND.productNameNote}입니다.` : '',
-        ),
-      ),
-    ),
-  );
+  const nav = operator
+    ? h('nav', {class:'site-nav', 'aria-label':'운영 메뉴'},
+        h('a', {href:appHref('/'),'data-link':true}, '고객 화면으로 돌아가기'))
+    : h('nav', {class:'site-nav', 'aria-label':'진행 단계'},
+        navigation ?? h('ol', {class:'stepper'}, plannerSteps(path)));
+  return h('div', {class:'shell'},
+    h('a', {class:'skip-link', href:'#main'}, '본문 바로가기'),
+    h('header', {class:'site-header' + (intro ? ' intro-header on-ink' : operator ? ' on-ink' : '')},
+      h('div', {class:'wrap header-inner'},
+        h('a', {class:'brand', href:appHref('/'), 'data-link':true, 'aria-label':BRAND.operatorName + ' 처음으로'},
+          h('span', {class:'wordmark'}, BRAND.operatorName),
+          intro ? null : h('span', {class:'product'}, operator ? 'CES 운영자 미리보기' : BRAND.productName)),
+        intro ? null : nav)),
+    h('main', {id:'main'}, content),
+    footer(path));
 }

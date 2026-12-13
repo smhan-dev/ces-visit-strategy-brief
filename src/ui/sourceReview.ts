@@ -61,8 +61,7 @@ export function sourceReview(marked: Set<string>, save: (ids: string[]) => void)
     more.hidden = limit >= matches.length;
   }
   render(true);
-  return h('section', {class:'ops-box'}, h('h2', null, '행사 자료 검토'),
-    h('p', {class:'small'}, '기업·부스, 회차, 등록비의 원문과 확인일을 조회합니다. 재확인 표시는 이 탭의 검토 목록에 저장됩니다.'),
+  return h('section', {class:'ops-box'}, h('h2', {class:'sr-only'}, '행사 자료 검토'),
     h('div', {class:'ops-filter'}, h('div', {class:'ops-form'}, h('label', {for:'ops-search'}, '자료 검색'), search),
       h('div', {class:'ops-form'}, h('label', {for:'ops-category'}, '자료 종류'), category),
       h('label', {class:'ops-checkbox'}, flagged, '재확인 항목만 보기')),

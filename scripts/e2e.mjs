@@ -184,7 +184,7 @@ async function fillBrief(page, v) {
   if (v.budgetPolicy) await radio(page,'budgetPolicy',v.budgetPolicy);
   if (v.heldPass) await radio(page,'heldPass',v.heldPass);
   if (v.paidTicket) {
-    await page.getByText('이미 구매한 트랙·별도 티켓',{exact:true}).click();
+    await page.getByText('구매한 트랙과 별도 티켓',{exact:true}).click();
     await page.locator(`input[type="checkbox"][value="${v.paidTicket}"]`).check();
   }
   await nextStep(page);
@@ -339,7 +339,13 @@ async function mainFlow(width, height, tag) {
     (await intro.innerText()).includes('미디어 데이는 1월 4~5일'));
   const introText = await intro.innerText();
   check(tag+' 행사명과 날짜', ['CES 2027','1월 6일–9일','CTA'].every(x=>introText.includes(x)));
-  check(tag+' 공식 자료가 검은 소개 영역에 모임',await intro.locator('.event-sources a[href^="https://www.ces.tech/"]').count()===4);
+  const info = page.locator('.service-info');
+  check(tag+' 사진 아래에는 장소와 연도만 표시', await intro.locator('figcaption').innerText()==='LVCC West Hall · CES 2025' &&
+    await intro.locator('a').count()===0 && !await info.evaluate(d=>d.open));
+  await info.locator('summary').click();
+  check(tag+' 공식 자료와 사진 출처 열람',await info.locator('.event-sources a[href^="https://www.ces.tech/"]:visible').count()===4 &&
+    await info.getByRole('link',{name:'Xuthoria'}).isVisible() && await info.getByRole('link',{name:'CC BY-SA 4.0'}).isVisible());
+  await info.locator('summary').click();
   const introBox = await intro.boundingBox();
   const applyBox = await page.locator('.event-apply').boundingBox();
   check(tag+' 짧은 신청 영역은 행사 소개 아래에 배치',applyBox.y>=introBox.y+introBox.height-1 && applyBox.height<introBox.height);
@@ -428,12 +434,12 @@ async function mainFlow(width, height, tag) {
   const interpLabel = await sonatus.locator('.cand-fit strong').innerText();
   const factTerms = await sonatus.locator('details.cand-more dt').allTextContents();
   const factLinks = await sonatus.locator('details.cand-more .cand-fact a.src-link').count();
-  check(`${tag} 공식 사실과 추천 해석 구분 표시`, interpLabel === '방문 추천 이유' && factTerms[0] === '공식 전시 정보' && factTerms.includes('상대 유형(공식 자료)') && factTerms.includes('미팅 질문(BLT 제안)') && factLinks > 0, `${interpLabel} / ${factTerms.join(', ')}`);
+  check(`${tag} 공식 사실과 추천 해석 구분 표시`, interpLabel === '방문 추천 이유' && factTerms[0] === '공식 전시 정보' && factTerms.includes('상대 유형(공식 자료)') && factTerms.includes('현장 질문(BLT 제안)') && factLinks > 0, `${interpLabel} / ${factTerms.join(', ')}`);
   const cardOrder = await sonatus.evaluate((c) => {
     const y = (sel) => c.querySelector(sel)?.getBoundingClientRect().top ?? 1e9;
     return { why: y('.cand-fit'), where: y('.cand-loc .loc'), pick: y('button[data-act="picked"]'), more: y('details.cand-more'), moreOpen: c.querySelector('details.cand-more').open, summary: c.querySelector('details.cand-more summary')?.textContent };
   });
-  check(`${tag} 카드: 추천 이유 → 위치 → 부스 담기/제외, ‘추천 근거(공식 자료)와 미팅 질문’은 접힘`, cardOrder.why < cardOrder.where && cardOrder.where < cardOrder.pick && cardOrder.pick < cardOrder.more && !cardOrder.moreOpen && cardOrder.summary === '추천 근거(공식 자료)와 미팅 질문', JSON.stringify(cardOrder));
+  check(`${tag} 카드: 추천 이유 → 위치 → 부스 담기/제외, ‘추천 근거와 현장 질문’은 접힘`, cardOrder.why < cardOrder.where && cardOrder.where < cardOrder.pick && cardOrder.pick < cardOrder.more && !cardOrder.moreOpen && cardOrder.summary === '추천 근거와 현장 질문', JSON.stringify(cardOrder));
   const h1b = await page.locator('main h1').innerText();
   check(`${tag} 부스 제목: ‘검증된’ 대신 ‘부스 후보 N곳’, 검토 범위 표시`, h1b === '추천 기업 2곳' && (await page.locator('.criteria-line').innerText()).includes('전시사'), h1b);
   const cta1 = await routeCta(page).innerText();
@@ -1381,6 +1387,7 @@ async function programFlow(width, height, tag) {
   await page.locator('#program-query').fill('The Invisible Health System');
   const selected = rows.first();
   const id = await selected.getAttribute('data-id');
+  await selected.locator('.program-evidence summary').click();
   const text = await selected.innerText();
   check(tag+' 발표 원문·장소·패스 차이', await rows.count() === 1 && text.includes('4404') && text.includes('Premium 포함') &&
     text.includes('Standard 추가금 미확인') && !!await selected.getByRole('link', {name:'회차 원문'}).getAttribute('href'));
@@ -1501,6 +1508,7 @@ async function foodBriefReview(width,height,tag) {
   const primary=page.locator('[data-registration="0014V00001gaXFvQAM"]');
   const tunoptix=page.locator('[data-registration="001Pp00001Q9KMmIAN"]');
   const exertis=page.locator('[data-registration="001Pp00002HtmPNIAZ"]');
+  await tunoptix.getByText('위치·참여·미팅 근거', {exact:true}).click();
   check(tag+' A 기술 통합 기업과 확인 질문', /ChipSense/.test(await primary.innerText()) &&
     (await tunoptix.innerText()).includes('파장'));
   await primary.locator('.company-visits summary').click();

@@ -131,14 +131,14 @@ export function renderMap(option: Pick<RouteOption, 'stops' | 'moves'>, onSelect
   return svg;
 }
 
-export function mapLegend(): HTMLElement {
+export function mapLegend(map?: SVGSVGElement): HTMLElement {
   const sample = (cls: string) =>
     s('svg', { width: 34, height: 10, viewBox: '0 0 34 10', 'aria-hidden': 'true' }, s('line', { x1: 1, y1: 5, x2: 33, y2: 5, class: `seg ${cls}` }));
   return h(
     'ul',
     { class: 'map-legend' },
-    h('li', null, h('span', { class: 'legend-pin', 'aria-hidden': 'true' }, '1'), '번호 = 시간표 순서'),
-    h('li', null, sample('seg-same'), '같은 홀 안 이동'),
-    h('li', null, sample('seg-cross'), '건물 간 이동'),
+    h('li', null, h('span', { class: 'legend-pin', 'aria-hidden': 'true' }, '1'), '방문 순서'),
+    !map || map.querySelector('.seg-same') ? h('li', null, sample('seg-same'), '같은 홀 안 이동') : null,
+    !map || map.querySelector('.seg-cross') ? h('li', null, sample('seg-cross'), '건물 간 이동') : null,
   );
 }

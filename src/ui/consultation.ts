@@ -96,7 +96,7 @@ function planSummary(draft: ConsultDraft) {
       draft.purpose ? [h('dt', null, '방문 목적'), h('dd', null, draft.purpose)] : null,
       h('dt', null, '구매 항목'), h('dd', null, plan.purchase),
       h('dt', null, '입장비'), h('dd', null, plan.cost)),
-    plan.stops.length ? h('ol', {class:'ops-stops'}, plan.stops.map(s => h('li', null, s))) : null,
+    plan.stops.length ? h('ul', {class:'ops-stops'}, plan.stops.map(s => h('li', null, s))) : null,
     plan.notes?.length ? h('details', null, h('summary', null, '현장 확인 사항'), h('ul', null, plan.notes.map(s => h('li', null, s)))) : null);
 }
 
@@ -190,13 +190,13 @@ export const applicationView: View = ctx => {
   if (!isLocalDemo() && !shared) return frame('방문 계획 신청', '현재 기업 신청은 운영 준비 중입니다. 차량용 센서 기업의 방문안 예시를 살펴볼 수 있습니다.',link('/vehicles','방문안 예시 보기'));
   const request = accessRequest();
   if (request?.status === 'approved') return applicationScreen(2, '방문 계획을 작성할 수 있습니다.',
-    '방문일과 보유 패스를 입력하면 추천 기업과 패스별 방문안을 확인할 수 있습니다.',
+    '방문일과 예산, 만나고 싶은 기업을 알려주십시오.',
     submittedInformation(request),
     h('div',{class:'apply-actions'},h('button',{class:'btn btn-primary',type:'button',onclick:()=>{
       setActiveSlot('own');ctx.navigate('/brief');
     }},'방문 조건 입력')));
   if (request) return applicationScreen(1, shared ? '신청 내용을 확인했습니다.' : '신청 내용을 검토 중입니다.',
-    shared ? '이 탭에서 승인 후의 맞춤 방문 계획을 체험할 수 있습니다.' : 'BNP 검토를 거쳐 승인되면 맞춤 방문 계획을 작성할 수 있습니다.',
+    shared ? '이 탭에서 승인 후의 맞춤 방문 계획을 체험할 수 있습니다.' : '승인 후 방문 조건을 입력할 수 있습니다.',
     submittedInformation(request),
     h('div',{class:'apply-actions'},
       shared ? h('button',{class:'btn btn-primary',type:'button',onclick:()=>{
@@ -204,10 +204,10 @@ export const applicationView: View = ctx => {
       }},'승인 후 화면 체험') : null,
       link('/vehicles','공개 방문안 예시')),
     ...(shared ? [] : [h('div',{class:'application-demo'},h('span',null,'로컬 시연'),link('/operator','운영자 승인 미리보기'))]));
-  const company = h('input',{id:'apply-company',required:true,maxLength:60,value:getDraft('own').companyName,placeholder:'기업명',autocomplete:'off'});
+  const company = h('input',{id:'apply-company',required:true,maxLength:60,value:getDraft('own').companyName,autocomplete:'off'});
   const email = h('input',{id:'apply-email',type:'email',required:true,maxLength:180,placeholder:'name@example.com',autocomplete:'off'});
   const purpose = h('textarea',{id:'apply-purpose',required:true,maxLength:400,rows:3,placeholder:'예: 차량용 센서를 시험할 수 있는 파트너를 찾습니다.'});
-  return applicationScreen(0,'CES 2027 방문 계획 신청',shared ? '공유용 신청 체험입니다. 예시 정보를 입력하면 이 탭에서 다음 단계로 이어집니다.' : '어떤 기업을 만나 무엇을 확인하고 싶은지 알려주십시오. BNP 승인 후 방문일과 예산에 맞는 기업·패스 추천을 이용할 수 있습니다.',
+  return applicationScreen(0,'CES 2027 방문 계획 신청',shared ? '예시 정보를 입력해 신청 과정을 체험할 수 있습니다.' : 'BNP 승인 후 방문 목적에 맞는 기업과 패스를 추천합니다.',
     h('form',{class:'ops-form application-form',onsubmit:(event:SubmitEvent)=>{
       event.preventDefault();
       for (const input of [company,purpose]) {
@@ -225,7 +225,7 @@ export const applicationView: View = ctx => {
       h('div',{class:'apply-field'},h('label',{for:'apply-company'},'기업명'),company),
       h('div',{class:'apply-field'},h('label',{for:'apply-email'},'업무 이메일'),email),
       h('div',{class:'apply-field'},h('label',{for:'apply-purpose'},'방문 목적'),purpose),
-      h('div',{class:'apply-actions'},h('button',{class:'btn btn-primary',type:'submit'},'방문 계획 신청'),link('/','행사 소개로 돌아가기'))));
+      h('div',{class:'apply-actions'},h('button',{class:'btn btn-primary',type:'submit'},'방문 계획 신청'),h('a',{href:appHref('/'),'data-link':true,class:'btn-text'},'행사 소개로 돌아가기'))));
 };
 
 export const operatorView: View = ctx => {
@@ -247,7 +247,6 @@ export const operatorView: View = ctx => {
     const selectedEntry = entries.find(i => i.id === selected) ?? entries[0];
     if (!selectedEntry) {
       section.replaceChildren(h('section', {class:'ops-empty ops-box'}, h('h2', null, '접수된 상담이 없습니다.'),
-        h('p', null, '최종 방문안에서 예시 상담을 접수하면 고객 요청과 방문안을 이곳에서 확인할 수 있습니다.'),
         link('/compare', '방문안 비교로 이동')));
       return;
     }
@@ -284,6 +283,6 @@ export const operatorView: View = ctx => {
         write(accessKey,{...request,status:'approved'});ctx.rerender({focusMain:true});
       }},'이용 승인')) : null;
   showSection(false);
-  return frame('상담 운영', '로컬 시연 화면입니다. 이 탭에서 접수한 상담과 행사 자료를 확인합니다.',
+  return frame('방문 계획 관리', '이용 신청과 상담 기록은 이 탭에 임시 저장됩니다.',
     ...(review ? [review] : []), h('nav', {class:'ops-tabs','aria-label':'운영 업무'}, inboxButton, dataButton), section);
 };

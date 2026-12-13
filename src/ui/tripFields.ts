@@ -280,8 +280,8 @@ export function contextField(
   refresh(d.companyContext ?? '');
   return h(
     'div',
-    { class: 'field' },
-    h('label', { for: 'company-context' }, '회사 특성·기타 목적 (BNP 확인 요청)'),
+    { class: 'field company-context' },
+    h('label', { for: 'company-context' }, '회사 특성·기타 목적'),
     h(
       'textarea',
       {
@@ -297,14 +297,15 @@ export function contextField(
       d.companyContext ?? '',
     ),
     suggestions,
-    fieldNote(),
+    h('details', {class:'optional', open:!!d.primaryNote},
+      h('summary', null, '1순위 방문 목적 보충 설명 (선택)'), fieldNote()),
   );
   function fieldNote() {
     return h(
       'label',
       null,
-      '1순위 목적 추가 설명 (선택)',
       h('input', {
+        'aria-label':'1순위 방문 목적 보충 설명 (선택)',
         maxlength: 400,
         value: d.primaryNote ?? '',
         oninput: (e: Event) => change({ primaryNote: (e.target as HTMLInputElement).value }),

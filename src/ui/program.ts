@@ -25,23 +25,23 @@ export const programView: View = (ctx) => {
   function render() {
     const term = query.value.trim().toLowerCase();
     const matches = sessions.filter((s) => (!day.value || s.timing.date === day.value) && s.search.includes(term));
-    count.textContent = `${matches.length}회 · 라스베이거스 현지 시각`;
+    count.textContent = `발표·행사 ${matches.length}회 · 라스베이거스 현지 시각 · ${CES_DATASET.verifiedAt} 확인`;
     result.replaceChildren();
     for (const date of EVENT.supportedDates) {
       const rows = matches.filter((s) => s.timing.date === date);
       if (!rows.length) continue;
       result.append(h('h2', {class: 'col-label'}, DATE_LABELS[date]), ...rows.map(({activity, program, timing}) =>
         h('article', {class: 'pick-row', 'data-id': activity.id},
-          h('div', {class: 'pick-main'}, h('p', {class: 'num'}, timing.start + '–' + timing.end),
+          h('p', {class:'num program-time'}, timing.start + '–' + timing.end),
+          h('div', {class: 'pick-main'},
             h('h3', {class: 'pick-title'}, activity.facts.title),
             h('p', {class: 'pick-meta'}, venueText(activity), ' · ', program.admission),
             activity.facts.companyNote ? h('p', {class:'small'}, activity.facts.companyNote) : null,
             program.conditions.length ? h('p', {class: 'small'}, program.conditions.join(' · ')) : null,
-            sourceLink('회차 원문', activity.facts.sources[0]!.url),
-            activity.facts.sources.length > 1 ? h('details', {class:'program-evidence'},
+            h('details', {class:'program-evidence'},
               h('summary', null, '일정·입장 근거'),
-              h('ul', null, activity.facts.sources.slice(1).map((s) =>
-                h('li', null, sourceLink(s.label, s.url))))) : null),
+              sourceLink('회차 원문', activity.facts.sources[0]!.url),
+              activity.facts.sources.slice(1).map(s => sourceLink(s.label, s.url)))),
           h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => {
             const draft = getDraft('own');
             if (!draft.targets.some((t) => t.kind === 'session' && t.refId === activity.id))
@@ -57,9 +57,8 @@ export const programView: View = (ctx) => {
     if (!matches.length) result.append(h('p', null, '조건에 맞는 회차가 없습니다. 날짜나 검색어를 변경할 수 있습니다.'));
   }
   render();
-  return {title: 'CES 2027 전체 일정', node: h('section', {class:'page band-paper'},
-    h('div', {class:'wrap narrow'}, h('h1', {class:'page-title'}, 'CES 2027 전체 일정'),
-      h('p', {class:'lead-sm'}, `${CES_DATASET.verifiedAt}에 확인한 발표·행사 ${sessions.length}회입니다.`),
+  return {title: 'CES 2027 전체 일정', node: h('section', {class:'page band-paper program-page'},
+    h('div', {class:'wrap'}, h('h1', {class:'page-title'}, 'CES 2027 전체 일정'),
       directorySearch(),
       h('div', {class:'inline-fields'}, h('div', {class:'field'}, h('label', {for:'program-date'}, '행사일'), day),
         h('div', {class:'field grow'}, h('label', {for:'program-query'}, '발표·행사명, 트랙, 장소 검색'), query)),

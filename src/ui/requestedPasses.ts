@@ -91,7 +91,7 @@ export function purchasePanel(data: RequestedPasses, brief: Brief, edit?: EditPr
   return h('section',{class:'purchase-review exhibit','aria-label':heading},
     h('h2',{class:'col-label'},heading),
     data.items.length ? [
-      h('p',{class:'small'},edit ? '꼭 방문할 활동과 시간이 맞으면 방문할 활동을 구분합니다.' :
+      h('p',{class:'small'},edit ? '시간이 겹치면 필수 방문을 우선합니다.' :
         '방문일·가용 시간에 넣을 수 있는 활동의 입장 조건과 1인 추가 결제액을 비교합니다.'),
       h('ul',{class:'plain-list'},data.items.map(itemRow)),
       multiDay ? h('p',{class:'small'},'출장 전체의 입장비와 날짜별 일정은 패스 비교에서 확인할 수 있습니다.') : edit ? h('details',null,h('summary',null,'선택한 활동의 입장·견적 근거'),breakdown) : breakdown,
