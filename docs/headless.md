@@ -46,7 +46,9 @@ console.log(chosen.price.confirmedUpper, result.currency, chosen.schedule.stops.
 
 ## 결과 해석
 
-`recommendedPlanId`는 확정된 금액으로 예산을 지키며 적어도 한 곳을 방문할 수 있는 안 중에서 고릅니다. 필수 방문과 직접 선택한 방문을 가장 많이 충족하는 안을 우선하고, 동률이면 추가 지출이 작은 안을 고릅니다. 일부 필수가 빠질 수 있으므로 각 안의 `missedMust`도 함께 표시하십시오. 추천할 수 있는 안이 없으면 ID는 `null`이며, 가격이 미확인이거나 예산을 넘는 안은 `plans`에서 따로 살펴볼 수 있습니다.
+버전 0.3에서는 필수 방문이 빠지거나 미확인 금액이 구매 결론을 바꿀 수 있으면 `recommendedPlanId`가 비어 있습니다. 검토할 일정은 `previewPlanId`로 찾아 `missedMust`와 함께 표시합니다. 기업 접점이 주목적이면 `requireCompanyVisit: true`를 지정합니다. `deniedActivityIds`로 거절된 회차를 제외합니다.
+
+`planDailyPassTrip(catalog, request)`은 날짜마다 독립적으로 판매하는 하루권 전용입니다. 단일일 의뢰의 date, window, heldPassIds 세 필드를 같은 필드의 배열인 `days`로 교체합니다. 방문 목표와 예산은 출장 단위이며 회차마다 고유한 날짜와 ID가 필요합니다. `days[].plan`은 사용한 날의 단일 구매안이고 `confirmedTotal`은 확인된 합계입니다. 여러 날 유효한 권리와 묶음 할인은 `allocateTrip`에서 전체 방문에 대한 행사별 견적 함수를 전달합니다. `scripts/verify-headless.mjs`를 별도 설치 프로젝트로 복사해 두 가상 행사를 대조할 수 있습니다.
 
 `omitted`에는 제외한 활동과 사유가 들어 있습니다. `movement-unverified`이면 `missingLegs`의 출발지·도착지 사이 이동시간을 확인해야 합니다. 자료에 배차 간격만 있다면 구간 소요시간을 입력하지 마십시오. 같은 장소 ID는 같은 실제 지점을 뜻합니다. 진행 중인 승인 요청은 `approvedActivityIds`에서 제외합니다. 한 회차의 `admission`에 여러 패스를 나열하면 그중 하나로 입장할 수 있다는 뜻입니다.
 

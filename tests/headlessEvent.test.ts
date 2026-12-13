@@ -208,7 +208,8 @@ describe('구매할 수 있는 두 패스 비교', () => {
     const registrationDate = '2027-05-31';
     const noSale = run({ ...request, registrationDate }, products);
     assert.deepEqual(noSale.plans.map((p) => p.purchasePassIds), [[]]);
-    const free = chosen(noSale);
+    assert.equal(noSale.recommendedPlanId, null);
+    const free = noSale.plans.find(p => p.id === noSale.previewPlanId)!;
     assert.equal(free.price.confirmedUpper, 0);
     assert.deepEqual(free.schedule.stops.map((s) => s.id), [open.id]);
     assert.deepEqual(free.missedMust, [main.id]);
@@ -245,7 +246,8 @@ describe('행사별 묶음 판매 규칙', () => {
 
     const below = planEvent(planner, { ...request, budget: { currency: 'KRW', amount: 27_999 } });
     assert.equal(below.plans.find((p) => p.purchasePassIds.length === 2)!.price.state, 'over-limit');
-    assert.equal(chosen(below).missedMust.length, 1);
+    assert.equal(below.recommendedPlanId, null);
+    assert.equal(below.plans.find(p => p.id === below.previewPlanId)!.missedMust.length, 1);
   });
 
   it('묶음 견적에 출처 없음·잘못된 패스나 상품 ID·음수 금액이 있으면 거절합니다', () => {

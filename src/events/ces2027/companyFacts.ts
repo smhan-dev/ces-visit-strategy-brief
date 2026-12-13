@@ -26,6 +26,10 @@ export const companies = [
   {
     "id": "0014V00003F0chPQAR",
     "name": "Sonatus",
+    "categories": [
+      "1|191",
+      "1|224"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003F0chPQAR",
     "checked": "2026-12-07",
     "locations": [
@@ -51,6 +55,13 @@ export const companies = [
   {
     "id": "0013A00001eXqrVQAS",
     "name": "dSPACE",
+    "categories": [
+      "1|191",
+      "1|215",
+      "1|224",
+      "1|238",
+      "1|247"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001eXqrVQAS",
     "checked": "2026-12-07",
     "locations": [
@@ -76,6 +87,13 @@ export const companies = [
   {
     "id": "0013000001N9idyAAB",
     "name": "Channel Well Technology Co., Ltd.",
+    "categories": [
+      "1|186",
+      "1|191",
+      "1|215",
+      "1|218",
+      "1|251"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001N9idyAAB",
     "checked": "2026-12-07",
     "locations": [
@@ -101,6 +119,13 @@ export const companies = [
   {
     "id": "0013000001KaMCFAA3",
     "name": "Ceva, Inc.",
+    "categories": [
+      "1|186",
+      "1|191",
+      "1|192",
+      "1|211",
+      "1|217"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMCFAA3",
     "checked": "2026-12-07",
     "locations": [
@@ -126,6 +151,13 @@ export const companies = [
   {
     "id": "0014V00003OuDeHQAV",
     "name": "Ixana",
+    "categories": [
+      "1|192",
+      "1|194",
+      "1|211",
+      "1|221",
+      "1|257"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003OuDeHQAV",
     "checked": "2026-12-07",
     "locations": [
@@ -151,6 +183,13 @@ export const companies = [
   {
     "id": "001Pp00001Q9KMmIAN",
     "name": "Tunoptix, Inc.",
+    "categories": [
+      "1|211",
+      "1|215",
+      "1|218",
+      "1|230",
+      "1|243"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001Q9KMmIAN",
     "checked": "2026-12-07",
     "locations": [
@@ -176,6 +215,13 @@ export const companies = [
   {
     "id": "0013000001KaLvDAAV",
     "name": "Analog Devices, Inc",
+    "categories": [
+      "1|191",
+      "1|192",
+      "1|194",
+      "1|198",
+      "1|224"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaLvDAAV",
     "checked": "2026-12-07",
     "locations": [
@@ -200,6 +246,11 @@ export const companies = [
   {
     "id": "0013A00001YWKaPQAX",
     "name": "Elephant Robotics",
+    "categories": [
+      "1|191",
+      "1|200",
+      "1|215"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWKaPQAX",
     "checked": "2026-12-07",
     "locations": [
@@ -225,6 +276,12 @@ export const companies = [
   {
     "id": "0013000000JA0suAAD",
     "name": "Fraunhofer IIS",
+    "categories": [
+      "1|192",
+      "1|208",
+      "1|221",
+      "1|225"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000000JA0suAAD",
     "checked": "2026-12-07",
     "locations": [
@@ -251,6 +308,11 @@ export const companies = [
   {
     "id": "0013000001KaMcEAAV",
     "name": "Silicon Laboratories Inc.",
+    "categories": [
+      "1|211",
+      "1|217",
+      "1|239"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMcEAAV",
     "checked": "2026-12-07",
     "locations": [
@@ -281,6 +343,13 @@ export const companies = [
   {
     "id": "0013A00001W62OhQAJ",
     "name": "FARK LABS",
+    "categories": [
+      "1|210",
+      "1|211",
+      "1|218",
+      "1|224",
+      "1|239"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001W62OhQAJ",
     "checked": "2026-12-07",
     "locations": [
@@ -306,6 +375,13 @@ export const companies = [
   {
     "id": "0013000001KaMTiAAN",
     "name": "Omnivision",
+    "categories": [
+      "1|211",
+      "1|215",
+      "1|217",
+      "1|224",
+      "1|230"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMTiAAN",
     "checked": "2026-12-07",
     "locations": [
@@ -332,6 +408,13 @@ export const companies = [
   {
     "id": "001Pp00001TRnBZIA1",
     "name": "Quantum Computing Inc.",
+    "categories": [
+      "1|191",
+      "1|195",
+      "1|214",
+      "1|238",
+      "1|257"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001TRnBZIA1",
     "checked": "2026-12-07",
     "locations": [
@@ -354,6 +437,12 @@ export const companies = [
   {
     "id": "0013A00001eZMptQAG",
     "name": "Abbott",
+    "categories": [
+      "1|189",
+      "1|198",
+      "1|203",
+      "1|205"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001eZMptQAG",
     "checked": "2026-12-07",
     "locations": [
@@ -376,6 +465,13 @@ export const companies = [
   {
     "id": "001Pp000004s9GvIAI",
     "name": "Xenco Medical",
+    "categories": [
+      "1|191",
+      "1|198",
+      "1|205",
+      "1|237",
+      "1|259"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000004s9GvIAI",
     "checked": "2026-12-07",
     "locations": [
@@ -397,6 +493,7 @@ export const companies = [
   {
     "id": "001Pp00000XAjk5IAD",
     "name": "NielsenIQ",
+    "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000XAjk5IAD",
     "checked": "2026-12-07",
     "locations": [
@@ -419,6 +516,13 @@ export const companies = [
   {
     "id": "0013000001KYVUxAAP",
     "name": "Withings",
+    "categories": [
+      "1|198",
+      "1|211",
+      "1|217",
+      "1|247",
+      "1|259"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVUxAAP",
     "checked": "2026-12-07",
     "locations": [
@@ -437,6 +541,13 @@ export const companies = [
   {
     "id": "0013A00001a14TiQAI",
     "name": "NuraLogix Corporation",
+    "categories": [
+      "1|191",
+      "1|198",
+      "1|217",
+      "1|220",
+      "1|251"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001a14TiQAI",
     "checked": "2026-12-07",
     "locations": [
@@ -458,6 +569,10 @@ export const companies = [
   {
     "id": "0014V00003sqC7EQAU",
     "name": "Aqara",
+    "categories": [
+      "1|211",
+      "1|217"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003sqC7EQAU",
     "checked": "2026-12-07",
     "locations": [
@@ -475,6 +590,7 @@ export const companies = [
   {
     "id": "001Pp00002VSxrxIAD",
     "name": "Ninewatt",
+    "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002VSxrxIAD",
     "checked": "2026-12-07",
     "locations": [
@@ -496,6 +612,7 @@ export const companies = [
   {
     "id": "001Pp00001ZobREIAZ",
     "name": "KEISER Inc.",
+    "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001ZobREIAZ",
     "checked": "2026-12-07",
     "locations": [
@@ -517,6 +634,7 @@ export const companies = [
   {
     "id": "001Pp00002VUouAIAT",
     "name": "LEDDITS Co., Ltd.",
+    "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002VUouAIAT",
     "checked": "2026-12-07",
     "locations": [
@@ -538,6 +656,7 @@ export const companies = [
   {
     "id": "001Pp00002Wi6uJIAR",
     "name": "Robotman Inc.",
+    "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Wi6uJIAR",
     "checked": "2026-12-07",
     "locations": [
@@ -559,6 +678,11 @@ export const companies = [
   {
     "id": "001Pp00001UHW8AIAX",
     "name": "UNTRACKED Inc",
+    "categories": [
+      "1|198",
+      "1|220",
+      "1|259"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001UHW8AIAX",
     "checked": "2026-12-07",
     "locations": [
@@ -580,6 +704,13 @@ export const companies = [
   {
     "id": "001Pp00000o2Te4IAE",
     "name": "DeepMentor Inc",
+    "categories": [
+      "1|191",
+      "1|199",
+      "1|211",
+      "1|215",
+      "1|257"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000o2Te4IAE",
     "checked": "2026-12-07",
     "locations": [
@@ -601,6 +732,13 @@ export const companies = [
   {
     "id": "001Pp00002Z4kofIAB",
     "name": "AALIA.TECH",
+    "categories": [
+      "1|191",
+      "1|198",
+      "1|220",
+      "1|239",
+      "1|256"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Z4kofIAB",
     "checked": "2026-12-07",
     "locations": [
@@ -622,6 +760,13 @@ export const companies = [
   {
     "id": "0014V00002JHsRJQA1",
     "name": "Artifeel",
+    "categories": [
+      "1|191",
+      "1|211",
+      "1|217",
+      "1|220",
+      "1|239"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JHsRJQA1",
     "checked": "2026-12-07",
     "locations": [
@@ -647,6 +792,13 @@ export const companies = [
   {
     "id": "0014V00003NBBl1QAH",
     "name": "LeydenJar",
+    "categories": [
+      "1|191",
+      "1|198",
+      "1|199",
+      "1|215",
+      "1|255"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003NBBl1QAH",
     "checked": "2026-12-07",
     "locations": [
@@ -668,6 +820,13 @@ export const companies = [
   {
     "id": "001Pp00002UWP94IAH",
     "name": "ExxFire",
+    "categories": [
+      "1|195",
+      "1|220",
+      "1|240",
+      "1|248",
+      "1|255"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UWP94IAH",
     "checked": "2026-12-07",
     "locations": [
@@ -689,6 +848,13 @@ export const companies = [
   {
     "id": "001Pp00002UPYPFIA5",
     "name": "3rdComply",
+    "categories": [
+      "1|191",
+      "1|220",
+      "1|238",
+      "1|251",
+      "1|253"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UPYPFIA5",
     "checked": "2026-12-07",
     "locations": [
@@ -710,6 +876,11 @@ export const companies = [
   {
     "id": "001Pp00002NRk3yIAD",
     "name": "Hygieia Group Inc.",
+    "categories": [
+      "1|198",
+      "1|217",
+      "1|236"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002NRk3yIAD",
     "checked": "2026-12-07",
     "locations": [
@@ -735,6 +906,13 @@ export const companies = [
   {
     "id": "0014V00001gaXFvQAM",
     "name": "MantiSpectra BV",
+    "categories": [
+      "1|211",
+      "1|215",
+      "1|217",
+      "1|236",
+      "1|247"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001gaXFvQAM",
     "checked": "2026-12-07",
     "locations": [
@@ -760,6 +938,13 @@ export const companies = [
   {
     "id": "001Pp00002WtCTLIA3",
     "name": "FreshSens OÜ",
+    "categories": [
+      "1|191",
+      "1|211",
+      "1|236",
+      "1|240",
+      "1|247"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002WtCTLIA3",
     "checked": "2026-12-07",
     "locations": [
@@ -785,6 +970,12 @@ export const companies = [
   {
     "id": "001Pp00002GX9rxIAD",
     "name": "Springhouse Technologies Inc.",
+    "categories": [
+      "1|191",
+      "1|217",
+      "1|220",
+      "1|236"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002GX9rxIAD",
     "checked": "2026-12-07",
     "locations": [
@@ -806,6 +997,13 @@ export const companies = [
   {
     "id": "0013A00001egVjNQAU",
     "name": "Nuvilab",
+    "categories": [
+      "1|191",
+      "1|198",
+      "1|211",
+      "1|236",
+      "1|240"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001egVjNQAU",
     "checked": "2026-12-07",
     "locations": [
@@ -831,6 +1029,13 @@ export const companies = [
   {
     "id": "001Pp00001audzAIAQ",
     "name": "Serve Robotics",
+    "categories": [
+      "1|189",
+      "1|191",
+      "1|207",
+      "1|215",
+      "1|236"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001audzAIAQ",
     "checked": "2026-12-07",
     "locations": [
@@ -852,6 +1057,13 @@ export const companies = [
   {
     "id": "001Pp00002HtmPNIAZ",
     "name": "Exertis Supply Chain Services Limited",
+    "categories": [
+      "1|190",
+      "1|192",
+      "1|218",
+      "1|236",
+      "1|243"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002HtmPNIAZ",
     "checked": "2026-12-07",
     "locations": [
@@ -874,6 +1086,11 @@ export const companies = [
   {
     "id": "001Pp00000nkM1KIAU",
     "name": "Allergen Alert",
+    "categories": [
+      "1|203",
+      "1|220",
+      "1|236"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000nkM1KIAU",
     "checked": "2026-12-07",
     "locations": [
@@ -891,6 +1108,13 @@ export const companies = [
   {
     "id": "001Pp00002UlNmwIAF",
     "name": "Doorbotics, Inc.",
+    "categories": [
+      "1|187",
+      "1|215",
+      "1|217",
+      "1|220",
+      "1|224"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UlNmwIAF",
     "checked": "2026-12-07",
     "locations": [
@@ -912,6 +1136,13 @@ export const companies = [
   {
     "id": "001Pp00001XpprNIAR",
     "name": "Revimo",
+    "categories": [
+      "1|191",
+      "1|215",
+      "1|220",
+      "1|224",
+      "1|259"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001XpprNIAR",
     "checked": "2026-12-07",
     "locations": [
@@ -933,6 +1164,13 @@ export const companies = [
   {
     "id": "001Pp00002UldZtIAJ",
     "name": "Sekond Skin Society",
+    "categories": [
+      "1|187",
+      "1|198",
+      "1|200",
+      "1|205",
+      "1|259"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UldZtIAJ",
     "checked": "2026-12-07",
     "locations": [
@@ -954,6 +1192,13 @@ export const companies = [
   {
     "id": "001Pp00002UldbXIAR",
     "name": "Signapse",
+    "categories": [
+      "1|187",
+      "1|191",
+      "1|220",
+      "1|221",
+      "1|225"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UldbXIAR",
     "checked": "2026-12-07",
     "locations": [
@@ -983,6 +1228,13 @@ export const companies = [
   {
     "id": "001Pp00002Rkwq3IAB",
     "name": "Tego Innovations, Inc.",
+    "categories": [
+      "1|187",
+      "1|190",
+      "1|207",
+      "1|208",
+      "1|217"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Rkwq3IAB",
     "checked": "2026-12-07",
     "locations": [
@@ -1004,6 +1256,13 @@ export const companies = [
   {
     "id": "001Pp00002bwfsWIAQ",
     "name": "Audible Sight Inc.",
+    "categories": [
+      "1|187",
+      "1|191",
+      "1|200",
+      "1|202",
+      "1|225"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002bwfsWIAQ",
     "checked": "2026-12-07",
     "locations": [
@@ -1029,6 +1288,13 @@ export const companies = [
   {
     "id": "0014V00003NBBl9QAH",
     "name": "Whispp B.V.",
+    "categories": [
+      "1|187",
+      "1|191",
+      "1|192",
+      "1|198",
+      "1|235"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003NBBl9QAH",
     "checked": "2026-12-07",
     "locations": [
@@ -1059,6 +1325,12 @@ export const companies = [
   {
     "id": "001Pp000002LDHFIA4",
     "name": "Glidance, Inc.",
+    "categories": [
+      "1|187",
+      "1|191",
+      "1|203",
+      "1|215"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000002LDHFIA4",
     "checked": "2026-12-07",
     "locations": [
@@ -1080,6 +1352,13 @@ export const companies = [
   {
     "id": "001Pp00002ZsTUXIA3",
     "name": "Aegis Adaptive",
+    "categories": [
+      "1|187",
+      "1|198",
+      "1|220",
+      "1|223",
+      "1|259"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002ZsTUXIA3",
     "checked": "2026-12-07",
     "locations": [
@@ -1101,6 +1380,13 @@ export const companies = [
   {
     "id": "0014V000046PtFSQA0",
     "name": "PhoneCam",
+    "categories": [
+      "1|187",
+      "1|191",
+      "1|198",
+      "1|225",
+      "1|239"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V000046PtFSQA0",
     "checked": "2026-12-07",
     "locations": [
@@ -1122,6 +1408,13 @@ export const companies = [
   {
     "id": "001Pp00002SIj0kIAD",
     "name": "HaptonTech B.V.",
+    "categories": [
+      "1|187",
+      "1|194",
+      "1|215",
+      "1|220",
+      "1|224"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002SIj0kIAD",
     "checked": "2026-12-07",
     "locations": [
@@ -1143,6 +1436,7 @@ export const companies = [
   {
     "id": "001Pp00002UPW9fIAH",
     "name": "Your BI B.V.",
+    "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UPW9fIAH",
     "checked": "2026-12-07",
     "locations": [
@@ -1168,6 +1462,13 @@ export const companies = [
   {
     "id": "0013A00001YWGF4QAP",
     "name": "Shenzhen Jimi IoT Co., Ltd.",
+    "categories": [
+      "1|211",
+      "1|218",
+      "1|224",
+      "1|225",
+      "1|253"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWGF4QAP",
     "checked": "2026-12-07",
     "locations": [
@@ -1191,6 +1492,13 @@ export const companies = [
   {
     "id": "001Pp00000cRQrnIAG",
     "name": "Liion Power",
+    "categories": [
+      "1|190",
+      "1|191",
+      "1|211",
+      "1|240",
+      "1|255"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
     "checked": "2026-12-07",
     "locations": [
@@ -1214,6 +1522,13 @@ export const companies = [
   {
     "id": "0014V00002JIK5CQAX",
     "name": "Element",
+    "categories": [
+      "1|186",
+      "1|205",
+      "1|211",
+      "1|217",
+      "1|224"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JIK5CQAX",
     "checked": "2026-12-07",
     "locations": [
@@ -1237,6 +1552,13 @@ export const companies = [
   {
     "id": "0013000001KaNGeAAN",
     "name": "Intertek",
+    "categories": [
+      "1|198",
+      "1|217",
+      "1|224",
+      "1|238",
+      "1|255"
+    ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
     "checked": "2026-12-07",
     "locations": [
@@ -1260,6 +1582,7 @@ export const companies = [
   {
     "id": "0013000001KaMvDAAV",
     "name": "Libratel Inc.",
+    "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMvDAAV",
     "checked": "2026-12-07",
     "locations": [

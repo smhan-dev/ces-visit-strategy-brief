@@ -70,7 +70,8 @@ export function validateRequest(c: EventCatalog, keys: ReturnType<typeof validat
   const targets = r.targets.map(t => t.id);
   ids(targets, '방문 목표');
   check(r.targets.every(t => t.priority === 'must' || t.priority === 'nice'), '방문의 필수·선택 여부를 확인하십시오.');
-  references([...targets, ...(r.excludedActivityIds ?? []), ...(r.approvedActivityIds ?? [])], keys.activityIds, '의뢰 활동');
+  references([...targets, ...(r.excludedActivityIds ?? []), ...(r.approvedActivityIds ?? []), ...(r.deniedActivityIds ?? [])], keys.activityIds, '의뢰 활동');
+  check(!r.approvedActivityIds?.some(id => r.deniedActivityIds?.includes(id)), '같은 활동에 승인과 거절을 함께 입력했습니다.');
   references(r.heldPassIds, keys.passIds, '보유 패스');
   const companyKeys = new Set(c.companies.registrations.map(company => c.companies.edition + '/' + company.id));
   references(r.company.excluded ?? [], companyKeys, '제외 기업');

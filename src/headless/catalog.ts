@@ -43,6 +43,9 @@ export interface EventRequest {
   targets: readonly { id: string; priority: 'must' | 'nice' }[];
   excludedActivityIds?: readonly string[];
   approvedActivityIds?: readonly string[];
+  deniedActivityIds?: readonly string[];
+  /** Use a direct company match as the primary requirement, even with other targets. */
+  requireCompanyVisit?: boolean;
   heldPassIds: readonly string[];
   budget: { amount: number; currency: string } | null; // absolute cap on additional admission spend
 }

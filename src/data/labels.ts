@@ -59,12 +59,14 @@ export const TOPIC_LABELS: Record<TopicId, string> = {
 };
 
 export const ROLE_LABELS: Record<RoleId, string> = {
+  unspecified: '미지정',
   bizdev: '사업개발',
   tech: '기술',
   exec: '경영',
 };
 
 export const OUTCOME_LABELS: Record<OutcomeId, string> = {
+  unspecified: '미지정',
   partner: '파트너 발굴',
   'tech-review': '기술 검토',
   market: '시장 조사',

@@ -11,8 +11,10 @@ export function planEvent<Input extends { editionId: string }, Result>(event: Ev
   return event.plan(input);
 }
 
+export { profileVocabulary } from './profile.js';
+export { planDailyPassTrip } from './dailyPasses.js';
 export { createCatalogPlanner } from './planner.js';
 export type { EventCatalog, EventRequest, VisitActivity, EventPass, EventOffer, EventRules } from './catalog.js';
 export type { CompanyCatalog, CompanyRequest, CompanyRegistration, Capability, Evidence } from '../engine/companyMatch.js';
 export type { VisitTiming, MovementLeg } from './schedule.js';
-export { allocateTrip, type TripCandidate } from './trip.js';
+export { allocateTrip, objectiveOrder, type TripCandidate } from './trip.js';
