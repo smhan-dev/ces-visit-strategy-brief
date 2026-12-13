@@ -62,12 +62,12 @@ describe('절대 예산 충돌 설명', () => {
 
   it('선택 활동만 있으면 확인된 정가 초과를 그대로 알리고 필수 목표라고 쓰지 않습니다', () => {
     const brief = base({ heldPass: 'none', targets: [S(STANDARD_TALK, 'nice')], budgetPolicy: 'limit' });
-    const short = planCesVisit({ ...brief, budgetUsd: 348.99 });
+    const short = planCesVisit({ ...brief, budgetUsd: 349.99 });
     assert.deepEqual([short.rec.budgetIssue?.kind, short.rec.budgetIssue?.scope], ['over-limit', 'selected']);
-    assert.match(short.rec.budgetIssue!.text, /\$349.*\$0\.01 초과/);
+    assert.match(short.rec.budgetIssue!.text, /\$350.*\$0\.01 초과/);
     assert.doesNotMatch(short.rec.headline, /필수/);
     assert.equal(short.requestedPasses.groups[0]!.state, 'over-limit');
-    assert.equal(planCesVisit({ ...brief, budgetUsd: 349 }).rec.status, 'ok');
+    assert.equal(planCesVisit({ ...brief, budgetUsd: 350 }).rec.status, 'ok');
   });
 });
 
