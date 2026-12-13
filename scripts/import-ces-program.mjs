@@ -41,6 +41,9 @@ const rows = ledger.activities.map((row) => {
   const topics = row.topics ?? [];
   if (!Array.isArray(topics) || topics.some(topic => typeof topic !== 'string' || !topic.trim()))
     throw new Error('활동의 공식 주제 분류를 확인하십시오. ' + row.id);
+  const review = row.general_trends_review;
+  if (review && (review.source !== row.url || !review.section || !review.summary || !Date.parse(review.checked)))
+    throw new Error('기술 동향 검토의 원문과 시점을 확인하십시오. ' + row.id);
   const sources = [...new Set([row.url, ...row.sources].map(publicLink))];
   return {
     id: row.id, title: row.title, date: row.date, start: row.start, end: row.end,
@@ -52,6 +55,7 @@ const rows = ledger.activities.map((row) => {
         throw new Error('기업 자료와 회차의 날짜·장소·출처가 다릅니다.');
       return { id, name };
     }),
+    ...(review ? {generalTrends: review} : {}),
     sources, checked: row.detail_checked.slice(0, 10),
   };
 });

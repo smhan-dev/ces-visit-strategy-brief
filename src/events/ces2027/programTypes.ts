@@ -12,6 +12,7 @@ export interface ProgramRow {
   conditions: string[];
   track: string | null;
   topics: string[];
+  generalTrends?: { section: string; summary: string; checked: string; source: string };
   eventType: string;
   registrations: {id: string; name: string}[];
   standardExtra: number | null;
