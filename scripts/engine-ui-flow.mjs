@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
-const base = 'http://127.0.0.1:47684';
+const base = 'http://127.0.0.1:' + (process.env.PORT || '47684');
 const out = 'artifacts/engine12';
 mkdirSync(out, { recursive: true });
 let failures = 0;
@@ -292,8 +292,10 @@ try {
             assert.match(await $('.pc-stop').textContent(), /LeydenJar/);
             assert.doesNotMatch(await $('.pc-stop').textContent(), /Legato/);
             await step(3);
-            await press('이 방문안 선택');
+            assert.doesNotMatch(await body(), /구매를 권합니다|이 방문안 선택/);
+            await press('검토안 자세히 보기');
             await page.reload();
+            assert.equal(await $('h1').innerText(), '검토 방문안');
             assert.match(await $('.final-cover').textContent(), /LeydenJar/);
             assert.doesNotMatch(await $('.pc-stop').textContent(), /Legato/);
           } else if (name === 'shared') {

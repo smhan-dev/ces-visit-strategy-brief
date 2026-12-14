@@ -46,11 +46,13 @@ it('출입 가능한 일정이 같아도 가격이 미정이면 절감액을 단
   assert.equal(difference(food[0]!, food[1]!), null);
 });
 it('두 개 이상의 회차가 바뀌는 조합을 단일 시간대로 요약하지 않습니다', () => {
-  const info = compareSchedules(
-    planCesRequest({ ...sample, primary: { goal: 'trends', topics: ['Computing'] } }).plans,
-  );
-  assert(info.variants.some((v) => v.changes.length > 1));
-  assert.equal(commonTimeLabel(info), '');
+  for (const topic of ['Computing', 'Vehicle Tech & Advanced Mobility']) {
+    const info = compareSchedules(
+      planCesRequest({ ...sample, primary: { goal: 'trends', topics: [topic] } }).plans,
+    );
+    assert(info.variants.some((v) => v.changes.length > 1));
+    assert.equal(commonTimeLabel(info), '');
+  }
 });
 it('같은 활동이라도 날짜·시각·장소·대상 기업이 변하면 공통 목록에서 빠집니다', () => {
   const second = structuredClone(original);

@@ -37,7 +37,7 @@ it('공동 배정 장소의 추천 제목과 제공 역할은 해당 기업의 �
   assert.match(summary.title, /Whispp/);
   const proof = leadVisit(plan).lead!.evidence.find(e => e.goal === 'integrate' && e.target === 'audio');
   assert.equal(summary.description, proof?.source.text);
-  assert.match(summary.description, /WhisppWAVE/);
+  assert.match(summary.description, /WhisppWAVE.*안드로이드 개발 도구/);
   assert.match(summary.location ?? '', /60822/);
 });
 it('발표 중심 일정은 주제와 그 주제에 실제로 배정한 회차 수를 표시합니다', () => {

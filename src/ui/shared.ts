@@ -1,3 +1,4 @@
+import { serverMode } from '../api/client.js';
 import { COUNTERPART_LABELS, DATE_SHORT, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, TOPIC_LABELS } from '../data/labels.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { activityLabel, usd } from '../engine/format.js';
@@ -169,7 +170,9 @@ export function clearControl(ctx: ViewContext): HTMLElement {
     h('h2', { id: 'reset-title' }, example ? '처음 예시로 돌아가시겠습니까?' : '방문 계획을 지우시겠습니까?'),
     h('p', { id: 'reset-description' }, example
       ? '이 예시에서 바꾼 조건과 저장한 일정을 지웁니다. 직접 작성한 방문 계획은 유지됩니다.'
-      : '이 탭의 설문 응답과 선택한 활동, 저장한 방문안을 지웁니다. 신청 내역과 승인 상태는 유지됩니다.'),
+      : serverMode
+        ? '현재 탭의 설문 응답과 방문지 선택을 지웁니다. 계정에 저장한 방문안과 상담 내역은 신청 내역에서 확인할 수 있습니다.'
+        : '이 탭의 설문 응답과 선택한 활동, 저장한 방문안을 지웁니다. 신청 내역과 승인 상태는 유지됩니다.'),
     h('div', { class: 'reset-actions' },
       h('button', { type: 'button', class: 'btn btn-secondary', autofocus: true, onclick: () => dialog.close() }, '취소'),
       h('button', { type: 'button', class: 'btn reset-accept', onclick: () => {

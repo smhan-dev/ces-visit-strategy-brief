@@ -1,3 +1,4 @@
+import { serverMode } from '../api/client.js';
 import { compactNavigation } from './phone.js';
 import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
@@ -20,7 +21,11 @@ const journey = [
   ['/plan', '최종 방문안'],
 ] as const;
 
-export function plannerSteps(path: string, form?: { step: number; goTo: (n: 1 | 2) => void }) {
+export function plannerSteps(
+  path: string,
+  form?: { step: number; goTo: (n: 1 | 2) => void },
+  planLabel?: string,
+) {
   const structured = !!approvedProfile();
   const submitted = isSubmitted();
   const active = form
@@ -28,7 +33,8 @@ export function plannerSteps(path: string, form?: { step: number; goTo: (n: 1 | 
     : path === '/booths' || path === '/routes'
       ? 2
       : journey.findIndex(([href]) => href === path);
-  return journey.map(([href, label], i) => {
+  return journey.map(([href, stepLabel], i) => {
+    const label = href === '/plan' && planLabel ? planLabel : stepLabel;
     const current = i === active;
     const section = i === 0 ? 2 : 1;
     const locked = !submitted && (i >= 2 || (i === 1 && active === 0));
@@ -61,7 +67,7 @@ export function plannerSteps(path: string, form?: { step: number; goTo: (n: 1 | 
 
 function footer(path: string) {
   const { links, photo } = cesIntroduction;
-  const showLinks = path !== '/apply' && path !== '/operator';
+  const showLinks = path !== '/apply' && !path.startsWith('/operator');
   return h(
     'footer',
     { class: 'site-footer no-print' },
@@ -85,7 +91,10 @@ function footer(path: string) {
             h(
               'p',
               null,
-              'BLT & Partners가 CES·CTA와 독립적으로 운영합니다. 입력 내용은 현재 탭에 임시 저장됩니다.',
+              'BLT & Partners가 CES·CTA와 독립적으로 운영합니다. ',
+              serverMode
+                ? '작성 중인 내용은 현재 탭에 임시 저장됩니다. 제출한 신청서와 저장한 방문안은 내 계정에서 확인할 수 있습니다.'
+                : '입력 내용은 현재 탭에 임시 저장됩니다.',
             ),
             h('p', null, CES_DATASET.label, ' · 일정 확인일 ', CES_DATASET.verifiedAt),
             h(
@@ -109,8 +118,9 @@ function footer(path: string) {
                   'div',
                   { class: 'foot-links' },
                   h('a', { href: appHref('/tour'), 'data-link': true }, '부스·발표 동선 예시'),
+                  serverMode ? h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역') : null,
                   isLocalDemo()
-                    ? h('a', { href: appHref('/operator'), 'data-link': true }, '운영자 미리보기')
+                    ? h('a', { href: appHref('/operator'), 'data-link': true }, serverMode ? '운영자 로그인' : '운영자 미리보기')
                     : null,
                   isLocalDemo() && path === '/'
                     ? h(
@@ -135,7 +145,7 @@ function footer(path: string) {
 
 export function layout(path: string, content: Node, navigation?: HTMLElement): Node {
   const intro = path === '/' || path === '/apply';
-  const operator = path === '/operator';
+  const operator = path === '/operator' || path.startsWith('/operator/');
   const nav = operator
     ? h(
         'nav',
@@ -178,7 +188,7 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
           h('span', { class: 'wordmark' }, BRAND.operatorName),
           intro
             ? null
-            : h('span', { class: 'product' }, operator ? 'CES 운영자 미리보기' : BRAND.productName),
+            : h('span', { class: 'product' }, operator ? (serverMode ? 'CES 운영 관리' : 'CES 운영자 미리보기') : BRAND.productName),
         ),
         intro ? null : nav,
       ),

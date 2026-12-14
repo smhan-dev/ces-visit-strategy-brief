@@ -4,7 +4,7 @@ import { briefToDraft, emptyDraft, type BriefDraft } from './engine/validate.js'
 import type { Target, UnlistedTarget } from './engine/types.js';
 
 /*
- * 고객 입력은 현재 탭의 sessionStorage에만 둔다. 서버 전송·분석 로그·URL 파라미터를 쓰지 않는다.
+ * 작성 중인 초안은 현재 탭에 둔다. 서버 모드에서 제출한 신청서와 선택한 방문안은 별도 저장한다.
  * sessionStorage를 쓸 수 없는 환경에서는 메모리에만 둔다(새로고침 시 사라짐).
  */
 
@@ -18,19 +18,43 @@ export interface UiState {
 }
 
 const PREFIX = 'cesbrief.v1.';
+let scope = '';
+export function scopeDraft(applicationId: string, version: number) {
+  scope = applicationId + '.' + version + '.';
+}
+
+function storageKey(key: string) {
+  const shared = key === 'active' || /\.(example|sensor-example|tour-example)(\.|$)/.test(key);
+  return PREFIX + (shared ? '' : scope) + key;
+}
+
+export function forgetCustomer() {
+  // A sign-out can originate in the archive view, before the active draft scope is set.
+  const owned = /^cesbrief\.v1\.[a-f0-9-]{36}\.\d+\./;
+  for (const key of st.keys()) if (owned.test(key)) st.removeItem(key);
+  scope = '';
+  setActiveSlot('own');
+}
 const memory = new Map<string, string>();
 
-function storage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
+function storage() {
   try {
     const t = '__cesbrief_test__';
     window.sessionStorage.setItem(t, '1');
     window.sessionStorage.removeItem(t);
-    return window.sessionStorage;
+    const saved = window.sessionStorage;
+    return {
+      getItem: (key: string) => saved.getItem(key),
+      setItem: (key: string, value: string) => saved.setItem(key, value),
+      removeItem: (key: string) => saved.removeItem(key),
+      keys: () => Object.keys(saved),
+    };
   } catch {
     return {
-      getItem: (k) => memory.get(k) ?? null,
-      setItem: (k, v) => void memory.set(k, v),
-      removeItem: (k) => void memory.delete(k),
+      getItem: (key: string) => memory.get(key) ?? null,
+      setItem: (key: string, value: string) => void memory.set(key, value),
+      removeItem: (key: string) => void memory.delete(key),
+      keys: () => [...memory.keys()],
     };
   }
 }
@@ -38,7 +62,7 @@ function storage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
 const st = storage();
 
 export function read<T>(key: string): T | null {
-  const raw = st.getItem(PREFIX + key);
+  const raw = st.getItem(storageKey(key));
   if (raw === null) return null;
   try {
     return JSON.parse(raw) as T;
@@ -48,7 +72,7 @@ export function read<T>(key: string): T | null {
 }
 
 export function write(key: string, value: unknown): void {
-  st.setItem(PREFIX + key, JSON.stringify(value));
+  st.setItem(storageKey(key), JSON.stringify(value));
 }
 
 const TARGET_KINDS = ['booth', 'session', 'meeting'];
@@ -194,7 +218,7 @@ export function setPendingFocus(f: PendingFocus): void {
 
 export function takePendingFocus(): PendingFocus | null {
   const f = read<PendingFocus>('focus');
-  st.removeItem(PREFIX + 'focus');
+  st.removeItem(storageKey('focus'));
   if (!f || (f.step !== 1 && f.step !== 2 && f.step !== 3) || typeof f.id !== 'string' || !/^[a-zA-Z0-9-]{1,40}$/.test(f.id)) return null;
   return f;
 }
@@ -204,7 +228,7 @@ export function resetCurrentPlan(editionId: string): void {
   const slot = getActiveSlot();
   const keys = ['draft', 'submitted', 'step', 'ui', 'passChoice', 'itinerary'].map(k => k + '.' + slot);
   keys.push('focus', 'edition.'+slot, 'itinerary.' + slot + '.position', 'itinerary.' + slot + '.previous', 'itinerary.' + slot + '.review');
-  if (slot === 'own') keys.push('ces2027.answers', 'ces2027.answers.submitted', 'ces2027.externalWindows', 'ces2027.manual', 'excluded.' + editionId);
-  for (const key of keys) st.removeItem(PREFIX + key);
+  if (slot === 'own') keys.push('lastPlan', 'ces2027.answers', 'ces2027.answers.submitted', 'ces2027.externalWindows', 'ces2027.manual', 'excluded.' + editionId);
+  for (const key of keys) st.removeItem(storageKey(key));
   if (slot !== 'own') resetExample();
 }

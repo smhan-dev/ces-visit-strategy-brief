@@ -1,3 +1,4 @@
+import { profileChoices, type Profile } from '../api/contracts.js';
 import { menus } from '../data/profileMenus.js';
 import { profileVocabulary as v } from '../headless/profile.js';
 import { read, write } from '../store.js';
@@ -55,7 +56,7 @@ export function business(sector = '', roles: string[] = []) {
     related: [] as string[],
   };
 }
-export function blank(company = '', email = '', memo = '') {
+export function blank(company = '', email = '', memo = ''):Profile {
   return {
     company,
     email,
@@ -68,7 +69,7 @@ export function blank(company = '', email = '', memo = '') {
     overseas: '',
   };
 }
-export type Profile = ReturnType<typeof blank>;
+export type { Profile } from '../api/contracts.js';
 export const profileKey = 'ces2027.applicationDraft';
 export function draftProfile() {
   const p = read<Profile>(profileKey);
@@ -118,8 +119,9 @@ export function profileForm(
   changeStep: (company: boolean) => void,
   review: () => void,
   focus?: string,
+  verifiedSave?: () => void,
 ) {
-  const save = () => write(profileKey, p);
+  const save = verifiedSave ?? (()=>write(profileKey,p));
   const businesses = h('div', { class: 'ux-businesses' });
   const error = h('p', { role: 'alert', class: 'ux-error', tabindex: -1 });
   function draw() {
@@ -360,20 +362,12 @@ export function profileForm(
                 p.email = s;
                 save();
               },
-              { type: 'email', maxLength: 180, placeholder: 'name@example.com' },
+              { type: 'email', readOnly: !!verifiedSave, maxLength: 180, placeholder: 'name@example.com' },
             ),
             choice(
               'apply-job',
               '담당 업무',
-              labels([
-                '대표·경영',
-                '사업개발·영업',
-                '연구개발·기술',
-                '전략·기획',
-                '구매·조달',
-                '투자',
-                '기타',
-              ]),
+              labels(profileChoices.jobs),
               p.job,
               (k) => {
                 p.job = k;
@@ -393,7 +387,7 @@ export function profileForm(
           choice(
             'stage',
             '주력 사업의 사업화 단계',
-            labels(['연구개발', '시제품 완성', '고객 실증', '출시·매출 발생', '사업 확장', '해당 없음']),
+            labels(profileChoices.stages),
             p.stage,
             (k) => {
               p.stage = k;
@@ -417,7 +411,7 @@ export function profileForm(
             choice(
               'overseas',
               '해외 진출 현황',
-              labels(['국내 중심', '해외 진출 준비', '해외 실증·협의', '해외 매출', '해외 거점 운영 중']),
+              labels(profileChoices.overseas),
               p.overseas,
               (k) => {
                 p.overseas = k;

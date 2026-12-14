@@ -1,3 +1,6 @@
+import { api, errorText, getAccess, serverMode } from '../api/client.js';
+import { reviewRequired } from '../api/contracts.js';
+import { plannerSteps } from './layout.js';
 import { concise, dayPicker, phoneWidth } from './phone.js';
 import { itineraryText, phoneExport } from './phoneExport.js';
 import { proposalHeader, scheduleTitle, leadVisit } from './recommendation.js';
@@ -15,7 +18,7 @@ import { surveyRequest, surveySummary } from './survey.js';
 import { fieldPosition, historyPanel, savePlan, savePosition, savedPlan } from './selection.js';
 import { compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
-import { getActiveSlot, getDraft, setStep } from '../store.js';
+import { getActiveSlot, getDraft, read, setStep, write } from '../store.js';
 import { appHref } from '../base.js';
 import { DATE_SHORT, COUNTERPART_LABELS, PRODUCT_LABELS } from '../data/labels.js';
 import { toHHMM } from '../engine/time.js';
@@ -67,9 +70,7 @@ export function budgetLabel(price: PassPlanPrice) {
   }[price.state];
 }
 
-export function reviewOnly(_trip: Trip, plan: Plan) {
-  return !plan.selectable;
-}
+export const reviewOnly = reviewRequired;
 
 export function actionLabel(trip: Trip, plan: Plan) {
   if (!reviewOnly(trip, plan)) return '이 방문안 선택';
@@ -178,7 +179,6 @@ export function purchaseConclusion(
 
   let title: string;
   if (selected?.purchasePlanId === 'held-external') title = '보유한 외부 행사 티켓으로 참여할 수 있습니다.';
-  else if (selected && trip.primaryStatus === 'unmet') title = '직접 지정한 일정의 입장 조건입니다.';
   else if (trip.additionalOnly) title = '추가 목적 방문안입니다. 주목적에 맞는 방문은 확인되지 않았습니다.';
   else if (trip.recommendationState === 'partial' && !d.baseMissedGoals.length)
     title = trip.nextAction ?? '방문 조건을 확인하십시오.';
@@ -675,7 +675,33 @@ export function multiDayResult(
         ),
       );
 
-    const choose = () => {
+    const feedback = h('p', { role: 'alert', class: 'portal-feedback' });
+    const choose = async (event: Event) => {
+      if (serverMode && getActiveSlot() === 'own') {
+        const access = getAccess();
+        if (!access || !survey) {
+          feedback.textContent = '승인된 신청서와 방문 조건을 다시 확인하십시오.';
+          return;
+        }
+        const control = event.currentTarget as HTMLButtonElement;
+        if (control.disabled) return;
+        control.disabled = true;
+        feedback.textContent = '방문안을 저장하고 있습니다.';
+        try {
+          const { id } = await api<{ id: string }>('/plans', {
+            applicationId: access.applicationId,
+            version: access.version,
+            request: survey,
+            optionId: p.id,
+          });
+          if (!control.isConnected || getAccess() !== access) return;
+          write('lastPlan', { id, signature, key: p.id });
+        } catch (err) {
+          feedback.textContent = errorText(err);
+          control.disabled = false;
+          return;
+        }
+      }
       const review = reviewOnly(trip, p);
       savePlan(trip, p, signature, review, costSummary(trip, p), purpose);
       openPlanDetail(p.id, signature, review);
@@ -932,10 +958,18 @@ export function multiDayResult(
             ),
           ]
         : []),
+      serverMode && survey ? feedback : '',
       final
         ? h(
             'div',
             { class: 'pc-actions no-print' },
+            serverMode && survey
+              ? button('상담 신청', () => {
+                  const saved = read<{ id: string; signature: string; key: string }>('lastPlan');
+                  const matches = saved?.signature === signature && saved.key === p.id;
+                  ctx.navigate(matches ? '/consult?plan=' + saved.id : '/consult');
+                }, true)
+              : null,
             demo()
               ? h(
                   'button',
@@ -1057,6 +1091,9 @@ export function multiDayResult(
   }
   return {
     title,
+    navigation: reviewOnly(trip, current)
+      ? h('ol', { class: 'stepper' }, plannerSteps('/plan', undefined, '검토 방문안'))
+      : undefined,
     node: h(
       'section',
       { class: 'wrap pc-page pc-final' },

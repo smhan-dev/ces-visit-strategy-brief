@@ -1,3 +1,4 @@
+.local-operator/
 node_modules/
 dist/
 dist-headless/

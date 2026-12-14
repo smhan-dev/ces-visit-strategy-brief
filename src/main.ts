@@ -1,3 +1,6 @@
+import { serverMode } from './api/client.js';
+import { beforePortalView } from './api/routes.js';
+import { demoOperatorView } from './operator/demo.js';
 import { createRouter, type View } from './router.js';
 import { cesIntroduction } from './events/ces2027/introduction.js';
 import { eventLanding } from './ui/landing.js';
@@ -11,7 +14,7 @@ import { visitEditor } from './ui/refine.js';
 import { surveyView } from './ui/survey.js';
 import { approvedProfile } from './ui/consultation.js';
 import { compareView, finalView, recommendView } from './ui/passComparison.js';
-import { applicationView, withApprovedRequest, consultView, operatorView, demo } from './ui/consultation.js';
+import { applicationView, withApprovedRequest, consultView, demo } from './ui/consultation.js';
 import { loadExample, type ExampleSlot } from './store.js';
 import { withCurrentEdition } from './ui/selection.js';
 import { appHref } from './base.js';
@@ -54,7 +57,11 @@ if (root) {
       window.history.replaceState({}, '', appHref(path));
       return withCurrentEdition(path==='/booths'?boothsView:path==='/recommend'?recommendView:compareView)(ctx);
     };
-  const planner = (view: View) => withApprovedRequest(withCurrentEdition(view));
+  // In server mode the router checks approval and scopes the draft before reading its edition.
+  const planner = (view: View) => {
+    const current = withCurrentEdition(view);
+    return serverMode ? current : withApprovedRequest(current);
+  };
   const routes: Record<string, View> = {
     '/': eventLanding(cesIntroduction),
     '/program': programView,
@@ -71,7 +78,7 @@ if (root) {
     '/vehicles': exampleView('sensor-example', '/booths'),
     '/tour': exampleView('tour-example'),
   };
-  if (demo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
-  const router = createRouter(root, routes, notFound, layout);
+  if (demo()) Object.assign(routes, { '/consult': consultView, '/operator': demoOperatorView });
+  const router = createRouter(root, routes, notFound, layout, serverMode ? beforePortalView : undefined);
   router.render();
 }
