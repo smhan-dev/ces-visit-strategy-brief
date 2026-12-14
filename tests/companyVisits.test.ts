@@ -14,10 +14,11 @@ const food: Brief = {...EXAMPLE_HANBIT, date:'2027-01-07', heldPass:'standard', 
   productCategory:'food-analysis', counterpart:'integration-partner', productName:'식품 검사기'};
 
 describe('추천 기업에서 방문 선택', () => {
-  it('55개 기업별 배정을 유지하고 공동관은 한 곳으로 계산합니다', () => {
-    assert.equal(visitFacts.length,55);
-    assert.equal(visitFacts.reduce((total, r) => total + r.places.length, 0),70);
-    assert.equal(CES_DATASET.activities.filter((a)=>a.type==='booth' && !routeBooths.includes(a)).length,38);
+  it('180개 기업별 배정을 유지하고 공동관은 한 곳으로 계산합니다', () => {
+    assert.equal(visitFacts.length,180);
+    assert.equal(visitFacts.reduce((total, r) => total + r.places.length, 0),200);
+    assert.equal(CES_DATASET.activities.filter((a)=>a.type==='booth' && !routeBooths.includes(a)).length,125);
+    assert.equal(visitFacts.filter(r => r.places.some(p => p.zone)).length,169);
     const a = visitChoices(manti)[0]!;
     assert.match(a.label,/네덜란드 공동관 62100/);
     const paired = visitFacts.filter((r)=>r.places.some((p)=>p.number==='62100')).flatMap((r)=>visitChoices(r.id).filter((v)=>v.activityId));
@@ -29,6 +30,19 @@ describe('추천 기업에서 방문 선택', () => {
     assert.equal(p.rec.options[0]!.pass.options[0]!.spend.known,0);
     assert.ok(!b.activityId);
     assert.equal(planCesVisit({...food,companyVisits:[a.id],excludedBooths:['ces-2027/'+manti]}).visits.length,0);
+  });
+  it('공개 부스, 시연 예고, 행사 면담 신청과 연도 상충을 구분합니다', () => {
+    for (const [id, number] of [['00130000008RshUAAS','52039'], ['0014V00003nlZP6QAM','13312']] as const) {
+      const choices = visitChoices(id);
+      assert.ok(choices.some(v => v.activityId && v.label.includes(number)));
+      for (const suffix of ['/meeting', '/demo']) {
+        const pending = choices.find(v => v.id.endsWith(suffix));
+        assert.ok(pending && !pending.activityId);
+      }
+    }
+    const xperi = visitChoices('0013000001KaMLDAA3');
+    assert.ok(xperi.some(v => v.activityId && v.label.includes('4140')));
+    assert.ok(!xperi.some(v => v.id.endsWith('/meeting')));
   });
   it('전시장 개장일과 마지막 날 16시 폐장을 지킵니다', () => {
     const p = (date: Brief['date'],availStart:string) => planCesVisit({...food,date,availStart,availEnd:'18:00',companyVisits:[visitChoices(manti)[0]!.id]});

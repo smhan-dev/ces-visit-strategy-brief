@@ -271,10 +271,10 @@ it('300개 신청 품목과 40개 탐색 대상의 역할별 공개 부스 연�
       for (const date of ['2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09'] as const) {
         const t = run({ primary: { goal, products: [product] }, visitDays: [{ ...day, date }] });
         if (t.goals[0]!.direct.length) candidates++;
-        if (t.plans.some((p) => p.days[0]!.stops.some((s) => s.place.booth))) planned++;
+        if (t.plans.find(p=>p.id===t.recommendedPlanId)?.days[0]!.stops.some((s) => s.place.booth)) planned++;
       }
     }
-  assert.deepEqual([candidates, planned], [216, 204]);
+  assert.deepEqual([candidates, planned], [252, 236]);
 });
 
 it('E10 구형 날짜별·출장 의뢰에도 충전 부스만으로 미국 로봇 유통을 충족하지 않습니다', async () => {
@@ -320,7 +320,11 @@ it('날짜와 보유권 미정, 입력 충돌, 명시적 제외, 의뢰 복사',
   assert.throws(() => run({ visitDays: undefined, desiredDays: 7 }));
   assert.throws(() => run({ budgetUsd: -1 }));
   assert.throws(() => run({ confirmedAccess: [free], deniedAccess: [free] }));
-  assert.equal(run({ excludedCompanies: ['0014V00003NBBl9QAH'] }).recommendedPlanId, null);
+  const excludedCompanies = ['0014V00003NBBl9QAH'];
+  const remaining = run({excludedCompanies});
+  assert.ok(plan(remaining).days[0]!.stops.every(stop=>!stop.companyIds.includes(excludedCompanies[0]!)));
+  assert.equal(remaining.recommendedPlanId,'standard');
+  assert.equal(run({excludedCompanies:[...excludedCompanies,'001Pp00002UPafVIAT','0013000000JA0suAAD']}).recommendedPlanId,null);
   const first = run();
   first.goals[0]!.direct[0]!.company.name = 'modified';
   assert.notEqual(run().goals[0]!.direct[0]!.company.name, 'modified');
@@ -374,7 +378,7 @@ it('인수 검토 · 공식 분야 근거와 한국어 후보 이름', () => {
       assert.doesNotMatch(stop.reasons.join(' '), /투자 유치/);
     }
   }
-  assert.equal(covered, 43);
+  assert.equal(covered, 46);
   const t = run({ primary: { goal: 'compare' }, business: { sector: 'S03', roles: ['R01'], item: 'P039' } });
   assert.match(t.nextAction!, /로봇/);
   assert.doesNotMatch(t.nextAction!, /physical-ai/);

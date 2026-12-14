@@ -105,11 +105,11 @@ it('검토된 제품 키만 새 등록에 연결하며 넓은 분류의 다른 �
   };
   assert.deepEqual(
     matchObjectives({ ...other, productName: '배터리' }).companyMatches.priority.map((c) => c.company.name),
-    ['LeydenJar'],
+    ['Hunan Yideng New Energy Co.,Ltd', 'Lasagna.one Inc.', 'LeydenJar', 'Themoanano Co., Ltd.', 'Zhejiang Mustang Battery Co.,Ltd'],
   );
   assert.deepEqual(
     matchObjectives({ ...other, productName: '스마트홈' }).companyMatches.priority.map((c) => c.company.name),
-    ['Aqara'],
+    ['Aqara', 'Commonlink Inc.', 'ddm hopt + schuler GmbH & Co. KG', 'Goldilocks Smart Solutions', 'Virtual Supply', "What's Matter Inc."],
   );
   assert.deepEqual(matchObjectives({ ...other, productName: 'Patriot' }).companyMatches.priority, []);
 });
