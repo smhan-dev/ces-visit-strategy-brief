@@ -59,7 +59,13 @@ try {
       await click('방문 조건 입력');
       await check('conditions');
       if (process.env.STAGE === 'apply') continue;
-      // survey
+      await page.locator('[name=days][value="2027-01-07"]').check();
+      await page.locator('[name=held][value=none]').check();
+      await click('다음 단계 · 방문 목적');await click('시험·검증·인증');await check('purpose');
+      await page.reload();assert((await $('main').innerText()).includes('시험 대상 · 차량용 센서'));
+      await click('추천 방문안 보기');await check('recommend');
+      assert((await $('main').innerText()).includes('dSPACE'));
+      // recommendation
     } catch (e) {
       console.log(
         'failure',

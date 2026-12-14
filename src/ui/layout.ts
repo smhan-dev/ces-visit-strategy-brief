@@ -2,7 +2,7 @@ import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { isSubmitted, setStep } from '../store.js';
-import { isLocalDemo } from './consultation.js';
+import { approvedProfile, isLocalDemo } from './consultation.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
 import { sourceLink } from './links.js';
@@ -20,6 +20,14 @@ const steps = [
 ] as const;
 
 export function plannerSteps(path: string, form?: {step: number; goTo: (n: 1 | 2) => void}) {
+  if(approvedProfile()){
+    const journey=[['/brief','방문 조건'],['/purpose','방문 목적'],['/recommend','추천 방문안'],['/compare','패스 비교'],['/plan','최종 방문안']];
+    return journey.map(([href,label],i)=>{
+     const current=path===href||(path==='/booths'&&i===2);
+     const disabled=current||(!isSubmitted()&&i>0&&path==='/brief')||(!isSubmitted()&&i>1);
+     return h('li',{class:current?'step current':'step','aria-current':current?'step':null},disabled?h('span',{class:'step-btn'},label):h('a',{class:'step-btn',href:appHref(href!),'data-link':true},label))
+    })
+  }
   const active = steps.findIndex(item => form ? 'section' in item && item.section === form.step : item.path === path);
   const submitted = isSubmitted();
   return steps.map((item, index) => {

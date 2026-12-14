@@ -10,6 +10,7 @@ import { validateCesTripDraft } from '../events/ces2027/trip.js';
 import type { View, ViewContext } from '../router.js';
 import { getActiveSlot, getDraft, isSubmitted } from '../store.js';
 import { h } from './dom.js';
+import {surveyRequest} from './survey.js';
 import { multiDayResult } from './tripComparison.js';
 
 function intent(b: Brief): CesRequest['primary'] {
@@ -99,12 +100,13 @@ function empty(message: string) {
   };
 }
 
-function display(ctx: ViewContext, final: boolean) {
+function display(ctx: ViewContext, final: boolean, first=false) {
   if (!isSubmitted()) return empty('방문일과 목적을 입력하십시오.');
   const draft = getDraft();
+  const submitted=surveyRequest();
   const { days, errors } = validateCesTripDraft(draft);
-  if (errors.length) return empty(errors[0]!.message);
-  const request = requestForDays(days, getActiveSlot());
+  if (!submitted && errors.length) return empty(errors[0]!.message);
+  const request = submitted??requestForDays(days, getActiveSlot());
   let trip;
   try {
     trip = planCesRequest(request);
@@ -127,9 +129,11 @@ function display(ctx: ViewContext, final: boolean) {
     priority: trip.goals.flatMap((g) => g.direct),
     conditional: trip.goals.flatMap((g) => g.conditional),
   };
-  const signature = JSON.stringify([cesVersion, draft]);
-  return multiDayResult(trip, { companyMatches, visits: trip.companyVisits }, signature, ctx, final);
+  const signature = JSON.stringify([cesVersion, submitted??draft]);
+  return multiDayResult(trip, { companyMatches, visits: trip.companyVisits }, signature, ctx, final, first);
 }
 
 export const compareView: View = (ctx) => display(ctx, false);
 export const finalView: View = (ctx) => display(ctx, true);
+
+export const recommendView:View=ctx=>display(ctx,false,true);

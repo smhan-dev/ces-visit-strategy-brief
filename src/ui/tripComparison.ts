@@ -11,7 +11,7 @@ import type { ViewContext } from '../router.js';
 import { getPassChoice, setPassChoice, openPlanDetail } from '../store.js';
 import { h } from './dom.js';
 import { activityTitle, itinerary, stopPlace, stopSummary, type VisitPlan } from './visitItinerary.js';
-import { isLocalDemo, setConsultPlan } from './consultation.js';
+import { demo, setConsultPlan } from './consultation.js';
 import { moneyNode } from './shared.js';
 
 type Trip = ReturnType<typeof planCesRequest>;
@@ -301,7 +301,7 @@ export function multiDayResult(
   dayPlan: Pick<VisitPlan, 'companyMatches' | 'visits'>,
   signature: string,
   ctx: ViewContext,
-  final: boolean,
+  final: boolean, firstView=false,
 ) {
   const saved = getPassChoice();
   const remembered = saved?.viewedFor === signature || saved?.confirmedFor === signature ? saved.key : null;
@@ -399,7 +399,7 @@ export function multiDayResult(
         ? h(
             'div',
             { class: 'pc-actions no-print' },
-            isLocalDemo()
+            demo()
               ? h(
                   'button',
                   {
@@ -467,7 +467,7 @@ export function multiDayResult(
     }
   }
   render(current);
-  const title = final ? planHeading(trip, current) : '패스별 방문안 비교';
+  const title = final ? planHeading(trip, current) : firstView?'추천 방문안':'패스별 방문안 비교';
   return {
     title,
     node: h(

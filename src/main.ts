@@ -7,7 +7,9 @@ import { boothsView } from './ui/booths.js';
 import { routesView } from './ui/routes.js';
 import { layout, productTitle } from './ui/layout.js';
 import { h } from './ui/dom.js';
-import { compareView, finalView } from './ui/passComparison.js';
+import {surveyView} from './ui/survey.js';
+import {approvedProfile} from './ui/consultation.js';
+import { compareView, finalView, recommendView } from './ui/passComparison.js';
 import { applicationView, withApprovedRequest, consultView, operatorView, demo } from './ui/consultation.js';
 import { loadExample, type ExampleSlot } from './store.js';
 import { appHref } from './base.js';
@@ -40,7 +42,9 @@ if (root) {
     return path === '/booths' ? boothsView(ctx) : compareView(ctx);
   };
   const routes: Record<string, View> = {
-    '/': eventLanding(cesIntroduction), '/program': programView, '/apply': applicationView, '/brief': withApprovedRequest(briefView), '/booths': withApprovedRequest(boothsView),
+    '/': eventLanding(cesIntroduction), '/program': programView, '/apply': applicationView, '/brief': withApprovedRequest(ctx=>approvedProfile()?surveyView(false)(ctx):briefView(ctx)),
+    '/purpose':withApprovedRequest(ctx=>approvedProfile()?surveyView(true)(ctx):briefView(ctx)),
+    '/recommend':withApprovedRequest(recommendView), '/booths': withApprovedRequest(boothsView),
     '/routes': withApprovedRequest(routesView), '/compare': withApprovedRequest(compareView), '/plan': withApprovedRequest(finalView), '/example': exampleView('sensor-example'), '/vehicles': exampleView('sensor-example', '/booths'), '/tour': exampleView('tour-example'),
   };
   if (demo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
