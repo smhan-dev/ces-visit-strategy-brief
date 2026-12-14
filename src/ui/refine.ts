@@ -197,13 +197,47 @@ export const visitEditor: View = (ctx) => {
     },
   });
   let limit = 15;
+  const filterBar = h('div', { class: 'editor-tabs', role: 'group', 'aria-label': '방문지 유형' });
+  let filter = 'all';
+  for (const [id, label] of [
+    ['all', '전체'],
+    ['focus', '추천·지정'],
+    ['booth', '부스'],
+    ['session', '발표·행사'],
+    ['out', '제외'],
+  ] as const) {
+    filterBar.append(
+      h(
+        'button',
+        {
+          type: 'button',
+          'data-filter': id,
+          onclick: () => {
+            filter = id;
+            limit = 15;
+            draw();
+          },
+        },
+        label,
+      ),
+    );
+  }
   const exclusions = new Set(excludedCompanies());
   const update = () => {
     saveDraft(draft);
     write('excluded.' + cesVersion.editionId, [...exclusions]);
   };
   function draw() {
-    const shown = rows.filter((r) => r.key.includes(query.value.trim().toLowerCase()));
+    for (const b of filterBar.querySelectorAll('button'))
+      b.setAttribute('aria-pressed', String(filter === b.dataset.filter));
+    const term = query.value.trim().toLowerCase();
+    const shown = rows.filter((r) => {
+      if (!r.key.includes(term)) return false;
+      const excluded = draft.excludedSessions.includes(r.a.id) || r.names.some((n) => exclusions.has(n.id));
+      if (filter === 'out') return excluded;
+      if (filter === 'focus') return focus.has(r.a.id) || draft.targets.some((t) => t.refId === r.a.id);
+      return filter === 'all' || (filter === 'booth' ? r.a.type === 'booth' : r.a.type !== 'booth');
+    });
     result.replaceChildren(
       note('검색 결과 ' + shown.length + '건'),
       ...shown.slice(0, limit).map(({ a, title, when, place, names }) => {
@@ -316,12 +350,11 @@ export const visitEditor: View = (ctx) => {
     title: '방문지 수정',
     node: h(
       'section',
-      { class: 'survey-wrap ux-form' },
+      { class: 'survey-wrap ux-form editor-screen' },
       h('h1', null, '방문지 수정'),
-      note(
-        '추천한 방문지와 직접 선택한 활동이 먼저 표시됩니다. 같은 부스에 여러 기업이 있으면 기업별로 제외할 수 있습니다.',
-      ),
+      note('원하는 방문지만 변경하면 일정과 비용을 다시 계산합니다.'),
       query,
+      filterBar,
       h(
         'div',
         { class: 'ux-form-actions' },
@@ -335,7 +368,6 @@ export const visitEditor: View = (ctx) => {
         button('방문안 다시 계산', () => ctx.navigate('/recommend'), true),
       ),
       result,
-      button('변경한 방문안 보기', () => ctx.navigate('/recommend'), true),
     ),
   };
 };

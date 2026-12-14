@@ -279,7 +279,7 @@ export function planChanges(choice: Plan, base: Plan) {
     const row = (label: string, stop: (typeof day.stops)[number]) =>
       h(
         'div',
-        { class: 'switch-event' },
+        { class: 'switch-event', 'data-change': label },
         h('span', null, label),
         h(
           'time',
@@ -436,7 +436,11 @@ export function multiDayResult(
   const controls = h('div', { class: 'pc-choices', role: 'group', 'aria-label': '비교할 구매안' });
   const detail = h('section', { class: 'pc-selected' });
   function nav(path: string, label: string) {
-    return h('a', { class: 'btn btn-secondary', href: appHref(path), 'data-link': true }, label);
+    return h(
+      'a',
+      { class: 'btn btn-secondary', href: appHref(path), 'aria-label': label, 'data-link': true },
+      label,
+    );
   }
   const selectedStops = new Map<string, string>();
   function render(p: Plan) {
@@ -450,23 +454,23 @@ export function multiDayResult(
     const proof = lead?.evidence[0]?.source.text;
     const firstVisit = lead ? visitName(lead) : '';
     const decision = h(
-      'div',
+      'section',
       { class: 'ux-decision' },
       h(
         'div',
-        null,
-        note(recommended ? '추천 패스' : reviewOnly(trip, p) ? '검토용 방문안' : '선택 가능한 패스'),
-        h('h2', null, p.label),
-        lead
-          ? h(
-              'p',
-              null,
-              h('strong', null, firstVisit),
-              proof ? ' · ' + proof : lead.reasons[0] ? ' · ' + lead.reasons[0] : '',
-            )
-          : null,
+        { class: 'lead-visit' },
+        note(lead?.place.booth ? '추천 방문 기업' : '추천 프로그램'),
+        h('h2', null, firstVisit || '방문 조건을 확인하십시오.'),
+        lead ? h('p', { class: 'lead-evidence' }, proof || lead.reasons[0]) : null,
       ),
-      h('div', null, note('1인 추가 입장비'), h('strong', { class: 'ux-amount' }, priceText(p.price))),
+      h(
+        'div',
+        { class: 'lead-pass' },
+        note(recommended ? '추천 패스' : reviewOnly(trip, p) ? '검토용 패스' : '선택 가능한 패스'),
+        h('h3', null, p.label),
+        h('div', null, h('strong', { class: 'ux-amount' }, priceText(p.price)), note('1인 추가 입장비')),
+        trip.plans.length > 1 ? nav('/compare', '패스별 비교') : null,
+      ),
     );
     const editConditions = () => ctx.navigate('/brief');
     const choose = () => {
@@ -491,14 +495,34 @@ export function multiDayResult(
               'div',
               { class: 'pc-selected-head' },
               h('h2', null, p.label),
-              h('p', null, '출장 전체 1인 추가 입장비 · ' + costSummary(trip, p)),
+              h(
+                'div',
+                { class: 'final-price' },
+                h('strong', null, priceText(p.price)),
+                h('span', null, '1인 추가 입장비'),
+                p.price.state !== 'confirmed' ? h('span', null, budgetLabel(p.price)) : null,
+                trip.decision.budgetUsd !== null
+                  ? h(
+                      'span',
+                      null,
+                      (trip.decision.limit ? '상한 ' : '희망액 ') + usd(trip.decision.budgetUsd),
+                    )
+                  : null,
+                p.withExternal
+                  ? h(
+                      'span',
+                      null,
+                      '외부 행사 포함 시 ' + priceText(p.withExternal) + ' · ' + budgetLabel(p.withExternal),
+                    )
+                  : null,
+              ),
               first
                 ? h(
                     'div',
                     { class: 'final-first' },
-                    h('span', null, '첫 방문지'),
-                    h('strong', null, stopPlace(first)),
-                    h('p', null, toHHMM(first.start), ' · ', visitName(first)),
+                    h('span', null, '첫 방문지 · ' + toHHMM(first.start)),
+                    h('strong', null, visitName(first)),
+                    h('p', null, stopPlace(first)),
                   )
                 : null,
             ),
@@ -514,14 +538,6 @@ export function multiDayResult(
         : firstView
           ? decision
           : (planChanges(p, baseline) ?? ''),
-      firstView && trip.plans.length > 1
-        ? h(
-            'div',
-            { class: 'ux-inline-links' },
-            nav('/compare', '패스별 비교'),
-            button('방문지 수정', () => ctx.navigate('/booths')),
-          )
-        : '',
       !final && survey ? (datesPanel(trip, ctx) ?? '') : '',
       p.noExtraBenefit && !firstView && !final ? note('더 저렴한 안과 비교해 추가되는 방문이 없습니다.') : '',
       p.budgetAlternative ? note('예산에 맞추기 위해 일부 방문을 조정한 안입니다.') : '',
@@ -532,26 +548,27 @@ export function multiDayResult(
       p.price.state === 'over-limit' && p.overBy === null && !p.minimumOverBy
         ? note('상한 초과 · 추가금 확인 필요')
         : '',
-      ...[...new Set(p.review)].map((reason) => h('p', { class: 'pc-caption' }, reason)),
-      final ? note('방문 계획에는 입장권 구매, 좌석 예약 및 기업 미팅 확정이 포함되지 않습니다.') : '',
-      ...(p.overBy ? [h('p', null, '예산 초과액 · ' + usd(p.overBy))] : []),
-      ...(p.pass
+      ...[...new Set(p.review)]
+        .filter(
+          (reason) =>
+            !(
+              (reason === '추가 입장비가 절대 상한을 초과합니다.' &&
+                p.price.state === 'over-limit' &&
+                (p.overBy !== null || p.minimumOverBy === null)) ||
+              (reason === '구매 조건과 추가 금액을 확인해야 합니다.' &&
+                p.price.state === 'over-limit' &&
+                p.overBy === null &&
+                !p.minimumOverBy)
+            ),
+        )
+        .map((reason) => h('p', { class: 'pc-caption' }, reason)),
+
+      ...(p.overBy
         ? [
             h(
-              'details',
-              { class: 'pc-disclosure' },
-              h('summary', null, '구매 항목과 금액'),
-              p.purchaseLabel ? h('p', null, p.purchaseLabel) : null,
-              h(
-                'p',
-                null,
-                trip.registrationDate,
-                ' 등록 기준 · ',
-                sourceLink('공식 패스 가격', trip.priceEvidence.passSource),
-              ),
-              p.pass.options.map((o) =>
-                h('p', null, o.label, ' · ', moneyNode(o), o.conditional ? ' · ' + o.conditional : ''),
-              ),
+              'p',
+              { class: 'price-warning' },
+              (trip.decision.limit ? '예산 상한 초과 · ' : '희망액 초과 · ') + usd(p.overBy),
             ),
           ]
         : []),
@@ -572,28 +589,20 @@ export function multiDayResult(
         ? [h('p', { class: 'small' }, '보유 항목 · ' + p.pass.alreadyPurchased.join(', '))]
         : []),
       pendingNotice(trip, p) ?? '',
-      survey ? objectiveDetails(trip, p) : '',
-      ...(p.omitted.length
-        ? [
-            h(
-              'details',
-              { class: 'pc-disclosure' },
-              h('summary', null, '일정에서 빠진 활동과 사유'),
-              p.omitted.map((o) => h('p', null, activityTitle(o.id), ' · ', o.reasons.join(' '))),
-            ),
-          ]
-        : []),
       ...p.days.map((d) =>
         h(
           'section',
-          { 'aria-label': d.date },
+          { 'aria-label': d.date, class: 'route-day' },
           h(
             'h2',
             null,
-            DATE_SHORT[d.date] +
-              (d.availStart === '00:00' && d.availEnd === '23:59'
-                ? ' · 종일'
-                : ' · ' + d.availStart + '–' + d.availEnd),
+            h('strong', null, DATE_SHORT[d.date]),
+            h(
+              'span',
+              null,
+              d.availStart === '00:00' && d.availEnd === '23:59' ? '종일' : d.availStart + '–' + d.availEnd,
+            ),
+            h('small', null, '라스베이거스 현지 시각'),
           ),
           d.stops.length
             ? itinerary(
@@ -615,6 +624,38 @@ export function multiDayResult(
       ...p.missedMust.map((m) => h('p', null, activityTitle(m.id) + ' · ' + m.reason)),
       ...(p.searchLimited
         ? [h('p', { class: 'small' }, '방문 후보가 많아 검토한 조합 중에서 제안합니다.')]
+        : []),
+      final ? note('입장권 구매와 좌석 예약, 기업 미팅은 별도 확인이 필요합니다.') : '',
+      ...(p.pass
+        ? [
+            h(
+              'details',
+              { class: 'pc-disclosure' },
+              h('summary', null, '구매 항목과 금액'),
+              p.purchaseLabel ? h('p', null, p.purchaseLabel) : null,
+              h(
+                'p',
+                null,
+                trip.registrationDate,
+                ' 등록 기준 · ',
+                sourceLink('공식 패스 가격', trip.priceEvidence.passSource),
+              ),
+              p.pass.options.map((o) =>
+                h('p', null, o.label, ' · ', moneyNode(o), o.conditional ? ' · ' + o.conditional : ''),
+              ),
+            ),
+          ]
+        : []),
+      survey ? objectiveDetails(trip, p) : '',
+      ...(p.omitted.length
+        ? [
+            h(
+              'details',
+              { class: 'pc-disclosure' },
+              h('summary', null, '일정에서 빠진 활동과 사유'),
+              p.omitted.map((o) => h('p', null, activityTitle(o.id), ' · ', o.reasons.join(' '))),
+            ),
+          ]
         : []),
       final
         ? h(
@@ -666,7 +707,7 @@ export function multiDayResult(
                   actionLabel(trip, p),
                 )
               : null,
-            firstView && trip.plans.length > 1 ? nav('/compare', '패스별 비교') : null,
+
             nav('/booths', '기업·활동 수정'),
             button('조건 수정', editConditions),
             survey ? button('목적 수정', () => ctx.navigate('/purpose')) : null,
@@ -707,25 +748,47 @@ export function multiDayResult(
     title,
     node: h(
       'section',
-      { class: final ? 'wrap pc-page pc-final' : 'wrap pc-page' },
-      h('h1', null, title),
-      purpose ? h('p', { class: 'ux-purpose' }, survey ? getDraft().companyName + ' · ' : '', purpose) : null,
-      getActiveSlot() !== 'own'
-        ? h(
+      { class: 'wrap pc-page ' + (final ? 'pc-final' : firstView ? 'pc-proposal' : 'pc-compare') },
+      h(
+        'div',
+        { class: 'plan-title' },
+        h(
+          'div',
+          null,
+          h('h1', null, title),
+          purpose
+            ? h('p', { class: 'ux-purpose' }, survey ? getDraft().companyName + ' · ' : '', purpose)
+            : null,
+        ),
+        getActiveSlot() !== 'own'
+          ? h(
+              'div',
+              { class: 'ux-sample no-print' },
+              h('a', { href: appHref('/apply'), 'data-link': true }, '내 방문 계획 신청'),
+              h(
+                'details',
+                null,
+                h('summary', null, '예시 조건'),
+                note(
+                  '가상 의뢰 · ' +
+                    trip.registrationDate +
+                    ' 등록 기준 · 행사 자료 ' +
+                    trip.version.rules.slice(0, 10),
+                ),
+              ),
+            )
+          : null,
+      ),
+      final || (firstView && !trip.additionalOnly)
+        ? null
+        : h(
             'div',
-            { class: 'ux-sample no-print' },
-            note(
-              '가상 의뢰 · ' +
-                trip.registrationDate +
-                ' 등록 기준 · 행사 자료 ' +
-                trip.version.rules.slice(0, 10),
-            ),
-            h('a', { href: appHref('/apply'), 'data-link': true }, '내 방문 계획 신청'),
-          )
-        : null,
-      final || (firstView && !trip.additionalOnly) ? null : purchaseConclusion(trip),
+            { class: 'comparison-intro' },
+            purchaseConclusion(trip),
+            firstView ? null : h('p', { class: 'pc-cost-label' }, '1인 추가 입장비 · USD'),
+          ),
       !final && trip.nextAction ? h('p', { class: 'pc-caption' }, trip.nextAction) : null,
-      final || firstView ? null : h('p', { class: 'pc-cost-label' }, '출장 전체 1인 추가 입장비'),
+
       final || firstView ? null : controls,
       detail,
       final ? historyPanel() : null,

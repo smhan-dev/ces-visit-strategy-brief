@@ -52,7 +52,7 @@ export function picks(
 ) {
   return h(
     'div',
-    { class: 'ux-picks' },
+    { class: 'ux-picks' + (Object.keys(items).length > 4 ? ' pick-list' : ''), 'data-field': name },
     Object.entries(items).map(([id, label]) => {
       const input = h('input', {
         type: single ? 'radio' : 'checkbox',
@@ -62,7 +62,13 @@ export function picks(
         onchange: () =>
           change(single ? [id] : input.checked ? [...selected, id] : selected.filter((x) => x !== id)),
       });
-      return h('label', null, input, label);
+      const date = name === 'days' ? label.match(/^(\d+\/\d+)\((.)\)$/) : null;
+      return h(
+        'label',
+        null,
+        input,
+        date ? [h('b', null, date[1]), h('span', null, date[2] + '요일')] : label,
+      );
     }),
   );
 }

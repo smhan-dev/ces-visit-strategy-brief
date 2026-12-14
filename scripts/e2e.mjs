@@ -312,13 +312,14 @@ async function applicationFlow(width,height,tag) {
   await page.getByLabel('기업명',{exact:true}).fill('센서 검토팀');
   await page.locator('#apply-person').fill('김예시');
   await page.locator('#apply-job').selectOption('연구개발·기술');
+  const email = page.getByLabel('업무 이메일',{exact:true});
+  check(tag+' 이메일 예시는 빈 입력칸에 표시',await email.inputValue()==='');
+  await email.fill('sensor@example.com');
+  await page.getByRole('button',{name:'기업 특성 입력'}).click();
   await page.locator('#sector-0').selectOption('S04');
   await page.locator('input[value="R03"]').check();
   await page.locator('input[value="P028"]').check();
   await page.locator('#stage').selectOption('연구개발');
-  const email = page.getByLabel('업무 이메일',{exact:true});
-  check(tag+' 이메일 예시는 빈 입력칸에 표시',await email.inputValue()==='');
-  await email.fill('sensor@example.com');
   await page.getByRole('button',{name:'신청 내용 확인',exact:true}).click();
   await page.getByRole('button',{name:'이용 신청 제출',exact:true}).click();
   await page.goto(base+'/brief');

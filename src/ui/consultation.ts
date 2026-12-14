@@ -342,6 +342,7 @@ export function withApprovedRequest(view: View): View {
   };
 }
 function applicationScreen(step: number, title: string, description: string, ...content: HTMLElement[]) {
+  const progress = ['기업 및 신청자', '기업 특성', '신청 내용 확인', 'BNP 검토', '방문 계획 작성'];
   return {
     title: title + ' · BLT & Partners',
     node: h(
@@ -349,17 +350,27 @@ function applicationScreen(step: number, title: string, description: string, ...
       { class: 'application-page' },
       h(
         'div',
-        { class: 'application-wrap' },
+        { class: 'wrap application-wrap split-page' },
         h(
-          'ol',
-          { class: 'application-progress', 'aria-label': '이용 신청 진행 단계' },
-          ['이용 신청', 'BNP 검토', '방문 계획 작성'].map((stage, i) =>
-            h('li', { 'aria-current': step === i ? 'step' : null }, stage),
+          'div',
+          { class: 'section-heading' },
+          h('p', { class: 'section-label' }, 'CES 2027'),
+          h('h1', null, title),
+          h('p', { class: 'application-lead' }, description),
+          h(
+            'ol',
+            { class: 'application-progress', 'aria-label': '이용 신청 진행 단계' },
+            progress.map((name, i) =>
+              h(
+                'li',
+                { 'aria-current': i === step ? 'step' : null, class: i < step ? 'completed' : '' },
+                h('span', null, '0' + (i + 1)),
+                name,
+              ),
+            ),
           ),
         ),
-        h('h1', null, title),
-        h('p', { class: 'application-lead' }, description),
-        ...content,
+        h('div', { class: 'application-body' }, content),
       ),
     ),
   };
@@ -401,13 +412,13 @@ export const applicationView: View = (ctx) => {
     reload();
   }
   const state = read('applicationPage');
-  const edit = (id = '') => page('edit', id);
+  const edit = (id = '') => page(id && !id.startsWith('apply-') ? 'business' : 'edit', id);
   const cancel = () => page('status');
   const p =
     draftProfile() ?? a?.profile ?? blank(a?.company ?? getDraft('own').companyName, a?.email, a?.purpose);
   if (state === 'review' && draftProfile())
     return applicationScreen(
-      0,
+      2,
       '신청 내용 확인',
       '입력한 내용은 이 탭에서만 사용하며 BNP에 전송되지 않습니다.',
       facts(p, edit),
@@ -444,18 +455,25 @@ export const applicationView: View = (ctx) => {
         button('다시 작성', () => edit()),
       ),
     );
-  if (!a || state === 'edit') {
+  if (!a || state === 'edit' || state === 'business') {
+    const companyStep = state === 'business' && !!(p.person && p.company && p.email && p.job);
     const focus = read('applicationFocus');
     write('applicationFocus', '');
     return applicationScreen(
-      0,
-      'CES 2027 방문 계획 신청',
+      companyStep ? 1 : 0,
+      '방문 계획 신청',
       a?.status === 'approved'
         ? '제출하면 승인을 다시 거칩니다. 저장한 방문안은 유지됩니다.'
-        : '예시 정보로 신청부터 승인까지 체험할 수 있습니다. 실제 접수나 메일 발송은 진행되지 않습니다.',
+        : '예시 정보로 신청 과정을 체험할 수 있습니다. 입력 내용은 BNP에 전송되지 않습니다.',
       ...(a?.reason ? [note(a.reason)] : []),
-      profileForm(p, () => page('review'), typeof focus === 'string' ? focus : ''),
-      a ? button('신청 내역으로 돌아가기', cancel) : link('/', '행사 소개로 돌아가기'),
+      profileForm(
+        p,
+        companyStep,
+        (company) => page(company ? 'business' : 'edit'),
+        () => page('review'),
+        typeof focus === 'string' ? focus : '',
+      ),
+      ...(a ? [button('신청 내역으로 돌아가기', cancel)] : []),
     );
   }
   const actions = h('div', { class: 'apply-actions' });
@@ -522,7 +540,7 @@ export const applicationView: View = (ctx) => {
     withdrawn: '신청을 철회했습니다.',
   };
   return applicationScreen(
-    a.status === 'approved' ? 2 : 1,
+    a.status === 'approved' ? 4 : 3,
     headings[a.status],
     a.reason || '체험용 신청 내역입니다. 실제 접수와 메일 발송은 진행되지 않습니다.',
     actions,
@@ -568,13 +586,19 @@ function reviewPanel(ctx: ViewContext, a: AccessRequest) {
   return h(
     'section',
     { class: 'ops-box access-review' },
-    h('h2', null, '이용 신청 · ' + statusNames[a.status]),
+    h(
+      'header',
+      { class: 'ops-review-title' },
+      h('h2', null, a.company),
+      h('span', null, statusNames[a.status]),
+    ),
     h(
       'div',
       { class: 'ux-pair' },
       h(
         'div',
         null,
+        h('h3', null, '신청 정보'),
         receipt(a),
         h(
           'details',
@@ -586,6 +610,7 @@ function reviewPanel(ctx: ViewContext, a: AccessRequest) {
       h(
         'div',
         { class: 'ux-form' },
+        h('h3', null, '신청 검토'),
         h('label', { class: 'ux-field' }, '신청 담당자', owner),
         h('label', { class: 'ux-field' }, '기업 검토 메모 · 내부용', memo),
         button('검토 메모 저장', keep),
@@ -613,12 +638,30 @@ export const operatorView: View = (ctx) => {
   if (!demo())
     return frame('운영 안내', '운영자 시연은 로컬 미리보기에서 이용할 수 있습니다.', link('/', '처음 화면'));
   const section = h('div', { class: 'ops-content' });
-  const inboxButton = h('button', { type: 'button', onclick: () => showSection(false) }, '상담 접수함');
-  const dataButton = h('button', { type: 'button', onclick: () => showSection(true) }, '행사 자료 검토');
-  function showSection(data: boolean) {
-    inboxButton.setAttribute('aria-pressed', String(!data));
-    dataButton.setAttribute('aria-pressed', String(data));
-    if (data) {
+  const request = accessRequest();
+  const review = request ? reviewPanel(ctx, request) : null;
+  const reviewButton = h(
+    'button',
+    { type: 'button', onclick: () => showSection('application') },
+    '이용 신청',
+  );
+  const inboxButton = h('button', { type: 'button', onclick: () => showSection('inbox') }, '상담 접수함');
+  const dataButton = h('button', { type: 'button', onclick: () => showSection('data') }, '행사 자료 검토');
+  function showSection(tab: 'application' | 'inbox' | 'data') {
+    reviewButton.setAttribute('aria-pressed', String(tab === 'application'));
+    inboxButton.setAttribute('aria-pressed', String(tab === 'inbox'));
+    dataButton.setAttribute('aria-pressed', String(tab === 'data'));
+    if (tab === 'application') {
+      section.replaceChildren(
+        review ??
+          h(
+            'div',
+            { class: 'ops-empty' },
+            h('h2', null, '검토할 이용 신청이 없습니다.'),
+            link('/apply', '신청 화면 열기'),
+          ),
+      );
+    } else if (tab === 'data') {
       const ids = read('marked-sources');
       const marked = new Set<string>(Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []);
       section.replaceChildren(sourceReview(marked, (updated) => write('marked-sources', updated)));
@@ -721,14 +764,13 @@ export const operatorView: View = (ctx) => {
     section.replaceChildren(h('div', { class: 'ops-inbox' }, list, detail));
     if (focus) heading.focus();
   }
-  const request = accessRequest();
-  const review = request ? reviewPanel(ctx, request) : null;
-  showSection(false);
+  showSection(
+    request && request.status !== 'approved' ? 'application' : inquiries().length ? 'inbox' : 'application',
+  );
   return frame(
     '방문 계획 관리',
-    '운영자 체험 화면입니다. 이 탭에서 작성한 예시 신청과 상담 기록만 표시합니다.',
-    ...(review ? [review] : []),
-    h('nav', { class: 'ops-tabs', 'aria-label': '운영 업무' }, inboxButton, dataButton),
+    '현재 탭에서 작성한 체험용 신청과 상담 기록만 표시합니다.',
+    h('nav', { class: 'ops-tabs', 'aria-label': '운영 업무' }, reviewButton, inboxButton, dataButton),
     section,
   );
 };

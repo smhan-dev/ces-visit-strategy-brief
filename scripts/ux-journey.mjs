@@ -5,32 +5,43 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE 
 const base = process.env.UX_BASE || 'http://127.0.0.1:47684';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 const errors = [];
-mkdirSync('artifacts/ux4', { recursive: true });
+mkdirSync('artifacts/ux5', { recursive: true });
 try {
   for (const width of (process.env.WIDTHS || '390,1440,320,768').split(',').map(Number)) {
     const page = await browser.newPage({
       viewport: { width, height: 880 },
+      isMobile: width <= 430,
+      hasTouch: width <= 430,
       deviceScaleFactor: width > 1000 ? 0.72 : 1,
       forcedColors: width === 768 ? 'active' : 'none',
     });
-    page.setDefaultTimeout(3500);
+    page.setDefaultTimeout(process.env.UX_BASE ? 12000 : 4500);
     page.on('pageerror', (e) => errors.push(e.message.slice(0, 80)));
     const $ = (s) => page.locator(s),
-      click = async (text) => page.getByText(text, { exact: true }).first().click();
+      click = async (text) => {
+        const el = page.getByText(text, { exact: true }).first();
+        return width <= 430 ? el.tap() : el.click();
+      };
     async function check(name) {
       await page.evaluate(() => document.fonts.ready);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
       if (w > width + 1) errors.push(name + ' ' + width + ' overflow ' + w);
-      await page.screenshot({ path: 'artifacts/ux4/' + width + '-' + name + '.png' });
+      await page.screenshot({ path: 'artifacts/ux5/' + width + '-' + name + '.png' });
     }
     try {
       await page.goto(base + '/');
       await check('start');
       await click('방문 계획 신청');
+      await check('apply');
       await $('#apply-company').fill('센서 연구소');
       await $('#apply-person').fill('김예시');
       await $('#apply-email').fill('demo@example.com');
       await $('#apply-job').selectOption('연구개발·기술');
+      assert.equal(await $('#sector-0').count(), 0);
+      await click('기업 특성 입력');
+      await click('이전 단계');
+      assert.equal(await $('#apply-company').inputValue(), '센서 연구소');
+      await click('기업 특성 입력');
       await $('#sector-0').selectOption('S04');
       await click('부품·소재 공급');
       await click('차량용 센서');
@@ -50,6 +61,7 @@ try {
         await click('신청 내역 확인');
         await click('보완하기');
         await $('#apply-person').fill('한예시');
+        await click('기업 특성 입력');
         await click('신청 내용 확인');
         await click('이용 신청 제출');
         await click('운영자 승인 미리보기');
@@ -77,13 +89,21 @@ try {
       await click('패스 비교로 돌아가기');
       await click('기업·활동 수정');
       await check('editor');
+      await click('발표·행사');
+      assert.equal(await $('#pick-booth-dspace').count(), 0);
+      await click('추천·지정');
       await $('#pick-booth-dspace').selectOption('must');
       await click('방문안 다시 계산');
       assert.match(await $('.pc-stop').first().innerText(), /필수 방문/);
       await page.goto(base + '/example');
       await check('compare');
+      const priceTops = await $('.pc-price').evaluateAll((es) =>
+        es.map((e) => Math.round(e.getBoundingClientRect().top)),
+      );
+      assert.equal(new Set(priceTops).size, 1, '패스별 금액 기준선 불일치');
       await $('[data-pass-choice=tracks]').click();
       await check('tracks');
+      assert.equal(await $('.pc-choices').locator('[aria-pressed=true]').count(), 1);
       assert.match(await $('.switch-event').first().innerText(), /W218/);
       assert.match(await $('.pc-selected').innerText(), /이동시간 확인 필요/);
       await $('.place-list [data-stop="2"]').click();

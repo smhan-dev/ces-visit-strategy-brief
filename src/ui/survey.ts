@@ -360,7 +360,7 @@ export const surveyView =
       return [
         group(
           '언제 방문할 예정입니까?',
-          note('라스베이거스 현지 시각 기준입니다. 여러 날짜를 선택할 수 있습니다.'),
+          note('라스베이거스 현지 기준 · 복수 선택 가능'),
           h('div', { class: 'ux-days' }, dayGroup(publicDays)),
           h(
             'details',
@@ -793,36 +793,47 @@ export const surveyView =
       title,
       node: h(
         'section',
-        { class: 'survey-wrap' },
-        h('h1', { class: 'step-title' }, title),
+        { class: 'survey-wrap split-page wrap' },
         h(
           'div',
-          { class: 'ux-summary' },
-          p.company + ' · ' + sectors[b.sector] + ' · ' + items[b.item],
-          h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역'),
-        ),
-        !purpose ? summary : null,
-        h(
-          'form',
-          {
-            class: 'ux-form',
-            onsubmit: (e: Event) => {
-              e.preventDefault();
-              proceed();
-            },
-          },
-          body,
-          error,
+          { class: 'section-heading' },
+          h('p', { class: 'section-label' }, purpose ? '02 / 05' : '01 / 05'),
+          h('h1', { class: 'step-title' }, title),
           h(
             'div',
-            { class: 'ux-form-actions' },
-            button(purpose ? '방문 조건 수정' : '신청 내역', () =>
-              ctx.navigate(purpose ? '/brief' : '/apply'),
-            ),
+            { class: 'applicant-summary' },
+            h('strong', null, p.company),
+            h('p', null, sectors[b.sector]),
+            h('p', null, items[b.item]),
+            h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역'),
+          ),
+        ),
+        h(
+          'div',
+          { class: 'survey-body' },
+          !purpose ? summary : null,
+          h(
+            'form',
+            {
+              class: 'ux-form',
+              onsubmit: (e: Event) => {
+                e.preventDefault();
+                proceed();
+              },
+            },
+            body,
+            error,
             h(
-              'button',
-              { class: 'btn btn-primary', type: 'submit' },
-              purpose ? (isSubmitted() ? '방문안 다시 계산' : '추천 방문안 보기') : '다음 단계 · 방문 목적',
+              'div',
+              { class: 'ux-form-actions' },
+              button(purpose ? '방문 조건 수정' : '신청 내역', () =>
+                ctx.navigate(purpose ? '/brief' : '/apply'),
+              ),
+              h(
+                'button',
+                { class: 'btn btn-primary', type: 'submit' },
+                purpose ? (isSubmitted() ? '방문안 다시 계산' : '추천 방문안 보기') : '다음 단계 · 방문 목적',
+              ),
             ),
           ),
         ),

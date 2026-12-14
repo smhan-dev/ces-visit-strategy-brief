@@ -35,7 +35,8 @@ function floor(st: Visit) {
 }
 function locationLine(st: Visit) {
   const v = st.place;
-  return [...new Set([v.official || v.building, v.floor, v.room, v.booth].filter(Boolean))].join(' · ');
+  if (v.official) return v.official;
+  return [...new Set([v.building, v.floor, v.room, v.booth].filter(Boolean))].join(' · ');
 }
 
 export type VisitPlan = ReturnType<typeof planCesVisit>;
@@ -98,7 +99,7 @@ export function itinerary(
     const copied = h('span', { role: 'status' });
     caption.replaceChildren(
       h('strong', null, st.number + '번 · ' + visitName(st)),
-      h('span', null, location),
+      h('span', { class: 'location-detail' }, location),
       h(
         'span',
         { class: 'ux-inline-links' },
@@ -219,7 +220,7 @@ export function itinerary(
             st.origin === 'auto' ? '자동 제안' : st.isMust ? '필수 방문' : '선택 방문',
           ),
           st.mismatch ? h('p', { class: 'pc-reason' }, st.mismatch) : null,
-          st.evidence.length ? h('p', { class: 'pc-reason' }, st.evidence[0]!.source.text) : null,
+
           previous && st.movement?.minutes == null
             ? h(
                 'div',
@@ -258,6 +259,8 @@ export function itinerary(
                 null,
                 CES_COMPANY_CATALOG.registrations.find((c) => c.id === e.companyId)?.name,
                 ' · ',
+                e.source.text,
+                ' ',
                 sourceLink(e.source.section, e.source.source),
                 h('br'),
                 e.question,
@@ -298,7 +301,7 @@ export function itinerary(
       'div',
       { class: 'pc-agenda' },
       h('h2', null, '방문 시간표'),
-      h('p', { class: 'pc-caption' }, '라스베이거스 현지 시각'),
+
       timeline,
       option.lunch
         ? h('p', { class: 'pc-caption' }, '점심·휴식 ', rangeText(option.lunch.start, option.lunch.end))
@@ -308,7 +311,7 @@ export function itinerary(
       'div',
       { class: 'pc-venue-map' },
       h('h2', null, '방문 위치'),
-      h('p', { class: 'pc-caption' }, '방문 번호를 선택해 공식 도면과 위치를 확인하십시오.'),
+
       map,
       caption,
     ),

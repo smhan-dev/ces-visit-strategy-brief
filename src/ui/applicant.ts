@@ -112,7 +112,13 @@ export function facts(p: Profile, edit?: (id: string) => void) {
       : null,
   );
 }
-export function profileForm(p: Profile, review: () => void, focus?: string) {
+export function profileForm(
+  p: Profile,
+  companyStep: boolean,
+  changeStep: (company: boolean) => void,
+  review: () => void,
+  focus?: string,
+) {
   const save = () => write(profileKey, p);
   const businesses = h('div', { class: 'ux-businesses' });
   const error = h('p', { role: 'alert', class: 'ux-error', tabindex: -1 });
@@ -291,7 +297,7 @@ export function profileForm(p: Profile, review: () => void, focus?: string) {
       ),
     );
   }
-  draw();
+  if (companyStep) draw();
   const form = h(
     'form',
     {
@@ -303,6 +309,11 @@ export function profileForm(p: Profile, review: () => void, focus?: string) {
         if (!p.company || !p.person) {
           error.textContent = '기업명과 신청자 성명을 입력하십시오.';
           document.getElementById(p.company ? 'apply-person' : 'apply-company')?.focus();
+          return;
+        }
+        if (!companyStep) {
+          save();
+          changeStep(true);
           return;
         }
         const bad = p.businesses.findIndex((b) => !b.roles.length || !b.item);
@@ -319,105 +330,125 @@ export function profileForm(p: Profile, review: () => void, focus?: string) {
         review();
       },
     },
-    h(
-      'section',
-      { class: 'ux-section' },
-      h('h2', null, '기업 및 신청자'),
-      h(
-        'div',
-        { class: 'ux-pair' },
-        textInput(
-          'apply-company',
-          '기업명',
-          p.company,
-          (s) => {
-            p.company = s;
-            save();
-          },
-          { maxLength: 60 },
-        ),
-        textInput('apply-person', '신청자 성명', p.person, (s) => {
-          p.person = s;
-          save();
-        }),
-        textInput(
-          'apply-email',
-          '업무 이메일',
-          p.email,
-          (s) => {
-            p.email = s;
-            save();
-          },
-          { type: 'email', maxLength: 180, placeholder: 'name@example.com' },
-        ),
-        choice(
-          'apply-job',
-          '담당 업무',
-          labels(['대표·경영', '사업개발·영업', '연구개발·기술', '전략·기획', '구매·조달', '투자', '기타']),
-          p.job,
-          (k) => {
-            p.job = k;
-            save();
-          },
-        ),
-      ),
-    ),
-    businesses,
-    button('다른 사업 추가', () => {
-      const b = p.businesses[0]!;
-      p.businesses.push(business(b.sector, [...b.roles]));
-      draw();
-      document.getElementById('sector-' + (p.businesses.length - 1))?.focus();
-    }),
-    choice(
-      'stage',
-      '주력 사업의 사업화 단계',
-      labels(['연구개발', '시제품 완성', '고객 실증', '출시·매출 발생', '사업 확장', '해당 없음']),
-      p.stage,
-      (k) => {
-        p.stage = k;
-        save();
-      },
-    ),
-    h(
-      'details',
-      { class: 'ux-expand', open: focus === 'website' || !!(p.website || p.overseas || p.memo) },
-      h('summary', null, '추가 자료 · 선택'),
-      textInput(
-        'website',
-        '홈페이지 또는 소개서 주소',
-        p.website,
-        (k) => {
-          p.website = k;
-          save();
-        },
-        { type: 'url', maxLength: 300, required: false },
-      ),
-      choice(
-        'overseas',
-        '해외 진출 현황',
-        labels(['국내 중심', '해외 진출 준비', '해외 실증·협의', '해외 매출', '해외 거점 운영 중']),
-        p.overseas,
-        (k) => {
-          p.overseas = k;
-          save();
-        },
-        '선택 사항',
-        false,
-      ),
-      textInput(
-        'memo',
-        '기타 설명',
-        p.memo,
-        (k) => {
-          p.memo = k;
-          save();
-        },
-        { maxLength: 400, required: false },
-      ),
-    ),
+    !companyStep
+      ? h(
+          'section',
+          { class: 'ux-section personal-section' },
+          h('h2', null, '기업 및 신청자'),
+          h(
+            'div',
+            { class: 'ux-pair' },
+            textInput(
+              'apply-company',
+              '기업명',
+              p.company,
+              (s) => {
+                p.company = s;
+                save();
+              },
+              { maxLength: 60 },
+            ),
+            textInput('apply-person', '신청자 성명', p.person, (s) => {
+              p.person = s;
+              save();
+            }),
+            textInput(
+              'apply-email',
+              '업무 이메일',
+              p.email,
+              (s) => {
+                p.email = s;
+                save();
+              },
+              { type: 'email', maxLength: 180, placeholder: 'name@example.com' },
+            ),
+            choice(
+              'apply-job',
+              '담당 업무',
+              labels([
+                '대표·경영',
+                '사업개발·영업',
+                '연구개발·기술',
+                '전략·기획',
+                '구매·조달',
+                '투자',
+                '기타',
+              ]),
+              p.job,
+              (k) => {
+                p.job = k;
+                save();
+              },
+            ),
+          ),
+        )
+      : [
+          businesses,
+          button('다른 사업 추가', () => {
+            const b = p.businesses[0]!;
+            p.businesses.push(business(b.sector, [...b.roles]));
+            draw();
+            document.getElementById('sector-' + (p.businesses.length - 1))?.focus();
+          }),
+          choice(
+            'stage',
+            '주력 사업의 사업화 단계',
+            labels(['연구개발', '시제품 완성', '고객 실증', '출시·매출 발생', '사업 확장', '해당 없음']),
+            p.stage,
+            (k) => {
+              p.stage = k;
+              save();
+            },
+          ),
+          h(
+            'details',
+            { class: 'ux-expand', open: focus === 'website' || !!(p.website || p.overseas || p.memo) },
+            h('summary', null, '추가 자료 · 선택'),
+            textInput(
+              'website',
+              '홈페이지 또는 소개서 주소',
+              p.website,
+              (k) => {
+                p.website = k;
+                save();
+              },
+              { type: 'url', maxLength: 300, required: false },
+            ),
+            choice(
+              'overseas',
+              '해외 진출 현황',
+              labels(['국내 중심', '해외 진출 준비', '해외 실증·협의', '해외 매출', '해외 거점 운영 중']),
+              p.overseas,
+              (k) => {
+                p.overseas = k;
+                save();
+              },
+              '선택 사항',
+              false,
+            ),
+            textInput(
+              'memo',
+              '기타 설명',
+              p.memo,
+              (k) => {
+                p.memo = k;
+                save();
+              },
+              { maxLength: 400, required: false },
+            ),
+          ),
+        ],
     error,
-    h('button', { type: 'submit', class: 'btn btn-primary' }, '신청 내용 확인'),
+    h(
+      'div',
+      { class: 'ux-form-actions' },
+      companyStep ? button('이전 단계', () => changeStep(false)) : null,
+      h(
+        'button',
+        { type: 'submit', class: 'btn btn-primary' },
+        companyStep ? '신청 내용 확인' : '기업 특성 입력',
+      ),
+    ),
   );
   if (focus) queueMicrotask(() => document.getElementById(focus)?.focus());
   return form;

@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE 
 const base = process.env.UX_BASE || 'http://127.0.0.1:47684';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 const errors = [];
-mkdirSync('artifacts/ux4', { recursive: true });
+mkdirSync('artifacts/ux5', { recursive: true });
 try {
   for (const scenario of ['robot', 'audio', 'multi', 'pass']) {
     const page = await browser.newPage({
@@ -27,6 +27,7 @@ try {
       await $('#apply-person').fill('한예시');
       await $('#apply-email').fill('company@example.com');
       await $('#apply-job').selectOption('사업개발·영업');
+      await click('기업 특성 입력');
       await $('#sector-0').selectOption(scenario === 'robot' ? 'S03' : 'S02');
       await select('roles-0', 'R01');
       await $('input[name=item-0]').first().check();
@@ -84,7 +85,7 @@ try {
         await $('[data-pass-choice=standard]').click();
         await page.goto(base + '/plan');
         assert.match(await $('.final-cover').innerText(), /Premium/);
-        await page.pdf({ path: 'artifacts/ux4/print.pdf', format: 'A4' });
+        await page.pdf({ path: 'artifacts/ux5/print.pdf', format: 'A4' });
       } else {
         await select('goal-0', 'partner');
         await $('#sub-0').selectOption('integrate');
@@ -107,7 +108,7 @@ try {
         }
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
-      await page.screenshot({ path: 'artifacts/ux4/' + scenario + '.png' });
+      await page.screenshot({ path: 'artifacts/ux5/' + scenario + '.png' });
       console.log(scenario, 'ok');
     } catch (e) {
       console.log('failure', scenario, (await text()).slice(0, 440), errors);
