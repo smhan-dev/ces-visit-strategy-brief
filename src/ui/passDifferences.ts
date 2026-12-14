@@ -1,3 +1,5 @@
+import { concise } from './phone.js';
+import { sessionTopics } from '../events/ces2027/introduction.js';
 import { DATE_SHORT } from '../data/labels.js';
 import { usd } from '../engine/format.js';
 import { toHHMM } from '../engine/time.js';
@@ -98,15 +100,34 @@ function commonVisits(info: Differences) {
   return h(
     'div',
     { class: 'shared-visits' },
-    h('strong', null, '모든 안에 포함'),
+    h('strong', { class: 'wide-copy' }, '모든 안에 포함'),
     rest.length
       ? h(
           'details',
           null,
-          h('summary', null, visitLabel(first!, info.multipleDates) + ' 외 ' + rest.length + '건'),
+          h(
+            'summary',
+            null,
+            concise(
+              visitLabel(first!, info.multipleDates) + ' 외 ' + rest.length + '건',
+              info.identical
+                ? '모든 패스에서 같은 일정 ' + info.common.length + '건'
+                : '패스를 바꿔도 유지되는 일정 ' + info.common.length + '건',
+            ),
+          ),
           info.common.map((v) => h('p', null, line(v))),
         )
-      : line(first!),
+      : [
+          h('span', { class: 'wide-copy' }, line(first!)),
+          h(
+            'span',
+            { class: 'phone-only same-time' },
+            h('strong', null, visitLabel(first!, info.multipleDates)),
+            first!.stop.place.booth
+              ? ' 방문은 패스를 바꿔도 그대로입니다.'
+              : ' 일정은 패스를 바꿔도 그대로입니다.',
+          ),
+        ],
   );
 }
 function representative(info: Differences, row: Differences['variants'][number]) {
@@ -116,13 +137,19 @@ function representative(info: Differences, row: Differences['variants'][number])
   if (!main) return h('span', { class: 'row-visit' }, row.visits.length ? '공통 일정만 포함' : '일정 없음');
   const full = visitName(main.stop);
   const title = shortVisit(main.stop);
+  // Editorial short labels are tied to individual published sessions; retain their full titles in the itinerary.
+  const plain = sessionTopics[main.stop.activityId];
   const collision = info.variants.some((v) =>
     v.changes.some((x) => x.stop.activityId !== main.stop.activityId && shortVisit(x.stop) === title),
   );
   return h(
     'span',
     { class: 'row-visit', title: full },
-    h('span', { class: 'visit-brief' }, collision ? full : title),
+    h(
+      'span',
+      { class: 'visit-brief' },
+      plain ? concise(collision ? full : title, plain) : collision ? full : title,
+    ),
     visits.length > 1 ? h('b', null, ' 외 ' + (visits.length - 1) + '건') : null,
     h(
       'small',
@@ -131,7 +158,7 @@ function representative(info: Differences, row: Differences['variants'][number])
     ),
   );
 }
-export function visitReason(info: Differences, base: ComparisonPlan) {
+export function visitReason(info: Differences, base: ComparisonPlan, standardIncluded = false) {
   const visits = info.variants.find((v) => v.plan.id === base.id)?.visits ?? [];
   if (!visits.length) return '';
   const lead = visits.find((v) => v.stop.place.booth) ?? visits[0]!;
@@ -140,7 +167,9 @@ export function visitReason(info: Differences, base: ComparisonPlan) {
   const more = other ? shortVisit(other.stop) : '';
   if (visits.length === 2 && subject.length + more.length < 62 && subject !== more) {
     if (subject.endsWith('부스') && more.endsWith('발표'))
-      return subject + '와 ' + more + ' 모두 이 안에 포함됩니다.';
+      return (
+        subject + '와 ' + more + (standardIncluded ? '에 별도 요금이 없습니다.' : ' 모두 이 안에 포함됩니다.')
+      );
     return '방문 일정에 두 활동이 포함됩니다. ' + subject + ' · ' + more;
   }
   if (visits.length === 1) return '방문 예정 · ' + subject;
@@ -223,6 +252,7 @@ export function comparisonTable({
       {
         type: 'button',
         class: 'pc-choice pass-grid pass-row',
+        'data-reference': p.id === baseline.id ? 'yes' : 'no',
         'data-pass-choice': p.id,
         'aria-label': [
           ...badges,
@@ -230,7 +260,11 @@ export function comparisonTable({
           amount + extra,
           change,
           state,
-          visits.textContent,
+          row.changes[0]
+            ? [visitLabel(row.changes[0], info.multipleDates), sessionTopics[row.changes[0].stop.activityId]]
+                .filter(Boolean)
+                .join(' · ')
+            : visits.textContent,
           count ? '필수 ' + required + '/' + count : '',
         ]
           .filter(Boolean)
@@ -250,20 +284,29 @@ export function comparisonTable({
             name.includes(' + ')
               ? [
                   name.slice(0, name.indexOf(' + ')),
-                  h('span', { class: 'track-name' }, name.slice(name.indexOf(' + '))),
+                  h(
+                    'span',
+                    { class: 'track-name' },
+                    concise(name.slice(name.indexOf(' + ')), name.slice(name.indexOf(' + ') + 3) + ' 추가'),
+                  ),
                 ]
               : name,
           ),
           badges.length ? h('small', { class: 'row-note' }, badges.join(' · ')) : null,
         ),
       ),
-      h('span', { class: 'pc-price' }, amount, extra ? h('small', null, extra) : null),
+      h(
+        'span',
+        { class: 'pc-price' },
+        amount,
+        extra ? h('small', null, concise(extra, ' + 추가 요금 미확인')) : null,
+      ),
       h(
         'span',
         { class: 'row-delta' + (delta === null && state ? ' uncertain' : '') },
-        h('span', { class: 'delta-value' }, change),
+        h('span', { class: 'delta-value' + (p.id === baseline.id && p.pass ? ' wide-copy' : '') }, change),
         change && state && state !== amount
-          ? h('small', { class: p.price.state === 'confirmed' ? '' : 'attention' }, state)
+          ? h('small', { class: p.price.state === 'confirmed' ? 'wide-copy' : 'attention' }, state)
           : null,
       ),
       h(
@@ -289,8 +332,19 @@ export function comparisonTable({
       h(
         'div',
         { class: 'matrix-heading' },
-        h('h2', { id: 'matrix-title' }, '패스별 차이'),
-        h('span', null, '1인 기준 · 미국 달러'),
+        h(
+          'h2',
+          { id: 'matrix-title' },
+          concise(
+            '패스별 차이',
+            info.slot
+              ? when(info.slot, info.multipleDates) + ' 발표 비교'
+              : info.identical
+                ? '패스별 입장료'
+                : '패스별 일정 비교',
+          ),
+        ),
+        h('span', null, concise('1인 기준 · 미국 달러', '1인 기준 · USD')),
       ),
       headers,
       controls,

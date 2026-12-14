@@ -6,6 +6,7 @@ export const cesIntroduction: EventIntroduction = {
   place: '미국 라스베이거스',
   organizer: 'Consumer Technology Association (CTA)',
   overview: 'CES는 가전, 모빌리티, 인공지능, 로봇 분야의 신제품과 기술을 선보이는 국제 전시회입니다.',
+  compact: {overview:'가전부터 모빌리티, AI, 로봇까지 최신 기술을 선보이는 국제 전시회입니다.',venues:'LVCC · Venetian · C Space',preview:'1월 4~5일'},
   visitNote: '전시는 LVCC, Venetian, C Space 세 캠퍼스에서 열립니다. 미디어 데이는 1월 4~5일입니다.',
   links: [
     {label:'전시 분야', href:'https://www.ces.tech/topics/'},
@@ -18,4 +19,10 @@ export const cesIntroduction: EventIntroduction = {
     source:'https://commons.wikimedia.org/wiki/File:CES_2025_-_LVCC_01.jpg',
     license:'CC BY-SA 4.0', licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
   example: {label:'방문안 예시 보기', path:'/example'},
+};
+
+// Korean display labels for verified CES 2027 sessions. The itinerary retains the complete source title.
+export const sessionTopics:Record<string,string>={
+ 'session-ey-disposable-car':'EY · AI와 순환형 모빌리티',
+ 'session-sdv-scale':'소프트웨어 중심 차량과 표준 데이터',
 };

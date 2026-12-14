@@ -90,3 +90,8 @@ export function dayPicker(
   tabs.classList.add('date-picker');
   return tabs;
 }
+
+// CSS chooses the visible text, so rotation never requires a new plan or loses form input.
+export function concise(wide: string, phone: string) {
+  return [h('span', { class: 'wide-copy' }, wide), h('span', { class: 'phone-only phone-copy' }, phone)];
+}

@@ -1,3 +1,4 @@
+import { concise } from './phone.js';
 import { EVENT, registrationToday } from '../config.js';
 import { DATE_SHORT } from '../data/labels.js';
 import type { DateId, RoleId } from '../engine/types.js';
@@ -359,7 +360,7 @@ export const surveyView =
       );
       return [
         group(
-          '언제 방문할 예정입니까?',
+          concise('언제 방문할 예정입니까?', '방문 날짜'),
           note('라스베이거스 현지 기준 · 복수 선택 가능'),
           h('div', { class: 'ux-days' }, dayGroup(publicDays)),
           h(
@@ -432,7 +433,7 @@ export const surveyView =
           }),
         ),
         group(
-          '이미 구매한 입장권이 있습니까?',
+          concise('이미 구매한 입장권이 있습니까?', '보유한 입장권'),
           picks(
             'held',
             { none: '미구매', standard: 'Standard', premium: 'Premium', unknown: '확인 필요' },
@@ -452,7 +453,7 @@ export const surveyView =
             : null,
         ),
         group(
-          '1인 추가 입장 예산은 얼마입니까?',
+          concise('1인 추가 입장 예산은 얼마입니까?', '1인 추가 입장 예산'),
           picks(
             'fee',
             {
@@ -580,7 +581,7 @@ export const surveyView =
             )
           : null,
         group(
-          i ? '목적 선택' : '이번 방문에서 어떤 성과를 얻고 싶으십니까?',
+          i ? '목적 선택' : concise('이번 방문에서 어떤 성과를 얻고 싶으십니까?', '가장 중요한 방문 목적'),
           picks('goal-' + i, purposes, [g.kind], (v) => set(aim(g.businessId, v[0])), true),
           g.kind
             ? h(

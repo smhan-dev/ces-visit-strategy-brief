@@ -129,7 +129,7 @@ try {
           assert.doesNotMatch(recommendation, /구매를 권합니다|BNP 추천/);
           if (scenario === 'unpriced') {
             assert.match(recommendation, /가격 확인/);
-            assert.match(await $('.shared-visits').innerText(), /모든 안에 포함/);
+            assert.match(await $('.shared-visits').innerText(),width<=600?/모든 패스에서 같은 일정/:/모든 안에 포함/);
             assert.equal(await $('.pass-row').count(), 2);
             await $('[data-pass-choice=premium]').click();
             assert.match(await $('.pc-selected').innerText(), /차액 확인 필요/);

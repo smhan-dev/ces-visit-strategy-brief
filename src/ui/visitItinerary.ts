@@ -1,4 +1,5 @@
-import { switcher, phoneWidth } from './phone.js';
+import { sessionTopics } from '../events/ces2027/introduction.js';
+import { concise, switcher, phoneWidth } from './phone.js';
 import { EVENT } from '../config.js';
 import { activityLabel, venueText } from '../engine/format.js';
 import { movementSummary } from '../engine/movement.js';
@@ -21,6 +22,10 @@ export function visitName(s: Visit) {
     .filter((c) => s.companyIds.includes(c.id) && !title.includes(c.name))
     .map((c) => c.name);
   return [...names, title].join(' · ');
+}
+function displayTitle(st: Visit) {
+  const title = sessionTopics[st.activityId];
+  return title ? concise(visitName(st), title) : visitName(st);
 }
 function directions(s: Visit) {
   const leg = s.leg;
@@ -113,9 +118,9 @@ export function itinerary(
         ? [
             h('h3', null, '현장 확인 사항'),
             h('p', { class: 'visit-question' }, st.evidence[0]?.question ?? st.question),
-            h('strong', null, st.number + '번 · ' + visitName(st)),
+            h('strong', null, st.number + '번 · ', displayTitle(st)),
           ]
-        : [h('strong', null, st.number + '번 · ' + visitName(st))]),
+        : [h('strong', null, st.number + '번 · ', displayTitle(st))]),
       h('span', { class: 'location-detail' }, location),
       h(
         'span',
@@ -144,7 +149,7 @@ export function itinerary(
       const status = h('span', { role: 'status' });
       fieldStop.replaceChildren(
         h('span', { class: 'pc-caption' }, '현장 방문 순서 · ' + st.number + ' / ' + option.stops.length),
-        h('h2', null, visitName(st)),
+        h('h2', null, displayTitle(st)),
         h(
           'p',
           null,
@@ -189,6 +194,7 @@ export function itinerary(
           'details',
           { class: 'phone-only phone-question' },
           h('summary', null, '현장 질문과 확인 사항'),
+          sessionTopics[st.activityId] ? h('p', null, '공식 명칭 · ', visitName(st)) : null,
           (st.evidence.length ? st.evidence.map((e) => e.question) : [st.question]).map((q) =>
             h('p', null, q),
           ),
@@ -295,9 +301,9 @@ export function itinerary(
                     onclick: () => viewStop(st.number),
                     'aria-label': visitName(st) + ' 현장 확인 사항 보기',
                   },
-                  visitName(st),
+                  displayTitle(st),
                 )
-              : visitName(st),
+              : displayTitle(st),
           ),
           h(
             'p',
@@ -306,7 +312,7 @@ export function itinerary(
             ' · ',
             st.origin === 'auto' ? '자동 제안' : st.isMust ? '필수 방문' : '선택 방문',
           ),
-          st.mismatch ? h('p', { class: 'pc-reason' }, st.mismatch) : null,
+          st.mismatch ? h('p', { class: 'pc-reason wide-copy' }, st.mismatch) : null,
 
           previous && st.movement?.minutes == null
             ? h(
@@ -328,7 +334,7 @@ export function itinerary(
           h(
             'details',
             null,
-            h('summary', null, '방문 이유와 현장 정보'),
+            h('summary', null, concise('방문 이유와 현장 정보', '방문 정보')),
             previous && st.movement?.minutes == null
               ? h(
                   'p',
@@ -339,6 +345,10 @@ export function itinerary(
                   st.movement ? h('small', { class: 'block' }, movementSummary(st.movement)) : null,
                 )
               : null,
+            sessionTopics[st.activityId]
+              ? h('p', { class: 'phone-only official-title' }, '공식 명칭 · ', visitName(st))
+              : null,
+            st.mismatch ? h('p', { class: 'phone-only' }, st.mismatch) : null,
             st.reasons.map((text) => h('p', null, text)),
             st.evidence.map((e) =>
               h(

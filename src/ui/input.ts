@@ -72,7 +72,7 @@ export function picks(
     }),
   );
 }
-export function group(label: string, ...children: Child[]) {
+export function group(label: Child, ...children: Child[]) {
   return h('fieldset', { class: 'ux-group' }, h('legend', null, label), children);
 }
 export function restoreFocus(action: () => void) {

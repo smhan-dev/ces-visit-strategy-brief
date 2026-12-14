@@ -134,7 +134,19 @@ export function proposalHeader(
               h('span', null, '1인 추가 입장비'),
             ),
             options.extra ? h('span', { class: 'proposal-extra' }, options.extra.trim()) : null,
-            budgetUsd !== null ? h('small', null, limit ? '예산 상한 ' : '희망 예산 ', usd(budgetUsd)) : null,
+            budgetUsd !== null
+              ? h(
+                  'small',
+                  {
+                    class:
+                      options.recommended && budgetUsd === p.price.knownLower && p.price.state === 'confirmed'
+                        ? 'wide-copy'
+                        : '',
+                  },
+                  limit ? '예산 상한 ' : '희망 예산 ',
+                  usd(budgetUsd),
+                )
+              : null,
             options.compare
               ? h(
                   'a',

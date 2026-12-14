@@ -342,9 +342,12 @@ async function mainFlow(width, height, tag) {
   await page.goto(base + '/');
   const intro = page.locator('.event-intro');
   const cta = page.getByRole('link',{name:'방문 계획 신청',exact:true});
-  check(tag+' 행사 소개에 전시일·주최자·사전 행사 표기',
-    (await intro.innerText()).includes('미디어 데이는 1월 4~5일'));
+  const eventMore=intro.locator('.event-more summary');
+  const phoneIntro=await eventMore.isVisible();
+  if(phoneIntro)await eventMore.click();
   const introText = await intro.innerText();
+  check(tag+' 행사 소개에 전시일·주최자·사전 행사 표기', ['미디어 데이','1월 4~5일','LVCC','C Space'].every(s=>introText.includes(s)));
+  if(phoneIntro)await eventMore.click();
   check(tag+' 행사명과 날짜', ['CES 2027','1월 6일–9일','CTA'].every(x=>introText.includes(x)));
   const info = page.locator('.service-info');
   check(tag+' 사진 아래에는 장소와 연도만 표시', await intro.locator('figcaption').innerText()==='LVCC West Hall · CES 2025' &&

@@ -59,6 +59,10 @@ export async function tripSurveyFlow(page, base) {
   await page.locator('[data-pass-choice="tracks"]').click();
   const days = page.locator('.pc-selected > section[aria-label]');
   assert.equal(await days.count(), 2);
+  if(page.viewportSize().width<=600){
+    assert.match(await days.nth(0).innerText(),/소프트웨어 중심 차량과 표준 데이터/);
+    await days.nth(0).locator('.pc-stop-copy summary').first().click();
+  }
   assert.match(await days.nth(0).innerText(), /SDV at Scale/);
   if(page.viewportSize().width<=600)await page.locator('.date-picker button').last().click();
   assert.match(await days.nth(1).innerText(), /dSPACE/);
@@ -89,7 +93,7 @@ export async function tripSurveyFlow(page, base) {
   const next = page.getByRole('button',{name:'다음 단계 · 방문 목적'});
   if (await next.count()) await next.click();
   await page.getByRole('button',{name:'추천 방문안 보기'}).click();
-  assert.match(await page.locator('.trip-answer').innerText(), /Standard 구매/);
+  assert.match(await page.locator('.trip-answer').innerText(), page.viewportSize().width<=600?/추천 입장권[\s\S]*Standard 패스/:/Standard 구매/);
   assert.match(await page.locator('.pc-timeline').innerText(), /Whispp.*60822/);
   await page.getByRole('button',{name:'이 방문안 선택'}).click();
   await page.reload();

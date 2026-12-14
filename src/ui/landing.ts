@@ -1,3 +1,4 @@
+import { concise } from './phone.js';
 import { BRAND } from '../config.js';
 import { appHref } from '../base.js';
 import type { View } from '../router.js';
@@ -9,6 +10,7 @@ export interface EventIntroduction {
   place: string;
   organizer: string;
   overview: string;
+  compact?: { overview: string; venues: string; preview: string };
   visitNote: string;
   links: { label: string; href: string }[];
   photo: {
@@ -57,7 +59,28 @@ export function eventLanding(event: EventIntroduction): View {
                   h('span', null, event.dates),
                   h('span', null, event.place),
                 ),
-                h('p', { class: 'event-overview' }, event.overview),
+                h(
+                  'p',
+                  { class: 'event-overview' },
+                  event.compact ? concise(event.overview, event.compact.overview) : event.overview,
+                ),
+                event.compact
+                  ? h(
+                      'details',
+                      { class: 'phone-only event-more' },
+                      h('summary', null, '행사 정보'),
+                      h(
+                        'dl',
+                        null,
+                        h('dt', null, '전시장'),
+                        h('dd', null, event.compact.venues),
+                        h('dt', null, '미디어 데이'),
+                        h('dd', null, event.compact.preview),
+                        h('dt', null, '주최'),
+                        h('dd', null, event.organizer),
+                      ),
+                    )
+                  : null,
                 h('p', { class: 'event-notes' }, event.visitNote),
                 h('p', { class: 'event-organizer' }, '주최 · ', event.organizer),
               ),
@@ -86,7 +109,14 @@ export function eventLanding(event: EventIntroduction): View {
               'div',
               null,
               h('h2', { id: 'apply-title' }, '맞춤 방문 계획'),
-              h('p', null, '기업과 발표를 추천받고 패스별 비용과 일정을 비교할 수 있습니다.'),
+              h(
+                'p',
+                null,
+                concise(
+                  '기업과 발표를 추천받고 패스별 비용과 일정을 비교할 수 있습니다.',
+                  '방문할 기업과 발표, 입장료와 동선을 안내합니다.',
+                ),
+              ),
             ),
             h(
               'div',

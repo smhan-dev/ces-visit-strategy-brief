@@ -202,3 +202,54 @@
   .phone-switch button[aria-pressed=true]{outline:2px solid Highlight}
  }
 }
+
+/* Keep conditions that affect cost or attendance visible; offer the references on demand. */
+@media screen and (max-width:600px) {
+ .customer-shell .wide-copy,.customer-shell .event-copy:has(.event-more) :is(.event-notes,.event-organizer){display:none!important}
+ .customer-shell .event-copy .event-overview{line-height:1.6;font-size:16px;color:#f0f0ee;text-wrap:pretty;margin-bottom:3px}
+ .customer-shell .event-copy .event-dateline{margin-bottom:15px}
+ .customer-shell .event-more{font-size:14px;color:#d3d3d0;line-height:1.55}
+ .event-more summary{display:inline-flex;cursor:pointer;align-items:center;gap:9px;font-weight:550;min-height:44px;list-style:none}
+ .event-more summary::after{content:'+';font-size:18px}
+ .event-more[open] summary::after{content:'−'}
+ .event-more dl{margin:0;padding-top:12px;border-top:1px solid #444;display:grid;grid-template-columns:max-content 1fr;gap:9px 16px}
+ .event-more dd{margin:0;color:#fff;overflow-wrap:anywhere}
+ .event-more dt{color:#bdbdbd}
+ .customer-shell .event-intro .event-layout{padding-bottom:15px}
+ .customer-shell .event-apply h2{font-size:24px}
+ .customer-shell .event-apply p{line-height:1.55;text-wrap:pretty}
+ .customer-shell .pass-verdict:not(.proposal-verdict) .verdict-layout{padding-block:22px 23px}
+ .pass-report:not(.proposal-report) .verdict-kicker .phone-copy::before{content:none}
+ .customer-shell .pass-report:not(.proposal-report) .verdict-text h1{font-size:clamp(25px,7.7vw,32px);letter-spacing:-.045em}
+ .pass-report:not(.proposal-report) .verdict-text p{font-size:15px;line-height:1.5}
+ .customer-shell .pass-report:not(.proposal-report) .verdict-cost{margin-top:14px}
+ .customer-shell .pass-report:not(.proposal-report) .verdict-cost strong:not(.long-amount){font-size:26px}
+ .customer-shell .pass-report:not(.proposal-report) .verdict-cost span{font-size:14px}
+ .customer-shell .matrix-heading h2 .phone-copy{font:inherit;letter-spacing:inherit;color:inherit}
+ .customer-shell .matrix-heading{column-gap:10px}
+ .customer-shell .pass-matrix .matrix-heading>span{flex:none;font-size:13px}
+ .customer-shell .pass-row .row-name{font-size:17px;line-height:1.35}
+ .customer-shell .pass-row .track-name{font-size:14px;padding-top:3px}
+ .customer-shell .pass-row .pc-price{font-size:19px}
+ .customer-shell .pass-row .pc-price small{font-size:13px;line-height:1.4}
+ .customer-shell .pass-row .row-delta{line-height:1.45}
+ .customer-shell .pass-row .visit-brief{font-weight:450;font-size:14px;line-height:1.42;text-wrap:pretty;display:block;overflow:visible;color:#414141}
+ .customer-shell .pass-row .row-delta.uncertain:has(.attention) .delta-value{display:none}
+ .customer-shell .pass-report .shared-visits{padding:14px 0 0;background:none;font-size:14px;line-height:1.6;color:#545454;text-wrap:pretty}
+ .customer-shell .pass-report .shared-visits strong{margin:0;font-weight:600;color:#1a1a1a}
+ .customer-shell .pass-report .shared-visits summary{cursor:pointer;min-height:44px}
+ .customer-shell .pc-compare .phone-confirm{font-size:16px}
+ .customer-shell .pc-compare .pc-selected .pc-actions{gap:5px 19px;margin-top:10px;padding-top:0;border:none}
+ .customer-shell .pc-compare .pc-actions .text-action,.customer-shell .pc-compare .pc-actions a{font-size:14px;font-weight:550;text-decoration:underline;text-underline-offset:4px;color:#515151;min-height:44px;display:inline-flex;align-items:center;margin:0;padding:0}
+ .customer-shell .pc-compare .pc-actions .try-own{margin-left:auto;color:#242424}
+ .customer-shell .pc-compare .price-notes strong{display:block;margin-top:18px}
+ .customer-shell .pc-compare .price-notes{padding-bottom:12px}
+ .customer-shell .pc-selected .pc-disclosure{font-size:15px}
+ .customer-shell .pc-selected .pc-disclosure summary{font-size:15px}
+ .customer-shell .pc-selected .pc-stop-copy details summary{font-size:14px;color:#575757}
+ .customer-shell .ux-group legend{letter-spacing:-.03em}
+ .customer-shell .pc-compare .pc-selected .pc-actions .phone-confirm{padding-inline:0}
+}
+/* Inline long labels keep the type of their original heading on wide screens. */
+.verdict-kicker>.wide-copy:first-child:before{content:none}
+.matrix-heading h2>.wide-copy,.switch-event strong>.wide-copy{font:inherit;color:inherit;letter-spacing:inherit}

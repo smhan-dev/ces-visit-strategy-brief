@@ -1,4 +1,4 @@
-import { dayPicker, phoneWidth } from './phone.js';
+import { concise, dayPicker, phoneWidth } from './phone.js';
 import { itineraryText, phoneExport } from './phoneExport.js';
 import { proposalHeader, scheduleTitle, leadVisit } from './recommendation.js';
 import {
@@ -22,7 +22,7 @@ import { toHHMM } from '../engine/time.js';
 import { usd } from '../engine/format.js';
 import type { PassPlanPrice } from '../engine/passPlans.js';
 import type { planCesRequest } from '../events/ces2027/firstPlan.js';
-import { cesIntroduction } from '../events/ces2027/introduction.js';
+import { cesIntroduction, sessionTopics } from '../events/ces2027/introduction.js';
 import { stopQuestions, stopZone, visitName } from './visitItinerary.js';
 import { sourceLink } from './links.js';
 import type { ViewContext } from '../router.js';
@@ -210,6 +210,14 @@ export function purchaseConclusion(
     alternatives[0] !== shortVisit(slot.stop)
       ? '다른 안의 ' + toHHMM(slot.stop.start) + ' 회차 · ' + alternatives[0]
       : null;
+  const sample = getActiveSlot() !== 'own';
+  const ordinary =
+    selected?.price.state === 'confirmed' &&
+    selected.pass?.options.some((o) => o.id === 'standard') &&
+    !selected.price.conditional &&
+    !selected.price.unknown.length &&
+    !selected.separateTickets.length;
+  const simpleReason = ordinary && comparison ? visitReason(comparison.info, selected!, true) : reason;
   const body = h(
     'div',
     { class: 'verdict-text' },
@@ -217,13 +225,20 @@ export function purchaseConclusion(
       ? h(
           'div',
           { class: 'verdict-kicker' },
-          selected ? 'BNP 추천' : '구매 전 확인',
-          comparison.purpose ? h('span', null, comparison.purpose) : null,
+          concise(
+            selected ? 'BNP 추천' : '구매 전 확인',
+            (selected ? '추천 입장권' : '구매 전 확인') + (sample ? ' · 예시' : ''),
+          ),
+          comparison.purpose ? h('span', { class: 'wide-copy' }, comparison.purpose) : null,
         )
       : null,
-    comparison ? h('h1', null, title) : h('h2', null, title),
-    reason ? h('p', null, reason) : null,
-    swap ? h('p', null, swap) : null,
+    comparison
+      ? h('h1', null, ordinary ? concise(title, shortPass(selected!) + ' 패스') : title)
+      : h('h2', null, title),
+    reason
+      ? h('p', null, simpleReason && simpleReason !== reason ? concise(reason, simpleReason) : reason)
+      : null,
+    swap ? h('p', { class: 'wide-copy' }, swap) : null,
     !selected &&
       trip.nextAction &&
       title !== trip.nextAction &&
@@ -318,11 +333,28 @@ export function purchaseConclusion(
       h(
         'div',
         { class: 'verdict-cost' },
-        h('span', null, selected ? '1인 추가 입장비' : '검토 기준 · ' + shortPass(cost)),
+        h(
+          'span',
+          null,
+          ordinary
+            ? concise('1인 추가 입장비', '1인 입장료')
+            : selected
+              ? '1인 추가 입장비'
+              : '검토 기준 · ' + shortPass(cost),
+        ),
         h('strong', { class: parts.amount.length >= 8 ? 'long-amount' : '' }, parts.amount),
         parts.extra ? h('span', null, parts.extra) : null,
         d.budgetUsd !== null
-          ? h('small', null, (d.limit ? '예산 상한 ' : '희망 예산 ') + usd(d.budgetUsd))
+          ? h(
+              'small',
+              {
+                class:
+                  selected && cost.price.knownLower === d.budgetUsd && cost.price.state === 'confirmed'
+                    ? 'wide-copy'
+                    : '',
+              },
+              (d.limit ? '예산 상한 ' : '희망 예산 ') + usd(d.budgetUsd),
+            )
           : null,
       ),
     ),
@@ -379,7 +411,11 @@ export function planChanges(choice: Plan, base: Plan, info: Differences) {
         h(
           'strong',
           { title: activityTitle(stop.activityId) },
-          compact ? shortVisit(stop) : activityTitle(stop.activityId),
+          compact && sessionTopics[stop.activityId]
+            ? concise(shortVisit(stop), sessionTopics[stop.activityId]!)
+            : compact
+              ? shortVisit(stop)
+              : activityTitle(stop.activityId),
         ),
         h('small', null, compact && stop.place.room ? stop.place.room : stopPlace(stop)),
       );
@@ -408,8 +444,8 @@ export function planChanges(choice: Plan, base: Plan, info: Differences) {
       info.variants.length > 1
         ? h(
             'p',
-            null,
-            isBase ? null : '기준안 대비 ',
+            { class: isBase && choice.price.state === 'confirmed' ? 'wide-copy' : '' },
+            isBase ? null : h('span', { class: 'wide-copy' }, '기준안 대비 '),
             h('strong', null, isBase ? priceText(choice.price) : spendChange(choice, base)),
           )
         : null,
@@ -573,6 +609,17 @@ export function multiDayResult(
     if (!p.days.some((d) => d.date === activeDay))
       activeDay = (p.days.find((d) => d.stops.length) ?? p.days[0])?.date;
     const editConditions = () => ctx.navigate('/brief');
+    const omissionLines = () =>
+      p.omitted.map((o) =>
+        h(
+          'p',
+          null,
+          sessionTopics[o.id] ? concise(activityTitle(o.id), sessionTopics[o.id]!) : activityTitle(o.id),
+          ' · ',
+          o.reasons.join(' '),
+        ),
+      );
+
     const choose = () => {
       const review = reviewOnly(trip, p);
       savePlan(p, signature, review, costSummary(trip, p), purpose);
@@ -750,7 +797,13 @@ export function multiDayResult(
             h(
               'details',
               { class: 'pc-disclosure' },
-              h('summary', null, '구매 항목과 금액'),
+              h(
+                'summary',
+                null,
+                comparing
+                  ? concise('구매 항목과 금액', p.omitted.length ? '입장료와 제외된 일정' : '입장료 상세')
+                  : '구매 항목과 금액',
+              ),
               p.purchaseLabel ? h('p', null, p.purchaseLabel) : null,
               h(
                 'p',
@@ -762,6 +815,22 @@ export function multiDayResult(
               p.pass.options.map((o) =>
                 h('p', null, o.label, ' · ', moneyNode(o), o.conditional ? ' · ' + o.conditional : ''),
               ),
+              comparing
+                ? h(
+                    'div',
+                    { class: 'phone-only price-notes' },
+                    trip.decision.budgetUsd !== null
+                      ? h(
+                          'p',
+                          null,
+                          trip.decision.limit ? '예산 상한 ' : '희망 예산 ',
+                          usd(trip.decision.budgetUsd),
+                        )
+                      : null,
+                    h('p', null, '행사 자료 확인일 ', trip.version.rules.slice(0, 10)),
+                    p.omitted.length ? [h('strong', null, '일정에서 빠진 이유'), omissionLines()] : null,
+                  )
+                : null,
             ),
           ]
         : []),
@@ -770,9 +839,9 @@ export function multiDayResult(
         ? [
             h(
               'details',
-              { class: 'pc-disclosure' },
+              { class: 'pc-disclosure' + (comparing && p.pass ? ' wide-copy' : '') },
               h('summary', null, '일정에서 빠진 활동과 사유'),
-              p.omitted.map((o) => h('p', null, activityTitle(o.id), ' · ', o.reasons.join(' '))),
+              omissionLines(),
             ),
           ]
         : []),
@@ -839,6 +908,13 @@ export function multiDayResult(
             firstView ? null : nav('/booths', '기업·활동 수정'),
             button('조건 수정', editConditions),
             survey ? button('목적 수정', () => ctx.navigate('/purpose')) : null,
+            comparing && getActiveSlot() !== 'own'
+              ? h(
+                  'a',
+                  { class: 'phone-only try-own', href: appHref('/apply'), 'data-link': true },
+                  '내 방문 계획 신청',
+                )
+              : null,
           ),
     );
   }
@@ -871,7 +947,7 @@ export function multiDayResult(
           example
             ? h(
                 'div',
-                { class: 'example-foot no-print' },
+                { class: 'example-foot no-print' + (comparing ? ' wide-copy' : '') },
                 note(
                   '가상 의뢰 · ' +
                     trip.registrationDate +
