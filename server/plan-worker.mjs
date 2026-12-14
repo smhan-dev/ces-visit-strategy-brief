@@ -1,5 +1,5 @@
 import { parentPort } from 'node:worker_threads';
-import { reviewRequired } from '../src/api/contracts.ts';
+import { planPrimaryStatus, reviewRequired } from '../src/api/contracts.ts';
 import { planCesRequest } from '../dist/assets/js/events/ces2027/firstPlan.js';
 import { toHHMM } from '../dist/assets/js/engine/time.js';
 import { CES_COMPANY_CATALOG } from '../dist/assets/js/events/ces2027/companyCatalog.js';
@@ -19,7 +19,7 @@ function selectedPlan(q, optionId) {
     release: trip.version,
     recommendedPlanId: trip.recommendedPlanId,
     recommendationState: trip.recommendationState,
-    primaryStatus: trip.primaryStatus,
+    primaryStatus: planPrimaryStatus(p),
     pendingTrackIds: p.pass.pendingTrackIds ?? [],
     externalTickets: trip.externalTickets,
     externalConflicts: p.externalConflicts,

@@ -95,6 +95,9 @@ export function educationOptions(t: Trip) {
 
 export function objectiveDetails(t: Trip, p?: Plan) {
   const rows = p?.objectives ?? t.objectives;
+  const additionalOnly =
+    rows.some((row) => row.rank > 1 && row.activityIds.length) &&
+    !rows.some((row) => row.rank === 1 && row.activityIds.length);
   const related = t.goals.filter((g) => g.conditional.length);
   const pending = t.goals
     .flatMap((g) => g.direct)
@@ -105,7 +108,7 @@ export function objectiveDetails(t: Trip, p?: Plan) {
     rows.length
       ? h(
           'details',
-          { class: 'pc-disclosure', open: t.additionalOnly },
+          { class: 'pc-disclosure', open: additionalOnly },
           h('summary', null, '목적별 추천 근거'),
           rows.map((r, i) =>
             h(

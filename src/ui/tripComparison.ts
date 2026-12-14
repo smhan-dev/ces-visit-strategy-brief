@@ -1,5 +1,5 @@
 import { api, errorText, getAccess, serverMode } from '../api/client.js';
-import { reviewRequired } from '../api/contracts.js';
+import { planPrimaryStatus, reviewRequired } from '../api/contracts.js';
 import { plannerSteps } from './layout.js';
 import { concise, dayPicker, phoneWidth } from './phone.js';
 import { itineraryText, phoneExport } from './phoneExport.js';
@@ -179,7 +179,7 @@ export function purchaseConclusion(
 
   let title: string;
   if (selected?.purchasePlanId === 'held-external') title = '보유한 외부 행사 티켓으로 참여할 수 있습니다.';
-  else if (trip.additionalOnly) title = '추가 목적 방문안입니다. 주목적에 맞는 방문은 확인되지 않았습니다.';
+  else if (trip.additionalOnly) title = '기준안은 추가 목적만 충족합니다.';
   else if (trip.recommendationState === 'partial' && !d.baseMissedGoals.length)
     title = trip.nextAction ?? '방문 조건을 확인하십시오.';
   else if (noRoute)
@@ -767,7 +767,7 @@ export function multiDayResult(
           ? ''
           : (planChanges(p, baseline, info) ?? ''),
       !final && survey ? (datesPanel(trip, ctx) ?? '') : '',
-      !firstView && survey?.mode === 'manual' && trip.primaryStatus === 'unmet'
+      !firstView && survey?.mode === 'manual' && planPrimaryStatus(p) === 'unmet'
         ? note('직접 지정한 활동으로 구성했습니다. 주목적에 맞는 방문은 확인되지 않았습니다.')
         : '',
       p.noExtraBenefit && !firstView && !final ? note('더 저렴한 안과 비교해 추가되는 방문이 없습니다.') : '',

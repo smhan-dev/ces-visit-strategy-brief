@@ -286,6 +286,33 @@ const progress = {
   note: '비공개 상담 메모',
 };
 
+test('같은 시각의 발표를 바꾸면 선택한 패스별로 주목적과 검토 여부를 저장합니다', async (t) => {
+  const { user, plan } = await crmFixture(t);
+  const topic = (name) => ({ ...plan.request.primary, goal: 'trends', topics: [name] });
+  const request = {
+    ...plan.request,
+    requestId: randomUUID(),
+    mode: 'manual',
+    primary: topic('Food Tech'),
+    additional: [topic('Lifestyle')],
+    visitDays: [{ date: '2027-01-07', availStart: '09:00', availEnd: '17:00' }],
+    targets: ['CES27-3f5258f49d1b02b4', 'CES27-94c4d97ea55dd0bd'].map((refId) => ({
+      kind: 'session', refId, priority: 'nice',
+    })),
+  };
+  for (const [optionId, primaryStatus, review, amount] of [
+    ['standard', 'unmet', true, 350],
+    ['tracks', 'covered', true, null],
+    ['premium', 'covered', false, 1750],
+  ]) {
+    const { id } = await user('/plans', { ...plan, request, optionId });
+    const saved = (await user('/plans')).plans.find((record) => record.id === id);
+    assert.equal(saved.primaryStatus, primaryStatus);
+    assert.equal(saved.review, review);
+    assert.equal(saved.price.confirmedUpper, amount);
+  }
+});
+
 test('저장안 소유권·가격 검증과 실제 상담 버전 고정, 검토안 구분 및 중복 접수 방지', async (t) => {
   const { user, manager, share, plan, login, restart } = await crmFixture(t);
   assert.equal((await user('/plans', plan)).id, share.planId);

@@ -136,6 +136,48 @@ it('E10 추가 목적만 가능하면 권고 보류, 순위를 바꾼 경우에�
     assert.equal(run({ primary: charging, additional: [robotUS], visitDays }).recommendedPlanId, 'standard');
   }
 });
+it('차량 센서 검증은 자동 dSPACE와 직접 지정한 EY의 비용이 같아도 충족 근거가 다릅니다', () => {
+  const request = {
+    business: sensor.business,
+    primary: { goal: 'validate' as const, products: ['vehicle-sensor'] },
+  };
+  const auto = run(request);
+  assert.equal(auto.primaryStatus, 'covered');
+  assert.equal(auto.recommendedPlanId, 'standard');
+  assert.deepEqual(plan(auto).objectives[0]!.activityIds, ['booth-dspace']);
+  const manual = run({
+    ...request,
+    mode: 'manual',
+    visitDays: [{ date: six.date }],
+    targets: [talk(ey)],
+  });
+  const p = plan(manual, 'standard');
+  assert.equal(manual.primaryStatus, 'unmet');
+  assert.equal(manual.additionalOnly, false);
+  assert.deepEqual(p.objectives[0]!.activityIds, []);
+  assert.deepEqual(p.days[0]!.activityIds, ['session-ey-disposable-car']);
+  assert.deepEqual(p.missedMust, []);
+  assert.equal(p.price.confirmedUpper, 350);
+  assert.equal(plan(auto).price.confirmedUpper, 350);
+});
+it('E10 수동 기본안의 추가 목적만 충족한 상태와 유료 대안의 주목적 충족을 구분합니다', () => {
+  const t = run({
+    mode: 'manual',
+    primary: topic('Food Tech'),
+    additional: [topic('Lifestyle')],
+    targets: [talk(free, 'nice'), talk(paid, 'nice')],
+  });
+  assert.equal(t.additionalOnly, true);
+  assert.equal(t.primaryStatus, 'unmet');
+  const standard = plan(t, 'standard');
+  const premium = plan(t, 'premium');
+  assert.deepEqual(standard.objectives.map((o) => o.activityIds), [[], [free]]);
+  assert.deepEqual(premium.objectives.map((o) => o.activityIds), [[paid], []]);
+  assert.equal(premium.price.confirmedUpper, 1750);
+  assert.ok(premium.selectable);
+  assert.equal(plan(t, 'tracks').price.confirmedUpper, null);
+  assert.ok(!plan(t, 'tracks').selectable);
+});
 it('E11·22 무료 발표와 유료 교체안에서 실제 트랙만 청구', () => {
   const t = run({ primary: topic('Robotics') });
   assert.equal(t.recommendedPlanId, 'standard');

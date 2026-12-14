@@ -126,18 +126,22 @@ export const dealStages = {
   closed: '종료',
 } as const;
 export const interestLevels = { unset: '미평가', low: '낮음', medium: '보통', high: '높음' } as const;
+type PlanObjectives = { objectives: { rank: number; activityIds: string[] }[] };
+
+// Trip-level coverage describes the preview. Other passes can include different visits.
+export function planPrimaryStatus(plan: PlanObjectives) {
+  const primary = plan.objectives.filter((objective) => objective.rank === 1);
+  const covered = primary.filter((objective) => objective.activityIds.length > 0);
+  if (!covered.length) return 'unmet';
+  return covered.length === primary.length ? 'covered' : 'partial';
+}
+
 export function reviewRequired(
-  trip: { additionalOnly: boolean; decision: { limit: boolean } },
-  plan: {
-    objectives: { rank: number; activityIds: string[] }[];
-    selectable: boolean;
-    price: { state: string };
-  },
+  trip: { decision: { limit: boolean } },
+  plan: PlanObjectives & { selectable: boolean; price: { state: string } },
 ) {
   return (
-    trip.additionalOnly ||
-    (plan.objectives.some((o) => o.rank === 1) &&
-      !plan.objectives.some((o) => o.rank === 1 && o.activityIds.length)) ||
+    planPrimaryStatus(plan) === 'unmet' ||
     !plan.selectable ||
     (trip.decision.limit && plan.price.state !== 'confirmed')
   );

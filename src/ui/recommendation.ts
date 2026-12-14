@@ -1,3 +1,4 @@
+import { planPrimaryStatus } from '../api/contracts.js';
 import { appHref } from '../base.js';
 import { DATE_SHORT } from '../data/labels.js';
 import { toHHMM } from '../engine/time.js';
@@ -31,7 +32,7 @@ function companyTitle(stop: Visit, companyId?: string) {
     : visitName(stop);
 }
 export function proposalSummary(trip: Trip, p: Plan) {
-  const { lead, matched } = leadVisit(p);
+  const { lead } = leadVisit(p);
 
   if (!lead)
     return {
@@ -39,9 +40,10 @@ export function proposalSummary(trip: Trip, p: Plan) {
       description: trip.nextAction ?? '방문 조건을 확인하십시오.',
       status: '조건 확인',
     };
-  if (trip.additionalOnly || (!matched.length && p.objectives.some((o) => o.rank === 1))) {
+  if (planPrimaryStatus(p) === 'unmet') {
+    const additional = p.objectives.some((o) => o.rank > 1 && o.activityIds.length);
     return {
-      title: trip.additionalOnly ? '추가 목적에 맞는 일정입니다.' : '직접 선택한 방문 일정입니다.',
+      title: additional ? '추가 목적에 맞는 일정입니다.' : '직접 선택한 방문 일정입니다.',
       description: trip.nextAction ?? '주목적을 충족할 근거가 부족합니다.',
       status: '주목적 미충족',
     };
