@@ -1,5 +1,5 @@
 import type { EventCatalog, EventRequest, EventRules } from './catalog.js';
-import { createCatalogPlanner } from './planner.js';
+import { createCatalogPlanner, priceCouldChangeChoice } from './planner.js';
 import { compareOrder } from './trip.js';
 
 /** For events selling independent day tickets only. A pass ID here is a product
@@ -125,8 +125,15 @@ export function planDailyPassTrip(
     searchLimited ||= next.length > 128;
     options = next.slice(0, 128);
   }
-  const best = options[0]!;
-  const selected = best.primary && !best.missed.length && !best.unknown && best.visits > 0;
+  const complete = options.filter((o) => o.primary && !o.missed.length && o.visits > 0);
+  const leading = options[0]!;
+  const firm =
+    leading.primary && !leading.missed.length && !leading.unknown && leading.visits ? leading : undefined;
+  const pending = complete.find(
+    (o) => o.unknown && (!firm || priceCouldChangeChoice(o, firm, base.budget?.amount)),
+  );
+  const best = pending ?? leading;
+  const selected = !!firm && !pending;
   return {
     editionId: planner.editionId,
     version: base.version,

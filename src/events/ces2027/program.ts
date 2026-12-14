@@ -11,30 +11,7 @@ import type { ProgramRow } from './programTypes.js';
 import { passFacts } from './passFacts.js';
 import { isIsoDate } from '../../engine/time.js';
 
-// Pre-contract snapshot: only products on the published price list are entitlements.
-// New exports replace this list in full. Schedule labels alone never grant access.
-const legacyProducts: readonly string[] = [
-  'Artificial Intelligence',
-  'Energy Future',
-  'Enterprise Innovation',
-  'Health',
-  'Home Entertainment and Streaming',
-  'Manufacturing',
-  'Resilient Communities',
-  'Retail',
-  'Robotics',
-  'Vehicle Tech and Advanced Mobility',
-  'Wearables',
-  'XR and Spatial Computing',
-  'The Spoon: AgTech Summit',
-  'The Spoon: Food Tech Summit',
-  "Novaspace: Exploring Tomorrow's Space Technologies",
-  'CONNECTIONS Summit: Business of Smart Home',
-  'Quantum Means Business: A Quantum World Congress Program',
-  'Digital Hollywood: AI & Super Creativity',
-  'Connect2Car: Connected Vehicle Intelligence',
-];
-const productNames = (passFacts as { trackNames?: readonly string[] }).trackNames ?? legacyProducts;
+const productNames = passFacts.trackNames;
 export const trackId = (name: string) =>
   name === 'Connect2Car: Connected Vehicle Intelligence'
     ? 'connect2car'

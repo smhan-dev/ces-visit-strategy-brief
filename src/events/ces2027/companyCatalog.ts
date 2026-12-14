@@ -254,6 +254,12 @@ type RegistrationRow = Omit<CompanyRegistration, 'capabilities'> & {
   reviewedCapabilities?: unknown;
 };
 
+// Product identifiers are stable across label changes. Do not infer use from a substring.
+const useCodes: Record<string,string> = Object.fromEntries(
+  Object.entries(profileVocabulary.items).map(([code, label]) => [label, code]),
+);
+Object.assign(useCodes, { 창고: 'P161', 병원: 'P107', 공장: 'P053' });
+
 function parseCapabilities(id: string, value: unknown): Capability[] {
   const fail = (): never => {
     throw new Error('기업별 역할과 출처를 확인하십시오. ' + id);
@@ -286,6 +292,7 @@ function parseCapabilities(id: string, value: unknown): Capability[] {
       ) ||
       [...products, ...(relatedProducts ?? [])].some((key) => !Object.hasOwn(vocabulary, key)) ||
       (goal === 'compare' && !profileItems?.length) ||
+      uses?.some((value: string) => /^P[0-9]+$/i.test(value) && !Object.hasOwn(profileVocabulary.items, value)) ||
       profileItems?.some((key: string) => !Object.hasOwn(profileVocabulary.items, key)) ||
       (supportingRole !== undefined && typeof supportingRole !== 'boolean') ||
       typeof question !== 'string' ||
@@ -377,6 +384,7 @@ export const CES_COMPANY_CATALOG: CompanyCatalog = {
   edition: 'ces-2027',
   version: checkedVersion,
   vocabulary,
+  useCodes,
   registrations: companies.map((c) => registrationFor(c, reviewedProducts[c.id])),
 };
 const goals: Record<Brief['counterpart'], CompanyGoal> = {

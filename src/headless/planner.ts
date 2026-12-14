@@ -93,6 +93,21 @@ function quote(choice: Purchase, request: EventRequest) {
   };
 }
 
+interface VisitValue {
+  requested: number;
+  visits: number;
+  amount: number;
+}
+
+// Compare the same evidence on both the single-day and daily-pass paths.
+// An optional upgrade with no remaining budget cannot displace a complete plan.
+export function priceCouldChangeChoice(pending: VisitValue, firm: VisitValue, cap?: number) {
+  if (pending.requested > firm.requested) return cap === undefined || pending.amount < cap;
+  return (
+    pending.requested === firm.requested && pending.visits >= firm.visits && pending.amount < firm.amount
+  );
+}
+
 // The catalog is one immutable edition snapshot. A price or program update requires a new version.
 export function createCatalogPlanner(source: EventCatalog, rules: EventRules = {}) {
   const catalog = structuredClone(source);
@@ -212,16 +227,17 @@ export function createCatalogPlanner(source: EventCatalog, rules: EventRules = {
         );
       const best = ranked.find((p) => p.price.state === 'confirmed');
       const eligible = best?.primaryMet && !best.missedMust.length ? best : null;
+      const value = (p: (typeof plans)[number]) => ({
+        requested: p.requestedVisits,
+        visits: p.schedule.stops.length,
+        amount: p.price.knownLower,
+      });
       const uncertain = ranked.find(
         (p) =>
           p.primaryMet &&
           !p.missedMust.length &&
           p.price.state === 'unconfirmed' &&
-          (!eligible ||
-            p.requestedVisits > eligible.requestedVisits ||
-            (p.requestedVisits === eligible.requestedVisits &&
-              p.schedule.stops.length >= eligible.schedule.stops.length &&
-              p.price.knownLower < eligible.price.knownLower)),
+          (!eligible || priceCouldChangeChoice(value(p), value(eligible), request.budget?.amount)),
       );
       return structuredClone({
         editionId: request.editionId,

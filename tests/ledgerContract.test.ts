@@ -225,3 +225,23 @@ it('명시적인 탐색 제약은 일반 제품 분류와 병존해도 완화되
  const compare=registrationFor({...company,reviewedCapabilities:[{...claim,goal:'compare',profileItems:['P030']}]});
  assert.equal(matchCompanies({...catalog,registrations:[compare]},{edition:catalog.edition,goal:'compare',product:'audio',description:''}).priority.length,0);
 });
+
+it('사업 품목 코드와 검증된 사용처 동의어만 같은 환경으로 인정합니다', () => {
+  const record = registrationFor({
+    ...company,
+    reviewedCapabilities: [{ ...claim, uses: ['창고', 'P107', '식품 생산 라인'] }],
+  });
+  const catalog = { ...CES_COMPANY_CATALOG, registrations: [record] };
+  const find = (requiredUse: string) =>
+    matchCompanies(catalog, {
+      edition: catalog.edition,
+      goal: 'distribute',
+      product: 'audio',
+      description: '',
+      requiredUse,
+    });
+  for (const use of ['P161', '창고 운영', '병원', '진료·병원 운영', '식품 생산 라인'])
+    assert.equal(find(use).priority.length, 1);
+  for (const use of ['P053', '공장', '식품', '외식 운영']) assert.equal(find(use).priority.length, 0);
+  assert.throws(() => registrationFor({ ...company, reviewedCapabilities: [{ ...claim, uses: ['P999'] }] }));
+});
