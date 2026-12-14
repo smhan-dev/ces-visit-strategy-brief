@@ -7,6 +7,7 @@ import { boothsView } from './ui/booths.js';
 import { routesView } from './ui/routes.js';
 import { layout, productTitle } from './ui/layout.js';
 import { h } from './ui/dom.js';
+import {visitEditor} from './ui/refine.js';
 import {surveyView} from './ui/survey.js';
 import {approvedProfile} from './ui/consultation.js';
 import { compareView, finalView, recommendView } from './ui/passComparison.js';
@@ -44,7 +45,7 @@ if (root) {
   const routes: Record<string, View> = {
     '/': eventLanding(cesIntroduction), '/program': programView, '/apply': applicationView, '/brief': withApprovedRequest(ctx=>approvedProfile()?surveyView(false)(ctx):briefView(ctx)),
     '/purpose':withApprovedRequest(ctx=>approvedProfile()?surveyView(true)(ctx):briefView(ctx)),
-    '/recommend':withApprovedRequest(recommendView), '/booths': withApprovedRequest(boothsView),
+    '/recommend':withApprovedRequest(recommendView), '/booths': withApprovedRequest(ctx=>approvedProfile()?visitEditor(ctx):boothsView(ctx)),
     '/routes': withApprovedRequest(routesView), '/compare': withApprovedRequest(compareView), '/plan': withApprovedRequest(finalView), '/example': exampleView('sensor-example'), '/vehicles': exampleView('sensor-example', '/booths'), '/tour': exampleView('tour-example'),
   };
   if (demo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });

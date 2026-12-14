@@ -575,7 +575,7 @@ function reviewPanel(ctx: ViewContext, a: AccessRequest) {
       h(
         'div',
         { class: 'ux-form' },
-        h('label', { class: 'ux-field' }, '담당자', owner),
+        h('label', { class: 'ux-field' }, '신청 담당자', owner),
         h('label', { class: 'ux-field' }, '기업 검토 메모 · 내부용', memo),
         button('검토 메모 저장', keep),
         feedback,

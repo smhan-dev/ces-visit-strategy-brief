@@ -4,14 +4,15 @@ import assert from 'node:assert/strict';
 export async function passUiFlow(page, base) {
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   await page.goto(base + '/');
-  await page.locator('main a[href$="/vehicles"]').first().click();
+  await page.locator('main a[href$="/example"]').first().click();
+  await page.getByRole('link',{name:'기업·활동 수정'}).click();
   await page.waitForURL('**/booths');
   const booth = page.locator('.cand[data-activity="booth-dspace"]');
   await booth.locator('[data-act="none"]').click();
-  assert.equal(await page.locator('.candidate-point title').allTextContents().then(rows=>rows.some(text => text.includes('dSPACE'))),false);
+  assert.equal(await page.locator('.loc-zones dd').filter({hasText:'dSPACE'}).count()>0,false);
   await booth.locator('[data-act="picked"]').click();
   assert.match(await page.locator('.loc-zones').innerText(), /dSPACE/);
-  assert.ok((await page.locator('.candidate-point title').allTextContents()).some(text => text.includes('dSPACE')));
+  assert.match(await page.locator('.loc-zones dd').filter({hasText:'dSPACE'}).locator('a').first().getAttribute('href'), /floorplan.*hallID=NN/);
   const boothButtons = await booth.locator('.cand-actions button:visible').evaluateAll(buttons=>
     buttons.map(b=>Math.round(b.getBoundingClientRect().top)));
   assert.equal(new Set(boothButtons).size,1,'부스 선택·제외·취소 버튼은 같은 줄을 사용합니다.');
@@ -60,7 +61,7 @@ export async function passUiFlow(page, base) {
     assert.ok(consult.y < back.y && consult.width > back.width,'모바일의 상담 버튼은 독립된 첫 줄입니다.');
     assert.ok(back.y === print.y && back.height === print.height && Math.abs(back.width-print.width)<1);
   }
-  await page.getByRole('button',{name:'BLT 상담 신청'}).click();
+  await page.getByRole('button',{name:'상담 신청 체험'}).click();
   const contactPlan = await page.locator('.ops-plan').innerText();
   assert.match(contactPlan, /SDV at Scale/);
   assert.match(contactPlan, /dSPACE/);

@@ -54,7 +54,7 @@ export function surveyRequest(){
  const profile=approvedProfile(),record=read<{request:CesRequest;summary:string;profileIds:string[]}>(key+'.submitted');
  if(!record?.request?.primary?.goal||!profile||!profile.businesses.some(b=>b.id===record.request.primary.businessId))return null;
  const draft=getDraft();
- return {...record.request,targets:draft.targets,excludedActivities:draft.excludedSessions,confirmedAccess:draft.confirmedAccess,deniedAccess:draft.deniedAccess}
+ return {...record.request,targets:draft.targets,excludedCompanies:read<string[]>('excluded.'+cesVersion.editionId)??[],excludedActivities:draft.excludedSessions,confirmedAccess:draft.confirmedAccess,deniedAccess:draft.deniedAccess}
 }
 export function surveySummary(){return read<{summary:string}>(key+'.submitted')?.summary??''}
 function businessOf(p:Profile,g:Aim){return p.businesses.find(b=>b.id===g.businessId)??p.businesses[0]!}

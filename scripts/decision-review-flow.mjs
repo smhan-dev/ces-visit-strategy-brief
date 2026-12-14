@@ -45,7 +45,7 @@ export async function reviewDecisionFlow(page, base) {
     ),
     null,
   );
-  await page.getByRole('button', { name: 'BLT 상담 신청' }).click();
+  await page.getByRole('button', { name: '상담 신청 체험' }).click();
   const receipt = await page.locator('.ops-plan').innerText();
   assert.match(receipt, /상한 초과/);
   assert.match(receipt, /\$1,750/);

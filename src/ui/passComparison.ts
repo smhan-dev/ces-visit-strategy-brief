@@ -10,6 +10,7 @@ import { validateCesTripDraft } from '../events/ces2027/trip.js';
 import type { View, ViewContext } from '../router.js';
 import { getActiveSlot, getDraft, isSubmitted } from '../store.js';
 import { h } from './dom.js';
+import {missing} from './refine.js';
 import {surveyRequest} from './survey.js';
 import { multiDayResult } from './tripComparison.js';
 
@@ -121,6 +122,7 @@ function display(ctx: ViewContext, final: boolean, first=false) {
     const item = days[0]!.unlisted[Number(check.id.split('/')[1])];
     if (item) check.reason = item.name + ' · ' + check.reason;
   }
+  if (!trip.plans.length && submitted)return missing(trip,ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
   const companyMatches = {
     edition: CES_COMPANY_CATALOG.edition,

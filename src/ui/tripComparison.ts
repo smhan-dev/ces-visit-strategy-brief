@@ -1,3 +1,9 @@
+import {datesPanel,objectiveDetails} from './refine.js';
+import {surveyRequest,surveySummary} from './survey.js';
+import {historyPanel,savePlan,savedPlan} from './selection.js';
+import {compareVisits} from '../events/ces2027/firstPlan.js';
+import {button,note} from './input.js';
+import {getActiveSlot,getDraft} from '../store.js';
 import { appHref } from '../base.js';
 import { DATE_SHORT } from '../data/labels.js';
 import { toHHMM } from '../engine/time.js';
@@ -44,7 +50,7 @@ export function budgetLabel(price: PassPlanPrice) {
 }
 
 export function reviewOnly(trip: Trip, plan: Plan) {
-  return !plan.selectable || trip.decision.limit && plan.price.state !== 'confirmed';
+  return trip.additionalOnly || (trip.primaryStatus==="unmet" && !!plan.objectives.length) || !plan.selectable || trip.decision.limit && plan.price.state !== 'confirmed';
 }
 
 export function actionLabel(trip: Trip, plan: Plan) {
@@ -246,6 +252,7 @@ function spendChange(choice: Plan, base: Plan) {
 export function planChanges(choice: Plan, base: Plan) {
   const isBase = choice.id === base.id;
   if (isBase && !choice.missedMust.length) return null;
+  const moved=compareVisits(base,choice).moved;
   const multiple = choice.days.length > 1;
   const changes = choice.days.flatMap(day => {
     const before = base.days.find(d => d.date === day.date);
@@ -256,8 +263,8 @@ export function planChanges(choice: Plan, base: Plan) {
         h('time', null, multiple ? h('span', {class:'block'}, DATE_SHORT[day.date]!.split('(')[0]) : null, toHHMM(stop.start)),
         h('strong', null, activityTitle(stop.activityId)), h('small', null, stopPlace(stop)));
     return [
-      ...added.map(stop => row('추가', stop)),
-      ...lost.map(stop => row(added.some(other => other.start < stop.end && stop.start < other.end)
+      ...added.filter(s=>!moved.some(m=>m.id===s.activityId)).map(stop => row('추가', stop)),
+      ...lost.filter(s=>!moved.some(m=>m.id===s.activityId)).map(stop => row(added.some(other => other.start < stop.end && stop.start < other.end)
         ? '겹쳐 제외' : '제외', stop)),
     ];
   });
@@ -267,7 +274,8 @@ export function planChanges(choice: Plan, base: Plan) {
     choice.missedMust.length ? h('p', {class:'switch-missed'}, h('strong',null,'빠지는 필수 방문 '),
       choice.missedMust.map(m => activityTitle(m.id)).join(' · ')) : null,
     changes,
-    !isBase && choice.pass && base.pass && !changes.length
+    moved.map(m=>h('div',{class:'switch-event'},h('span',null,'시간 변경'),h('time',null,DATE_SHORT[m.before!.date]+' '+toHHMM(m.before!.start)+' → '+DATE_SHORT[m.after.date]+' '+toHHMM(m.after.start)),h('strong',null,activityTitle(m.id)))),
+    !moved.length && !isBase && choice.pass && base.pass && !changes.length
       ? h('p',{class:'pc-caption'},'기본안과 방문 활동이 같습니다.') : null);
 }
 
@@ -304,15 +312,18 @@ export function multiDayResult(
   final: boolean, firstView=false,
 ) {
   const saved = getPassChoice();
+  const stored=savedPlan();
+  const survey=surveyRequest();
+  const purpose=survey?surveySummary():getActiveSlot()==='sensor-example'?'차량용 센서 검증 · 예시':getDraft().primaryNote??'';
+  const baseline=trip.plans.find(p=>p.id===trip.recommendedPlanId)??trip.plans.find(p=>p.id===trip.decision.previewPlanId)??trip.plans[0]!;
   const remembered = saved?.viewedFor === signature || saved?.confirmedFor === signature ? saved.key : null;
   const lookup = (id: string | null | undefined) => trip.plans.find((p) => p.id === id);
-  let current =
-    lookup(remembered) ??
+  let current = firstView?baseline: (final&&saved?.previewFor!==signature&&stored?.signature===signature?lookup(stored.key):lookup(remembered)) ??
     lookup(trip.decision.previewPlanId) ??
     lookup(trip.decision.compareIds[0]) ??
     trip.plans[0]!;
   if (
-    final &&
+    final && !(stored?.signature===signature&&current.id===stored.key) &&
     (!current.pass ||
       current.id !== saved?.key ||
       (reviewOnly(trip, current) ? saved?.previewFor : saved?.confirmedFor) !== signature)
@@ -322,7 +333,8 @@ export function multiDayResult(
       node: h(
         'section',
         { class: 'wrap pc-page' },
-        h('h1', null, '방문안을 선택하십시오'),
+        h('h1', null, stored?'저장한 방문안':'방문안을 선택하십시오'),
+        historyPanel(true),
         nav('/compare', '패스별 방문안 비교'),
       ),
     };
@@ -331,8 +343,24 @@ export function multiDayResult(
   function nav(path: string, label: string) {
     return h('a', { class: 'btn btn-secondary', href: appHref(path), 'data-link': true }, label);
   }
+  const selectedStops=new Map<string,string>();
   function render(p: Plan) {
     current = p;
+    const recommended=p.id===trip.recommendedPlanId;
+    const lead=p.days.flatMap(day=>day.stops).find(s=>p.objectives.some(o=>o.rank===1&&o.activityIds.includes(s.activityId)))??p.days.flatMap(day=>day.stops)[0];
+    const proof=lead?.evidence[0]?.source.text;
+    const firstVisit=lead?activityTitle(lead.activityId):'';
+    const decision=h('div',{class:'ux-decision'},
+      h('div',null,note(recommended?'추천 패스':reviewOnly(trip,p)?'검토용 방문안':'선택 가능한 패스'),h('h2',null,p.label),
+       lead?h('p',null,h('strong',null,firstVisit),proof?' · '+proof:' · '+lead.reasons[0]):null),
+      h('div',null,note('1인 추가 입장비'),h('strong',{class:'ux-amount'},priceText(p.price))));
+    const editConditions=()=>ctx.navigate('/brief');
+    const choose=()=>{
+       const review=reviewOnly(trip,p);
+       savePlan(p,signature,review,costSummary(trip,p),purpose);
+       openPlanDetail(p.id,signature,review);
+       ctx.navigate('/plan')
+    };
     detail.dataset.currentChoice = p.id;
     controls
       .querySelectorAll('button')
@@ -347,11 +375,19 @@ export function multiDayResult(
           h('p',null,toHHMM(first.start),' · ',activityTitle(first.activityId))):null),
         p.days.some(d=>d.stops.some(stop=>stopZone(stop)==='lvcc-west'))?
           h('figure',{class:'final-photo'},h('img',{src:appHref('/assets/images/'+photo.file),alt:photo.alt}),h('figcaption',null,photo.caption)):null)
-        : planChanges(p, trip.plans[0]!) ?? '',
+        : firstView?decision:planChanges(p, baseline) ?? '',
+      firstView&&trip.plans.length>1?h('div',{class:'ux-inline-links'},nav('/compare','패스별 비교'),button('방문지 수정',()=>ctx.navigate('/booths'))):'',
+      !final&&survey?(datesPanel(trip,ctx)??''):'',
+      p.noExtraBenefit&&!firstView&&!final?note('더 저렴한 안과 비교해 추가되는 방문이 없습니다.'):'',
+      p.budgetAlternative?note('예산에 맞추기 위해 일부 방문을 조정한 안입니다.'):'',
+      p.preferenceReason&&(survey?.preference||survey?.density)?note(p.preferenceReason):'',
+      p.overBy===null&&p.minimumOverBy?note('최소 초과액 · '+usd(p.minimumOverBy)+' · 추가금 확인 필요'):'',
+      p.price.state==='over-limit'&&p.overBy===null&&!p.minimumOverBy?note('상한 초과 · 추가금 확인 필요'):'',
       ...p.review.map(reason=>h('p',{class:'pc-caption'},reason)),
       ...(p.overBy?[h('p',null,'예산 초과액 · '+usd(p.overBy))]:[]),
       ...(p.pass ? [h('details', {class:'pc-disclosure'},
         h('summary', null, '구매 항목과 금액'),
+        p.purchaseLabel?h('p',null,p.purchaseLabel):null,
         h('p',null,trip.registrationDate,' 등록 기준 · ',sourceLink('공식 패스 가격',trip.priceEvidence.passSource)),
         p.pass.options.map(o => h('p', null, o.label, ' · ', moneyNode(o), o.conditional ? ' · ' + o.conditional : '')))] : []),
       ...p.separateTickets.map((t) =>
@@ -371,13 +407,14 @@ export function multiDayResult(
         ? [h('p', { class: 'small' }, '보유 항목 · ' + p.pass.alreadyPurchased.join(', '))]
         : []),
       pendingNotice(trip, p) ?? '',
+      survey?objectiveDetails(trip,p):'',
       ...(p.omitted.length?[h('details',{class:'pc-disclosure'},h('summary',null,'일정에서 빠진 활동과 사유'),
         p.omitted.map(o=>h('p',null,activityTitle(o.id),' · ',o.reasons.join(' '))))]:[]),
       ...p.days.map((d) =>
         h(
           'section',
           { 'aria-label': d.date },
-          h('h2', null, DATE_SHORT[d.date] + ' · ' + d.availStart + '–' + d.availEnd),
+          h('h2', null, DATE_SHORT[d.date] + (d.availStart==='00:00'&&d.availEnd==='23:59'?' · 종일':' · ' + d.availStart + '–' + d.availEnd)),
           d.stops.length
             ? itinerary(
                 dayPlan,
@@ -386,7 +423,7 @@ export function multiDayResult(
                   lunch: d.lunch,
                   moves: d.stops.filter((s) => s.transition === 'cross-zone').length,
                 },
-                final,
+                final,selectedStops.get(d.date),id=>selectedStops.set(d.date,id),
               )
             : h('p', null, '배정된 방문이 없습니다.'),
           d.lunchWarning ? h('p', null, d.lunchWarning) : null,
@@ -420,7 +457,7 @@ export function multiDayResult(
                       ctx.navigate('/consult');
                     },
                   },
-                  'BLT 상담 신청',
+                  '상담 신청 체험',
                 )
               : null,
             nav('/compare', '패스 비교로 돌아가기'),
@@ -439,15 +476,15 @@ export function multiDayResult(
                   {
                     class: 'btn btn-primary',
                     type: 'button',
-                    onclick: () => {
-                      openPlanDetail(p.id, signature, reviewOnly(trip, p));
-                      ctx.navigate('/plan');
-                    },
+                    onclick:choose,
                   },
                   actionLabel(trip, p),
                 )
               : null,
+            firstView&&trip.plans.length>1?nav('/compare','패스별 비교'):null,
             nav('/booths', '기업·활동 수정'),
+            button('조건 수정',editConditions),
+            survey?button('목적 수정',()=>ctx.navigate('/purpose')):null,
           ),
     );
   }
@@ -460,10 +497,13 @@ export function multiDayResult(
       if (!distinct.has(key) || id === current.id) distinct.set(key, plan);
     }
     for (const p of distinct.values()) {
-      controls.append(passChoiceButton(p, () => {
+      const option=passChoiceButton(p, () => {
         setPassChoice(p.id, null, signature);
         render(p);
-      }));
+      });
+      const hint=[p.id===trip.recommendedPlanId?'추천':'',stored?.signature===signature&&stored.key===p.id?(stored.review?'검토안':'저장한 안'):''].filter(Boolean).join(' · ');
+      if(hint)option.querySelector('.pc-choice-name')?.append(h('small',{class:'choice-note'},hint));
+      controls.append(option);
     }
   }
   render(current);
@@ -474,11 +514,15 @@ export function multiDayResult(
       'section',
       { class: final ? 'wrap pc-page pc-final' : 'wrap pc-page' },
       h('h1', null, title),
-      final ? null : purchaseConclusion(trip),
+      purpose?h('p',{class:'ux-purpose'},survey?getDraft().companyName+' · ':'',purpose):null,
+      getActiveSlot()!=='own'?h('div',{class:'ux-sample no-print'},note('가상 의뢰 · '+trip.registrationDate+' 등록 기준 · 행사 자료 '+trip.version.rules.slice(0,10)),
+      h('a',{href:appHref('/apply'),'data-link':true},'내 방문 계획 신청')):null,
+      final||firstView&&!trip.additionalOnly ? null : purchaseConclusion(trip),
       !final && trip.nextAction ? h('p',{class:'pc-caption'},trip.nextAction):null,
-      final ? null : h('p', {class:'pc-cost-label'}, '출장 전체 1인 추가 입장비'),
-      final ? null : controls,
+      final||firstView ? null : h('p', {class:'pc-cost-label'}, '출장 전체 1인 추가 입장비'),
+      final||firstView ? null : controls,
       detail,
+      final?historyPanel():null,
     ),
   };
 }
