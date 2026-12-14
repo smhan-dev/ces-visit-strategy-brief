@@ -1,5 +1,6 @@
 import type {Activity, Brief, DateId} from '../../engine/types.js';
 import {DATE_SHORT, ZONE_LABELS} from '../../data/labels.js';
+import {SAMPLE_DATASET} from '../../data/sample.js';
 import {PASS_SOURCES} from '../../data/sources.js';
 import {CES_COMPANY_CATALOG, scheduledBoothIds} from './companyCatalog.js';
 import {exhibitHours, shuttle, visitFacts} from './visitFacts.js';
@@ -28,7 +29,8 @@ const choices = new Map<string, VisitChoice[]>();
 const stops = new Map<string, Activity>();
 const catalog = new Map(CES_COMPANY_CATALOG.registrations.map((c) => [c.id, c]));
 for (const record of visitFacts) {
-  const company = catalog.get(record.id)!;
+  const company = catalog.get(record.id);
+  if (!company) continue;
   const list: VisitChoice[] = [];
   for (const place of record.places) {
     const location = place.pavilion || (place.shared ? '공동 배정 장소' : place.zone ? '전시 부스' : '배정 장소');
@@ -37,7 +39,10 @@ for (const record of visitFacts) {
     if (place.map) sources.push({label: '행사장 도면', url: place.map});
     if (place.pavilionSource) sources.push({label: '공동관 참가 명단', url: place.pavilionSource});
     const id = ['ces27', record.id, place.floor ?? place.site, place.level ?? '', place.number].join('/');
-    const legacy = scheduledBoothIds[record.id];
+    // The original activity alias belongs to one verified location, not every future booth.
+    const alias = scheduledBoothIds[record.id];
+    const legacy = alias && SAMPLE_DATASET.activities.some(a => a.id === alias &&
+      a.facts.venue.zone === place.zone && a.facts.venue.booth === '#' + place.number) ? alias : undefined;
     const activityId = place.zone ? legacy ?? ['ces27-exhibit', place.floor, place.level ?? '', place.number].join('-') : undefined;
     list.push({id, companyId: record.id, companyName: company.name, label,
       note: place.site + (place.zone ? place.shared ? ' · 공동 배정 위치까지 안내합니다. 기업별 상담 위치와 담당자 참석은 미확인입니다.' : ' · 전시 구역 방문이 가능합니다. 담당자 참석은 미확인입니다.'

@@ -147,7 +147,7 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
     const skipped: SkippedItem[] = option?.skipped ?? desired.map((a) => {
       const eligibility = evaluateEligibility(a, merged, cfg);
       const access = a.facts.access;
-      const track = access.kind === 'track' ? ds.tracks.find((t) => t.id === access.trackId)?.name ?? access.trackId : '';
+      const track = access.kind === 'track' ? ds.tracks.find((t) => t.id === access.trackId)?.name ?? '상품 확인이 필요한' : '';
       const reason = !eligibility.eligible ? eligibility.reasons.join(' ')
         : !spec.admits(a) ? `‘${spec.label}’ 구매안에는 ${track ? `${track} 트랙이 포함되지 않아` : '이 활동의 입장이 포함되지 않아'} 넣을 수 없습니다.`
           : rec.conflicts[0]?.text ?? '이 구매안으로 함께 배치할 수 있는 조합이 없습니다.';

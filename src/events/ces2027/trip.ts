@@ -10,6 +10,7 @@ import type { Brief, LunchSlot, PassAnalysis, Stop } from '../../engine/types.js
 import { briefToDraft, validateAll, type BriefDraft, type FieldError } from '../../engine/validate.js';
 import { allocateTrip, compareOrder, type TripCandidate } from '../../headless/trip.js';
 import { planCesDay, prepareCesVisit } from './dayPlan.js';
+import { supportsOccurrence } from './intent.js';
 import { visitChoices } from './visits.js';
 import { CES_DATASET } from './program.js';
 import { cesPurchasePlans } from './purchasePlans.js';
@@ -200,10 +201,10 @@ export function scheduleTrip(
     )
       continue;
     const priority = priorities.get(a.id);
-    const rel = relevance(a, brief, dataset);
+    const rel = policyRules ? undefined : relevance(a, brief, dataset);
     const suggested = policyRules
       ? policyRules.ranks.has(a.id)
-      : a.type !== 'booth' && (rel.autoCandidate || suggestedSessions.has(a.id));
+      : a.type !== 'booth' && (rel?.autoCandidate || suggestedSessions.has(a.id));
     if (!priority && !suggested) continue;
     const dayIndexes = briefs.flatMap((b, i) => (evaluateEligibility(a, b, cfg).eligible ? [i] : []));
     eligible.set(a.id, dayIndexes);
@@ -215,7 +216,7 @@ export function scheduleTrip(
         objectiveRank: policyRules?.ranks.get(a.id) ?? a.planner.objectiveRank,
         score: policyRules
           ? 1 + Number(a.planner.roles.includes(brief.role))
-          : rel.score + (suggestedSessions.has(a.id) ? 3 : 0),
+          : rel!.score + (suggestedSessions.has(a.id) ? 3 : 0),
       });
   }
   // With no candidates on any other day the same daily request must yield the same alternatives.
@@ -464,14 +465,13 @@ export function planCesTrip(input: CesTripBrief | Brief) {
 // Keep their explicit activities, but do not promote a secondary-only trip.
 function legacyPrimary(brief: Brief, context: Pick<ReturnType<typeof prepareCesVisit>, 'objectiveGroups'>) {
   if (!brief.additionalObjectives?.length || brief.counterpart === 'other') return;
-  const direct = new Set(
-    context.objectiveGroups[0]!.matches.flatMap((m) => m.priority.map((c) => c.company.id)),
-  );
+  const matches = context.objectiveGroups[0]!.matches.flatMap((m) => m.priority);
+  const direct = new Set(matches.map((m) => m.company.id));
   const ids = new Set(
     [...direct].flatMap((id) => visitChoices(id).flatMap((v) => (v.activityId ? [v.activityId] : []))),
   );
   for (const a of CES_DATASET.activities)
-    if (a.facts.program?.registrations.some((r) => direct.has(r.id))) ids.add(a.id);
+    if (a.facts.program && matches.some((m) => supportsOccurrence(m, a.facts.program!))) ids.add(a.id);
   return ids;
 }
 
@@ -661,7 +661,8 @@ export function decide(
         : complete;
   const priceChecks = possible.flatMap((p) => {
     const lower = p.price.knownLower;
-    if (lower === null || !p.price.unknown.length || p.price.conditional) return [];
+    if (lower === null || !p.price.unknown.length || p.price.conditional || p.pass?.pendingTrackIds?.length)
+      return [];
     const sameVisits = (other: TripPlan) =>
       other.days
         .flatMap((d) => d.activityIds)

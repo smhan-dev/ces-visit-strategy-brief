@@ -42,6 +42,7 @@ export interface Intent {
 
 export function checkBusiness(b: Business) {
   const v = profileVocabulary;
+  if (!b || !Array.isArray(b.roles)) throw new RangeError('business · 사업 역할을 확인하십시오.');
   if (!Object.hasOwn(v.sectors, b.sector) && !Object.hasOwn(v.exceptionOptions.sector, b.sector))
     throw new RangeError('business.sector · 사업 분야를 확인하십시오.');
   if (!Object.hasOwn(v.items, b.item) && !Object.hasOwn(v.exceptionOptions.item, b.item))
@@ -55,7 +56,10 @@ const sessions = CES_DATASET.activities.filter((a) => a.facts.program);
 const unique = (a: string[] = []) => [...new Set(a)].sort();
 const role: Partial<Record<Purpose, CompanyGoal>> = {
   explore: 'explore',
-  compare: 'explore',
+  compare: 'compare',
+  'co-develop': 'co-develop',
+  license: 'license',
+  contract: 'contract',
   validate: 'validate',
   integrate: 'integrate',
   distribute: 'distribute',
@@ -72,6 +76,7 @@ export interface Opportunity {
   suggestions?: { code: string; label: string }[];
   categoryLabel?: string;
   requiredUse?: string;
+  standard?: string;
   direct: CompanyMatch[];
   conditional: CompanyMatch[];
   companyIds: string[];
@@ -88,6 +93,21 @@ export function opportunities(
 ) {
   const result: Opportunity[] = [];
   for (const [index, intent] of [primary, ...extra].entries()) {
+    if (!intent || typeof intent.goal !== 'string') throw new RangeError('goal · 방문 목적을 확인하십시오.');
+    for (const field of ['products', 'markets', 'topics', 'categories'] as const) {
+      const values = intent[field];
+      if (
+        values !== undefined &&
+        (!Array.isArray(values) || values.some((key) => typeof key !== 'string' || !key.trim()))
+      )
+        throw new RangeError(field + ' · 방문 대상 목록을 확인하십시오.');
+    }
+    if (
+      [intent.standard, intent.requiredUse, intent.businessId].some(
+        (v) => v !== undefined && typeof v !== 'string',
+      )
+    )
+      throw new RangeError('goal · 방문 조건을 확인하십시오.');
     const { goal } = intent;
     const business = intent.business ?? defaultBusiness;
     if (business) checkBusiness(business);
@@ -96,8 +116,6 @@ export function opportunities(
         ? cesChoices.sectorBrowse[business.sector as keyof typeof cesChoices.sectorBrowse]
         : undefined;
 
-    if (intent.markets?.some((m) => !m.trim()))
-      throw new RangeError('markets · 비어 있는 시장을 확인하십시오.');
     const rank = index === 0 ? 1 : (intent.rank ?? 2);
     if (!Number.isSafeInteger(rank) || (index && rank < 2))
       throw new RangeError('rank · 추가 목적 순위를 확인하십시오.');
@@ -172,7 +190,7 @@ export function opportunities(
       continue;
     }
     if (!Object.hasOwn(role, goal)) {
-      if (!['license', 'co-develop', 'contract', 'investor', 'pitch', 'meeting', 'other'].includes(goal))
+      if (!['investor', 'pitch', 'meeting', 'other'].includes(goal))
         throw new RangeError('goal · 방문 목적을 확인하십시오.');
       add(goal, '요청하신 거래·모집 또는 면담을 뒷받침할 개별 근거를 확인해야 합니다.');
       continue;
@@ -221,32 +239,33 @@ export function opportunities(
           add(product, '등록된 탐색 대상과 연결되지 않았습니다. 관심 분야를 선택하십시오.', { market });
           continue;
         }
-        const matches = matchCompanies(catalog, {
-          edition: catalog.edition,
-          product,
-          description: cesChoices.targets[product as keyof typeof cesChoices.targets].label,
-          requiredMarket: market,
-          goal: role[goal]!,
-          excluded: excluded.map((id) => catalog.edition + '/' + id),
-        });
         const application =
           intent.requiredUse?.trim() ||
           cesChoices.applicationRequirements.find(
             (rule) => rule.item === business?.item && rule.product === product && rule.goal === goal,
           )?.label;
+        const standard = intent.standard?.trim() || undefined;
+        const matches = matchCompanies(catalog, {
+          edition: catalog.edition,
+          product,
+          description: cesChoices.targets[product as keyof typeof cesChoices.targets].label,
+          requiredMarket: market,
+          requiredUse: application,
+          standard,
+          profileItem: business?.item,
+          goal: role[goal]!,
+          excluded: excluded.map((id) => catalog.edition + '/' + id),
+        });
         const hold =
           goal === 'validate' &&
+          !matches.priority.length &&
           ![...Object.values(cesChoices.testTargets), ...cesChoices.testTargetsRequireChoice].some(
             (key) => key === product,
           )
             ? '시험 대상을 구체적으로 선택하십시오.'
-            : intent.standard?.trim()
-              ? '요청 규격에 대한 별도 근거가 필요합니다.'
-              : application
-                ? '요청하신 사용 환경에 적용할 수 있는지 확인해야 합니다.'
-                : business?.rolePending && ['supply', 'buy', 'distribute'].includes(goal)
-                  ? '해당 품목의 공급 역할을 확인해야 합니다.'
-                  : '';
+            : business?.rolePending && ['supply', 'buy', 'distribute', 'contract'].includes(goal)
+              ? '해당 품목의 공급 역할을 확인해야 합니다.'
+              : '';
         const direct = hold ? [] : matches.priority;
         const conditional = hold
           ? [...matches.conditional, ...matches.priority.map((m) => ({ ...m, missing: [hold] }))]
@@ -255,7 +274,7 @@ export function opportunities(
         const activityIds = unique([
           ...booths(companyIds),
           ...sessions
-            .filter((a) => a.facts.program!.registrations.some((c) => companyIds.includes(c.id)))
+            .filter((a) => direct.some((m) => supportsOccurrence(m, a.facts.program!)))
             .map((a) => a.id),
         ]);
         const note =
@@ -265,7 +284,7 @@ export function opportunities(
               ? '제품과 역할의 근거를 확인했습니다.'
               : '방문 장소 또는 입장 조건을 확인해야 합니다.'
             : conditional.length
-              ? '거래 역할 또는 적용 범위를 확인해야 합니다.'
+              ? (conditional[0]?.missing[0] ?? '거래 역할 또는 적용 범위를 확인해야 합니다.')
               : '요청 조건을 뒷받침하는 직접 근거가 없습니다.');
         add(product, note, {
           market,
@@ -274,14 +293,25 @@ export function opportunities(
           companyIds,
           activityIds,
           requiredUse: application,
+          standard,
         });
       }
   }
   const key = (o: Opportunity) =>
-    JSON.stringify([o.rank, o.goal, o.target, o.market, o.businessId, o.requiredUse]);
+    JSON.stringify([o.rank, o.goal, o.target, o.market, o.businessId, o.requiredUse, o.standard]);
   return [...new Map(result.map((o) => [key(o), o])).values()].sort(
     (a, b) => a.rank - b.rank || key(a).localeCompare(key(b)),
   );
+}
+
+// A speaker affiliation alone cannot establish the subject of a business meeting.
+export function supportsOccurrence(
+  match: CompanyMatch,
+  occurrence: { id: string; registrations: { id: string }[] },
+) {
+  if (!occurrence.registrations.some((r) => r.id === match.company.id)) return false;
+  const ids = match.capability.occurrenceIds;
+  return ids ? ids.includes(occurrence.id) : match.capability.goal === 'explore';
 }
 
 function booths(ids: string[]) {

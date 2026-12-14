@@ -95,6 +95,7 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
   flex.sort((a, b) => a.id.localeCompare(b.id));
 
   const needLunch = lunchRequired(brief, cfg);
+  const mustArrive = new Set(brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId));
   const windows = new Map(flex.map((a) => [a.id, boothWindow(brief, cfg, a)]));
   const step = cfg.slotStepMin;
   const dur = cfg.boothVisitMin;
@@ -110,7 +111,9 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     // 5분 단위가 아닌 방문 제안 시각은 그 시각이어야만 일정이 성립할 때만 쓴다.
     const offGrid = placed.filter((p) => !p.fixed && p.start % cfg.slotStepMin !== 0).length;
     const transitions = placed.slice(1).map((p,i) => transfer(placed[i]!,p.activity,p.start,cfg,brief.date,resolve));
-    const key = [needLunch && !lunch ? 1 : 0, moves, transitions.filter((m) => m.status === 'unknown').length,
+    // A later booth can remove an unverified transfer before a required appointment.
+    const riskyArrivals = transitions.filter((m,i)=>m.status==='unknown' && mustArrive.has(placed[i+1]!.activity.id)).length;
+    const key = [needLunch && !lunch ? 1 : 0, riskyArrivals, moves, transitions.filter((m) => m.status === 'unknown').length,
       transitions.filter((m) => !m.steps.length).length, offGrid, sumStarts];
     if (!best || compareKey(key, best.key) < 0) {
       best = { result: { placed, lunch, lunchRequired: needLunch, moves, sameZoneMoves: same }, key };
@@ -121,14 +124,14 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
   // Try reserving lunch in each gap once, instead of enumerating every five-minute slot.
   const place = (fixedIndex: number, remaining: Activity[], reservedLunch: boolean) => {
     if (fixedIndex === fixed.length && !remaining.length) { evaluate(); return; }
-    if (best && best.key[0] === 0) {
+    if (best && best.key[0] === 0 && best.key[1] === 0) {
       const { moves: movesSoFar } = countMoves(current);
       const remZones = new Set<ZoneId>();
       for (const r of remaining) remZones.add(r.facts.venue.zone!);
       for (let i = fixedIndex; i < fixed.length; i++) remZones.add(fixed[i]!.zone);
       const lastZone = current.at(-1)?.zone;
       const minExtra = remZones.size === 0 ? 0 : lastZone === undefined ? remZones.size - 1 : remZones.has(lastZone) ? remZones.size - 1 : remZones.size;
-      if (movesSoFar + minExtra > best.key[1]) return;
+      if (movesSoFar + minExtra > best.key[2]) return;
     }
     const previous = current.at(-1);
     const insert = (a: Activity, fixedStop: Placed | undefined, rest: Activity[]) => {

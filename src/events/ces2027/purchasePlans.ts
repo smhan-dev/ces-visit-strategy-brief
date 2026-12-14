@@ -32,7 +32,7 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
   }
   const held = brief.heldPass === 'standard';
   const owned = new Set(held ? brief.ownedTracks ?? [] : []);
-  const name = (id: string) => ds.tracks.find((t) => t.id === id)?.name ?? id;
+  const name = (id: string) => ds.tracks.find((t) => t.id === id)?.name ?? '상품 확인 필요';
   // ‘트랙 추가’ 대상: 희망 목록이 요구하는 유료 트랙 + 엔진이 자동 추천해 Premium 안에 들어가는 회차의 트랙.
   // Premium 안만 자동 추천 회차를 담으면 같은 회차에 더 싼 구매 방법(Standard + 트랙)이 비교에서 빠진다.
   // 기본(보유 패스) 추천은 이전과 같이 지정하지 않은 트랙 회차를 자동으로 넣지 않는다.
@@ -47,7 +47,7 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
       : `유료 트랙(${passFacts.premiumFromTracks - 1}개까지, ${passFacts.premiumFromTracks}개부터 Premium 전환)`;
     return held ? `보유 Standard + ${text} 추가` : `Standard + ${text} 구매`;
   };
-  const neededList = [...needed];
+  const neededList = [...needed].filter(id=>ds.tracks.some(t=>t.id===id));
   const standardLabel = held ? '보유 Standard만 사용' : 'Standard 구매';
   const plans: PurchasePlanSpec[] = [
     { id: 'standard', label: standardLabel,
@@ -55,8 +55,9 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
       quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p), STANDARD) },
   ];
   if (needed.size) plans.push({
-    id: 'tracks', label: tracksLabel(neededList),
+    id: 'tracks', label: neededList.length ? tracksLabel(neededList) : '개별 구매 상품과 추가금 확인 필요',
     labelFor: (option) => {
+      if (option?.pass.pendingTrackIds?.length) return '개별 구매 상품과 추가금 확인 필요';
       const used = option?.pass.trackIds.filter((t) => !owned.has(t)) ?? [];
       return used.length ? tracksLabel(used) : standardLabel;
     },

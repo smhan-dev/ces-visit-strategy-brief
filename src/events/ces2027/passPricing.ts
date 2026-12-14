@@ -24,10 +24,15 @@ export interface CesQuoteOptions {
 export function quoteCesActivities(activities: readonly Activity[], brief: Brief, ds: Dataset, pricing: Pricing, quoteOptions: CesQuoteOptions = {}): PassAnalysis {
   const tracks = new Set<string>();
   const alreadyPurchased = new Set<string>();
+  const pending = new Set<string>();
   const tickets = new Map<string, {label:string; amount:number}>();
   for (const a of activities) {
     const access = a.facts.access;
     if (access.kind === 'track') {
+      if (access.productUnverified) {
+        pending.add(a.id);
+        continue;
+      }
       tracks.add(access.trackId);
       if (brief.heldPass === 'standard' && brief.ownedTracks?.includes(access.trackId))
         alreadyPurchased.add(ds.tracks.find((t) => t.id === access.trackId)?.name ?? access.trackId);
@@ -37,10 +42,45 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
       tickets.set(a.id, {label:a.facts.title, amount:access.amount});
   }
   const force = !!quoteOptions.forcePremium;
-  const result = analyzePass([...tracks], brief, ds, pricing, [...tickets.values()], force);
+  const estimate = (b: Brief) => {
+    const result = analyzePass([...tracks], b, ds, pricing, [...tickets.values()], force);
+    if (!pending.size || force || b.heldPass === 'premium' || result.mode === 'premium-only') return result;
+    // The activity is paid, but no sale item has been established. Do not count it
+    // toward upgrade thresholds, presume a separate item per session, or credit ownership.
+    const label = '개별 구매 상품과 추가금 확인 필요';
+    const reason =
+      '회차와 판매 상품의 연결이 미확인입니다. 보유권 적용과 개별 구매 가능 여부를 확인해야 합니다.';
+    const unknown: UnknownItem = { label, reason };
+    const options = result.options.map((o): PassOption => {
+      if (o.id === 'premium' || o.id === 'held-standard-upgrade' || o.unavailable) return o;
+      const add = (m: Money) => ({ ...m, unknown: [...m.unknown, unknown] });
+      const spend = add(o.spend);
+      return {
+        ...o,
+        spend,
+        listPrice: o.listPrice ? add(o.listPrice) : null,
+        label: o.label + ' · ' + label,
+        shortLabel: label,
+        budget: checkBudget(spend, b.budgetUsd, o.conditional),
+        notes: [reason, ...o.notes.filter((note) => !note.includes('추가 입장비'))],
+      };
+    });
+    if (!options.some((o) => o.id === 'premium' || o.id === 'held-standard-upgrade'))
+      options.push(...analyzePass([...tracks], b, ds, pricing, [...tickets.values()], true).options);
+    return {
+      ...result,
+      mode: 'standard-or-premium' as const,
+      pendingTrackIds: [...pending].sort(),
+      phrase: label + ' · Premium 포함',
+      shortLabel: label,
+      options,
+      breakEvenAddonUsd: null,
+    };
+  };
+  const result = estimate(brief);
   if (brief.budgetPolicy === 'limit' && brief.heldPass === 'none' && brief.delegation === 'secured' &&
       result.options.some((o) => o.conditional)) {
-    const regular = analyzePass([...tracks], {...brief,delegation:'none'}, ds, pricing, [...tickets.values()], force);
+    const regular = estimate({...brief,delegation:'none'});
     const publicIds = {standard:'public-standard','standard-tracks':'public-standard-tracks',premium:'public-premium'} as const;
     for (const o of regular.options) {
       if (o.id === 'standard' || o.id === 'standard-tracks' || o.id === 'premium')
@@ -61,6 +101,8 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
  * 트랙 단가는 확인되지 않았으므로 금액 대신 미확인 항목으로 남긴다.
  */
 export function analyzePass(trackIdsRaw: string[], brief: Brief, ds: Dataset, pricing: Pricing, tickets: NonNullable<PassOption['tickets']> = [], forcePremium = false): PassAnalysis {
+  if (trackIdsRaw.some(id => !ds.tracks.some(t => t.id === id)))
+    throw new RangeError('trackIds · 판매 목록에서 확인된 상품만 견적할 수 있습니다.');
   const pass = analyzeBasePass(trackIdsRaw, brief, ds, pricing, forcePremium);
   if (!tickets.length) return pass;
   const total = tickets.reduce((sum, ticket) => sum + ticket.amount, 0);

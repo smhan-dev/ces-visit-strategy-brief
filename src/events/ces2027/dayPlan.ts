@@ -8,6 +8,7 @@ import { PRICING } from '../../data/pricing.js';
 import { PLAN_CONFIG } from '../../config.js';
 import { applyBoothSelection, planFromSelection } from '../../engine/plan.js';
 import { discoverBooths } from '../../engine/discover.js';
+import { supportsOccurrence } from './intent.js';
 import { matchObjectives } from './objectives.js';
 import { comparePassPlans } from '../../engine/passPlans.js';
 import { createShared, sharedScheduler } from '../../engine/recommend.js';
@@ -36,7 +37,7 @@ export function prepareCesVisit(brief: Brief) {
   const {companyMatches, groups:objectiveGroups, rankByRegistration} = matchObjectives(brief);
   const recommended = new Set(companyMatches.priority.map((m) => m.company.id));
   const suggestedSessions = new Set(CES_DATASET.activities.filter((a) =>
-    a.facts.program?.registrations.some((r) => recommended.has(r.id))).map((a) => a.id));
+    a.facts.program && companyMatches.priority.some(m=>supportsOccurrence(m,a.facts.program!))).map((a) => a.id));
   const eligibleCompanies = new Set([...recommended, ...companyMatches.conditional.map((m) => m.company.id)]);
   const visits = selectedVisits(brief, eligibleCompanies);
   // 현재 조건에서 빠진 기업 활동은 계산에서만 빼고 고객의 선택은 그대로 둔다.

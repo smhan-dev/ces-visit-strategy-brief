@@ -1,5 +1,17 @@
 // Product vocabulary, registrations and the scope of each claim belong to one event edition.
-export type CompanyGoal = 'explore' | 'integrate' | 'validate' | 'distribute' | 'buy' | 'other';
+export const COMPANY_GOALS = [
+  'explore',
+  'compare',
+  'integrate',
+  'validate',
+  'distribute',
+  'buy',
+  'co-develop',
+  'license',
+  'contract',
+  'other',
+] as const;
+export type CompanyGoal = (typeof COMPANY_GOALS)[number];
 
 export interface Evidence {
   text: string;
@@ -14,6 +26,11 @@ export interface Capability {
   relatedProducts?: readonly string[];
   // This market describes where this company performs this role, not its HQ or booth.
   markets?: readonly string[];
+  standards?: readonly string[];
+  uses?: readonly string[];
+  // Only explicit evidence can turn a general product into a comparable offering.
+  profileItems?: readonly string[];
+  occurrenceIds?: readonly string[];
   supportingRole?: boolean;
   evidence: Evidence;
   question: string;
@@ -26,6 +43,7 @@ export interface CompanyRegistration {
   categories?: readonly string[];
   checked: string;
   product: Evidence;
+  business?: Evidence | null;
   participation: Evidence | null;
   meeting: Evidence | null;
   locations: readonly string[];
@@ -45,6 +63,9 @@ export interface CompanyRequest {
   description: string;
   goal: CompanyGoal;
   requiredMarket?: string;
+  requiredUse?: string;
+  standard?: string;
+  profileItem?: string;
   excluded?: readonly string[];
 }
 
@@ -55,9 +76,17 @@ export interface CompanyMatch {
   missing: string[];
 }
 
-export function productKeys(catalog: CompanyCatalog, request: Pick<CompanyRequest,'description'|'product'>) {
+export function productKeys(
+  catalog: CompanyCatalog,
+  request: Pick<CompanyRequest, 'description' | 'product'>,
+) {
   if (Object.hasOwn(catalog.vocabulary, request.product)) return new Set([request.product]);
-  const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[\s·-]+/g, ' ').trim();
+  const normalize = (s: string) =>
+    s
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s·-]+/g, ' ')
+      .trim();
   const description = normalize(request.description);
   const compact = description.replaceAll(' ', '');
   const products = new Set<string>();
@@ -84,13 +113,15 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
   const conditional: CompanyMatch[] = [];
   const seen = new Set<string>();
   for (const company of catalog.registrations) {
-    if (!company.id || seen.has(company.id)) throw new Error('행사 내 기업 등록 ID가 비어 있거나 중복됐습니다.');
+    if (!company.id || seen.has(company.id))
+      throw new Error('행사 내 기업 등록 ID가 비어 있거나 중복됐습니다.');
     seen.add(company.id);
     const key = catalog.edition + '/' + company.id;
     if (request.excluded?.includes(key)) continue;
     let best: CompanyMatch | undefined;
     for (const capability of company.capabilities) {
-      if (capability.goal !== request.goal) continue;
+      const adjacent = request.goal === 'compare' && capability.goal === 'explore';
+      if (capability.goal !== request.goal && !adjacent) continue;
       if (
         !capability.evidence.text.trim() ||
         !capability.evidence.section.trim() ||
@@ -103,18 +134,40 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
       if (!relevant) continue;
       const direct = [...products].every((p) => capability.products.includes(p));
       const missing: string[] = [];
+      if (
+        adjacent ||
+        (request.goal === 'compare' &&
+          request.profileItem &&
+          !capability.profileItems?.includes(request.profileItem))
+      ) {
+        missing.push('같은 용도와 제품 유형을 비교할 수 있는지 확인해야 합니다.');
+      }
+      if (request.standard && !capability.standards?.includes(request.standard))
+        missing.push('요청 규격에 대한 별도 근거가 필요합니다.');
+      if (request.requiredUse && !capability.uses?.includes(request.requiredUse))
+        missing.push('요청하신 사용 환경에 적용할 수 있는지 확인해야 합니다.');
       if (!direct) missing.push('요청 제품에 적용 가능한지 확인해야 합니다.');
       if (capability.supportingRole) {
         const product = request.description.trim();
-        const role = request.goal === 'distribute'
-          ? (product ? `‘${product}’ 같은 타사 완제품을 직접 유통하는지` : '타사 완제품을 직접 유통하는지')
-          : '요청한 거래를 직접 맡는지';
+        const role =
+          request.goal === 'distribute'
+            ? product
+              ? `‘${product}’ 같은 타사 완제품을 직접 유통하는지`
+              : '타사 완제품을 직접 유통하는지'
+            : '요청한 거래를 직접 맡는지';
         missing.push(`이 회사가 ${role} 확인해야 합니다.`);
       }
       if (request.requiredMarket && !capability.markets?.includes(request.requiredMarket)) {
         missing.push(`${request.requiredMarket} 시장에서 해당 역할을 수행하는지 확인해야 합니다.`);
       }
-      if (!best || missing.length < best.missing.length) best = { key, company, capability, missing };
+      if (
+        !best ||
+        missing.length < best.missing.length ||
+        (missing.length === best.missing.length &&
+          capability.goal === request.goal &&
+          best.capability.goal !== request.goal)
+      )
+        best = { key, company, capability, missing };
     }
     if (best) (best.missing.length ? conditional : priority).push(best);
   }

@@ -59,7 +59,7 @@ export type Access =
   | { kind: 'separate-ticket'; amount: number }
   /** confirmed: 고객이 해당 자격·초청을 확보했다고 입력함(남은 조건은 reason에 적는다) */
   | { kind: 'conditional'; reason: string; confirmed?: boolean }
-  | { kind: 'track'; trackId: string }
+  | { kind: 'track'; trackId: string; productUnverified?: boolean }
   | { kind: 'invite-only'; listedUnderStandardFilter: boolean };
 
 /** 공개 사실 필드 */
@@ -272,6 +272,7 @@ export interface PassOption {
 export type PassMode = 'standard-only' | 'standard-or-premium' | 'premium-only' | 'held-covers';
 
 export interface PassAnalysis {
+  pendingTrackIds?: string[];
   alreadyPurchased?: string[];
   mode: PassMode;
   trackIds: string[];

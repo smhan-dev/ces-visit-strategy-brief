@@ -2,6 +2,7 @@ import { toMin } from '../../engine/time.js';
 import { EVENT, PLAN_CONFIG } from '../../config.js';
 import { evaluateEligibility } from '../../engine/eligibility.js';
 import { compareOrder, objectiveOrder } from '../../headless/trip.js';
+import { supportsOccurrence } from './intent.js';
 import { accessDataset } from './dayPlan.js';
 import { cesVersion, normalizeRequest, type CesRequest, type Normalized } from './request.js';
 import { decide, scheduleTrip, type TripPlan, type VisitDay, type VisitPolicy } from './trip.js';
@@ -20,6 +21,16 @@ const risks = (p: TripPlan) =>
 
 function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof accessDataset>): VisitPolicy {
   const booths = new Set(dataset.activities.filter((a) => a.type === 'booth').map((a) => a.id));
+  const optionalFees = new Set(
+    dataset.activities
+      .filter(
+        (a) =>
+          a.facts.access.kind === 'separate-ticket' &&
+          !q.ownedTickets?.includes(a.id) &&
+          !n.targets.some((t) => t.refId === a.id),
+      )
+      .map((a) => a.id),
+  );
   const coverageOrder = objectiveOrder(
     n.goals,
     n.targets.map((t) => t.refId),
@@ -46,6 +57,9 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
     pendingMust: n.pending.filter((p) => p.required).map(({ id, reason }) => ({ id, reason })),
     preference(ids, days) {
       const order = coverage(ids);
+      // Avoid a paid automatic filler if the same objectives and requests are already met.
+      if (q.budgetPreference !== 'flexible')
+        order.splice(order.length - 1, 0, ids.filter((id) => optionalFees.has(id)).length);
       if (q.density === 'highlights') order.splice(order.length - 1, 0, ids.length);
       if (q.density === 'variety') order.push(-ids.length);
       order.push(-days.filter((d) => d.length).length);
@@ -94,6 +108,8 @@ function objectiveStatus(n: Normalized, ids: string[], limited: boolean) {
       businessId: g.businessId,
       target: g.target,
       market: g.market,
+      standard: g.standard,
+      requiredUse: g.requiredUse,
       status,
       activityIds: placed,
       note: g.note,
@@ -207,12 +223,17 @@ export function planCesRequest(q: CesRequest) {
           const companyIds = [...new Set([...assigned.map((v) => v.companyId), ...linked])];
           const evidence = n.goals.flatMap((g) =>
             g.direct
-              .filter((m) => companyIds.includes(m.company.id))
+              .filter(
+                (m) => companyIds.includes(m.company.id) && (!f.program || supportsOccurrence(m, f.program)),
+              )
               .map((m) => ({
                 companyId: m.company.id,
                 goal: g.goal,
                 businessId: g.businessId,
                 target: g.target,
+                market: g.market,
+                standard: g.standard,
+                requiredUse: g.requiredUse,
                 question: m.capability.question,
                 source: m.capability.evidence,
               })),
@@ -226,6 +247,9 @@ export function planCesRequest(q: CesRequest) {
                 goal: g.goal,
                 businessId: g.businessId,
                 target: g.target,
+                market: g.market,
+                standard: g.standard,
+                requiredUse: g.requiredUse,
                 question: '해당 분야에서 이번 행사에 소개하는 제품은 무엇입니까?',
                 source: company.product,
               });
@@ -265,6 +289,7 @@ export function planCesRequest(q: CesRequest) {
               level: map ? 'floor-link' : 'directory',
               coordinates: null,
               version: cesVersion.ledger,
+              snapshot: cesVersion.snapshot,
             },
             leg:
               prev && from
