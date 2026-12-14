@@ -1,8 +1,9 @@
 import type { View } from '../router.js';
 import { getActiveSlot, scopeDraft } from '../store.js';
 import { api, RequestError, setApprovedProfile, errorText } from './client.js';
-import type { Account, ApplicationRow, Application } from './contracts.js';
-import { board } from '../operator/board.js';
+import type { Account, CustomerHistory, Application } from './contracts.js';
+import { workspace } from '../operator/workspace.js';
+import { customerHistory } from '../ui/customerHistory.js';
 import { customerPortal } from '../ui/applicationPortal.js';
 import { failure, login } from '../ui/session.js';
 import { h } from '../ui/dom.js';
@@ -10,17 +11,24 @@ import { h } from '../ui/dom.js';
 const privatePaths = ['/brief', '/purpose', '/recommend', '/booths', '/routes', '/compare', '/plan'];
 export async function beforePortalView(path: string, view: View): Promise<View | undefined> {
   setApprovedProfile(null);
-  const operator = path === '/operator';
-  if (!operator && path !== '/apply' && (!privatePaths.includes(path) || getActiveSlot() !== 'own')) return;
+  const operator = path === '/operator' || path.startsWith('/operator/');
+  if (
+    !operator &&
+    path !== '/consult' &&
+    path !== '/apply' &&
+    (!privatePaths.includes(path) || getActiveSlot() !== 'own')
+  )
+    return;
   try {
-    if (operator) return board(await api<{ email: string; items: ApplicationRow[] }>('/admin/applications'));
+    if (operator) return await workspace(path);
+    if (path === '/consult') return customerHistory(await api<CustomerHistory>('/plans'));
     if (path === '/apply') return customerPortal(await api<Account>('/me'));
     const access = await api<{ profile: Application['profile']; applicationId: string; version: number }>(
       '/access',
     );
     return (ctx) => {
       scopeDraft(access.applicationId, access.version);
-      setApprovedProfile(access.profile);
+      setApprovedProfile(access);
       return view(ctx);
     };
   } catch (error) {

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { createApi } from '../server/api.mjs';
-import { changeStaff } from '../server/auth.mjs';
+import { changeStaff, setRoles } from '../server/auth.mjs';
 import { openDatabase } from '../server/database.mjs';
 import { startServer } from './serve.mjs';
 
@@ -16,6 +16,7 @@ const staff = 'reviewer@example.org',
   password = randomUUID();
 const db = openDatabase(directory);
 await changeStaff(db, staff, password);
+setRoles(db, staff, ['review', 'consult', 'assign', 'invest']);
 db.close();
 const api = createApi(directory);
 const server = await startServer(0, '127.0.0.1', api);
@@ -132,13 +133,61 @@ try {
     await click(returning, '추천 방문안 보기');
     await returning.locator('.proposal-verdict h1').waitFor();
     assert.match(await returning.locator('.proposal-verdict h1').innerText(), /dSPACE/);
+    await click(returning, '이 방문안 선택');
+    await click(returning, '상담 신청');
+    await returning.locator('.shared-stops').waitFor();
+    assert.match(await returning.locator('.shared-stops').innerText(), /dSPACE/);
+    await check(returning, 'share');
+    await returning.getByLabel('요청 사항', { exact: true }).fill('차량 센서 검증 준비');
+    await returning.getByLabel(/상담을 위해/).check();
+    await returning.getByLabel(/투자팀에/).check();
+    await click(returning, '상담 신청 제출');
+    await returning.locator('.case-receipt').waitFor();
+    await team.getByRole('link', { name: '상담 접수함' }).click();
+    await team.locator('.queue-list button').filter({ hasText: company }).click();
+    await team.getByText('접수 당시 공유한 방문안').click();
+    assert.match(await team.locator('.shared-stops').innerText(), /dSPACE/);
+    await team.getByRole('combobox', { name: '담당자', exact: true }).selectOption({ label: staff });
+    await team.getByRole('combobox', { name: '진행 단계', exact: true }).selectOption('reviewing');
+    await team.getByLabel('상담 내부 메모').fill('검증 준비 내부 기록');
+    await click(team, '처리 내용 저장');
+    await team.getByText('처리 이력을 저장했습니다.').waitFor();
+    await check(team, 'consultation');
+    await team.getByRole('link', { name: '기업 이력' }).click();
+    await team.locator('.company-ledger summary').filter({ hasText: company }).click();
+    await team.locator('.company-ledger details[open] a').waitFor();
+    await team.getByRole('link', { name: '투자 검토' }).click();
+    await team.locator('.queue-list button').filter({ hasText: company }).click();
+    await team.getByRole('combobox', { name: '담당자', exact: true }).selectOption({ label: staff });
+    await team.getByRole('combobox', { name: '진행 단계', exact: true }).selectOption('reviewing');
+    await team.getByLabel('관심도').selectOption('high');
+    await team.getByLabel('후속 업무', { exact: true }).fill('기술 자료 검토');
+    await team.getByLabel('예정일 · 한국 시각').fill('2027-01-02');
+    await team.getByLabel('투자 검토 메모').fill('투자팀 전용 기록 검증');
+    await click(team, '처리 내용 저장');
+    await team.getByText('처리 이력을 저장했습니다.').waitFor();
+    await check(team, 'invest');
+    await returning.reload();
+    await returning.getByText('상담 내역 · 검토 중').waitFor();
+    assert.doesNotMatch(
+      await returning.locator('main').innerText(),
+      /투자팀 전용 기록 검증|검증 준비 내부 기록/,
+    );
+    await click(returning, '투자 검토 요청 철회');
+    await returning.getByText('상담 내역 · 검토 중').waitFor();
+    await team.reload();
+    await team.locator('.work-nav').waitFor();
+    assert.equal(await team.locator('.queue-list button').filter({ hasText: company }).count(), 0);
     await returning.goto(address + '/operator');
     await returning.getByRole('heading', { name: '운영자 로그인', exact: true }).waitFor();
     await returning.goto(address + '/apply');
     await click(returning, '로그아웃');
     await returning.getByText('인증번호 받기', { exact: true }).waitFor();
     for (const page of [customer, team, returning]) await page.close();
-    console.log(width, '고객 신청 → 별도 담당자 보완 → 재제출 → 승인 → 새 브라우저 로그인 및 추천 확인');
+    console.log(
+      width,
+      '고객 신청 → 별도 담당자 보완 → 재제출 → 승인 → 재접속 → 추천 → 상담 배정 → 투자 기록 및 철회 확인',
+    );
   }
   assert.equal(errors.length, 0);
 } finally {

@@ -18,6 +18,11 @@ export function openDatabase(directory = dataPath) {
     CREATE TABLE IF NOT EXISTS staff (
       user_id TEXT PRIMARY KEY REFERENCES users, password_hash TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS staff_roles (
+      user_id TEXT NOT NULL REFERENCES staff(user_id) ON DELETE CASCADE,
+      role TEXT NOT NULL CHECK(role IN ('review','assign','consult','invest')),
+      PRIMARY KEY(user_id,role)
+    );
     CREATE TABLE IF NOT EXISTS sessions (
       digest TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users,
       portal TEXT NOT NULL CHECK(portal IN ('customer','operator')), expires INTEGER NOT NULL
@@ -44,6 +49,31 @@ export function openDatabase(directory = dataPath) {
       PRIMARY KEY(application_id,revision), UNIQUE(actor_id,request_key),
       FOREIGN KEY(application_id,version) REFERENCES submissions(application_id,version)
     );
+    CREATE TABLE IF NOT EXISTS plan_versions (
+      id TEXT PRIMARY KEY, application_id TEXT NOT NULL, version INTEGER NOT NULL,
+      fingerprint TEXT NOT NULL, request TEXT NOT NULL, snapshot TEXT NOT NULL, created_at TEXT NOT NULL,
+      UNIQUE(application_id,version,fingerprint),
+      FOREIGN KEY(application_id,version) REFERENCES submissions(application_id,version)
+    );
+    CREATE TABLE IF NOT EXISTS consultations (
+      id TEXT PRIMARY KEY, plan_id TEXT NOT NULL UNIQUE REFERENCES plan_versions,
+      request TEXT NOT NULL, created_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS investment_requests (
+      id TEXT PRIMARY KEY, company_id TEXT NOT NULL REFERENCES companies,
+      consultation_id TEXT NOT NULL UNIQUE REFERENCES consultations,
+      requested_at TEXT NOT NULL, withdrawn_at TEXT
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS active_investment ON investment_requests(company_id) WHERE withdrawn_at IS NULL;
+    CREATE TABLE IF NOT EXISTS case_events (
+      consultation_id TEXT REFERENCES consultations, investment_id TEXT REFERENCES investment_requests,
+      revision INTEGER NOT NULL, actor_id TEXT NOT NULL REFERENCES users, owner_id TEXT REFERENCES users,
+      stage TEXT NOT NULL, interest TEXT NOT NULL, next_date TEXT NOT NULL, action TEXT NOT NULL,
+      note TEXT NOT NULL, created_at TEXT NOT NULL,
+      CHECK ((consultation_id IS NULL) <> (investment_id IS NULL)),
+      UNIQUE(consultation_id,revision), UNIQUE(investment_id,revision)
+    );
+    CREATE INDEX IF NOT EXISTS case_owner ON case_events(owner_id);
     CREATE TABLE IF NOT EXISTS outbox (
       application_id TEXT NOT NULL, revision INTEGER NOT NULL,
       delivery TEXT NOT NULL DEFAULT 'pending' CHECK(delivery IN ('pending','sent','failed','superseded')),

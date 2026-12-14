@@ -2,6 +2,33 @@ import { randomBytes, randomInt, randomUUID, createHash, timingSafeEqual, scrypt
 import { promisify } from 'node:util';
 import { invalid, only, Problem, transaction } from './database.mjs';
 
+import { roleNames } from '../src/api/contracts.ts';
+
+export function staffRoles(db, id) {
+  if (!db.prepare('SELECT 1 FROM staff WHERE user_id=?').get(id)) return [];
+  const permissions = db.prepare('SELECT role FROM staff_roles WHERE user_id=?').all(id);
+  return permissions.length ? permissions.map((row) => row.role) : ['review'];
+}
+
+export function requireRole(account, ...roles) {
+  if (!roles.some((role) => account.roles?.includes(role)))
+    throw new Problem(403, 'forbidden', '해당 업무에 대한 권한이 없습니다.');
+}
+
+export function setRoles(db, address, roles) {
+  if (!roles.length || !roles.every((role) => Object.hasOwn(roleNames, role)))
+    invalid('roles', '권한 이름을 확인하십시오.');
+  transaction(db, () => {
+    const staff = db
+      .prepare('SELECT u.id FROM users u JOIN staff s ON u.id=s.user_id WHERE u.email=?')
+      .get(emailOf(address));
+    if (!staff) invalid('email', '먼저 운영자를 등록하십시오.');
+    db.prepare('DELETE FROM staff_roles WHERE user_id=?').run(staff.id);
+    for (const role of new Set(roles)) db.prepare('INSERT INTO staff_roles VALUES(?,?)').run(staff.id, role);
+    db.prepare("DELETE FROM sessions WHERE user_id=? AND portal='operator'").run(staff.id);
+  });
+}
+
 const derive = promisify(scrypt);
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 const staffHash = (password, salt) =>

@@ -96,3 +96,149 @@ export interface ApiError {
   message: string;
   field?: string;
 }
+
+export const roleNames = {
+  review: '신청 검토',
+  assign: '상담 배정',
+  consult: '상담 담당',
+  invest: '투자 검토',
+} as const;
+export type StaffRole = keyof typeof roleNames;
+export interface StaffSession {
+  id: string;
+  email: string;
+  roles: StaffRole[];
+}
+export const caseStages = {
+  new: '신규 접수',
+  reviewing: '검토 중',
+  waiting: '회신 대기',
+  done: '상담 완료',
+} as const;
+export const dealStages = {
+  lead: '관심 기업',
+  reviewing: '내부 검토',
+  materials: '자료 요청',
+  meeting: '미팅 검토',
+  screening: '투자 심사',
+  hold: '보류',
+  closed: '종료',
+} as const;
+export const interestLevels = { unset: '미평가', low: '낮음', medium: '보통', high: '높음' } as const;
+export function reviewRequired(
+  trip: { additionalOnly: boolean; decision: { limit: boolean } },
+  plan: {
+    objectives: { rank: number; activityIds: string[] }[];
+    selectable: boolean;
+    price: { state: string };
+  },
+) {
+  return (
+    trip.additionalOnly ||
+    (plan.objectives.some((o) => o.rank === 1) &&
+      !plan.objectives.some((o) => o.rank === 1 && o.activityIds.length)) ||
+    !plan.selectable ||
+    (trip.decision.limit && plan.price.state !== 'confirmed')
+  );
+}
+
+export interface PlanRecord {
+  id: string;
+  createdAt: string;
+  applicationId: string;
+  version: number;
+  company: string;
+  optionId: string;
+  review: boolean;
+  label: string;
+  purpose: string;
+  ledger: string;
+  rules: string;
+  registrationDate: string;
+  price: {
+    knownLower: number | null;
+    confirmedUpper: number | null;
+    unknown: string[];
+    conditional: boolean;
+    state: string;
+  };
+  stops: {
+    activityId: string;
+    admission: string;
+    timeKind: string;
+    date: string;
+    start: string;
+    end: string;
+    title: string;
+    place: string;
+    questions: string[];
+    travelUnknown: boolean;
+  }[];
+  warnings: string[];
+}
+export interface CaseStatus {
+  id: string;
+  createdAt: string;
+  stage: keyof typeof caseStages;
+  request: string;
+  investmentRequested: boolean;
+  investmentWithdrawn: boolean;
+}
+export interface CustomerHistory {
+  email: string;
+  currentVersion: number | null;
+  plans: (PlanRecord & { consultation: CaseStatus | null })[];
+}
+export interface StaffMember {
+  id: string;
+  email: string;
+}
+export interface FollowUp {
+  revision: number;
+  stage: string;
+  ownerId: string | null;
+  owner: string | null;
+  date: string;
+  action: string;
+  note: string;
+  actor: string;
+  createdAt: string;
+  interest: keyof typeof interestLevels;
+}
+export interface CaseFile {
+  id: string;
+  companyId: string;
+  company: string;
+  createdAt: string;
+  stage: string;
+  ownerId: string | null;
+  owner: string | null;
+  date: string;
+  action: string;
+  revision: number;
+  interest: keyof typeof interestLevels;
+}
+export interface CaseDetail extends CaseFile {
+  history: FollowUp[];
+  consultation?: { email: string; person: string; request: string; plan: PlanRecord };
+  investment?: {
+    businesses: BusinessProfile[];
+    stage: string;
+    overseas: string;
+    website: string;
+    requestedAt: string;
+  };
+}
+export interface CompanyHistory {
+  id: string;
+  name: string;
+  applications: {
+    id: string;
+    edition: string;
+    version: number;
+    status: Status;
+    createdAt: string;
+    stage: string;
+  }[];
+  cases: CaseFile[];
+}

@@ -1,3 +1,5 @@
+import { api, serverMode, getAccess, errorText } from '../api/client.js';
+import { reviewRequired } from '../api/contracts.js';
 import { proposalHeader, scheduleTitle, leadVisit } from './recommendation.js';
 import {
   compareSchedules,
@@ -13,7 +15,7 @@ import { surveyRequest, surveySummary } from './survey.js';
 import { historyPanel, savePlan, savedPlan } from './selection.js';
 import { compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
-import { getActiveSlot, getDraft } from '../store.js';
+import { getActiveSlot, getDraft, read, write } from '../store.js';
 import { appHref } from '../base.js';
 import { DATE_SHORT } from '../data/labels.js';
 import { toHHMM } from '../engine/time.js';
@@ -60,15 +62,7 @@ export function budgetLabel(price: PassPlanPrice) {
   }[price.state];
 }
 
-export function reviewOnly(trip: Trip, plan: Plan) {
-  return (
-    trip.additionalOnly ||
-    (plan.objectives.some((o) => o.rank === 1) &&
-      !plan.objectives.some((o) => o.rank === 1 && o.activityIds.length)) ||
-    !plan.selectable ||
-    (trip.decision.limit && plan.price.state !== 'confirmed')
-  );
-}
+export const reviewOnly = reviewRequired;
 
 export function actionLabel(trip: Trip, plan: Plan) {
   if (!reviewOnly(trip, plan)) return '이 방문안 선택';
@@ -545,7 +539,29 @@ export function multiDayResult(
     current = p;
     const leadId = firstView ? leadVisit(p).lead?.activityId : undefined;
     const editConditions = () => ctx.navigate('/brief');
-    const choose = () => {
+    const saving = h('p', { role: 'alert', class: 'portal-feedback' });
+    const choose = async (event: Event) => {
+      if (serverMode && survey) {
+        const control = event.currentTarget as HTMLButtonElement;
+        if (control.disabled) return;
+        control.disabled = true;
+        try {
+          const access = getAccess();
+          if (!access) throw new Error('approval');
+          const { id } = await api<{ id: string }>('/plans', {
+            request: survey,
+            applicationId: access.applicationId,
+            version: access.version,
+            optionId: p.id,
+          });
+          if (!control.isConnected) return;
+          write('lastPlan', { id, signature, key: p.id });
+        } catch (err) {
+          saving.textContent = errorText(err);
+          control.disabled = false;
+          return;
+        }
+      }
       const review = reviewOnly(trip, p);
       savePlan(p, signature, review, costSummary(trip, p), purpose);
       openPlanDetail(p.id, signature, review);
@@ -733,10 +749,25 @@ export function multiDayResult(
             ),
           ]
         : []),
+      saving,
       final
         ? h(
             'div',
             { class: 'pc-actions no-print' },
+            serverMode && survey
+              ? button(
+                  '상담 신청',
+                  () => {
+                    const saved = read<{ id: string; signature: string; key: string }>('lastPlan');
+                    ctx.navigate(
+                      saved?.signature === signature && saved.key === p.id
+                        ? '/consult?plan=' + saved.id
+                        : '/consult',
+                    );
+                  },
+                  true,
+                )
+              : null,
             demo()
               ? h(
                   'button',

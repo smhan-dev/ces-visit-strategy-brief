@@ -1,12 +1,18 @@
 import { apiRoot, type Portal, type ApiError } from './contracts.js';
-import type { Profile } from '../ui/applicant.js';
+import type { Profile } from './contracts.js';
 
 export const serverMode =
   typeof document !== 'undefined' && !!document.querySelector('meta[name="bnp-api"][content="v1"]');
-let approved: Profile | null = null;
-export const getApprovedProfile = () => approved;
-export function setApprovedProfile(profile: Profile | null) {
-  approved = profile;
+export interface Access {
+  profile: Profile;
+  applicationId: string;
+  version: number;
+}
+let approved: Access | null = null;
+export const getApprovedProfile = () => approved?.profile ?? null;
+export const getAccess = () => approved;
+export function setApprovedProfile(access: Access | null) {
+  approved = access;
 }
 
 export class RequestError extends Error {

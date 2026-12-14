@@ -142,6 +142,7 @@ export function customerPortal(account: Account): View {
             h('p', null, localTime(e.createdAt), ' · ', statusNames[e.status], ' ', e.customerMessage),
           ),
         ),
+        button('방문안 및 상담 내역', () => ctx.navigate('/consult')),
         button('신청 상태 새로고침', refresh),
         signOut('customer'),
       );

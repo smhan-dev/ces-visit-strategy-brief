@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { createApi } from './api.mjs';
 import { openDatabase } from './database.mjs';
-import { changeStaff } from './auth.mjs';
+import { changeStaff, setRoles } from './auth.mjs';
 import { deliverPending } from './mail.mjs';
 
 const reviewer = 'operator@example.org';
@@ -241,4 +241,151 @@ test('인증 시도 횟수 및 재발급 제한과 승인 전 접근 차단', as
   for (let i = 0; i < 4; i++) await otp(c, applicant);
   await c('/auth/otp', { email: applicant, portal: 'customer' }, 429);
   await c('/access', null, 401);
+});
+
+async function crmFixture(t) {
+  const f = await fixture(t);
+  const user = await f.login();
+  const app = await user('/applications', body);
+  await changeStaff(f.db, reviewer, password);
+  setRoles(f.db, reviewer, ['review', 'assign']);
+  const manager = await f.login(reviewer, true);
+  await manager('/admin/applications/' + app.id + '/decisions', approve);
+  const request = {
+    requestId: randomUUID(),
+    registrationDate: '2026-12-14',
+    heldPass: 'none',
+    version: (await import('../dist/assets/js/events/ces2027/request.js')).cesVersion,
+    primary: {
+      goal: 'validate',
+      businessId: profile.businesses[0].id,
+      business: { sector: 'S04', item: 'P028', roles: ['R03'] },
+    },
+    visitDays: [{ date: '2027-01-07' }],
+  };
+  const plan = { applicationId: app.id, version: 1, optionId: 'standard', request };
+  const { id } = await user('/plans', plan);
+  const share = { planId: id, request: '현장 미팅 준비', sharePlan: true, investment: false };
+  async function employee(email, roles) {
+    await changeStaff(f.db, email, password);
+    setRoles(f.db, email, roles);
+    const client = await f.login(email, true);
+    const employee = await client('/admin/session');
+    return { client, id: employee.id };
+  }
+  return { ...f, app, user, manager, plan, share, employee };
+}
+
+const progress = {
+  expectedRevision: 0,
+  stage: 'reviewing',
+  action: '다음 연락',
+  date: '2027-01-02',
+  note: '비공개 상담 메모',
+};
+
+test('저장안 소유권·가격 검증과 실제 상담 버전 고정, 검토안 구분 및 중복 접수 방지', async (t) => {
+  const { user, manager, share, plan, login, restart } = await crmFixture(t);
+  assert.equal((await user('/plans', plan)).id, share.planId);
+  await user('/plans', { ...plan, price: 0 }, 422);
+  await user('/plans', { ...plan, optionId: 'unlisted' }, 409);
+  await user('/plans', { ...plan, version: 2 }, 409);
+  assert.equal((await manager('/admin/consultations')).items.length, 0);
+  const other = await login('other@example.org');
+  assert.equal((await other('/plans')).plans.length, 0);
+  await other('/consultations', share, 403);
+  await user('/consultations', { ...share, sharePlan: false }, 422);
+  const { id } = await user('/consultations', share);
+  assert.equal((await user('/consultations', share)).id, id);
+  await user('/consultations', { ...share, request: '다른 요청' }, 409);
+  const path = '/admin/consultations/' + id;
+  const original = (await manager(path)).consultation.plan;
+  assert.equal(original.price.confirmedUpper, 350);
+  assert.equal(original.review, false);
+  const changed = await user('/plans', { ...plan, request: { ...plan.request, heldPass: 'unknown' } });
+  assert.notEqual(changed.id, share.planId);
+  const customer = await user('/plans');
+  assert.equal(customer.plans.find((p) => p.id === changed.id).review, true);
+  await user('/applications/' + plan.applicationId + '/versions', {
+    ...body,
+    expectedRevision: 2,
+    profile: { ...profile, person: '변경 신청자' },
+  });
+  await user('/consultations', { ...share, planId: changed.id }, 403);
+  restart();
+  const after = (await manager(path)).consultation;
+  assert.deepEqual(after.plan, original);
+  assert.equal(after.person, profile.person);
+  assert.equal((await manager('/admin/companies'))[0].applications.length, 3);
+  assert.equal((await manager('/admin/consultations')).items.length, 1);
+});
+
+test('상담 담당자 요청 범위, 재배정, 이력, 동시 변경 및 고객용 응답 분리', async (t) => {
+  const { user, manager, share, employee } = await crmFixture(t);
+  const one = await employee('staff1@example.org', ['consult']);
+  const two = await employee('staff2@example.org', ['consult']);
+  const { id } = await user('/consultations', share);
+  const path = '/admin/consultations/' + id;
+  await one.client(path, null, 404);
+  await one.client('/admin/applications', null, 403);
+  await manager(path, { ...progress, ownerId: one.id });
+  assert.equal((await one.client('/admin/companies')).length, 1);
+  assert.equal((await two.client('/admin/companies')).length, 0);
+  await one.client(path, { ...progress, ownerId: two.id, expectedRevision: 1 }, 403);
+  await one.client(path, { ...progress, ownerId: one.id, expectedRevision: 1, stage: 'waiting' });
+  await manager(path, { ...progress, ownerId: two.id, expectedRevision: 1 }, 409);
+  await manager(path, { ...progress, ownerId: two.id, expectedRevision: 2 });
+  await one.client(path, null, 404);
+  const record = await two.client(path);
+  assert.equal(record.history.length, 3);
+  assert.equal(record.history[1].stage, 'waiting');
+  assert.equal(record.history[1].actor, 'staff1@example.org');
+  const receipt = await user('/plans');
+  assert.equal(receipt.plans[0].consultation.stage, 'reviewing');
+  assert.doesNotMatch(JSON.stringify(receipt), /비공개 상담 메모|staff1@|staff2@|다음 연락/);
+});
+
+test('투자 요청의 선택·철회, 투자 메모와 담당자 권한 격리', async (t) => {
+  const { db, user, manager, employee, plan, share, login } = await crmFixture(t);
+  const investor = await employee('investment@example.org', ['invest']);
+  await user('/consultations', share);
+  assert.equal((await investor.client('/admin/investments')).items.length, 0);
+  const firstCase = (await user('/plans')).plans[0].consultation.id;
+  await user('/consultations/' + firstCase + '/request-investment', { investment: false }, 422);
+  await user('/consultations/' + firstCase + '/request-investment', { investment: true });
+  assert.equal((await investor.client('/admin/investments')).items.length, 1);
+  await user('/consultations/' + firstCase + '/withdraw-investment', {});
+  await user('/consultations/' + firstCase + '/request-investment', { investment: true }, 409);
+  const newPlan = await user('/plans', { ...plan, request: { ...plan.request, heldPass: 'standard' } });
+  const { id } = await user('/consultations', { ...share, planId: newPlan.id, investment: true });
+  const deal = (await investor.client('/admin/investments')).items[0];
+  const path = '/admin/investments/' + deal.id;
+  await investor.client('/admin/consultations/' + id, null, 403);
+  await investor.client('/admin/companies', null, 403);
+  const reviewed = await investor.client(path, {
+    ...progress,
+    stage: 'screening',
+    ownerId: investor.id,
+    interest: 'high',
+    note: '투자 전용 비공개',
+  });
+  assert.equal(reviewed.interest, 'high');
+  assert.doesNotMatch(JSON.stringify(reviewed), /현장 미팅 준비|김예시|customer@example.org/);
+  await user(path, null, 401);
+  await manager(path, null, 403);
+  for (const response of [
+    await manager('/admin/companies'),
+    await manager('/admin/consultations/' + id),
+    await user('/plans'),
+    await user('/me'),
+  ])
+    assert.doesNotMatch(JSON.stringify(response), /투자 전용 비공개|investment@example.org/);
+  const other = await login('someone@example.org');
+  await other('/consultations/' + id + '/withdraw-investment', {}, 404);
+  await user('/consultations/' + id + '/withdraw-investment', {});
+  await investor.client(path, null, 404);
+  assert.equal((await investor.client('/admin/investments')).items.length, 0);
+  assert.equal((await manager('/admin/consultations')).items.length, 2);
+  setRoles(db, 'investment@example.org', ['review']);
+  await investor.client('/admin/investments', null, 401);
 });

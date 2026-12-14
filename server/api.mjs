@@ -1,7 +1,8 @@
 import { apiRoot } from '../src/api/contracts.ts';
 import { openDatabase, Problem, dataPath } from './database.mjs';
-import { authenticate, authService } from './auth.mjs';
+import { authenticate, authService, staffRoles, requireRole } from './auth.mjs';
 import { application, current, listApplications, mutate, retry } from './applications.mjs';
+import { crm } from './crm.mjs';
 import { deliverPending, localMailbox } from './mail.mjs';
 
 async function readBody(req) {
@@ -54,6 +55,14 @@ export function createApi(directory = dataPath, mail = localMailbox(directory)) 
 
     const admin = path.startsWith('/admin/');
     const user = authenticate(db, req, admin ? 'operator' : 'customer');
+    if (admin) {
+      user.roles = staffRoles(db, user.id);
+      if (!post && path === '/admin/session') return user;
+      if (path.startsWith('/admin/applications')) requireRole(user, 'review');
+    }
+    if (/^\/(admin\/)?(plans|consultations|companies|investments)(\/|$)/.test(path)) {
+      return crm(db, user, path, body);
+    }
     if (!post && path === '/me') {
       const app = current(db, user);
       return { ...user, application: app ? application(db, user, app.id) : null };

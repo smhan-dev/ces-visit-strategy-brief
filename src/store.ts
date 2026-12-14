@@ -27,7 +27,7 @@ function storageKey(key:string) {
   return PREFIX + (shared?'':scope) + key;
 }
 export function forgetCustomer() {
-  for (const key of ['applicationDraft','draft.own','submitted.own','step.own','ui.own','passChoice.own','itinerary.own',
+  for (const key of ['applicationDraft','lastPlan','draft.own','submitted.own','step.own','ui.own','passChoice.own','itinerary.own',
     'itinerary.own.review','itinerary.own.previous','ces2027.answers','ces2027.answers.submitted','excluded.ces-2027','focus']) {
     st.removeItem(storageKey(key));
   }

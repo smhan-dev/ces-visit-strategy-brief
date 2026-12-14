@@ -91,7 +91,7 @@ export function plannerSteps(path: string, form?: { step: number; goTo: (n: 1 | 
 
 function footer(path: string) {
   const { links, photo } = cesIntroduction;
-  const showLinks = path !== '/apply' && path !== '/operator';
+  const showLinks = path !== '/apply' && !path.startsWith('/operator');
   return h(
     'footer',
     { class: 'site-footer no-print' },
@@ -166,7 +166,7 @@ function footer(path: string) {
 
 export function layout(path: string, content: Node, navigation?: HTMLElement): Node {
   const intro = path === '/' || path === '/apply';
-  const operator = path === '/operator';
+  const operator = path === '/operator' || path.startsWith('/operator/');
   const nav = operator
     ? h(
         'nav',
