@@ -4,9 +4,13 @@ import assert from 'node:assert/strict';
 export async function tripSurveyFlow(page, base) {
   await page.goto(base + '/vehicles');
   await page.goto(base + '/brief');
-  const reset = page.getByRole('button', { name: '예시 처음 값으로' });
-  await reset.click();
+  const reset = async () => {
+    await page.getByRole('button', { name: '예시 초기화' }).click();
+    await page.getByRole('dialog').getByRole('button', {name:'초기화',exact:true}).click();
+  };
+  await reset();
   await page.getByRole('button', { name: '방문일 추가' }).click();
+  if(page.viewportSize().width<=600)await page.locator('.step-toggle').click();
   await page.getByRole('link', { name: '패스 비교', exact:true }).click();
   assert.equal(await page.locator('.pc-choice .full-pass-name').filter({hasText:/^Standard$/}).count(), 1);
   await page.locator('[data-pass-choice="tracks"]').click();
@@ -16,10 +20,10 @@ export async function tripSurveyFlow(page, base) {
   assert.equal(await page.locator('[data-pass-choice="tracks"]').getAttribute('aria-pressed'), 'true');
   if(page.viewportSize().width<=600)await page.locator('.step-toggle').click();
   await page.getByRole('link', {name:'방문 조건', exact:true}).click();
-  await reset.click();
+  await reset();
   await page.locator('#f-budget-undecided').check();
   await page.getByRole('button', { name: '다음 단계 · 방문 목적' }).click();
-  await page.getByRole('button', { name: '추천 기업·활동 보기' }).click();
+  await page.getByRole('button', { name: '기업·활동 직접 선택' }).click();
   const priority = page.getByRole('combobox', { name: /SDV at Scale.*방문 우선순위/ });
   await priority.selectOption('must');
   await page.getByRole('link', { name: '패스별 방문안 비교', exact: true }).click();
@@ -51,7 +55,7 @@ export async function tripSurveyFlow(page, base) {
   await goal.getByLabel('제품·기술', { exact: true }).selectOption('food-analysis');
   await goal.getByLabel('만나고 싶은 상대').selectOption('distributor');
   await goal.getByLabel(/희망 시장/).fill('미국, 일본');
-  await page.getByRole('button', { name: '추천 기업·활동 보기' }).click();
+  await page.getByRole('button', { name: '기업·활동 직접 선택' }).click();
   assert.match(await page.locator('main').innerText(), /2순위 · 식품 분석·검사 기기 · 해외 유통사/);
   assert.match(await page.locator('main').innerText(), /일본 시장/);
   assert.match(await page.locator('main').innerText(), /BNP 확인 요청 · 센서 모듈 공급/);
@@ -93,7 +97,8 @@ export async function tripSurveyFlow(page, base) {
   const next = page.getByRole('button',{name:'다음 단계 · 방문 목적'});
   if (await next.count()) await next.click();
   await page.getByRole('button',{name:'추천 방문안 보기'}).click();
-  assert.match(await page.locator('.trip-answer').innerText(), page.viewportSize().width<=600?/추천 입장권[\s\S]*Standard 패스/:/Standard 구매/);
+  await page.waitForURL('**/recommend');
+  assert.match(await page.locator('.proposal-verdict').innerText(), /추천 패스 · Standard/);
   assert.match(await page.locator('.pc-timeline').innerText(), /Whispp.*60822/);
   await page.getByRole('button',{name:'이 방문안 선택'}).click();
   await page.reload();

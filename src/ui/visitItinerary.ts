@@ -114,14 +114,18 @@ export function itinerary(
     const location = locationLine(st);
     const copied = h('span', { role: 'status' });
     caption.replaceChildren(
-      ...(proposal
-        ? [
-            h('h3', null, '현장 확인 사항'),
-            h('p', { class: 'visit-question' }, st.evidence[0]?.question ?? st.question),
-            h('strong', null, st.number + '번 · ', displayTitle(st)),
-          ]
-        : [h('strong', null, st.number + '번 · ', displayTitle(st))]),
+      proposal
+        ? h('h3', null, h('span', null, String(st.number).padStart(2, '0')), displayTitle(st))
+        : h('strong', null, st.number + '번 · ', displayTitle(st)),
       h('span', { class: 'location-detail' }, location),
+      proposal
+        ? h(
+            'div',
+            { class: 'visit-prompt' },
+            h('strong', null, '현장 질문'),
+            h('p', { class: 'visit-question' }, st.evidence[0]?.question ?? st.question),
+          )
+        : '',
       h(
         'span',
         { class: 'ux-inline-links' },
@@ -309,8 +313,9 @@ export function itinerary(
             'p',
             { class: 'pc-venue' },
             venueText(a),
-            ' · ',
-            st.origin === 'auto' ? '자동 제안' : st.isMust ? '필수 방문' : '선택 방문',
+            proposal && !st.isMust
+              ? null
+              : [' · ', st.origin === 'auto' ? '자동 제안' : st.isMust ? '필수 방문' : '선택 방문'],
           ),
           st.mismatch ? h('p', { class: 'pc-reason wide-copy' }, st.mismatch) : null,
 
@@ -334,7 +339,7 @@ export function itinerary(
           h(
             'details',
             null,
-            h('summary', null, concise('방문 이유와 현장 정보', '방문 정보')),
+            h('summary', null, proposal ? '방문 이유와 출처' : concise('방문 이유와 현장 정보', '방문 정보')),
             previous && st.movement?.minutes == null
               ? h(
                   'p',

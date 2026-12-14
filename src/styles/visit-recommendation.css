@@ -78,3 +78,25 @@
 .pc-proposal .visit-focus:hover,.pc-proposal .visit-focus:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .pc-proposal .map-selection{scroll-margin-block:20px}
 .pc-proposal .pc-stop:has(.pc-number.is-selected) .visit-focus{font-weight:700}
+.proposal-verdict .verdict-cost a{text-decoration:underline;text-underline-offset:5px}
+.pc-proposal .pc-itinerary .map-selection{background:#f6f6f5;padding:22px 24px}
+.pc-proposal .map-selection h3{line-height:1.45;display:flex;gap:10px}
+.pc-proposal .map-selection h3>span:first-child{color:#bc3c06;font-weight:650;font-variant-numeric:tabular-nums}
+.pc-proposal .map-selection .location-detail{font-size:15px;margin-bottom:18px;color:#545454}
+.pc-proposal .map-selection .visit-prompt strong{font-size:15px;font-weight:600;color:#555}
+.pc-proposal .map-selection .visit-question{margin:5px 0 10px}
+.pc-proposal .map-selection .visit-meeting{margin:4px 0 0;line-height:1.5}
+.pc-proposal .pc-stop:has(.is-selected){background:#fff6f0}
+.pc-proposal .pc-stop{padding-inline:12px}
+.pc-proposal .pc-stop .pc-number{background:transparent}
+.pc-proposal .pc-itinerary .pc-venue-map{border-left:0;padding-left:0}
+.pc-proposal .pc-venue-map{border-left:0;padding-left:0}
+.pc-proposal .pc-actions:has(.phone-confirm) .phone-confirm{order:2;margin-left:auto}
+.pc-proposal .example-foot{justify-content:flex-end;border:none;margin-top:0;padding-top:0}
+@media(max-width:720px){
+ .pc-proposal .pc-selected .pc-itinerary .map-selection{padding:16px}
+ .pc-proposal .pc-itinerary[data-mode=proposal] .pc-venue-map{padding:0;border:0}
+ .pc-proposal .pc-itinerary .pc-timeline .pc-stop{padding-inline:8px}
+ .pc-proposal .pc-selected .pc-actions{border:0;margin-top:8px;padding-top:0}
+ .pc-proposal .example-foot{justify-content:start}
+}

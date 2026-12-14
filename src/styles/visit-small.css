@@ -49,10 +49,6 @@
  .customer-shell .profile-facts dd{font-size:15px;position:relative}
  .customer-shell .profile-facts dd:has(.text-action){padding-right:48px}
  .customer-shell .profile-facts .text-action{position:absolute;right:0;top:4px;min-width:44px}
- .customer-shell .survey-wrap.split-page{gap:10px}
- .survey-wrap .applicant-summary{display:flex;gap:0 10px;margin:4px 0 0;align-items:center}
- .survey-wrap .applicant-summary .applicant-sector{display:none}
- .survey-wrap .applicant-summary a{margin-left:auto;min-width:52px}
  .customer-shell .survey-body{border-top:1px solid var(--line);padding-top:20px}
  .customer-shell .survey-body .ux-group legend{font-size:19px;line-height:1.4}
  .customer-shell .ux-group .ux-hint{font-size:14px}
@@ -62,15 +58,8 @@
  .customer-shell .pick-list label{padding-inline:1px;gap:12px;border-radius:0}
  .customer-shell .pick-list label:has(:checked){border-color:var(--orange)}
  .customer-shell .ux-picks[data-field=fee] label{font-size:15px}
- .customer-shell .ux-form[data-questions=dates]>:not(:first-child),
- .customer-shell .ux-form[data-questions=pass]>:nth-child(n+3){display:none}
- .customer-shell .ux-group:has(.goal-change[aria-expanded=false]) .ux-picks label:not(:has(:checked)){display:none}
  .goal-change{border:0;background:transparent;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:#454545;padding:4px 0;cursor:pointer}
- .customer-shell .ux-group:has(.goal-change[aria-expanded=false]) .ux-picks{display:block}
- .customer-shell .ux-group:has(.goal-change[aria-expanded=false]) label:has(:checked){border:0;background:#fff4ed;padding:12px}
- .customer-shell .ux-group:has(.goal-change){position:relative}
  .goal-change[aria-expanded=false]{position:absolute;bottom:2px;right:12px}
- .customer-shell .ux-group:has(.goal-change[aria-expanded=false]) label:has(:checked){padding-right:95px}
  .customer-shell .ux-time{margin:10px 0 0;padding:5px 10px}
  .customer-shell .ux-time>p{padding:3px 0 6px}
  .customer-shell .ux-expand>summary{min-height:46px}
@@ -83,7 +72,6 @@
  .customer-shell .survey-body .ux-form-actions>.text-action{min-width:56px}
  .customer-shell:has(.split-page form.ux-form>.ux-form-actions) .footer-brand{display:none}
  .customer-shell .ux-form .ux-error{scroll-margin-block:80px}
- .survey-body .ux-form[data-questions=purpose] .ux-section{gap:12px}
  .customer-shell .ux-form .ux-summary{padding:8px 12px}
  .customer-shell .ux-results{overscroll-behavior:contain}
  .customer-shell .ux-results button{min-height:46px}

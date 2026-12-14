@@ -8,12 +8,12 @@ import { cesVersion, type CesRequest } from '../events/ces2027/request.js';
 import { cesChoices } from '../events/ces2027/choices.js';
 import { validateCesTripDraft } from '../events/ces2027/trip.js';
 import type { View, ViewContext } from '../router.js';
-import { getActiveSlot, getDraft, isSubmitted } from '../store.js';
+import { getActiveSlot, getDraft, isSubmitted, getPassChoice } from '../store.js';
 import { h } from './dom.js';
 import { historyPanel, savedPlan } from './selection.js';
 import { missing } from './refine.js';
 import { surveyRequest } from './survey.js';
-import { multiDayResult } from './tripComparison.js';
+import { multiDayResult, pendingPlan } from './tripComparison.js';
 
 function intent(b: Brief): CesRequest['primary'] {
   const request = cesCompanyRequest(b);
@@ -102,6 +102,9 @@ function empty(message: string) {
   };
 }
 
+// Only reuse the last computation in this tab. Never reuse a saved choice or a rendered screen.
+let lastResult: { key: string; trip: ReturnType<typeof planCesRequest> } | undefined;
+
 function display(ctx: ViewContext, final: boolean, first = false) {
   const previous = savedPlan();
   const changed = previous && previous.version !== JSON.stringify(cesVersion);
@@ -119,22 +122,32 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   if (!isSubmitted()) return empty('방문일과 목적을 입력하십시오.');
   const draft = getDraft();
   const submitted = surveyRequest();
+  const signature = JSON.stringify([cesVersion, submitted ?? draft]);
+  if (final && previous?.signature !== signature) {
+    const choice = getPassChoice();
+    if (choice?.confirmedFor !== signature && choice?.previewFor !== signature) return pendingPlan();
+  }
   const { days, errors } = submitted ? { days: [], errors: [] } : validateCesTripDraft(draft);
   if (!submitted && errors.length) return empty(errors[0]!.message);
   const request = submitted ?? requestForDays(days, getActiveSlot());
   let trip;
   try {
-    trip = planCesRequest(request);
+    const key = JSON.stringify([request, draft.unlisted]);
+    if (lastResult?.key === key) trip = lastResult.trip;
+    else {
+      trip = planCesRequest(request);
+      for (const check of trip.pendingChecks) {
+        if (!check.id.startsWith('unlisted/')) continue;
+        const item = days[0]?.unlisted[Number(check.id.split('/')[1])];
+        if (item) check.reason = item.name + ' · ' + check.reason;
+      }
+      lastResult = { key, trip };
+    }
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;
     return empty(
       error.message.replace(/^[a-zA-Z]+ · /, '').replace(/ (?:CES27-|ces27-|session-|booth-)\S+$/, ''),
     );
-  }
-  for (const check of trip.pendingChecks) {
-    if (!check.id.startsWith('unlisted/')) continue;
-    const item = days[0]?.unlisted[Number(check.id.split('/')[1])];
-    if (item) check.reason = item.name + ' · ' + check.reason;
   }
   if (!trip.plans.length && submitted) return missing(trip, ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
@@ -145,7 +158,6 @@ function display(ctx: ViewContext, final: boolean, first = false) {
     priority: trip.goals.flatMap((g) => g.direct),
     conditional: trip.goals.flatMap((g) => g.conditional),
   };
-  const signature = JSON.stringify([cesVersion, submitted ?? draft]);
   return multiDayResult(trip, { companyMatches, visits: trip.companyVisits }, signature, ctx, final, first);
 }
 

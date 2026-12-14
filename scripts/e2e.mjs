@@ -129,9 +129,44 @@ async function boothPlanCalls(w, hgt, tag) {
   await ctx.close();
 }
 
+async function revisitPlan(width, tag) {
+  const { ctx, page, log } = await newPage(width, 860, { today: '2026-12-14T20:00:00Z' });
+  await ctx.route('**/assets/js/events/ces2027/firstPlan.js', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace('export function planCesRequest(q) {',
+      'export function planCesRequest(q) { globalThis.__calls = (globalThis.__calls || 0) + 1;');
+    await route.fulfill({ response, body });
+  });
+  async function step(index) {
+    if (await page.locator('.step-toggle').isVisible()) await page.locator('.step-toggle').click();
+    await page.locator('.stepper li').nth(index).locator('a,button').click();
+  }
+  await page.goto(base + '/recommend-example');
+  await page.locator('button.phone-confirm').click();
+  const title = await page.locator('main h1').innerText();
+  for (const index of [0, 1, 2, 3]) {
+    await step(index);
+    const label = await page.locator('.stepper li').nth(2).textContent();
+    await step(4);
+    check(tag+' 단계 '+(index+1)+'에서 최종 방문안 유지',
+      label==='추천 방문안' && new URL(page.url()).pathname==='/plan' &&
+      await page.locator('.stepper li[aria-current]').textContent()==='최종 방문안' &&
+      await page.locator('main h1').innerText()===title && (await page.locator('.final-cover').innerText()).includes('Standard'));
+  }
+  check(tag+' 동일 조건의 추천·비교·최종안 전체 계산 1회', await page.evaluate(()=>globalThis.__calls===1));
+  await step(0);
+  await page.locator('#f-budget').fill('2000');
+  await step(3);
+  check(tag+' 입장 예산 변경 후 재계산', await page.evaluate(()=>globalThis.__calls===2));
+  await step(4);
+  check(tag+' 변경 전 방문안은 기록으로 분리', await page.locator('.plan-pending details').isVisible() &&
+    await page.locator('.final-cover').count()===0 && log.errors.length===0);
+  await ctx.close();
+}
+
 const radio = (page, field, value) => page.locator(`input[name="r-${field}"][value="${value}"]`).check({ force: true });
 const nextStep = (page) => page.getByRole('button', { name: /^다음 단계/ }).click();
-const submitBrief = (page) => page.getByRole('button', { name: /^(추천 기업·활동 보기|기업·활동 선택으로 돌아가기)$/ }).click();
+const submitBrief = (page) => page.getByRole('button', { name: /^(기업·활동 직접 선택|기업·활동 선택으로 돌아가기)$/ }).click();
 const routeCta = (page) => page.locator('.route-cta a[href$="/compare"]');
 const openActivities = (page) => page.getByRole('link',{name:'전체 발표·활동에서 추가'}).click();
 // Preserve the legacy report's price, map, memo and print regression cases on its own URL.
@@ -152,7 +187,9 @@ async function openOptional(page) {
 }
 const stepOf = async (page) => Number(await page.locator('.step-title').getAttribute('data-step'));
 async function toStep(page, n) {
-  if ((await stepOf(page)) !== n) await page.locator('.stepper .step').nth([2,1,3].indexOf(n)).locator('button').click();
+  if ((await stepOf(page)) === n) return;
+  if (await page.locator('.step-toggle').isVisible()) await page.locator('.step-toggle').click();
+  await page.locator('.stepper .step').nth([2,1,3].indexOf(n)).locator('button').click();
 }
 async function startPurpose(page) {
   await radio(page, 'date', '2027-01-06');
@@ -411,7 +448,7 @@ async function mainFlow(width, height, tag) {
   await smallTargets(page, `${tag} 브리프 3단계`);
 
   // 방문일을 바꿔도 필수 발표는 지우지 않고 충돌로 표시
-  await page.locator('.stepper .step').nth(0).locator('button').click();
+  await toStep(page, 2);
   await radio(page, 'date', '2027-01-07');
   const dateNote = await page.locator('#date-note').innerText();
   await nextStep(page);
@@ -419,7 +456,7 @@ async function mainFlow(width, height, tag) {
   await openActivities(page);
   const chosen = await page.locator('#chosen').innerText();
   check(`${tag} 방문일 변경: 필수 W218 유지 + 다른 날 경고`, dateNote.includes('W218') && chosen.includes('W218') && chosen.includes('방문일과 다른 날'), `${dateNote.slice(0, 40)} / ${chosen.replace(/\n/g, ' ').slice(0, 80)}`);
-  await page.locator('.stepper .step').nth(0).locator('button').click();
+  await toStep(page, 2);
   await radio(page, 'date', '2027-01-06');
   check(`${tag} 방문일 되돌리면 경고 사라짐`, await page.locator('#date-note').isHidden());
 
@@ -688,7 +725,7 @@ async function briefSteps(width, height, tag) {
     optionalOpen: document.querySelector('#optional-1')?.open,
     order: [...document.querySelectorAll('.stepper .step')].map((s) => s.textContent.replace(/\s+/g, ' ').trim()),
   }));
-  check(`${tag} 단계 순서: 방문 조건 → 목적 → 기업·활동 선택`, /방문 조건/.test(s1.order[0]) && /방문 목적/.test(s1.order[1]) && /기업·활동 선택/.test(s1.order[2]), s1.order.join(' / '));
+  check(`${tag} 단계 순서: 방문 조건 → 목적 → 추천 방문안 → 패스 비교 → 최종 방문안`, s1.order.join('/') === '방문 조건/방문 목적/추천 방문안/패스 비교/최종 방문안', s1.order.join(' / '));
   check(`${tag} 방문 목적: 선택 사항 묶음은 접힘`, s1.optionalOpen === false);
   const top = await page.evaluate(() => ({
     h1: document.querySelector('main h1')?.textContent,
@@ -700,7 +737,7 @@ async function briefSteps(width, height, tag) {
     vh: innerHeight,
     save: document.querySelector('.save-note')?.textContent,
   }));
-  check(`${tag} 방문 목적 상단: ‘회사 브리프’ 제목·도입문 없이 단계 제목(h1)과 질문`, top.h1 === '2단계 · 방문 목적' && top.q === '어떤 기업을 만나 무엇을 논의하고 싶으십니까?' && top.pageTitle === 0 && top.why === 0 && top.nextLegend === '방문 목표' && top.save === '입력 내용은 현재 브라우저 탭에 임시 저장됩니다.', JSON.stringify(top));
+  check(`${tag} 방문 목적 상단: ‘회사 브리프’ 제목·도입문 없이 단계 제목(h1)과 질문`, top.h1 === '2단계 · 방문 목적' && top.q === '어떤 기업을 만나 무엇을 논의하고 싶으십니까?' && top.pageTitle === 0 && top.why === 0 && top.nextLegend === '방문 목표' && top.save === '이 탭에 임시 저장됩니다.', JSON.stringify(top));
   observations[`${tag}-first-choice-top`] = top.firstChoiceTop;
 
   // 라벨: 고르기 전후 굵기·폭·높이·이웃 위치가 같다
@@ -886,7 +923,7 @@ async function scenarioAB(width, height, tag) {
   const cancelled = { hidden: await page.locator('#clear-confirm').isHidden(), focus: await page.evaluate(() => document.activeElement?.textContent), stops: await page.locator('.timeline .stop').count() };
   check(`${tag} 결과 ‘입력 지우기’: 확인 단계, 취소하면 그대로·초점 복귀`, confirmShown && cancelled.hidden && cancelled.focus === '입력 지우기' && cancelled.stops > 0, JSON.stringify(cancelled));
   await page.getByRole('button', { name: '입력 지우기' }).click();
-  await page.getByRole('button', { name: '모두 지우기' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '지우기', exact: true }).click();
   const after = [];
   const snap = async (label) => {
     const text = await page.locator('main').innerText();
@@ -982,19 +1019,21 @@ async function exampleOwn(width, height, tag) {
   const exBudget = await page.locator('.verdict-sub').innerText();
   check(`${tag} 예시 ↔ 내 입력: 양쪽 값 보존`, own.product && own.counterpart && exBudget.includes('$500'), `${JSON.stringify(own)} / ${exBudget.slice(0, 60)}`);
   await page.goto(base + '/brief');
-  await page.getByRole('button', { name: '예시 처음 값으로' }).click();
-  await toStep(page, 2);
-  check(`${tag} ‘예시 처음 값으로’ → 예산 $300`, (await page.locator('#f-budget').inputValue()) === '300');
-
-  // 브리프 화면 입력 지우기: 결과 화면과 같은 확인 절차
-  await page.getByRole('button', { name: '입력 지우기' }).click();
-  await page.getByRole('button', { name: '취소' }).click();
+  const reset = page.getByRole('button', { name: '예시 초기화' });
+  await reset.click();
+  check(tag+' 확인창 기본 초점은 취소', await page.evaluate(()=>document.activeElement?.textContent==='취소'));
+  await page.keyboard.press('Escape');
   const keep = await page.locator('#f-budget').inputValue();
-  await page.getByRole('button', { name: '입력 지우기' }).click();
-  await page.getByRole('button', { name: '모두 지우기' }).click();
-  const flash = await page.locator('main [role=status]').first().innerText().catch(() => '');
-  const ss = await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.includes('draft')).length);
-  check(`${tag} 브리프 ‘입력 지우기’: 취소하면 그대로, 확인하면 예시·내 입력 모두 지움`, keep === '300' && flash.includes('입력을 지웠습니다') && ss === 0 && (await stepOf(page)) === 2, `${keep} / ${flash} / drafts ${ss}`);
+  await reset.click();
+  await page.getByRole('dialog').getByRole('button', { name:'초기화', exact:true }).click();
+  const flash = await page.locator('main [role=status]').first().innerText();
+  check(tag+' 취소하면 $500 유지, 예시 초기화 시 $300 복원', keep==='500' && flash.includes('초기화') &&
+    (await stepOf(page))===2 && (await page.locator('#f-budget').inputValue())==='300');
+  await page.getByRole('button', { name: '내 회사 입력으로 전환' }).click();
+  await page.reload();
+  check(tag+' 예시를 초기화해도 내 응답 보존',
+    await page.locator('input[name="r-productCategory"][value="vehicle-sensor"]').isChecked() &&
+    await page.locator('input[name="r-counterpart"][value="distributor"]').isChecked());
   check(`${tag} 예시·내 입력 콘솔 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
   await ctx.close();
 }
@@ -1589,6 +1628,7 @@ try {
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],
   ]) {
+    await run('revisitPlan',()=>revisitPlan(w,tag));
     await run('application',()=>applicationFlow(w,hgt,tag));
     await run('passUI', async () => {
       const {ctx, page} = await newPage(w,hgt);

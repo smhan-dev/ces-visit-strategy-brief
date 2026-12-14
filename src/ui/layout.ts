@@ -2,7 +2,7 @@ import { compactNavigation } from './phone.js';
 import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
-import { getActiveSlot, isSubmitted, setStep } from '../store.js';
+import { isSubmitted, setStep } from '../store.js';
 import { approvedProfile, isLocalDemo } from './consultation.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
@@ -12,71 +12,41 @@ export function productTitle(): string {
   return BRAND.productName;
 }
 
-const steps = [
-  { path: '/brief', label: '방문 조건', section: 2 },
-  { path: '/brief', label: '방문 목적', section: 1 },
-  { path: '/booths', label: '기업·활동 선택', section: 3 },
-  { path: '/compare', label: '패스 비교' },
-  { path: '/plan', label: '최종 방문안' },
+const journey = [
+  ['/brief', '방문 조건'],
+  ['/purpose', '방문 목적'],
+  ['/recommend', '추천 방문안'],
+  ['/compare', '패스 비교'],
+  ['/plan', '최종 방문안'],
 ] as const;
 
 export function plannerSteps(path: string, form?: { step: number; goTo: (n: 1 | 2) => void }) {
-  const example = !form && getActiveSlot() !== 'own' && ['/recommend', '/compare', '/plan'].includes(path);
-  if (approvedProfile() || example) {
-    const journey = [
-      ['/brief', '방문 조건'],
-      ['/purpose', '방문 목적'],
-      ['/recommend', '추천 방문안'],
-      ['/compare', '패스 비교'],
-      ['/plan', '최종 방문안'],
-    ];
-    return journey.map(([href, label], i) => {
-      const current = path === href || (path === '/booths' && i === 2);
-      const disabled = current || (!isSubmitted() && i > 0 && path === '/brief') || (!isSubmitted() && i > 1);
-      return h(
-        'li',
-        { class: current ? 'step current' : 'step', 'aria-current': current ? 'step' : null },
-        disabled
-          ? h('span', { class: 'step-btn' }, label)
-          : h(
-              'a',
-              {
-                class: 'step-btn',
-                href: appHref(example && i === 1 ? '/brief' : href!),
-                'data-link': true,
-                onclick: example && i < 2 ? () => setStep(i === 0 ? 2 : 1) : undefined,
-              },
-              label,
-            ),
-      );
-    });
-  }
-  const active = steps.findIndex((item) =>
-    form ? 'section' in item && item.section === form.step : item.path === path,
-  );
+  const structured = !!approvedProfile();
   const submitted = isSubmitted();
-  return steps.map((item, index) => {
-    const current = index === active;
-    const label =
-      item.label === '기업·활동 선택' ? ['기업·활동', h('span', { class: 'sr-only' }, ' 선택')] : item.label;
-    const previous = form && item.path === '/brief' && index < active;
+  const active = form
+    ? [2, 1, 3].indexOf(form.step)
+    : path === '/booths' || path === '/routes'
+      ? 2
+      : journey.findIndex(([href]) => href === path);
+  return journey.map(([href, label], i) => {
+    const current = i === active;
+    const section = i === 0 ? 2 : 1;
+    const locked = !submitted && (i >= 2 || (i === 1 && active === 0));
     let control: HTMLElement;
-    if (previous) {
-      control = h(
-        'button',
-        { class: 'step-btn', type: 'button', onclick: () => form.goTo(item.section) },
-        label,
-      );
-    } else if (current || (form && !submitted && index > active)) {
+    const editingVisits = i === 2 && (form?.step === 3 || path === '/booths' || path === '/routes');
+    if ((current && !editingVisits) || locked) {
       control = h('span', { class: 'step-btn' }, label);
+    } else if (form && i < 2) {
+      control = h('button', { class: 'step-btn', type: 'button', onclick: () => form.goTo(section) }, label);
     } else {
+      const legacyStep = !structured && i < 2;
       control = h(
         'a',
         {
           class: 'step-btn',
-          href: appHref(item.path),
+          href: appHref(legacyStep ? '/brief' : href),
           'data-link': true,
-          onclick: item.path === '/brief' ? () => setStep(item.section) : undefined,
+          onclick: legacyStep ? () => setStep(section) : undefined,
         },
         label,
       );
@@ -180,8 +150,7 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
   const compact =
     !intro &&
     !operator &&
-    !navigation &&
-    (approvedProfile() || ['/compare', '/recommend', '/plan'].includes(path));
+    (navigation || approvedProfile() || ['/booths', '/compare', '/recommend', '/plan'].includes(path));
   const closeMenu = compact ? compactNavigation(nav) : undefined;
   return h(
     'div',

@@ -150,7 +150,6 @@
  .ux-days .ux-picks{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .ux-days .ux-picks label{position:relative;display:flex;flex-direction:column;padding:8px 2px;min-height:66px}
  .ux-days .ux-picks input{position:absolute;top:4px;right:3px;width:13px;height:13px;opacity:0}
- .ux-days .ux-picks input:checked{opacity:1}
  .ux-days .ux-picks b{font-size:16px}
  .ux-days .ux-picks span{font-size:13px}
  .ux-time{padding:1px 12px}

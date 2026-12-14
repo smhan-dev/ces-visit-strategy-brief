@@ -15,9 +15,9 @@ import { surveyRequest, surveySummary } from './survey.js';
 import { historyPanel, savePlan, savedPlan } from './selection.js';
 import { compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
-import { getActiveSlot, getDraft } from '../store.js';
+import { getActiveSlot, getDraft, setStep } from '../store.js';
 import { appHref } from '../base.js';
-import { DATE_SHORT } from '../data/labels.js';
+import { DATE_SHORT, COUNTERPART_LABELS, PRODUCT_LABELS } from '../data/labels.js';
 import { toHHMM } from '../engine/time.js';
 import { usd } from '../engine/format.js';
 import type { PassPlanPrice } from '../engine/passPlans.js';
@@ -496,6 +496,45 @@ export function planChanges(choice: Plan, base: Plan, info: Differences) {
   );
 }
 
+function nav(path: string, label: string) {
+  return h(
+    'a',
+    { class: 'btn btn-secondary', href: appHref(path), 'aria-label': label, 'data-link': true },
+    label,
+  );
+}
+
+export function pendingPlan() {
+  const stored = savedPlan();
+  return {
+    title: '최종 방문안',
+    node: h(
+      'section',
+      { class: 'wrap pc-page plan-pending' },
+      h('p', { class: 'section-label' }, '최종 방문안'),
+      h('h1', null, stored ? '방문 조건이 변경되었습니다.' : '아직 선택한 방문안이 없습니다.'),
+      h(
+        'p',
+        null,
+        stored
+          ? '이전에 저장한 일정은 아래에서 확인할 수 있습니다.'
+          : '추천 일정이나 패스별 일정을 확인한 후 방문안을 선택하면 이곳에 저장됩니다.',
+      ),
+      h(
+        'div',
+        { class: 'pc-actions' },
+        h(
+          'a',
+          { class: 'btn btn-primary', href: appHref('/recommend'), 'data-link': true },
+          '추천 방문안 보기',
+        ),
+        nav('/compare', '패스별 방문안 비교'),
+      ),
+      historyPanel(true),
+    ),
+  };
+}
+
 export function multiDayResult(
   trip: Trip,
   dayPlan: Pick<VisitPlan, 'companyMatches' | 'visits'>,
@@ -507,11 +546,18 @@ export function multiDayResult(
   const saved = getPassChoice();
   const stored = savedPlan();
   const survey = surveyRequest();
+  const draft = getDraft();
   const purpose = survey
     ? surveySummary()
-    : getActiveSlot() === 'sensor-example'
-      ? '차량용 센서 검증 · 예시'
-      : (getDraft().primaryNote ?? '');
+    : getActiveSlot() !== 'own'
+      ? [
+          draft.productCategory && PRODUCT_LABELS[draft.productCategory],
+          draft.counterpart && COUNTERPART_LABELS[draft.counterpart],
+          '예시',
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : (draft.primaryNote ?? '');
   const baseline =
     trip.plans.find((p) => p.id === trip.recommendedPlanId) ??
     trip.plans.find((p) => p.id === trip.decision.previewPlanId) ??
@@ -533,16 +579,7 @@ export function multiDayResult(
       current.id !== saved?.key ||
       (reviewOnly(trip, current) ? saved?.previewFor : saved?.confirmedFor) !== signature)
   )
-    return {
-      title: '방문안 선택',
-      node: h(
-        'section',
-        { class: 'wrap pc-page' },
-        h('h1', null, stored ? '저장한 방문안' : '방문안을 선택하십시오'),
-        historyPanel(true),
-        nav('/compare', '패스별 방문안 비교'),
-      ),
-    };
+    return pendingPlan();
   const comparing = !firstView && !final;
   const distinct = new Map<string, Plan>();
   for (const plan of trip.plans) {
@@ -583,13 +620,7 @@ export function multiDayResult(
         })
       : null;
   const detail = h('section', { class: 'pc-selected' });
-  function nav(path: string, label: string) {
-    return h(
-      'a',
-      { class: 'btn btn-secondary', href: appHref(path), 'aria-label': label, 'data-link': true },
-      label,
-    );
-  }
+
   const fieldPosition = final ? window.history.state?.fieldPosition : null;
   const selectedStops = new Map<string, string>();
   if (fieldPosition?.day && fieldPosition?.stop) selectedStops.set(fieldPosition.day, fieldPosition.stop);
@@ -608,7 +639,10 @@ export function multiDayResult(
     const leadId = firstView ? leadVisit(p).lead?.activityId : undefined;
     if (!p.days.some((d) => d.date === activeDay))
       activeDay = (p.days.find((d) => d.stops.length) ?? p.days[0])?.date;
-    const editConditions = () => ctx.navigate('/brief');
+    const editConditions = () => {
+      setStep(2);
+      ctx.navigate('/brief');
+    };
     const omissionLines = () =>
       p.omitted.map((o) =>
         h(
@@ -800,11 +834,14 @@ export function multiDayResult(
               h(
                 'summary',
                 null,
-                comparing
-                  ? concise('구매 항목과 금액', p.omitted.length ? '입장료와 제외된 일정' : '입장료 상세')
-                  : '구매 항목과 금액',
+                firstView
+                  ? '입장료 상세'
+                  : comparing
+                    ? concise('구매 항목과 금액', p.omitted.length ? '입장료와 제외된 일정' : '입장료 상세')
+                    : '구매 항목과 금액',
               ),
               p.purchaseLabel ? h('p', null, p.purchaseLabel) : null,
+              firstView ? note('행사 자료 확인일 ' + trip.version.rules.slice(0, 10)) : null,
               h(
                 'p',
                 null,
@@ -840,7 +877,11 @@ export function multiDayResult(
             h(
               'details',
               { class: 'pc-disclosure' + (comparing && p.pass ? ' wide-copy' : '') },
-              h('summary', null, '일정에서 빠진 활동과 사유'),
+              h(
+                'summary',
+                null,
+                firstView ? '제외된 일정 ' + p.omitted.length + '건' : '일정에서 빠진 활동과 사유',
+              ),
               omissionLines(),
             ),
           ]
@@ -907,7 +948,12 @@ export function multiDayResult(
               : null,
             firstView ? null : nav('/booths', '기업·활동 수정'),
             button('조건 수정', editConditions),
-            survey ? button('목적 수정', () => ctx.navigate('/purpose')) : null,
+            survey || firstView
+              ? button('목적 수정', () => {
+                  setStep(1);
+                  ctx.navigate(survey ? '/purpose' : '/brief');
+                })
+              : null,
             comparing && getActiveSlot() !== 'own'
               ? h(
                   'a',
@@ -948,12 +994,14 @@ export function multiDayResult(
             ? h(
                 'div',
                 { class: 'example-foot no-print' + (comparing ? ' wide-copy' : '') },
-                note(
-                  '가상 의뢰 · ' +
-                    trip.registrationDate +
-                    ' 등록 기준 · 행사 자료 ' +
-                    trip.version.rules.slice(0, 10),
-                ),
+                firstView && current.pass
+                  ? null
+                  : note(
+                      '가상 의뢰 · ' +
+                        trip.registrationDate +
+                        ' 등록 기준 · 행사 자료 ' +
+                        trip.version.rules.slice(0, 10),
+                    ),
                 nav('/apply', '내 방문 계획 신청'),
               )
             : null,
@@ -986,12 +1034,14 @@ export function multiDayResult(
                 'details',
                 null,
                 h('summary', null, '예시 조건'),
-                note(
-                  '가상 의뢰 · ' +
-                    trip.registrationDate +
-                    ' 등록 기준 · 행사 자료 ' +
-                    trip.version.rules.slice(0, 10),
-                ),
+                firstView && current.pass
+                  ? null
+                  : note(
+                      '가상 의뢰 · ' +
+                        trip.registrationDate +
+                        ' 등록 기준 · 행사 자료 ' +
+                        trip.version.rules.slice(0, 10),
+                    ),
               ),
             )
           : null,

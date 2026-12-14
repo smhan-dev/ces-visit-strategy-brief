@@ -22,6 +22,18 @@ try {
         const el = page.getByText(text, { exact: true }).first();
         return width <= 600 ? el.tap() : el.click();
       };
+    const labels = ['방문 조건', '방문 목적', '추천 방문안', '패스 비교', '최종 방문안'];
+    async function openStep(index) {
+      assert.deepEqual(await $('.stepper li').allTextContents(), labels);
+      if (width <= 600) await $('.step-toggle').tap();
+      const item = $('.stepper li').nth(index).locator('a,button');
+      if (width <= 600) await item.tap();
+      else await item.click();
+      assert.equal(await $('.stepper li[aria-current]').innerText(), labels[index]);
+      if (width <= 600) assert.equal(await $('.step-toggle strong').innerText(), labels[index]);
+      if (index === 4) assert.equal(new URL(page.url()).pathname, '/plan');
+      assert(await $('main h1').isVisible());
+    }
     async function check(name) {
       await page.evaluate(() => document.fonts.ready);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -85,7 +97,16 @@ try {
       assert.equal(await $('.route-day .pc-stop').count(), 1);
       assert.equal(await $('.proposal-verdict a').count(), 0);
       assert((await $('main').innerText()).includes('dSPACE'));
+      await openStep(4);
+      assert(await $('.plan-pending').isVisible());
+      assert.equal(await $('.final-cover').count(), 0);
+      await openStep(2);
       await click('이 방문안 선택');
+      await openStep(0);
+      await click('다음 단계 · 방문 목적');
+      await click('방문안 다시 계산');
+      await openStep(4);
+      assert.match(await $('.final-cover').innerText(), /Standard/);
       await page.reload();
       await check('final');
       assert.equal(await $('main h1').innerText(), '최종 방문안');
@@ -121,6 +142,12 @@ try {
       await $('[data-pass-choice=standard]').click();
       await click('이 방문안 선택');
       await page.reload();
+      await openStep(0);
+      await check('example-dates');
+      await openStep(1);
+      await check('example-purpose');
+      await openStep(4);
+      assert.match(await $('.final-cover').innerText(), /Standard/);
       await check('example-final');
       if (width <= 600) {
         assert(await $('.pc-field-stop').isVisible());
@@ -158,7 +185,19 @@ try {
       assert.doesNotMatch(await $('.proposal-verdict').innerText(), /BNP 추천/);
       await $('.suggested-dates button').first().click();
       assert.equal(await $('.suggested-dates').count(), 0);
-      // edge
+      await openStep(0);
+      await click('입력 지우기');
+      await check('clear');
+      await click('취소');
+      assert(await $('[name=days]:checked').count());
+      await click('입력 지우기');
+      await click('지우기');
+      await page.reload();
+      assert.equal(await $('[name=days]:checked').count(), 0);
+      assert.match(await $('.planner-heading').innerText(), /센서 연구소/);
+      await page.goto(base + '/example');
+      await openStep(4);
+      assert.match(await $('.final-cover').innerText(), /Standard/);
     } catch (e) {
       console.log(
         'failure',

@@ -199,11 +199,12 @@ export function takePendingFocus(): PendingFocus | null {
   return f;
 }
 
-/** 입력 지우기: 이 탭에 저장한 브리프·예시 수정값·화면 상태를 모두 지운다. */
-export function clearAll(): void {
-  for (const slot of ['own', ...Object.keys(examples)]) {
-    for (const k of ['draft', 'submitted', 'step', 'ui', 'passChoice']) st.removeItem(`${PREFIX}${k}.${slot}`);
-  }
-  st.removeItem(PREFIX + 'focus');
-  setActiveSlot('own');
+/** 신청·승인 정보와 다른 예시는 그대로 두고 현재 작성 중인 계획만 초기화한다. */
+export function resetCurrentPlan(editionId: string): void {
+  const slot = getActiveSlot();
+  const keys = ['draft', 'submitted', 'step', 'ui', 'passChoice', 'itinerary'].map(k => k + '.' + slot);
+  keys.push('focus', 'itinerary.' + slot + '.previous', 'itinerary.' + slot + '.review');
+  if (slot === 'own') keys.push('ces2027.answers', 'ces2027.answers.submitted', 'excluded.' + editionId);
+  for (const key of keys) st.removeItem(PREFIX + key);
+  if (slot !== 'own') resetExample();
 }

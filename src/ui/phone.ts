@@ -6,28 +6,29 @@ export const phoneWidth = '(max-width: 600px)';
 
 // Reuse the actual step controls, including the availability rules for this application.
 export function compactNavigation(nav: HTMLElement) {
-  const steps = nav.querySelectorAll('li.step');
-  const index = Array.from(steps).findIndex((s) => s.hasAttribute('aria-current'));
-  if (index < 0) return;
-  const current = steps[index]!.textContent ?? '';
-  const toggle = h(
-    'button',
-    {
-      type: 'button',
-      class: 'phone-only step-toggle',
-      'aria-expanded': 'false',
-      'aria-label': current + ' · ' + (index + 1) + '/' + steps.length + ' · 단계 메뉴',
-      onclick: () => open(toggle.getAttribute('aria-expanded') !== 'true'),
-    },
-    h('strong', null, current),
-    h('span', null, index + 1 + ' / ' + steps.length),
-  );
+  if (!nav.querySelector('li[aria-current]')) return;
+  const toggle = h('button', {
+    type: 'button',
+    class: 'phone-only step-toggle',
+    'aria-expanded': 'false',
+    onclick: () => open(toggle.getAttribute('aria-expanded') !== 'true'),
+  });
   const open = (yes: boolean) => {
     toggle.setAttribute('aria-expanded', String(yes));
     nav.classList.toggle('expanded', yes);
   };
   nav.classList.add('compact-nav');
-  nav.style.setProperty('--progress', String(((index + 1) / steps.length) * 100) + '%');
+  const sync = () => {
+    const steps = Array.from(nav.querySelectorAll('li.step'));
+    const index = steps.findIndex((s) => s.hasAttribute('aria-current'));
+    const current = steps[index]?.textContent ?? '';
+    toggle.replaceChildren(h('strong', null, current), h('span', null, index + 1 + ' / ' + steps.length));
+    toggle.setAttribute('aria-label', current + ' · ' + (index + 1) + '/' + steps.length + ' · 단계 메뉴');
+    nav.style.setProperty('--progress', String(((index + 1) / steps.length) * 100) + '%');
+    open(false);
+  };
+  sync();
+  nav.addEventListener('stepchange', sync);
   nav.prepend(toggle);
   nav.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('expanded')) {

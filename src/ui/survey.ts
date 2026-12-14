@@ -1,4 +1,5 @@
-import { concise } from './phone.js';
+import { plannerHeading, questionRow } from './plannerForm.js';
+import { planTools, takeFlash } from './shared.js';
 import { EVENT, registrationToday } from '../config.js';
 import { DATE_SHORT } from '../data/labels.js';
 import type { DateId, RoleId } from '../engine/types.js';
@@ -14,7 +15,6 @@ import { h } from './dom.js';
 import { approvedProfile } from './consultation.js';
 import { items, roles, sectors, type Profile } from './applicant.js';
 import { button, choice, group, labels, note, picks, restoreFocus, textInput, type Labels } from './input.js';
-import { appHref } from '../base.js';
 
 const dates = EVENT.supportedDates;
 const publicDays = exhibitHours.map((e) => e.date);
@@ -247,6 +247,10 @@ function submit(a: Answers, p: Profile) {
     preference: (a.preference || undefined) as CesRequest['preference'],
     density: (a.density || undefined) as CesRequest['density'],
   };
+  // Reopening the same survey must not invalidate a confirmed plan.
+  const previous = read<{ request: CesRequest }>(key + '.submitted')?.request;
+  if (previous?.requestId && JSON.stringify({ ...previous, requestId: q.requestId }) === JSON.stringify(q))
+    q.requestId = previous.requestId;
   write(key + '.submitted', { request: q, summary });
   saveDraft({
     ...getDraft(),
@@ -359,18 +363,22 @@ export const surveyView =
         (v) => v.facts.access.kind === 'separate-ticket' || v.facts.program?.externalFee != null,
       );
       return [
-        group(
-          concise('언제 방문할 예정입니까?', '방문 날짜'),
-          note('라스베이거스 현지 기준 · 복수 선택 가능'),
+        questionRow(
+          '방문 날짜',
+          '라스베이거스 현지 기준 · 복수 선택 가능',
           h('div', { class: 'ux-days' }, dayGroup(publicDays)),
           h(
-            'details',
-            { class: 'ux-expand', open: a.windows.some((w) => !publicDays.includes(w.date)) },
-            h('summary', null, '사전 행사 · 미디어 데이'),
-            dayGroup(dates.filter((d) => !publicDays.includes(d))),
-          ),
-          picks('unknown', { unknown: '방문일 미정' }, a.unknown ? ['unknown'] : [], (v) =>
-            update({ unknown: !!v.length, windows: [] }),
+            'div',
+            { class: 'day-other' },
+            picks('unknown', { unknown: '방문일 미정' }, a.unknown ? ['unknown'] : [], (v) =>
+              update({ unknown: !!v.length, windows: [] }),
+            ),
+            h(
+              'details',
+              { class: 'ux-expand', open: a.windows.some((w) => !publicDays.includes(w.date)) },
+              h('summary', null, '사전 행사 · 미디어 데이'),
+              dayGroup(dates.filter((d) => !publicDays.includes(d))),
+            ),
           ),
           a.unknown
             ? choice(
@@ -428,12 +436,15 @@ export const surveyView =
                       { type: 'time' },
                     ),
                   )
-                : note(w.range === 'full' ? '모든 회차 검토' : duration.join(' – ')),
+                : w.range === 'full'
+                  ? null
+                  : note(duration.join(' – ')),
             );
           }),
         ),
-        group(
-          concise('이미 구매한 입장권이 있습니까?', '보유한 입장권'),
+        questionRow(
+          '보유한 입장권',
+          '이미 구매한 패스가 있으면 추가 비용만 계산합니다.',
           picks(
             'held',
             { none: '미구매', standard: 'Standard', premium: 'Premium', unknown: '확인 필요' },
@@ -452,8 +463,9 @@ export const surveyView =
               )
             : null,
         ),
-        group(
-          concise('1인 추가 입장 예산은 얼마입니까?', '1인 추가 입장 예산'),
+        questionRow(
+          '1인 추가 입장 예산',
+          '미국 달러 기준 · 항공료와 숙박비 제외',
           picks(
             'fee',
             {
@@ -525,7 +537,7 @@ export const surveyView =
             ),
           ),
         ),
-        note(a.date + ' 등록 기준 · 미국 달러 · 항공료와 숙박비 제외'),
+        note(a.date + ' 등록 기준'),
       ];
     }
     function goal(g: Aim, i: number) {
@@ -580,8 +592,9 @@ export const surveyView =
               (v) => set(aim(v, g.kind)),
             )
           : null,
-        group(
-          i ? '목적 선택' : concise('이번 방문에서 어떤 성과를 얻고 싶으십니까?', '가장 중요한 방문 목적'),
+        questionRow(
+          i ? '목적 선택' : '주요 목적',
+          i ? '' : '다른 목적은 아래에서 추가할 수 있습니다.',
           picks('goal-' + i, purposes, [g.kind], (v) => set(aim(g.businessId, v[0])), true),
           g.kind
             ? h(
@@ -693,20 +706,19 @@ export const surveyView =
       );
     }
     function draw() {
-      body.dataset.questions = purpose
-        ? 'purpose'
-        : !a.windows.length && !a.unknown
-          ? 'dates'
-          : !a.pass
-            ? 'pass'
-            : 'budget';
+      body.dataset.questions = purpose ? 'purpose' : 'conditions';
       error.textContent = '';
       restoreFocus(() =>
         body.replaceChildren(
           ...(purpose
             ? [
                 ...a.goals.map(goal),
-                button('방문 목적 추가', () => update({ goals: [...a.goals, aim(p.businesses[0]!.id)] })),
+                button('방문 목적 추가', () => {
+                  update({ goals: [...a.goals, aim(p.businesses[0]!.id)] });
+                  body
+                    .querySelector<HTMLInputElement>('input[name="goal-' + (a.goals.length - 1) + '"]')
+                    ?.focus();
+                }),
                 h(
                   'details',
                   { class: 'ux-expand', open: !!(a.preference || a.density) },
@@ -813,29 +825,32 @@ export const surveyView =
       submit(a, p);
       ctx.navigate('/recommend');
     }
-    const b = businessOf(p, a.goals[0]!);
+    const message = takeFlash();
     return {
       title,
       node: h(
         'section',
-        { class: 'survey-wrap split-page wrap' },
-        h(
-          'div',
-          { class: 'section-heading' },
-          h('p', { class: 'section-label' }, purpose ? '02 / 05' : '01 / 05'),
+        { class: 'planner-form survey-wrap' },
+        plannerHeading(
           h('h1', { class: 'step-title' }, title),
+          p.company,
           h(
-            'div',
-            { class: 'applicant-summary' },
-            h('strong', null, p.company),
-            h('p', { class: 'applicant-sector' }, sectors[b.sector]),
-            h('p', null, items[b.item]),
-            h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역'),
+            'p',
+            { class: 'step-q' },
+            purpose ? 'CES에서 어떤 성과를 원하십니까?' : '방문일과 입장 예산을 설정합니다.',
+          ),
+          h(
+            'span',
+            { class: 'applicant-product' },
+            p.businesses.length > 1
+              ? '신청 사업 ' + p.businesses.length + '개'
+              : [sectors[p.businesses[0]!.sector], items[p.businesses[0]!.item]].join(' · '),
           ),
         ),
         h(
           'div',
-          { class: 'survey-body' },
+          { class: 'wrap survey-body' },
+          message ? h('p', { role: 'status' }, message) : null,
           !purpose ? summary : null,
           h(
             'form',
@@ -861,6 +876,7 @@ export const surveyView =
               ),
             ),
           ),
+          planTools(ctx),
         ),
       ),
     };

@@ -4,7 +4,8 @@ import { activityLabel, usd } from '../engine/format.js';
 import type { PassOption } from '../engine/types.js';
 import type { BriefDraft } from '../engine/validate.js';
 import { shortActivityName } from '../engine/verdict.js';
-import { clearAll, setPendingFocus, setStep } from '../store.js';
+import { cesVersion } from '../events/ces2027/request.js';
+import { getActiveSlot, resetCurrentPlan, setPendingFocus, setStep } from '../store.js';
 import type { ViewContext } from '../router.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
@@ -157,36 +158,33 @@ export function takeFlash(): string | null {
 }
 
 export function clearControl(ctx: ViewContext): HTMLElement {
-  const btn = h('button', { type: 'button', class: 'btn btn-text', 'aria-expanded': 'false', 'aria-controls': 'clear-confirm' }, '입력 지우기');
-  const row = h('div', { class: 'confirm-row', id: 'clear-confirm', hidden: true, role: 'group', 'aria-label': '입력 지우기 확인' });
-  const cancel = () => {
-    row.hidden = true;
-    btn.setAttribute('aria-expanded', 'false');
-    btn.focus();
-  };
-  btn.addEventListener('click', () => {
-    row.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-    row.querySelector<HTMLButtonElement>('button')?.focus();
-  });
-  row.append(
-    h('span', null, '이 탭에 저장한 방문 조건·부스 선택·예시 수정값을 모두 지웁니다.'),
-    h(
-      'button',
-      {
-        type: 'button',
-        class: 'btn btn-secondary',
-        onclick: () => {
-          clearAll();
-          flashMessage = '입력을 지웠습니다.';
-          ctx.rerender({ focusMain: true });
-        },
-      },
-      '모두 지우기',
-    ),
-    h('button', { type: 'button', class: 'btn btn-text', onclick: cancel }, '취소'),
+  const example = getActiveSlot() !== 'own';
+  const dialog = h('dialog', { class: 'plan-reset', id: 'clear-confirm', 'aria-labelledby': 'reset-title',
+    'aria-describedby': 'reset-description' });
+  const trigger = h('button', {
+    type: 'button', class: 'reset-link', 'aria-haspopup': 'dialog',
+    onclick: () => dialog.showModal(),
+  }, example ? '예시 초기화' : '입력 지우기');
+  dialog.append(
+    h('h2', { id: 'reset-title' }, example ? '처음 예시로 돌아가시겠습니까?' : '방문 계획을 지우시겠습니까?'),
+    h('p', { id: 'reset-description' }, example
+      ? '이 예시에서 바꾼 조건과 저장한 일정을 지웁니다. 직접 작성한 방문 계획은 유지됩니다.'
+      : '이 탭의 설문 응답과 선택한 활동, 저장한 방문안을 지웁니다. 신청 내역과 승인 상태는 유지됩니다.'),
+    h('div', { class: 'reset-actions' },
+      h('button', { type: 'button', class: 'btn btn-secondary', autofocus: true, onclick: () => dialog.close() }, '취소'),
+      h('button', { type: 'button', class: 'btn reset-accept', onclick: () => {
+        dialog.close();
+        resetCurrentPlan(cesVersion.editionId);
+        flashMessage = example ? '예시를 초기화했습니다.' : '입력을 지웠습니다.';
+        ctx.navigate('/brief');
+      } }, example ? '초기화' : '지우기')),
   );
-  return h('div', { class: 'clear-area no-print' }, btn, row);
+  return h('div', { class: 'plan-tools no-print' }, trigger, dialog);
+}
+
+export function planTools(ctx: ViewContext) {
+  return h('div', { class: 'plan-utility no-print' },
+    h('span', { class: 'save-note' }, '이 탭에 임시 저장됩니다.'), clearControl(ctx));
 }
 
 /** 화면 안에서 위치로 이동(주소·기록을 바꾸지 않고 초점까지 옮긴다) */

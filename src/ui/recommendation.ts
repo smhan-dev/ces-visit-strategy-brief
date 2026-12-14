@@ -152,7 +152,6 @@ export function proposalHeader(
                   'a',
                   { href: appHref('/compare'), 'data-link': true, 'aria-label': '패스별 비교' },
                   '패스별 비교',
-                  h('span', { 'aria-hidden': 'true' }, '→'),
                 )
               : null,
           )
@@ -164,7 +163,7 @@ export function scheduleTitle(plan: Plan, company: string, edit: HTMLElement) {
   const stops = plan.days.flatMap((d) => d.stops);
   const counts = [
     plan.days.length > 1 ? plan.days.length + '일' : null,
-    stops.length ? '활동 ' + stops.length + '건' : null,
+    stops.length ? '방문 ' + stops.length + '건' : null,
   ].filter(Boolean);
   return h(
     'div',
