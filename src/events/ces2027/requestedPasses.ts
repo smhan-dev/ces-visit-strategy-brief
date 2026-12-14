@@ -3,8 +3,7 @@ import {budgetPolicy, comparePurchases, requestedGroups} from '../../engine/admi
 import {PRICING} from '../../data/pricing.js';
 import {PLAN_CONFIG} from '../../config.js';
 import {evaluateEligibility} from '../../engine/eligibility.js';
-import {createShared, sharedScheduler} from '../../engine/recommend.js';
-import type {ScheduleResult} from '../../engine/schedule.js';
+import {createShared, sharedScheduler,type ScheduleResult} from '../../engine/schedule.js';
 import {quoteCesActivities} from './passPricing.js';
 import {checkBudget} from '../../engine/costs.js';
 import type {VisitChoice} from './visits.js';
@@ -209,7 +208,7 @@ export function requestedPasses(brief: Brief, ds: Dataset, visits: VisitChoice[]
     const lower = decision && Number.isFinite(decision.lower) ? decision.lower : externalSubtotal;
     const over = brief.budgetUsd !== null && lower > brief.budgetUsd;
     const state = today.some((i) => i.accessAnswer === 'denied') ? 'ineligible' : exclusive ? 'exclusive' : timing.mustConflict ? 'must-conflict' : over ? (brief.budgetPolicy === 'limit' ? 'over-limit' : 'over-target')
-      : pending.length ? 'check-access' : decision?.state ?? (standalone ? 'confirmed'
+      : pending.length || pass?.pendingTrackIds?.length ? 'check-access' : decision?.state ?? (standalone ? 'confirmed'
         : !activities.size && !externalFees.size && blocked.length ? 'not-on-visit'
         : !activities.size && !externalFees.size && followUps.length ? 'follow-up-only' : 'unconfirmed');
     return {title, selection, pending, followUps, timeBlocked:blocked, pass, decision, state, lower, externalSubtotal};

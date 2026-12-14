@@ -21,6 +21,7 @@ export function shortVerdict(rec: Recommendation, ds: Dataset): string {
   const o = rec.options[0];
   if (!o || rec.status !== 'ok') return rec.headline;
   const p = o.pass;
+  if (p.pendingTrackIds?.length) return '개별 구매 상품과 추가금을 확인해야 합니다. 해당 회차는 Premium에 포함됩니다.';
   const ticketed = p.options.filter((opt) => opt.tickets?.length && !opt.unavailable);
   if (ticketed.length) {
     // 조건 없는 확정 금액, 대표단 조건부 금액, 미확인 추가금이 붙는 금액을 구분해 쓴다(첫 번째 구매 방법을 확정가처럼 쓰지 않는다).

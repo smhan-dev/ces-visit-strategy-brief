@@ -16,6 +16,40 @@ function evidence(fact) {
     throw new Error('사실의 근거를 확인하십시오.');
   return { text: fact.text, source: fact.source, section: fact.section, ...(fact.checked_at ? {checked:fact.checked_at.slice(0,10)} : {}) };
 }
+const goals = new Set(['explore','compare','integrate','validate','distribute','buy','co-develop','license','contract']);
+const textValue = value => typeof value === 'string' && value.length > 0 && value.trim() === value;
+const textList = value => Array.isArray(value) && value.every(textValue) && new Set(value).size === value.length;
+
+// Omission keeps the previous role rules. An explicit empty array withdraws all reviewed roles.
+// Only publish the allowlisted fields; drafts and internal notes are not evidence.
+function roleFields(row) {
+  if (row.reviewed_capabilities === undefined) return {};
+  const fail = () => { throw new Error('기업 역할·제품·출처·회차 연결을 확인하십시오. ' + row.exhibitor_id); };
+  if (!Array.isArray(row.reviewed_capabilities)) fail();
+  const references = new Set((row.occurrence_refs ?? []).map(ref => ref.id));
+  const reviewedCapabilities = row.reviewed_capabilities.map(claim => {
+    if (!claim || !goals.has(claim.goal) || !textList(claim.products) || !claim.products.length ||
+        !textValue(claim.question) || !textValue(claim.evidence?.text) || !textValue(claim.evidence.section) ||
+        !textValue(claim.evidence.checked_at) || !textValue(claim.evidence.source)) fail();
+    const proof = evidence(claim.evidence);
+    const day = new Date(proof.checked);
+    if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0,10) !== proof.checked ||
+        !Number.isFinite(Date.parse(claim.evidence.checked_at))) fail();
+    const result = {goal: claim.goal, products: claim.products, question: claim.question, evidence: proof};
+    for (const key of ['relatedProducts','markets','standards','uses','profileItems','occurrenceIds']) {
+      if (claim[key] === undefined) continue;
+      if (!textList(claim[key])) fail();
+      result[key] = claim[key];
+    }
+    if (result.occurrenceIds?.some(id => !references.has(id) || !/^CES27-[a-f0-9]+$/.test(id))) fail();
+    if (claim.supportingRole !== undefined) {
+      if (typeof claim.supportingRole !== 'boolean') fail();
+      result.supportingRole = claim.supportingRole;
+    }
+    return result;
+  });
+  return {reviewedCapabilities};
+}
 const rows = activeCompanies(ledger).map((row) => {
   const id = row.exhibitor_id;
   const reg = byId.get(id);
@@ -41,6 +75,7 @@ const rows = activeCompanies(ledger).map((row) => {
     participation: evidence(row.ces_2027_activity),
     meeting: evidence(row.meeting_request),
     business: evidence(row.business_role_evidence),
+    ...roleFields(row),
   };
 });
 const text =

@@ -8,9 +8,10 @@ import { PRICING } from '../../data/pricing.js';
 import { PLAN_CONFIG } from '../../config.js';
 import { applyBoothSelection, planFromSelection } from '../../engine/plan.js';
 import { discoverBooths } from '../../engine/discover.js';
+import { supportsOccurrence } from './intent.js';
 import { matchObjectives } from './objectives.js';
 import { comparePassPlans } from '../../engine/passPlans.js';
-import { createShared, sharedScheduler } from '../../engine/recommend.js';
+import { createShared, sharedScheduler } from '../../engine/schedule.js';
 import { usd } from '../../engine/format.js';
 import type { Activity, Brief } from '../../engine/types.js';
 import { CES_COMPANY_CATALOG, cesCompanyRequest, scheduledBoothIds } from './companyCatalog.js';
@@ -36,7 +37,7 @@ export function prepareCesVisit(brief: Brief) {
   const {companyMatches, groups:objectiveGroups, rankByRegistration} = matchObjectives(brief);
   const recommended = new Set(companyMatches.priority.map((m) => m.company.id));
   const suggestedSessions = new Set(CES_DATASET.activities.filter((a) =>
-    a.facts.program?.registrations.some((r) => recommended.has(r.id))).map((a) => a.id));
+    a.facts.program && companyMatches.priority.some(m=>supportsOccurrence(m,a.facts.program!))).map((a) => a.id));
   const eligibleCompanies = new Set([...recommended, ...companyMatches.conditional.map((m) => m.company.id)]);
   const visits = selectedVisits(brief, eligibleCompanies);
   // 현재 조건에서 빠진 기업 활동은 계산에서만 빼고 고객의 선택은 그대로 둔다.
@@ -76,13 +77,19 @@ export function prepareCesVisit(brief: Brief) {
   return { companyMatches, objectiveGroups, visits, inactive, dataset, targets, suggestedSessions, selection, discovery, rankByRegistration };
 }
 
-export function accessDataset(brief: Brief, confirmed = new Set(brief.confirmedAccess), ranks = new Map<string,number>()) {
+export function accessDataset(brief: Brief, confirmed = new Set(brief.confirmedAccess), ranks = new Map<string,number>(),
+  externalWindows?:ReadonlyMap<string,{start:string;end:string}>) {
   return confirmed.size || ranks.size ? {...CES_DATASET, activities: CES_DATASET.activities.map((original) => {
     const rank = ranks.get(original.id);
     const a = rank ? {...original, planner:{...original.planner,objectiveRank:rank}} : original;
     if (!confirmed.has(a.id) || brief.deniedAccess?.includes(a.id)) return a;
     if (a.facts.program?.includedAfterApproval) return {...a, facts:{...a.facts, access:{kind:'standard' as const}}};
     const fee = a.facts.program?.externalFee;
+    if (fee != null && externalWindows && brief.ownedTickets?.includes(a.id) &&
+        brief.targets.some(t=>t.refId===a.id) && a.facts.timing.kind==='fixed'){
+      const window=externalWindows.get(a.id);
+      return {...a,facts:{...a.facts, timing:{...a.facts.timing,...window},access:{kind:'separate-ticket' as const,amount:fee}}};
+    }
     if (fee != null) return {...a, facts:{...a.facts, access:{kind:'conditional' as const, confirmed:true, reason:externalHold(a, brief, fee)}}};
     if (a.facts.access.kind === 'invite-only' || a.facts.access.kind === 'conditional') return {...a, facts:{...a.facts,
       access:{kind:'conditional' as const, confirmed:true, reason:'별도 자격은 확보했다고 입력했습니다. CES 패스의 적용 범위와 회차 입장을 별도로 확인해야 합니다.'}}};

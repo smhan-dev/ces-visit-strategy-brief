@@ -1,4 +1,13 @@
-import type { Capability, CompanyCatalog, CompanyGoal, Evidence } from '../../engine/companyMatch.js';
+import {
+  COMPANY_GOALS,
+  type Capability,
+  type CompanyCatalog,
+  type CompanyGoal,
+  type CompanyRegistration,
+  type Evidence,
+} from '../../engine/companyMatch.js';
+import { isIsoDate } from '../../engine/time.js';
+import { profileVocabulary } from '../../headless/profile.js';
 import type { Brief } from '../../engine/types.js';
 import { checkedVersion, companies, reviewedProducts } from './companyFacts.js';
 
@@ -237,29 +246,138 @@ const roles: Record<string, RoleReview[]> = {
 };
 // Reviewed ledger keys supersede earlier classifications. Unknown keys never create a match.
 export function approvedProducts(id: string, reviewed?: readonly string[]): readonly Topic[] {
-  return reviewed?.filter((key): key is Topic => Object.hasOwn(vocabulary,key)) ?? topics[id] ?? [];
+  return reviewed?.filter((key): key is Topic => Object.hasOwn(vocabulary, key)) ?? topics[id] ?? [];
+}
+
+type RegistrationRow = Omit<CompanyRegistration, 'capabilities'> & {
+  business: Evidence | null;
+  reviewedCapabilities?: unknown;
+};
+
+function parseCapabilities(id: string, value: unknown): Capability[] {
+  const fail = (): never => {
+    throw new Error('기업별 역할과 출처를 확인하십시오. ' + id);
+  };
+  if (!Array.isArray(value)) return fail();
+  const validList = (v: unknown): v is string[] =>
+    Array.isArray(v) && v.every((x) => typeof x === 'string' && x.length > 0 && x === x.trim());
+  return value.map((row): Capability => {
+    if (!row || typeof row !== 'object') return fail();
+    const {
+      goal,
+      products,
+      relatedProducts,
+      markets,
+      standards,
+      uses,
+      profileItems,
+      occurrenceIds,
+      supportingRole,
+      evidence,
+      question,
+    } = row;
+    if (
+      !COMPANY_GOALS.includes(goal) ||
+      goal === 'other' ||
+      !validList(products) ||
+      !products.length ||
+      [relatedProducts, markets, standards, uses, profileItems, occurrenceIds].some(
+        (v) => v !== undefined && !validList(v),
+      ) ||
+      [...products, ...(relatedProducts ?? [])].some((key) => !Object.hasOwn(vocabulary, key)) ||
+      (goal === 'compare' && !profileItems?.length) ||
+      profileItems?.some((key: string) => !Object.hasOwn(profileVocabulary.items, key)) ||
+      (supportingRole !== undefined && typeof supportingRole !== 'boolean') ||
+      typeof question !== 'string' ||
+      !question.trim() ||
+      !evidence ||
+      occurrenceIds?.some((key: string) => !/^CES27-[a-f0-9]+$/.test(key)) ||
+      ![evidence.text, evidence.section, evidence.source, evidence.checked].every(
+        (x) => typeof x === 'string' && x.trim(),
+      ) ||
+      !isIsoDate(evidence.checked) ||
+      !URL.canParse(evidence.source)
+    )
+      return fail();
+    const url = new URL(evidence.source);
+    if (url.protocol !== 'https:' || url.username || url.password) return fail();
+    const { text, section, source, checked } = evidence;
+    return {
+      goal,
+      products,
+      relatedProducts,
+      markets,
+      standards,
+      uses,
+      profileItems,
+      occurrenceIds: occurrenceIds ?? [],
+      supportingRole,
+      evidence: { text, section, source, checked },
+      question,
+    };
+  });
+}
+
+// Omission preserves legacy records. An explicit array is authoritative, including [] on withdrawal.
+export function registrationFor(row: RegistrationRow, reviewed?: readonly string[]): CompanyRegistration {
+  const {
+    id,
+    name,
+    directory,
+    categories,
+    checked,
+    locations,
+    product,
+    participation,
+    meeting,
+    business,
+    reviewedCapabilities,
+  } = row;
+  const legacy = reviewedCapabilities === undefined;
+  const capabilities: Capability[] = legacy ? [] : parseCapabilities(id, reviewedCapabilities);
+  const explicit = new Set(
+    capabilities
+      .filter((c) => c.goal === 'explore')
+      .flatMap((c) => [...c.products, ...(c.relatedProducts ?? [])]),
+  );
+  const products = approvedProducts(id, reviewed ?? (legacy ? undefined : [])).filter(
+    (k) => !explicit.has(k),
+  );
+  if (products.length)
+    capabilities.push({
+      goal: 'explore',
+      products,
+      relatedProducts: legacy ? relatedTopics[id] : undefined,
+      evidence: product,
+      question: '당사 제품에 적용할 수 있는 범위와 후속 검토 절차는 무엇입니까?',
+    });
+  if (legacy)
+    for (const { sourceField, ...review } of roles[id] ?? []) {
+      const evidence = row[sourceField];
+      const scope = reviewed ? review.products.filter((key) => reviewed.includes(key)) : review.products;
+      if (evidence && (scope.length || (!reviewed && review.relatedProducts?.length)))
+        capabilities.push({ ...review, products: scope, evidence });
+    }
+  return {
+    id,
+    name,
+    directory,
+    categories,
+    checked,
+    locations,
+    product,
+    participation,
+    meeting,
+    business,
+    capabilities,
+  };
 }
 
 export const CES_COMPANY_CATALOG: CompanyCatalog = {
   edition: 'ces-2027',
   version: checkedVersion,
   vocabulary,
-  registrations: companies.map((c) => {
-    const capabilities: Capability[] = [
-      {
-        goal: 'explore',
-        products: approvedProducts(c.id, reviewedProducts[c.id]),
-        relatedProducts: relatedTopics[c.id],
-        evidence: c.product,
-        question: '당사 제품에 적용할 수 있는 범위와 후속 검토 절차는 무엇입니까?',
-      },
-    ];
-    for (const { sourceField, ...review } of roles[c.id] ?? []) {
-      const evidence: Evidence | null = c[sourceField];
-      if (evidence) capabilities.push({ ...review, evidence });
-    }
-    return { ...c, capabilities };
-  }),
+  registrations: companies.map((c) => registrationFor(c, reviewedProducts[c.id])),
 };
 const goals: Record<Brief['counterpart'], CompanyGoal> = {
   'product-provider': 'explore',

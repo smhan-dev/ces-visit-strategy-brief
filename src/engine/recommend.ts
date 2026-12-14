@@ -23,8 +23,8 @@ import type {
 } from './types.js';
 import { evaluateEligibility, type Eligibility } from './eligibility.js';
 import { mergeTargets, questionFor, relevance, type Relevance } from './scoring.js';
-import {memoMovement, movementSummary, type ResolveMovement} from './movement.js';
-import { transfer, compatible, scheduleSet, type Placed, type ScheduleResult } from './schedule.js';
+import {movementSummary} from './movement.js';
+import { transfer, compatible, createShared, sharedScheduler, type RecommendShared, type Placed, type ScheduleResult } from './schedule.js';
 import { buildCost } from './pricing.js';
 import { budgetPolicy, comparePurchases, definitelyCheaper } from './admission.js';
 import { quoteCesActivities } from '../events/ces2027/passPricing.js';
@@ -51,40 +51,7 @@ export interface PurchasePlanSpec {
   quote: QuoteAdmission;
 }
 
-/** 같은 의뢰를 여러 구매안으로 계산할 때 일정 배치와 이동 판정 결과를 함께 쓴다. */
-export interface RecommendShared {
-  schedules: Map<string, ScheduleResult | null>;
-  movementSource?: ResolveMovement;
-  movement?: ResolveMovement;
-  stats: { scheduleRuns: number; scheduleReuses: number };
-}
-
-export function createShared(): RecommendShared {
-  return { schedules: new Map(), stats: { scheduleRuns: 0, scheduleReuses: 0 } };
-}
-
-/** 공유 기억 장치를 쓰는 일정 배치 함수. 같은 날·같은 가용 시간·같은 활동 묶음이면 결과를 다시 쓴다. */
-export function sharedScheduler(shared: RecommendShared, brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement) {
-  if (shared.movementSource !== resolve || !shared.movement) {
-    shared.movementSource = resolve;
-    shared.movement = memoMovement(resolve);
-  }
-  const movement = shared.movement;
-  const prefix = `${brief.date}|${brief.availStart}|${brief.availEnd}|`;
-  const schedule = (acts: readonly Activity[]) => {
-    const key = prefix + acts.map((a) => a.id).sort().join('|');
-    const cached = shared.schedules.get(key);
-    if (cached !== undefined) {
-      shared.stats.scheduleReuses++;
-      return cached;
-    }
-    shared.stats.scheduleRuns++;
-    const result = scheduleSet([...acts], brief, cfg, movement);
-    shared.schedules.set(key, result);
-    return result;
-  };
-  return { schedule, movement };
-}
+export { createShared, sharedScheduler, type RecommendShared } from './schedule.js';
 
 export interface RecommendOptions {
   dataset?: Dataset;
@@ -418,7 +385,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
       if (!e.target && !poolIds.has(e.a.id)) continue;
       let reason: string;
       const tr = trackOf(e.a);
-      const trackName = tr ? ds.tracks.find((t) => t.id === tr)?.name ?? tr : '';
+      const trackName = tr ? ds.tracks.find((t) => t.id === tr)?.name ?? '상품 확인이 필요한' : '';
       if (!e.elig.eligible) reason = e.elig.reasons.join(' ');
       else if (!admits(e.a)) {
         // 이 구매안으로는 입장할 수 없는 활동. 시간상으로도 넣을 수 없으면 시간 사유를 먼저 쓴다.
@@ -490,7 +457,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
         const needs = tr && !ownsTrack(tr) && !c.trackIds.includes(tr)
           ? (quote(swapActs).mode === 'premium-only'
             ? ' 넣으려면 Premium(보유 Standard면 업그레이드)도 필요합니다.'
-            : ` 넣으려면 ${ds.tracks.find((t) => t.id === tr)?.name ?? tr} 트랙 또는 Premium도 필요합니다.`)
+            : ` 넣으려면 ${ds.tracks.find((t) => t.id === tr)?.name ?? '상품 확인이 필요한'} 트랙 또는 Premium도 필요합니다.`)
           : '';
         extras.push({ activityId: e.a.id, label: label(e.a), relation, status: 'conflict', note: swapText(fit) + needs });
         continue;
@@ -507,7 +474,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
       }
       if (tr && !ownsTrack(tr) && !c.trackIds.includes(tr)) {
         if (hard && comparePurchases(quote(acts2).options, brief.budgetUsd, policy).state !== 'confirmed') continue;
-        const tn = ds.tracks.find((t) => t.id === tr)?.name ?? tr;
+        const tn = ds.tracks.find((t) => t.id === tr)?.name ?? '상품 확인이 필요한';
         extras.push({
           activityId: e.a.id,
           label: label(e.a),
@@ -839,13 +806,17 @@ function buildHeadline(
       : `${subject}의 ${OUTCOME_LABELS[brief.outcome]}${
           brief.interests.length ? `(${brief.interests.slice(0, 2).map((t) => TOPIC_LABELS[t]).join(', ')})` : ''
         } 목표`;
-  const headline = `${goal}에는 ${o.pass.phrase}로 ${routePhrase(o, ds)}를 권합니다.`;
+  const headline = o.pass.pendingTrackIds?.length
+    ? '개별 구매 상품과 추가금을 확인한 뒤 패스를 선택하십시오. 해당 회차는 Premium에 포함됩니다.'
+    : `${goal}에는 ${o.pass.phrase}로 ${routePhrase(o, ds)}를 권합니다.`;
 
   const parts: ReasonPoint[] = [];
   const add = (kind: ReasonPoint['kind'], text: string) => parts.push({ kind, text });
   const p = o.pass;
   const stopActs = o.stops.map((s) => ds.activities.find((a) => a.id === s.activityId)!);
-  if (p.options.some((opt) => opt.tickets?.length)) {
+  if(p.pendingTrackIds?.length){
+    add('access','개별 구매 상품과 보유권 적용 여부를 확인해야 합니다. 해당 회차는 Premium에 포함됩니다.');
+  } else if (p.options.some((opt) => opt.tickets?.length)) {
     add('access', '별도 구매가 필요한 교육입니다. 입장비에는 선택한 과정의 티켓 가격을 포함했습니다.');
     // 교육과 유료 트랙을 함께 담으면 트랙 설명과 미확인 추가금도 함께 보인다.
     if (p.mode === 'standard-or-premium') {
