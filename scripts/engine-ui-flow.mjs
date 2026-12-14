@@ -1,7 +1,7 @@
 // Run against the local UI build with a fresh, synthetic application for each scenario.
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
 const base = 'http://127.0.0.1:47684';
@@ -48,6 +48,30 @@ try {
         body = () => $('main').innerText();
       const click = async (el) => (width <= 600 ? el.tap() : el.click());
       const press = (t) => click(page.getByText(t, { exact: true }).first());
+      const checksExport = width <= 600 && ['healthDays', 'lateMust'].includes(name);
+      if (checksExport) {
+        await page.addInitScript(() => {
+          Object.defineProperty(navigator, 'share', {
+            value: async (data) => {
+              window.capturedPlanShare = data;
+            },
+          });
+        });
+      }
+      async function checkExport(heading) {
+        if (!checksExport) return;
+        const title = 'CES 2027 · ' + heading;
+        await click($('.phone-export summary'));
+        const [file] = await Promise.all([page.waitForEvent('download'), press('파일 저장')]);
+        assert.equal(file.suggestedFilename(), title + '.txt');
+        const saved = readFileSync(await file.path(), 'utf8').replace(/^\uFEFF/, '');
+        assert.equal(saved.split('\n')[0], title);
+        await file.delete();
+        await press('공유하기');
+        await page.waitForFunction(() => !!window.capturedPlanShare);
+        assert.deepEqual(await page.evaluate(() => window.capturedPlanShare), { title, text: saved });
+        console.log('EXPORT', width, title);
+      }
       const pick = async (k, v) => {
         const el = $('input[name="' + k + '"][value="' + v + '"]').first();
         if (!(await el.count())) {
@@ -179,6 +203,7 @@ try {
           await page.reload();
           assert.deepEqual(await verifyDays(), planned);
           assert.match(await $('.final-cover').innerText(), /\$350/);
+          await checkExport('최종 방문안');
         } else if (name === 'ownedTraining') {
           assert.match(await body(), /기구매 티켓/);
           assert.match(await $('.ux-amount').innerText(), /^\$0/);
@@ -268,6 +293,7 @@ try {
             assert.doesNotMatch(await body(), /구매를 권합니다|이 방문안 선택/);
             await press('검토안 자세히 보기');
             assert.equal(await $('h1').innerText(), '검토 방문안');
+            await checkExport('검토 방문안');
           } else if (name === 'sameStage') {
             assert.equal(await $('.pc-stop').count(), 2);
             assert.match(await $('.pc-stop').last().innerText(), /이동시간 0분/);
