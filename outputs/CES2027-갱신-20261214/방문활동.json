@@ -6669,6 +6669,7 @@
         "Smart Home & Appliances"
       ],
       "track": "Smart Home",
+      "track_product": null,
       "observed": "2026-12-14T05:20:02+09:00",
       "id": "CES27-d7c5a1967b1699e6",
       "event_type": "Conference Session",
@@ -7543,6 +7544,7 @@
         "Smart Home & Appliances"
       ],
       "track": "Smart Home",
+      "track_product": null,
       "observed": "2026-12-14T05:20:02+09:00",
       "id": "CES27-06b0d5028742ee47",
       "event_type": "Conference Session",
@@ -8693,6 +8695,7 @@
         "Smart Home & Appliances"
       ],
       "track": "Smart Home",
+      "track_product": null,
       "observed": "2026-12-14T05:20:02+09:00",
       "id": "CES27-016fc34a22dc17e6",
       "event_type": "Conference Session",
@@ -10290,6 +10293,7 @@
         "Smart Home & Appliances"
       ],
       "track": "Smart Home",
+      "track_product": null,
       "observed": "2026-12-14T05:20:02+09:00",
       "id": "CES27-eaaa256bee7df80a",
       "event_type": "Conference Session",

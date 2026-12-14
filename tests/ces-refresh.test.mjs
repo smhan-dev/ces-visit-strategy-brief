@@ -53,6 +53,8 @@ it('명부의 신규·제외·표시명 변경을 일괄 적용하며 검증 실
     privateMemo:'fixture-internal',
   };
   for (const invalid of [
+    {...capability, goal:'compare'},
+    {...capability, goal:'compare', profileItems:[]},
     {...capability, occurrenceIds:['CES27-8e2bc83576d41861']},
     {...capability, markets:['']},
     {...capability, evidence:{...capability.evidence,checked_at:'2026-02-30'}},
@@ -64,17 +66,52 @@ it('명부의 신규·제외·표시명 변경을 일괄 적용하며 검증 실
     assert.throws(run);
     assert.deepEqual(facts(), original);
   }
-  newCompany.reviewed_capabilities=[capability];
+  newCompany.reviewed_capabilities=[capability, {...capability,goal:'compare',profileItems:['P028']}];
   const withdrawn = evidence.companies.find(c=>c.exhibitor_id==='001Pp00002UPafVIAT');
   withdrawn.reviewed_capabilities=[];
+  withdrawn.reviewed_products=[];
   write(ledgerPath('company_evidence_2027'),evidence);
 
   // A failure in a later stage must not publish an earlier stage's unverified batch.
   const prices = read(ledgerPath('pass_prices'));
+  for (const tracks of [[], [...prices.tracks,prices.tracks[0]], [{name:' Health '}]]) {
+    write(ledgerPath('pass_prices'), {...prices, tracks});
+    assert.throws(run);
+    assert.deepEqual(facts(),original);
+  }
   write(ledgerPath('pass_prices'),{...prices,currency:'INVALID'});
   assert.throws(run);
   assert.deepEqual(facts(),original);
   write(ledgerPath('pass_prices'),prices);
+  const program = read(ledgerPath('occurrences'));
+  const smart = program.activities.filter(r => r.track === 'Smart Home');
+  assert.equal(smart.length,4);
+  assert.ok(smart.every(r => r.track_product === null));
+  const paid = program.activities.find(r => r.access === '유료 트랙' && r.track !== 'Smart Home');
+  const included = program.activities.find(r => r.access === '패스 포함');
+  const proof = {source:'https://example.org/track', section:'Test table',checked_at:'2026-12-14T10:30:00+09:00'};
+  const product = 'Test-only sales name';
+  prices.tracks.push({name:product});
+  write(ledgerPath('pass_prices'),prices);
+  function setTrack(row, fields) {
+    write(ledgerPath('occurrences'), {...program,activities:program.activities.map(
+      item => item.id === row.id ? {...item,...fields} : item
+    )});
+  }
+  for (const [row,fields] of [
+    [included,{track_product:product,track_evidence:proof}],
+    [smart[0],{track_product:'Unknown',track_evidence:proof}],
+    [smart[0],{track_product:product}],
+    [smart[0],{track_product:product,track_evidence:{...proof,section:' '}}],
+    [smart[0],{track_product:product,track_evidence:{...proof,checked_at:'2026-02-30'}}],
+    [smart[0],{track_product:product,track_evidence:{...proof,source:'http://example.org/track'}}],
+  ]) {
+    setTrack(row,fields);
+    assert.throws(run);
+    assert.deepEqual(facts(),original);
+  }
+  paid.track_product=paid.track;
+  setTrack(smart[0],{track_product:product,track_evidence:proof});
   write(ledgerPath('company_evidence_2027'),{...evidence,companies:[{...newCompany,directory_url:url+'x'}]});
   assert.throws(run);
   write(ledgerPath('company_evidence_2027'),evidence);
@@ -89,10 +126,23 @@ it('명부의 신규·제외·표시명 변경을 일괄 적용하며 검증 실
   const {visitChoices} = await load('events/ces2027/visits.js');
   const added = companies.find(c => c.id === id);
   assert.equal(added.name,'Current fixture');
-  assert.deepEqual(added.reviewedCapabilities,[{
+  assert.equal(added.reviewedCapabilities.length,2);
+  assert.deepEqual(added.reviewedCapabilities[0],{
     goal:'license',products:['vehicle-sensor'],question:'What is licensed?',
     evidence:{...newCompany.product_or_role,checked:'2026-12-14'},
-  }]);
+  });
+  assert.deepEqual(added.reviewedCapabilities[1].profileItems,['P028']);
+  assert.deepEqual(reviewedProducts[withdrawn.exhibitor_id],[]);
+  const {passFacts} = await load('events/ces2027/passFacts.js');
+  assert.deepEqual(passFacts.trackNames,prices.tracks.map(t => t.name));
+  const {programRows} = await load('events/ces2027/programFacts.js');
+  const generated = row => programRows.find(r => r.id === row.id);
+  assert.equal(generated(paid).trackProduct,paid.track);
+  assert.equal(generated(smart[1]).trackProduct,null);
+  assert.equal(generated(smart[0]).trackProduct,product);
+  assert.deepEqual(generated(smart[0]).trackEvidence,{
+    source:proof.source,section:proof.section,checked:'2026-12-14',
+  });
   assert.deepEqual(companies.find(c=>c.id===withdrawn.exhibitor_id).reviewedCapabilities,[]);
   assert.ok(!JSON.stringify(companies).includes('fixture-internal'));
   assert.ok(companies.some(c=>!Object.hasOwn(c,'reviewedCapabilities')));
