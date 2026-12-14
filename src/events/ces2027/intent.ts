@@ -28,6 +28,9 @@ type Purpose =
   | 'activities';
 export interface Intent {
   goal: Purpose;
+  businessId?: string;
+  business?: Business;
+  requiredUse?: string;
   products?: string[];
   markets?: string[];
   topics?: string[];
@@ -62,9 +65,13 @@ const role: Partial<Record<Purpose, CompanyGoal>> = {
 
 export interface Opportunity {
   goal: Purpose;
+  businessId?: string;
   rank: number;
   target: string;
   market?: string;
+  suggestions?: { code: string; label: string }[];
+  categoryLabel?: string;
+  requiredUse?: string;
   direct: CompanyMatch[];
   conditional: CompanyMatch[];
   companyIds: string[];
@@ -75,18 +82,20 @@ export interface Opportunity {
 export function opportunities(
   primary: Intent,
   extra: Intent[],
-  business: Business | undefined,
+  defaultBusiness: Business | undefined,
   excluded: string[],
   directIds: string[],
 ) {
-  if (business) checkBusiness(business);
-  const sector =
-    business && Object.hasOwn(cesChoices.sectorBrowse, business.sector)
-      ? cesChoices.sectorBrowse[business.sector as keyof typeof cesChoices.sectorBrowse]
-      : undefined;
   const result: Opportunity[] = [];
   for (const [index, intent] of [primary, ...extra].entries()) {
     const { goal } = intent;
+    const business = intent.business ?? defaultBusiness;
+    if (business) checkBusiness(business);
+    const sector =
+      business && Object.hasOwn(cesChoices.sectorBrowse, business.sector)
+        ? cesChoices.sectorBrowse[business.sector as keyof typeof cesChoices.sectorBrowse]
+        : undefined;
+
     if (intent.markets?.some((m) => !m.trim()))
       throw new RangeError('markets · 비어 있는 시장을 확인하십시오.');
     const rank = index === 0 ? 1 : (intent.rank ?? 2);
@@ -95,6 +104,7 @@ export function opportunities(
     const add = (target: string, note: string, details: Partial<Opportunity> = {}) => {
       result.push({
         goal,
+        businessId: intent.businessId,
         rank,
         target,
         note,
@@ -146,10 +156,17 @@ export function opportunities(
         const companyIds = catalog.registrations
           .filter((c) => !excluded.includes(c.id) && c.categories?.includes(category))
           .map((c) => c.id);
+        const categoryLabel =
+          cesChoices.exhibitorCategories[category as keyof typeof cesChoices.exhibitorCategories].label;
         add(
           category,
-          '검토 기업 중 해당 공식 분야에 등록된 기업입니다. 투자 유치 의향은 별도 확인이 필요합니다.',
-          { companyIds, activityIds: booths(companyIds) },
+          companyIds.length
+            ? 'CES 공식 ‘' +
+                categoryLabel +
+                '’ 분야에 등록된 기업입니다.' +
+                (goal === 'scout' ? ' 투자 유치 의향은 별도 확인이 필요합니다.' : '')
+            : '해당 분야에서 검토한 방문 기업이 없습니다.',
+          { categoryLabel, companyIds, activityIds: booths(companyIds) },
         );
       }
       continue;
@@ -187,11 +204,13 @@ export function opportunities(
       const suggestions = business
         ? Object.entries(cesChoices.targets)
             .filter(([, v]) => (v.relatedProfileItems as readonly string[]).includes(business.item))
-            .map(([key]) => key)
+            .map(([code, v]) => ({ code, label: v.label }))
         : [];
       add(
         '대상 미정',
-        '방문 대상을 선택하십시오.' + (suggestions.length ? ' 관련 분야 · ' + suggestions.join(', ') : ''),
+        '방문 대상을 선택하십시오.' +
+          (suggestions.length ? ' 관련 분야 · ' + suggestions.map((s) => s.label).join(', ') : ''),
+        { suggestions },
       );
       continue;
     }
@@ -210,6 +229,11 @@ export function opportunities(
           goal: role[goal]!,
           excluded: excluded.map((id) => catalog.edition + '/' + id),
         });
+        const application =
+          intent.requiredUse?.trim() ||
+          cesChoices.applicationRequirements.find(
+            (rule) => rule.item === business?.item && rule.product === product && rule.goal === goal,
+          )?.label;
         const hold =
           goal === 'validate' &&
           ![...Object.values(cesChoices.testTargets), ...cesChoices.testTargetsRequireChoice].some(
@@ -218,8 +242,8 @@ export function opportunities(
             ? '시험 대상을 구체적으로 선택하십시오.'
             : intent.standard?.trim()
               ? '요청 규격에 대한 별도 근거가 필요합니다.'
-              : business?.item === 'P161' && product === 'physical-ai' && goal === 'explore'
-                ? '창고에서의 실제 적용을 확인해야 합니다.'
+              : application
+                ? '요청하신 사용 환경에 적용할 수 있는지 확인해야 합니다.'
                 : business?.rolePending && ['supply', 'buy', 'distribute'].includes(goal)
                   ? '해당 품목의 공급 역할을 확인해야 합니다.'
                   : '';
@@ -243,10 +267,18 @@ export function opportunities(
             : conditional.length
               ? '거래 역할 또는 적용 범위를 확인해야 합니다.'
               : '요청 조건을 뒷받침하는 직접 근거가 없습니다.');
-        add(product, note, { market, direct, conditional, companyIds, activityIds });
+        add(product, note, {
+          market,
+          direct,
+          conditional,
+          companyIds,
+          activityIds,
+          requiredUse: application,
+        });
       }
   }
-  const key = (o: Opportunity) => JSON.stringify([o.rank, o.goal, o.target, o.market]);
+  const key = (o: Opportunity) =>
+    JSON.stringify([o.rank, o.goal, o.target, o.market, o.businessId, o.requiredUse]);
   return [...new Map(result.map((o) => [key(o), o])).values()].sort(
     (a, b) => a.rank - b.rank || key(a).localeCompare(key(b)),
   );

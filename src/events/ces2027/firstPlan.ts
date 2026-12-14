@@ -1,3 +1,4 @@
+import { toMin } from '../../engine/time.js';
 import { EVENT, PLAN_CONFIG } from '../../config.js';
 import { evaluateEligibility } from '../../engine/eligibility.js';
 import { compareOrder, objectiveOrder } from '../../headless/trip.js';
@@ -51,7 +52,12 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
       return order;
     },
     merit(p) {
-      return coverage(idsOf(p));
+      const ids = idsOf(p);
+      const order = coverage(ids);
+      if (q.budgetPreference === 'basic')
+        order.splice(1, 0, Number(!['standard', 'held-premium'].includes(p.purchasePlanId)));
+      if (q.budgetPreference === 'flexible') order.push(-ids.length);
+      return order;
     },
     blockers(p) {
       const reasons: string[] = [];
@@ -85,6 +91,7 @@ function objectiveStatus(n: Normalized, ids: string[], limited: boolean) {
     return {
       rank: g.rank,
       goal: g.goal,
+      businessId: g.businessId,
       target: g.target,
       market: g.market,
       status,
@@ -158,7 +165,10 @@ export function planCesRequest(q: CesRequest) {
     const otherDates = active
       .filter((d) => !selectedDays.some((s) => s.date === d.date) && eligible(d).eligible)
       .map((d) => d.date);
-    const evaluations = (selectedDays.length ? selectedDays : n.dates).map(eligible);
+    const days = selectedDays.length ? selectedDays : n.dates;
+    const timing = a.facts.timing;
+    const sameDay = days.filter((d) => timing.kind === 'fixed' && d.date === timing.date);
+    const evaluations = (sameDay.length ? sameDay : days).map(eligible);
     const reasons = evaluations.some((e) => e.eligible)
       ? []
       : [...new Set(evaluations.flatMap((e) => e.reasons))];
@@ -201,11 +211,26 @@ export function planCesRequest(q: CesRequest) {
               .map((m) => ({
                 companyId: m.company.id,
                 goal: g.goal,
+                businessId: g.businessId,
                 target: g.target,
                 question: m.capability.question,
                 source: m.capability.evidence,
               })),
           );
+          for (const g of n.goals) {
+            if (!g.categoryLabel) continue;
+            for (const companyId of companyIds.filter((id) => g.companyIds.includes(id))) {
+              const company = registrations.find((c) => c.id === companyId)!;
+              evidence.push({
+                companyId,
+                goal: g.goal,
+                businessId: g.businessId,
+                target: g.target,
+                question: '해당 분야에서 이번 행사에 소개하는 제품은 무엇입니까?',
+                source: company.product,
+              });
+            }
+          }
           const row = f.program && rows.get(f.program.id);
           const map = assigned
             .flatMap((v) => v.sources)
@@ -260,19 +285,29 @@ export function planCesRequest(q: CesRequest) {
       if (p.price.state === 'over-limit') review.push('추가 입장비가 절대 상한을 초과합니다.');
       if (p.price.confirmedUpper === null || p.price.state === 'unconfirmed')
         review.push('구매 조건과 추가 금액을 확인해야 합니다.');
-      const measure = p.price.confirmedUpper ?? p.price.knownLower;
+      const measure = p.price.confirmedUpper;
+      const minimumOverBy =
+        q.budgetUsd != null && p.price.knownLower != null && p.price.knownLower > q.budgetUsd
+          ? Number((p.price.knownLower - q.budgetUsd).toFixed(2))
+          : null;
       const overBy =
         q.budgetUsd != null && measure != null
           ? Math.max(0, Number((measure - q.budgetUsd).toFixed(2)))
           : null;
+      const hasBooth = ids.some((id) => byId.get(id)?.type === 'booth');
+      const hasTalk = ids.some((id) => byId.get(id)?.type !== 'booth');
       const preferenceReason =
-        ids.length < 2
-          ? '배정할 수 있는 활동의 수가 제한되어 있습니다.'
-          : q.density === 'highlights'
-            ? '같은 목적을 충족하는 범위에서 정차 수를 줄였습니다.'
-            : q.density === 'variety'
-              ? '시간과 입장 조건이 맞는 추가 방문을 우선했습니다.'
-              : null;
+        (q.preference === 'session' || q.preference === 'balanced') && !hasTalk
+          ? '목적과 입장·시간 조건에 맞춰 배정할 수 있는 발표가 없습니다.'
+          : (q.preference === 'booth' || q.preference === 'balanced') && !hasBooth
+            ? '목적과 입장·시간 조건에 맞춰 배정할 수 있는 부스가 없습니다.'
+            : ids.length < 2
+              ? '배정할 수 있는 활동의 수가 제한되어 있습니다.'
+              : q.density === 'highlights'
+                ? '같은 목적을 충족하는 범위에서 정차 수를 줄였습니다.'
+                : q.density === 'variety'
+                  ? '시간과 입장 조건이 맞는 추가 방문을 우선했습니다.'
+                  : null;
       return {
         ...p,
         days,
@@ -280,6 +315,7 @@ export function planCesRequest(q: CesRequest) {
         review,
         selectable: !review.length,
         overBy,
+        minimumOverBy,
         preferenceReason,
         purchaseLabel: p.pass?.phrase ?? null,
         budgetAlternative: p.id.endsWith('/within-limit'),
@@ -292,17 +328,34 @@ export function planCesRequest(q: CesRequest) {
         ),
         omitted: checks
           .filter((c) => !ids.includes(c.id))
-          .map((c) => ({
-            id: c.id,
-            reasons: c.reasons.length
-              ? c.reasons
-              : [
-                  p.missedMust.find((m) => m.id === c.id)?.reason ??
-                    (p.searchLimited
-                      ? '검토한 조합에서 빠졌습니다.'
-                      : '해당 입장권 범위 또는 일정과 맞지 않습니다.'),
-                ],
-          })),
+          .map((c) => {
+            const timing = c.timing;
+            const conflict =
+              timing.kind === 'fixed'
+                ? days
+                    .find((d) => d.date === timing.date)
+                    ?.stops.find((stop) => stop.start < toMin(timing.end) && stop.end > toMin(timing.start))
+                : undefined;
+            const reasons = [...c.reasons];
+            if (
+              c.access.kind === 'track' &&
+              p.purchasePlanId === 'standard' &&
+              !q.ownedTracks?.includes(c.access.trackId)
+            )
+              reasons.push('이 구매안에 해당 유료 트랙이 포함되지 않습니다.');
+            if (conflict && timing.kind === 'fixed')
+              reasons.push(
+                timing.start + '~' + timing.end + '에 ‘' + conflict.title + '’ 일정과 시간이 겹칩니다.',
+              );
+            if (!reasons.length)
+              reasons.push(
+                p.missedMust.find((m) => m.id === c.id)?.reason ??
+                  (p.searchLimited
+                    ? '검토한 조합에서 빠졌습니다.'
+                    : '다른 방문의 우선순위와 이동·휴식 여유를 고려해 제외했습니다.'),
+              );
+            return { id: c.id, reasons, conflictId: conflict?.activityId };
+          }),
         changes: base ? compareVisits(base, p) : null,
       };
     });
@@ -327,8 +380,39 @@ export function planCesRequest(q: CesRequest) {
       ? 'covered'
       : 'partial'
     : 'unmet';
+  const primaryIds = new Set(n.goals.filter((g) => g.rank === 1).flatMap((g) => g.activityIds));
+  const missing = proposed.length
+    ? []
+    : n.targets
+        .filter((t) => t.priority === 'must')
+        .map((t) => ({
+          id: t.refId,
+          reason:
+            checks.find((c) => c.id === t.refId)?.reasons.join(' ') || '입장 조건과 장소를 확인하십시오.',
+        }));
+  const unresolved = proposed.length ? [] : [...missing, ...rules.pendingMust];
+  function nextAction() {
+    if (trip.recommendedPlanId) return null;
+    if (unresolved.length) return unresolved[0]!.reason;
+    if (!primaryMet) {
+      if (checks.some((c) => primaryIds.has(c.id) && c.otherDates.length))
+        return '다른 방문일을 확인하십시오.';
+      return (
+        n.goals.find((g) => g.rank === 1 && !g.activityIds.length)?.note ??
+        checks.find((c) => primaryIds.has(c.id) && c.reasons.length)?.reasons.join(' ') ??
+        '입장 조건과 방문 가능 시간을 확인하십시오.'
+      );
+    }
+    if (n.review.length) return n.review[0]!;
+    if (trip.recommendationState === 'check-price') return '추가 금액과 구매 조건을 확인하십시오.';
+    if (base?.price.state === 'over-limit') return '입장 예산 상한을 확인하십시오.';
+    return '필수 방문과 이동 조건을 확인하십시오.';
+  }
   return structuredClone({
     ...trip,
+    budgetPreference: q.budgetPreference ?? 'undecided',
+    pendingChecks: [...trip.pendingChecks, ...missing],
+    decision: { ...trip.decision, baseMissedGoals: [...trip.decision.baseMissedGoals, ...unresolved] },
     plans,
     version: cesVersion,
     requestId: q.requestId,
@@ -346,19 +430,7 @@ export function planCesRequest(q: CesRequest) {
     limits: plans.some((p) => p.searchLimited) ? ['날짜별 자동 후보와 일정 조합을 제한해 비교했습니다.'] : [],
     excludedActivities: q.excludedActivities ?? [],
     excludedCompanies: n.excluded,
-    nextAction: trip.recommendedPlanId
-      ? null
-      : (n.review[0] ??
-        (primaryMet
-          ? trip.recommendationState === 'check-price'
-            ? '추가 금액과 구매 조건을 확인하십시오.'
-            : base?.price.state === 'over-limit'
-              ? '입장 예산 상한을 확인하십시오.'
-              : '필수 방문과 이동 조건을 확인하십시오.'
-          : checks.some((c) => c.otherDates.length)
-            ? '다른 방문일을 확인하십시오.'
-            : (n.goals.find((g) => g.rank === 1 && !g.activityIds.length)?.note ??
-              '입장 조건과 방문 가능 시간을 확인하십시오.'))),
+    nextAction: nextAction(),
   });
 }
 

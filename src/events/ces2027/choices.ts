@@ -1,5 +1,9 @@
 // BNP 2026-12-14 설계 1.0 · 선택지이며 거래·참가 근거로 사용하지 않습니다.
 export const cesChoices = {
+  // An application requirement is a filter. It does not establish product suitability.
+  applicationRequirements: [
+    {item:'P161',product:'physical-ai',goal:'explore',label:'창고'},
+  ],
   "editionId": "ces-2027",
   "applicationVocabularyVersion": "1.0",
   "topics": {

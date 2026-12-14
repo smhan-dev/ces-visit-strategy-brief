@@ -13,7 +13,7 @@ export const cesVersion = {
   editionId: 'ces-2027',
   ledger: '8481d237629e2ddcfd90a37a9d4c92b306a56bc2',
   vocabulary: profileVocabulary.version,
-  rules: '2026-12-14.1',
+  rules: '2026-12-14.2',
   timezone: 'America/Los_Angeles',
   currency: 'USD',
 } as const;
@@ -29,6 +29,7 @@ export interface CesRequest {
   heldPass: Brief['heldPass'] | 'unknown';
   delegation?: Brief['delegation'];
   budgetUsd?: number | null;
+  budgetPreference?: 'undecided' | 'basic' | 'flexible';
   budgetPolicy?: Brief['budgetPolicy'];
   ownedTracks?: string[];
   ownedTickets?: string[];
@@ -85,6 +86,10 @@ export function normalizeRequest(q: CesRequest) {
       Math.abs(q.budgetUsd * 100 - Math.round(q.budgetUsd * 100)) > 1e-7)
   )
     throw new RangeError('budgetUsd · 1인 금액을 센트 단위로 확인하십시오.');
+  if (q.budgetPolicy === 'limit' && q.budgetUsd == null)
+    throw new RangeError('budgetUsd · 절대 상한 금액을 입력하십시오.');
+  if (q.budgetPreference !== undefined && !['undecided', 'basic', 'flexible'].includes(q.budgetPreference))
+    throw new RangeError('budgetPreference · 지출 선호를 확인하십시오.');
   if (q.budgetPolicy && !['limit', 'target'].includes(q.budgetPolicy))
     throw new RangeError('budgetPolicy · 상한 여부를 확인하십시오.');
   if (q.delegation && !['none', 'reviewing', 'secured'].includes(q.delegation))

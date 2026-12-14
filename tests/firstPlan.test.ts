@@ -346,3 +346,64 @@ it('일반 회차 401개를 원장 ID로 직접 선택해 입장·가격·이동
   }
   assert.equal(placed, 341);
 });
+
+it('인수 검토 · 미확인 추가금과 정확한 초과액을 구별합니다', () => {
+  for (const heldPass of ['standard', 'none'] as const) {
+    const p = plan(run({ ...sensor, heldPass, budgetUsd: heldPass === 'none' ? 350 : 0 }), 'tracks');
+    assert.equal(p.price.state, 'over-limit');
+    assert.equal(p.overBy, null);
+  }
+  assert.throws(() => run({ budgetPolicy: 'limit' }));
+});
+it('인수 검토 · 추가 목적 날짜와 입장 불가능한 필수 회차', () => {
+  assert.doesNotMatch(run({ primary: robotUS, additional: [charging] }).nextAction!, /방문일/);
+  const t = run({ primary: direct, visitDays: undefined, targets: [talk('CES27-884dc9b8ed0ea0fc')] });
+  assert.equal(t.decision.baseMissedGoals.length, 1);
+  assert.match(t.nextAction!, /초청/);
+  assert.match(t.nextAction!, /장소/);
+  assert.equal(t.suggestedDates.length, 0);
+});
+it('인수 검토 · 공식 분야 근거와 한국어 후보 이름', () => {
+  let covered = 0;
+  for (const category of Object.keys(cesChoices.exhibitorCategories)) {
+    const t = run({ primary: { goal: 'trends', categories: [category] } });
+    if (!t.recommendedPlanId) continue;
+    covered++;
+    for (const stop of plan(t).days[0]!.stops) {
+      assert.ok(stop.evidence.length);
+      assert.doesNotMatch(stop.reasons.join(' '), /투자 유치/);
+    }
+  }
+  assert.equal(covered, 43);
+  const t = run({ primary: { goal: 'compare' }, business: { sector: 'S03', roles: ['R01'], item: 'P039' } });
+  assert.match(t.nextAction!, /로봇/);
+  assert.doesNotMatch(t.nextAction!, /physical-ai/);
+});
+it('인수 검토 · 동시간의 상대 회차와 선호 미반영 사유', () => {
+  const p = plan(run({ primary: topic('Robotics'), heldPass: 'premium' }));
+  assert.match(p.omitted.find((o) => o.id === paid)!.reasons.join(' '), /11:00.*겹/);
+  assert.match(
+    plan(run({ primary: { goal: 'explore', products: ['physical-ai'] }, preference: 'session' }))
+      .preferenceReason!,
+    /발표/,
+  );
+});
+
+it('설문 지출 선호와 목적별 사업·사용 환경을 독립적으로 반영합니다', () => {
+  const primary = topic('Investment & Venture Capital');
+  assert.equal(run({ primary, budgetPreference: 'basic' }).recommendedPlanId, 'standard');
+  assert.equal(run({ primary, budgetPreference: 'flexible' }).recommendationState, 'check-price');
+  const business = { sector: 'S03', roles: ['R01'], item: 'P039' };
+  const t = run({
+    primary: { goal: 'compare', business, businessId: 'robot' },
+    additional: [{ goal: 'validate', businessId: 'car', business: { ...business, item: 'P028' } }],
+  });
+  assert.deepEqual(t.goals[0]!.suggestions, [{ code: 'physical-ai', label: '로봇' }]);
+  assert.equal(t.goals[1]!.target, 'vehicle-sensor');
+  assert.equal(t.goals[1]!.businessId, 'car');
+  assert.equal(
+    run({ primary: { goal: 'explore', products: ['physical-ai'], requiredUse: '병원' } }).recommendedPlanId,
+    null,
+  );
+  assert.equal(plan(run({ ...sensor, budgetUsd: 349.99 }), 'tracks').minimumOverBy, 0.01);
+});
