@@ -177,24 +177,6 @@
 .ux-sample summary:after{content:'+';padding-left:6px}
 .ux-sample [open] summary:after{content:'−'}
 .ux-sample details p{font-size:14px}
-.pc-compare .trip-answer{margin:0;padding:0;display:inline}
-.pc-compare .trip-answer h2{font-size:18px;line-height:1.5;display:inline-block;margin-bottom:14px}
-.pc-compare .pc-cost-label{font-size:15px;float:right;margin:3px 0 10px}
-.pc-compare .pc-choices{clear:both;gap:0;border-bottom:1px solid #ccc}
-.pc-compare .pc-choice{border:0;border-left:1px solid var(--line);border-top:3px solid #ccc;box-shadow:none;border-radius:0;padding:22px 24px;gap:14px;background:white}
-.pc-compare .pc-choice:first-child{border-left:none}
-.pc-compare .pc-choice[aria-pressed=true]{border-top-color:var(--orange);background:#fff5ee;box-shadow:none}
-.pc-compare .pc-choice:hover{background:#faf7f4}
-.pc-compare .pc-choice[aria-pressed=true]:after{display:none}
-.pc-choice .pc-choice-name{font-size:18px;line-height:1.4;padding-right:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:9px}
-.pc-choice-name::before{content:'';box-sizing:border-box;width:16px;height:16px;display:block;flex-shrink:0;border:1px solid #989898;border-radius:50%}
-.pc-choice[aria-pressed=true] .pc-choice-name::before {border:5px solid #d2490d;background:#fff}
-.pc-choice .pc-choice-name .full-pass-name{flex:1;min-width:65%}
-.pc-choice .pc-choice-name .choice-note{margin:0;color:#9b3608;font-size:14px;font-weight:600}
-.pc-choice .pc-price{font-family:var(--font-display);font-size:clamp(24px,2.25vw,34px);line-height:1.2;letter-spacing:-.045em}
-.pc-price .pc-extra{font-family:var(--font-sans);font-size:16px;font-weight:500;letter-spacing:-.02em}
-.pc-choice .pc-choice-foot{font-size:15px;display:flex;justify-content:space-between}
-.pc-choice-foot :not(.pc-counts){color:#903806}
 .pc-selected>.pc-diff{border-top:0;margin-bottom:14px}
 .pc-diff .switch-facts{margin-bottom:18px}
 .switch-facts h2{font-size:20px;line-height:1.35}
@@ -262,10 +244,6 @@
 .final-first p{color:#ddd;font-size:15px}
 .pc-final .pc-selected-head>h2{padding-bottom:18px;border-bottom:1px solid #494949}
 @media(max-width:960px){
- .pc-compare .pc-choice{padding:16px 13px}
- .pc-choice .pc-choice-name{font-size:16px}
- .pc-choice .pc-choice-foot{font-size:14px}
- .pc-choice .pc-choice-name .choice-note{font-size:13px}
  .route-day .pc-itinerary{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
  .pc-itinerary .pc-venue-map{padding-left:20px}
  .pc-stop .pc-time{gap:6px}
@@ -280,18 +258,6 @@
  .plan-title .ux-sample a,.plan-title .ux-sample summary{font-size:14px;min-height:44px}
  .plan-title .ux-sample details[open]{width:100%;text-align:left}
  .plan-title .ux-sample:has([open]){display:block}
- .pc-compare .trip-answer h2{font-size:17px;margin:0 0 4px}
- .pc-compare .pc-cost-label{float:none;margin:0 0 12px;font-size:14px}
- .pc-page .pc-choices:has(:nth-child(3)):not(:has(:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
- .pc-page .pc-choices:has(:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
- .pc-compare .pc-choice{padding:13px 8px;gap:7px;display:grid;grid-template-rows:subgrid;grid-row:span 3}
- .pc-choice .pc-choice-name{display:block;font-size:14px;line-height:1.38}
- .pc-choice .pc-choice-name .choice-note{display:block;font-size:12px;margin-top:3px}
- .pc-choice-name:before{display:none}
- .pc-choice[aria-pressed=true] .pc-choice-name:after{content:'✓';font-size:12px;position:absolute;top:13px;right:7px}
- .pc-choice .pc-price{font-size:19px}
- .pc-price .pc-extra{font-size:13px;line-height:1.3;display:block;white-space:normal}
- .pc-choice .pc-choice-foot{font-size:13px;line-height:1.4}
  .pc-diff .switch-facts{display:block;margin-bottom:14px}
  .pc-diff .switch-facts h2{font-size:17px}
  .pc-diff .switch-facts p{margin:6px 0 0;font-size:15px}
@@ -330,12 +296,6 @@
  .pc-itinerary .pc-field-stop h2{margin:6px 0 8px;line-height:1.36}
  .pc-field-stop .pc-field-actions{justify-content:space-between}
  .pc-field-stop .pc-field-actions .btn:last-child{margin-left:auto}
-}
-@media(max-width:370px){
- .pc-choice .pc-choice-name{font-size:13px}
- .pc-compare .pc-choice{padding-inline:6px}
- .pc-choice .pc-price{font-size:17px}
- .pc-choice[aria-pressed=true] .pc-choice-name:after{position:static;margin-left:3px}
 }
 @media print{
  .pc-page .final-cover,.final-cover .pc-selected-head,.final-cover .pc-selected-head *{background:white;color:#111}
@@ -391,8 +351,6 @@
 .comparison-intro .trip-answer h2{margin:0}
 .comparison-intro .pc-cost-label{flex:none;margin:0}
 .application-progress .completed span{color:#626262}
-.pc-compare .pc-choices>.pc-choice{align-items:start}
-.pc-compare .pc-choice-name:before{align-self:start;margin-top:4px}
 .ux-picks:has(input[name=held]),.ux-picks:has(input[name=fee]){grid-template-columns:repeat(2,minmax(0,1fr))}
 .ux-picks label:focus-within:not(:has(input:focus-visible)){outline:none}
 .ux-picks label:has(input:focus-visible){outline:2px solid var(--ink)}
@@ -400,7 +358,6 @@
 .ux-form .ux-time>label>select{width:auto;min-width:0;flex:1}
 @media(max-width:760px){
  .pc-page .comparison-intro{display:grid;gap:4px;margin-bottom:12px}
- .pc-compare .trip-answer h2{margin-bottom:0}
  .pc-selected .pc-diff .switch-event{grid-template-columns:5.25em minmax(0,1fr);column-gap:8px}
  .switch-event>span{font-size:14px;white-space:nowrap}
  .pc-selected .pc-diff .switch-event time span{display:inline;margin-right:8px}
@@ -421,8 +378,6 @@
  .editor-screen .ux-form-actions .text-action{font-size:14px}
  .editor-screen .ux-hint{font-size:14px}
  .ux-picks:has(input[name=fee]) label{padding-inline:8px;font-size:14px}
- .pc-compare .pc-choice-name:before{margin:0}
- .pc-compare .pc-choices>.pc-choice{padding-block:13px;gap:8px}
  .pc-page .plan-title:has(.ux-sample){margin-bottom:10px}
  .pc-page .plan-title .ux-sample{flex-direction:row-reverse}
  .pc-page .plan-title .ux-sample details{margin-right:auto}
@@ -432,9 +387,6 @@
  .site-header.on-ink:not(.intro-header) .site-nav{text-align:center}
 }
 @media(max-width:370px){
- .pc-compare .pc-choice[aria-pressed=true] .pc-choice-name:after{display:block;position:absolute;inset:0 0 auto auto;background:#d2490d;color:white;line-height:14px;width:14px;text-align:center}
- .pc-compare .pc-choices>.pc-choice{padding-top:18px}
- .pc-compare .pc-choice .pc-price,.pc-compare .pc-choice .pc-choice-name{align-self:start}
  .ux-picks:has(input[name=fee]){grid-template-columns:1fr}
  .editor-screen .ux-form-actions .btn-primary{font-size:14px;padding-inline:10px}
  .editor-screen .ux-form-actions .text-action{font-size:13px}

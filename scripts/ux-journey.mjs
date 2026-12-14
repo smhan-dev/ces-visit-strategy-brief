@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE 
 const base = process.env.UX_BASE || 'http://127.0.0.1:47684';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 const errors = [];
-mkdirSync('artifacts/ux5', { recursive: true });
+mkdirSync('artifacts/ux6', { recursive: true });
 try {
   for (const width of (process.env.WIDTHS || '390,1440,320,768').split(',').map(Number)) {
     const page = await browser.newPage({
@@ -26,7 +26,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
       if (w > width + 1) errors.push(name + ' ' + width + ' overflow ' + w);
-      await page.screenshot({ path: 'artifacts/ux5/' + width + '-' + name + '.png' });
+      await page.screenshot({ path: 'artifacts/ux6/' + width + '-' + name + '.png' });
     }
     try {
       await page.goto(base + '/');
@@ -97,10 +97,13 @@ try {
       assert.match(await $('.pc-stop').first().innerText(), /필수 방문/);
       await page.goto(base + '/example');
       await check('compare');
-      const priceTops = await $('.pc-price').evaluateAll((es) =>
-        es.map((e) => Math.round(e.getBoundingClientRect().top)),
+      const priceColumns = await $('.pc-price').evaluateAll((es) =>
+        es.map((e) => Math.round(e.getBoundingClientRect().left)),
       );
-      assert.equal(new Set(priceTops).size, 1, '패스별 금액 기준선 불일치');
+      assert.equal(new Set(priceColumns).size, 1, '패스별 금액 열 불일치');
+      assert.equal(await $('.pass-row').count(), 3);
+      assert.match(await $('.shared-visits').innerText(), /dSPACE/);
+      assert.match(await $('[data-pass-choice=premium]').innerText(), /1,400/);
       await $('[data-pass-choice=tracks]').click();
       await check('tracks');
       assert.equal(await $('.pc-choices').locator('[aria-pressed=true]').count(), 1);

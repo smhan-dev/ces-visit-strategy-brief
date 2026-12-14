@@ -33,8 +33,8 @@ export async function passUiFlow(page, base) {
   assert.match(await page.locator('.switch-facts').innerText(), /\$1,400 추가/);
   const budgetOption = page.locator('[data-pass-choice="tracks"]');
   await budgetOption.click();
-  const prices = await page.locator('.pc-price').evaluateAll(prices => prices.map(price=>Math.round(price.getBoundingClientRect().top)));
-  assert.equal(new Set(prices).size,1,'세 가지 패스의 금액은 같은 높이에서 시작합니다.');
+  const prices = await page.locator('.pc-price').evaluateAll(prices => prices.map(price=>Math.round(price.getBoundingClientRect().left)));
+  assert.equal(new Set(prices).size,1,'세 가지 패스의 금액은 같은 열에서 시작합니다.');
   assert.equal(await budgetOption.getAttribute('aria-pressed'), 'true');
   assert.deepEqual(await stopIds(), trackStops);
   assert.match(await stops.first().innerText(), /W218/);

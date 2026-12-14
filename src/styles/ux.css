@@ -479,17 +479,6 @@
 .pc-stop-copy .pc-leg {
   font-size: 15px;
 }
-.pc-choice[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 1px var(--orange-ui);
-}
-.choice-note {
-  margin-top: 4px;
-}
-.pc-choice-name .choice-note {
-  font-size: 14px;
-  color: #84350b;
-  font-weight: 600;
-}
 .pc-page .pc-actions {
   align-items: center;
 }
@@ -515,21 +504,6 @@
   .ux-amount {
     font-size: 1.36rem;
   }
-  .pc-page .pc-choice {
-    padding-inline: 10px;
-  }
-  .pc-page .pc-choice-name {
-    font-size: 14px;
-  }
-  .pc-page .pc-choices {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .pc-page .pc-choices:has(:nth-child(3)):not(:has(:nth-child(4))) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .pc-choice-name .choice-note {
-    font-size: 12px;
-  }
   .edit-row {
     gap: 10px;
   }
@@ -538,25 +512,6 @@
   }
   .ux-sample {
     font-size: 14px;
-  }
-}
-@media (max-width: 370px) {
-  .pc-page .pc-choices:has(:nth-child(3)):not(:has(:nth-child(4))) {
-    grid-template-columns: 1fr;
-  }
-  .pc-page .pc-choice {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
-    grid-row: auto;
-    padding: 12px 20px 12px 10px;
-  }
-  .pc-choice-name {
-    flex: 1;
-  }
-  .pc-page .pc-choice-foot {
-    width: 100%;
   }
 }
 @media print {

@@ -1,3 +1,12 @@
+import {
+  compareSchedules,
+  comparisonTable,
+  difference,
+  shortPass,
+  shortVisit,
+  visitReason,
+  type Differences,
+} from './passDifferences.js';
 import { datesPanel, objectiveDetails } from './refine.js';
 import { surveyRequest, surveySummary } from './survey.js';
 import { historyPanel, savePlan, savedPlan } from './selection.js';
@@ -27,6 +36,7 @@ function priceParts(price: PassPlanPrice) {
   if (price.knownLower === null) {
     return { amount: price.state === 'no-route' ? '일정 없음' : '금액 확인 필요', extra: '' };
   }
+  if (price.knownLower === 0 && price.unknown.length) return { amount: '금액 확인 필요', extra: '' };
   return {
     amount: usd(price.knownLower) + (price.conditional ? ' (조건부)' : ''),
     extra: price.unknown.length ? ' + 추가금 미확인' : '',
@@ -129,10 +139,14 @@ export function pendingNotice(trip: Trip, p: Plan) {
   );
 }
 
-export function purchaseConclusion(trip: Trip) {
+export function purchaseConclusion(
+  trip: Trip,
+  comparison?: { info: Differences; purpose: string; baseline: Plan },
+) {
   const d = trip.decision;
   const lookup = (id: string) => trip.plans.find((p) => p.id === id)!;
-  const selected = trip.recommendedPlanId ? lookup(trip.recommendedPlanId) : null;
+  const proposal = trip.recommendedPlanId ? lookup(trip.recommendedPlanId) : null;
+  const selected = proposal && !reviewOnly(trip, proposal) ? proposal : null;
   const complete = d.fullPlanIds.map(lookup);
   const compare = d.compareIds.map(lookup);
   const relevant = complete.length ? complete : compare;
@@ -152,6 +166,11 @@ export function purchaseConclusion(trip: Trip) {
       ? '현재 조건에서 필수 방문을 배치할 수 없습니다.'
       : '방문할 기업이나 발표를 선택하십시오.';
   else if (!complete.length) title = '검토한 일정에서는 필수 방문을 모두 담지 못했습니다.';
+  else if (trip.recommendationState === 'review')
+    title = trip.suggestedDates.length ? '방문일을 먼저 선택하십시오.' : '보유 패스를 확인하십시오.';
+  else if (!selected && trip.primaryStatus === 'unmet') title = '주목적에 맞는 방문을 확인할 수 없습니다.';
+  else if (d.limit && trip.plans.every((p) => !p.pass || p.price.state === 'over-limit'))
+    title = '예산 상한 안에서 가능한 안이 없습니다.';
   else if (d.limit && !d.fullWithinBudget)
     title = hasMust
       ? '예산 안에서 모든 필수 방문을 충족하는 안은 확인되지 않았습니다.'
@@ -165,7 +184,7 @@ export function purchaseConclusion(trip: Trip) {
       title = selected.separateTickets.some((t) => !t.alreadyOwned)
         ? '보유 패스에 별도 티켓을 추가해야 합니다.'
         : '보유 패스로 방문할 수 있습니다.';
-    else title = purchaseName(selected) + ' 구매를 권합니다.';
+    else title = shortPass(selected) + ' 구매를 권합니다.';
   } else title = '방문 조건을 확인하십시오.';
   const recovered = d.baseMissedGoals.filter((m) =>
     options.some((p) => !p.missedMust.some((x) => x.id === m.id)),
@@ -173,10 +192,42 @@ export function purchaseConclusion(trip: Trip) {
 
   const conditions = options.filter((p) => p.price.conditional && p.price.confirmedUpper !== null);
   const required = selected?.days.flatMap((day) => day.stops).filter((stop) => stop.isMust) ?? [];
-  return h(
-    'section',
-    { class: 'trip-answer', 'aria-label': '패스 구매 판단' },
-    h('h2', null, title),
+  const reason = comparison && selected ? visitReason(comparison.info, selected) : null;
+  const slot = comparison?.info.slot;
+  const alternatives =
+    slot && selected
+      ? comparison.info.variants
+          .filter((row) => row.plan.id !== selected.id)
+          .map((row) => shortVisit(row.changes[0]!.stop))
+      : [];
+  const swap =
+    slot &&
+    alternatives.length &&
+    new Set(alternatives).size === 1 &&
+    alternatives[0] !== shortVisit(slot.stop)
+      ? '다른 안의 ' + toHHMM(slot.stop.start) + ' 회차 · ' + alternatives[0]
+      : null;
+  const body = h(
+    'div',
+    { class: 'verdict-text' },
+    comparison
+      ? h(
+          'div',
+          { class: 'verdict-kicker' },
+          selected ? 'BNP 추천' : '구매 전 확인',
+          comparison.purpose ? h('span', null, comparison.purpose) : null,
+        )
+      : null,
+    comparison ? h('h1', null, title) : h('h2', null, title),
+    reason ? h('p', null, reason) : null,
+    swap ? h('p', null, swap) : null,
+    !selected &&
+      trip.nextAction &&
+      title !== trip.nextAction &&
+      trip.recommendationState !== 'check-price' &&
+      trip.nextAction !== '입장 예산 상한을 확인하십시오.'
+      ? h('p', null, trip.nextAction)
+      : null,
     recovered.length && complete.length
       ? h(
           'p',
@@ -250,27 +301,62 @@ export function purchaseConclusion(trip: Trip) {
       ? h('p', null, '일정과 별도로 확인할 요청 ' + trip.pendingChecks.length + '건이 있습니다.')
       : null,
   );
-}
 
-function exactPrice(price: PassPlanPrice) {
-  return !price.conditional && !price.unknown.length && price.confirmedUpper === price.knownLower
-    ? price.knownLower
-    : null;
+  if (!comparison) return h('section', { class: 'trip-answer', 'aria-label': '패스 구매 판단' }, body);
+  const cost = selected ?? comparison.baseline;
+  const parts = priceParts(cost.price);
+  return h(
+    'section',
+    { class: 'trip-answer pass-verdict', 'aria-label': '패스 구매 판단' },
+    h(
+      'div',
+      { class: 'wrap verdict-layout' },
+      body,
+      h(
+        'div',
+        { class: 'verdict-cost' },
+        h('span', null, selected ? '1인 추가 입장비' : '검토 기준 · ' + shortPass(cost)),
+        h('strong', { class: parts.amount.length >= 8 ? 'long-amount' : '' }, parts.amount),
+        parts.extra ? h('span', null, parts.extra) : null,
+        d.budgetUsd !== null
+          ? h('small', null, (d.limit ? '예산 상한 ' : '희망 예산 ') + usd(d.budgetUsd))
+          : null,
+      ),
+    ),
+  );
 }
-
 function spendChange(choice: Plan, base: Plan) {
   if (!choice.pass || !base.pass) return '비교할 일정 없음';
-  const from = exactPrice(base.price);
-  const to = exactPrice(choice.price);
-  if (from === null || to === null) return '차액 확인 필요';
-  const change = to - from;
+  const change = difference(choice, base);
+  if (change === null) return '차액 확인 필요';
   return change ? usd(Math.abs(change)) + (change > 0 ? ' 추가' : ' 절감') : '차이 없음';
 }
 
-export function planChanges(choice: Plan, base: Plan) {
+export function planChanges(choice: Plan, base: Plan, info: Differences) {
   const isBase = choice.id === base.id;
-  if (isBase && !choice.missedMust.length) return null;
+
   const moved = compareVisits(base, choice).moved;
+  const compact = !!info.slot && !isBase;
+  const currentRow = info.variants.find((r) => r.plan === choice);
+  const sameVisits = info.variants.find(
+    (r) =>
+      r !== currentRow &&
+      currentRow &&
+      r.visits.length > 0 &&
+      r.visits.length === currentRow.visits.length &&
+      r.visits.every((v, i) => v.key === currentRow.visits[i]!.key),
+  );
+  const must = currentRow?.visits.filter((v) => v.stop.isMust).length ?? 0;
+  const total = must + choice.missedMust.length;
+  const commonKeys = new Set(info.common.map((v) => v.key));
+  const transfer =
+    !isBase &&
+    currentRow?.visits.find(
+      (v) =>
+        commonKeys.has(v.key) &&
+        v.stop.leg?.shuttle &&
+        !info.variants.find((r) => r.plan === base)?.visits.find((b) => b.key === v.key)?.stop.leg?.shuttle,
+    );
   const multiple = choice.days.length > 1;
   const changes = choice.days.flatMap((day) => {
     const before = base.days.find((d) => d.date === day.date);
@@ -287,8 +373,12 @@ export function planChanges(choice: Plan, base: Plan) {
           multiple ? h('span', { class: 'block' }, DATE_SHORT[day.date]!.split('(')[0]) : null,
           toHHMM(stop.start),
         ),
-        h('strong', null, activityTitle(stop.activityId)),
-        h('small', null, stopPlace(stop)),
+        h(
+          'strong',
+          { title: activityTitle(stop.activityId) },
+          compact ? shortVisit(stop) : activityTitle(stop.activityId),
+        ),
+        h('small', null, compact && stop.place.room ? stop.place.room : stopPlace(stop)),
       );
     return [
       ...added.filter((s) => !moved.some((m) => m.id === s.activityId)).map((stop) => row('추가', stop)),
@@ -304,12 +394,22 @@ export function planChanges(choice: Plan, base: Plan) {
   });
   return h(
     'div',
-    { class: 'pc-diff' },
+    { class: 'pc-diff' + (compact ? ' compact-switch' : '') },
     h(
       'div',
-      { class: 'switch-facts' },
-      h('h2', null, choice.label),
-      isBase ? null : h('p', null, '기본안 대비 ', h('strong', null, spendChange(choice, base))),
+      { class: 'switch-facts', 'aria-live': 'polite', 'aria-atomic': 'true' },
+      h('h2', null, shortPass(choice) + ' 방문 일정'),
+      info.variants.length === 1 && total
+        ? h('span', { class: 'pc-counts' }, '필수 ' + must + '/' + total)
+        : null,
+      info.variants.length > 1
+        ? h(
+            'p',
+            null,
+            isBase ? null : '기준안 대비 ',
+            h('strong', null, isBase ? priceText(choice.price) : spendChange(choice, base)),
+          )
+        : null,
     ),
     choice.missedMust.length
       ? h(
@@ -320,6 +420,18 @@ export function planChanges(choice: Plan, base: Plan) {
         )
       : null,
     changes,
+    transfer
+      ? h(
+          'p',
+          { class: 'transfer-notice' },
+          multiple ? DATE_SHORT[transfer.date] + ' ' : '',
+          toHHMM(transfer.stop.start),
+          ' 방문 전 캠퍼스 간 이동 · 이동시간 확인 필요',
+        )
+      : null,
+    compact && sameVisits && sameVisits.plan !== base && sameVisits.plan.label !== choice.label
+      ? h('p', { class: 'pc-caption' }, shortPass(sameVisits.plan) + ' 안과 방문 일정이 같습니다.')
+      : null,
     moved.map((m) =>
       h(
         'div',
@@ -340,49 +452,8 @@ export function planChanges(choice: Plan, base: Plan) {
       ),
     ),
     !moved.length && !isBase && choice.pass && base.pass && !changes.length
-      ? h('p', { class: 'pc-caption' }, '기본안과 방문 활동이 같습니다.')
+      ? h('p', { class: 'pc-caption' }, '기준안과 방문 활동이 같습니다.')
       : null,
-  );
-}
-
-/** 한 날짜와 복수 날짜 모두 같은 금액·예산 상태·필수 방문 수를 비교한다. */
-export function passChoiceButton(plan: Plan, onSelect: () => void) {
-  const stops = plan.days.flatMap((day) => day.stops);
-  const met = stops.filter((stop) => stop.isMust).length;
-  const total = met + plan.missedMust.length;
-  const { amount, extra } = priceParts(plan.price);
-  const state = plan.price.state === 'confirmed' ? '' : budgetLabel(plan.price);
-  const name = plan.label.replace(/ 구매$/, '');
-  const kind = plan.id.includes('/conflict/')
-    ? '필수 방문 교체'
-    : plan.id.endsWith('/within-limit')
-      ? '예산 내 대안'
-      : '';
-  const counts = [`방문 ${stops.length}곳`, total ? `필수 ${met}/${total}` : ''].filter(Boolean).join(' · ');
-  const shortName = plan.purchasePlanId === 'tracks' && name.includes('+') ? '트랙 추가' : name;
-  return h(
-    'button',
-    {
-      type: 'button',
-      class: 'pc-choice',
-      'data-pass-choice': plan.id,
-      onclick: onSelect,
-      'aria-label': [name, kind, amount + extra, state, counts].filter(Boolean).join(' · '),
-    },
-    h(
-      'strong',
-      { class: 'pc-choice-name' },
-      h('span', { class: 'full-pass-name' }, name),
-      h('span', { class: 'mobile-pass-name' }, shortName),
-      kind ? h('small', null, kind) : null,
-    ),
-    h('span', { class: 'pc-price' }, amount, extra ? h('span', { class: 'pc-extra' }, extra) : null),
-    h(
-      'span',
-      { class: 'pc-choice-foot' },
-      state ? h('span', null, state) : null,
-      h('span', { class: 'pc-counts' }, counts),
-    ),
   );
 }
 
@@ -433,7 +504,33 @@ export function multiDayResult(
         nav('/compare', '패스별 방문안 비교'),
       ),
     };
-  const controls = h('div', { class: 'pc-choices', role: 'group', 'aria-label': '비교할 구매안' });
+  const comparing = !firstView && !final;
+  const distinct = new Map<string, Plan>();
+  for (const plan of trip.plans) {
+    const { id, purchasePlanId: _group, ...details } = plan;
+    const key = JSON.stringify(details);
+    const prior = distinct.get(key);
+    if (!prior || plan === baseline || (plan === current && prior !== baseline)) distinct.set(key, plan);
+  }
+  const plans = [...distinct.values()].sort((a, b) => Number(b === baseline) - Number(a === baseline));
+  const info = compareSchedules(plans);
+  const selectPlan = (p: Plan) => {
+    setPassChoice(p.id, null, signature);
+    render(p);
+  };
+  const table =
+    comparing && plans.length > 1
+      ? comparisonTable({
+          info,
+          baseline,
+          budget: trip.decision.budgetUsd,
+          recommendation: reviewOnly(trip, baseline) ? null : trip.recommendedPlanId,
+          stored: stored?.signature === signature ? stored.key : null,
+          onPick: selectPlan,
+          price: (p) => priceParts(p.price),
+          status: (p) => budgetLabel(p.price),
+        })
+      : null;
   const detail = h('section', { class: 'pc-selected' });
   function nav(path: string, label: string) {
     return h(
@@ -480,7 +577,7 @@ export function multiDayResult(
       ctx.navigate('/plan');
     };
     detail.dataset.currentChoice = p.id;
-    controls
+    table?.controls
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.passChoice === p.id)));
     const dateStops = p.days.flatMap((d) => d.stops.map((s) => DATE_SHORT[d.date] + ' · ' + stopSummary(s)));
@@ -537,7 +634,7 @@ export function multiDayResult(
           )
         : firstView
           ? decision
-          : (planChanges(p, baseline) ?? ''),
+          : (planChanges(p, baseline, info) ?? ''),
       !final && survey ? (datesPanel(trip, ctx) ?? '') : '',
       p.noExtraBenefit && !firstView && !final ? note('더 저렴한 안과 비교해 추가되는 방문이 없습니다.') : '',
       p.budgetAlternative ? note('예산에 맞추기 위해 일부 방문을 조정한 안입니다.') : '',
@@ -708,42 +805,52 @@ export function multiDayResult(
                 )
               : null,
 
+            comparing &&
+              p !== baseline &&
+              trip.recommendedPlanId === baseline.id &&
+              !reviewOnly(trip, baseline)
+              ? button('추천안으로 돌아가기', () => {
+                  selectPlan(baseline);
+                  table?.controls.querySelector<HTMLButtonElement>('button[aria-pressed=true]')?.focus();
+                })
+              : null,
             nav('/booths', '기업·활동 수정'),
             button('조건 수정', editConditions),
             survey ? button('목적 수정', () => ctx.navigate('/purpose')) : null,
           ),
     );
   }
-  if (!final) {
-    // A budget alternative can reproduce the entire base itinerary. Keep the saved choice on reload.
-    const distinct = new Map<string, Plan>();
-    for (const plan of trip.plans) {
-      const { id, purchasePlanId: _group, ...details } = plan;
-      const key = JSON.stringify(details);
-      if (!distinct.has(key) || id === current.id) distinct.set(key, plan);
-    }
-    for (const p of distinct.values()) {
-      const option = passChoiceButton(p, () => {
-        setPassChoice(p.id, null, signature);
-        render(p);
-      });
-      const hint = [
-        p.id === trip.recommendedPlanId ? '추천' : '',
-        stored?.signature === signature && stored.key === p.id
-          ? stored.review
-            ? '검토안'
-            : '저장한 안'
-          : '',
-      ]
-        .filter(Boolean)
-        .join(' · ');
-      if (hint) option.setAttribute('aria-label', hint + ' · ' + option.getAttribute('aria-label'));
-      if (hint) option.querySelector('.pc-choice-name')?.append(h('small', { class: 'choice-note' }, hint));
-      controls.append(option);
-    }
-  }
   render(current);
   const title = final ? planHeading(trip, current) : firstView ? '추천 방문안' : '패스별 방문안 비교';
+  if (comparing) {
+    return {
+      title,
+      node: h(
+        'div',
+        { class: 'pass-report' },
+        purchaseConclusion(trip, { info, purpose, baseline }),
+        h(
+          'div',
+          { class: 'wrap pc-page pc-compare' + (table ? '' : ' single-pass') },
+          table?.node,
+          detail,
+          getActiveSlot() !== 'own'
+            ? h(
+                'div',
+                { class: 'example-foot no-print' },
+                note(
+                  '가상 의뢰 · ' +
+                    trip.registrationDate +
+                    ' 등록 기준 · 행사 자료 ' +
+                    trip.version.rules.slice(0, 10),
+                ),
+                nav('/apply', '내 방문 계획 신청'),
+              )
+            : null,
+        ),
+      ),
+    };
+  }
   return {
     title,
     node: h(
@@ -787,9 +894,10 @@ export function multiDayResult(
             purchaseConclusion(trip),
             firstView ? null : h('p', { class: 'pc-cost-label' }, '1인 추가 입장비 · USD'),
           ),
-      !final && trip.nextAction ? h('p', { class: 'pc-caption' }, trip.nextAction) : null,
+      !final && !trip.additionalOnly && trip.nextAction
+        ? h('p', { class: 'pc-caption' }, trip.nextAction)
+        : null,
 
-      final || firstView ? null : controls,
       detail,
       final ? historyPanel() : null,
     ),
