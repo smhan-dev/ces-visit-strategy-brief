@@ -53,10 +53,13 @@ describe('CES 공개 일정에서 고객 방문안까지', () => {
     assert.equal(sessions.length - placed, 60);
   });
 
-  it('검토한 기업 6곳과 회차 9개를 원장의 등록 번호로 연결합니다', () => {
+  it('검토한 기업 13곳과 회차 20개를 원장의 등록 번호로 연결합니다', () => {
     const linked = sessions.flatMap((a) => a.facts.program!.registrations.map((r) => ({r, a})));
-    assert.equal(new Set(linked.map(({r}) => r.id)).size, 6);
-    assert.equal(new Set(linked.map(({a}) => a.id)).size, 9);
+    assert.equal(new Set(linked.map(({r}) => r.id)).size, 13);
+    assert.equal(new Set(linked.map(({a}) => a.id)).size, 20);
+    assert.equal(linked.length, 21);
+    const health = linked.filter(({a}) => a.facts.program!.id === 'CES27-8e2bc83576d41861');
+    assert.deepEqual(health.map(({r}) => r.id).sort(), ['0013000001KYVVKAA5', '0013A00001eZMptQAG']);
     const signapse = linked.find(({r}) => r.name === 'Signapse')!;
     assert.equal(signapse.a.facts.title, 'Accessibility Reimagined with AI');
     assert.ok(signapse.a.facts.sources[0]!.url.includes('/schedule/'));

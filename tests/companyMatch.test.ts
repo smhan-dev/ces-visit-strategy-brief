@@ -36,7 +36,7 @@ describe('행사 자료를 사용하는 기업 추천', () => {
   it('CES의 같은 검사기 의뢰에서 필요한 상대만 바꾸면 서로 다른 근거를 반환한다', () => {
     const technical = planCesVisit(briefFor('integration-partner')).companyMatches;
     const sales = planCesVisit(briefFor('distributor')).companyMatches;
-    assert.equal(technical.reviewed, 55);
+    assert.equal(technical.reviewed, 176);
     assert.deepEqual(
       technical.priority.map((m) => m.company.name),
       ['MantiSpectra BV'],
@@ -80,6 +80,21 @@ describe('행사 자료를 사용하는 기업 추천', () => {
       planCesVisit({ ...b, productCategory: 'other', productName: '미분류 실험제품' }).companyMatches.priority,
       [],
     );
+  });
+
+  it('휴대전화 액세서리의 자사 제품 판매를 미국 내 타사 제품 판매 대행과 구분합니다', () => {
+    const request = {
+      edition: CES_COMPANY_CATALOG.edition,
+      product: 'phone-accessory',
+      description: '휴대전화 액세서리',
+    };
+    const gopod = '0013000001KYVJRAA5';
+    const makers = matchCompanies(CES_COMPANY_CATALOG, {...request, goal:'explore'});
+    assert.ok(makers.priority.some(m => m.company.id === gopod));
+    for (const goal of ['buy','distribute'] as const) {
+      const sales = matchCompanies(CES_COMPANY_CATALOG, {...request, goal, requiredMarket:'미국'});
+      assert.ok(!sales.priority.some(m => m.company.id === gopod));
+    }
   });
 
   it('각 등록의 출처·확인일과 고유 식별자를 갖는다', () => {
