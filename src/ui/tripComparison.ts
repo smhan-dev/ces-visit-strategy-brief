@@ -12,7 +12,7 @@ import {
 } from './passDifferences.js';
 import { datesPanel, objectiveDetails } from './refine.js';
 import { surveyRequest, surveySummary } from './survey.js';
-import { historyPanel, savePlan, savedPlan } from './selection.js';
+import { fieldPosition, historyPanel, savePlan, savePosition, savedPlan } from './selection.js';
 import { compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
 import { getActiveSlot, getDraft, setStep } from '../store.js';
@@ -621,17 +621,14 @@ export function multiDayResult(
       : null;
   const detail = h('section', { class: 'pc-selected' });
 
-  const fieldPosition = final ? window.history.state?.fieldPosition : null;
+  const position = final ? fieldPosition(current.id) : null;
   const selectedStops = new Map<string, string>();
-  if (fieldPosition?.day && fieldPosition?.stop) selectedStops.set(fieldPosition.day, fieldPosition.stop);
-  let activeDay = fieldPosition?.day;
+  if (position?.stop) selectedStops.set(position.day, position.stop);
+  let activeDay = position?.day ?? '';
   function remember(day: string) {
     activeDay = day;
     if (final && window.matchMedia(phoneWidth).matches) {
-      window.history.replaceState(
-        { ...window.history.state, fieldPosition: { day, stop: selectedStops.get(day) } },
-        '',
-      );
+      savePosition(current.id, day, selectedStops.get(day));
     }
   }
   function render(p: Plan) {
@@ -1034,14 +1031,12 @@ export function multiDayResult(
                 'details',
                 null,
                 h('summary', null, '예시 조건'),
-                firstView && current.pass
-                  ? null
-                  : note(
-                      '가상 의뢰 · ' +
-                        trip.registrationDate +
-                        ' 등록 기준 · 행사 자료 ' +
-                        trip.version.rules.slice(0, 10),
-                    ),
+                note(
+                  '가상 의뢰 · ' +
+                    trip.registrationDate +
+                    ' 등록 기준 · 행사 자료 ' +
+                    trip.version.rules.slice(0, 10),
+                ),
               ),
             )
           : null,

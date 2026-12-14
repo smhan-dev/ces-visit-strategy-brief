@@ -20,6 +20,19 @@ type Saved = {
   rows: { id: string; when: string; summary: string; url: string }[];
 };
 const key = () => 'itinerary.' + getActiveSlot();
+// Hosted reloads may redirect /plan to /plan/ and lose history.state.
+// Keep just the current day and stop in this tab, bound to the saved plan.
+export function fieldPosition(plan: string) {
+  const position = read<{ plan: string; day: string; stop: string }>(key() + '.position');
+  return position?.plan === plan && typeof position.day === 'string' && typeof position.stop === 'string'
+    ? position
+    : null;
+}
+
+export function savePosition(plan: string, day: string, stop?: string) {
+  write(key() + '.position', { plan, day, stop: stop ?? '' });
+}
+
 export function savedPlan() {
   const v = read<Saved>(key());
   return v && typeof v.label === 'string' && Array.isArray(v.rows) && Array.isArray(v.warnings) ? v : null;
@@ -45,6 +58,7 @@ export function savePlan(p: Plan, signature: string, review: boolean, amount: st
       })),
     ),
   };
+  write(key() + '.position', null);
   const old = savedPlan();
   if (old && !old.review && review) {
     write(key() + '.review', next);

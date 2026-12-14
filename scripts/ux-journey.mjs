@@ -161,6 +161,9 @@ try {
         await $('button[data-mode=field]').tap();
         await click('다음 방문지');
         await check('next');
+        assert.match(await $('.pc-field-stop').innerText(), /4401/);
+        // A static host may redirect /plan to /plan/ on reload, replacing the history entry.
+        await page.evaluate(() => window.history.replaceState(null, ''));
         await page.reload();
         assert.match(await $('.pc-field-stop').innerText(), /4401/);
         await $('button[data-mode=places]').tap();
