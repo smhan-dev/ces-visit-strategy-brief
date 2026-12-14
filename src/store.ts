@@ -37,7 +37,7 @@ function storage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
 
 const st = storage();
 
-function read<T>(key: string): T | null {
+export function read<T>(key: string): T | null {
   const raw = st.getItem(PREFIX + key);
   if (raw === null) return null;
   try {
@@ -47,7 +47,7 @@ function read<T>(key: string): T | null {
   }
 }
 
-function write(key: string, value: unknown): void {
+export function write(key: string, value: unknown): void {
   st.setItem(PREFIX + key, JSON.stringify(value));
 }
 

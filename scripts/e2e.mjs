@@ -310,11 +310,17 @@ async function applicationFlow(width,height,tag) {
   await page.goto(base+'/');
   await page.getByRole('link',{name:'방문 계획 신청',exact:true}).click();
   await page.getByLabel('기업명',{exact:true}).fill('센서 검토팀');
-  await page.getByLabel('방문 목적',{exact:true}).fill('차량 센서의 시험 파트너를 찾습니다.');
+  await page.locator('#apply-person').fill('김예시');
+  await page.locator('#apply-job').selectOption('연구개발·기술');
+  await page.locator('#sector-0').selectOption('S04');
+  await page.locator('input[value="R03"]').check();
+  await page.locator('input[value="P028"]').check();
+  await page.locator('#stage').selectOption('연구개발');
   const email = page.getByLabel('업무 이메일',{exact:true});
   check(tag+' 이메일 예시는 빈 입력칸에 표시',await email.inputValue()==='');
   await email.fill('sensor@example.com');
-  await page.getByRole('button',{name:'방문 계획 신청',exact:true}).click();
+  await page.getByRole('button',{name:'신청 내용 확인',exact:true}).click();
+  await page.getByRole('button',{name:'이용 신청 제출',exact:true}).click();
   await page.goto(base+'/brief');
   check(tag+' 검토 대기 단계 보존',await page.locator('h1').innerText()==='신청 내용을 검토 중입니다.');
   await page.getByRole('link',{name:'공개 방문안 예시'}).click();
@@ -349,7 +355,7 @@ async function mainFlow(width, height, tag) {
   const introBox = await intro.boundingBox();
   const applyBox = await page.locator('.event-apply').boundingBox();
   check(tag+' 짧은 신청 영역은 행사 소개 아래에 배치',applyBox.y>=introBox.y+introBox.height-1 && applyBox.height<introBox.height);
-  check(tag+' 신청과 공개 예시 분리',await cta.getAttribute('href')==='/apply' && await page.locator('.event-actions a[href="/vehicles"]').count()===1);
+  check(tag+' 신청과 공개 예시 분리',await cta.getAttribute('href')==='/apply' && await page.locator('.event-actions a[href="/example"]').count()===1);
   check(tag+' 홈에 워드마크 한 개',await page.locator('.wordmark').count()===1);
   await noOverflow(page, `${tag} 랜딩`);
   await smallTargets(page, `${tag} 랜딩`);

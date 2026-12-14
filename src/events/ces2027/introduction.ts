@@ -17,5 +17,5 @@ export const cesIntroduction: EventIntroduction = {
     caption:'LVCC West Hall · CES 2025', credit:'Xuthoria',
     source:'https://commons.wikimedia.org/wiki/File:CES_2025_-_LVCC_01.jpg',
     license:'CC BY-SA 4.0', licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-  example: {label:'차량용 센서 기업 예시 보기', path:'/vehicles'},
+  example: {label:'방문안 예시 보기', path:'/example'},
 };

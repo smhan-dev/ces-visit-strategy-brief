@@ -8,7 +8,7 @@ import { routesView } from './ui/routes.js';
 import { layout, productTitle } from './ui/layout.js';
 import { h } from './ui/dom.js';
 import { compareView, finalView } from './ui/passComparison.js';
-import { applicationView, withApprovedRequest, consultView, operatorView, isLocalDemo } from './ui/consultation.js';
+import { applicationView, withApprovedRequest, consultView, operatorView, demo } from './ui/consultation.js';
 import { loadExample, type ExampleSlot } from './store.js';
 import { appHref } from './base.js';
 
@@ -43,7 +43,7 @@ if (root) {
     '/': eventLanding(cesIntroduction), '/program': programView, '/apply': applicationView, '/brief': withApprovedRequest(briefView), '/booths': withApprovedRequest(boothsView),
     '/routes': withApprovedRequest(routesView), '/compare': withApprovedRequest(compareView), '/plan': withApprovedRequest(finalView), '/example': exampleView('sensor-example'), '/vehicles': exampleView('sensor-example', '/booths'), '/tour': exampleView('tour-example'),
   };
-  if (isLocalDemo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
+  if (demo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
   const router = createRouter(root, routes, notFound, layout);
   router.render();
 }
