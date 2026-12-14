@@ -36,7 +36,11 @@ const statuses: Labels = {
   check: '별도 확인 필요',
   'no-evidence': '근거 부족',
 };
-const mapCompany = new Map(CES_COMPANY_CATALOG.registrations.map((c) => [c.id, c]));
+// The same booth may contain several registrations. Keep both identifiers.
+const visitsById = new Map(
+  CES_COMPANY_CATALOG.registrations.flatMap((c) => visitChoices(c.id)).map((v) => [v.id, v]),
+);
+const physicalId = (ref: string) => visitsById.get(ref)?.activityId ?? ref;
 export function scopeRows(rows: Trip['objectives']) {
   return h(
     'section',
@@ -249,7 +253,7 @@ export const visitEditor: View = (ctx) => {
   const focus = new Set([
     ...(trip?.plans.flatMap((p) => p.days.flatMap((d) => d.activityIds)) ?? []),
     ...(trip?.checks.filter((c) => c.access.kind === 'separate-ticket').map((c) => c.id) ?? []),
-    ...draft.targets.map((t) => t.refId),
+    ...draft.targets.map((t) => physicalId(t.refId)),
     ...draft.excludedSessions,
   ]);
   const rows = ds.activities
@@ -257,7 +261,9 @@ export const visitEditor: View = (ctx) => {
       const t = a.facts.timing;
       const names =
         a.type === 'booth'
-          ? [...mapCompany.values()].filter((c) => visitChoices(c.id).some((v) => v.activityId === a.id))
+          ? [...visitsById.values()]
+              .filter((v) => v.activityId === a.id)
+              .map((v) => ({ id: v.companyId, name: v.companyName, ref: v.id }))
           : [];
       const title = activityTitle(a.id);
       const place = venueText(a);
@@ -343,20 +349,23 @@ export const visitEditor: View = (ctx) => {
       if (!r.key.includes(term)) return false;
       const excluded = draft.excludedSessions.includes(r.a.id) || r.names.some((n) => exclusions.has(n.id));
       if (filter === 'out') return excluded;
-      if (filter === 'focus') return focus.has(r.a.id) || draft.targets.some((t) => t.refId === r.a.id);
+      if (filter === 'focus')
+        return focus.has(r.a.id) || draft.targets.some((t) => physicalId(t.refId) === r.a.id);
       return filter === 'all' || (filter === 'booth' ? r.a.type === 'booth' : r.a.type !== 'booth');
     });
     result.replaceChildren(
       note('검색 결과 ' + shown.length + '건'),
       ...shown.slice(0, limit).map(({ a, title, when, place, names }) => {
-        const target = draft.targets.find((t) => t.refId === a.id);
+        const targets = draft.targets.filter((t) => physicalId(t.refId) === a.id);
+        const target = targets[0];
         const status = draft.excludedSessions.includes(a.id) ? 'out' : (target?.priority ?? '');
-        function choose(v: string) {
-          draft.targets = draft.targets.filter((t) => t.refId !== a.id);
+        function choose(v: string, refs = targets.map((t) => t.refId)) {
+          draft.targets = draft.targets.filter((t) => physicalId(t.refId) !== a.id);
           draft.excludedSessions = draft.excludedSessions.filter((k) => k !== a.id);
           if (v === 'out') draft.excludedSessions.push(a.id);
           if (v === 'nice' || v === 'must') {
-            draft.targets.push({ kind: a.type === 'booth' ? 'booth' : 'session', priority: v, refId: a.id });
+            for (const refId of refs.length ? refs : [a.id])
+              draft.targets.push({ kind: a.type === 'booth' ? 'booth' : 'session', priority: v, refId });
             if (names.length && names.every((n) => exclusions.has(n.id)))
               names.forEach((n) => exclusions.delete(n.id));
           }
@@ -391,7 +400,7 @@ export const visitEditor: View = (ctx) => {
                 )
               : null,
             names.length > 1
-              ? note('공동 배정 부스입니다. 방문 우선순위는 제외한 기업을 뺀 부스 전체에 적용됩니다.')
+              ? note('여러 기업이 함께 쓰는 부스입니다. 방문 우선순위를 정한 뒤 기업을 지정할 수 있습니다.')
               : null,
             names.map((n) =>
               h(
@@ -402,7 +411,13 @@ export const visitEditor: View = (ctx) => {
                 button(exclusions.has(n.id) ? '제외 취소' : '기업 제외', () => {
                   if (exclusions.has(n.id)) exclusions.delete(n.id);
                   else exclusions.add(n.id);
-                  if (names.every((n) => exclusions.has(n.id))) choose('');
+                  if (targets.some((t) => t.refId === n.ref) && exclusions.has(n.id)) {
+                    const remaining = targets.filter((t) => t.refId !== n.ref);
+                    choose(
+                      remaining.length ? status : '',
+                      remaining.map((t) => t.refId),
+                    );
+                  } else if (names.every((n) => exclusions.has(n.id))) choose('');
                   else {
                     update();
                     draw();
@@ -416,13 +431,14 @@ export const visitEditor: View = (ctx) => {
               h('summary', null, '입장·장소 근거'),
               a.facts.program ? note(a.facts.program.admission) : null,
               a.facts.sources.map((s) => sourceLink(s.label, s.url)),
-              names.flatMap((n) =>
-                visitChoices(n.id)
-                  .filter((v) => v.activityId === a.id)
-                  .flatMap((v) =>
-                    v.sources.filter((s) => s.label.includes('도면')).map((s) => sourceLink(s.label, s.url)),
-                  ),
-              ),
+              [
+                ...new Map(
+                  names
+                    .flatMap((n) => visitsById.get(n.ref)?.sources ?? [])
+                    .filter((s) => s.label.includes('도면'))
+                    .map((s) => [s.url, s]),
+                ).values(),
+              ].map((s) => sourceLink(s.label, s.url)),
             ),
           ),
           h(
@@ -433,10 +449,30 @@ export const visitEditor: View = (ctx) => {
               '방문 우선순위',
               { nice: '가능하면 방문', must: '꼭 방문', out: '제외' },
               status,
-              choose,
+              (v) => choose(v),
               '추천에 맡기기',
               false,
             ),
+            names.length > 1 && target
+              ? h(
+                  'details',
+                  { class: 'ux-expand', open: target.refId !== a.id },
+                  h(
+                    'summary',
+                    null,
+                    target.refId === a.id ? '부스 전체 · 기업 지정' : '지정 기업 ' + targets.length + '곳',
+                  ),
+                  note('선택을 모두 해제하면 제외한 기업을 뺀 부스 전체를 방문합니다.'),
+                  picks(
+                    'occupant-' + a.id,
+                    Object.fromEntries(
+                      names.filter((n) => !exclusions.has(n.id)).map((n) => [n.ref, n.name]),
+                    ),
+                    targets.filter((t) => t.refId !== a.id).map((t) => t.refId),
+                    (v) => choose(status, v),
+                  ),
+                )
+              : null,
             canConfirm
               ? choice(
                   'access-' + a.id,

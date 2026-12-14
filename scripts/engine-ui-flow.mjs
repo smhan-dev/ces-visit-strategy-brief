@@ -25,6 +25,7 @@ const cases = [
   'soft',
   'sameRoom',
   'shared',
+  'registrant',
 ];
 try {
   for (const width of (process.env.WIDTHS || '390,1440').split(',').map(Number))
@@ -144,7 +145,9 @@ try {
           await press('방문안 다시 계산');
           assert.match(await body(), /495/);
           assert.equal(await $('.pc-stop[data-activity-id="' + training + '"]').count(), 1);
-        } else if (['external', 'conflict', 'movement', 'sameRoom', 'smart', 'shared'].includes(name)) {
+        } else if (
+          ['external', 'conflict', 'movement', 'sameRoom', 'smart', 'shared', 'registrant'].includes(name)
+        ) {
           await press('기업·활동 수정');
           const target = async (id, priority) => {
             await page.locator('[aria-label="방문지 검색"]').fill(
@@ -159,8 +162,12 @@ try {
           else if (name === 'sameRoom') {
             await target('CES27-3f5258f49d1b02b4', 'must');
             await target(pm, 'must');
-          } else if (name === 'shared') {
+          } else if (name === 'shared' || name === 'registrant') {
             await target('ces27-exhibit-M-1-62100', 'must');
+            if (name === 'registrant') {
+              await press('부스 전체 · 기업 지정');
+              await pick('occupant-ces27-exhibit-M-1-62100', 'ces27/0014V00003NBBl1QAH/M/1/62100');
+            }
           } else if (name === 'movement') {
             await target('booth-dspace', 'must');
             await target('ces27-exhibit-M-1-60822', 'must');
@@ -179,6 +186,15 @@ try {
           } else if (name === 'sameRoom') {
             assert.equal(await $('.pc-stop').count(), 2);
             assert.doesNotMatch(await body(), /이동시간 확인 필요/);
+          } else if (name === 'registrant') {
+            assert.match(await body(), /주목적 미충족/);
+            assert.match(await $('.pc-stop').textContent(), /LeydenJar/);
+            assert.doesNotMatch(await $('.pc-stop').textContent(), /Legato/);
+            await step(3);
+            await press('이 방문안 선택');
+            await page.reload();
+            assert.match(await $('.final-cover').textContent(), /LeydenJar/);
+            assert.doesNotMatch(await $('.pc-stop').textContent(), /Legato/);
           } else if (name === 'shared') {
             assert.equal(await $('.pc-stop').count(), 1);
             assert.match(await $('main').textContent(), /LeydenJar/);

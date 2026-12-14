@@ -31,7 +31,7 @@ export const cesVersion = {
   editionId: 'ces-2027',
   ledger: 'fc15b4ed714423d165217a1e3c2fa645e5dc4ab7',
   vocabulary: profileVocabulary.version,
-  rules: '2026-12-14.4',
+  rules: '2026-12-14.5',
   snapshot: snapshotId([
     CES_COMPANY_CATALOG,
     CES_DATASET,
@@ -304,6 +304,17 @@ export function normalizeRequest(q: CesRequest) {
     excluded,
     targets.map((t) => t.refId),
   );
+  // A stop is shared, but the selected occupants determine which goals it can satisfy.
+  // A physical booth target already expanded to all non-excluded occupants above.
+  if (q.mode === 'manual') {
+    for (const goal of goals) {
+      if (goal.goal === 'activities') continue;
+      goal.activityIds = goal.activityIds.filter(id => {
+        const occupants = selectedCompanies.get(id);
+        return !occupants || goal.companyIds.some(company => occupants.has(company));
+      });
+    }
+  }
   const ranks = new Map<string, number>();
   const reasons = new Map<string, string[]>();
   for (const g of goals)

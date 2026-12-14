@@ -741,6 +741,9 @@ export function multiDayResult(
           ? ''
           : (planChanges(p, baseline, info) ?? ''),
       !final && survey ? (datesPanel(trip, ctx) ?? '') : '',
+      !firstView && survey?.mode === 'manual' && trip.primaryStatus === 'unmet'
+        ? note('직접 지정한 활동으로 구성했습니다. 주목적에 맞는 방문은 확인되지 않았습니다.')
+        : '',
       p.noExtraBenefit && !firstView && !final ? note('더 저렴한 안과 비교해 추가되는 방문이 없습니다.') : '',
       p.budgetAlternative ? note('예산에 맞추기 위해 일부 방문을 조정한 안입니다.') : '',
       p.preferenceReason && (survey?.preference || survey?.density) ? note(p.preferenceReason) : '',

@@ -200,7 +200,10 @@ export function planCesRequest(q: CesRequest) {
     ...n.goals.flatMap((g) => g.companyIds),
     ...[...n.selectedCompanies.values()].flatMap((set) => [...set]),
   ]);
-  const companyVisits = choices.filter((v) => companies.has(v.companyId));
+  const companyVisits = choices.filter((v) => {
+    const occupants = q.mode === 'manual' && v.activityId ? n.selectedCompanies.get(v.activityId) : undefined;
+    return occupants ? occupants.has(v.companyId) : companies.has(v.companyId);
+  });
   const plans = trip.plans
     .filter((p) => p.pass || p.missedMust.length)
     .map((p) => {

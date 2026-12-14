@@ -3,7 +3,7 @@ import { button } from './input.js';
 import { DATE_SHORT } from '../data/labels.js';
 import { rangeText } from '../engine/time.js';
 import { movementSummary } from '../engine/movement.js';
-import { stopPlace, visitName, activityTitle } from './visitItinerary.js';
+import { stopPlace, stopQuestions, visitName, activityTitle } from './visitItinerary.js';
 import type { ComparisonPlan } from './passDifferences.js';
 import { EVENT } from '../config.js';
 
@@ -39,7 +39,7 @@ export function itineraryText(
       }
       lines.push(
         '',
-        s.number + '. ' + visitName(s),
+        s.number + '. ' + visitName(s, true),
         rangeText(s.start, s.end) + ' · ' + (s.timeKind === 'official' ? '공식 시각' : '방문 제안'),
         stopPlace(s),
       );
@@ -50,11 +50,7 @@ export function itineraryText(
             .filter(Boolean)
             .join(' · '),
         );
-      lines.push(
-        ...(s.evidence.length ? s.evidence.map((e) => e.question) : [s.question]).map(
-          (q) => '현장 질문 · ' + q,
-        ),
-      );
+      lines.push(...stopQuestions(s).map((q) => '현장 질문 · ' + q));
       if (s.meetingNote) lines.push('기업 미팅은 사전 확인이 필요합니다.');
       lines.push('공식 지도 · ' + (s.place.map || EVENT.officialMapUrl));
       if (s.sources[0]) lines.push('근거 · ' + s.sources[0].url + ' · 확인일 ' + s.checked);

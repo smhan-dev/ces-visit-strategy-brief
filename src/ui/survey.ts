@@ -4,6 +4,7 @@ import { EVENT, registrationToday } from '../config.js';
 import { DATE_SHORT } from '../data/labels.js';
 import type { DateId, RoleId } from '../engine/types.js';
 import { parseUsd } from '../engine/validate.js';
+import { visitChoices } from '../events/ces2027/visits.js';
 import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 import { cesChoices as c } from '../events/ces2027/choices.js';
 import { cesVersion, type CesRequest } from '../events/ces2027/request.js';
@@ -837,6 +838,11 @@ export const surveyView =
     draw();
     const title = purpose ? '방문 목적' : '방문 조건';
     const savedAppointments = getDraft().targets;
+    const companyTargets = new Map(
+      CES_COMPANY_CATALOG.registrations
+        .flatMap((c) => visitChoices(c.id))
+        .map((v) => [v.id, v.companyName + ' · ' + v.label]),
+    );
     const summary = savedAppointments.length
       ? h(
           'details',
@@ -844,12 +850,15 @@ export const surveyView =
           h('summary', null, '직접 선택한 활동 ' + savedAppointments.length + '건'),
           savedAppointments.map((t) =>
             note(
-              (ds.activities.find((a) => a.id === t.refId)?.facts.title ?? '방문 전 확인') +
-                (t.priority === 'must' ? ' · 필수' : ''),
+              (companyTargets.get(t.refId) ??
+                ds.activities.find((a) => a.id === t.refId)?.facts.title ??
+                '방문 전 확인') + (t.priority === 'must' ? ' · 필수' : ''),
             ),
           ),
           button('직접 선택 해제', () => {
             saveDraft({ ...getDraft(), targets: [] });
+            write('ces2027.manual', false);
+            write('ces2027.externalWindows', []);
             ctx.rerender();
           }),
         )

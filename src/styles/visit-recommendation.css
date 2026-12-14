@@ -107,3 +107,5 @@
 .scope-rows>div{display:grid;grid-template-columns:1fr auto;gap:5px 18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
 .scope-rows .ux-hint{grid-column:1/-1;margin:0}
 @media(max-width:600px){.scope-rows>div{font-size:15px;gap:4px 10px}}
+.editor-screen .edit-row .ux-expand .ux-picks{grid-template-columns:1fr;max-height:300px;overflow-y:auto}
+.editor-screen .edit-row .ux-expand .ux-picks label{padding:10px;min-height:44px}

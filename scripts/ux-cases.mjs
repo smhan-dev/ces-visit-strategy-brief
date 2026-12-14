@@ -189,7 +189,7 @@ try {
             assert.match(await $('.route-day').first().innerText(), /dSPACE/);
             if (width <= 600) await $('.date-picker button').last().tap();
             assert.match(await text(), /Legato/);
-            assert.equal(await $('.pc-selected>section[aria-label]').count(), 2);
+            assert.equal(await $('.pc-selected>section.route-day[aria-label]').count(), 2);
           } else {
             assert.match(await $('.ux-amount').innerText(), /^\$0/);
             assert.match(await text(), /60822/);

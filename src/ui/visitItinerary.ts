@@ -13,12 +13,18 @@ import { button } from './input.js';
 import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 type Day = Trip['plans'][number]['days'][number];
 type Visit = Day['stops'][number];
-export function visitName(s: Visit) {
+export function visitName(s: Visit, full = false) {
   const title = activityTitle(s.activityId);
   if (!s.place.booth) return title;
   const names = CES_COMPANY_CATALOG.registrations
     .filter((c) => s.companyIds.includes(c.id) && !title.includes(c.name))
     .map((c) => c.name);
+  if (!full && names.length > 2) {
+    const lead = s.evidence.find((e) => e.goal !== 'activities') ?? s.evidence[0];
+    const company =
+      CES_COMPANY_CATALOG.registrations.find((c) => c.id === lead?.companyId)?.name ?? names[0]!;
+    return company + ' 외 ' + (names.length - 1) + '곳 · ' + title;
+  }
   return [...names, title].join(' · ');
 }
 function displayTitle(st: Visit) {
@@ -61,7 +67,7 @@ export function stopPlace(st: Stop) {
 
 export function stopSummary(st: Visit) {
   const a = activities.get(st.activityId)!;
-  return `${st.number}. ${rangeText(st.start, st.end)} · ${st.timeKind === 'official' ? '공식 시각' : '제안 시각'} · ${visitName(st)} · ${venueText(a)}`;
+  return `${st.number}. ${rangeText(st.start, st.end)} · ${st.timeKind === 'official' ? '공식 시각' : '제안 시각'} · ${visitName(st, true)} · ${venueText(a)}`;
 }
 
 export function stopQuestions(st: Visit): string[] {
@@ -207,6 +213,7 @@ export function itinerary(
           { class: 'phone-only phone-question' },
           h('summary', null, '현장 질문과 확인 사항'),
           sessionTopics[st.activityId] ? h('p', null, '공식 명칭 · ', visitName(st)) : null,
+          st.place.booth && st.companyIds.length > 2 ? h('p', null, visitName(st, true)) : null,
           stopQuestions(st).map((q) => h('p', null, q)),
           st.meetingNote ? h('p', null, '기업 담당자와의 미팅은 별도 확인이 필요합니다.') : null,
           st.mismatch ? h('p', null, st.mismatch) : null,

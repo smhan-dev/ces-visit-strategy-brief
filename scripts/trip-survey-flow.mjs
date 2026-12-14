@@ -61,7 +61,7 @@ export async function tripSurveyFlow(page, base) {
   assert.match(await page.locator('main').innerText(), /BNP 확인 요청 · 센서 모듈 공급/);
   await page.getByRole('link', { name: '패스별 방문안 비교', exact: true }).click();
   await page.locator('[data-pass-choice="tracks"]').click();
-  const days = page.locator('.pc-selected > section[aria-label]');
+  const days = page.locator('.pc-selected > section.route-day[aria-label]');
   assert.equal(await days.count(), 2);
   if(page.viewportSize().width<=600){
     assert.match(await days.nth(0).innerText(),/소프트웨어 중심 차량과 표준 데이터/);
