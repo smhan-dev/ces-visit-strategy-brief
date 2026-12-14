@@ -7,9 +7,9 @@ import { boothsView } from './ui/booths.js';
 import { routesView } from './ui/routes.js';
 import { layout, productTitle } from './ui/layout.js';
 import { h } from './ui/dom.js';
-import {visitEditor} from './ui/refine.js';
-import {surveyView} from './ui/survey.js';
-import {approvedProfile} from './ui/consultation.js';
+import { visitEditor } from './ui/refine.js';
+import { surveyView } from './ui/survey.js';
+import { approvedProfile } from './ui/consultation.js';
 import { compareView, finalView, recommendView } from './ui/passComparison.js';
 import { applicationView, withApprovedRequest, consultView, operatorView, demo } from './ui/consultation.js';
 import { loadExample, type ExampleSlot } from './store.js';
@@ -28,7 +28,16 @@ const notFound: View = (ctx) => ({
       h(
         'div',
         { class: 'cta-row' },
-        h('a', { class: 'btn btn-primary', href: appHref('/'), 'data-link': true, onclick: (e: Event) => (e.preventDefault(), ctx.navigate('/')) }, '처음 화면'),
+        h(
+          'a',
+          {
+            class: 'btn btn-primary',
+            href: appHref('/'),
+            'data-link': true,
+            onclick: (e: Event) => (e.preventDefault(), ctx.navigate('/')),
+          },
+          '처음 화면',
+        ),
         h('a', { class: 'btn btn-secondary', href: appHref('/brief'), 'data-link': true }, '방문 조건 입력'),
       ),
     ),
@@ -37,16 +46,27 @@ const notFound: View = (ctx) => ({
 
 const root = document.getElementById('app');
 if (root) {
-  const exampleView = (sample: ExampleSlot, path = '/compare'): View => (ctx) => {
-    loadExample(sample);
-    window.history.replaceState({}, '', appHref(path));
-    return path === '/booths' ? boothsView(ctx) : compareView(ctx);
-  };
+  const exampleView =
+    (sample: ExampleSlot, path = '/compare'): View =>
+    (ctx) => {
+      loadExample(sample);
+      window.history.replaceState({}, '', appHref(path));
+      return path === '/booths' ? boothsView(ctx) : compareView(ctx);
+    };
   const routes: Record<string, View> = {
-    '/': eventLanding(cesIntroduction), '/program': programView, '/apply': applicationView, '/brief': withApprovedRequest(ctx=>approvedProfile()?surveyView(false)(ctx):briefView(ctx)),
-    '/purpose':withApprovedRequest(ctx=>approvedProfile()?surveyView(true)(ctx):briefView(ctx)),
-    '/recommend':withApprovedRequest(recommendView), '/booths': withApprovedRequest(ctx=>approvedProfile()?visitEditor(ctx):boothsView(ctx)),
-    '/routes': withApprovedRequest(routesView), '/compare': withApprovedRequest(compareView), '/plan': withApprovedRequest(finalView), '/example': exampleView('sensor-example'), '/vehicles': exampleView('sensor-example', '/booths'), '/tour': exampleView('tour-example'),
+    '/': eventLanding(cesIntroduction),
+    '/program': programView,
+    '/apply': applicationView,
+    '/brief': withApprovedRequest((ctx) => (approvedProfile() ? surveyView(false)(ctx) : briefView(ctx))),
+    '/purpose': withApprovedRequest((ctx) => (approvedProfile() ? surveyView(true)(ctx) : briefView(ctx))),
+    '/recommend': withApprovedRequest(recommendView),
+    '/booths': withApprovedRequest((ctx) => (approvedProfile() ? visitEditor(ctx) : boothsView(ctx))),
+    '/routes': withApprovedRequest((ctx) => (approvedProfile() ? recommendView(ctx) : routesView(ctx))),
+    '/compare': withApprovedRequest(compareView),
+    '/plan': withApprovedRequest(finalView),
+    '/example': exampleView('sensor-example'),
+    '/vehicles': exampleView('sensor-example', '/booths'),
+    '/tour': exampleView('tour-example'),
   };
   if (demo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
   const router = createRouter(root, routes, notFound, layout);

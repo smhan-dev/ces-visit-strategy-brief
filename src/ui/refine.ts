@@ -1,106 +1,341 @@
-import {appHref} from '../base.js';
-import {DATE_SHORT} from '../data/labels.js';
-import {venueText} from '../engine/format.js';
-import {CES_DATASET as ds} from '../events/ces2027/program.js';
-import {cesChoices as c} from '../events/ces2027/choices.js';
-import {CES_COMPANY_CATALOG} from '../events/ces2027/companyCatalog.js';
-import {visitChoices} from '../events/ces2027/visits.js';
-import {planCesRequest} from '../events/ces2027/firstPlan.js';
-import {cesVersion} from '../events/ces2027/request.js';
-import type {View,ViewContext} from '../router.js';
-import {getDraft,saveDraft,read,write} from '../store.js';
-import {h} from './dom.js';
-import {button,choice,note,type Labels} from './input.js';
-import {companyCards} from './companyCards.js';
-import {commitDates,surveyRequest,surveySummary} from './survey.js';
-import {activityTitle} from './visitItinerary.js';
-import {sourceLink} from './links.js';
-export type Trip=ReturnType<typeof planCesRequest>;
-type Plan=Trip['plans'][number];
-const labels:Labels={...c.topics,general:'산업 전반',...Object.fromEntries(Object.entries(c.targets).map(([k,v])=>[k,v.label]))};
-const statuses:Labels={scheduled:'일정 포함',limited:'추가 검토 필요',unplaced:'일정 미배정',check:'별도 확인 필요','no-evidence':'근거 부족'};
-const mapCompany=new Map(CES_COMPANY_CATALOG.registrations.map(c=>[c.id,c]));
-export function objectiveDetails(t:Trip,p?:Plan){
- const rows=p?.objectives??t.objectives;
- const related=[...new Map(t.goals.flatMap(g=>g.conditional).map(m=>[m.company.id,m] as const)).values()];
- const pending=t.goals.flatMap(g=>g.direct).filter(m=>!p?.days.some(d=>d.stops.some(s=>s.companyIds.includes(m.company.id))));
- return h('div',{class:'ux-more'},
- rows.length?h('details',{class:'pc-disclosure',open:!p||t.additionalOnly},h('summary',null,'목적별 추천 근거'),
- rows.map((r,i)=>h('p',null,h('strong',null,r.rank===1?'주목적 · ':'추가 목적 · ',[r.market,t.goals[i]?.categoryLabel??labels[r.target]??r.target].filter(Boolean).join(' · ')),
- ' — ',statuses[r.status],h('br'),r.note))):null,
- pending.length?h('details',{class:'pc-disclosure'},h('summary',null,'일정에 넣지 못한 기업'),companyCards('추가 방문 검토',pending)):null,
- related.length?h('details',{class:'pc-disclosure',open:!p},h('summary',null,'추가 확인이 필요한 기업'),companyCards('거래 조건이나 역할을 먼저 확인하십시오.',related)):null)
+import { appHref } from '../base.js';
+import { DATE_SHORT } from '../data/labels.js';
+import { venueText } from '../engine/format.js';
+import { CES_DATASET as ds } from '../events/ces2027/program.js';
+import { cesChoices as c } from '../events/ces2027/choices.js';
+import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
+import { visitChoices } from '../events/ces2027/visits.js';
+import { planCesRequest } from '../events/ces2027/firstPlan.js';
+import { cesVersion } from '../events/ces2027/request.js';
+import type { View, ViewContext } from '../router.js';
+import { getDraft, saveDraft, read, write } from '../store.js';
+import { h } from './dom.js';
+import { button, choice, note, type Labels } from './input.js';
+import { companyCards } from './companyCards.js';
+import { commitDates, surveyRequest, surveySummary } from './survey.js';
+import { activityTitle } from './visitItinerary.js';
+import { sourceLink } from './links.js';
+export type Trip = ReturnType<typeof planCesRequest>;
+type Plan = Trip['plans'][number];
+const labels: Labels = {
+  investor: '투자자 접점',
+  pitch: '피칭 기회',
+  contract: '생산 위탁 고객',
+  'co-develop': '공동 개발',
+  license: '사용권 협의',
+  meeting: '미팅 문의',
+  other: '기타',
+  ...c.topics,
+  general: '산업 전반',
+  ...Object.fromEntries(Object.entries(c.targets).map(([k, v]) => [k, v.label])),
+};
+const statuses: Labels = {
+  scheduled: '일정 포함',
+  limited: '추가 검토 필요',
+  unplaced: '일정 미배정',
+  check: '별도 확인 필요',
+  'no-evidence': '근거 부족',
+};
+const mapCompany = new Map(CES_COMPANY_CATALOG.registrations.map((c) => [c.id, c]));
+export function objectiveDetails(t: Trip, p?: Plan) {
+  const rows = p?.objectives ?? t.objectives;
+  const related = [
+    ...new Map(t.goals.flatMap((g) => g.conditional).map((m) => [m.company.id, m] as const)).values(),
+  ];
+  const pending = t.goals
+    .flatMap((g) => g.direct)
+    .filter((m) => !p?.days.some((d) => d.stops.some((s) => s.companyIds.includes(m.company.id))));
+  return h(
+    'div',
+    { class: 'ux-more' },
+    rows.length
+      ? h(
+          'details',
+          { class: 'pc-disclosure', open: t.additionalOnly },
+          h('summary', null, '목적별 추천 근거'),
+          rows.map((r, i) =>
+            h(
+              'p',
+              null,
+              h(
+                'strong',
+                null,
+                r.rank === 1 ? '주목적 · ' : '추가 목적 · ',
+                [r.market, t.goals[i]?.categoryLabel ?? labels[r.target] ?? r.target]
+                  .filter(Boolean)
+                  .join(' · '),
+              ),
+              ' — ',
+              statuses[r.status],
+              h('br'),
+              r.note,
+            ),
+          ),
+        )
+      : null,
+    pending.length
+      ? h(
+          'details',
+          { class: 'pc-disclosure' },
+          h('summary', null, '일정에 넣지 못한 기업'),
+          companyCards('추가 방문 검토', pending),
+        )
+      : null,
+    related.length
+      ? h(
+          'details',
+          { class: 'pc-disclosure', open: !p },
+          h('summary', null, '추가 확인이 필요한 기업'),
+          companyCards('거래 조건이나 역할을 먼저 확인하십시오.', related),
+        )
+      : null,
+  );
 }
-export function datesPanel(t:Trip,ctx:ViewContext){
- if(!t.suggestedDates.length)return null;
- return h('section',{class:'suggested-dates'},h('h2',null,'추천 방문일'),
- t.dateShortfall?note('요청 일수보다 '+t.dateShortfall+'일 적게 배정할 수 있습니다.'):null,
- t.suggestedDates.slice(0,3).map(row=>h('div',{class:'ux-summary'},h('div',null,h('strong',null,row.dates.map(d=>DATE_SHORT[d]).join(' · ')),note(row.activityIds.slice(0,2).map(activityTitle).join(' · '))),
- button('이 날짜로 다시 계산',()=>{commitDates(row.dates);ctx.navigate('/recommend')}))))
+export function datesPanel(t: Trip, ctx: ViewContext) {
+  if (!t.suggestedDates.length) return null;
+  return h(
+    'section',
+    { class: 'suggested-dates' },
+    h('h2', null, '추천 방문일'),
+    t.dateShortfall ? note('요청 일수보다 ' + t.dateShortfall + '일 적게 배정할 수 있습니다.') : null,
+    t.suggestedDates.slice(0, 3).map((row) =>
+      h(
+        'div',
+        { class: 'ux-summary' },
+        h(
+          'div',
+          null,
+          h('strong', null, row.dates.map((d) => DATE_SHORT[d]).join(' · ')),
+          note(row.activityIds.slice(0, 2).map(activityTitle).join(' · ')),
+        ),
+        button('이 날짜로 다시 계산', () => {
+          commitDates(row.dates);
+          ctx.navigate('/recommend');
+        }),
+      ),
+    ),
+  );
 }
-export function missing(t:Trip,ctx:ViewContext){
- const q=surveyRequest();
- const distribution=q?.primary.goal==='distribute';
- const title=distribution?'판매 대행사를 확인할 근거가 부족합니다.':'방문안을 구성하려면 확인이 필요합니다.';
- const detail=distribution?[q?.primary.markets?.join('·'),q?.primary.products?.map(k=>labels[k]).join('·')].filter(Boolean).join(' · '):'';
- return {title,node:h('section',{class:'wrap pc-page'},h('h1',null,title),note(detail||surveySummary()),
- h('p',null,t.nextAction??'방문 날짜와 입장 조건을 확인하십시오.'),
- t.decision.baseMissedGoals.map(r=>h('p',null,activityTitle(r.id),' · ',r.reason)),
- h('div',{class:'pc-actions'},button('방문 목적 수정',()=>ctx.navigate('/purpose'),true),button('날짜·예산 수정',()=>ctx.navigate('/brief')),button('방문지 수정',()=>ctx.navigate('/booths'))),
- objectiveDetails(t),h('a',{href:appHref('/program'),'data-link':true},'전체 일정 보기'))}
+export function missing(t: Trip, ctx: ViewContext) {
+  const q = surveyRequest();
+  const distribution =
+    q?.primary.goal === 'distribute' && !t.goals.some((g) => g.rank === 1 && g.direct.length);
+  const title = distribution
+    ? '판매 대행사를 확인할 근거가 부족합니다.'
+    : '방문안을 구성하려면 확인이 필요합니다.';
+  const detail = distribution
+    ? [q?.primary.markets?.join('·'), q?.primary.products?.map((k) => labels[k]).join('·')]
+        .filter(Boolean)
+        .join(' · ')
+    : '';
+  return {
+    title,
+    node: h(
+      'section',
+      { class: 'wrap pc-page' },
+      h('h1', null, title),
+      note(detail || surveySummary()),
+      h('p', null, t.nextAction ?? '방문 날짜와 입장 조건을 확인하십시오.'),
+      t.decision.baseMissedGoals.map((r) => h('p', null, activityTitle(r.id), ' · ', r.reason)),
+      h(
+        'div',
+        { class: 'pc-actions' },
+        button('방문 목적 수정', () => ctx.navigate('/purpose'), true),
+        button('날짜·예산 수정', () => ctx.navigate('/brief')),
+        button('방문지 수정', () => ctx.navigate('/booths')),
+      ),
+      objectiveDetails(t),
+      h('a', { href: appHref('/program'), 'data-link': true }, '전체 일정 보기'),
+    ),
+  };
 }
-export function excludedCompanies(){return read<string[]>('excluded.'+cesVersion.editionId)??[]}
-export const visitEditor:View=ctx=>{
- const q=surveyRequest();
- if(!q)return {title:'방문 조건',node:button('방문 조건 입력',()=>ctx.navigate('/brief'),true)};
- const draft=getDraft();
- let trip:Trip|undefined;
- try{trip=planCesRequest(q)}catch(e){if(!(e instanceof RangeError))throw e}
- const focus=new Set([...(trip?.plans.flatMap(p=>p.days.flatMap(d=>d.activityIds))??[]),...draft.targets.map(t=>t.refId),...draft.excludedSessions]);
- const rows=ds.activities.map(a=>{
-  const t=a.facts.timing;
-  const names=a.type==='booth'?[...mapCompany.values()].filter(c=>visitChoices(c.id).some(v=>v.activityId===a.id)):[];
-  const title=activityTitle(a.id);
-  const place=venueText(a);
-  return {a,title,place,names,when:t.kind==='fixed'?DATE_SHORT[t.date]+' '+t.start+'–'+t.end:'전시 부스',key:[title,place,...names.map(n=>n.name)].join(' ').toLowerCase()}
- }).sort((a,b)=>Number(focus.has(b.a.id))-Number(focus.has(a.a.id)));
- const result=h('div',{class:'edit-list'});
- const query=h('input',{type:'search',placeholder:'기업명, 부스 번호, 발표명','aria-label':'방문지 검색',oninput:()=>{limit=15;draw()}});
- let limit=15;
- const exclusions=new Set(excludedCompanies());
- const update=()=>{saveDraft(draft);write('excluded.'+cesVersion.editionId,[...exclusions])};
- function draw(){
-  const shown=rows.filter(r=>r.key.includes(query.value.trim().toLowerCase()));
-  result.replaceChildren(note('검색 결과 '+shown.length+'건'),...shown.slice(0,limit).map(({a,title,when,place,names})=>{
-   const target=draft.targets.find(t=>t.refId===a.id);
-   const status=draft.excludedSessions.includes(a.id)?'out':target?.priority??'';
-   function choose(v:string){
-    draft.targets=draft.targets.filter(t=>t.refId!==a.id);
-    draft.excludedSessions=draft.excludedSessions.filter(k=>k!==a.id);
-    if(v==='out')draft.excludedSessions.push(a.id);
-    if(v==='nice'||v==='must'){
-     draft.targets.push({kind:a.type==='booth'?'booth':'session',priority:v,refId:a.id});
-     if(names.length&&names.every(n=>exclusions.has(n.id)))names.forEach(n=>exclusions.delete(n.id))
-    }
-    update();draw()
-   }
-   const admission=a.facts.access;
-   const canConfirm=['invite-only','conditional'].includes(admission.kind)||!!a.facts.program?.conditions.length;
-   return h('article',{class:'edit-row'},h('div',null,note(when+' · '+place),h('h3',null,title),
-    names.map(n=>h('div',null,n.name,' · ',button(exclusions.has(n.id)?'제외 취소':'기업 제외',()=>{
-      if(exclusions.has(n.id))exclusions.delete(n.id);else exclusions.add(n.id);
-      if(names.every(n=>exclusions.has(n.id)))choose('');else{update();draw()}
-    }))),
-    h('details',null,h('summary',null,'입장·장소 근거'),a.facts.program?note(a.facts.program.admission):null,
-     a.facts.sources.map(s=>sourceLink(s.label,s.url)),names.flatMap(n=>visitChoices(n.id).filter(v=>v.activityId===a.id).flatMap(v=>v.sources.filter(s=>s.label.includes('도면')).map(s=>sourceLink(s.label,s.url)))))),
-    h('div',null,choice('pick-'+a.id,'방문 우선순위',{nice:'가능하면 방문',must:'꼭 방문',out:'제외'},status,choose,'추천에 맡기기',false),
-     canConfirm?choice('access-'+a.id,'별도 입장 자격',{yes:'확보',no:'거절'},draft.confirmedAccess.includes(a.id)?'yes':draft.deniedAccess.includes(a.id)?'no':'',v=>{
-      draft.confirmedAccess=draft.confirmedAccess.filter(k=>k!==a.id);draft.deniedAccess=draft.deniedAccess.filter(k=>k!==a.id);
-      if(v==='yes')draft.confirmedAccess.push(a.id);if(v==='no')draft.deniedAccess.push(a.id);update()
-     },'미확인',false):null))
-  }),...(shown.length>limit?[button('더 보기',()=>{limit+=20;draw()})]:[]))
- }
- draw();
- return {title:'방문지 수정',node:h('section',{class:'survey-wrap ux-form'},h('h1',null,'방문지 수정'),note('추천한 방문지와 직접 선택한 활동이 먼저 표시됩니다. 같은 부스에 여러 기업이 있으면 기업별로 제외할 수 있습니다.'),query,
- h('div',{class:'ux-form-actions'},button('직접 지정·제외 초기화',()=>{draft.targets=[];draft.excludedSessions=[];exclusions.clear();update();draw()}),button('방문안 다시 계산',()=>ctx.navigate('/recommend'),true)),result,button('변경한 방문안 보기',()=>ctx.navigate('/recommend'),true))}
+export function excludedCompanies() {
+  return read<string[]>('excluded.' + cesVersion.editionId) ?? [];
 }
+export const visitEditor: View = (ctx) => {
+  const q = surveyRequest();
+  if (!q) return { title: '방문 조건', node: button('방문 조건 입력', () => ctx.navigate('/brief'), true) };
+  const draft = getDraft();
+  let trip: Trip | undefined;
+  try {
+    trip = planCesRequest(q);
+  } catch (e) {
+    if (!(e instanceof RangeError)) throw e;
+  }
+  const focus = new Set([
+    ...(trip?.plans.flatMap((p) => p.days.flatMap((d) => d.activityIds)) ?? []),
+    ...draft.targets.map((t) => t.refId),
+    ...draft.excludedSessions,
+  ]);
+  const rows = ds.activities
+    .map((a) => {
+      const t = a.facts.timing;
+      const names =
+        a.type === 'booth'
+          ? [...mapCompany.values()].filter((c) => visitChoices(c.id).some((v) => v.activityId === a.id))
+          : [];
+      const title = activityTitle(a.id);
+      const place = venueText(a);
+      return {
+        a,
+        title,
+        place,
+        names,
+        when: t.kind === 'fixed' ? DATE_SHORT[t.date] + ' ' + t.start + '–' + t.end : '전시 부스',
+        key: [title, place, ...names.map((n) => n.name)].join(' ').toLowerCase(),
+      };
+    })
+    .sort((a, b) => Number(focus.has(b.a.id)) - Number(focus.has(a.a.id)));
+  const result = h('div', { class: 'edit-list' });
+  const query = h('input', {
+    type: 'search',
+    placeholder: '기업명, 부스 번호, 발표명',
+    'aria-label': '방문지 검색',
+    oninput: () => {
+      limit = 15;
+      draw();
+    },
+  });
+  let limit = 15;
+  const exclusions = new Set(excludedCompanies());
+  const update = () => {
+    saveDraft(draft);
+    write('excluded.' + cesVersion.editionId, [...exclusions]);
+  };
+  function draw() {
+    const shown = rows.filter((r) => r.key.includes(query.value.trim().toLowerCase()));
+    result.replaceChildren(
+      note('검색 결과 ' + shown.length + '건'),
+      ...shown.slice(0, limit).map(({ a, title, when, place, names }) => {
+        const target = draft.targets.find((t) => t.refId === a.id);
+        const status = draft.excludedSessions.includes(a.id) ? 'out' : (target?.priority ?? '');
+        function choose(v: string) {
+          draft.targets = draft.targets.filter((t) => t.refId !== a.id);
+          draft.excludedSessions = draft.excludedSessions.filter((k) => k !== a.id);
+          if (v === 'out') draft.excludedSessions.push(a.id);
+          if (v === 'nice' || v === 'must') {
+            draft.targets.push({ kind: a.type === 'booth' ? 'booth' : 'session', priority: v, refId: a.id });
+            if (names.length && names.every((n) => exclusions.has(n.id)))
+              names.forEach((n) => exclusions.delete(n.id));
+          }
+          update();
+          draw();
+          document.getElementById('pick-' + a.id)?.focus({ preventScroll: true });
+        }
+        const admission = a.facts.access;
+        const canConfirm =
+          ['invite-only', 'conditional'].includes(admission.kind) || !!a.facts.program?.conditions.length;
+        return h(
+          'article',
+          { class: 'edit-row' },
+          h(
+            'div',
+            null,
+            note(when + ' · ' + place),
+            h('h3', null, title),
+            names.map((n) =>
+              h(
+                'div',
+                null,
+                n.name,
+                ' · ',
+                button(exclusions.has(n.id) ? '제외 취소' : '기업 제외', () => {
+                  if (exclusions.has(n.id)) exclusions.delete(n.id);
+                  else exclusions.add(n.id);
+                  if (names.every((n) => exclusions.has(n.id))) choose('');
+                  else {
+                    update();
+                    draw();
+                  }
+                }),
+              ),
+            ),
+            h(
+              'details',
+              null,
+              h('summary', null, '입장·장소 근거'),
+              a.facts.program ? note(a.facts.program.admission) : null,
+              a.facts.sources.map((s) => sourceLink(s.label, s.url)),
+              names.flatMap((n) =>
+                visitChoices(n.id)
+                  .filter((v) => v.activityId === a.id)
+                  .flatMap((v) =>
+                    v.sources.filter((s) => s.label.includes('도면')).map((s) => sourceLink(s.label, s.url)),
+                  ),
+              ),
+            ),
+          ),
+          h(
+            'div',
+            null,
+            choice(
+              'pick-' + a.id,
+              '방문 우선순위',
+              { nice: '가능하면 방문', must: '꼭 방문', out: '제외' },
+              status,
+              choose,
+              '추천에 맡기기',
+              false,
+            ),
+            canConfirm
+              ? choice(
+                  'access-' + a.id,
+                  '별도 입장 자격',
+                  { yes: '확보', no: '거절' },
+                  draft.confirmedAccess.includes(a.id)
+                    ? 'yes'
+                    : draft.deniedAccess.includes(a.id)
+                      ? 'no'
+                      : '',
+                  (v) => {
+                    draft.confirmedAccess = draft.confirmedAccess.filter((k) => k !== a.id);
+                    draft.deniedAccess = draft.deniedAccess.filter((k) => k !== a.id);
+                    if (v === 'yes') draft.confirmedAccess.push(a.id);
+                    if (v === 'no') draft.deniedAccess.push(a.id);
+                    update();
+                  },
+                  '미확인',
+                  false,
+                )
+              : null,
+          ),
+        );
+      }),
+      ...(shown.length > limit
+        ? [
+            button('더 보기', () => {
+              limit += 20;
+              draw();
+            }),
+          ]
+        : []),
+    );
+  }
+  draw();
+  return {
+    title: '방문지 수정',
+    node: h(
+      'section',
+      { class: 'survey-wrap ux-form' },
+      h('h1', null, '방문지 수정'),
+      note(
+        '추천한 방문지와 직접 선택한 활동이 먼저 표시됩니다. 같은 부스에 여러 기업이 있으면 기업별로 제외할 수 있습니다.',
+      ),
+      query,
+      h(
+        'div',
+        { class: 'ux-form-actions' },
+        button('직접 지정·제외 초기화', () => {
+          draft.targets = [];
+          draft.excludedSessions = [];
+          exclusions.clear();
+          update();
+          draw();
+        }),
+        button('방문안 다시 계산', () => ctx.navigate('/recommend'), true),
+      ),
+      result,
+      button('변경한 방문안 보기', () => ctx.navigate('/recommend'), true),
+    ),
+  };
+};

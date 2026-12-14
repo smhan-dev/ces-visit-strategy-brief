@@ -116,9 +116,7 @@ export function setConsultPlan(plan: ConsultPlan) {
       b.primaryNote,
       b.companyContext,
       ...(b.additionalObjectives ?? []).map((g) =>
-        [g.productName, COUNTERPART_LABELS[g.counterpart], g.salesMarket, g.note]
-          .filter(Boolean)
-          .join(' · '),
+        [g.productName, COUNTERPART_LABELS[g.counterpart], g.salesMarket, g.note].filter(Boolean).join(' · '),
       ),
     ]
       .filter(Boolean)
@@ -420,6 +418,11 @@ export const applicationView: View = (ctx) => {
           '이용 신청 제출',
           () => {
             if (read('applicationPage') !== 'review') return;
+            if (a?.status === 'approved') {
+              saveProfile('submitted.own', false);
+              saveProfile('ces2027.answers.submitted', null);
+              saveProfile('ces2027.answers', null);
+            }
             saveDraft({ ...getDraft('own'), companyName: p.company }, 'own');
             setActiveSlot('own');
             change(
@@ -447,7 +450,9 @@ export const applicationView: View = (ctx) => {
     return applicationScreen(
       0,
       'CES 2027 방문 계획 신청',
-      '예시 정보로 신청부터 승인까지 체험할 수 있습니다. 실제 접수나 메일 발송은 진행되지 않습니다.',
+      a?.status === 'approved'
+        ? '제출하면 승인을 다시 거칩니다. 저장한 방문안은 유지됩니다.'
+        : '예시 정보로 신청부터 승인까지 체험할 수 있습니다. 실제 접수나 메일 발송은 진행되지 않습니다.',
       ...(a?.reason ? [note(a.reason)] : []),
       profileForm(p, () => page('review'), typeof focus === 'string' ? focus : ''),
       a ? button('신청 내역으로 돌아가기', cancel) : link('/', '행사 소개로 돌아가기'),
@@ -466,11 +471,17 @@ export const applicationView: View = (ctx) => {
         true,
       ),
     );
+    actions.append(
+      button('기업 정보 수정', () => {
+        saveProfile(profileKey, a.profile ?? p);
+        edit();
+      }),
+    );
     if (isSubmitted('own'))
       actions.append(
         button('방문안 다시 보기', () => {
           setActiveSlot('own');
-          ctx.navigate('/compare');
+          ctx.navigate(a.profile ? '/recommend' : '/compare');
         }),
       );
   } else {
@@ -600,11 +611,7 @@ function reviewPanel(ctx: ViewContext, a: AccessRequest) {
 }
 export const operatorView: View = (ctx) => {
   if (!demo())
-    return frame(
-      '운영 안내',
-      '운영자 시연은 로컬 미리보기에서 이용할 수 있습니다.',
-      link('/', '처음 화면'),
-    );
+    return frame('운영 안내', '운영자 시연은 로컬 미리보기에서 이용할 수 있습니다.', link('/', '처음 화면'));
   const section = h('div', { class: 'ops-content' });
   const inboxButton = h('button', { type: 'button', onclick: () => showSection(false) }, '상담 접수함');
   const dataButton = h('button', { type: 'button', onclick: () => showSection(true) }, '행사 자료 검토');

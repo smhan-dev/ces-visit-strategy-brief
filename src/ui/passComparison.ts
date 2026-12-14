@@ -10,8 +10,9 @@ import { validateCesTripDraft } from '../events/ces2027/trip.js';
 import type { View, ViewContext } from '../router.js';
 import { getActiveSlot, getDraft, isSubmitted } from '../store.js';
 import { h } from './dom.js';
-import {missing} from './refine.js';
-import {surveyRequest} from './survey.js';
+import { historyPanel, savedPlan } from './selection.js';
+import { missing } from './refine.js';
+import { surveyRequest } from './survey.js';
 import { multiDayResult } from './tripComparison.js';
 
 function intent(b: Brief): CesRequest['primary'] {
@@ -101,13 +102,26 @@ function empty(message: string) {
   };
 }
 
-function display(ctx: ViewContext, final: boolean, first=false) {
+function display(ctx: ViewContext, final: boolean, first = false) {
+  const previous = savedPlan();
+  const changed = previous && previous.version !== JSON.stringify(cesVersion);
+  if (final && previous && (changed || !isSubmitted()))
+    return {
+      title: '저장한 방문안',
+      node: h(
+        'section',
+        { class: 'wrap pc-page' },
+        h('h1', null, '저장한 방문안'),
+        historyPanel(true),
+        h('a', { href: appHref('/brief'), 'data-link': true }, '조건 다시 설정'),
+      ),
+    };
   if (!isSubmitted()) return empty('방문일과 목적을 입력하십시오.');
   const draft = getDraft();
-  const submitted=surveyRequest();
-  const { days, errors } = validateCesTripDraft(draft);
+  const submitted = surveyRequest();
+  const { days, errors } = submitted ? { days: [], errors: [] } : validateCesTripDraft(draft);
   if (!submitted && errors.length) return empty(errors[0]!.message);
-  const request = submitted??requestForDays(days, getActiveSlot());
+  const request = submitted ?? requestForDays(days, getActiveSlot());
   let trip;
   try {
     trip = planCesRequest(request);
@@ -119,10 +133,10 @@ function display(ctx: ViewContext, final: boolean, first=false) {
   }
   for (const check of trip.pendingChecks) {
     if (!check.id.startsWith('unlisted/')) continue;
-    const item = days[0]!.unlisted[Number(check.id.split('/')[1])];
+    const item = days[0]?.unlisted[Number(check.id.split('/')[1])];
     if (item) check.reason = item.name + ' · ' + check.reason;
   }
-  if (!trip.plans.length && submitted)return missing(trip,ctx);
+  if (!trip.plans.length && submitted) return missing(trip, ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
   const companyMatches = {
     edition: CES_COMPANY_CATALOG.edition,
@@ -131,11 +145,11 @@ function display(ctx: ViewContext, final: boolean, first=false) {
     priority: trip.goals.flatMap((g) => g.direct),
     conditional: trip.goals.flatMap((g) => g.conditional),
   };
-  const signature = JSON.stringify([cesVersion, submitted??draft]);
+  const signature = JSON.stringify([cesVersion, submitted ?? draft]);
   return multiDayResult(trip, { companyMatches, visits: trip.companyVisits }, signature, ctx, final, first);
 }
 
 export const compareView: View = (ctx) => display(ctx, false);
 export const finalView: View = (ctx) => display(ctx, true);
 
-export const recommendView:View=ctx=>display(ctx,false,true);
+export const recommendView: View = (ctx) => display(ctx, false, true);

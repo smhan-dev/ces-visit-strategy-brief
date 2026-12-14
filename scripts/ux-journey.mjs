@@ -61,32 +61,53 @@ try {
       if (process.env.STAGE === 'apply') continue;
       await page.locator('[name=days][value="2027-01-07"]').check();
       await page.locator('[name=held][value=none]').check();
-      await click('다음 단계 · 방문 목적');await click('시험·검증·인증');await check('purpose');
-      await page.reload();assert((await $('main').innerText()).includes('시험 대상 · 차량용 센서'));
-      await click('추천 방문안 보기');await check('recommend');
+      await click('다음 단계 · 방문 목적');
+      await click('시험·검증·인증');
+      await check('purpose');
+      await page.reload();
+      assert((await $('main').innerText()).includes('시험 대상 · 차량용 센서'));
+      await click('추천 방문안 보기');
+      await check('recommend');
       assert((await $('main').innerText()).includes('dSPACE'));
       await click('이 방문안 선택');
-      await page.reload();await check('final');
-      assert.equal(await $('main h1').innerText(),'최종 방문안');
-      assert.match(await $('.map-selection a').getAttribute('href'),/floorplan.*hallID=NN/);
-      await click('패스 비교로 돌아가기'); await click('기업·활동 수정');await check('editor');
-      await $('#pick-booth-dspace').selectOption('must');await click('방문안 다시 계산');
-      assert.match(await $('.pc-stop').first().innerText(),/필수 방문/);
-      await page.goto(base+'/example');await check('compare');
-      await $('[data-pass-choice=tracks]').click();await check('tracks');
-      assert.match(await $('.switch-event').first().innerText(),/W218/);
-      assert.match(await $('.pc-selected').innerText(),/이동시간 확인 필요/);
+      await page.reload();
+      await check('final');
+      assert.equal(await $('main h1').innerText(), '최종 방문안');
+      assert.match(await $('.map-selection a').getAttribute('href'), /floorplan.*hallID=NN/);
+      await click('패스 비교로 돌아가기');
+      await click('기업·활동 수정');
+      await check('editor');
+      await $('#pick-booth-dspace').selectOption('must');
+      await click('방문안 다시 계산');
+      assert.match(await $('.pc-stop').first().innerText(), /필수 방문/);
+      await page.goto(base + '/example');
+      await check('compare');
+      await $('[data-pass-choice=tracks]').click();
+      await check('tracks');
+      assert.match(await $('.switch-event').first().innerText(), /W218/);
+      assert.match(await $('.pc-selected').innerText(), /이동시간 확인 필요/);
       await $('.place-list [data-stop="2"]').click();
-      assert.equal(await $('.pc-timeline [data-stop="2"]').getAttribute('aria-pressed'),'true');
-      await $('[data-pass-choice=premium]').click();assert.match(await $('.pc-diff').innerText(),/1,400/);
-      await $('[data-pass-choice=standard]').click();await click('이 방문안 선택');await page.reload();await check('example-final');
-      assert.match(await $('.pc-timeline').innerText(),/W232/);
-      if(width===390){await click('다음 방문지');assert.match(await $('.pc-field-stop').innerText(),/4401/)}
-      await page.goto(base+'/apply');await click('방문 조건 입력');
+      assert.equal(await $('.pc-timeline [data-stop="2"]').getAttribute('aria-pressed'), 'true');
+      await $('[data-pass-choice=premium]').click();
+      assert.match(await $('.pc-diff').innerText(), /1,400/);
+      await $('[data-pass-choice=standard]').click();
+      await click('이 방문안 선택');
+      await page.reload();
+      await check('example-final');
+      assert.match(await $('.pc-timeline').innerText(), /W232/);
+      if (width === 390) {
+        await click('다음 방문지');
+        assert.match(await $('.pc-field-stop').innerText(), /4401/);
+      }
+      await page.goto(base + '/apply');
+      await click('방문 조건 입력');
       assert(await $('[name=days][value="2027-01-07"]').isChecked());
-      await click('방문일 미정');await click('다음 단계 · 방문 목적');await click('방문안 다시 계산');await check('suggested');
+      await click('방문일 미정');
+      await click('다음 단계 · 방문 목적');
+      await click('방문안 다시 계산');
+      await check('suggested');
       await $('.suggested-dates button').first().click();
-      assert.equal(await $('.suggested-dates').count(),0);
+      assert.equal(await $('.suggested-dates').count(), 0);
       // edge
     } catch (e) {
       console.log(

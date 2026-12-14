@@ -1,17 +1,7 @@
 import { menus } from '../data/profileMenus.js';
 import { profileVocabulary as v } from '../headless/profile.js';
 import { read, write } from '../store.js';
-import {
-  button,
-  choice,
-  group,
-  labels,
-  note,
-  picks,
-  restoreFocus,
-  textInput,
-  type Labels,
-} from './input.js';
+import { button, choice, group, labels, note, picks, restoreFocus, textInput, type Labels } from './input.js';
 import { h } from './dom.js';
 export const items: Labels = { ...v.items, ...v.exceptionOptions.item },
   sectors: Labels = { ...v.sectors, ...v.exceptionOptions.sector },
@@ -23,7 +13,7 @@ const refine: Record<string, string[]> = menus.refine;
 const roleList = Object.keys(roles);
 const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 const mapItems = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, items[id]!]));
-export function suggestions(sector: string, roles: string[], query = '') {
+export function suggestions(sector: string, roles: string[], query = '', firstPage = false) {
   const key = normalize(query);
   if (key)
     return [
@@ -44,6 +34,7 @@ export function suggestions(sector: string, roles: string[], query = '') {
   const ids = Array.from({ length: Math.max(0, ...groups.map((g) => g.length)) }, (_, i) =>
     groups.flatMap((g) => (g[i] ? [g[i]!] : [])),
   ).flat();
+  if (firstPage) return [...new Set(ids)].slice(0, menus.maxInitial);
   return [
     ...new Set([
       ...ids,
@@ -135,7 +126,12 @@ export function profileForm(p: Profile, review: () => void, focus?: string) {
             draw();
           };
           const first = suggestions(b.sector, b.roles);
-          const visible = first.slice(0, menus.maxInitial);
+          const visible = suggestions(b.sector, b.roles, '', true);
+          const coreRoles = ['R01', 'R02', 'R03', 'R04', 'R06', 'R08'];
+          const initialRoles = [...new Set([...coreRoles, ...b.roles])];
+          const roleOptions = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, roles[id]!]));
+          const onRoles = (x: string[]) =>
+            set({ roles: x, production: x.includes('R02') ? b.production : '' });
           const detail = refine[b.item] ?? [];
           const list = h('div', { class: 'ux-results' });
           const search = h('input', {
@@ -155,8 +151,7 @@ export function profileForm(p: Profile, review: () => void, focus?: string) {
                 }),
               ),
             );
-            if (!ids.length)
-              list.append(note('일치하는 품목이 없습니다. 목록에 없음을 선택할 수 있습니다.'));
+            if (!ids.length) list.append(note('일치하는 품목이 없습니다. 목록에 없음을 선택할 수 있습니다.'));
           }
           const multi = b.roles.length > 1;
           const extra = h(
@@ -182,9 +177,11 @@ export function profileForm(p: Profile, review: () => void, focus?: string) {
               picks(
                 'item-' + i,
                 {
-                  ...mapItems([
-                    ...new Set([...(b.item && Object.hasOwn(v.items, b.item) ? [b.item] : []), ...visible]),
-                  ]),
+                  ...mapItems(
+                    [
+                      ...new Set([...(b.item && Object.hasOwn(v.items, b.item) ? [b.item] : []), ...visible]),
+                    ].slice(0, menus.maxInitial),
+                  ),
                   ...v.exceptionOptions.item,
                 },
                 [b.item],
@@ -221,9 +218,7 @@ export function profileForm(p: Profile, review: () => void, focus?: string) {
                             save();
                           },
                         ),
-                        button('삭제', () =>
-                          set({ otherItems: b.otherItems.filter((_, idx) => idx !== j) }),
-                        ),
+                        button('삭제', () => set({ otherItems: b.otherItems.filter((_, idx) => idx !== j) })),
                       ),
                     ),
                     button('품목 추가', () => set({ otherItems: [...b.otherItems, ''] })),
@@ -263,8 +258,17 @@ export function profileForm(p: Profile, review: () => void, focus?: string) {
               : null,
             group(
               '사업 역할 · 복수 선택',
-              picks('roles-' + i, roles, b.roles, (x) =>
-                set({ roles: x, production: x.includes('R02') ? b.production : '' }),
+              picks('roles-' + i, roleOptions(initialRoles), b.roles, onRoles),
+              h(
+                'details',
+                { class: 'ux-expand' },
+                h('summary', null, '그 밖의 역할 · 유통, 투자, 연구 등'),
+                picks(
+                  'roles-' + i,
+                  roleOptions(roleList.filter((k) => !initialRoles.includes(k))),
+                  b.roles,
+                  onRoles,
+                ),
               ),
             ),
             b.roles.includes('R02')

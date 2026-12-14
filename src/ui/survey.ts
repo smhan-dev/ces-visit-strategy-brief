@@ -1,196 +1,831 @@
-import {EVENT,registrationToday} from '../config.js';
-import {DATE_SHORT} from '../data/labels.js';
-import type {DateId,RoleId} from '../engine/types.js';
-import {parseUsd} from '../engine/validate.js';
-import {cesChoices as c} from '../events/ces2027/choices.js';
-import {cesVersion,type CesRequest} from '../events/ces2027/request.js';
-import type {Intent} from '../events/ces2027/intent.js';
-import {CES_DATASET as ds} from '../events/ces2027/program.js';
-import {exhibitHours} from '../events/ces2027/visitFacts.js';
-import type {View} from '../router.js';
-import {read,write,markSubmitted,getDraft,saveDraft,setStep,isSubmitted} from '../store.js';
-import {h} from './dom.js';
-import {approvedProfile} from './consultation.js';
-import {items,sectors,type Profile} from './applicant.js';
-import {button,choice,group,labels,note,picks,restoreFocus,textInput,type Labels} from './input.js';
-import {appHref} from '../base.js';
+import { EVENT, registrationToday } from '../config.js';
+import { DATE_SHORT } from '../data/labels.js';
+import type { DateId, RoleId } from '../engine/types.js';
+import { parseUsd } from '../engine/validate.js';
+import { cesChoices as c } from '../events/ces2027/choices.js';
+import { cesVersion, type CesRequest } from '../events/ces2027/request.js';
+import { opportunities, type Intent } from '../events/ces2027/intent.js';
+import { CES_DATASET as ds } from '../events/ces2027/program.js';
+import { exhibitHours } from '../events/ces2027/visitFacts.js';
+import type { View } from '../router.js';
+import { read, write, markSubmitted, getDraft, saveDraft, setStep, isSubmitted } from '../store.js';
+import { h } from './dom.js';
+import { approvedProfile } from './consultation.js';
+import { items, roles, sectors, type Profile } from './applicant.js';
+import { button, choice, group, labels, note, picks, restoreFocus, textInput, type Labels } from './input.js';
+import { appHref } from '../base.js';
 
-const dates=EVENT.supportedDates;
-const publicDays=exhibitHours.map(e=>e.date);
-const dateNames=Object.fromEntries(dates.map(d=>[d,DATE_SHORT[d]]));
-const jobs:Record<string,RoleId>={'대표·경영':'exec','연구개발·기술':'tech','사업개발·영업':'bizdev'};
-const journeys:Record<string,[string,Partial<Record<Intent['goal'],string>>]>={
- source:['제품·기술 도입',{explore:'도입할 제품 탐색'}],
- partner:['기술 협력·공동 개발',{integrate:'자사 제품에 기술 통합',supply:'자사 기술 공급','co-develop':'공동 개발',license:'사용권 협의'}],
- verify:['시험·검증·인증',{validate:'시험·검증·인증'}],
- sales:['신규 고객·판로 개척',{buy:'직접 구매 기업',distribute:'유통·판매 대행사',supply:'기술 도입사',contract:'생산 위탁 고객'}],
- compare:['시장·경쟁사 조사',{compare:'유사 제품 비교',trends:'시장 동향'}],
- trends:['산업 동향 파악',{trends:'산업 동향 파악'}],
- fund:['투자 유치',{investor:'투자자 접점',pitch:'피칭 기회','funding-trends':'자금조달 동향'}],
- scout:['투자 대상 발굴',{scout:'투자 대상 발굴'}]
+const dates = EVENT.supportedDates;
+const publicDays = exhibitHours.map((e) => e.date);
+const dateNames = Object.fromEntries(dates.map((d) => [d, DATE_SHORT[d]]));
+const jobs: Record<string, RoleId> = {
+  '대표·경영': 'exec',
+  '연구개발·기술': 'tech',
+  '사업개발·영업': 'bizdev',
 };
-const purposes=Object.fromEntries(Object.entries(journeys).map(([k,v])=>[k,v[0]]));
-const products:Labels=Object.fromEntries(Object.entries(c.targets).map(([k,v])=>[k,v.label]));
-const categories:Labels=Object.fromEntries(Object.entries(c.exhibitorCategories).map(([k,v])=>[k,v.label]));
-const tests=[...new Set([...Object.values(c.testTargets),...c.testTargetsRequireChoice])];
-const testOptions=Object.fromEntries(tests.map(k=>[k,products[k]!]));
-const topicLabels:Labels={...c.topics,Audio:'오디오 · 미디어 한정',general:'산업 전반'};
-const knownTests:Labels=c.testTargets;
-const markets=['미국','캐나다','멕시코','브라질','독일','영국','프랑스','스페인','이탈리아','한국','일본','중국','인도','베트남','싱가포르','인도네시아','아랍에미리트','사우디아라비아','남아프리카공화국','호주','뉴질랜드','북미','중남미','유럽','아시아','중동','아프리카','오세아니아'];
-function aim(businessId:string,kind=''){
- const options=Object.keys(journeys[kind]?.[1]??{});
- return {kind,businessId,goal:options.length===1?options[0]!:'',products:[] as string[],topics:[] as string[],categories:[] as string[],markets:[] as string[],custom:false,marketFree:false,undecided:false}
+const journeys: Record<string, [string, Partial<Record<Intent['goal'], string>>]> = {
+  source: ['제품·기술 도입', { explore: '도입할 제품 탐색' }],
+  partner: [
+    '기술 협력·공동 개발',
+    {
+      integrate: '자사 제품에 기술 통합',
+      supply: '자사 기술 공급',
+      'co-develop': '공동 개발',
+      license: '사용권 협의',
+    },
+  ],
+  verify: ['시험·검증·인증', { validate: '시험·검증·인증' }],
+  sales: [
+    '신규 고객·판로 개척',
+    {
+      buy: '직접 구매 기업',
+      distribute: '유통·판매 대행사',
+      supply: '기술 도입사',
+      contract: '생산 위탁 고객',
+    },
+  ],
+  compare: ['시장·경쟁사 조사', { compare: '유사 제품 비교', trends: '시장 동향' }],
+  trends: ['산업 동향 파악', { trends: '산업 동향 파악' }],
+  fund: ['투자 유치', { investor: '투자자 접점', pitch: '피칭 기회', 'funding-trends': '자금조달 동향' }],
+  scout: ['투자 대상 발굴', { scout: '투자 대상 발굴' }],
+};
+const purposes = Object.fromEntries(Object.entries(journeys).map(([k, v]) => [k, v[0]]));
+const products: Labels = Object.fromEntries(Object.entries(c.targets).map(([k, v]) => [k, v.label]));
+const categories: Labels = Object.fromEntries(
+  Object.entries(c.exhibitorCategories).map(([k, v]) => [k, v.label]),
+);
+const tests = [...new Set([...Object.values(c.testTargets), ...c.testTargetsRequireChoice])];
+const testOptions = Object.fromEntries(tests.map((k) => [k, products[k]!]));
+const topicLabels: Labels = { ...c.topics, Audio: '오디오 · 미디어 한정', general: '산업 전반' };
+const knownTests: Labels = c.testTargets;
+const markets = [
+  '미국',
+  '캐나다',
+  '멕시코',
+  '브라질',
+  '독일',
+  '영국',
+  '프랑스',
+  '스페인',
+  '이탈리아',
+  '한국',
+  '일본',
+  '중국',
+  '인도',
+  '베트남',
+  '싱가포르',
+  '인도네시아',
+  '아랍에미리트',
+  '사우디아라비아',
+  '남아프리카공화국',
+  '호주',
+  '뉴질랜드',
+  '북미',
+  '중남미',
+  '유럽',
+  '아시아',
+  '중동',
+  '아프리카',
+  '오세아니아',
+];
+function aim(businessId: string, kind = '') {
+  const options = Object.keys(journeys[kind]?.[1] ?? {});
+  return {
+    kind,
+    businessId,
+    item: '',
+    role: '',
+    goal: options.length === 1 ? options[0]! : '',
+    products: [] as string[],
+    topics: [] as string[],
+    categories: [] as string[],
+    markets: [] as string[],
+    custom: false,
+    marketFree: false,
+    undecided: false,
+  };
 }
-type Aim=ReturnType<typeof aim>;
-const presets:Record<string,[string,string]>={full:['00:00','23:59'],am:['00:00','12:00'],pm:['12:00','23:59']};
-function windowOf(date:DateId){return {date,range:'full',start:'09:00',end:'17:00'}}
-function initial(p:Profile){
- const d=getDraft();
- return {windows:d.date?[windowOf(d.date)]:[],unknown:false,count:'',pass:'',tracks:[] as string[],tickets:[] as string[],fee:'undecided',amount:'',policy:'target',date:registrationToday(),delegation:'none',preference:'',density:'',goals:[aim(p.businesses[0]!.id)]}
+type Aim = ReturnType<typeof aim>;
+const presets: Record<string, [string, string]> = {
+  full: ['00:00', '23:59'],
+  am: ['00:00', '12:00'],
+  pm: ['12:00', '23:59'],
+};
+function windowOf(date: DateId) {
+  return { date, range: 'full', start: '09:00', end: '17:00' };
 }
-type Answers=ReturnType<typeof initial>;
-const key='ces2027.answers';
-export function surveyRequest(){
- const profile=approvedProfile(),record=read<{request:CesRequest;summary:string;profileIds:string[]}>(key+'.submitted');
- if(!record?.request?.primary?.goal||!profile||!profile.businesses.some(b=>b.id===record.request.primary.businessId))return null;
- const draft=getDraft();
- return {...record.request,targets:draft.targets,excludedCompanies:read<string[]>('excluded.'+cesVersion.editionId)??[],excludedActivities:draft.excludedSessions,confirmedAccess:draft.confirmedAccess,deniedAccess:draft.deniedAccess}
+function initial(p: Profile) {
+  const d = getDraft();
+  return {
+    windows: d.date ? [windowOf(d.date)] : [],
+    unknown: false,
+    count: '',
+    pass: '',
+    tracks: [] as string[],
+    tickets: [] as string[],
+    fee: 'undecided',
+    amount: '',
+    policy: 'target',
+    date: registrationToday(),
+    delegation: 'none',
+    preference: '',
+    density: '',
+    goals: [aim(p.businesses[0]!.id)],
+  };
 }
-export function surveySummary(){return read<{summary:string}>(key+'.submitted')?.summary??''}
-function businessOf(p:Profile,g:Aim){return p.businesses.find(b=>b.id===g.businessId)??p.businesses[0]!}
-function automatic(p:Profile,g:Aim){
- const b=businessOf(p,g);
- return g.goal==='validate'?knownTests[b.item]:undefined
+type Answers = ReturnType<typeof initial>;
+const key = 'ces2027.answers';
+export function surveyRequest() {
+  const profile = approvedProfile(),
+    record = read<{ request: CesRequest; summary: string }>(key + '.submitted');
+  if (
+    !record?.request?.primary?.goal ||
+    !profile ||
+    !profile.businesses.some((b) => b.id === record.request.primary.businessId)
+  )
+    return null;
+  const draft = getDraft();
+  return {
+    ...record.request,
+    targets: draft.targets,
+    excludedCompanies: read<string[]>('excluded.' + cesVersion.editionId) ?? [],
+    excludedActivities: draft.excludedSessions,
+    confirmedAccess: draft.confirmedAccess,
+    deniedAccess: draft.deniedAccess,
+  };
 }
-function intent(p:Profile,g:Aim):Intent{
- const b=businessOf(p,g);
- const match=automatic(p,g);
- const useSector=g.goal==='trends'&&!g.topics.length&&!g.categories.length&&Object.hasOwn(c.sectorBrowse,b.sector);
- return {goal:g.goal as Intent['goal'],businessId:b.id,business:{sector:b.sector,item:b.item,roles:b.roles,rolePending:b.roles.length>1&&b.otherItems.length>0},
- products:match&&!g.custom?[match]:g.products,topics:g.topics,categories:g.categories,markets:g.markets,useSector}
+export function surveySummary() {
+  return read<{ summary: string }>(key + '.submitted')?.summary ?? '';
 }
-export function commitDates(days:DateId[]){
- const form=read<Answers>(key),data=read<{request:CesRequest;summary:string}>(key+'.submitted');
- if(!form||!data)return;
- form.unknown=false;form.windows=days.map(windowOf);write(key,form);
- data.request.visitDays=days.map(date=>({date}));data.request.requestId=crypto.randomUUID();write(key+'.submitted',data)
+function businessOf(p: Profile, g: Aim) {
+  const b = p.businesses.find((b) => b.id === g.businessId) ?? p.businesses[0]!;
+  return { ...b, item: b.otherItems.includes(g.item) ? g.item : b.item };
 }
-function submit(a:Answers,p:Profile){
- const intents=a.goals.map(g=>intent(p,g));
- const visitDays=a.unknown?undefined:a.windows.map(w=>{
-  const [availStart,availEnd]=presets[w.range]??[w.start,w.end];return {date:w.date,availStart,availEnd}
- });
- const summary=a.goals.map(g=>[journeys[g.kind]![0],Object.keys(journeys[g.kind]![1]).length>1?journeys[g.kind]![1][g.goal as Intent['goal']]:null].filter(Boolean).join(' · ')).join(' / ');
- const amount=a.fee==='amount'?parseUsd(a.amount).value:null;
- const q:CesRequest={requestId:crypto.randomUUID(),version:cesVersion,primary:intents[0]!,additional:intents.slice(1),visitDays,desiredDays:a.unknown?Number(a.count)||1:undefined,
- registrationDate:a.date,heldPass:a.pass as CesRequest['heldPass'],ownedTracks:a.pass==='standard'?a.tracks:[],ownedTickets:a.tickets,
- delegation:a.delegation as CesRequest['delegation'],role:jobs[p.job]??'unspecified',budgetUsd:amount,budgetPolicy:amount===null?undefined:a.policy as CesRequest['budgetPolicy'],
- budgetPreference:a.fee==='amount'?'undecided':a.fee as CesRequest['budgetPreference'],preference:(a.preference||undefined) as CesRequest['preference'],density:(a.density||undefined) as CesRequest['density']};
- write(key+'.submitted',{request:q,summary});
- saveDraft({...getDraft(),companyName:p.company,productName:items[q.primary.business!.item]??'',primaryNote:summary,visitDays:visitDays?.map(d=>({...d,availStart:d.availStart!,availEnd:d.availEnd!})),date:visitDays?.[0]?.date??'',registrationDate:a.date,heldPass:q.heldPass==='unknown'?'none':q.heldPass});
- markSubmitted()
+function automatic(p: Profile, g: Aim) {
+  const b = businessOf(p, g);
+  if (g.goal === 'validate') return knownTests[b.item];
+  if (!['compare', 'distribute', 'buy', 'supply'].includes(g.goal)) return undefined;
+  const target = opportunities({ goal: g.goal as Intent['goal'] }, [], b, [], [])[0]?.target;
+  return target && Object.hasOwn(products, target) ? target : undefined;
 }
-function picker(id:string,label:string,options:Labels,selected:string[],change:(s:string[])=>void,front:string[]=[]){
- const values=Object.keys(options);
- const ordered=[...new Set([...front.filter(k=>options[k]),...values])];
- const subset=(ids:string[])=>Object.fromEntries(ids.map(k=>[k,options[k]!]));
- const shown=[...new Set([...selected,...ordered.slice(0,5)])];
- const box=h('div',{class:'ux-results'});
- const search=h('input',{type:'search',placeholder:'검색',id:id+'-search','aria-label':label+' 검색',oninput:render});
- function render(){const query=search.value.toLowerCase().replace(/\s/g,'');const matches=ordered.filter(k=>!shown.includes(k)&&[options[k],k].join('').toLowerCase().replace(/\s/g,'').includes(query));
- box.replaceChildren(matches.length?picks(id,subset(matches),selected,change):note('다른 검색어를 입력할 수 있습니다.'))}
- const all=h('details',{class:'ux-expand',ontoggle:()=>{if(all.open)render()}},h('summary',null,label+' 전체 보기 · 검색'),search,box);
- return group(label+' · 복수 선택',picks(id,subset(shown),selected,change),ordered.length>shown.length?all:null)
+function intent(p: Profile, g: Aim): Intent {
+  const b = businessOf(p, g);
+  const match = automatic(p, g);
+  const useSector =
+    g.goal === 'trends' &&
+    !g.topics.length &&
+    !g.categories.length &&
+    Object.hasOwn(c.sectorBrowse, b.sector);
+  return {
+    goal: g.goal as Intent['goal'],
+    businessId: b.id,
+    business: {
+      sector: b.sector,
+      item: g.undecided ? 'undecided' : b.item,
+      roles: b.roles.includes(g.role) ? [g.role] : b.roles,
+      rolePending: b.roles.length > 1 && b.otherItems.length > 0 && !b.roles.includes(g.role),
+    },
+    products: match && !g.custom ? [match] : g.products,
+    topics: g.topics,
+    categories: g.categories,
+    markets: g.markets,
+    useSector,
+  };
 }
-export const surveyView=(purpose:boolean):View=>ctx=>{
- const p=approvedProfile()!;
- const cached=read<Answers>(key);
- const a=cached?.goals?.length&&Array.isArray(cached.windows)&&cached.goals.every(g=>p.businesses.some(b=>b.id===g.businessId))?cached:initial(p);
- const error=h('p',{class:'ux-error',role:'alert',tabindex:-1});
- const body=h('div',{class:'ux-form'});
- const save=()=>write(key,a);
- function update(partial:Partial<Answers>){Object.assign(a,partial);save();draw()}
- function fail(msg:string){error.textContent=msg;error.focus()}
- function conditions(){
-  const dayGroup=(values:string[])=>picks('days',Object.fromEntries(values.map(d=>[d,dateNames[d]!])),a.windows.map(w=>w.date),values=>{
-    const sorted=dates.filter(d=>values.includes(d));
-    update({unknown:false,windows:sorted.map(d=>a.windows.find(w=>w.date===d)??windowOf(d))})
+export function commitDates(days: DateId[]) {
+  const form = read<Answers>(key),
+    data = read<{ request: CesRequest; summary: string }>(key + '.submitted');
+  if (!form || !data) return;
+  form.unknown = false;
+  form.windows = days.map(windowOf);
+  write(key, form);
+  saveDraft({
+    ...getDraft(),
+    date: days[0]!,
+    visitDays: days.map((date) => ({ date, availStart: '00:00', availEnd: '23:59' })),
   });
-  const receipts=ds.activities.filter(v=>v.facts.access.kind==='separate-ticket'||v.facts.program?.externalFee!=null);
-  return [group('언제 방문할 예정입니까?',note('라스베이거스 현지 시각 기준입니다. 여러 날짜를 선택할 수 있습니다.'),
-  h('div',{class:'ux-days'},dayGroup(publicDays)),h('details',{class:'ux-expand',open:a.windows.some(w=>!publicDays.includes(w.date))},h('summary',null,'사전 행사 · 미디어 데이'),dayGroup(dates.filter(d=>!publicDays.includes(d)))),
-  picks('unknown',{unknown:'방문일 미정'},a.unknown?['unknown']:[],v=>update({unknown:!!v.length,windows:[]})),
-  a.unknown?choice('duration','예상 방문 일수',labels(publicDays.map((_,i)=>String(i+1))),a.count,s=>{a.count=s;save()},'미정 · 하루부터 추천',false):null,
-  a.windows.map(w=>{
-   const duration=presets[w.range]??[w.start,w.end];
-   const change=(data:Partial<typeof w>)=>{Object.assign(w,data);save();draw()};
-   return h('div',{class:'ux-time'},choice('hours-'+w.date,dateNames[w.date]!,{full:'종일',am:'오전',pm:'오후',custom:'직접 설정'},w.range,v=>change({range:v})),
-    w.range==='custom'?h('div',{class:'ux-pair'},textInput('start-'+w.date,'시작',w.start,s=>{w.start=s;save()},{type:'time'}),textInput('end-'+w.date,'종료',w.end,s=>{w.end=s;save()},{type:'time'})):note(duration.join(' – ')))
-  })),
-  group('이미 구매한 입장권이 있습니까?',picks('held',{none:'미구매',standard:'Standard',premium:'Premium',unknown:'확인 필요'},[a.pass],v=>update({pass:v[0]!}),true),
-  a.pass==='standard'?h('details',{class:'ux-expand',open:!!a.tracks.length},h('summary',null,'보유한 유료 트랙'),picks('tracks',Object.fromEntries(ds.tracks.map(t=>[t.id,t.name])),a.tracks,v=>update({tracks:v}))):null),
-  group('1인 추가 입장 예산은 얼마입니까?',picks('fee',{undecided:'추천을 보고 결정',basic:['premium','standard'].includes(a.pass)?'보유권 우선':'기본권 수준 우선',flexible:'추가 지출 가능',amount:'금액 지정'},[a.fee],v=>update({fee:v[0]!}),true),
-  a.fee==='amount'?h('div',{class:'ux-pair'},textInput('limit','금액 (USD)',a.amount,s=>{a.amount=s;save()},{inputmode:'decimal',placeholder:'0'}),choice('policy','적용 방식',{target:'희망액',limit:'절대 상한'},a.policy,s=>{a.policy=s;save()})):null),
-  h('details',{class:'ux-expand',open:!!a.tickets.length||a.delegation!=='none'||a.date!==registrationToday()},h('summary',null,'등록 예정일 · 대표단 초청 · 별도 티켓'),
-  h('div',{class:'ux-pair'},textInput('registration','등록 예정일',a.date,s=>{a.date=s;save()},{type:'date',min:registrationToday(),max:dates.at(-1)}),
-  choice('delegation','한국 대표단 초청',{none:'없음',reviewing:'검토 중',secured:'확보'},a.delegation,s=>{a.delegation=s;save()})),
-  group('구매한 별도 티켓',picks('tickets',Object.fromEntries(receipts.map(t=>[t.id,t.facts.title])),a.tickets,v=>update({tickets:v})))),
-  note(a.date+' 등록 기준 · 미국 달러 · 항공료와 숙박비 제외')]
- }
- function goal(g:Aim,i:number){
-  const b=businessOf(p,g);
-  const set=(partial:Partial<Aim>)=>{Object.assign(g,partial);save();draw()};
-  const family=journeys[g.kind];
-  const targets=Object.entries(c.targets).filter(([,v])=>(v.relatedProfileItems as readonly string[]).includes(b.item)).map(([k])=>k);
-  const browse=c.sectorBrowse[b.sector as keyof typeof c.sectorBrowse];
-  const auto=automatic(p,g);
-  const topics=g.goal==='trends',scout=g.goal==='scout';
-  const needsProduct=['explore','integrate','validate','buy','supply','compare','distribute','contract','license','co-develop'].includes(g.goal);
-  const sales=g.kind==='sales';
-  return h('section',{class:'ux-section'},
-  i?h('div',{class:'ux-goal-title'},h('h2',null,'추가 목적 '+i),button('주목적으로 변경',()=>update({goals:[g,...a.goals.filter(v=>v!==g)]})),button('삭제',()=>update({goals:a.goals.filter(v=>v!==g)}))):null,
-  p.businesses.length>1?choice('biz-'+i,'대상 사업',Object.fromEntries(p.businesses.map((b,j)=>[b.id,(j+1)+'. '+sectors[b.sector]+' · '+items[b.item]])),g.businessId,v=>set(aim(v,g.kind))):null,
-  group(i?'목적 선택':'이번 방문에서 어떤 성과를 얻고 싶으십니까?',picks('goal-'+i,purposes,[g.kind],v=>set(aim(g.businessId,v[0])),true)),
-  family&&Object.keys(family[1]).length>1?choice('sub-'+i,sales?'만나고 싶은 상대':'세부 목적',family[1] as Labels,g.goal,k=>set({...aim(g.businessId,g.kind),goal:k})):null,
-  needsProduct?auto&&!g.custom?h('div',{class:'ux-summary'},'시험 대상 · '+products[auto],button('대상 변경',()=>set({custom:true}))):[
-   picker('target-'+i,g.goal==='validate'?'시험 대상':g.goal==='integrate'?'통합할 기술':sales?'판매할 품목':'탐색할 제품·기술',g.goal==='validate'?testOptions:products,g.products,x=>set({products:x,undecided:false}),targets),
-   i&&a.goals[0]!.products.length&&g.goal!=='validate'?button('앞의 품목 사용',()=>set({products:[...a.goals[0]!.products],undecided:false})):null,
-   picks('undecided-'+i,{unknown:'목록에 없음 · 미정'},g.undecided?['unknown']:[],v=>set({undecided:!!v.length,products:[]})),
-   g.undecided?note('제품에 맞는 기업을 확인하기 어렵습니다. 산업 동향을 추가로 살펴볼 수 있습니다.'):null]:null,
-  sales?[picker('market-'+i,'목표 시장',labels(markets),g.markets,v=>set({markets:v,marketFree:false})),picks('marketFree-'+i,{free:'지역 제한 없음'},g.marketFree?['free']:[],v=>set({marketFree:!!v.length,markets:[]}))]:null,
-  topics?picker('topic-'+i,'관심 주제',topicLabels,g.topics,v=>set({topics:v}),[...browse?.topics??[]]):null,
-  topics||scout?picker('category-'+i,'전시 분야',categories,g.categories,v=>set({categories:v}),[...browse?.categoryIds??[]]):null,
-  topics&&!g.topics.length&&!g.categories.length&&browse?note('선택하지 않으면 '+sectors[b.sector]+' 분야를 기준으로 추천합니다.'):scout?note('선택하지 않으면 분야 제한 없이 스타트업을 찾습니다.'):null)
- }
- function draw(){
-  error.textContent='';
-  restoreFocus(()=>body.replaceChildren(...(purpose?[...a.goals.map(goal),button('방문 목적 추가',()=>update({goals:[...a.goals,aim(p.businesses[0]!.id)]})),
-   h('details',{class:'ux-expand',open:!!(a.preference||a.density)},h('summary',null,'방문 방식 조정'),h('div',{class:'ux-pair'},
-    choice('preference','선호 활동',{booth:'부스 위주',session:'발표 위주',balanced:'균형 있게'},a.preference,s=>{a.preference=s;save()},'추천에 맡기기',false),
-    choice('density','방문 밀도',{highlights:'주요 방문 위주',variety:'다양한 방문 위주'},a.density,s=>{a.density=s;save()},'추천에 맡기기',false)))]:conditions())))
- }
- draw();
- const title=purpose?'방문 목적':'방문 조건';
- function proceed(){
-  if(!a.windows.length&&!a.unknown)return fail('방문일이나 방문일 미정을 선택하십시오.');
-  if(!a.pass)return fail('보유한 입장권을 선택하십시오.');
-  if(a.pass==='standard'&&a.tracks.length>=3)return fail('유료 트랙이 3개 이상이면 Premium 전환 여부를 확인하십시오.');
-  if(a.windows.some(w=>w.date<a.date))return fail('등록 예정일 이후의 방문일을 선택하십시오.');
-  if(a.windows.some(w=>w.range==='custom'&&w.start>=w.end))return fail('종료 시각은 시작 시각보다 늦어야 합니다.');
-  if(a.fee==='amount'&&parseUsd(a.amount).value===null)return fail('1인 입장 예산을 0 이상의 금액으로 입력하십시오.');
-  if(!purpose){save();setStep(1);ctx.navigate('/purpose');return}
-  for(const g of a.goals){
-   if(!g.goal)return fail('방문 목적과 세부 목적을 선택하십시오.');
-   if(['explore','integrate','validate','buy','supply','compare','distribute','contract','license','co-develop'].includes(g.goal)&&!g.undecided&&!intent(p,g).products?.length)return fail('제품·기술 또는 미정을 선택하십시오.');
-   if(g.kind==='sales'&&!g.marketFree&&!g.markets.length)return fail('목표 시장 또는 지역 제한 없음을 선택하십시오.');
-   if(g.goal==='trends'&&!intent(p,g).useSector&&!g.topics.length&&!g.categories.length)return fail('관심 주제나 전시 분야를 선택하십시오.');
-  }
-  save();submit(a,p);ctx.navigate('/recommend')
- }
- const b=businessOf(p,a.goals[0]!);
- return {title,node:h('section',{class:'survey-wrap'},h('h1',{class:'step-title'},title),
- h('div',{class:'ux-summary'},p.company+' · '+sectors[b.sector]+' · '+items[b.item],h('a',{href:appHref('/apply'),'data-link':true},'신청 내역')),
- h('form',{class:'ux-form',onsubmit:(e:Event)=>{e.preventDefault();proceed()}},body,error,
- h('div',{class:'ux-form-actions'},button(purpose?'방문 조건 수정':'신청 내역',()=>ctx.navigate(purpose?'/brief':'/apply')),
- h('button',{class:'btn btn-primary',type:'submit'},purpose?(isSubmitted()?'방문안 다시 계산':'추천 방문안 보기'):'다음 단계 · 방문 목적'))))}
+  data.request.visitDays = days.map((date) => ({ date }));
+  data.request.requestId = crypto.randomUUID();
+  write(key + '.submitted', data);
 }
+function submit(a: Answers, p: Profile) {
+  const intents = a.goals.map((g) => intent(p, g));
+  const visitDays = a.unknown
+    ? undefined
+    : a.windows.map((w) => {
+        const [availStart, availEnd] = presets[w.range] ?? [w.start, w.end];
+        return { date: w.date, availStart, availEnd };
+      });
+  const summary = a.goals
+    .map((g) =>
+      [
+        journeys[g.kind]![0],
+        Object.keys(journeys[g.kind]![1]).length > 1 ? journeys[g.kind]![1][g.goal as Intent['goal']] : null,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    )
+    .join(' / ');
+  const amount = a.fee === 'amount' ? parseUsd(a.amount).value : null;
+  const q: CesRequest = {
+    requestId: crypto.randomUUID(),
+    version: cesVersion,
+    primary: intents[0]!,
+    additional: intents.slice(1),
+    visitDays,
+    desiredDays: a.unknown ? Number(a.count) || 1 : undefined,
+    registrationDate: a.date,
+    heldPass: a.pass as CesRequest['heldPass'],
+    ownedTracks: a.pass === 'standard' ? a.tracks : [],
+    ownedTickets: a.tickets,
+    delegation: a.delegation as CesRequest['delegation'],
+    role: jobs[p.job] ?? 'unspecified',
+    budgetUsd: amount,
+    budgetPolicy: amount === null ? undefined : (a.policy as CesRequest['budgetPolicy']),
+    budgetPreference: a.fee === 'amount' ? 'undecided' : (a.fee as CesRequest['budgetPreference']),
+    preference: (a.preference || undefined) as CesRequest['preference'],
+    density: (a.density || undefined) as CesRequest['density'],
+  };
+  write(key + '.submitted', { request: q, summary });
+  saveDraft({
+    ...getDraft(),
+    companyName: p.company,
+    productName: items[q.primary.business!.item] ?? '',
+    primaryNote: summary,
+    visitDays: visitDays?.map((d) => ({ ...d, availStart: d.availStart!, availEnd: d.availEnd! })),
+    date: visitDays?.[0]?.date ?? '',
+    registrationDate: a.date,
+    heldPass: q.heldPass === 'unknown' ? 'none' : q.heldPass,
+  });
+  markSubmitted();
+}
+function picker(
+  id: string,
+  label: string,
+  options: Labels,
+  selected: string[],
+  change: (s: string[]) => void,
+  front: string[] = [],
+) {
+  const values = Object.keys(options);
+  const ordered = [...new Set([...front.filter((k) => options[k]), ...values])];
+  const subset = (ids: string[]) => Object.fromEntries(ids.map((k) => [k, options[k]!]));
+  const shown = [...new Set([...selected, ...ordered.slice(0, 5)])].slice(0, Math.max(selected.length, 5));
+  const box = h('div', { class: 'ux-results' });
+  const search = h('input', {
+    type: 'search',
+    placeholder: '검색',
+    id: id + '-search',
+    'aria-label': label + ' 검색',
+    oninput: render,
+  });
+  function render() {
+    const query = search.value.toLowerCase().replace(/\s/g, '');
+    const matches = ordered.filter(
+      (k) => !shown.includes(k) && [options[k], k].join('').toLowerCase().replace(/\s/g, '').includes(query),
+    );
+    box.replaceChildren(
+      matches.length
+        ? picks(id, subset(matches), selected, change)
+        : note('다른 검색어를 입력할 수 있습니다.'),
+    );
+  }
+  const all = h(
+    'details',
+    {
+      class: 'ux-expand',
+      ontoggle: () => {
+        if (all.open) render();
+      },
+    },
+    h('summary', null, label + ' 전체 보기 · 검색'),
+    search,
+    box,
+  );
+  return group(
+    label + ' · 복수 선택',
+    picks(id, subset(shown), selected, change),
+    ordered.length > shown.length ? all : null,
+  );
+}
+export const surveyView =
+  (purpose: boolean): View =>
+  (ctx) => {
+    const p = approvedProfile()!;
+    const cached = read<Answers>(key);
+    const a =
+      cached?.goals?.length &&
+      Array.isArray(cached.windows) &&
+      cached.goals.every((g) => p.businesses.some((b) => b.id === g.businessId))
+        ? cached
+        : initial(p);
+    const error = h('p', { class: 'ux-error', role: 'alert', tabindex: -1 });
+    const body = h('div', { class: 'ux-form' });
+    const save = () => write(key, a);
+    function update(partial: Partial<Answers>) {
+      Object.assign(a, partial);
+      save();
+      draw();
+    }
+    function fail(msg: string) {
+      error.textContent = msg;
+      error.focus();
+    }
+    function conditions() {
+      const dayGroup = (values: string[]) =>
+        picks(
+          'days',
+          Object.fromEntries(values.map((d) => [d, dateNames[d]!])),
+          a.windows.map((w) => w.date),
+          (values) => {
+            const dropped = a.windows.filter((w) => !values.includes(w.date));
+            if (
+              dropped.length &&
+              getDraft().targets.some((t) => t.priority === 'must') &&
+              !window.confirm('필수 방문이 일정에서 빠질 수 있습니다. 날짜를 해제하시겠습니까?')
+            ) {
+              draw();
+              return;
+            }
+            const sorted = dates.filter((d) => values.includes(d));
+            update({
+              unknown: false,
+              windows: sorted.map((d) => a.windows.find((w) => w.date === d) ?? windowOf(d)),
+            });
+          },
+        );
+      const receipts = ds.activities.filter(
+        (v) => v.facts.access.kind === 'separate-ticket' || v.facts.program?.externalFee != null,
+      );
+      return [
+        group(
+          '언제 방문할 예정입니까?',
+          note('라스베이거스 현지 시각 기준입니다. 여러 날짜를 선택할 수 있습니다.'),
+          h('div', { class: 'ux-days' }, dayGroup(publicDays)),
+          h(
+            'details',
+            { class: 'ux-expand', open: a.windows.some((w) => !publicDays.includes(w.date)) },
+            h('summary', null, '사전 행사 · 미디어 데이'),
+            dayGroup(dates.filter((d) => !publicDays.includes(d))),
+          ),
+          picks('unknown', { unknown: '방문일 미정' }, a.unknown ? ['unknown'] : [], (v) =>
+            update({ unknown: !!v.length, windows: [] }),
+          ),
+          a.unknown
+            ? choice(
+                'duration',
+                '예상 방문 일수',
+                labels(publicDays.map((_, i) => String(i + 1))),
+                a.count,
+                (s) => {
+                  a.count = s;
+                  save();
+                },
+                '미정 · 하루부터 추천',
+                false,
+              )
+            : null,
+          a.windows.map((w) => {
+            const duration = presets[w.range] ?? [w.start, w.end];
+            const change = (data: Partial<typeof w>) => {
+              Object.assign(w, data);
+              save();
+              draw();
+            };
+            return h(
+              'div',
+              { class: 'ux-time' },
+              choice(
+                'hours-' + w.date,
+                dateNames[w.date]!,
+                { full: '종일', am: '오전', pm: '오후', custom: '직접 설정' },
+                w.range,
+                (v) => change({ range: v }),
+              ),
+              w.range === 'custom'
+                ? h(
+                    'div',
+                    { class: 'ux-pair' },
+                    textInput(
+                      'start-' + w.date,
+                      '시작',
+                      w.start,
+                      (s) => {
+                        w.start = s;
+                        save();
+                      },
+                      { type: 'time' },
+                    ),
+                    textInput(
+                      'end-' + w.date,
+                      '종료',
+                      w.end,
+                      (s) => {
+                        w.end = s;
+                        save();
+                      },
+                      { type: 'time' },
+                    ),
+                  )
+                : note(w.range === 'full' ? '모든 회차 검토' : duration.join(' – ')),
+            );
+          }),
+        ),
+        group(
+          '이미 구매한 입장권이 있습니까?',
+          picks(
+            'held',
+            { none: '미구매', standard: 'Standard', premium: 'Premium', unknown: '확인 필요' },
+            [a.pass],
+            (v) => update({ pass: v[0]! }),
+            true,
+          ),
+          a.pass === 'standard'
+            ? h(
+                'details',
+                { class: 'ux-expand', open: !!a.tracks.length },
+                h('summary', null, '보유한 유료 트랙'),
+                picks('tracks', Object.fromEntries(ds.tracks.map((t) => [t.id, t.name])), a.tracks, (v) =>
+                  update({ tracks: v }),
+                ),
+              )
+            : null,
+        ),
+        group(
+          '1인 추가 입장 예산은 얼마입니까?',
+          picks(
+            'fee',
+            {
+              undecided: '추천을 보고 결정',
+              basic: ['premium', 'standard'].includes(a.pass) ? '보유권 우선' : '기본권 수준 우선',
+              flexible: '추가 지출 가능',
+              amount: '금액 지정',
+            },
+            [a.fee],
+            (v) => update({ fee: v[0]! }),
+            true,
+          ),
+          a.fee === 'amount'
+            ? h(
+                'div',
+                { class: 'ux-pair' },
+                textInput(
+                  'limit',
+                  '금액 (USD)',
+                  a.amount,
+                  (s) => {
+                    a.amount = s;
+                    save();
+                  },
+                  { inputmode: 'decimal', placeholder: '0' },
+                ),
+                choice('policy', '적용 방식', { target: '희망액', limit: '절대 상한' }, a.policy, (s) => {
+                  a.policy = s;
+                  save();
+                }),
+              )
+            : null,
+        ),
+        h(
+          'details',
+          {
+            class: 'ux-expand',
+            open: !!a.tickets.length || a.delegation !== 'none' || a.date !== registrationToday(),
+          },
+          h('summary', null, '등록 예정일 · 대표단 초청 · 별도 티켓'),
+          h(
+            'div',
+            { class: 'ux-pair' },
+            textInput(
+              'registration',
+              '등록 예정일',
+              a.date,
+              (s) => {
+                a.date = s;
+                save();
+              },
+              { type: 'date', min: registrationToday(), max: dates.at(-1) },
+            ),
+            choice(
+              'delegation',
+              '한국 대표단 초청',
+              { none: '없음', reviewing: '검토 중', secured: '확보' },
+              a.delegation,
+              (s) => {
+                a.delegation = s;
+                save();
+              },
+            ),
+          ),
+          group(
+            '구매한 별도 티켓',
+            picks('tickets', Object.fromEntries(receipts.map((t) => [t.id, t.facts.title])), a.tickets, (v) =>
+              update({ tickets: v }),
+            ),
+          ),
+        ),
+        note(a.date + ' 등록 기준 · 미국 달러 · 항공료와 숙박비 제외'),
+      ];
+    }
+    function goal(g: Aim, i: number) {
+      const b = businessOf(p, g);
+      const origin = p.businesses.find((b) => b.id === g.businessId)!;
+      const set = (partial: Partial<Aim>) => {
+        Object.assign(g, partial);
+        save();
+        draw();
+      };
+      const family = journeys[g.kind];
+      const targets = Object.entries(c.targets)
+        .filter(([, v]) => (v.relatedProfileItems as readonly string[]).includes(b.item))
+        .map(([k]) => k);
+      const browse = c.sectorBrowse[b.sector as keyof typeof c.sectorBrowse];
+      const auto = automatic(p, g);
+      const topics = g.goal === 'trends',
+        scout = g.goal === 'scout';
+      const needsProduct = [
+        'explore',
+        'integrate',
+        'validate',
+        'buy',
+        'supply',
+        'compare',
+        'distribute',
+        'contract',
+        'license',
+        'co-develop',
+      ].includes(g.goal);
+      const sales = g.kind === 'sales';
+      return h(
+        'section',
+        { class: 'ux-section' },
+        i
+          ? h(
+              'div',
+              { class: 'ux-goal-title' },
+              h('h2', null, '추가 목적 ' + i),
+              button('주목적으로 변경', () => update({ goals: [g, ...a.goals.filter((v) => v !== g)] })),
+              button('삭제', () => update({ goals: a.goals.filter((v) => v !== g) })),
+            )
+          : null,
+        p.businesses.length > 1
+          ? choice(
+              'biz-' + i,
+              '대상 사업',
+              Object.fromEntries(
+                p.businesses.map((b, j) => [b.id, j + 1 + '. ' + sectors[b.sector] + ' · ' + items[b.item]]),
+              ),
+              g.businessId,
+              (v) => set(aim(v, g.kind)),
+            )
+          : null,
+        group(
+          i ? '목적 선택' : '이번 방문에서 어떤 성과를 얻고 싶으십니까?',
+          picks('goal-' + i, purposes, [g.kind], (v) => set(aim(g.businessId, v[0])), true),
+        ),
+        family && Object.keys(family[1]).length > 1
+          ? choice('sub-' + i, sales ? '만나고 싶은 상대' : '세부 목적', family[1] as Labels, g.goal, (k) =>
+              set({ ...aim(g.businessId, g.kind), goal: k }),
+            )
+          : null,
+        needsProduct && origin.otherItems.length
+          ? choice(
+              'which-' + i,
+              '이번 목적에 해당하는 자사 품목',
+              Object.fromEntries([origin.item, ...origin.otherItems].map((k) => [k, items[k]!])),
+              b.item,
+              (id) => set({ item: id, products: [], custom: false, undecided: false, role: '' }),
+            )
+          : null,
+        needsProduct && origin.otherItems.length && b.roles.length > 1
+          ? choice(
+              'role-' + i,
+              '이 품목에서 맡는 역할',
+              Object.fromEntries(b.roles.map((k) => [k, roles[k]!])),
+              g.role,
+              (v) => set({ role: v }),
+              '미정',
+              false,
+            )
+          : null,
+        needsProduct
+          ? auto && !g.custom
+            ? h(
+                'div',
+                { class: 'ux-summary' },
+                (g.goal === 'validate' ? '시험 대상 · ' : '신청 품목 · ') + products[auto],
+                button('대상 변경', () => set({ custom: true })),
+              )
+            : [
+                picker(
+                  'target-' + i,
+                  g.goal === 'validate'
+                    ? '시험 대상'
+                    : g.goal === 'integrate'
+                      ? '통합할 기술'
+                      : sales
+                        ? '판매할 품목'
+                        : '탐색할 제품·기술',
+                  g.goal === 'validate' ? testOptions : products,
+                  g.products,
+                  (x) => set({ products: x, undecided: false }),
+                  targets,
+                ),
+                i && a.goals[0]!.products.length && g.goal !== 'validate'
+                  ? button('앞의 품목 사용', () =>
+                      set({ products: [...a.goals[0]!.products], undecided: false }),
+                    )
+                  : null,
+                picks(
+                  'undecided-' + i,
+                  { unknown: '목록에 없음 · 미정' },
+                  g.undecided ? ['unknown'] : [],
+                  (v) => set({ undecided: !!v.length, products: [] }),
+                ),
+                g.undecided
+                  ? note('제품에 맞는 기업을 확인하기 어렵습니다. 산업 동향을 추가로 살펴볼 수 있습니다.')
+                  : null,
+              ]
+          : null,
+        sales
+          ? [
+              picker('market-' + i, '목표 시장', labels(markets), g.markets, (v) =>
+                set({ markets: v, marketFree: false }),
+              ),
+              picks('marketFree-' + i, { free: '지역 제한 없음' }, g.marketFree ? ['free'] : [], (v) =>
+                set({ marketFree: !!v.length, markets: [] }),
+              ),
+            ]
+          : null,
+        topics
+          ? picker('topic-' + i, '관심 주제', topicLabels, g.topics, (v) => set({ topics: v }), [
+              ...(browse?.topics ?? []),
+            ])
+          : null,
+        topics || scout
+          ? picker('category-' + i, '전시 분야', categories, g.categories, (v) => set({ categories: v }), [
+              ...(browse?.categoryIds ?? []),
+            ])
+          : null,
+        topics && !g.topics.length && !g.categories.length && browse
+          ? note('선택하지 않으면 ' + sectors[b.sector] + ' 분야를 기준으로 추천합니다.')
+          : scout
+            ? note('선택하지 않으면 분야 제한 없이 스타트업을 찾습니다.')
+            : null,
+      );
+    }
+    function draw() {
+      error.textContent = '';
+      restoreFocus(() =>
+        body.replaceChildren(
+          ...(purpose
+            ? [
+                ...a.goals.map(goal),
+                button('방문 목적 추가', () => update({ goals: [...a.goals, aim(p.businesses[0]!.id)] })),
+                h(
+                  'details',
+                  { class: 'ux-expand', open: !!(a.preference || a.density) },
+                  h('summary', null, '방문 방식 조정'),
+                  h(
+                    'div',
+                    { class: 'ux-pair' },
+                    choice(
+                      'preference',
+                      '선호 활동',
+                      { booth: '부스 위주', session: '발표 위주', balanced: '균형 있게' },
+                      a.preference,
+                      (s) => {
+                        a.preference = s;
+                        save();
+                      },
+                      '추천에 맡기기',
+                      false,
+                    ),
+                    choice(
+                      'density',
+                      '방문 밀도',
+                      { highlights: '주요 방문 위주', variety: '다양한 방문 위주' },
+                      a.density,
+                      (s) => {
+                        a.density = s;
+                        save();
+                      },
+                      '추천에 맡기기',
+                      false,
+                    ),
+                  ),
+                ),
+              ]
+            : conditions()),
+        ),
+      );
+    }
+    draw();
+    const title = purpose ? '방문 목적' : '방문 조건';
+    const savedAppointments = getDraft().targets;
+    const summary = savedAppointments.length
+      ? h(
+          'details',
+          { class: 'ux-expand' },
+          h('summary', null, '직접 선택한 활동 ' + savedAppointments.length + '건'),
+          savedAppointments.map((t) =>
+            note(
+              (ds.activities.find((a) => a.id === t.refId)?.facts.title ?? '방문 전 확인') +
+                (t.priority === 'must' ? ' · 필수' : ''),
+            ),
+          ),
+          button('직접 선택 해제', () => {
+            saveDraft({ ...getDraft(), targets: [] });
+            ctx.rerender();
+          }),
+        )
+      : null;
+    function proceed() {
+      if (purpose && (!a.pass || (!a.windows.length && !a.unknown))) {
+        ctx.navigate('/brief');
+        return;
+      }
+      if (!a.windows.length && !a.unknown) return fail('방문일이나 방문일 미정을 선택하십시오.');
+      if (!a.pass) return fail('보유한 입장권을 선택하십시오.');
+      if (a.pass === 'standard' && a.tracks.length >= 3)
+        return fail('유료 트랙이 3개 이상이면 Premium 전환 여부를 확인하십시오.');
+      if (a.windows.some((w) => w.date < a.date)) return fail('등록 예정일 이후의 방문일을 선택하십시오.');
+      if (a.windows.some((w) => w.range === 'custom' && w.start >= w.end))
+        return fail('종료 시각은 시작 시각보다 늦어야 합니다.');
+      if (a.fee === 'amount' && parseUsd(a.amount).value === null)
+        return fail('1인 입장 예산을 0 이상의 금액으로 입력하십시오.');
+      if (!purpose) {
+        save();
+        setStep(1);
+        ctx.navigate('/purpose');
+        return;
+      }
+      for (const g of a.goals) {
+        if (!g.goal) return fail('방문 목적과 세부 목적을 선택하십시오.');
+        if (
+          [
+            'explore',
+            'integrate',
+            'validate',
+            'buy',
+            'supply',
+            'compare',
+            'distribute',
+            'contract',
+            'license',
+            'co-develop',
+          ].includes(g.goal) &&
+          !g.undecided &&
+          !intent(p, g).products?.length
+        )
+          return fail('제품·기술 또는 미정을 선택하십시오.');
+        if (g.kind === 'sales' && !g.marketFree && !g.markets.length)
+          return fail('목표 시장 또는 지역 제한 없음을 선택하십시오.');
+        if (g.goal === 'trends' && !intent(p, g).useSector && !g.topics.length && !g.categories.length)
+          return fail('관심 주제나 전시 분야를 선택하십시오.');
+      }
+      save();
+      submit(a, p);
+      ctx.navigate('/recommend');
+    }
+    const b = businessOf(p, a.goals[0]!);
+    return {
+      title,
+      node: h(
+        'section',
+        { class: 'survey-wrap' },
+        h('h1', { class: 'step-title' }, title),
+        h(
+          'div',
+          { class: 'ux-summary' },
+          p.company + ' · ' + sectors[b.sector] + ' · ' + items[b.item],
+          h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역'),
+        ),
+        !purpose ? summary : null,
+        h(
+          'form',
+          {
+            class: 'ux-form',
+            onsubmit: (e: Event) => {
+              e.preventDefault();
+              proceed();
+            },
+          },
+          body,
+          error,
+          h(
+            'div',
+            { class: 'ux-form-actions' },
+            button(purpose ? '방문 조건 수정' : '신청 내역', () =>
+              ctx.navigate(purpose ? '/brief' : '/apply'),
+            ),
+            h(
+              'button',
+              { class: 'btn btn-primary', type: 'submit' },
+              purpose ? (isSubmitted() ? '방문안 다시 계산' : '추천 방문안 보기') : '다음 단계 · 방문 목적',
+            ),
+          ),
+        ),
+      ),
+    };
+  };
