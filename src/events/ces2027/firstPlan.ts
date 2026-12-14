@@ -222,7 +222,7 @@ export function planCesRequest(q: CesRequest) {
           const evidence = n.goals.flatMap((g) =>
             g.direct
               .filter(
-                (m) => companyIds.includes(m.company.id) && (!f.program || supportsOccurrence(m, f.program)),
+                (m) => companyIds.includes(m.company.id) && (!f.program || supportsOccurrence(m, f.program, g.target)),
               )
               .map((m) => ({
                 companyId: m.company.id,
@@ -237,7 +237,7 @@ export function planCesRequest(q: CesRequest) {
               })),
           );
           for (const g of n.goals) {
-            if (!g.categoryLabel) continue;
+            if (!g.categoryLabel || !g.activityIds.includes(s.activityId)) continue;
             for (const companyId of companyIds.filter((id) => g.companyIds.includes(id))) {
               const company = registrations.find((c) => c.id === companyId)!;
               evidence.push({

@@ -1354,8 +1354,10 @@ async function companyEvidence(width, height, tag) {
   const primary = page.locator('[data-registration="0014V00001gaXFvQAM"]');
   const conditional = page.locator('[data-registration="001Pp00001Q9KMmIAN"]');
   check(tag+' 식품 검사기 통합 후보', await primary.count() === 1 && await conditional.count() === 1);
-  await conditional.getByText('위치·참여·미팅 근거', {exact:true}).click();
-  check(tag+' 조건과 미팅 근거', (await conditional.innerText()).includes('확인해야') && (await conditional.locator('a.src-link').count()) > 1);
+  await conditional.getByText('제품·거래·방문 근거', {exact:true}).click();
+  const conditionalText = await conditional.innerText();
+  check(tag+' 조건과 미팅 근거', conditionalText.includes('추가 확인 필요') && conditionalText.includes('확인해야') &&
+    conditionalText.includes('상대 기업의 회신') && (await conditional.locator('a.src-link').count()) > 1);
   await noOverflow(page,tag+' 기업 추천');
   await primary.getByRole('button',{name:'이 기업 제외'}).click();
   await page.reload();
@@ -1369,6 +1371,8 @@ async function companyEvidence(width, height, tag) {
   await pavilion.click();
   await conditional.getByText('방문 활동 선택',{exact:true}).click();
   await conditional.locator('button[data-visit-id$="/meeting"]').click();
+  check(tag+' 미팅은 확인 목록에만 담김', await page.getByText('미팅 문의를 확인 목록에 담았습니다.',{exact:true}).count()===1 &&
+    (await conditional.innerText()).includes('상대 기업이 일시와 장소를 수락하면 확정됩니다.'));
   await page.reload();
   await primary.getByText('방문 활동 선택',{exact:true}).click();
   check(tag+' 공동관 선택 새로고침 유지', await pavilion.getAttribute('aria-pressed')==='true');
@@ -1389,6 +1393,45 @@ async function companyEvidence(width, height, tag) {
   check(tag+' 유통 목적 전환',text.includes('Exertis') && text.includes('미국 시장') && await primary.count()===0);
   check(tag+' 기업 추천 콘솔', log.errors.length===0, log.errors.join(' | '));
   await ctx.close();
+}
+
+async function candidateBrowsing(width, height, tag) {
+  const {ctx, page, log} = await newPage(width, height);
+  try {
+    await page.goto(base + '/program');
+    const directory = page.locator('.program-evidence').filter({has:page.locator('#directory-query')});
+    await directory.getByText('전시사 명부 검색',{exact:true}).click();
+    await directory.locator('input').fill('inc');
+    await directory.locator('.result-range').filter({hasText:/1–40건 표시/}).waitFor();
+    await directory.getByRole('button',{name:'다음 결과'}).click();
+    check(tag+' 실제 명부 첫 40건 이후 탐색', /41–80건 표시/.test(await directory.locator('.result-range').innerText()));
+    await directory.locator('input').fill('없는 전시사 EXAMPLE-900000');
+    check(tag+' 명부 검색 결과가 비면 재검색 안내', (await directory.locator('.result-range').innerText()).includes('일치하는 전시사가 없습니다'));
+
+    // Simulate the planned data volume without inserting test rows into the ledger.
+    await page.evaluate(async () => {
+      const {companyCards}=await import('/assets/js/ui/companyCards.js');
+      const {CES_COMPANY_CATALOG:{registrations}}=await import('/assets/js/events/ces2027/companyCatalog.js');
+      const rows=registrations.flatMap(company=>company.capabilities.map(capability=>({company,capability,missing:[],key:company.id})));
+      const reference=rows.find(m=>m.capability.goal==='distribute' && !m.capability.supportingRole && m.capability.evidence.checked);
+      const candidates=Array.from({length:750},(_,i)=>({...reference,key:'test-'+i,
+        company:{...reference.company,id:'test-'+i,name:'가상 후보 '+String(i+1).padStart(3,'0')}}));
+      const container=document.querySelector('main');
+      container.replaceChildren(companyCards('추천 기업',candidates));
+    });
+    const cards=page.locator('.company-card');
+    check(tag+' 750개에서 처음 12개만 표시', await cards.count()===12);
+    await page.getByRole('button',{name:'다음 결과',exact:true}).click();
+    check(tag+' 기업 후보 다음 페이지', /013/.test(await cards.first().locator('h3').innerText()));
+    await page.getByRole('searchbox',{name:'기업 이름 또는 부스 번호'}).fill('가상 후보 750');
+    check(tag+' 마지막 후보 직접 검색 및 역할 표시', await cards.count()===1 &&
+      (await cards.first().innerText()).includes('판매 대행 근거 확인'));
+    await cards.first().getByText('제품·거래·방문 근거',{exact:true}).click();
+    check(tag+' 역할 근거 원문과 확인일', await cards.first().locator('details a.src-link').count()>=2 &&
+      /확인일 20\d{2}-\d{2}-\d{2}/.test(await cards.first().locator('details').innerText()));
+    await noOverflow(page,tag+' 대량 기업 목록');
+    check(tag+' 대량 기업 목록 콘솔 오류 없음',log.errors.length===0);
+  } finally { await ctx.close(); }
 }
 
 async function companyVisitFlow(width, height, tag) {
@@ -1567,7 +1610,7 @@ async function foodBriefReview(width,height,tag) {
   const primary=page.locator('[data-registration="0014V00001gaXFvQAM"]');
   const tunoptix=page.locator('[data-registration="001Pp00001Q9KMmIAN"]');
   const exertis=page.locator('[data-registration="001Pp00002HtmPNIAZ"]');
-  await tunoptix.getByText('위치·참여·미팅 근거', {exact:true}).click();
+  await tunoptix.getByText('제품·거래·방문 근거', {exact:true}).click();
   check(tag+' A 기술 통합 기업과 확인 질문', /ChipSense/.test(await primary.innerText()) &&
     (await tunoptix.innerText()).includes('파장'));
   await primary.locator('.company-visits summary').click();
@@ -1652,6 +1695,7 @@ try {
     await run('companyVisitFlow', () => companyVisitFlow(w, hgt, tag));
     await run('programFlow', () => programFlow(w, hgt, tag));
     await run('companyEvidence', () => companyEvidence(w, hgt, tag));
+    await run('candidateBrowsing', () => candidateBrowsing(w, hgt, tag));
     await run('mainFlow', () => mainFlow(w, hgt, tag));
     await run('briefSteps', () => briefSteps(w, hgt, tag));
     await run('scenarioAB', () => scenarioAB(w, hgt, tag));

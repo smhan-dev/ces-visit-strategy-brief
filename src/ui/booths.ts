@@ -174,7 +174,9 @@ export const boothsView: View = (ctx) => {
     }
     saveDraft(draft, slot);
     refresh();
-    live.textContent = remove ? '선택을 취소했습니다.' : '방문 계획에 담았습니다.';
+    live.textContent = remove ? '선택을 취소했습니다.'
+      : kind === 'company' && id.endsWith('/meeting') ? '미팅 문의를 확인 목록에 담았습니다.'
+      : '방문 계획에 담았습니다.';
   };
   const controls = (companyId: string, legacyBooth?: string) => {
     const panel = visitPanel(companyId, (draft.visitDays??[draft]).map(d=>d.date), isSelected, toggleVisit, legacyBooth);
@@ -324,7 +326,7 @@ export const boothsView: View = (ctx) => {
     const name = input.trim().toLocaleLowerCase();
     const company = CES_COMPANY_CATALOG.registrations.find(c => c.name.toLocaleLowerCase() === name || c.id === input);
     if (!company || discovery.candidates.some(c => c.activityId === scheduledBoothIds[company.id])) return null;
-    if (matches.priority.some(m => m.company.id === company.id)) return '제품과 역할의 근거를 확인한 우선 상담 기업입니다.';
+    if (matches.priority.some(m => m.company.id === company.id)) return '제품과 요청한 역할의 근거를 확인한 방문 후보입니다.';
     if (matches.conditional.some(m => m.company.id === company.id)) return '거래 조건을 추가로 확인할 기업입니다.';
     return '검토한 기업입니다. 현재 조건에서 우선 추천할 근거는 미확인입니다.';
   };
@@ -368,9 +370,7 @@ export const boothsView: View = (ctx) => {
         h('summary',null,'추천 기준과 확인 요청'),
         brief.companyContext ? h('p',null,'BNP 확인 요청 · '+brief.companyContext):null,
         plan.objectiveGroups.map(g=>h('section',null,h('h3',null,g.rank+'순위 · '+PRODUCT_LABELS[g.objective.productCategory]+' · '+COUNTERPART_LABELS[g.objective.counterpart]),
-          g.matches.map(m=>h('p',null,(m.market ? m.market+' 시장 · ' : '')+'근거 확인 '+m.priority.length+'곳'+
-            (m.priority.length?' · '+m.priority.map(x=>x.company.name).join(', '):'')+' / 추가 확인 '+m.conditional.length+'곳'+
-            (m.conditional.length?' · '+m.conditional.map(x=>x.company.name).join(', '):''))),
+          g.matches.map(m=>h('p',null,(m.market ? m.market+' 시장 · ' : '')+'근거 확인 '+m.priority.length+'곳 · 추가 확인 '+m.conditional.length+'곳')),
           ['buyer','distributor'].includes(g.objective.counterpart) && !g.matches.some(m=>m.priority.length)
             ? h('p',{class:'small'},g.objective.counterpart === 'buyer'
               ? '이 제품의 구매 역할을 확인한 바이어가 없습니다. BNP의 개별 검토가 필요합니다.'

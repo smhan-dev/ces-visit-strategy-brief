@@ -10,8 +10,7 @@ import { mergeTargets, questionFor, relevance } from '../../engine/scoring.js';
 import type { Brief, LunchSlot, PassAnalysis, Stop } from '../../engine/types.js';
 import { briefToDraft, validateAll, type BriefDraft, type FieldError } from '../../engine/validate.js';
 import { allocateTrip, compareOrder, type TripCandidate } from '../../headless/trip.js';
-import { planCesDay, prepareCesVisit } from './dayPlan.js';
-import { supportsOccurrence } from './intent.js';
+import { objectiveSessions, planCesDay, prepareCesVisit } from './dayPlan.js';
 import { visitChoices } from './visits.js';
 import { CES_DATASET } from './program.js';
 import { cesPurchasePlans } from './purchasePlans.js';
@@ -554,8 +553,7 @@ function legacyPrimary(brief: Brief, context: Pick<ReturnType<typeof prepareCesV
   const ids = new Set(
     [...direct].flatMap((id) => visitChoices(id).flatMap((v) => (v.activityId ? [v.activityId] : []))),
   );
-  for (const a of CES_DATASET.activities)
-    if (a.facts.program && matches.some((m) => supportsOccurrence(m, a.facts.program!))) ids.add(a.id);
+  for (const id of objectiveSessions(brief, context.objectiveGroups[0]!)) ids.add(id);
   return ids;
 }
 

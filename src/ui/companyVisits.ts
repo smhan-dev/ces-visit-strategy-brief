@@ -37,9 +37,11 @@ export function visitPanel(companyId: string, dates: readonly string[],
   return h('details', {class:'company-visits'}, h('summary', null, '방문 활동 선택'),
     !sessions.length ? h('p', {class:'small'}, '이 기업과 연결된 시간 지정 행사는 아직 확인되지 않았습니다.') : null,
     h('ul', {class:'visit-choices'}, choices.map((v) => h('li', null,
-      h('strong', null, v.id.endsWith('/meeting') ? '미팅 문의 가능' : v.label),
+      h('strong', null, v.id.endsWith('/meeting') ? '미팅 문의' : v.label),
       h('p', {class:'small'}, v.note),
-      !v.activityId ? h('p', {class:'small'}, '시간·비용 미정 · 확인 목록에 보관합니다.') : null,
+      v.id.endsWith('/meeting')
+        ? h('p', {class:'small'}, '확인 목록에 보관합니다. 문의는 공식 경로에서 별도로 진행하고, 상대 기업이 일시와 장소를 수락하면 확정됩니다.')
+        : !v.activityId ? h('p', {class:'small'}, '시간·비용 미정 · 확인 목록에 보관합니다.') : null,
       h('div', {class:'small'}, v.sources.map((s) => [sourceLink(s.label,s.url),' '])),
       button('company', v.id, !v.activityId))),
     sessions.map(sessionRow)));

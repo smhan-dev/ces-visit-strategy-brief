@@ -15,6 +15,14 @@ const goals = {
   contract: '생산 위탁 고객',
 };
 
+// A claim's scope survives changes to array order, display labels, and source wording.
+const roleScope = (claim) => hash([
+  claim.goal,
+  Boolean(claim.supportingRole),
+  ...['products', 'relatedProducts', 'markets', 'standards', 'uses', 'profileItems', 'occurrenceIds']
+    .map((field) => [...(claim[field] ?? [])].sort()),
+]);
+
 export async function catalog() {
   const { cesVersion } = await import('../dist/assets/js/events/ces2027/request.js');
   const { cesChoices } = await import('../dist/assets/js/events/ces2027/choices.js');
@@ -25,6 +33,9 @@ export async function catalog() {
   const { passFacts } = await import('../dist/assets/js/events/ces2027/passFacts.js');
   const prices = readLedger('pass_prices');
   const rows = [];
+  const visits = new Map(visitFacts.map((v) => [v.id, v]));
+  const registrations = new Map(companies.map((c) => [c.id, c]));
+  const programs = new Map(programRows.map((r) => [r.id, r]));
   const label = (key) => cesChoices.targets[key]?.label ?? key;
   const add = (target, data, example) => rows.push({ key: hash(target), target, ...data, example });
   for (const tier of passFacts.tiers) {
@@ -86,6 +97,7 @@ export async function catalog() {
         { kind: 'role', id, index, field: 'reviewed_capabilities' },
         {
           category: '거래 역할',
+          roleScope: roleScope(claim),
           name: company.name,
           detail,
           before: claim.evidence.text,
@@ -104,7 +116,7 @@ export async function catalog() {
         },
       );
     }
-    const visit = visitFacts.find((v) => v.id === id);
+    const visit = visits.get(id);
     for (const place of visit?.places ?? []) {
       if (!place.zone) continue;
       add(
@@ -162,7 +174,44 @@ export async function catalog() {
       },
     );
   }
-  return { version: cesVersion, rows, trackNames: passFacts.trackNames };
+  function reflects(proposal) {
+    const { target, action, after, source, section, checked } = proposal;
+    const proofMatches = (value) =>
+      value?.source === source && value.section === section && value.checked === checked;
+    if (target.kind === 'role') {
+      const claims = registrations.get(target.id)?.reviewedCapabilities;
+      // An omitted collection or a missing registration does not establish withdrawal.
+      if (!proposal.roleScope || !claims) return false;
+      const matches = claims.filter((c) => roleScope(c) === proposal.roleScope);
+      return action === 'withdraw'
+        ? matches.length === 0
+        : matches.length === 1 && matches[0].evidence.text === after && proofMatches(matches[0].evidence);
+    }
+    if (target.kind === 'booth') {
+      const atPlace = (p) => p.number === target.location && p.map === target.map && p.site === target.area;
+      const places = visits.get(target.id)?.places.filter(atPlace) ?? [];
+      if (places.length !== 1 || places[0].zone !== null) return false;
+      const mapped = readLedger('mapped_booths').assignments.filter(
+        (p) => p.exhibitor_id === target.id && atPlace({ number: p.location, map: p.map_url, site: p.map_area }),
+      );
+      return mapped.length === 1 && mapped[0].status === '재확인 보류';
+    }
+    if (target.kind === 'session') {
+      const session = programs.get(target.id);
+      return session?.location === after && Boolean(session.locationHold) &&
+        session.checked === checked && session.sources.includes(source);
+    }
+    if (target.kind === 'track' && action === 'withdraw') {
+      return programs.get(target.id)?.trackProduct === null;
+    }
+    const key = hash(target);
+    const material = rows.filter((r) => r.key === key);
+    if (material.length !== 1 || !proofMatches(material[0])) return false;
+    return target.kind === 'price'
+      ? Number(material[0].before) === Number(after) && material[0].from === (proposal.from ?? null)
+      : material[0].before === after;
+  }
+  return { version: cesVersion, rows, trackNames: passFacts.trackNames, reflects };
 }
 
 export function proposedChange(row, body, version) {
@@ -225,6 +274,7 @@ export function proposedChange(row, body, version) {
     detail,
     category,
     previousEvidence: { source: row.source, section: row.section, checked: row.checked },
+    ...(row.roleScope ? { roleScope: row.roleScope } : {}),
     source: parsed.href,
     checked,
     section: text('section', 220),

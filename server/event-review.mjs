@@ -48,7 +48,7 @@ function impact(db, proposal) {
     earlier = 0;
   for (const entry of stored) {
     const record = JSON.parse(entry.snapshot);
-    if (record.release?.snapshot !== version.snapshot) {
+    if (!Object.entries(version).every(([key, value]) => record.release?.[key] === value)) {
       earlier++;
       continue;
     }
@@ -65,17 +65,19 @@ function impact(db, proposal) {
   return { count, earlier };
 }
 
-export function matchesRelease(state, proposal, comparison, version) {
+export function matchesRelease(state, proposal, comparison, version, reflects) {
   return (
     state === 'approved' &&
     version.editionId === proposal.version.editionId &&
     version.ledger !== proposal.version.ledger &&
-    version.snapshot === comparison.after.snapshot &&
-    version.snapshot !== proposal.version.snapshot
+    version.snapshot !== proposal.version.snapshot &&
+    (reflects && (proposal.target?.kind !== 'role' || proposal.roleScope)
+      ? reflects(proposal)
+      : version.snapshot === comparison.after.snapshot)
   );
 }
 
-function report(db, user, version) {
+function report(db, user, version, reflects) {
   return db
     .prepare(
       `SELECT e.*,u.email AS creator,r.email AS examiner FROM event_changes e
@@ -99,7 +101,7 @@ function report(db, user, version) {
         verifiedAt: entry.verified_at,
         release: entry.release ? JSON.parse(entry.release) : null,
         stale: hash(proposal.version) !== hash(version),
-        canVerify: matchesRelease(entry.state, proposal, comparison, version),
+        canVerify: matchesRelease(entry.state, proposal, comparison, version, reflects),
         impact: impact(db, proposal),
       };
     });
@@ -112,7 +114,7 @@ function authorized(db, user) {
 
 export async function eventReview(db, user, path, body, recheck) {
   const prefix = '/admin/event-changes';
-  const { rows, version, trackNames } = await catalog();
+  const { rows, version, trackNames, reflects } = await catalog();
   recheck();
   authorized(db, user);
   if (!body && path === prefix) {
@@ -120,7 +122,7 @@ export async function eventReview(db, user, path, body, recheck) {
       version,
       trackNames,
       rows: rows.map(({ example, ...row }) => row),
-      changes: report(db, user, version),
+      changes: report(db, user, version, reflects),
     };
   }
   if (body && (path === prefix || path === prefix + '/preview')) {
@@ -176,7 +178,7 @@ export async function eventReview(db, user, path, body, recheck) {
     if (!body) invalid('body');
     if (match[2] === 'verify') {
       only(body, []);
-      if (!matchesRelease(row.state, proposal, comparison, version)) conflict();
+      if (!matchesRelease(row.state, proposal, comparison, version, reflects)) conflict();
       db.prepare("UPDATE event_changes SET state='verified',verified_at=?,release=? WHERE id=?").run(
         now,
         JSON.stringify(version),
