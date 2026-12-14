@@ -582,6 +582,23 @@ export const surveyView =
         group(
           i ? '목적 선택' : '이번 방문에서 어떤 성과를 얻고 싶으십니까?',
           picks('goal-' + i, purposes, [g.kind], (v) => set(aim(g.businessId, v[0])), true),
+          g.kind
+            ? h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'phone-only goal-change',
+                  'aria-expanded': 'false',
+                  onclick: (ev: Event) => {
+                    const control = ev.currentTarget as HTMLButtonElement;
+                    const expanded = control.getAttribute('aria-expanded') !== 'true';
+                    control.setAttribute('aria-expanded', String(expanded));
+                    control.textContent = expanded ? '선택지 접기' : '목적 변경';
+                  },
+                },
+                '목적 변경',
+              )
+            : null,
         ),
         family && Object.keys(family[1]).length > 1
           ? choice('sub-' + i, sales ? '만나고 싶은 상대' : '세부 목적', family[1] as Labels, g.goal, (k) =>
@@ -675,6 +692,13 @@ export const surveyView =
       );
     }
     function draw() {
+      body.dataset.questions = purpose
+        ? 'purpose'
+        : !a.windows.length && !a.unknown
+          ? 'dates'
+          : !a.pass
+            ? 'pass'
+            : 'budget';
       error.textContent = '';
       restoreFocus(() =>
         body.replaceChildren(
@@ -803,7 +827,7 @@ export const surveyView =
             'div',
             { class: 'applicant-summary' },
             h('strong', null, p.company),
-            h('p', null, sectors[b.sector]),
+            h('p', { class: 'applicant-sector' }, sectors[b.sector]),
             h('p', null, items[b.item]),
             h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역'),
           ),

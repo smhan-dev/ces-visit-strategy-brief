@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 const base = process.env.UX_BASE || 'http://127.0.0.1:47684';
-const out = 'artifacts/ux7/' + (process.env.UX_BASE ? 'public' : 'local');
+const out = 'artifacts/mobile/' + (process.env.UX_BASE ? 'public' : 'local');
 mkdirSync(out, { recursive: true });
 try {
   for (const w of (process.env.WIDTHS || '1440,390,320,768,1024').split(',').map(Number)) {
@@ -42,6 +42,7 @@ try {
     assert.equal(await $('.pass-row').count(), 3);
     await use($('[data-pass-choice=premium]'));
     assert.match(await $('.pc-diff').innerText(), /1,400/);
+    if (w <= 600) await use($('.step-toggle'));
     await use(p.getByRole('link', { name: '추천 방문안', exact: true }));
     assert.equal(await $('.proposal-verdict').innerText(), intro);
     await use(p.getByRole('button', { name: '이 방문안 선택', exact: true }));

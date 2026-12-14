@@ -1,3 +1,5 @@
+import { dayPicker, phoneWidth } from './phone.js';
+import { itineraryText, phoneExport } from './phoneExport.js';
 import { proposalHeader, scheduleTitle, leadVisit } from './recommendation.js';
 import {
   compareSchedules,
@@ -518,6 +520,18 @@ export function multiDayResult(
   const selectPlan = (p: Plan) => {
     setPassChoice(p.id, null, signature);
     render(p);
+    if (window.matchMedia(phoneWidth).matches) {
+      const diff = detail.querySelector<HTMLElement>('.pc-diff');
+      if (diff && diff.getBoundingClientRect().bottom > window.innerHeight - 86) {
+        // Keep the selected row, change summary and sticky action within reach.
+        const active = table?.controls.querySelector('button[aria-pressed=true]');
+        const top = active?.getBoundingClientRect().top ?? 0;
+        window.scrollBy({
+          top: Math.max(0, Math.min(top - 12, diff.getBoundingClientRect().bottom - window.innerHeight + 90)),
+          behavior: 'instant',
+        });
+      }
+    }
   };
   const table =
     comparing && plans.length > 1
@@ -540,10 +554,24 @@ export function multiDayResult(
       label,
     );
   }
+  const fieldPosition = final ? window.history.state?.fieldPosition : null;
   const selectedStops = new Map<string, string>();
+  if (fieldPosition?.day && fieldPosition?.stop) selectedStops.set(fieldPosition.day, fieldPosition.stop);
+  let activeDay = fieldPosition?.day;
+  function remember(day: string) {
+    activeDay = day;
+    if (final && window.matchMedia(phoneWidth).matches) {
+      window.history.replaceState(
+        { ...window.history.state, fieldPosition: { day, stop: selectedStops.get(day) } },
+        '',
+      );
+    }
+  }
   function render(p: Plan) {
     current = p;
     const leadId = firstView ? leadVisit(p).lead?.activityId : undefined;
+    if (!p.days.some((d) => d.date === activeDay))
+      activeDay = (p.days.find((d) => d.stops.length) ?? p.days[0])?.date;
     const editConditions = () => ctx.navigate('/brief');
     const choose = () => {
       const review = reviewOnly(trip, p);
@@ -664,10 +692,11 @@ export function multiDayResult(
       firstView
         ? scheduleTitle(p, survey ? getDraft().companyName : '', nav('/booths', '기업·활동 수정'))
         : '',
+      dayPicker(p, detail, activeDay, remember),
       ...p.days.map((d) =>
         h(
           'section',
-          { 'aria-label': d.date, class: 'route-day' },
+          { 'aria-label': d.date, class: 'route-day' + (d.date === activeDay ? '' : ' phone-inactive') },
           h(
             'h2',
             null,
@@ -689,7 +718,10 @@ export function multiDayResult(
                 },
                 final,
                 selectedStops.get(d.date) ?? leadId,
-                (id) => selectedStops.set(d.date, id),
+                (id) => {
+                  selectedStops.set(d.date, id);
+                  if (d.date === activeDay) remember(d.date);
+                },
                 firstView,
               )
             : h('p', null, '배정된 방문이 없습니다.'),
@@ -701,6 +733,17 @@ export function multiDayResult(
       ...(p.searchLimited
         ? [h('p', { class: 'small' }, '방문 후보가 많아 검토한 조합 중에서 제안합니다.')]
         : []),
+      final
+        ? phoneExport(
+            itineraryText(
+              p,
+              planHeading(trip, p),
+              costSummary(trip, p),
+              trip.registrationDate,
+              outstanding(trip),
+            ),
+          )
+        : '',
       final ? note('입장권 구매와 좌석 예약, 기업 미팅은 별도 확인이 필요합니다.') : '',
       ...(p.pass
         ? [
@@ -776,7 +819,7 @@ export function multiDayResult(
               ? h(
                   'button',
                   {
-                    class: 'btn btn-primary',
+                    class: 'btn btn-primary phone-confirm',
                     type: 'button',
                     onclick: choose,
                   },

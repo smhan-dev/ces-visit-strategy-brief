@@ -51,6 +51,7 @@ export async function passUiFlow(page, base) {
   await page.getByRole('button', {name:'예산 초과 대안 자세히 보기'}).click();
   await page.waitForURL('**/plan');
   await page.reload();
+  if(page.viewportSize().width<=600)await page.locator('button[data-mode=agenda]').click();
   assert.deepEqual(await stopIds(), trackStops);
   assert.match(await stops.first().innerText(), /W218/);
   assert.match(await stops.last().innerText(), /4401/);
@@ -84,8 +85,10 @@ export async function passUiFlow(page, base) {
   assert.equal(await stops.count(), 2);
   assert.match(await stops.last().innerText(), /The Invisible Health System/);
   assert.equal(await page.locator('.pc-venue-map .pin').count(), 2);
+  if(page.viewportSize().width<=600)await page.locator('button[data-mode="places"]').click();
   await page.locator('.pc-venue-map .pin[data-stop="2"]').click();
   assert.equal(await stops.last().locator('button[data-stop]').getAttribute('aria-pressed'), 'true');
+  if(page.viewportSize().width<=600)await page.locator('button[data-mode=agenda]').click();
   await stops.last().locator('summary').click();
   assert.match(await stops.last().innerText(), /Central 2 Entrance/);
 

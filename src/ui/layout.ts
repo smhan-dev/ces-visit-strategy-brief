@@ -1,3 +1,4 @@
+import { compactNavigation } from './phone.js';
 import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
@@ -176,9 +177,20 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
         { class: 'site-nav', 'aria-label': '진행 단계' },
         navigation ?? h('ol', { class: 'stepper' }, plannerSteps(path)),
       );
+  const compact =
+    !intro &&
+    !operator &&
+    !navigation &&
+    (approvedProfile() || ['/compare', '/recommend', '/plan'].includes(path));
+  const closeMenu = compact ? compactNavigation(nav) : undefined;
   return h(
     'div',
-    { class: 'shell' },
+    {
+      class: 'shell' + (operator ? ' operator-shell' : ' customer-shell'),
+      onpointerdown: (e: PointerEvent) => {
+        if (closeMenu && e.target instanceof Node && !nav.contains(e.target)) closeMenu();
+      },
+    },
     h('a', { class: 'skip-link', href: '#main' }, '본문 바로가기'),
     h(
       'header',

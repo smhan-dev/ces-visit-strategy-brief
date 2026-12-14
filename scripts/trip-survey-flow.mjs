@@ -14,6 +14,7 @@ export async function tripSurveyFlow(page, base) {
   assert.match(await page.locator('.switch-event').filter({hasText:'겹쳐 제외'}).innerText(), /W232/);
   await page.reload();
   assert.equal(await page.locator('[data-pass-choice="tracks"]').getAttribute('aria-pressed'), 'true');
+  if(page.viewportSize().width<=600)await page.locator('.step-toggle').click();
   await page.getByRole('link', {name:'방문 조건', exact:true}).click();
   await reset.click();
   await page.locator('#f-budget-undecided').check();
@@ -59,6 +60,7 @@ export async function tripSurveyFlow(page, base) {
   const days = page.locator('.pc-selected > section[aria-label]');
   assert.equal(await days.count(), 2);
   assert.match(await days.nth(0).innerText(), /SDV at Scale/);
+  if(page.viewportSize().width<=600)await page.locator('.date-picker button').last().click();
   assert.match(await days.nth(1).innerText(), /dSPACE/);
   await page.getByRole('button',{name:'가격 미확인 대안 자세히 보기'}).click();
   assert.equal(await page.locator('h1').innerText(),'가격 미확인 대안');

@@ -1,3 +1,4 @@
+import { switcher, phoneWidth } from './phone.js';
 import { EVENT } from '../config.js';
 import { activityLabel, venueText } from '../engine/format.js';
 import { movementSummary } from '../engine/movement.js';
@@ -87,6 +88,12 @@ export function itinerary(
   const timeline = h('ol', { class: 'pc-timeline' });
   const caption = h('div', { class: 'pc-caption map-selection', 'aria-live': 'polite' });
   const fieldStop = h('section', { class: 'pc-field-stop no-print', 'aria-label': '현장 방문 순서' });
+  const modes: Record<string, string> = fieldMode
+    ? { field: '현재 방문지', agenda: '시간표', places: '위치' }
+    : { agenda: '시간표', places: '위치' };
+  const tabs = proposal
+    ? null
+    : switcher('일정 보기', modes, fieldMode ? 'field' : 'agenda', (key) => (section.dataset.mode = key));
   function selectStop(n: number) {
     const st = option.stops.find((s) => s.number === n);
     if (!st) return;
@@ -134,6 +141,7 @@ export function itinerary(
       const prev = option.stops[index - 1];
       const next = option.stops[index + 1];
       const a = activities.get(st.activityId)!;
+      const status = h('span', { role: 'status' });
       fieldStop.replaceChildren(
         h('span', { class: 'pc-caption' }, '현장 방문 순서 · ' + st.number + ' / ' + option.stops.length),
         h('h2', null, visitName(st)),
@@ -146,9 +154,30 @@ export function itinerary(
           ' · ',
           venueText(a),
         ),
+        h(
+          'div',
+          { class: 'phone-only phone-place' },
+          floor(st),
+          button('위치 복사', async () => {
+            try {
+              await navigator.clipboard.writeText(location);
+              status.textContent = '복사했습니다.';
+            } catch {
+              status.textContent = location;
+            }
+          }),
+          status,
+        ),
         floor(st),
         st.number > 1 && st.movement?.minutes == null
-          ? h('p', { class: 'pc-leg' }, '이동시간 확인 필요')
+          ? h(
+              'p',
+              { class: 'pc-leg' },
+              '이동시간 확인 필요',
+              st.movement
+                ? h('span', { class: 'phone-only' }, ' · 일정 간격 ' + st.movement.gap + '분')
+                : null,
+            )
           : '',
         directions(st) ??
           h(
@@ -156,6 +185,16 @@ export function itinerary(
             null,
             st.movement?.steps.map((step) => h('p', { class: 'pc-leg' }, step.text)),
           ),
+        h(
+          'details',
+          { class: 'phone-only phone-question' },
+          h('summary', null, '현장 질문과 확인 사항'),
+          (st.evidence.length ? st.evidence.map((e) => e.question) : [st.question]).map((q) =>
+            h('p', null, q),
+          ),
+          st.meetingNote ? h('p', null, '기업 담당자와의 미팅은 별도 확인이 필요합니다.') : null,
+          st.mismatch ? h('p', null, st.mismatch) : null,
+        ),
         h(
           'div',
           { class: 'pc-field-actions' },
@@ -169,7 +208,12 @@ export function itinerary(
           next
             ? h(
                 'button',
-                { type: 'button', class: 'btn btn-secondary', onclick: () => selectStop(next.number) },
+                {
+                  type: 'button',
+                  class: 'btn btn-secondary',
+                  'data-next': true,
+                  onclick: () => selectStop(next.number),
+                },
                 '다음 방문지',
               )
             : null,
@@ -198,6 +242,11 @@ export function itinerary(
       );
   function viewStop(n: number) {
     selectStop(n);
+    if (!proposal && window.matchMedia(phoneWidth).matches) {
+      tabs?.querySelector<HTMLButtonElement>(fieldMode ? '[data-mode=field]' : '[data-mode=places]')?.click();
+      tabs?.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({ preventScroll: true });
+      section.scrollIntoView({ block: 'start' });
+    }
     if (proposal && window.matchMedia('(max-width:760px)').matches) {
       caption.scrollIntoView({ block: 'nearest' });
     }
@@ -331,9 +380,10 @@ export function itinerary(
     );
   }
   if (first) selectStop(first.number);
-  return h(
+  const section = h(
     'section',
-    { class: 'pc-itinerary' },
+    { class: 'pc-itinerary', 'data-mode': proposal ? 'proposal' : fieldMode ? 'field' : 'agenda' },
+    tabs,
     fieldMode ? fieldStop : null,
     h(
       'div',
@@ -347,4 +397,5 @@ export function itinerary(
     ),
     h('div', { class: 'pc-venue-map' }, proposal ? null : h('h2', null, '방문 위치'), map, caption),
   );
+  return section;
 }

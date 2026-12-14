@@ -5,13 +5,13 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE 
 const base = process.env.UX_BASE || 'http://127.0.0.1:47684';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 const errors = [];
-mkdirSync('artifacts/ux7', { recursive: true });
+mkdirSync('artifacts/mobile', { recursive: true });
 try {
   for (const width of (process.env.WIDTHS || '390,1440,320,768').split(',').map(Number)) {
     const page = await browser.newPage({
       viewport: { width, height: 880 },
-      isMobile: width <= 430,
-      hasTouch: width <= 430,
+      isMobile: width <= 600,
+      hasTouch: width <= 600,
       deviceScaleFactor: width > 1000 ? 0.72 : 1,
       forcedColors: width === 768 ? 'active' : 'none',
     });
@@ -20,13 +20,13 @@ try {
     const $ = (s) => page.locator(s),
       click = async (text) => {
         const el = page.getByText(text, { exact: true }).first();
-        return width <= 430 ? el.tap() : el.click();
+        return width <= 600 ? el.tap() : el.click();
       };
     async function check(name) {
       await page.evaluate(() => document.fonts.ready);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
       if (w > width + 1) errors.push(name + ' ' + width + ' overflow ' + w);
-      await page.screenshot({ path: 'artifacts/ux7/' + width + '-' + name + '.png' });
+      await page.screenshot({ path: 'artifacts/mobile/' + width + '-' + name + '.png' });
     }
     try {
       await page.goto(base + '/');
@@ -113,6 +113,7 @@ try {
       assert.equal(await $('.pc-choices').locator('[aria-pressed=true]').count(), 1);
       assert.match(await $('.switch-event').first().innerText(), /W218/);
       assert.match(await $('.pc-selected').innerText(), /이동시간 확인 필요/);
+      if (width <= 600) await $('button[data-mode=places]').tap();
       await $('.place-list [data-stop="2"]').click();
       assert.equal(await $('.pc-timeline [data-stop="2"]').getAttribute('aria-pressed'), 'true');
       await $('[data-pass-choice=premium]').click();
@@ -121,10 +122,31 @@ try {
       await click('이 방문안 선택');
       await page.reload();
       await check('example-final');
+      if (width <= 600) {
+        assert(await $('.pc-field-stop').isVisible());
+        assert(!(await $('.pc-timeline').isVisible()));
+        await $('button[data-mode=agenda]').tap();
+        assert(await $('.pc-timeline').isVisible());
+        await check('all-stops');
+      }
       assert.match(await $('.pc-timeline').innerText(), /W232/);
-      if (width === 390) {
+      if (width <= 600) {
+        await $('button[data-mode=field]').tap();
         await click('다음 방문지');
+        await check('next');
+        await page.reload();
         assert.match(await $('.pc-field-stop').innerText(), /4401/);
+        await $('button[data-mode=places]').tap();
+        assert.match(await $('.map-selection').innerText(), /4401/);
+        await check('place');
+        await $('.phone-export summary').tap();
+        const [file] = await Promise.all([page.waitForEvent('download'), click('파일 저장')]);
+        const { readFileSync } = await import('node:fs');
+        const saved = readFileSync(await file.path(), 'utf8');
+        for (const token of ['W232', '4401', '이동시간 확인 필요', '현장 질문', '$350'])
+          assert(saved.includes(token), token);
+        assert(!saved.includes('demo@example.com'));
+        await file.delete();
       }
       await page.goto(base + '/apply');
       await click('방문 조건 입력');

@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE 
 const base = process.env.UX_BASE || 'http://127.0.0.1:47684';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 const errors = [];
-mkdirSync('artifacts/ux7', { recursive: true });
+mkdirSync('artifacts/mobile', { recursive: true });
 try {
   for (const width of [390, 1440])
     for (const scenario of ['robot', 'audio', 'multi', 'pass', 'unpriced', 'unknown']) {
@@ -34,7 +34,7 @@ try {
           false,
           name,
         );
-        await page.screenshot({ path: 'artifacts/ux7/' + width + '-' + name + '.png' });
+        await page.screenshot({ path: 'artifacts/mobile/' + width + '-' + name + '.png' });
       }
       async function checkProposal() {
         await $('.proposal-report').waitFor();
@@ -61,6 +61,7 @@ try {
         }
       }
       async function compare() {
+        if (width <= 600) await $('.step-toggle').tap();
         await page.getByRole('link', { name: '패스 비교', exact: true }).click();
         await $('.pass-report').waitFor();
         assert.equal(
@@ -113,6 +114,7 @@ try {
           await checkProposal();
           assert.match(await text(), /판매 대행사/);
           assert.doesNotMatch(await text(), /구매를 권합니다|이 방문안 선택|방문일을 확인/);
+          if (width <= 600) await $('.step-toggle').tap();
           await page.getByRole('link', { name: '패스 비교', exact: true }).click();
           assert.equal(await $('.pass-row').count(), 0);
           assert.match(await text(), /판매 대행사/);
@@ -168,7 +170,7 @@ try {
           await $('[data-pass-choice=standard]').click();
           await page.goto(base + '/plan');
           assert.match(await $('.final-cover').innerText(), /Premium/);
-          await page.pdf({ path: 'artifacts/ux7/print-' + width + '.pdf', format: 'A4' });
+          await page.pdf({ path: 'artifacts/mobile/print-' + width + '.pdf', format: 'A4' });
         } else {
           await select('goal-0', 'partner');
           await $('#sub-0').selectOption('integrate');
@@ -184,6 +186,7 @@ try {
           await checkProposal();
           assert.match(await text(), /Whispp/);
           if (scenario === 'multi') {
+            if (width <= 600) await $('.date-picker button').last().tap();
             assert.match(await text(), /dSPACE/);
             assert.equal(await $('.pc-selected>section[aria-label]').count(), 2);
           } else {
@@ -202,11 +205,24 @@ try {
             assert.equal(await $('.shared-visits').count(), 0);
           } else {
             assert.equal(await $('.route-day').count(), 2);
+            if (width <= 600) {
+              assert.equal(await $('.route-day:visible').count(), 1);
+              await $('.date-picker button').last().tap();
+              assert.match(await $('.route-day:visible').innerText(), /dSPACE/);
+            }
             assert.match(await $('.verdict-cost strong').innerText(), /^\$350/);
             assert.match(await text(), /dSPACE/);
           }
           await click('이 방문안 선택');
           await page.reload();
+          if (width <= 600 && scenario === 'multi') {
+            assert.equal(await $('.route-day:visible').count(), 1);
+            await $('.date-picker button').last().tap();
+            await page.reload();
+            assert.match(await $('.pc-field-stop:visible').innerText(), /dSPACE/);
+            await $('.date-picker button').first().tap();
+            assert.match(await $('.pc-field-stop:visible').innerText(), /Whispp/);
+          }
           assert.match(await $('.final-cover').innerText(), scenario === 'audio' ? /\$0/ : /\$350/);
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
