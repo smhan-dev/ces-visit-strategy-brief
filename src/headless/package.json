@@ -1,0 +1,12 @@
+{
+  "name": "event-visit-planner",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./headless/index.d.ts",
+      "import": "./headless/index.js"
+    }
+  }
+}

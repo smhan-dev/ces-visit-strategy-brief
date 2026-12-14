@@ -35,7 +35,7 @@ it('추천 요약은 첫 발표가 아니라 주목적에 맞는 실제 방문�
 it('공동 배정 장소의 추천 제목과 제공 역할은 해당 기업의 근거로 연결합니다', () => {
   const { summary } = example({ heldPass: 'standard' });
   assert.match(summary.title, /Whispp/);
-  assert.match(summary.description, /라이선스/);
+  assert.match(summary.description, /WhisppWAVE.*안드로이드 개발 도구/);
   assert.match(summary.location ?? '', /60822/);
 });
 it('발표 중심 일정은 주제와 그 주제에 실제로 배정한 회차 수를 표시합니다', () => {

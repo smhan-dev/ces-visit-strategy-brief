@@ -29,7 +29,7 @@ export function planRecord(plan: PlanRecord) {
       ? note('일반 등록 ' + usd(price.confirmedUpper))
       : null,
     note(plan.registrationDate + ' 등록 기준 · 신청서 ' + plan.version + '차'),
-    plan.ledger !== cesVersion.ledger || plan.rules !== cesVersion.rules
+    !plan.release || Object.entries(cesVersion).some(([key,value])=>plan.release?.[key]!==value)
       ? note('저장 이후 행사 자료 또는 추천 기준이 변경되었습니다. 현재 가격과 장소를 다시 확인하십시오.')
       : null,
     h(

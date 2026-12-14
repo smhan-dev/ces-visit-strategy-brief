@@ -152,6 +152,7 @@ export interface PlanRecord {
   review: boolean;
   label: string;
   purpose: string;
+  release?: Record<string,string>;
   ledger: string;
   rules: string;
   registrationDate: string;

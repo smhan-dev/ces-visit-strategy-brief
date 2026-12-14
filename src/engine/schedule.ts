@@ -1,6 +1,6 @@
 import type { PlanConfig } from '../config.js';
 import type { Activity, Brief, LunchSlot, ZoneId } from './types.js';
-import {assessMovement, type ResolveMovement} from './movement.js';
+import {assessMovement, memoMovement, type ResolveMovement} from './movement.js';
 import { boothWindow } from './eligibility.js';
 import { toMin } from './time.js';
 
@@ -95,6 +95,7 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
   flex.sort((a, b) => a.id.localeCompare(b.id));
 
   const needLunch = lunchRequired(brief, cfg);
+  const mustArrive = new Set(brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId));
   const windows = new Map(flex.map((a) => [a.id, boothWindow(brief, cfg, a)]));
   const step = cfg.slotStepMin;
   const dur = cfg.boothVisitMin;
@@ -110,7 +111,9 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     // 5분 단위가 아닌 방문 제안 시각은 그 시각이어야만 일정이 성립할 때만 쓴다.
     const offGrid = placed.filter((p) => !p.fixed && p.start % cfg.slotStepMin !== 0).length;
     const transitions = placed.slice(1).map((p,i) => transfer(placed[i]!,p.activity,p.start,cfg,brief.date,resolve));
-    const key = [needLunch && !lunch ? 1 : 0, moves, transitions.filter((m) => m.status === 'unknown').length,
+    // A later booth can remove an unverified transfer before a required appointment.
+    const riskyArrivals = transitions.filter((m,i)=>m.status==='unknown' && mustArrive.has(placed[i+1]!.activity.id)).length;
+    const key = [needLunch && !lunch ? 1 : 0, riskyArrivals, moves, transitions.filter((m) => m.status === 'unknown').length,
       transitions.filter((m) => !m.steps.length).length, offGrid, sumStarts];
     if (!best || compareKey(key, best.key) < 0) {
       best = { result: { placed, lunch, lunchRequired: needLunch, moves, sameZoneMoves: same }, key };
@@ -121,14 +124,14 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
   // Try reserving lunch in each gap once, instead of enumerating every five-minute slot.
   const place = (fixedIndex: number, remaining: Activity[], reservedLunch: boolean) => {
     if (fixedIndex === fixed.length && !remaining.length) { evaluate(); return; }
-    if (best && best.key[0] === 0) {
+    if (best && best.key[0] === 0 && best.key[1] === 0) {
       const { moves: movesSoFar } = countMoves(current);
       const remZones = new Set<ZoneId>();
       for (const r of remaining) remZones.add(r.facts.venue.zone!);
       for (let i = fixedIndex; i < fixed.length; i++) remZones.add(fixed[i]!.zone);
       const lastZone = current.at(-1)?.zone;
       const minExtra = remZones.size === 0 ? 0 : lastZone === undefined ? remZones.size - 1 : remZones.has(lastZone) ? remZones.size - 1 : remZones.size;
-      if (movesSoFar + minExtra > best.key[1]) return;
+      if (movesSoFar + minExtra > best.key[2]) return;
     }
     const previous = current.at(-1);
     const insert = (a: Activity, fixedStop: Placed | undefined, rest: Activity[]) => {
@@ -193,4 +196,40 @@ function compareKey(a: number[], b: number[]): number {
     if (a[i]! !== b[i]!) return a[i]! - b[i]!;
   }
   return 0;
+}
+
+/** 같은 의뢰를 여러 구매안으로 계산할 때 일정 배치와 이동 판정 결과를 함께 쓴다. */
+export interface RecommendShared {
+  schedules: Map<string, ScheduleResult | null>;
+  movementSource?: ResolveMovement;
+  movement?: ResolveMovement;
+  stats: { scheduleRuns: number; scheduleReuses: number };
+}
+
+export function createShared(): RecommendShared {
+  return { schedules: new Map(), stats: { scheduleRuns: 0, scheduleReuses: 0 } };
+}
+
+/** 공유 기억 장치를 쓰는 일정 배치 함수. 같은 날·같은 가용 시간·같은 활동 묶음이면 결과를 다시 쓴다. */
+export function sharedScheduler(shared: RecommendShared, brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement) {
+  if (shared.movementSource !== resolve || !shared.movement) {
+    shared.movementSource = resolve;
+    shared.movement = memoMovement(resolve);
+  }
+  const movement = shared.movement;
+  const required = brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId).sort();
+  const prefix = JSON.stringify([brief.date,brief.availStart,brief.availEnd,brief.useExhibitHours,required])+'|';
+  const schedule = (acts: readonly Activity[]) => {
+    const key = prefix + acts.map((a) => a.id).sort().join('|');
+    const cached = shared.schedules.get(key);
+    if (cached !== undefined) {
+      shared.stats.scheduleReuses++;
+      return cached;
+    }
+    shared.stats.scheduleRuns++;
+    const result = scheduleSet([...acts], brief, cfg, movement);
+    shared.schedules.set(key, result);
+    return result;
+  };
+  return { schedule, movement };
 }

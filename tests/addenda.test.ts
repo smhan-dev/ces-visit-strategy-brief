@@ -130,7 +130,7 @@ describe('F-08·F-09·C-04·C-05·C-06 판정과 설명', () => {
     const rec = planCesVisit(base({ heldPass: 'standard', ownedTracks: ['vehicle-tech'], targets: [S('session-vehicle-data-value'), S(HEALTH)] })).rec;
     assert.deepEqual(rec.options[0]!.pass.trackIds, ['Health']);
     const access = rec.reasonPoints.filter((x) => x.kind === 'access').map((x) => x.text);
-    assert.ok(access.some((t) => /^‘The Invisible Health System’에는 Health 트랙/.test(t)));
+    assert.ok(access.some((t) => /^‘The Invisible Health System’.*Abbott.*Humetrix.*에는 Health 트랙/.test(t)));
     assert.ok(access.some((t) => /Turning Vehicle Data Into Value.*이미 구매한 트랙으로 추가 결제 없이/.test(t)));
     assert.ok(access.every((t) => !/Turning Vehicle Data Into Value.*Health 트랙 또는 Premium/.test(t)));
     assert.equal(shortVerdict(rec, ds), 'The Invisible Health System 발표는 Standard 패스로 입장할 수 없습니다.');

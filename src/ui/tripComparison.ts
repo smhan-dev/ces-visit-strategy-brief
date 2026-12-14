@@ -173,7 +173,8 @@ export function purchaseConclusion(
   else if (trip.recommendationState === 'check-price') title = '구매 전 가격 확인이 필요합니다.';
   else if (selected) {
     const held = selected.pass?.options.some((o) => o.id === 'held-standard' || o.id === 'held-premium');
-    if (selected.price.state === 'over-target')
+    if(selected.purchasePlanId==='held-external')title='보유한 외부 행사 티켓으로 방문할 수 있습니다.';
+    else if (selected.price.state === 'over-target')
       title = purchaseName(selected) + ' 이용 시 희망 예산을 초과합니다.';
     else if (held)
       title = selected.separateTickets.some((t) => !t.alreadyOwned)

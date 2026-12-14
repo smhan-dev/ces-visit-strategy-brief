@@ -1,15 +1,17 @@
 import { PLAN_CONFIG as cfg } from '../../config.js';
 import { PRICING } from '../../data/pricing.js';
+import { checkBudget } from '../../engine/costs.js';
+import { toMin } from '../../engine/time.js';
 import { budgetPolicy } from '../../engine/admission.js';
 import { evaluateEligibility } from '../../engine/eligibility.js';
 import { priceOfPurchases, type PassPlanPrice } from '../../engine/passPlans.js';
-import { createShared, sharedScheduler } from '../../engine/recommend.js';
+import { createShared, sharedScheduler, transfer } from '../../engine/schedule.js';
 import { mergeTargets, questionFor, relevance } from '../../engine/scoring.js';
-import { transfer } from '../../engine/schedule.js';
 import type { Brief, LunchSlot, PassAnalysis, Stop } from '../../engine/types.js';
 import { briefToDraft, validateAll, type BriefDraft, type FieldError } from '../../engine/validate.js';
 import { allocateTrip, compareOrder, type TripCandidate } from '../../headless/trip.js';
 import { planCesDay, prepareCesVisit } from './dayPlan.js';
+import { supportsOccurrence } from './intent.js';
 import { visitChoices } from './visits.js';
 import { CES_DATASET } from './program.js';
 import { cesPurchasePlans } from './purchasePlans.js';
@@ -160,6 +162,8 @@ function singleDay(brief: Brief, legacy: ReturnType<typeof planCesDay>): TripPla
 }
 
 export interface VisitPolicy {
+  shared: ReturnType<typeof createShared>;
+  activityPreference?: 'booth' | 'session' | 'balanced';
   ranks: Map<string, number>;
   groups: string[][];
   reasons: Map<string, string[]>;
@@ -177,6 +181,33 @@ type PlanningContext = Pick<
   selection: Pick<ReturnType<typeof prepareCesVisit>['selection'], 'brief' | 'dropped'>;
 };
 
+function externalOnly(brief: Brief): PassAnalysis {
+  const label = '보유 외부 행사 티켓';
+  const spend = { known: 0, unknown: [] };
+  return {
+    mode: 'held-covers',
+    trackIds: [],
+    trackNames: [],
+    breakEvenAddonUsd: null,
+    tier: null,
+    phrase: label,
+    shortLabel: label,
+    options: [
+      {
+        id: 'held-external',
+        label,
+        shortLabel: label,
+        listPrice: null,
+        spend,
+        conditional: null,
+        unavailable: null,
+        budget: checkBudget(spend, brief.budgetUsd, null),
+        notes: ['외부 행사만 방문하므로 CES 입장권을 추가하지 않습니다.'],
+      },
+    ],
+  };
+}
+
 export function scheduleTrip(
   briefs: Brief[],
   context: PlanningContext,
@@ -188,7 +219,7 @@ export function scheduleTrip(
   const priorities = new Map(wishes.filter((t) => t.kind !== 'meeting').map((t) => [t.refId, t.priority]));
   const required = mergeTargets(targets).filter((t) => t.kind !== 'meeting' && t.priority === 'must');
   const byId = new Map(dataset.activities.map((a) => [a.id, a]));
-  const shared = createShared();
+  const shared = policyRules?.shared ?? createShared();
   const schedulers = briefs.map((b) => sharedScheduler(shared, b, cfg, dataset.movement));
   const eligible = new Map<string, number[]>();
   const candidates: TripCandidate[] = [];
@@ -200,10 +231,10 @@ export function scheduleTrip(
     )
       continue;
     const priority = priorities.get(a.id);
-    const rel = relevance(a, brief, dataset);
+    const rel = policyRules ? undefined : relevance(a, brief, dataset);
     const suggested = policyRules
       ? policyRules.ranks.has(a.id)
-      : a.type !== 'booth' && (rel.autoCandidate || suggestedSessions.has(a.id));
+      : a.type !== 'booth' && (rel?.autoCandidate || suggestedSessions.has(a.id));
     if (!priority && !suggested) continue;
     const dayIndexes = briefs.flatMap((b, i) => (evaluateEligibility(a, b, cfg).eligible ? [i] : []));
     eligible.set(a.id, dayIndexes);
@@ -215,7 +246,7 @@ export function scheduleTrip(
         objectiveRank: policyRules?.ranks.get(a.id) ?? a.planner.objectiveRank,
         score: policyRules
           ? 1 + Number(a.planner.roles.includes(brief.role))
-          : rel.score + (suggestedSessions.has(a.id) ? 3 : 0),
+          : rel!.score + (suggestedSessions.has(a.id) ? 3 : 0),
       });
   }
   // With no candidates on any other day the same daily request must yield the same alternatives.
@@ -252,21 +283,54 @@ export function scheduleTrip(
     )
       continue;
     const allowed = candidates.filter((c) => spec.admits(byId.get(c.id)!));
-    // Apply the existing automatic shortlist per day, preserving every explicit visit.
-    const autoIds = new Set(
-      briefs.flatMap((_, i) =>
-        allowed
-          .filter((c) => c.priority === 'suggested' && c.dayIndexes.includes(i))
-          .sort(
-            (a, b) =>
-              (a.objectiveRank ?? Infinity) - (b.objectiveRank ?? Infinity) ||
-              b.score - a.score ||
-              a.id.localeCompare(b.id),
-          )
-          .slice(0, cfg.maxPool)
-          .map((c) => c.id),
-      ),
-    );
+    const autoIds = new Set<string>();
+    for (const [i] of briefs.entries()) {
+      const day = allowed.filter((c) => c.priority === 'suggested' && c.dayIndexes.includes(i));
+      const fixed = (c: TripCandidate) => byId.get(c.id)!.facts.timing;
+      const end = (c: TripCandidate) => {
+        const timing = fixed(c);
+        return timing.kind === 'fixed' ? timing.end : '';
+      };
+      const order = (a: TripCandidate, b: TripCandidate) =>
+        (a.objectiveRank ?? Infinity) - (b.objectiveRank ?? Infinity) ||
+        b.score - a.score ||
+        a.id.localeCompare(b.id);
+      day.sort(order);
+      if (!policyRules || day.length <= cfg.maxPool) {
+        for (const c of day.slice(0, cfg.maxPool)) autoIds.add(c.id);
+        continue;
+      }
+      // Keep a feasible set of different times before filling spare positions.
+      // Pool size is small; the final choice still uses the joint trip allocator.
+      const talks = day
+        .filter((c) => fixed(c).kind === 'fixed')
+        .sort(
+          (a, b) =>
+            (a.objectiveRank ?? Infinity) - (b.objectiveRank ?? Infinity) ||
+            end(a).localeCompare(end(b)) ||
+            order(a, b),
+        );
+      const booths = day.filter((c) => fixed(c).kind === 'flexible');
+      const packed: string[] = [];
+      const others: string[] = [];
+      for (const talk of talks) {
+        if (packed.length < cfg.maxStops && fits(i, [...packed, talk.id])) packed.push(talk.id);
+        else others.push(talk.id);
+      }
+      const pref = policyRules.activityPreference;
+      const boothQuota =
+        pref === 'booth' ? cfg.maxStops : pref === 'session' ? 1 : pref === 'balanced' ? 3 : 2;
+      const quota = Math.min(boothQuota, booths.length);
+      const selected = new Set([
+        ...booths.slice(0, quota).map((c) => c.id),
+        ...packed.slice(0, cfg.maxPool - quota),
+      ]);
+      for (const id of [...packed, ...others, ...booths.map((c) => c.id)]) {
+        if (selected.size >= cfg.maxPool) break;
+        selected.add(id);
+      }
+      for (const id of selected) autoIds.add(id);
+    }
     // A dense first topic must not crowd out every representative of another goal.
     if (policyRules)
       for (const group of policyRules.groups) {
@@ -286,12 +350,29 @@ export function scheduleTrip(
       return { ...c, preferred: alternative || !!spec.prefersActivity?.(a) };
     });
     const memo = new Map<string, { pass: PassAnalysis; price: PassPlanPrice }>();
+    // An edition-wide CES quote changes only with actual paid entitlements.
+    const chargeKey = new Map(
+      allowed.map(({ id }) => {
+        const a = byId.get(id)!.facts.access;
+        return [
+          id,
+          a.kind === 'track' ? 'track/' + a.trackId : a.kind === 'separate-ticket' ? 'ticket/' + id : null,
+        ];
+      }),
+    );
     function quote(ids: string[]) {
-      const key = JSON.stringify([...ids].sort());
+      const billable = ids.filter((id) => byId.get(id)!.facts.program?.externalFee == null);
+      const key = billable.length
+        ? JSON.stringify([...new Set(billable.map((id) => chargeKey.get(id)).filter(Boolean))].sort())
+        : 'external';
       let cached = memo.get(key);
       if (!cached) {
         // CES registration and track entitlements cover the edition. Tickets are keyed by occurrence.
-        const pass = spec.quote(activities(ids), brief, dataset, PRICING);
+        const internal = activities(billable);
+        const pass =
+          ids.length && !internal.length
+            ? externalOnly(brief)
+            : spec.quote(internal, brief, dataset, PRICING);
         cached = { pass, price: priceOfPurchases(pass.options, brief.budgetUsd, policy) };
         memo.set(key, cached);
       }
@@ -328,7 +409,7 @@ export function scheduleTrip(
                     ).status === 'unknown',
                 );
               });
-              merit.splice(1, 0, Number(atRisk));
+              merit.unshift(Number(atRisk));
               if (minimizeTracks) merit.push(ids.length ? quote(ids).pass.trackIds.length : 0);
               return merit;
             }
@@ -413,8 +494,8 @@ export function scheduleTrip(
           return { id: t.refId, reason };
         });
       return {
-        id: spec.id,
-        purchasePlanId: spec.id,
+        id: pass?.options[0]?.id === 'held-external' ? 'held-external' : spec.id,
+        purchasePlanId: pass?.options[0]?.id === 'held-external' ? 'held-external' : spec.id,
         label: pass?.phrase ?? spec.label,
         days,
         price,
@@ -464,14 +545,13 @@ export function planCesTrip(input: CesTripBrief | Brief) {
 // Keep their explicit activities, but do not promote a secondary-only trip.
 function legacyPrimary(brief: Brief, context: Pick<ReturnType<typeof prepareCesVisit>, 'objectiveGroups'>) {
   if (!brief.additionalObjectives?.length || brief.counterpart === 'other') return;
-  const direct = new Set(
-    context.objectiveGroups[0]!.matches.flatMap((m) => m.priority.map((c) => c.company.id)),
-  );
+  const matches = context.objectiveGroups[0]!.matches.flatMap((m) => m.priority);
+  const direct = new Set(matches.map((m) => m.company.id));
   const ids = new Set(
     [...direct].flatMap((id) => visitChoices(id).flatMap((v) => (v.activityId ? [v.activityId] : []))),
   );
   for (const a of CES_DATASET.activities)
-    if (a.facts.program?.registrations.some((r) => direct.has(r.id))) ids.add(a.id);
+    if (a.facts.program && matches.some((m) => supportsOccurrence(m, a.facts.program!))) ids.add(a.id);
   return ids;
 }
 
@@ -582,6 +662,8 @@ export function decide(
         activityId: t.refId,
         date: timing.date,
         title: facts!.title,
+        start: timing.start,
+        end: timing.end,
         priority: t.priority,
         additional: owned ? 0 : amount,
         owned,
@@ -589,8 +671,21 @@ export function decide(
       },
     ];
   });
-  const externalSubtotal = Number(externalTickets.reduce((n, t) => n + t.additional, 0).toFixed(2));
   const plans = scheduled.map((p) => {
+    const externalConflicts = externalTickets.flatMap((ticket) => {
+      const stops = p.days.find((d) => d.date === ticket.date)?.stops ?? [];
+      if (stops.some((s) => s.activityId === ticket.activityId)) return [];
+      const conflicts = stops.filter((s) => s.start < toMin(ticket.end) && s.end > toMin(ticket.start));
+      return conflicts.length
+        ? [{ id: ticket.activityId, overlaps: conflicts.map((s) => s.activityId) }]
+        : [];
+    });
+    const externalSubtotal = Number(
+      externalTickets
+        .filter((t) => !externalConflicts.some((c) => c.id === t.activityId))
+        .reduce((sum, t) => sum + t.additional, 0)
+        .toFixed(2),
+    );
     const withExternal =
       !externalSubtotal || !p.pass
         ? null
@@ -602,7 +697,7 @@ export function decide(
             first.budgetUsd,
             budgetPolicy(first.budgetPolicy),
           );
-    return { ...p, withExternal };
+    return { ...p, withExternal, externalConflicts };
   });
   const limit = first.budgetPolicy === 'limit' && first.budgetUsd !== null;
   const available = plans.filter((p) => p.pass && p.price.state !== 'unavailable');
@@ -661,7 +756,8 @@ export function decide(
         : complete;
   const priceChecks = possible.flatMap((p) => {
     const lower = p.price.knownLower;
-    if (lower === null || !p.price.unknown.length || p.price.conditional) return [];
+    if (lower === null || !p.price.unknown.length || p.price.conditional || p.pass?.pendingTrackIds?.length)
+      return [];
     const sameVisits = (other: TripPlan) =>
       other.days
         .flatMap((d) => d.activityIds)

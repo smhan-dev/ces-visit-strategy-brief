@@ -19,7 +19,8 @@ export function comparePurchases<T extends PurchaseOption>(options: readonly T[]
   const exceeds = budget !== null && (lower > budget || (lower === budget && openLower));
   const state = !available.length ? 'unavailable' :
     exceeds ? (policy === 'limit' ? 'over-limit' : 'over-target') :
-    !best || (budget !== null && upper > budget) ? 'unconfirmed' : 'confirmed';
+    !best ? 'unconfirmed' :
+    budget !== null && upper > budget ? (policy === 'limit' ? 'unconfirmed' : 'over-target') : 'confirmed';
   return {state, best, lower, openLower, upper, cheapestKnown: !!best && lower === upper} as const;
 }
 

@@ -19,14 +19,32 @@ export function objectiveOrder(
   const levels = [...new Set(groups.map((g) => g.rank))].sort((a, b) => a - b);
   if (levels[0] !== 1 || levels.some((r) => !Number.isSafeInteger(r)))
     throw new RangeError('주목적과 추가 목적 순위를 확인하십시오.');
-  const byLevel = levels.map((rank) => groups.filter((g) => g.rank === rank));
+  // Compile the reverse index once per request. Each candidate set then touches
+  // only its own activities, even for large automatic sector queries.
+  const links = new Map<string, number[]>();
+  const rankIndex = groups.map((g) => levels.indexOf(g.rank));
+  groups.forEach((group, index) => {
+    for (const id of group.activityIds) {
+      const list = links.get(id) ?? [];
+      list.push(index);
+      links.set(id, list);
+    }
+  });
   const direct = new Set(requested);
   return (ids: readonly string[]) => {
-    const selected = new Set(ids);
-    const counts = byLevel.map(
-      (list) => -list.filter((g) => g.activityIds.some((id) => selected.has(id))).length,
-    );
-    counts.splice(1, 0, -[...direct].filter((id) => selected.has(id)).length);
+    const credits = new Set<number>();
+    const counts = levels.map(() => 0);
+    let selected = 0;
+    for (const id of new Set(ids)) {
+      if (direct.has(id)) selected++;
+      for (const index of links.get(id) ?? []) {
+        if (credits.has(index)) continue;
+        credits.add(index);
+        const slot = rankIndex[index]!;
+        counts[slot] = counts[slot]! - 1;
+      }
+    }
+    counts.splice(1, 0, -selected);
     return counts;
   };
 }

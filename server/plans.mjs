@@ -45,6 +45,8 @@ function validate(q, profile) {
     'heldPass',
     'ownedTracks',
     'ownedTickets',
+    'externalWindows',
+    'mode',
     'delegation',
     'role',
     'budgetUsd',
@@ -68,6 +70,8 @@ function validate(q, profile) {
       'topics',
       'categories',
       'markets',
+      'standard',
+      'requiredUse',
       'useSector',
       'rank',
     ]);
@@ -88,6 +92,7 @@ function validate(q, profile) {
       if (list(goal[field], 60).some((v) => typeof v !== 'string' || v.length > 120)) invalid(field);
     }
   }
+  for(const window of list(q.externalWindows,8)) only(window,['activityId','start','end']);
   list(q.visitDays, 6);
   for (const t of list(q.targets, 60)) {
     only(t, ['kind', 'priority', 'refId']);
@@ -145,6 +150,15 @@ export async function saveVersion(db, user, body) {
     review: reviewRequired(trip, p),
     label: p.label,
     purpose: [q.primary, ...(q.additional ?? [])].map((g) => goals[g.goal]).join(' · '),
+    requestId:q.requestId,
+    release:trip.version,
+    recommendedPlanId:trip.recommendedPlanId,
+    recommendationState:trip.recommendationState,
+    primaryStatus:trip.primaryStatus,
+    pendingTrackIds:p.pass.pendingTrackIds??[],
+    externalTickets:trip.externalTickets,
+    externalConflicts:p.externalConflicts,
+    withExternal:p.withExternal,
     ledger: trip.version.ledger,
     rules: trip.version.rules,
     registrationDate: trip.registrationDate,
@@ -160,6 +174,8 @@ export async function saveVersion(db, user, body) {
           activityId: s.activityId,
           occurrenceId: s.occurrenceId,
           companyIds: s.companyIds,
+          evidence:s.evidence,
+          mismatch:s.mismatch,
           date: day.date,
           start: toHHMM(s.start),
           end: toHHMM(s.end),
@@ -177,6 +193,9 @@ export async function saveVersion(db, user, body) {
     warnings: [
       ...new Set([
         ...p.review,
+        ...(p.pass.pendingTrackIds?.length?['유료 회차와 판매 상품의 연결을 확인해야 합니다.']:[]),
+        ...p.externalConflicts.map(c=>(trip.externalTickets.find(t=>t.activityId===c.id)?.title??'외부 행사')+' · 선택 일정과 겹쳐 별도 금액 합계에서 제외했습니다.'),
+        ...p.days.flatMap(d=>d.stops.flatMap(s=>s.mismatch?[s.mismatch]:[])),
         ...trip.pendingChecks.map((c) => c.reason),
         ...p.missedMust.map((m) => m.reason),
         ...p.days.flatMap((d) => d.stops.flatMap((s) => (s.meetingNote ? [s.meetingNote] : []))),

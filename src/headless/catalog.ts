@@ -1,11 +1,17 @@
 import type { CompanyCatalog, CompanyRequest } from '../engine/companyMatch.js';
 import type { MovementLeg, VisitTiming } from './schedule.js';
 
+export interface EventPrice {
+  amount: number | null;
+  /** Only for a price not yet published. A positive fee is strictly above knownLower. */
+  knownLower?: number;
+  positiveFee?: boolean;
+}
 export interface EventPass {
   id: string;
   name: string;
   // Inclusive local sale dates. A null amount denotes an explicitly unconfirmed price.
-  sales: readonly { from: string; through: string; amount: number | null; sourceId: string }[];
+  sales: readonly (EventPrice & { from: string; through: string; sourceId: string })[];
 }
 
 export interface VisitActivity {
@@ -51,11 +57,10 @@ export interface EventRequest {
 }
 
 /** One optional, source-backed checkout quote for this customer, in the edition's currency. */
-export interface EventOffer {
+export interface EventOffer extends EventPrice {
   id: string;
   name: string;
   passIds: readonly string[]; // newly acquired entitlements
-  amount: number | null;
   sourceId: string;
 }
 export interface EventRules {
