@@ -3767,6 +3767,86 @@ export const visitFacts = [
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
     "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YWENkQAP",
+    "places": [
+      {
+        "number": "30632",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002P2DTBIA3",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Oty2sQAB",
+    "places": [
+      {
+        "number": "Zeno 4806",
+        "site": "Venetian Campus, Venetian Expo, Level 4",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=Y&level=4",
+        "floor": "Y",
+        "level": "4",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001MeuIAAAZ",
+    "places": [
+      {
+        "number": "21345",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
   }
 ];
 export const shuttle = {

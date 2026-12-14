@@ -1,6 +1,38 @@
 // 기업·전시사 원장에서 생성합니다. 조사 시점과 원문 위치를 유지합니다.
-export const checkedVersion = "2026-12-14T17:35:37+09:00 / 명부 2026-12-14";
+export const checkedVersion = "2026-12-14T17:56:53+09:00 / 명부 2026-12-14";
 export const reviewedProducts: Readonly<Record<string, string[]>> = {
+  "0013A00001eXqrVQAS": [
+    "vehicle-sensor",
+    "vehicle-software"
+  ],
+  "0013000001KaMCFAA3": [
+    "computing",
+    "iot"
+  ],
+  "0013000000JA0suAAD": [
+    "audio"
+  ],
+  "0013000001KaMcEAAV": [
+    "connectivity"
+  ],
+  "0013000001KYVUxAAP": [
+    "health",
+    "wearable"
+  ],
+  "0014V00003sqC7EQAU": [
+    "smart-home"
+  ],
+  "001Pp00001audzAIAQ": [
+    "delivery",
+    "physical-ai"
+  ],
+  "001Pp00002UldbXIAR": [
+    "accessibility"
+  ],
+  "0014V00003NBBl9QAH": [
+    "accessibility",
+    "audio"
+  ],
   "0013A00001YWGF4QAP": [
     "iot",
     "fleet",
@@ -420,6 +452,18 @@ export const reviewedProducts: Readonly<Record<string, string[]>> = {
   ],
   "001Pp00002d0Aj3IAE": [
     "battery"
+  ],
+  "0013A00001YWENkQAP": [
+    "audio"
+  ],
+  "001Pp00002P2DTBIA3": [
+    "smart-home"
+  ],
+  "0014V00003Oty2sQAB": [
+    "computing"
+  ],
+  "0013000001MeuIAAAZ": [
+    "computing"
   ]
 };
 export const companies = [
@@ -482,7 +526,43 @@ export const companies = [
       "source": "https://www.dspace.com/en/inc/home/company/events/othertradeshows/ces-2027.cfm",
       "section": "Meet with our top experts, request a meeting!"
     },
-    "business": null
+    "business": {
+      "text": "카메라·레이더·라이다의 원시 데이터를 실시간으로 모사하고 센서 제어기에 입력하는 검증 장비를 제공합니다.",
+      "source": "https://www.dspace.com/en/inc/home/products/special_solutions/esi_unit.cfm",
+      "section": "Environment Sensor Interface Unit · 원시 데이터 모사 및 입력 안내",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "validate",
+        "products": [
+          "vehicle-sensor"
+        ],
+        "question": "시험할 센서의 원시 데이터 형식과 실시간 모사 장비의 연결 조건은 무엇입니까?",
+        "evidence": {
+          "text": "카메라·레이더·라이다의 원시 데이터를 실시간으로 모사하고 센서 제어기에 입력하는 검증 장비를 제공합니다.",
+          "source": "https://www.dspace.com/en/inc/home/products/special_solutions/esi_unit.cfm",
+          "section": "Environment Sensor Interface Unit · 원시 데이터 모사 및 입력 안내",
+          "checked": "2026-12-14"
+        },
+        "uses": [
+          "차량 센서 검증"
+        ]
+      },
+      {
+        "goal": "validate",
+        "products": [
+          "vehicle-software"
+        ],
+        "question": "차량 제어 소프트웨어의 반복 검증을 위해 어떤 시험 환경을 구성할 수 있습니까?",
+        "evidence": {
+          "text": "GM의 운전 보조 기능 검증 사례에서 실시간 모사 장비와 차량 제어기 연결, 가상 도로 환경 구성을 설명합니다.",
+          "source": "https://www.dspace.com/en/pub/home/applicationfields/stories/testing-adas-ad.cfm",
+          "section": "GM 사례 · 실시간 HIL 장비 목록 및 Automotive Simulation Models 문단",
+          "checked": "2026-12-14"
+        }
+      }
+    ]
   },
   {
     "id": "0013000001N9idyAAB",
@@ -546,7 +626,28 @@ export const companies = [
       "source": "https://www.ceva-ip.com/events/ces-2027/",
       "section": "Book a meeting"
     },
-    "business": null
+    "business": {
+      "text": "2019년 무선 오디오 프로세서에 블루투스 IP를 제공한 계약 사례입니다. 현재 동일한 조건의 신규 계약 가능 여부는 미확인입니다.",
+      "source": "https://www.ceva-ip.com/press/mvsilicon-license-and-deploy-ceva-bluetooth-ip-in-its-latest-wireless-audio-platform/",
+      "section": "2019년 5월 22일 발표 첫 문단 · MVSILICON 도입 사례",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "license",
+        "products": [
+          "connectivity"
+        ],
+        "question": "기존 블루투스 IP 계약과 비교해 현재 신규 고객에게 제공되는 제품과 조건은 무엇입니까?",
+        "evidence": {
+          "text": "2019년 무선 오디오 프로세서에 블루투스 IP를 제공한 계약 사례입니다. 현재 동일한 조건의 신규 계약 가능 여부는 미확인입니다.",
+          "source": "https://www.ceva-ip.com/press/mvsilicon-license-and-deploy-ceva-bluetooth-ip-in-its-latest-wireless-audio-platform/",
+          "section": "2019년 5월 22일 발표 첫 문단 · MVSILICON 도입 사례",
+          "checked": "2026-12-14"
+        },
+        "supportingRole": true
+      }
+    ]
   },
   {
     "id": "0014V00003OuDeHQAV",
@@ -703,7 +804,27 @@ export const companies = [
       "source": "https://www.iis.fraunhofer.de/en/muv/2027/ces-2027/meet.html",
       "section": "Book a meeting with a Fraunhofer IIS representative"
     },
-    "business": null
+    "business": {
+      "text": "스마트 스피커와 모바일 기기의 프로세서에 오디오 코덱을 구현하기 위한 개발 도구를 제공합니다.",
+      "source": "https://www.iis.fraunhofer.de/en/ff/amm/impl.html",
+      "section": "Optimized DSP/Embedded Implementations · Core Design Kits 문단",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "audio"
+        ],
+        "question": "스마트 스피커용 코덱을 구현할 때 필요한 프로세서 사양과 지원 범위는 무엇입니까?",
+        "evidence": {
+          "text": "스마트 스피커와 모바일 기기의 프로세서에 오디오 코덱을 구현하기 위한 개발 도구를 제공합니다.",
+          "source": "https://www.iis.fraunhofer.de/en/ff/amm/impl.html",
+          "section": "Optimized DSP/Embedded Implementations · Core Design Kits 문단",
+          "checked": "2026-12-14"
+        }
+      }
+    ]
   },
   {
     "id": "0013000001KaMcEAAV",
@@ -738,7 +859,32 @@ export const companies = [
       "source": "https://www.silabs.com/about-us/events",
       "section": "Interested in connecting?"
     },
-    "business": null
+    "business": {
+      "text": "Google Home과 연동하는 Matter 기기 개발을 위해 저전력 무선 연결과 개발 지원을 제공합니다.",
+      "source": "https://www.silabs.com/ecosystems/speed-development-for-the-google-home-ecosystem",
+      "section": "Why Partner with Silicon Labs for Matter and Google Home?",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "smart-home",
+          "iot",
+          "connectivity"
+        ],
+        "question": "Google Home용 Matter 기기 개발에 필요한 무선 모듈과 기술 지원 범위는 무엇입니까?",
+        "evidence": {
+          "text": "Google Home과 연동하는 Matter 기기 개발을 위해 저전력 무선 연결과 개발 지원을 제공합니다.",
+          "source": "https://www.silabs.com/ecosystems/speed-development-for-the-google-home-ecosystem",
+          "section": "Why Partner with Silicon Labs for Matter and Google Home?",
+          "checked": "2026-12-14"
+        },
+        "standards": [
+          "Matter"
+        ]
+      }
+    ]
   },
   {
     "id": "0013A00001W62OhQAJ",
@@ -941,7 +1087,27 @@ export const companies = [
       "checked": "2026-12-14"
     },
     "meeting": null,
-    "business": null
+    "business": {
+      "text": "Withings는 자사 기기의 건강 지표를 원격 모니터링과 전자의무기록, 소비자 앱에 연결하는 API를 제공합니다.",
+      "source": "https://developer.withings.com/",
+      "section": "Partner Hub · 기기와 건강 지표 연동 개요",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "health"
+        ],
+        "question": "건강 데이터 연동 시 필요한 기기 모델과 사용자 동의 및 상업용 계약 범위는 무엇입니까?",
+        "evidence": {
+          "text": "Withings는 자사 기기의 건강 지표를 원격 모니터링과 전자의무기록, 소비자 앱에 연결하는 API를 제공합니다.",
+          "source": "https://developer.withings.com/",
+          "section": "Partner Hub · 기기와 건강 지표 연동 개요",
+          "checked": "2026-12-14"
+        }
+      }
+    ]
   },
   {
     "id": "0013A00001a14TiQAI",
@@ -990,7 +1156,31 @@ export const companies = [
     },
     "participation": null,
     "meeting": null,
-    "business": null
+    "business": {
+      "text": "iOS용 Matter 개발 도구의 하위 기기 연결 절차를 제공합니다. 하위 기기 제어 전에 Aqara Matter 허브를 통한 연결이 필요합니다.",
+      "source": "https://opendoc.aqara.com/en/docs/SDKDevelopment/IOSDevelopmentGuide/Mattercategory/MatterSDKintegration.html",
+      "section": "Matter Category SDK Integration · 지원 범위와 하위 기기 연결 제약",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "smart-home",
+          "iot"
+        ],
+        "question": "기기 구성에 필요한 허브와 앱 연동 절차, 권한 조건은 무엇입니까?",
+        "evidence": {
+          "text": "iOS용 Matter 개발 도구의 하위 기기 연결 절차를 제공합니다. 하위 기기 제어 전에 Aqara Matter 허브를 통한 연결이 필요합니다.",
+          "source": "https://opendoc.aqara.com/en/docs/SDKDevelopment/IOSDevelopmentGuide/Mattercategory/MatterSDKintegration.html",
+          "section": "Matter Category SDK Integration · 지원 범위와 하위 기기 연결 제약",
+          "checked": "2026-12-14"
+        },
+        "standards": [
+          "Matter"
+        ]
+      }
+    ]
   },
   {
     "id": "001Pp00002VSxrxIAD",
@@ -1457,7 +1647,23 @@ export const companies = [
       "text": "브랜드에 로봇 기반 배송 또는 광고 서비스를 제공하는 사업자입니다.",
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001audzAIAQ",
       "section": "CES 2027 전시사 프로필의 회사 소개"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "buy",
+        "products": [
+          "connectivity"
+        ],
+        "question": "통신망 제휴 외에 로봇용 통신 부품을 직접 도입하거나 시험할 계획이 있습니까?",
+        "evidence": {
+          "text": "2026년 12월 11일 T-Mobile의 5G Advanced 통신망과 자율주행 로봇을 결합하는 다년간 제휴를 발표했습니다. 타사 부품의 신규 매입 여부는 미확인입니다.",
+          "source": "https://ir.serverobotics.com/news-releases/news-release-details/serve-robotics-and-t-mobile-announce-strategic-partnership",
+          "section": "2026년 12월 11일 공동 발표 첫 문단",
+          "checked": "2026-12-14"
+        },
+        "supportingRole": true
+      }
+    ]
   },
   {
     "id": "001Pp00002HtmPNIAZ",
@@ -1628,7 +1834,22 @@ export const companies = [
       "text": "교통·영상 플랫폼 기업과의 협력 사례가 있습니다.",
       "source": "https://www.signapse.ai/about",
       "section": "Our Partners / Digital and Technology Excellence in Transport"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "accessibility"
+        ],
+        "question": "당사 안내 화면에서 지원 언어와 전달 지연, 사용량별 비용은 어떻게 됩니까?",
+        "evidence": {
+          "text": "SignStream API는 짧은 문장을 영국·미국·독일 수어 영상으로 변환해 안내 화면이나 방송 등에 연결할 수 있도록 합니다. 한국 수어 지원은 이 자료에서 확인되지 않습니다.",
+          "source": "https://www.signapse.ai/signstream-api",
+          "section": "SignStream API 제공 언어와 적용 화면 안내",
+          "checked": "2026-12-14"
+        }
+      }
+    ]
   },
   {
     "id": "001Pp00002Rkwq3IAB",
@@ -1725,7 +1946,48 @@ export const companies = [
       "text": "기기 제조사와 반도체 파트너에 소프트웨어를 라이선스합니다.",
       "source": "https://ces.vporoom.com/2026-12-02-Whispp-Unveils-On-Device-Edge-AI-to-Address-Privacy-Gaps-in-Everyday-Calling",
       "section": "About Whispp"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "audio"
+        ],
+        "question": "스마트폰의 기존 오디오 처리 과정에 연결할 때 기기 사양과 지연 시간은 어떻게 됩니까?",
+        "evidence": {
+          "text": "WhisppWAVE for Mobile은 기존 오디오 처리 과정에 연결하는 안드로이드 개발 도구로, 기기에서 음성을 처리합니다.",
+          "source": "https://www.whispp.com/products/whispp-wave-for-mobile",
+          "section": "How to integrate · Android SDK 문단",
+          "checked": "2026-12-14"
+        }
+      },
+      {
+        "goal": "integrate",
+        "products": [
+          "wearable"
+        ],
+        "question": "착용 기기와 연결된 휴대전화 중 어디에서 음성을 처리하도록 구성할 수 있습니까?",
+        "evidence": {
+          "text": "착용 기기와 휴대전화 사이의 음성 경로에 WhisppWAVE를 연동할 수 있습니다.",
+          "source": "https://www.whispp.com/products/whispp-wave-for-wearables",
+          "section": "How to integrate · 착용 기기와 휴대전화 간 음성 처리",
+          "checked": "2026-12-14"
+        }
+      },
+      {
+        "goal": "license",
+        "products": [
+          "audio"
+        ],
+        "question": "기기 제조사에 제공하는 음성 재구성 소프트웨어의 사용권 조건은 무엇입니까?",
+        "evidence": {
+          "text": "기기 제조사와 반도체 파트너에 소프트웨어를 라이선스합니다.",
+          "source": "https://ces.vporoom.com/2026-12-02-Whispp-Unveils-On-Device-Edge-AI-to-Address-Privacy-Gaps-in-Everyday-Calling",
+          "section": "About Whispp",
+          "checked": "2026-12-07"
+        }
+      }
+    ]
   },
   {
     "id": "001Pp000002LDHFIA4",
@@ -1922,7 +2184,57 @@ export const companies = [
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
       "section": "CES 2027 전시사 프로필 회사 소개 1·2·4문장 · LiionIQ 도입 제품과 라이선스 파트너 모집",
       "checked": "2026-12-07"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "charging",
+          "battery-data"
+        ],
+        "question": "당사의 충전기나 배터리 구동 제품에 LiionIQ를 적용할 때 필요한 기술 조건과 라이선스 범위는 무엇입니까?",
+        "evidence": {
+          "text": "하드웨어 브랜드가 충전기와 배터리 구동 제품에 LiionIQ를 도입하며, 신규 라이선스 파트너를 모집합니다.",
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+          "section": "CES 2027 전시사 프로필 회사 소개 1·2·4문장 · LiionIQ 도입 제품과 라이선스 파트너 모집",
+          "checked": "2026-12-07"
+        },
+        "relatedProducts": [
+          "battery"
+        ]
+      },
+      {
+        "goal": "license",
+        "products": [
+          "charging",
+          "battery-data"
+        ],
+        "question": "제품군별 사용권 비용과 배터리 데이터 이용 범위는 어떻게 정합니까?",
+        "evidence": {
+          "text": "하드웨어 브랜드가 충전기와 배터리 구동 제품에 LiionIQ를 도입하며, 신규 라이선스 파트너를 모집합니다.",
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+          "section": "CES 2027 전시사 프로필 회사 소개 1·2·4문장 · LiionIQ 도입 제품과 라이선스 파트너 모집",
+          "checked": "2026-12-07"
+        }
+      },
+      {
+        "goal": "explore",
+        "products": [
+          "charging",
+          "battery-data"
+        ],
+        "question": "충전기와 배터리 구동 제품별로 지원하는 충전 제어와 데이터 기능은 무엇입니까?",
+        "evidence": {
+          "text": "LiionIQ는 충전 알고리즘과 여러 기기의 배터리 데이터를 제품에 연결합니다.",
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cRQrnIAG",
+          "section": "CES 2027 전시사 프로필 회사 소개 1·2·4문장 · LiionIQ 도입 제품과 라이선스 파트너 모집",
+          "checked": "2026-12-07"
+        },
+        "relatedProducts": [
+          "battery"
+        ]
+      }
+    ]
   },
   {
     "id": "0014V00002JIK5CQAX",
@@ -1982,7 +2294,43 @@ export const companies = [
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
       "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조사 시험·인증과 제품 성능 검증",
       "checked": "2026-12-07"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "validate",
+        "products": [
+          "product-testing"
+        ],
+        "question": "당사의 제품 성능을 검증할 수 있는 시험 항목과 인증 범위를 어떻게 확인할 수 있습니까?",
+        "evidence": {
+          "text": "제조사의 제품 성능 주장을 검증합니다. 특정 제품의 시험 가능 여부와 적용 규격은 확인이 필요합니다.",
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNGeAAN",
+          "section": "CES 2027 전시사 프로필 회사 소개 1·2문장 · 제조사 시험·인증과 제품 성능 검증",
+          "checked": "2026-12-07"
+        },
+        "relatedProducts": [
+          "automotive-testing",
+          "medical-device-testing",
+          "connected-testing"
+        ]
+      },
+      {
+        "goal": "validate",
+        "products": [
+          "battery"
+        ],
+        "question": "휴대용 리튬이온 전지의 IEC 62133-2 시험에 필요한 시료와 적용 판본은 무엇입니까?",
+        "evidence": {
+          "text": "배터리 안전 시험 범위에 리튬이온 전지의 IEC 62133-2 시험을 명시합니다. 실제 적용 제품과 시험소는 별도 확인이 필요합니다.",
+          "source": "https://www.intertek.com/batteries/battery-performance/",
+          "section": "Battery Safety Testing · IEC 62133-2 목록",
+          "checked": "2026-12-14"
+        },
+        "standards": [
+          "IEC 62133-2"
+        ]
+      }
+    ]
   },
   {
     "id": "0013000001KaMvDAAV",
@@ -2047,7 +2395,30 @@ export const companies = [
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=00130000008RshUAAS",
       "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 무선 통신·전력 관리 · 사업 역할",
       "checked": "2026-12-07"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "connectivity",
+          "iot"
+        ],
+        "question": "사용할 무선 칩과 통신 규격에 맞는 개발 도구 및 예제는 무엇입니까?",
+        "evidence": {
+          "text": "nRF Connect SDK는 Nordic 무선 칩 기반 저전력 기기 개발을 지원합니다. Bluetooth LE, Wi-Fi, Thread 및 Matter 등을 지원합니다.",
+          "source": "https://www.nordicsemi.com/Products/Development-software/nRF-Connect-SDK",
+          "section": "Software development kit for building IoT products · 지원 무선 규격과 칩 목록",
+          "checked": "2026-12-14"
+        },
+        "standards": [
+          "Bluetooth Low Energy",
+          "Wi-Fi",
+          "Thread",
+          "Zigbee",
+          "Matter"
+        ]
+      }
+    ]
   },
   {
     "id": "0013000000NM1kUAAT",
@@ -2424,7 +2795,22 @@ export const companies = [
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003nlZP6QAM",
       "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 임베디드 카메라 · 사업 역할",
       "checked": "2026-12-07"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "optics"
+        ],
+        "question": "카메라 모듈의 기구 설계, 영상 처리와 드라이버 중 어떤 부분을 맞춤 제작할 수 있습니까?",
+        "evidence": {
+          "text": "고객 제품에 카메라 모듈을 통합하면서 폼팩터와 영상 신호 처리, 인터페이스와 드라이버를 조정합니다.",
+          "source": "https://www.e-consystems.com/oem-custom-cameras.asp",
+          "section": "OEM Camera Modules · 고객 제품에 대한 카메라 통합 및 맞춤 설계 문단",
+          "checked": "2026-12-14"
+        }
+      }
+    ]
   },
   {
     "id": "0014V000042EbzeQAC",
@@ -2505,7 +2891,23 @@ export const companies = [
       "source": "https://osn.oshkoshcorp.com/become-a-supplier",
       "section": "Interested in becoming a supplier? · 공급사 모집 안내와 Self-Registration Instructions",
       "checked": "2026-12-14"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "buy",
+        "products": [
+          "vehicle-sensor"
+        ],
+        "question": "현재 신규 공급사를 검토하는 차량 센서 종류와 공급업체 심사 요건은 무엇입니까?",
+        "evidence": {
+          "text": "시제품의 인지 시스템에 라이다와 레이더, 카메라 등을 사용한 사례를 소개합니다. 별도의 신규 공급사 접수 창구가 있지만 센서 발주는 미확인입니다.",
+          "source": "https://www.oshkoshcorp.com/brands-innovations/autonomy-and-active-safety",
+          "section": "Autonomy · robotic perception 문단. Oshkosh Supplier Network와 대조",
+          "checked": "2026-12-14"
+        },
+        "supportingRole": true
+      }
+    ]
   },
   {
     "id": "001Pp00000cOHbJIAW",
@@ -2576,7 +2978,22 @@ export const companies = [
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cOQbNIAW",
       "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 눈 건강·스마트 안경 · 사업 역할",
       "checked": "2026-12-07"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "license",
+        "products": [
+          "wearable"
+        ],
+        "question": "스마트 안경에 적용할 기술의 사용권과 지역별 계약 조건은 무엇입니까?",
+        "evidence": {
+          "text": "안경 및 기술 분야의 파트너에게 기술 사용권을 제공할 의향을 명시했습니다. 개별 지역과 계약 조건은 확인해야 합니다.",
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000cOQbNIAW",
+          "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 눈 건강·스마트 안경 · 사업 역할",
+          "checked": "2026-12-07"
+        }
+      }
+    ]
   },
   {
     "id": "001Pp00001PX3uhIAD",
@@ -2921,7 +3338,38 @@ export const companies = [
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UPafVIAT",
       "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 스피커 소프트웨어 · 사업 역할",
       "checked": "2026-12-07"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "audio"
+        ],
+        "question": "기존 스피커 하드웨어에 소프트웨어를 연동하는 데 필요한 메모리와 인터페이스는 무엇입니까?",
+        "evidence": {
+          "text": "연결형 스피커용 운영체제와 서버 기능, API를 마이크로컨트롤러에 적용할 수 있도록 제공합니다.",
+          "source": "https://www.legatoxp.com/our-product",
+          "section": "제품 개요 · connected audio stack 및 Matter Integration",
+          "checked": "2026-12-14"
+        },
+        "standards": [
+          "Matter"
+        ]
+      },
+      {
+        "goal": "license",
+        "products": [
+          "audio"
+        ],
+        "question": "일회성 사용권에 포함되는 기기 모델과 후속 업데이트 범위는 어디까지입니까?",
+        "evidence": {
+          "text": "운영체제, 서버 기능과 API를 일회성 사용권 계약으로 제공한다고 명시합니다. 실제 계약 금액과 적용 제품은 별도 확인이 필요합니다.",
+          "source": "https://www.legatoxp.com/our-product",
+          "section": "Licensing · One agreement. The whole stack.",
+          "checked": "2026-12-14"
+        }
+      }
+    ]
   },
   {
     "id": "001Pp00002UZwKPIA1",
@@ -3167,7 +3615,22 @@ export const companies = [
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002b26mFIAQ",
       "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 전기화학 시험 · 사업 역할",
       "checked": "2026-12-07"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "validate",
+        "products": [
+          "product-testing"
+        ],
+        "question": "전기화학 임피던스 측정이 가능한 시료와 측정 조건은 무엇입니까?",
+        "evidence": {
+          "text": "에너지 기술 개발자를 대상으로 전기화학 임피던스 분광 시험 서비스를 제공한다고 명시합니다. 인증 발급 여부는 미확인입니다.",
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002b26mFIAQ",
+          "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 전기화학 시험 · 사업 역할",
+          "checked": "2026-12-07"
+        }
+      }
+    ]
   },
   {
     "id": "001Pp00002by9esIAA",
@@ -4042,7 +4505,32 @@ export const companies = [
     },
     "participation": null,
     "meeting": null,
-    "business": null
+    "business": {
+      "text": "식품용 검사 솔루션을 공급하고 생산 라인에 초분광 영상 기술을 적용하는 방법을 설명합니다. 다른 제조사의 검사기 내부에 모듈을 통합하는 업무는 별도 확인이 필요합니다.",
+      "source": "https://www.hypergraminc.com/applications",
+      "section": "Food Product Inspection · 자동 생산 라인과 컨베이어 연동 문단",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "integrate",
+        "products": [
+          "food-analysis",
+          "optics"
+        ],
+        "question": "당사 식품 샘플과 컨베이어 속도로 비접촉 분광 검사를 시험할 수 있습니까?",
+        "evidence": {
+          "text": "식품용 검사 솔루션을 공급하고 생산 라인에 초분광 영상 기술을 적용하는 방법을 설명합니다. 다른 제조사의 검사기 내부에 모듈을 통합하는 업무는 별도 확인이 필요합니다.",
+          "source": "https://www.hypergraminc.com/applications",
+          "section": "Food Product Inspection · 자동 생산 라인과 컨베이어 연동 문단",
+          "checked": "2026-12-14"
+        },
+        "uses": [
+          "식품 생산 라인"
+        ],
+        "supportingRole": true
+      }
+    ]
   },
   {
     "id": "001Pp00001VTTtuIAH",
@@ -4731,7 +5219,27 @@ export const companies = [
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002YWtHiIAL",
       "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 소비자 행동 분석 · 사업 역할",
       "checked": "2026-12-07"
-    }
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "co-develop",
+        "products": [
+          "intelligence"
+        ],
+        "question": "미국 소매 실증에 필요한 매장과 스마트 안경 파트너의 역할, 개발 분담 조건은 무엇입니까?",
+        "evidence": {
+          "text": "미국에서 소매 현장 실증, 뷰티 브랜드 제휴와 스마트 안경 협력을 희망한다고 명시합니다. 제품 매입이나 판매 대행은 미확인입니다.",
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002YWtHiIAL",
+          "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 소비자 행동 분석 · 사업 역할",
+          "checked": "2026-12-07"
+        },
+        "markets": [
+          "미국",
+          "United States"
+        ],
+        "supportingRole": true
+      }
+    ]
   },
   {
     "id": "001Pp00002YX52jIAD",
@@ -5158,5 +5666,217 @@ export const companies = [
     "participation": null,
     "meeting": null,
     "business": null
+  },
+  {
+    "id": "0013A00001YWENkQAP",
+    "name": "Lau International Distribution Pte Ltd.",
+    "categories": [
+      "1|199",
+      "1|203",
+      "1|223",
+      "1|225"
+    ],
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001YWENkQAP",
+    "checked": "2026-12-14",
+    "locations": [
+      "LVCC, South Halls 1-2, Ground Level · 30632"
+    ],
+    "product": {
+      "text": "Hollyland의 LARK A1과 LARK M2 무선 마이크를 취급합니다.",
+      "source": "https://laudistribution.com/collections/brand-hollyland",
+      "section": "Brand: Hollyland · Lark A1 및 LARK M2 Combo 상품 목록",
+      "checked": "2026-12-14"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "싱가포르 공인 판매처를 통한 유통과 보증 절차를 운영합니다. 자체 상품 목록에 타사 무선 마이크를 게재합니다. 신규 브랜드 채택은 미확인입니다.",
+      "source": "https://laudistribution.com/pages/warranty-registration",
+      "section": "Warranty Registration 첫 문단 · 싱가포르 공인 판매처 조건. 취급 제품은 Brand: Hollyland 목록과 대조",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "distribute",
+        "products": [
+          "audio"
+        ],
+        "question": "싱가포르에서 신규 마이크 브랜드를 취급할 때 필요한 샘플과 현지 보증 조건은 무엇입니까?",
+        "evidence": {
+          "text": "싱가포르 공인 판매처를 통한 유통과 보증 절차를 운영합니다. 자체 상품 목록에 타사 무선 마이크를 게재합니다. 신규 브랜드 채택은 미확인입니다.",
+          "source": "https://laudistribution.com/pages/warranty-registration",
+          "section": "Warranty Registration 첫 문단 · 싱가포르 공인 판매처 조건. 취급 제품은 Brand: Hollyland 목록과 대조",
+          "checked": "2026-12-14"
+        },
+        "markets": [
+          "싱가포르",
+          "Singapore"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "001Pp00002P2DTBIA3",
+    "name": "Virtual Supply",
+    "categories": [],
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002P2DTBIA3",
+    "checked": "2026-12-14",
+    "locations": [
+      "Venetian Campus, Venetian and Palazzo, Hospitality Suites · Venetian Palazzo Hospitality Suites"
+    ],
+    "product": {
+      "text": "Ring의 영상 초인종과 관련된 Costco.com 유통·배송 및 반품 지원 사례를 공개했습니다.",
+      "source": "https://virtualsupply.com/case-studies/ring/",
+      "section": "Ring · Strategic Distribution · Costco.com 출하와 반품 처리 사례",
+      "checked": "2026-12-14"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "Ring의 영상 초인종을 Costco.com에 공급하는 과정에서 유통과 직배송을 맡은 사례를 공개했습니다.",
+      "source": "https://virtualsupply.com/case-studies/ring/",
+      "section": "Strategic Distribution · Ring과 Costco.com의 직배송 사례",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "distribute",
+        "products": [
+          "smart-home"
+        ],
+        "question": "영상 초인종 외에 어떤 스마트홈 제품의 유통과 반품 관리를 지원합니까?",
+        "evidence": {
+          "text": "Ring의 영상 초인종을 Costco.com에 공급하는 과정에서 유통과 직배송을 맡은 사례를 공개했습니다.",
+          "source": "https://virtualsupply.com/case-studies/ring/",
+          "section": "Strategic Distribution · Ring과 Costco.com의 직배송 사례",
+          "checked": "2026-12-14"
+        }
+      },
+      {
+        "goal": "distribute",
+        "products": [
+          "connectivity"
+        ],
+        "question": "미국 무전기 유통 사업에서 다른 통신기기 제조사의 제품도 검토합니까?",
+        "evidence": {
+          "text": "2024년에 출범한 별도 사업 부문 PDS가 미국에서 Motorola 소비자용·기업용 무전기 유통을 맡았다고 설명합니다. 그 외 통신 제품의 취급 여부는 미확인입니다.",
+          "source": "https://virtualsupply.com/case-studies/15-years-beyond/",
+          "section": "15 Years & Beyond · 2024년 Primary Distribution Solutions 출범 문단",
+          "checked": "2026-12-14"
+        },
+        "markets": [
+          "미국",
+          "United States"
+        ],
+        "supportingRole": true
+      }
+    ]
+  },
+  {
+    "id": "0014V00003Oty2sQAB",
+    "name": "TD Synnex",
+    "categories": [],
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003Oty2sQAB",
+    "checked": "2026-12-14",
+    "locations": [
+      "Venetian Campus, Venetian Expo, Level 4 · Zeno 4806"
+    ],
+    "product": {
+      "text": "미국 AMD 채널에서 Ryzen 프로세서를 탑재한 기업용 PC 제품을 취급합니다.",
+      "source": "https://www.tdsynnex.com/na/us/amd/",
+      "section": "AMD Products · HP ProBook 및 EliteBook 목록",
+      "checked": "2026-12-14"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "AMD는 소매·전자상거래 솔루션 유통사로 TD SYNNEX를 명시합니다. 미국 사업부에서도 AMD 기반 제품을 안내합니다. 신규 반도체 제조사와의 계약은 별도 확인이 필요합니다.",
+      "source": "https://www.amd.com/en/solutions/retail-and-ecommerce.html",
+      "section": "Distributors · TD SYNNEX. 미국 사업부 AMD Products 목록과 교차 확인",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "distribute",
+        "products": [
+          "computing"
+        ],
+        "question": "미국에서 컴퓨팅 제품을 공급할 때 기존 취급 브랜드 외의 제조사가 거치는 심사 과정은 무엇입니까?",
+        "evidence": {
+          "text": "AMD는 소매·전자상거래 솔루션 유통사로 TD SYNNEX를 명시합니다. 미국 사업부에서도 AMD 기반 제품을 안내합니다. 신규 반도체 제조사와의 계약은 별도 확인이 필요합니다.",
+          "source": "https://www.amd.com/en/solutions/retail-and-ecommerce.html",
+          "section": "Distributors · TD SYNNEX. 미국 사업부 AMD Products 목록과 교차 확인",
+          "checked": "2026-12-14"
+        },
+        "markets": [
+          "미국",
+          "United States"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0013000001MeuIAAAZ",
+    "name": "Newegg Commerce, Inc",
+    "categories": [
+      "1|206",
+      "1|207",
+      "1|208",
+      "1|221",
+      "1|257"
+    ],
+    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001MeuIAAAZ",
+    "checked": "2026-12-14",
+    "locations": [
+      "LVCC, Central Hall · 21345"
+    ],
+    "product": {
+      "text": "AMD가 미국에서 Ryzen 프로세서를 구매할 수 있는 판매처로 Newegg을 안내합니다.",
+      "source": "https://www.amd.com/en/where-to-buy/processors/ryzen.html",
+      "section": "Where to Buy AMD Ryzen Processors · United States · Newegg",
+      "checked": "2026-12-14"
+    },
+    "participation": null,
+    "meeting": null,
+    "business": {
+      "text": "AMD의 미국 Ryzen 판매처입니다. 소매 취급 사실만 확인되어 다른 제조사의 유통·판매 대행 조건은 개별 검토가 필요합니다.",
+      "source": "https://www.amd.com/en/where-to-buy/processors/ryzen.html",
+      "section": "United States · Newegg 판매처 링크",
+      "checked": "2026-12-14"
+    },
+    "reviewedCapabilities": [
+      {
+        "goal": "distribute",
+        "products": [
+          "computing"
+        ],
+        "question": "미국의 판매 채널 가운데 직접 납품과 입점 판매에 적용되는 조건은 각각 무엇입니까?",
+        "evidence": {
+          "text": "AMD의 미국 Ryzen 판매처입니다. 소매 취급 사실만 확인되어 다른 제조사의 유통·판매 대행 조건은 개별 검토가 필요합니다.",
+          "source": "https://www.amd.com/en/where-to-buy/processors/ryzen.html",
+          "section": "United States · Newegg 판매처 링크",
+          "checked": "2026-12-14"
+        },
+        "markets": [
+          "미국",
+          "United States"
+        ],
+        "supportingRole": true
+      },
+      {
+        "goal": "buy",
+        "products": [
+          "computing"
+        ],
+        "question": "제조사가 입점이나 직배송 대신 직접 납품을 제안하려면 어떤 구매 심사가 필요합니까?",
+        "evidence": {
+          "text": "제조사와 유통사, 직배송 업체를 위한 공급사 포털이 있습니다. 특정 컴퓨터 부품의 구매 공고나 매입 약속은 확인되지 않았습니다.",
+          "source": "https://partner.newegg.com/apply/vendors",
+          "section": "Sell Your Tech · Newegg Vendor Portal 대상 및 주문 관리",
+          "checked": "2026-12-14"
+        },
+        "supportingRole": true
+      }
+    ]
   }
 ];

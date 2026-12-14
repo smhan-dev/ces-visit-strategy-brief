@@ -46,6 +46,29 @@ it('명부의 신규·제외·표시명 변경을 일괄 적용하며 검증 실
   evidence.companies.push(newCompany);
   write(ledgerPath('company_evidence_2027'),evidence);
 
+  // If a role is rejected no partially updated facts may escape into the site.
+  const capability = {
+    goal:'license', products:['vehicle-sensor'], question:'What is licensed?',
+    evidence:{...newCompany.product_or_role, checked_at:'2026-12-14T10:30:00+09:00'},
+    privateMemo:'fixture-internal',
+  };
+  for (const invalid of [
+    {...capability, occurrenceIds:['CES27-8e2bc83576d41861']},
+    {...capability, markets:['']},
+    {...capability, evidence:{...capability.evidence,checked_at:'2026-02-30'}},
+    {...capability, evidence:{...capability.evidence,section:''}},
+    {...capability, supportingRole:'false'},
+  ]) {
+    newCompany.reviewed_capabilities=[invalid];
+    write(ledgerPath('company_evidence_2027'),evidence);
+    assert.throws(run);
+    assert.deepEqual(facts(), original);
+  }
+  newCompany.reviewed_capabilities=[capability];
+  const withdrawn = evidence.companies.find(c=>c.exhibitor_id==='001Pp00002UPafVIAT');
+  withdrawn.reviewed_capabilities=[];
+  write(ledgerPath('company_evidence_2027'),evidence);
+
   // A failure in a later stage must not publish an earlier stage's unverified batch.
   const prices = read(ledgerPath('pass_prices'));
   write(ledgerPath('pass_prices'),{...prices,currency:'INVALID'});
@@ -66,6 +89,18 @@ it('명부의 신규·제외·표시명 변경을 일괄 적용하며 검증 실
   const {visitChoices} = await load('events/ces2027/visits.js');
   const added = companies.find(c => c.id === id);
   assert.equal(added.name,'Current fixture');
+  assert.deepEqual(added.reviewedCapabilities,[{
+    goal:'license',products:['vehicle-sensor'],question:'What is licensed?',
+    evidence:{...newCompany.product_or_role,checked:'2026-12-14'},
+  }]);
+  assert.deepEqual(companies.find(c=>c.id===withdrawn.exhibitor_id).reviewedCapabilities,[]);
+  assert.ok(!JSON.stringify(companies).includes('fixture-internal'));
+  assert.ok(companies.some(c=>!Object.hasOwn(c,'reviewedCapabilities')));
+  const lau=companies.find(c=>c.id==='0013A00001YWENkQAP');
+  assert.deepEqual(lau.reviewedCapabilities[0].markets,['싱가포르','Singapore']);
+  assert.equal(lau.reviewedCapabilities[0].goal,'distribute');
+  const oshkosh=companies.find(c=>c.id==='001Pp00000JA6z5IAD');
+  assert.equal(oshkosh.reviewedCapabilities[0].supportingRole,true);
   assert.deepEqual(added.locations,[]);
   assert.deepEqual(reviewedProducts[id], ['vehicle-sensor']);
   assert.deepEqual(visitChoices(id),[]);
