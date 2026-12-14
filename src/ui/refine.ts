@@ -131,21 +131,43 @@ export function missing(t: Trip, ctx: ViewContext) {
   return {
     title,
     node: h(
-      'section',
-      { class: 'wrap pc-page' },
-      h('h1', null, title),
-      note(detail || surveySummary()),
-      h('p', null, t.nextAction ?? '방문 날짜와 입장 조건을 확인하십시오.'),
-      t.decision.baseMissedGoals.map((r) => h('p', null, activityTitle(r.id), ' · ', r.reason)),
+      'div',
+      { class: 'pass-report proposal-report' },
+      h(
+        'section',
+        { class: 'trip-answer pass-verdict' },
+        h(
+          'div',
+          { class: 'wrap verdict-layout' },
+          h(
+            'div',
+            { class: 'verdict-text' },
+            h(
+              'div',
+              { class: 'verdict-kicker' },
+              '방문 조건 검토',
+              h('span', null, detail || surveySummary()),
+            ),
+            h('h1', null, title),
+            h('p', null, t.nextAction ?? '방문 날짜와 입장 조건을 확인하십시오.'),
+          ),
+        ),
+      ),
       h(
         'div',
-        { class: 'pc-actions' },
-        button('방문 목적 수정', () => ctx.navigate('/purpose'), true),
-        button('날짜·예산 수정', () => ctx.navigate('/brief')),
-        button('방문지 수정', () => ctx.navigate('/booths')),
+        { class: 'wrap pc-page pc-proposal no-matches' },
+        h('div', { class: 'matrix-heading' }, h('h2', null, '방문 조건 조정')),
+        t.decision.baseMissedGoals.map((r) => h('p', null, activityTitle(r.id), ' · ', r.reason)),
+        h(
+          'div',
+          { class: 'pc-actions' },
+          button('방문 목적 수정', () => ctx.navigate('/purpose'), true),
+          button('날짜·예산 수정', () => ctx.navigate('/brief')),
+          button('방문지 수정', () => ctx.navigate('/booths')),
+          h('a', { href: appHref('/program'), 'data-link': true }, '전체 일정 보기'),
+        ),
+        objectiveDetails(t),
       ),
-      objectiveDetails(t),
-      h('a', { href: appHref('/program'), 'data-link': true }, '전체 일정 보기'),
     ),
   };
 }

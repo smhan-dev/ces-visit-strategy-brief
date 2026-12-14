@@ -51,7 +51,11 @@ if (root) {
     (ctx) => {
       loadExample(sample);
       window.history.replaceState({}, '', appHref(path));
-      return path === '/booths' ? boothsView(ctx) : compareView(ctx);
+      return path === '/booths'
+        ? boothsView(ctx)
+        : path === '/recommend'
+          ? recommendView(ctx)
+          : compareView(ctx);
     };
   const routes: Record<string, View> = {
     '/': eventLanding(cesIntroduction),
@@ -65,6 +69,7 @@ if (root) {
     '/compare': withApprovedRequest(compareView),
     '/plan': withApprovedRequest(finalView),
     '/example': exampleView('sensor-example'),
+    '/recommend-example': exampleView('sensor-example', '/recommend'),
     '/vehicles': exampleView('sensor-example', '/booths'),
     '/tour': exampleView('tour-example'),
   };

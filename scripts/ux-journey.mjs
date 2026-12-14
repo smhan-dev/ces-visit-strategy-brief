@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE 
 const base = process.env.UX_BASE || 'http://127.0.0.1:47684';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 const errors = [];
-mkdirSync('artifacts/ux6', { recursive: true });
+mkdirSync('artifacts/ux7', { recursive: true });
 try {
   for (const width of (process.env.WIDTHS || '390,1440,320,768').split(',').map(Number)) {
     const page = await browser.newPage({
@@ -26,7 +26,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
       if (w > width + 1) errors.push(name + ' ' + width + ' overflow ' + w);
-      await page.screenshot({ path: 'artifacts/ux6/' + width + '-' + name + '.png' });
+      await page.screenshot({ path: 'artifacts/ux7/' + width + '-' + name + '.png' });
     }
     try {
       await page.goto(base + '/');
@@ -80,6 +80,10 @@ try {
       assert((await $('main').innerText()).includes('시험 대상 · 차량용 센서'));
       await click('추천 방문안 보기');
       await check('recommend');
+      assert.match(await $('.proposal-verdict h1').innerText(), /dSPACE/);
+      assert.match(await $('.visit-question').innerText(), /센서/);
+      assert.equal(await $('.route-day .pc-stop').count(), 1);
+      assert.equal(await $('.proposal-verdict a').count(), 0);
       assert((await $('main').innerText()).includes('dSPACE'));
       await click('이 방문안 선택');
       await page.reload();
@@ -129,6 +133,7 @@ try {
       await click('다음 단계 · 방문 목적');
       await click('방문안 다시 계산');
       await check('suggested');
+      assert.doesNotMatch(await $('.proposal-verdict').innerText(), /BNP 추천/);
       await $('.suggested-dates button').first().click();
       assert.equal(await $('.suggested-dates').count(), 0);
       // edge

@@ -1,3 +1,4 @@
+import { proposalHeader, scheduleTitle, leadVisit } from './recommendation.js';
 import {
   compareSchedules,
   comparisonTable,
@@ -542,33 +543,7 @@ export function multiDayResult(
   const selectedStops = new Map<string, string>();
   function render(p: Plan) {
     current = p;
-    const recommended = p.id === trip.recommendedPlanId && !reviewOnly(trip, p);
-    const lead =
-      p.days
-        .flatMap((day) => day.stops)
-        .find((s) => p.objectives.some((o) => o.rank === 1 && o.activityIds.includes(s.activityId))) ??
-      p.days.flatMap((day) => day.stops)[0];
-    const proof = lead?.evidence[0]?.source.text;
-    const firstVisit = lead ? visitName(lead) : '';
-    const decision = h(
-      'section',
-      { class: 'ux-decision' },
-      h(
-        'div',
-        { class: 'lead-visit' },
-        note(lead?.place.booth ? '추천 방문 기업' : '추천 프로그램'),
-        h('h2', null, firstVisit || '방문 조건을 확인하십시오.'),
-        lead ? h('p', { class: 'lead-evidence' }, proof || lead.reasons[0]) : null,
-      ),
-      h(
-        'div',
-        { class: 'lead-pass' },
-        note(recommended ? '추천 패스' : reviewOnly(trip, p) ? '검토용 패스' : '선택 가능한 패스'),
-        h('h3', null, p.label),
-        h('div', null, h('strong', { class: 'ux-amount' }, priceText(p.price)), note('1인 추가 입장비')),
-        trip.plans.length > 1 ? nav('/compare', '패스별 비교') : null,
-      ),
-    );
+    const leadId = firstView ? leadVisit(p).lead?.activityId : undefined;
     const editConditions = () => ctx.navigate('/brief');
     const choose = () => {
       const review = reviewOnly(trip, p);
@@ -633,7 +608,7 @@ export function multiDayResult(
               : null,
           )
         : firstView
-          ? decision
+          ? ''
           : (planChanges(p, baseline, info) ?? ''),
       !final && survey ? (datesPanel(trip, ctx) ?? '') : '',
       p.noExtraBenefit && !firstView && !final ? note('더 저렴한 안과 비교해 추가되는 방문이 없습니다.') : '',
@@ -686,6 +661,9 @@ export function multiDayResult(
         ? [h('p', { class: 'small' }, '보유 항목 · ' + p.pass.alreadyPurchased.join(', '))]
         : []),
       pendingNotice(trip, p) ?? '',
+      firstView
+        ? scheduleTitle(p, survey ? getDraft().companyName : '', nav('/booths', '기업·활동 수정'))
+        : '',
       ...p.days.map((d) =>
         h(
           'section',
@@ -710,8 +688,9 @@ export function multiDayResult(
                   moves: d.stops.filter((s) => s.transition === 'cross-zone').length,
                 },
                 final,
-                selectedStops.get(d.date),
+                selectedStops.get(d.date) ?? leadId,
                 (id) => selectedStops.set(d.date, id),
+                firstView,
               )
             : h('p', null, '배정된 방문이 없습니다.'),
           d.lunchWarning ? h('p', null, d.lunchWarning) : null,
@@ -814,7 +793,7 @@ export function multiDayResult(
                   table?.controls.querySelector<HTMLButtonElement>('button[aria-pressed=true]')?.focus();
                 })
               : null,
-            nav('/booths', '기업·활동 수정'),
+            firstView ? null : nav('/booths', '기업·활동 수정'),
             button('조건 수정', editConditions),
             survey ? button('목적 수정', () => ctx.navigate('/purpose')) : null,
           ),
@@ -822,19 +801,31 @@ export function multiDayResult(
   }
   render(current);
   const title = final ? planHeading(trip, current) : firstView ? '추천 방문안' : '패스별 방문안 비교';
-  if (comparing) {
+  if (!final) {
+    const example = getActiveSlot() !== 'own';
+    const hero = firstView
+      ? proposalHeader(trip, baseline, {
+          purpose,
+          recommended: baseline.id === trip.recommendedPlanId && !reviewOnly(trip, baseline),
+          ...priceParts(baseline.price),
+          compare: plans.length > 1,
+        })
+      : purchaseConclusion(trip, { info, purpose, baseline });
     return {
       title,
       node: h(
         'div',
-        { class: 'pass-report' },
-        purchaseConclusion(trip, { info, purpose, baseline }),
+        { class: firstView ? 'pass-report proposal-report' : 'pass-report' },
+        hero,
         h(
           'div',
-          { class: 'wrap pc-page pc-compare' + (table ? '' : ' single-pass') },
+          {
+            class:
+              'wrap pc-page ' + (firstView ? 'pc-proposal' : table ? 'pc-compare' : 'pc-compare single-pass'),
+          },
           table?.node,
           detail,
-          getActiveSlot() !== 'own'
+          example
             ? h(
                 'div',
                 { class: 'example-foot no-print' },
@@ -855,7 +846,7 @@ export function multiDayResult(
     title,
     node: h(
       'section',
-      { class: 'wrap pc-page ' + (final ? 'pc-final' : firstView ? 'pc-proposal' : 'pc-compare') },
+      { class: 'wrap pc-page pc-final' },
       h(
         'div',
         { class: 'plan-title' },
@@ -886,20 +877,8 @@ export function multiDayResult(
             )
           : null,
       ),
-      final || (firstView && !trip.additionalOnly)
-        ? null
-        : h(
-            'div',
-            { class: 'comparison-intro' },
-            purchaseConclusion(trip),
-            firstView ? null : h('p', { class: 'pc-cost-label' }, '1인 추가 입장비 · USD'),
-          ),
-      !final && !trip.additionalOnly && trip.nextAction
-        ? h('p', { class: 'pc-caption' }, trip.nextAction)
-        : null,
-
       detail,
-      final ? historyPanel() : null,
+      historyPanel(),
     ),
   };
 }

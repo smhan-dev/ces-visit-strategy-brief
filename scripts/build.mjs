@@ -35,7 +35,7 @@ if (!shell.includes('"./assets/')) {
   console.error('index.html의 자산 경로는 ./assets/ 로 시작해야 합니다.');
   process.exit(1);
 }
-for (const route of ['', 'apply', 'purpose', 'recommend', 'brief', 'booths', 'routes', 'program', 'compare', 'plan', 'example', 'vehicles', 'tour', 'consult', 'operator']) {
+for (const route of ['', 'apply', 'purpose', 'recommend', 'recommend-example', 'brief', 'booths', 'routes', 'program', 'compare', 'plan', 'example', 'vehicles', 'tour', 'consult', 'operator']) {
   const dir = join(dist, route);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), route ? shell.replaceAll('"./assets/', '"../assets/') : shell);

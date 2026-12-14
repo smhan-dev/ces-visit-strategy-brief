@@ -1,7 +1,7 @@
 import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
-import { isSubmitted, setStep } from '../store.js';
+import { getActiveSlot, isSubmitted, setStep } from '../store.js';
 import { approvedProfile, isLocalDemo } from './consultation.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
@@ -20,7 +20,8 @@ const steps = [
 ] as const;
 
 export function plannerSteps(path: string, form?: { step: number; goTo: (n: 1 | 2) => void }) {
-  if (approvedProfile()) {
+  const example = !form && getActiveSlot() !== 'own' && ['/recommend', '/compare', '/plan'].includes(path);
+  if (approvedProfile() || example) {
     const journey = [
       ['/brief', '방문 조건'],
       ['/purpose', '방문 목적'],
@@ -36,7 +37,16 @@ export function plannerSteps(path: string, form?: { step: number; goTo: (n: 1 | 
         { class: current ? 'step current' : 'step', 'aria-current': current ? 'step' : null },
         disabled
           ? h('span', { class: 'step-btn' }, label)
-          : h('a', { class: 'step-btn', href: appHref(href!), 'data-link': true }, label),
+          : h(
+              'a',
+              {
+                class: 'step-btn',
+                href: appHref(example && i === 1 ? '/brief' : href!),
+                'data-link': true,
+                onclick: example && i < 2 ? () => setStep(i === 0 ? 2 : 1) : undefined,
+              },
+              label,
+            ),
       );
     });
   }

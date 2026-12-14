@@ -82,14 +82,18 @@ export function itinerary(
   fieldMode = false,
   selectedId?: string,
   onChange?: (id: string) => void,
+  proposal = false,
 ) {
   const timeline = h('ol', { class: 'pc-timeline' });
-  const caption = h('p', { class: 'pc-caption map-selection', 'aria-live': 'polite' });
+  const caption = h('div', { class: 'pc-caption map-selection', 'aria-live': 'polite' });
   const fieldStop = h('section', { class: 'pc-field-stop no-print', 'aria-label': '현장 방문 순서' });
   function selectStop(n: number) {
     const st = option.stops.find((s) => s.number === n);
     if (!st) return;
-    for (const el of [...timeline.querySelectorAll('button[data-stop]'), ...map.querySelectorAll('.pin')]) {
+    for (const el of [
+      ...timeline.querySelectorAll('button[data-stop]'),
+      ...(map?.querySelectorAll('.pin') ?? []),
+    ]) {
       const selected = el.getAttribute('data-stop') === String(n);
       el.classList.toggle('is-selected', selected);
       el.setAttribute('aria-pressed', String(selected));
@@ -98,7 +102,13 @@ export function itinerary(
     const location = locationLine(st);
     const copied = h('span', { role: 'status' });
     caption.replaceChildren(
-      h('strong', null, st.number + '번 · ' + visitName(st)),
+      ...(proposal
+        ? [
+            h('h3', null, '현장 확인 사항'),
+            h('p', { class: 'visit-question' }, st.evidence[0]?.question ?? st.question),
+            h('strong', null, st.number + '번 · ' + visitName(st)),
+          ]
+        : [h('strong', null, st.number + '번 · ' + visitName(st))]),
       h('span', { class: 'location-detail' }, location),
       h(
         'span',
@@ -114,6 +124,9 @@ export function itinerary(
         }),
         copied,
       ),
+      proposal && st.meetingNote
+        ? h('p', { class: 'visit-meeting' }, '기업 담당자와의 미팅은 별도 확인이 필요합니다.')
+        : '',
       directions(st) ?? '',
     );
     if (fieldMode) {
@@ -164,23 +177,31 @@ export function itinerary(
       );
     }
   }
-  const map = h(
-    'ol',
-    { class: 'place-list', 'aria-label': '방문 순서와 장소' },
-    option.stops.map((st) =>
-      h(
-        'li',
-        null,
-        h(
-          'button',
-          { type: 'button', class: 'pin', 'data-stop': st.number, onclick: () => selectStop(st.number) },
-          h('span', null, st.number),
-          h('strong', null, stopPlace(st)),
-          h('time', null, rangeText(st.start, st.end).slice(0, 5)),
+  const map = proposal
+    ? null
+    : h(
+        'ol',
+        { class: 'place-list', 'aria-label': '방문 순서와 장소' },
+        option.stops.map((st) =>
+          h(
+            'li',
+            null,
+            h(
+              'button',
+              { type: 'button', class: 'pin', 'data-stop': st.number, onclick: () => selectStop(st.number) },
+              h('span', null, st.number),
+              h('strong', null, stopPlace(st)),
+              h('time', null, rangeText(st.start, st.end).slice(0, 5)),
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
+  function viewStop(n: number) {
+    selectStop(n);
+    if (proposal && window.matchMedia('(max-width:760px)').matches) {
+      caption.scrollIntoView({ block: 'nearest' });
+    }
+  }
   const first = option.stops.find((s) => s.activityId === selectedId) ?? option.stops[0];
   for (const st of option.stops) {
     const a = activities.get(st.activityId)!;
@@ -196,9 +217,11 @@ export function itinerary(
             type: 'button',
             class: 'pc-number' + (st === first ? ' is-selected' : ''),
             'data-stop': st.number,
-            'aria-label': `${st.number}번 방문지 지도에서 확인`,
+            'aria-label': proposal
+              ? `${st.number}번 위치와 현장 질문 보기`
+              : `${st.number}번 방문지 지도에서 확인`,
             'aria-pressed': String(st === first),
-            onclick: () => selectStop(st.number),
+            onclick: () => viewStop(st.number),
           },
           st.number,
         ),
@@ -211,7 +234,22 @@ export function itinerary(
             rangeText(st.start, st.end),
             h('span', null, st.timeKind === 'official' ? '공식 시각' : '방문 제안'),
           ),
-          h('h3', null, visitName(st)),
+          h(
+            'h3',
+            null,
+            proposal
+              ? h(
+                  'button',
+                  {
+                    type: 'button',
+                    class: 'visit-focus',
+                    onclick: () => viewStop(st.number),
+                    'aria-label': visitName(st) + ' 현장 확인 사항 보기',
+                  },
+                  visitName(st),
+                )
+              : visitName(st),
+          ),
           h(
             'p',
             { class: 'pc-venue' },
@@ -307,13 +345,6 @@ export function itinerary(
         ? h('p', { class: 'pc-caption' }, '점심·휴식 ', rangeText(option.lunch.start, option.lunch.end))
         : null,
     ),
-    h(
-      'div',
-      { class: 'pc-venue-map' },
-      h('h2', null, '방문 위치'),
-
-      map,
-      caption,
-    ),
+    h('div', { class: 'pc-venue-map' }, proposal ? null : h('h2', null, '방문 위치'), map, caption),
   );
 }

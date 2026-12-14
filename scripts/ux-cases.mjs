@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE 
 const base = process.env.UX_BASE || 'http://127.0.0.1:47684';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 const errors = [];
-mkdirSync('artifacts/ux6', { recursive: true });
+mkdirSync('artifacts/ux7', { recursive: true });
 try {
   for (const width of [390, 1440])
     for (const scenario of ['robot', 'audio', 'multi', 'pass', 'unpriced', 'unknown']) {
@@ -34,7 +34,31 @@ try {
           false,
           name,
         );
-        await page.screenshot({ path: 'artifacts/ux6/' + width + '-' + name + '.png' });
+        await page.screenshot({ path: 'artifacts/ux7/' + width + '-' + name + '.png' });
+      }
+      async function checkProposal() {
+        await $('.proposal-report').waitFor();
+        const top = await $('.pass-verdict').innerText();
+        await snapshot(scenario + '-proposal');
+        if (scenario === 'robot') {
+          assert.match(top, /판매 대행사/);
+          assert.equal(await $('.ux-amount').count(), 0);
+          assert.equal(await $('.route-day').count(), 0);
+          return;
+        }
+        assert.equal(await $('.itinerary-heading').count(), 1);
+        assert.equal(await $('.visit-question').count(), scenario === 'multi' ? 2 : 1);
+        if (scenario === 'audio' || scenario === 'multi') {
+          assert.match(top, /Whispp/);
+          assert.equal(await $('.proposal-verdict a').count(), 0);
+          assert.match(top, scenario === 'audio' ? /보유 패스/ : /추천 패스/);
+        } else {
+          assert.doesNotMatch(top, /BNP 추천|추천 패스/);
+          assert.equal(await $('.proposal-verdict a').count(), 1);
+          if (scenario === 'unpriced') assert.match(top, /추가금 미확인/);
+          if (scenario === 'pass') assert.match(top, /상한/);
+          if (scenario === 'unknown') assert.match(await text(), /보유권/);
+        }
       }
       async function compare() {
         await page.getByRole('link', { name: '패스 비교', exact: true }).click();
@@ -86,6 +110,7 @@ try {
           await select('target-0', 'physical-ai');
           await select('market-0', '미국');
           await click('추천 방문안 보기');
+          await checkProposal();
           assert.match(await text(), /판매 대행사/);
           assert.doesNotMatch(await text(), /구매를 권합니다|이 방문안 선택|방문일을 확인/);
           await page.getByRole('link', { name: '패스 비교', exact: true }).click();
@@ -96,6 +121,7 @@ try {
           await click('관심 주제 전체 보기 · 검색');
           await select('topic-0', scenario === 'unpriced' ? 'Food Tech' : 'Robotics');
           await click('추천 방문안 보기');
+          await checkProposal();
           await compare();
           const recommendation = await $('.pass-verdict').innerText();
           assert.doesNotMatch(recommendation, /구매를 권합니다|BNP 추천/);
@@ -115,6 +141,7 @@ try {
           await click('관심 주제 전체 보기 · 검색');
           await select('topic-0', 'Robotics');
           await click('추천 방문안 보기');
+          await checkProposal();
           assert.doesNotMatch(await text(), /이 방문안 선택|구매를 권합니다/);
           assert.match(await text(), /상한/);
           await compare();
@@ -141,7 +168,7 @@ try {
           await $('[data-pass-choice=standard]').click();
           await page.goto(base + '/plan');
           assert.match(await $('.final-cover').innerText(), /Premium/);
-          await page.pdf({ path: 'artifacts/ux6/print-' + width + '.pdf', format: 'A4' });
+          await page.pdf({ path: 'artifacts/ux7/print-' + width + '.pdf', format: 'A4' });
         } else {
           await select('goal-0', 'partner');
           await $('#sub-0').selectOption('integrate');
@@ -154,6 +181,7 @@ try {
             assert.match(await text(), /시험 대상 · 차량용 센서/);
           }
           await click('추천 방문안 보기');
+          await checkProposal();
           assert.match(await text(), /Whispp/);
           if (scenario === 'multi') {
             assert.match(await text(), /dSPACE/);
