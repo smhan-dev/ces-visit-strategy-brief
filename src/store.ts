@@ -4,7 +4,7 @@ import { briefToDraft, emptyDraft, type BriefDraft } from './engine/validate.js'
 import type { Target, UnlistedTarget } from './engine/types.js';
 
 /*
- * 고객 입력은 현재 탭의 sessionStorage에만 둔다. 서버 전송·분석 로그·URL 파라미터를 쓰지 않는다.
+ * 작성 중인 초안은 현재 탭에 둔다. 서버 모드에서 제출한 신청서와 선택한 방문안은 별도 저장한다.
  * sessionStorage를 쓸 수 없는 환경에서는 메모리에만 둔다(새로고침 시 사라짐).
  */
 
@@ -27,26 +27,28 @@ function storageKey(key:string) {
   return PREFIX + (shared?'':scope) + key;
 }
 export function forgetCustomer() {
-  for (const key of ['applicationDraft','lastPlan','draft.own','submitted.own','step.own','ui.own','passChoice.own','itinerary.own',
-    'itinerary.own.review','itinerary.own.previous','ces2027.answers','ces2027.answers.submitted','excluded.ces-2027','focus']) {
-    st.removeItem(storageKey(key));
-  }
+  // A sign-out can originate in the archive view, before the active draft scope is set.
+  const owned=/^cesbrief\.v1\.[a-f0-9-]{36}\.\d+\./;
+  for (const key of st.keys()) if(owned.test(key))st.removeItem(key);
   scope='';
   setActiveSlot('own');
 }
 const memory = new Map<string, string>();
 
-function storage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
+function storage() {
   try {
     const t = '__cesbrief_test__';
     window.sessionStorage.setItem(t, '1');
     window.sessionStorage.removeItem(t);
-    return window.sessionStorage;
+    const saved=window.sessionStorage;
+    return {getItem:(k:string)=>saved.getItem(k),setItem:(k:string,v:string)=>saved.setItem(k,v),
+      removeItem:(k:string)=>saved.removeItem(k),keys:()=>Object.keys(saved)};
   } catch {
     return {
-      getItem: (k) => memory.get(k) ?? null,
-      setItem: (k, v) => void memory.set(k, v),
-      removeItem: (k) => void memory.delete(k),
+      getItem: (k:string) => memory.get(k) ?? null,
+      setItem: (k:string, v:string) => void memory.set(k, v),
+      removeItem: (k:string) => void memory.delete(k),
+      keys:()=>[...memory.keys()],
     };
   }
 }

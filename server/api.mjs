@@ -1,8 +1,12 @@
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
 import { apiRoot } from '../src/api/contracts.ts';
-import { openDatabase, Problem, dataPath } from './database.mjs';
+import { audit, openDatabase, Problem, dataPath } from './database.mjs';
 import { authenticate, authService, staffRoles, requireRole } from './auth.mjs';
 import { application, current, listApplications, mutate, retry } from './applications.mjs';
 import { eventReview } from './event-review.mjs';
+import { createPlanPool } from './plan-pool.mjs';
+import { saveVersion, history } from './plans.mjs';
 import { crm } from './crm.mjs';
 import { deliverPending, localMailbox } from './mail.mjs';
 
@@ -23,11 +27,28 @@ async function readBody(req) {
   throw new Problem(400, 'bad_json', '요청 내용을 확인하십시오.');
 }
 
-export function createApi(directory = dataPath, mail = localMailbox(directory)) {
+export function createApi(directory = dataPath, mail) {
   const db = openDatabase(directory);
+  try {
+    mail ??= localMailbox(directory);
+  } catch (error) {
+    db.close();
+    throw error;
+  }
+  const databaseFile = join(directory, 'applications.sqlite');
+  const original = statSync(databaseFile);
+  function requireStorage() {
+    try {
+      const actual = statSync(databaseFile);
+      if (actual.ino === original.ino && actual.dev === original.dev && actual.size > 0) return;
+    } catch {}
+    throw new Problem(503, 'storage_unavailable', '저장소를 확인하고 있습니다. 잠시 후 다시 시도하십시오.');
+  }
   const auth = authService(db, mail);
+  const pool = createPlanPool();
   function flush() {
     try {
+      requireStorage();
       deliverPending(db, mail);
     } catch {
       console.error('메일 처리 보류 · 저장소 상태를 확인하십시오.');
@@ -50,17 +71,40 @@ export function createApi(directory = dataPath, mail = localMailbox(directory)) 
       throw new Problem(403, 'origin', '현재 사이트에서 다시 요청하십시오.');
     if (!post && req.method !== 'GET') throw new Problem(405, 'method', '지원하지 않는 요청입니다.');
     const body = post ? await readBody(req) : null;
+    requireStorage();
+    if (!post && path === '/health') {
+      db.prepare('SELECT id FROM applications LIMIT 1').get();
+      return { ready: true };
+    }
     if (post && path === '/auth/otp') return auth.issue(body);
     if (post && path === '/auth/verify') return auth.verify(req, res, body);
     if (post && path === '/auth/logout') return auth.logout(req, res, body);
 
     const admin = path.startsWith('/admin/');
     const user = authenticate(db, req, admin ? 'operator' : 'customer');
+    const recheck = () => {
+      requireStorage();
+      return authenticate(db, req, admin ? 'operator' : 'customer');
+    };
+    if (path === '/plans')
+      return post ? saveVersion(db, user, body, pool.calculate, recheck) : history(db, user);
     if (admin) {
       user.roles = staffRoles(db, user.id);
+      if (!user.roles.length) throw new Problem(403, 'forbidden', '운영 권한을 확인하십시오.');
+      // Log access attempts by account and opaque record ID, never free text or auth material.
+      const route = path.match(
+        /^\/admin\/(applications|consultations|investments|companies|event-changes)(?:\/([a-f0-9-]{36}))?(?:\/(handoff|retry|decisions|preview|verify|decision))?$/,
+      );
+      if (route)
+        audit(
+          db,
+          user.id,
+          (post ? 'submit.' : 'read.') + route[1] + (route[3] ? '.' + route[3] : ''),
+          route[2] ?? null,
+        );
       if (path === '/admin/event-changes' || path.startsWith('/admin/event-changes/')) {
         requireRole(user, 'data');
-        return eventReview(db, user, path, body);
+        return eventReview(db, user, path, body, recheck);
       }
       if (!post && path === '/admin/session') return user;
       if (path.startsWith('/admin/applications')) requireRole(user, 'review');
@@ -114,10 +158,14 @@ export function createApi(directory = dataPath, mail = localMailbox(directory)) 
       const payload = await route(req, res);
       res.end(JSON.stringify(payload));
     } catch (err) {
-      const problem =
-        err instanceof Problem
+      const sqlite = err?.code === 'ERR_SQLITE_ERROR';
+      const problem = sqlite
+        ? new Problem(503, 'storage_unavailable', '저장소가 응답하지 않습니다. 잠시 후 다시 시도하십시오.')
+        : err instanceof Problem
           ? err
           : new Problem(500, 'internal', '요청을 처리하지 못했습니다. 잠시 후 다시 확인하십시오.');
+      if (problem.status === 503) res.setHeader('Retry-After', '2');
+      if (problem.status >= 500) console.error('운영 API 처리 실패', problem.status, problem.code);
       res.writeHead(problem.status);
       res.end(JSON.stringify({ code: problem.code, message: problem.message, field: problem.field }));
     }
@@ -126,8 +174,12 @@ export function createApi(directory = dataPath, mail = localMailbox(directory)) 
     handle,
     close() {
       clearInterval(timer);
-      auth.close();
-      db.close();
+      pool.close();
+      try {
+        auth.close();
+      } finally {
+        db.close();
+      }
     },
   };
 }

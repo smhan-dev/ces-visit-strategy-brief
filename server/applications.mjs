@@ -167,6 +167,8 @@ export function mutate(db, account, id, action, body, key) {
     }
     const old = id ? byId(db, id) : null;
     if (old && !admin && old.owner_id !== account.id) throw notFound();
+    if (admin && old.owner_id === account.id)
+      throw new Problem(403, 'independent_review', '본인 신청은 다른 담당자가 처리해야 합니다.');
     if (!old && current(db, account)) throw stale();
     if (body?.expectedRevision !== (old?.revision ?? 0)) throw stale();
     const now = new Date().toISOString();

@@ -29,7 +29,8 @@ const errors = [];
 const click = (p, label) => p.getByRole('button', { name: label, exact: true }).click();
 
 async function open(width, path) {
-  const page = await browser.newPage({ viewport: { width, height: 890 }, hasTouch: width < 500 });
+  const context = await browser.newContext({ viewport: { width, height: 890 }, hasTouch: width < 500 });
+  const page = await context.newPage();
   page.setDefaultTimeout(4500);
   page.on('pageerror', () => errors.push('pageerror'));
   page.on('dialog', (dialog) => dialog.accept());
@@ -86,6 +87,11 @@ try {
     await customer.reload();
     await customer.getByRole('button', { name: '이용 신청 제출' }).waitFor();
     await check(customer, 'review');
+    await customer.context().setOffline(true);
+    await click(customer, '이용 신청 제출');
+    await customer.getByText(/서버 응답을 확인하지 못했습니다/).waitFor();
+    assert.equal(await customer.getByRole('heading', { name: '검토 중', exact: true }).count(), 0);
+    await customer.context().setOffline(false);
     await click(customer, '이용 신청 제출');
     await customer.getByRole('heading', { name: '검토 중', exact: true }).waitFor();
     assert.equal(await customer.getByText('승인 후 화면 체험').count(), 0);
@@ -136,6 +142,11 @@ try {
     await click(returning, '추천 방문안 보기');
     await returning.locator('.proposal-verdict h1').waitFor();
     assert.match(await returning.locator('.proposal-verdict h1').innerText(), /dSPACE/);
+    await returning.context().setOffline(true);
+    await click(returning, '이 방문안 선택');
+    await returning.getByText(/서버 응답을 확인하지 못했습니다/).waitFor();
+    assert.equal(new URL(returning.url()).pathname, '/recommend');
+    await returning.context().setOffline(false);
     await click(returning, '이 방문안 선택');
     await click(returning, '상담 신청');
     await returning.locator('.shared-stops').waitFor();
@@ -144,6 +155,11 @@ try {
     await returning.getByLabel('요청 사항', { exact: true }).fill('차량 센서 검증 준비');
     await returning.getByLabel(/상담을 위해/).check();
     await returning.getByLabel(/투자팀에/).check();
+    await returning.context().setOffline(true);
+    await click(returning, '상담 신청 제출');
+    await returning.getByText(/서버 응답을 확인하지 못했습니다/).waitFor();
+    assert.equal(await returning.locator('.case-receipt').count(), 0);
+    await returning.context().setOffline(false);
     await click(returning, '상담 신청 제출');
     await returning.locator('.case-receipt').waitFor();
     await team.getByRole('link', { name: '상담 접수함' }).click();
@@ -184,9 +200,20 @@ try {
     await returning.goto(address + '/operator');
     await returning.getByRole('heading', { name: '운영자 로그인', exact: true }).waitFor();
     await returning.goto(address + '/apply');
+    const secondTab = await returning.context().newPage();
+    await secondTab.goto(address + '/consult');
+    await secondTab.locator('.case-receipt').waitFor();
     await click(returning, '로그아웃');
+    await secondTab.getByText('인증번호 받기', { exact: true }).waitFor({ timeout: 6000 });
+    assert.equal(await secondTab.locator('.case-receipt').count(), 0);
+    await secondTab.close();
     await returning.getByText('인증번호 받기', { exact: true }).waitFor();
-    for (const page of [customer, team, returning]) await page.close();
+    assert.ok(
+      await returning.evaluate(
+        () => !Object.keys(sessionStorage).some((k) => /^cesbrief\.v1\.[a-f0-9-]{36}\./.test(k)),
+      ),
+    );
+    for (const page of [customer, team, returning]) await page.context().close();
     console.log(
       width,
       '고객 신청 → 별도 담당자 보완 → 재제출 → 승인 → 재접속 → 추천 → 상담 배정 → 투자 기록 및 철회 확인',

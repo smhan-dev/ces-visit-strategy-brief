@@ -110,9 +110,10 @@ function authorized(db, user) {
     throw new Problem(403, 'forbidden', '행사 검토 권한을 확인하십시오.');
 }
 
-export async function eventReview(db, user, path, body) {
+export async function eventReview(db, user, path, body, recheck) {
   const prefix = '/admin/event-changes';
   const { rows, version, trackNames } = await catalog();
+  recheck();
   authorized(db, user);
   if (!body && path === prefix) {
     return {
@@ -128,6 +129,7 @@ export async function eventReview(db, user, path, body) {
     if (!row || !body.version || hash(body.version) !== hash(version)) conflict();
     const proposal = { ...proposedChange(row, body, version), example: row.example, from: row.from };
     const comparison = await preview(proposal);
+    recheck();
     authorized(db, user);
     const previewId = hash([proposal, comparison]);
     if (path.endsWith('/preview')) return { comparison, previewId, impact: impact(db, proposal) };

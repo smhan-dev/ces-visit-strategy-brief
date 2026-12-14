@@ -80,6 +80,8 @@ npm run operator:staff -- reviewer@example.org --roles=review,assign,consult,inv
 
 ## 검증 방법
 
+[⑧ 운영 검증 결과, 암호화 백업·복구 및 법인 개통 조건](operator-readiness-20261215.md)
+
 - `npm run operator:test`는 임시 DB에서 인증, 권한 회수, 신청 격리, 재시도, 동시 심사, 재시작, 발송 실패와 복구를 확인합니다.
 - `npm run build` 후 기존 브라우저 검증 환경의 PLAYWRIGHT_CORE와 CHROME_PATH로 `npm run operator:e2e`를 실행합니다. 1440·390·320px에서 고객과 운영자, 재접속 고객을 각각 분리합니다. 상담에 공유한 방문안, 담당자 지정, 기업 이력, 투자팀의 후속 일정 기록과 철회도 확인합니다. 별도 임시 DB와 가상 메일을 사용합니다.
 - `npm run typecheck`, `npm test`, `npm run e2e`로 기존 체험판과 엔진도 확인합니다. 기본 체험판 검증과 별도로 운영자 검증 두 명령을 실행하십시오.

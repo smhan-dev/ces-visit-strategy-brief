@@ -1,13 +1,13 @@
 import { randomBytes, randomInt, randomUUID, createHash, timingSafeEqual, scrypt } from 'node:crypto';
 import { promisify } from 'node:util';
-import { invalid, only, Problem, transaction } from './database.mjs';
+import { audit, invalid, only, Problem, transaction } from './database.mjs';
 
 import { roleNames } from '../src/api/contracts.ts';
 
 export function staffRoles(db, id) {
   if (!db.prepare('SELECT 1 FROM staff WHERE user_id=?').get(id)) return [];
   const permissions = db.prepare('SELECT role FROM staff_roles WHERE user_id=?').all(id);
-  return permissions.length ? permissions.map((row) => row.role) : ['review'];
+  return permissions.map((row) => row.role);
 }
 
 export function requireRole(account, ...roles) {
@@ -16,16 +16,22 @@ export function requireRole(account, ...roles) {
 }
 
 export function setRoles(db, address, roles) {
-  if (!roles.length || !roles.every((role) => Object.hasOwn(roleNames, role)))
+  if (
+    !Array.isArray(roles) ||
+    !roles.length ||
+    !roles.every((role) => typeof role === 'string' && Object.hasOwn(roleNames, role))
+  )
     invalid('roles', '권한 이름을 확인하십시오.');
   transaction(db, () => {
     const staff = db
       .prepare('SELECT u.id FROM users u JOIN staff s ON u.id=s.user_id WHERE u.email=?')
       .get(emailOf(address));
     if (!staff) invalid('email', '먼저 운영자를 등록하십시오.');
+    db.prepare('UPDATE staff SET auth_revision=auth_revision+1 WHERE user_id=?').run(staff.id);
     db.prepare('DELETE FROM staff_roles WHERE user_id=?').run(staff.id);
     for (const role of new Set(roles)) db.prepare('INSERT INTO staff_roles VALUES(?,?)').run(staff.id, role);
     db.prepare("DELETE FROM sessions WHERE user_id=? AND portal='operator'").run(staff.id);
+    audit(db, null, 'staff.roles:' + roles.join(','), staff.id);
   });
 }
 
@@ -36,7 +42,7 @@ const staffHash = (password, salt) =>
 
 export function emailOf(value) {
   const email = typeof value === 'string' ? value.trim().toLowerCase() : '';
-  if (email.length > 180 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email))
+  if (email.length > 180 || /[\x00-\x1f\x7f]/.test(email) || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email))
     invalid('email', '업무 이메일 주소를 확인하십시오.');
   return email;
 }
@@ -61,11 +67,19 @@ export async function changeStaff(db, address, password) {
     const account = hash ? user(db, email) : db.prepare('SELECT id FROM users WHERE email=?').get(email);
     if (!account) return;
     db.prepare("DELETE FROM sessions WHERE user_id=? AND portal='operator'").run(account.id);
+    audit(db, null, hash ? 'staff.provision' : 'staff.revoke', account.id);
     if (!hash) db.prepare('DELETE FROM staff WHERE user_id=?').run(account.id);
-    else
-      db.prepare(
-        'INSERT INTO staff VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET password_hash=excluded.password_hash',
-      ).run(account.id, hash);
+    else {
+      const added = db
+        .prepare('INSERT OR IGNORE INTO staff(user_id,password_hash) VALUES(?,?)')
+        .run(account.id, hash);
+      if (added.changes) db.prepare("INSERT INTO staff_roles VALUES(?,'review')").run(account.id);
+      else
+        db.prepare('UPDATE staff SET password_hash=?,auth_revision=auth_revision+1 WHERE user_id=?').run(
+          hash,
+          account.id,
+        );
+    }
   });
 }
 
@@ -107,7 +121,10 @@ export function authService(db, mailbox) {
   const pending = new Map();
   const sent = new Map();
   const minute = 60000;
-  const lookup = db.prepare('SELECT password_hash FROM staff JOIN users ON user_id=id WHERE email=?');
+  const lookup = db.prepare(
+    'SELECT password_hash,auth_revision FROM staff JOIN users ON user_id=id WHERE email=?',
+  );
+  let checkingPasswords = 0;
   function remove(id) {
     pending.delete(id);
     mailbox.expire('login-' + id);
@@ -147,6 +164,7 @@ export function authService(db, mailbox) {
         portal,
         hash: digest(code),
         staffHash: staff?.password_hash,
+        revision: staff?.auth_revision,
         expires: Date.now() + 5 * minute,
         attempts: 0,
       });
@@ -166,17 +184,33 @@ export function authService(db, mailbox) {
       if (++c.attempts >= 5) remove(body.challengeId);
       denied();
     }
+    if (portal === 'operator' && checkingPasswords >= 2)
+      throw new Problem(503, 'login_busy', '로그인 요청이 많습니다. 잠시 후 다시 시도하십시오.');
     remove(body.challengeId);
     if (portal === 'operator') {
       if (typeof body.password !== 'string' || body.password.length > 128) denied();
       const [salt, hash] = c.staffHash.split(':');
-      if (!timingSafeEqual(await staffHash(body.password, salt), Buffer.from(hash, 'hex'))) denied();
+      checkingPasswords++;
+      try {
+        if (!timingSafeEqual(await staffHash(body.password, salt), Buffer.from(hash, 'hex'))) denied();
+      } finally {
+        checkingPasswords--;
+      }
     }
     const token = randomBytes(32).toString('hex');
     const seconds = portal === 'customer' ? 8 * 3600 : 3600;
     transaction(db, () => {
-      if (portal === 'operator' && lookup.get(c.email)?.password_hash !== c.staffHash) denied();
+      if (portal === 'operator') {
+        const current = lookup.get(c.email);
+        if (
+          current?.password_hash !== c.staffHash ||
+          current?.auth_revision !== c.revision ||
+          c.expires <= Date.now()
+        )
+          denied();
+      }
       const account = user(db, c.email);
+      if (portal === 'operator') audit(db, account.id, 'operator.login');
       db.prepare('DELETE FROM sessions WHERE digest=?').run(sessionDigest(req, portal));
       db.prepare('INSERT INTO sessions VALUES(?,?,?,?)').run(
         digest(token),

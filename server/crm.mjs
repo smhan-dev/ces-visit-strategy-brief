@@ -1,7 +1,7 @@
 import { caseStages, dealStages, interestLevels } from '../src/api/contracts.ts';
 import { requireRole, staffRoles } from './auth.mjs';
 import { invalid, only, Problem, transaction } from './database.mjs';
-import { history, saveVersion, share, withdrawInvestment, requestInvestment } from './plans.mjs';
+import { share, withdrawInvestment, requestInvestment } from './plans.mjs';
 
 function missing() {
   throw new Problem(404, 'not_found', '해당 업무를 조회할 수 없습니다.');
@@ -169,7 +169,6 @@ function companies(db, user) {
 }
 
 export function crm(db, user, path, body) {
-  if (path === '/plans') return body ? saveVersion(db, user, body) : history(db, user);
   if (path === '/consultations' && body) return share(db, user, body);
   const interest = path.match(/^\/consultations\/([a-f0-9-]{36})\/request-investment$/);
   if (interest && body) return requestInvestment(db, user, interest[1], body);

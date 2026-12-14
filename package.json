@@ -17,6 +17,8 @@
     "operator": "npm run build && node server/start.mjs",
     "operator:staff": "node server/staff.mjs",
     "operator:test": "npm run build && node --test server/*.test.mjs",
+    "operator:load": "node scripts/operator-load.mjs",
+    "operator:recovery": "node server/recovery-cli.mjs",
     "operator:e2e": "node scripts/operator-flow.mjs",
     "e2e": "node scripts/e2e.mjs"
   },

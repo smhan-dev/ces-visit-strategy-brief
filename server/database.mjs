@@ -1,18 +1,58 @@
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, existsSync, lstatSync, writeFileSync, realpathSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const dataPath = fileURLToPath(new URL('../.local-operator/', import.meta.url));
+const local = fileURLToPath(new URL('../.local-operator/', import.meta.url));
+export const dataPath = process.env.BNP_OPERATOR_DATA_DIR
+  ? resolve(process.env.BNP_OPERATOR_DATA_DIR)
+  : local;
+
+function storageFailure() {
+  throw new Error('신청 저장소를 열 수 없습니다. 원본을 보존하고 복구 절차를 확인하십시오.');
+}
+
+function verifyLocation(directory) {
+  const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+  const base = resolve(directory);
+  if ((base + sep).startsWith(dist)) storageFailure();
+  const dbFile = join(base, 'applications.sqlite');
+  const initialized = join(base, '.initialized');
+  if (existsSync(base) && (lstatSync(base).isSymbolicLink() || (realpathSync(base) + sep).startsWith(dist)))
+    storageFailure();
+  if (!existsSync(dbFile)) {
+    if (existsSync(initialized) || (directory === dataPath && process.env.BNP_OPERATOR_DATA_DIR))
+      storageFailure();
+  } else {
+    const entry = lstatSync(dbFile);
+    if (!entry.isFile() || !entry.size) storageFailure();
+  }
+  return { dbFile, initialized };
+}
 
 export function openDatabase(directory = dataPath) {
+  const { dbFile, initialized } = verifyLocation(directory);
   mkdirSync(directory, { recursive: true, mode: 0o700 });
-  const db = new DatabaseSync(join(directory, 'applications.sqlite'));
-  // Keep existing grants when extending the original four-role constraint.
-  const roles = db.prepare("SELECT sql FROM sqlite_schema WHERE name='staff_roles'").get();
-  if (roles && !roles.sql.includes("'data'")) {
-    transaction(db, () =>
-      db.exec(`
+  const existing = existsSync(dbFile);
+  const db = new DatabaseSync(dbFile);
+  try {
+    db.exec('PRAGMA busy_timeout = 250; PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL;');
+    if (existing) {
+      if (
+        db.prepare('PRAGMA quick_check').get().quick_check !== 'ok' ||
+        db.prepare('PRAGMA foreign_key_check').get()
+      )
+        storageFailure();
+      for (const name of ['users', 'applications', 'events', 'outbox', 'submissions']) {
+        if (!db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?").get(name))
+          storageFailure();
+      }
+    }
+    // Keep existing grants when extending the original four-role constraint.
+    const roles = db.prepare("SELECT sql FROM sqlite_schema WHERE name='staff_roles'").get();
+    if (roles && !roles.sql.includes("'data'")) {
+      transaction(db, () =>
+        db.exec(`
       ALTER TABLE staff_roles RENAME TO old_roles;
       CREATE TABLE staff_roles (
         user_id TEXT NOT NULL REFERENCES staff(user_id) ON DELETE CASCADE,
@@ -21,11 +61,11 @@ export function openDatabase(directory = dataPath) {
       );
       INSERT INTO staff_roles SELECT * FROM old_roles;
       DROP TABLE old_roles;`),
-    );
-  }
-  db.exec(`
+      );
+    }
+    db.exec(`
     PRAGMA foreign_keys = ON;
-    PRAGMA busy_timeout = 3000;
+    PRAGMA synchronous = FULL;
     PRAGMA journal_mode = WAL;
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL
@@ -38,10 +78,16 @@ export function openDatabase(directory = dataPath) {
       role TEXT NOT NULL CHECK(role IN ('review','assign','consult','invest','data')),
       PRIMARY KEY(user_id,role)
     );
+    CREATE TABLE IF NOT EXISTS operator_audit (
+      id INTEGER PRIMARY KEY, actor_id TEXT REFERENCES users, action TEXT NOT NULL,
+      target TEXT, created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS operator_audit_date ON operator_audit(created_at);
     CREATE TABLE IF NOT EXISTS sessions (
       digest TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users,
       portal TEXT NOT NULL CHECK(portal IN ('customer','operator')), expires INTEGER NOT NULL
     );
+    CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires);
     CREATE TABLE IF NOT EXISTS companies (
       id TEXT PRIMARY KEY, owner_id TEXT NOT NULL REFERENCES users, name TEXT NOT NULL,
       UNIQUE(id,owner_id)
@@ -110,7 +156,29 @@ export function openDatabase(directory = dataPath) {
       FROM applications a JOIN events e ON e.application_id=a.id AND a.revision=e.revision
       JOIN submissions s ON s.application_id=a.id AND s.version=e.version;
   `);
-  return db;
+    // Migrate the legacy implicit review grant once. Afterwards missing roles deny access.
+    if (
+      !db
+        .prepare('PRAGMA table_info(staff)')
+        .all()
+        .some((c) => c.name === 'auth_revision')
+    ) {
+      transaction(db, () =>
+        db.exec(`
+      ALTER TABLE staff ADD COLUMN auth_revision INTEGER NOT NULL DEFAULT 1;
+      INSERT INTO staff_roles(user_id,role)
+        SELECT user_id,'review' FROM staff WHERE NOT EXISTS
+          (SELECT 1 FROM staff_roles WHERE staff_roles.user_id=staff.user_id);
+    `),
+      );
+    }
+    if (!existsSync(initialized))
+      writeFileSync(initialized, 'BNP CES local database v1\n', { flag: 'wx', mode: 0o600 });
+    return db;
+  } catch (error) {
+    db.close();
+    throw error;
+  }
 }
 
 // Keep the status check, submitted profile, audit event and notification in one local write.
@@ -121,9 +189,18 @@ export function transaction(db, run) {
     db.exec('COMMIT');
     return result;
   } catch (error) {
-    db.exec('ROLLBACK');
+    if (db.isTransaction) db.exec('ROLLBACK');
     throw error;
   }
+}
+
+export function audit(db, actor, action, target = null) {
+  db.prepare('INSERT INTO operator_audit(actor_id,action,target,created_at) VALUES(?,?,?,?)').run(
+    actor,
+    action,
+    target,
+    new Date().toISOString(),
+  );
 }
 
 export class Problem extends Error {

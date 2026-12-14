@@ -1,9 +1,22 @@
-import { api, errorText, logout, setApprovedProfile } from '../api/client.js';
+import { api, errorText, logout, setApprovedProfile, serverMode } from '../api/client.js';
 import type { Portal } from '../api/contracts.js';
 import { forgetCustomer } from '../store.js';
 import type { View, ViewContext } from '../router.js';
 import { button, note } from './input.js';
 import { h } from './dom.js';
+
+const sessionEvents =
+  serverMode && typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bnp-session') : null;
+if (sessionEvents)
+  sessionEvents.onmessage = ({ data }) => {
+    const operator = location.pathname.startsWith('/operator');
+    if (data === 'customer') forgetCustomer();
+    if (data === (operator ? 'operator' : 'customer')) location.reload();
+  };
+if (serverMode)
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) location.reload();
+  });
 
 export function signOut(portal: Portal) {
   const feedback = h('span', { role: 'alert' });
@@ -11,6 +24,7 @@ export function signOut(portal: Portal) {
     action.disabled = true;
     try {
       await logout(portal);
+      sessionEvents?.postMessage(portal);
       if (portal === 'customer') {
         forgetCustomer();
         setApprovedProfile(null);
@@ -92,6 +106,7 @@ export function login(portal: Portal): View {
               ...(staff ? { password: password.value } : {}),
             });
             code.value = password.value = '';
+            sessionEvents?.postMessage(portal);
             if (form.isConnected) ctx.rerender({ focusMain: true });
           }
         } catch (err) {

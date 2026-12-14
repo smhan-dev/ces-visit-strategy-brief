@@ -1,9 +1,8 @@
 import { randomUUID, createHash } from 'node:crypto';
 import { current } from './applications.mjs';
 import { Problem, only, invalid, transaction } from './database.mjs';
-import { reviewRequired } from '../src/api/contracts.ts';
 
-const goals = {
+export const goals = {
   explore: '제품·기술 도입',
   integrate: '기술 통합',
   supply: '기술 공급',
@@ -60,7 +59,14 @@ function validate(q, profile) {
     'confirmedAccess',
     'deniedAccess',
   ]);
-  if (!q.version || !q.registrationDate || typeof q.requestId !== 'string') invalid('request');
+  if (
+    !q.version ||
+    typeof q.registrationDate !== 'string' ||
+    typeof q.requestId !== 'string' ||
+    q.requestId.length > 128
+  )
+    invalid('request');
+  only(q.version, ['editionId', 'ledger', 'rules', 'snapshot', 'vocabulary', 'timezone', 'currency']);
   for (const goal of [q.primary, ...list(q.additional, 20)]) {
     only(goal, [
       'goal',
@@ -80,6 +86,7 @@ function validate(q, profile) {
     only(input, ['sector', 'item', 'roles', 'rolePending']);
     if (
       !business ||
+      typeof goal.goal !== 'string' ||
       !Object.hasOwn(goals, goal.goal) ||
       business.sector !== input.sector ||
       ![business.item, ...business.otherItems, 'undecided'].includes(input.item) ||
@@ -88,12 +95,15 @@ function validate(q, profile) {
       input.roles.some((r) => !business.roles.includes(r))
     )
       invalid('business');
+    for (const value of [goal.standard, goal.requiredUse]) {
+      if (value !== undefined && (typeof value !== 'string' || value.length > 150)) invalid('request');
+    }
     for (const field of ['products', 'categories', 'topics', 'markets']) {
       if (list(goal[field], 60).some((v) => typeof v !== 'string' || v.length > 120)) invalid(field);
     }
   }
-  for(const window of list(q.externalWindows,8)) only(window,['activityId','start','end']);
-  list(q.visitDays, 6);
+  for (const window of list(q.externalWindows, 8)) only(window, ['activityId', 'start', 'end']);
+  for (const day of list(q.visitDays, 6)) only(day, ['date', 'availStart', 'availEnd']);
   for (const t of list(q.targets, 60)) {
     only(t, ['kind', 'priority', 'refId']);
     if (typeof t.refId !== 'string' || t.refId.length > 240) invalid('targets');
@@ -112,98 +122,37 @@ function validate(q, profile) {
 
 // Materialize the selected itinerary once from the same compiled engine as the customer.
 // Historical plans never depend on the current directory, prices or recommendation rules.
-export async function saveVersion(db, user, body) {
+export async function saveVersion(db, user, body, calculate, recheck) {
   only(body, ['applicationId', 'version', 'request', 'optionId']);
   const app = approved(db, user);
   if (app.id !== body.applicationId || app.version !== body.version) stale();
   const profile = JSON.parse(app.profile);
   const q = body.request;
   validate(q, profile);
-  const { planCesRequest } = await import('../dist/assets/js/events/ces2027/firstPlan.js');
-  const { toHHMM } = await import('../dist/assets/js/engine/time.js');
-  const { CES_COMPANY_CATALOG } = await import('../dist/assets/js/events/ces2027/companyCatalog.js');
   const hash = createHash('sha256').update(JSON.stringify(body)).digest('hex');
   const existing = db
     .prepare('SELECT id FROM plan_versions WHERE application_id=? AND version=? AND fingerprint=?')
     .get(app.id, app.version, hash);
   if (existing) return { id: existing.id };
-  let trip;
-  try {
-    trip = planCesRequest(q);
-  } catch (err) {
-    if (err instanceof RangeError || err instanceof TypeError)
-      invalid('request', '현재 행사 자료와 방문 조건을 확인하십시오.');
-    throw err;
-  }
-  const p = trip.plans.find((p) => p.id === body.optionId);
-  if (!p?.pass) stale();
+  const result = await calculate({ request: q, optionId: body.optionId });
   const id = randomUUID();
   const createdAt = new Date().toISOString();
-  const names = new Map(CES_COMPANY_CATALOG.registrations.map((c) => [c.id, c.name]));
   const snapshot = {
     id,
     createdAt,
     applicationId: app.id,
     version: app.version,
     company: profile.company,
-    optionId: p.id,
-    review: reviewRequired(trip, p),
-    label: p.label,
-    purpose: [q.primary, ...(q.additional ?? [])].map((g) => goals[g.goal]).join(' · '),
-    requestId:q.requestId,
-    release:trip.version,
-    recommendedPlanId:trip.recommendedPlanId,
-    recommendationState:trip.recommendationState,
-    primaryStatus:trip.primaryStatus,
-    pendingTrackIds:p.pass.pendingTrackIds??[],
-    externalTickets:trip.externalTickets,
-    externalConflicts:p.externalConflicts,
-    withExternal:p.withExternal,
-    ledger: trip.version.ledger,
-    rules: trip.version.rules,
-    registrationDate: trip.registrationDate,
-    price: p.price,
-    budget: trip.decision.budgetUsd,
-    limit: trip.decision.limit,
-    stops: p.days.flatMap((day) =>
-      day.stops.map((s) => {
-        const companies = s.companyIds
-          .map((c) => names.get(c))
-          .filter((name) => name && !s.title.includes(name));
-        return {
-          activityId: s.activityId,
-          occurrenceId: s.occurrenceId,
-          companyIds: s.companyIds,
-          evidence:s.evidence,
-          mismatch:s.mismatch,
-          date: day.date,
-          start: toHHMM(s.start),
-          end: toHHMM(s.end),
-          timeKind: s.timeKind,
-          title: [...companies, s.title].join(' · '),
-          admission: trip.checks.find((c) => c.id === s.activityId)?.program?.admission ?? '공개 전시 구역',
-          place:
-            s.place.official || [s.place.building, s.place.floor, s.place.booth].filter(Boolean).join(' · '),
-          questions: s.evidence.length ? s.evidence.map((e) => e.question) : [s.question],
-          travelUnknown: s.movement?.status === 'unknown',
-          sources: s.sources,
-        };
-      }),
-    ),
-    warnings: [
-      ...new Set([
-        ...p.review,
-        ...(p.pass.pendingTrackIds?.length?['유료 회차와 판매 상품의 연결을 확인해야 합니다.']:[]),
-        ...p.externalConflicts.map(c=>(trip.externalTickets.find(t=>t.activityId===c.id)?.title??'외부 행사')+' · 선택 일정과 겹쳐 별도 금액 합계에서 제외했습니다.'),
-        ...p.days.flatMap(d=>d.stops.flatMap(s=>s.mismatch?[s.mismatch]:[])),
-        ...trip.pendingChecks.map((c) => c.reason),
-        ...p.missedMust.map((m) => m.reason),
-        ...p.days.flatMap((d) => d.stops.flatMap((s) => (s.meetingNote ? [s.meetingNote] : []))),
-      ]),
-    ],
+    ...result,
   };
   return transaction(db, () => {
-    if (approved(db, user).revision !== app.revision) stale();
+    recheck();
+    const latest = approved(db, user);
+    if (latest.id !== app.id || latest.revision !== app.revision) stale();
+    const duplicate = db
+      .prepare('SELECT id FROM plan_versions WHERE application_id=? AND version=? AND fingerprint=?')
+      .get(app.id, app.version, hash);
+    if (duplicate) return { id: duplicate.id };
     db.prepare('INSERT INTO plan_versions VALUES(?,?,?,?,?,?,?)').run(
       id,
       app.id,

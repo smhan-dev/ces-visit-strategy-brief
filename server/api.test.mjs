@@ -92,6 +92,7 @@ async function fixture(t) {
     return c;
   }
   return {
+    directory,
     client,
     db,
     otp,
@@ -469,4 +470,171 @@ test('행사 자료 신청은 공개 근거만 인계하며 승인과 실제 반
   const history = await editor(path);
   assert.equal(history.changes.length, 2);
   assert.equal(history.changes[0].state, 'returned');
+});
+
+test('자기 신청 승인 차단, 권한 변경 전 인증번호 폐기, 역할 누락 시 접근 거절', async (t) => {
+  const { db, login, otp, client } = await fixture(t);
+  await changeStaff(db, applicant, password);
+  const user = await login();
+  const app = await user('/applications', body);
+  const staff = await login(applicant, true);
+  await staff('/admin/applications/' + app.id + '/decisions', approve, 403);
+  await user('/access', null, 403);
+  const next = client();
+  const proof = await otp(next, applicant, 'operator');
+  setRoles(db, applicant, ['review', 'data']);
+  await next('/auth/verify', { ...proof, password }, 401);
+  await staff('/admin/session', null, 401);
+  const live = await login(applicant, true);
+  db.exec('DELETE FROM staff_roles');
+  await live('/admin/applications', null, 403);
+  await live('/admin/event-changes', null, 403);
+});
+
+test('DB 쓰기 잠금과 저장 도중 오류에서 부분 접수 없이 같은 요청을 재시도합니다', async (t) => {
+  const { db, login } = await fixture(t);
+  const c = await login();
+  const key = randomUUID();
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    await c('/applications', body, 503, key);
+  } finally {
+    db.exec('ROLLBACK');
+  }
+  db.exec("CREATE TRIGGER stop_queue BEFORE INSERT ON outbox BEGIN SELECT RAISE(ABORT,'fixture'); END");
+  await c('/applications', body, 503, key);
+  for (const table of ['applications', 'companies', 'submissions', 'events', 'outbox'])
+    assert.equal(db.prepare('SELECT count(*) AS n FROM ' + table).get().n, 0);
+  db.exec('DROP TRIGGER stop_queue');
+  const app = await c('/applications', body, 200, key);
+  assert.equal(app.revision, 1);
+  assert.equal((await c('/applications', body, 200, key)).id, app.id);
+});
+
+test('동시 방문안 저장과 로그인·승인 변경 중의 쓰기 일관성', async (t) => {
+  const { user, db, plan } = await crmFixture(t);
+  const next = { ...plan, request: { ...plan.request, requestId: randomUUID() } };
+  const replies = await Promise.all([1, 2, 3].map(() => user('/plans', next)));
+  assert.equal(new Set(replies.map((r) => r.id)).size, 1);
+  const { saveVersion } = await import('./plans.mjs');
+  const account = await user('/me');
+  const request = { ...plan, request: { ...plan.request, requestId: randomUUID() } };
+  const logoutCheck = () => {
+    throw new Error('expired');
+  };
+  await assert.rejects(
+    saveVersion(db, account, request, async () => ({}), logoutCheck),
+    /expired/,
+  );
+  await assert.rejects(
+    saveVersion(
+      db,
+      account,
+      request,
+      async () => {
+        await user('/applications/' + plan.applicationId + '/versions', { ...body, expectedRevision: 2 });
+        return {};
+      },
+      () => {},
+    ),
+    (e) => e.status === 403,
+  );
+  assert.equal((await user('/plans')).plans.length, 2);
+});
+
+test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 뒤 인증·권한·메일을 검증합니다', async (t) => {
+  const { db, manager, user, share, directory, employee, mail } = await crmFixture(t);
+  const { createKey, createBackup, restoreBackup } = await import('./recovery.mjs');
+  const { mkdirSync, readFileSync, writeFileSync } = await import('node:fs');
+  const { id } = await user('/consultations', { ...share, investment: true });
+  const assignee = await employee('owner@example.org', ['consult', 'invest']);
+  await manager('/admin/consultations/' + id, { ...progress, ownerId: assignee.id });
+  const deal = (await assignee.client('/admin/investments')).items[0];
+  await assignee.client('/admin/investments/' + deal.id, {
+    ...progress,
+    ownerId: assignee.id,
+    interest: 'high',
+    note: '투자 업무 복원 시험',
+  });
+  const temp = mkdtempSync(join(tmpdir(), 'ces-recovery-'));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  const key = join(temp, 'keys', 'key'),
+    copy = join(temp, 'archive.enc'),
+    restore = join(temp, 'restored');
+  mkdirSync(join(temp, 'keys'));
+  await createKey(key);
+  await createKey(key + '.other');
+  db.exec("UPDATE outbox SET delivery='pending',due=9999999999999 WHERE revision=1");
+  const counts = await createBackup(directory, copy, key);
+  assert.equal(counts.case_events, 2);
+  const bytes = readFileSync(copy);
+  assert.ok(!bytes.includes('김예시') && !bytes.includes('투자 업무 복원 시험'));
+  await assert.rejects(createBackup(directory, copy, key));
+  await assert.rejects(restoreBackup(copy, key + '.other', restore));
+  bytes[Math.floor(bytes.length / 2)] ^= 1;
+  writeFileSync(copy + '.bad', bytes);
+  await assert.rejects(restoreBackup(copy + '.bad', key, restore));
+  await assert.rejects(restoreBackup(copy, key, directory));
+  const start = performance.now();
+  assert.deepEqual(await restoreBackup(copy, key, restore), counts);
+  const restored = openDatabase(restore);
+  try {
+    assert.equal(restored.prepare('SELECT count(*) n FROM staff').get().n, 0);
+    assert.equal(restored.prepare('SELECT count(*) n FROM sessions').get().n, 0);
+    assert.equal(restored.prepare('SELECT count(*) n FROM staff_roles').get().n, 0);
+    assert.equal(restored.prepare("SELECT count(*) n FROM outbox WHERE delivery='pending'").get().n, 0);
+    for (const table of [
+      'users',
+      'submissions',
+      'applications',
+      'events',
+      'plan_versions',
+      'consultations',
+      'investment_requests',
+      'case_events',
+      'event_changes',
+    ]) {
+      assert.ok(
+        JSON.stringify(restored.prepare('SELECT * FROM ' + table + ' ORDER BY rowid').all()) ===
+          JSON.stringify(db.prepare('SELECT * FROM ' + table + ' ORDER BY rowid').all()),
+        table,
+      );
+    }
+    assert.equal(restored.prepare('SELECT delivery FROM outbox WHERE revision=1').get().delivery, 'failed');
+    const before = mail.messages.size;
+    deliverPending(restored, mail);
+    assert.equal(mail.messages.size, before);
+    assert.equal((await user('/plans')).plans.length, 1);
+    const recoveredApi = createApi(restore, mail);
+    const server = createServer(recoveredApi.handle);
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const origin = 'http://127.0.0.1:' + server.address().port;
+      const call = (path, payload, cookie = '') =>
+        fetch(origin + '/api/v1' + path, {
+          method: payload ? 'POST' : 'GET',
+          headers: { origin, cookie, 'content-type': 'application/json' },
+          body: payload ? JSON.stringify(payload) : undefined,
+        });
+      assert.equal((await call('/access')).status, 401);
+      const { challengeId } = await (
+        await call('/auth/otp', { portal: 'customer', email: applicant })
+      ).json();
+      const code = mail.messages.get('login-' + challengeId).body.match(/\d{8}/)[0];
+      const result = await call('/auth/verify', { portal: 'customer', challengeId, code });
+      assert.equal(result.status, 200);
+      const session = result.headers.get('set-cookie').split(';')[0];
+      const history = await (await call('/plans', null, session)).json();
+      assert.equal(history.plans[0].id, share.planId);
+      assert.equal(history.plans[0].consultation.id, id);
+      assert.equal(history.plans[0].consultation.stage, 'reviewing');
+      assert.ok(!JSON.stringify(history).includes('투자 업무 복원 시험'));
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+      recoveredApi.close();
+    }
+    console.log('복구·데이터 대조·고객 재인증 및 상담 조회 시간(ms)', Math.round(performance.now() - start));
+  } finally {
+    restored.close();
+  }
 });
