@@ -1,9 +1,7 @@
-import {planCesRequest} from '../src/events/ces2027/firstPlan.js';
-import {cesVersion,type CesRequest} from '../src/events/ces2027/request.js';
-import {cesChoices} from '../src/events/ces2027/choices.js';
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import { profileVocabulary } from '../src/headless/profile.js';
+import { cesVersion, planCesRequest, cesChoices, type CesRequest } from '../src/events/ces2027/headless.js';
+import { profileVocabulary } from '../src/headless/index.js';
 import { visitChoices } from '../src/events/ces2027/visits.js';
 import type { Target } from '../src/engine/types.js';
 
