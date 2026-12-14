@@ -2,7 +2,7 @@ import { it } from 'node:test';
 import assert from 'node:assert/strict';
 import { EXAMPLE_HANBIT } from '../src/data/examples.js';
 import type { Brief, VisitObjective } from '../src/engine/types.js';
-import { approvedProducts } from '../src/events/ces2027/companyCatalog.js';
+import { approvedProducts, CES_COMPANY_CATALOG } from '../src/events/ces2027/companyCatalog.js';
 import { matchObjectives } from '../src/events/ces2027/objectives.js';
 import { planCesTrip, planCesVisit } from '../src/events/ces2027/plan.js';
 import { visitChoices } from '../src/events/ces2027/visits.js';
@@ -103,14 +103,13 @@ it('검토된 제품 키만 새 등록에 연결하며 넓은 분류의 다른 �
     counterpart: 'product-provider' as const,
     additionalObjectives: [],
   };
-  assert.deepEqual(
-    matchObjectives({ ...other, productName: '배터리' }).companyMatches.priority.map((c) => c.company.name),
-    ['Hunan Yideng New Energy Co.,Ltd', 'Lasagna.one Inc.', 'LeydenJar', 'Themoanano Co., Ltd.', 'Zhejiang Mustang Battery Co.,Ltd'],
-  );
-  assert.deepEqual(
-    matchObjectives({ ...other, productName: '스마트홈' }).companyMatches.priority.map((c) => c.company.name),
-    ['Aqara', 'Commonlink Inc.', 'ddm hopt + schuler GmbH & Co. KG', 'Goldilocks Smart Solutions', 'Virtual Supply', "What's Matter Inc."],
-  );
+  for (const [productName, key] of [['배터리', 'battery'], ['스마트홈', 'smart-home']] as const) {
+    const expected = CES_COMPANY_CATALOG.registrations.filter(r =>
+      r.capabilities.some(c => c.goal === 'explore' && !c.supportingRole && c.products.includes(key)));
+    const matches = matchObjectives({ ...other, productName }).companyMatches.priority;
+    assert.deepEqual(matches.map(m => m.company.id).sort(), expected.map(r => r.id).sort());
+    assert.ok(matches.some(m => m.company.name === (key === 'battery' ? 'LeydenJar' : 'Aqara')));
+  }
   assert.deepEqual(matchObjectives({ ...other, productName: 'Patriot' }).companyMatches.priority, []);
 });
 
@@ -154,7 +153,8 @@ it('공식 소개에서 확인한 기술 통합과 시험 서비스를 제품별
   );
   assert.ok(component.conditional.some((m) => m.company.name === 'Element' && m.missing.length));
   const sales = find('휴대폰 액세서리', 'distributor');
-  assert.deepEqual(sales.priority, []);
+  assert.ok(sales.priority.some(m => m.company.id === '0013000000ii4tUAAQ'));
+  assert.ok(sales.priority.every(m => m.company.name !== 'Libratel Inc.'));
   assert.ok(
     sales.conditional.some(
       (m) => m.company.name === 'Libratel Inc.' && m.missing.some((text) => text.includes('직접 유통')),

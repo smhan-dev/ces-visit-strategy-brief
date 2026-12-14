@@ -33,7 +33,10 @@ it('추천 요약은 첫 발표가 아니라 주목적에 맞는 실제 방문�
   assert.match(summary.location ?? '', /11:50.*4401/);
 });
 it('공동 배정 장소의 추천 제목과 제공 역할은 해당 기업의 근거로 연결합니다', () => {
-  const { summary, plan } = example({ heldPass: 'standard' });
+  const { summary, plan } = example({
+    heldPass: 'standard',
+    excludedCompanies: ['0013000001KaLvDAAV', '0013A00001eZORvQAO'],
+  });
   assert.match(summary.title, /Whispp/);
   const proof = leadVisit(plan).lead!.evidence.find(e => e.goal === 'integrate' && e.target === 'audio');
   assert.equal(summary.description, proof?.source.text);

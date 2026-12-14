@@ -429,8 +429,12 @@ test('행사 자료 신청은 공개 근거만 인계하며 승인과 실제 반
   await editor('/admin/applications', null, 403);
   await editor('/admin/investments', null, 403);
   const { rows, version } = await editor(path);
-  assert.equal(rows.filter((r) => r.target.kind === 'company').length, 180);
-  assert.equal(rows.filter((r) => r.target.kind === 'role').length, 32);
+  const { companies } = await import('../dist/assets/js/events/ces2027/companyFacts.js');
+  const companyIds = rows.filter(r => r.target.kind === 'company').map(r => r.target.id);
+  const roleKeys = rows.filter(r => r.target.kind === 'role').map(r => r.target.id + '/' + r.target.index);
+  assert.deepEqual(companyIds.sort(), companies.map(c => c.id).sort());
+  assert.deepEqual(roleKeys.sort(), companies.flatMap(c =>
+    (c.reviewedCapabilities ?? []).map((_, index) => c.id + '/' + index)).sort());
   const tracks = rows.filter((r) => r.target.kind === 'track');
   assert.equal(tracks.length, 107);
   assert.equal(tracks.filter((r) => r.before === '연결 미확인').length, 4);

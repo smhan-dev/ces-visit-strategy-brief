@@ -11,6 +11,7 @@ let failures = 0;
 const cases = [
   'singapore',
   'us',
+  'japan',
   'partial',
   'noLocation',
   'discount',
@@ -133,12 +134,13 @@ try {
           } else await pick('tickets', name === 'ownedTraining' ? training : external);
         }
         await press('다음 단계 · 방문 목적');
-        if (['singapore', 'us', 'partial', 'noLocation'].includes(name)) {
+        if (['singapore', 'us', 'japan', 'partial', 'noLocation'].includes(name)) {
           await pick('goal-0', 'sales');
           await $('#sub-0').selectOption('distribute');
           if (await page.getByText('대상 변경', { exact: true }).count()) await press('대상 변경');
           await pick('target-0', name === 'noLocation' ? 'computing' : 'audio');
-          if (name !== 'singapore') await pick('market-0', '미국');
+          if (name === 'us' || name === 'noLocation') await pick('market-0', '미국');
+          if (name === 'japan' || name === 'partial') await pick('market-0', '일본');
           if (['singapore', 'partial'].includes(name)) await pick('market-0', '싱가포르');
         } else if (name === 'warehouse') {
           await pick('goal-0', 'partner');
@@ -166,10 +168,10 @@ try {
         }
         await press('추천 방문안 보기');
         await shot('recommend');
-        if (name === 'us' || name === 'noLocation') {
+        if (name === 'japan' || name === 'noLocation') {
           assert.equal(await $('.phone-confirm').count(), 0);
           assert.equal(await $('.pc-stop').count(), 0);
-          assert.match(await body(), /미국/);
+          assert.match(await body(), name === 'japan' ? /일본/ : /미국/);
           if (name === 'noLocation') assert.match(await $('main').textContent(), /TD Synnex/);
           else assert.match(await body(), /근거가 부족/);
         } else if (name === 'warehouse') {
@@ -283,7 +285,7 @@ try {
           if (!['lateMust', 'approvedOnly', 'ticketOnly'].includes(name)) await pick('manual', 'only');
           await press('방문안 다시 계산');
           if (name === 'lateMust') {
-            assert.match(await $('.pc-stop').first().innerText(), /09:.*[\s\S]*(Whispp|Legato)/);
+            assert.match(await $('.pc-stop').first().innerText(), /09:.*[\s\S]*(Analog Devices|Whispp|Legato|SoundHound)/);
             assert.equal(
               await $('.pc-stop').last().getAttribute('data-activity-id'),
               'CES27-6feffd08e114d939',
@@ -345,10 +347,10 @@ try {
             assert.doesNotMatch(await body(), /이 방문안 선택/);
           }
         } else {
-          const expected = name === 'battery' ? /14116/ : name === 'stale' ? /Whispp/ : /30632/;
+          const expected = { battery: /14116/, stale: /Whispp/, us: /30821/ }[name] ?? /30632/;
           assert.match(await body(), expected);
           if (name === 'partial') {
-            assert.match(await $('.scope-rows').innerText(), /미국.*[\s\S]*확인/);
+            assert.match(await $('.scope-rows').innerText(), /일본.*[\s\S]*확인/);
             assert.match(await $('.scope-rows').innerText(), /싱가포르.*[\s\S]*일정 포함/);
           }
           await step(3);

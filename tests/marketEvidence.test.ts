@@ -18,11 +18,15 @@ it('Lau의 싱가포르 유통 근거는 미국 시장에 적용하지 않습니
   assert.equal(p.price.confirmedUpper, 350);
   assert.equal(p.days[0]!.stops[0]!.place.booth, '30632');
   assert.deepEqual(p.days[0]!.stops[0]!.companyIds, ['0013A00001YWENkQAP']);
-  assert.equal(run('distribute', 'audio', ['미국']).recommendedPlanId, null);
+  const us = run('distribute', 'audio', ['미국']);
+  assert.ok(us.goals[0]!.direct.every(m => m.company.id !== '0013A00001YWENkQAP'));
+  assert.ok(us.goals[0]!.direct.some(m => m.company.id === '0013000000ii4tUAAQ'));
   const both = run('distribute', 'audio', ['싱가포르', '미국']);
-  assert.equal(both.primaryStatus, 'partial');
+  assert.equal(both.primaryStatus, 'covered');
+  const partial = run('distribute', 'audio', ['싱가포르', '일본']);
+  assert.equal(partial.primaryStatus, 'partial');
   assert.deepEqual(
-    both.objectives.filter((o) => o.status === 'scheduled').map((o) => o.market),
+    partial.objectives.filter((o) => o.status === 'scheduled').map((o) => o.market),
     ['싱가포르'],
   );
 });
@@ -32,9 +36,10 @@ it('유통 경험과 방문 권한을 분리하며 제품 간 국가 근거를 �
     ['smart-home', 'Virtual Supply', undefined],
   ] as const) {
     const t = run('distribute', product, markets ? [...markets] : undefined);
-    assert.equal(t.goals[0]!.direct[0]!.company.name, name);
-    assert.equal(t.goals[0]!.activityIds.length, 0);
-    assert.equal(t.recommendedPlanId, null);
+    const match = t.goals[0]!.direct.find(m => m.company.name === name);
+    assert.ok(match);
+    assert.ok(t.plans.every(p => p.days.every(d => d.stops.every(s => !s.companyIds.includes(match.company.id)))));
+    if (product === 'computing') assert.equal(t.recommendedPlanId, null);
   }
   assert.equal(run('distribute', 'computing', ['일본']).goals[0]!.direct.length, 0);
   assert.equal(run('distribute', 'smart-home', ['미국']).goals[0]!.direct.length, 0);
@@ -53,11 +58,11 @@ it('부스·협업 이력·공급사 접수만으로 매입을 권고하지 않�
 });
 it('배터리 규격, 기술 통합, 사용권, 발표 연결을 개별 검증합니다', () => {
   const battery = run('validate', 'battery', [], 'IEC 62133-2');
-  assert.equal(battery.plans[0]!.days[0]!.stops[0]!.place.booth, '14116');
+  assert.deepEqual(battery.plans[0]!.days[0]!.stops.map(s => s.place.booth).sort(), ['13303', '14116']);
   assert.equal(run('validate', 'battery', [], '기타 미확인 규격').recommendedPlanId, null);
   assert.deepEqual(
     run('license', 'audio').goals[0]!.direct.map((m) => m.company.name),
-    ['Legato', 'Whispp B.V.'],
+    ['Bose Corporation', 'Cadence Design Systems Inc.', 'Legato', 'SoundHound AI', 'Whispp B.V.', 'Xperi'],
   );
   assert.equal(run('license', 'wearable').goals[0]!.direct[0]!.company.name, 'Eyeon Medtech BV');
   const health = run('integrate', 'health');

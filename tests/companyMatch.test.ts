@@ -36,7 +36,8 @@ describe('행사 자료를 사용하는 기업 추천', () => {
   it('CES의 같은 검사기 의뢰에서 필요한 상대만 바꾸면 서로 다른 근거를 반환한다', () => {
     const technical = planCesVisit(briefFor('integration-partner')).companyMatches;
     const sales = planCesVisit(briefFor('distributor')).companyMatches;
-    assert.equal(technical.reviewed, 180);
+    assert.equal(technical.reviewed, CES_COMPANY_CATALOG.registrations.length);
+    assert.ok(technical.reviewed >= 180);
     assert.deepEqual(
       technical.priority.map((m) => m.company.name),
       ['MantiSpectra BV'],
@@ -70,7 +71,7 @@ describe('행사 자료를 사용하는 기업 추천', () => {
     );
     assert.deepEqual(
       multi.conditional.map((m) => m.company.name),
-      ['e-con Systems', 'Hypergram Inc.', 'Tunoptix, Inc.'],
+      ['e-con Systems', 'eYs3D Microelectronics, Co.', 'Hypergram Inc.', 'Tunoptix, Inc.'],
     );
     const exclude = { ...b, excludedBooths: [other.priority[0]!.key] };
     const restored = validateAll(sanitizeDraft(briefToDraft(exclude))).brief!;
