@@ -214,3 +214,55 @@ it('외부 입장권과 승인, 참석 시간, 이동 여유를 독립 판정합
   }).plans.find((p) => p.id === 'premium')!;
   assert.match(conflict.omitted[0]!.reasons.join(' '), /20분.*30분/);
 });
+
+it('수동 공동관의 목적 충족과 근거는 직접 지정한 기업 범위에서만 계산합니다', () => {
+  const leyden = '0014V00003NBBl1QAH';
+  const legato = '001Pp00002UPafVIAT';
+  const company = (id: string) => booth('ces27/' + id + '/M/1/62100');
+  const shared = booth('ces27-exhibit-M-1-62100');
+  const manual = (targets: ReturnType<typeof booth>[], excludedCompanies: string[] = []) =>
+    run({ mode: 'manual', primary: audio, targets, excludedCompanies });
+
+  const only = manual([company(leyden)]);
+  assert.equal(only.primaryStatus, 'unmet');
+  assert.deepEqual(
+    only.companyVisits.filter((v) => v.activityId === shared.refId).map((v) => v.companyId),
+    [leyden],
+  );
+  assert.equal(only.objectives[0]!.status, 'unplaced');
+  for (const p of only.plans) {
+    assert.deepEqual(p.objectives[0]!.activityIds, []);
+    const stop = p.days[0]!.stops[0]!;
+    assert.deepEqual(stop.companyIds, [leyden]);
+    assert.deepEqual(
+      stop.evidence.map((e) => [e.companyId, e.goal]),
+      [[leyden, 'activities']],
+    );
+    assert.ok(stop.mismatch);
+    assert.ok(!stop.reasons.includes(only.goals[0]!.note));
+  }
+  assert.ok(recommended(only).selectable);
+  assert.equal(manual([company(legato)]).primaryStatus, 'covered');
+  for (const targets of [[company(legato), company(leyden)], [company(leyden), company(legato)], [shared]]) {
+    const t = manual(targets);
+    const stops = recommended(t).days[0]!.stops;
+    assert.equal(stops.length, 1);
+    assert.ok(stops[0]!.companyIds.includes(legato) && stops[0]!.companyIds.includes(leyden));
+    assert.equal(t.primaryStatus, 'covered');
+    assert.equal(stops[0]!.mismatch, null);
+  }
+  assert.equal(manual([shared], [legato]).primaryStatus, 'unmet');
+  const mixed = run({
+    mode: 'manual',
+    primary: audio,
+    additional: [{ goal: 'explore', products: ['battery'] }],
+    targets: [company(leyden)],
+    visitDays: [six, { date }],
+  });
+  assert.equal(mixed.primaryStatus, 'unmet');
+  assert.ok(mixed.additionalOnly);
+  assert.deepEqual(
+    recommended(mixed).days.flatMap((d) => d.stops.map((s) => s.companyIds)),
+    [[leyden]],
+  );
+});
