@@ -57,9 +57,9 @@ function comparison(report: ImpactReport) {
       sample('변경 가정', report.comparison.after),
     ),
     note(
-      '현재 자료를 사용한 저장안 중 관련 항목이 있는 후보 ' +
+      '비교 기준판을 사용한 저장안 중 관련 항목이 있는 후보 ' +
         report.impact.count +
-        '건 · 이전 판 별도 ' +
+        '건 · 다른 판의 저장안 ' +
         report.impact.earlier +
         '건',
     ),
