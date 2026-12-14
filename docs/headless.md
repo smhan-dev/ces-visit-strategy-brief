@@ -50,6 +50,8 @@ console.log(chosen.price.confirmedUpper, result.currency, chosen.schedule.stops.
 
 planDailyPassTrip의 세 번째 인자에는 날짜별 EventRules를 전달할 수 있습니다. 여러 날 같은 장소와 기업 등록 조합의 유연 부스는 자동으로 한 번 배정합니다. 직접 지정한 날짜별 목표와 시각이 고정된 회차는 각자 보존합니다. 행사 전체 상품은 allocateTrip에서 견적합니다.
 
+0.4.1부터 하루권의 단일일·복수일 계산이 동일한 가격 보류 규칙을 사용합니다. 필수·주목적을 충족하는 미확인 조합이 동등한 방문 기회를 제공하고 가격 하한이 더 낮다면 recommendedPlanId와 전체 확정 금액을 비워 둡니다. 일자별 alternatives에서 정가 구매안도 함께 확인합니다.
+
 ## 결과 해석
 
 버전 0.3부터 필수 방문이 빠지거나 미확인 금액이 구매 결론을 바꿀 수 있으면 `recommendedPlanId`가 비어 있습니다. 검토할 일정은 `previewPlanId`로 찾아 `missedMust`와 함께 표시합니다. 기업 접점이 주목적이면 `requireCompanyVisit: true`를 지정합니다. `deniedActivityIds`로 거절된 회차를 제외합니다.

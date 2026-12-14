@@ -39,7 +39,11 @@
       "lookup_by": "회차 ID",
       "used_by": "당일 후보·일정·비용·방문 이유",
       "limit": "회차별 근거·입장 조건 확인. 전체 부스 영업시간이나 비공개 미팅 전수 목록은 미포함.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#track-link-20261214"
+      ]
     },
     {
       "id": "pass_prices",
@@ -65,7 +69,11 @@
       "lookup_by": "원문 상품명",
       "used_by": "보유 패스별 추가 비용",
       "limit": "개별 단가 미확인.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#track-link-20261214"
+      ]
     },
     {
       "id": "offers",

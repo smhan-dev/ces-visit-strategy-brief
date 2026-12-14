@@ -485,8 +485,21 @@ export function planCesRequest(q: CesRequest) {
             checks.find((c) => c.id === t.refId)?.reasons.join(' ') || '입장 조건과 장소를 확인하십시오.',
         }));
   const unresolved = proposed.length ? [] : [...missing, ...rules.pendingMust];
+  const pendingExternal = n.targets.find(
+    (t) =>
+      t.priority === 'must' &&
+      checks.some(
+        (c) =>
+          c.id === t.refId &&
+          c.program?.externalFee != null &&
+          c.access.kind === 'conditional' &&
+          c.access.confirmed,
+      ),
+  );
   function nextAction() {
     if (trip.recommendedPlanId) return null;
+    if (pendingExternal)
+      return '주최자 승인과 별도로 외부 행사 티켓이 필요합니다. 구매한 경우 보유권을 입력하십시오.';
     if (unresolved.length) return unresolved[0]!.reason;
     if (!n.fixed) {
       const unavailable = n.targets.find(

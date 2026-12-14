@@ -310,7 +310,9 @@ export function scheduleTrip(
             end(a).localeCompare(end(b)) ||
             order(a, b),
         );
-      const booths = day.filter((c) => fixed(c).kind === 'flexible');
+      // A flexible stop already in the trip pool is available on every eligible day.
+      // Spend this day's shortlist on additional stops while preserving that flexibility.
+      const booths = day.filter((c) => fixed(c).kind === 'flexible' && !autoIds.has(c.id));
       const packed: string[] = [];
       const others: string[] = [];
       for (const talk of talks) {
@@ -409,7 +411,9 @@ export function scheduleTrip(
                     ).status === 'unknown',
                 );
               });
-              merit.unshift(Number(atRisk));
+              // Retain a primary opportunity even if it can only be offered for review.
+              // Among schedules serving that purpose, protect mandatory arrivals first.
+              merit.unshift(Number(!merit[0]), Number(atRisk));
               if (minimizeTracks) merit.push(ids.length ? quote(ids).pass.trackIds.length : 0);
               return merit;
             }

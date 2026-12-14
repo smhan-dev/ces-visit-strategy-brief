@@ -41,6 +41,7 @@ function roleFields(row) {
       if (!textList(claim[key])) fail();
       result[key] = claim[key];
     }
+    if (claim.goal === 'compare' && !result.profileItems?.length) fail();
     if (result.occurrenceIds?.some(id => !references.has(id) || !/^CES27-[a-f0-9]+$/.test(id))) fail();
     if (claim.supportingRole !== undefined) {
       if (typeof claim.supportingRole !== 'boolean') fail();
@@ -56,7 +57,7 @@ const rows = activeCompanies(ledger).map((row) => {
   // Registration and assignment snapshots have independent refresh dates.
   if (reg && reg.detail_url !== row.directory_url) throw new Error('전시 등록 불일치: ' + id);
   if (row.reviewed_products !== undefined) {
-    if (!Array.isArray(row.reviewed_products) || !row.reviewed_products.length ||
+    if (!Array.isArray(row.reviewed_products) ||
         row.reviewed_products.some(key => typeof key !== 'string' || !key.trim()))
       throw new Error('검토한 제품 분류를 확인하십시오. ' + id);
     reviewedProducts[id] = [...new Set(row.reviewed_products)];
