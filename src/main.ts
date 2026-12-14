@@ -13,6 +13,7 @@ import { approvedProfile } from './ui/consultation.js';
 import { compareView, finalView, recommendView } from './ui/passComparison.js';
 import { applicationView, withApprovedRequest, consultView, operatorView, demo } from './ui/consultation.js';
 import { loadExample, type ExampleSlot } from './store.js';
+import { withCurrentEdition } from './ui/selection.js';
 import { appHref } from './base.js';
 
 const notFound: View = (ctx) => ({
@@ -51,23 +52,20 @@ if (root) {
     (ctx) => {
       loadExample(sample);
       window.history.replaceState({}, '', appHref(path));
-      return path === '/booths'
-        ? boothsView(ctx)
-        : path === '/recommend'
-          ? recommendView(ctx)
-          : compareView(ctx);
+      return withCurrentEdition(path==='/booths'?boothsView:path==='/recommend'?recommendView:compareView)(ctx);
     };
+  const planner = (view: View) => withApprovedRequest(withCurrentEdition(view));
   const routes: Record<string, View> = {
     '/': eventLanding(cesIntroduction),
     '/program': programView,
     '/apply': applicationView,
-    '/brief': withApprovedRequest((ctx) => (approvedProfile() ? surveyView(false)(ctx) : briefView(ctx))),
-    '/purpose': withApprovedRequest((ctx) => (approvedProfile() ? surveyView(true)(ctx) : briefView(ctx))),
-    '/recommend': withApprovedRequest(recommendView),
-    '/booths': withApprovedRequest((ctx) => (approvedProfile() ? visitEditor(ctx) : boothsView(ctx))),
-    '/routes': withApprovedRequest((ctx) => (approvedProfile() ? recommendView(ctx) : routesView(ctx))),
-    '/compare': withApprovedRequest(compareView),
-    '/plan': withApprovedRequest(finalView),
+    '/brief': planner((ctx) => (approvedProfile() ? surveyView(false)(ctx) : briefView(ctx))),
+    '/purpose': planner((ctx) => (approvedProfile() ? surveyView(true)(ctx) : briefView(ctx))),
+    '/recommend': planner(recommendView),
+    '/booths': planner((ctx) => (approvedProfile() ? visitEditor(ctx) : boothsView(ctx))),
+    '/routes': planner((ctx) => (approvedProfile() ? recommendView(ctx) : routesView(ctx))),
+    '/compare': planner(compareView),
+    '/plan': planner(finalView),
     '/example': exampleView('sensor-example'),
     '/recommend-example': exampleView('sensor-example', '/recommend'),
     '/vehicles': exampleView('sensor-example', '/booths'),

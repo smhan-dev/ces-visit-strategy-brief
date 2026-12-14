@@ -186,8 +186,9 @@ try {
           await checkProposal();
           assert.match(await text(), /Whispp/);
           if (scenario === 'multi') {
+            assert.match(await $('.route-day').first().innerText(), /dSPACE/);
             if (width <= 600) await $('.date-picker button').last().tap();
-            assert.match(await text(), /dSPACE/);
+            assert.match(await text(), /Legato/);
             assert.equal(await $('.pc-selected>section[aria-label]').count(), 2);
           } else {
             assert.match(await $('.ux-amount').innerText(), /^\$0/);
@@ -208,10 +209,10 @@ try {
             if (width <= 600) {
               assert.equal(await $('.route-day:visible').count(), 1);
               await $('.date-picker button').last().tap();
-              assert.match(await $('.route-day:visible').innerText(), /dSPACE/);
+              assert.match(await $('.route-day:visible').innerText(), /Legato/);
             }
             assert.match(await $('.verdict-cost strong').innerText(), /^\$350/);
-            assert.match(await text(), /dSPACE/);
+            assert.match(await $('.route-day').first().innerText(), /dSPACE/);
           }
           await click('이 방문안 선택');
           await page.reload();
@@ -219,8 +220,10 @@ try {
             assert.equal(await $('.route-day:visible').count(), 1);
             await $('.date-picker button').last().tap();
             await page.reload();
-            assert.match(await $('.pc-field-stop:visible').innerText(), /dSPACE/);
+            assert.match(await $('.pc-field-stop:visible').innerText(), /Legato/);
             await $('.date-picker button').first().tap();
+            assert.match(await $('.pc-field-stop:visible').innerText(), /dSPACE/);
+            await click('다음 방문지');
             assert.match(await $('.pc-field-stop:visible').innerText(), /Whispp/);
           }
           assert.match(await $('.final-cover').innerText(), scenario === 'audio' ? /\$0/ : /\$350/);

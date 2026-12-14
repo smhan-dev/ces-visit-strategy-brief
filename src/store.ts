@@ -203,8 +203,8 @@ export function takePendingFocus(): PendingFocus | null {
 export function resetCurrentPlan(editionId: string): void {
   const slot = getActiveSlot();
   const keys = ['draft', 'submitted', 'step', 'ui', 'passChoice', 'itinerary'].map(k => k + '.' + slot);
-  keys.push('focus', 'itinerary.' + slot + '.position', 'itinerary.' + slot + '.previous', 'itinerary.' + slot + '.review');
-  if (slot === 'own') keys.push('ces2027.answers', 'ces2027.answers.submitted', 'excluded.' + editionId);
+  keys.push('focus', 'edition.'+slot, 'itinerary.' + slot + '.position', 'itinerary.' + slot + '.previous', 'itinerary.' + slot + '.review');
+  if (slot === 'own') keys.push('ces2027.answers', 'ces2027.answers.submitted', 'ces2027.externalWindows', 'ces2027.manual', 'excluded.' + editionId);
   for (const key of keys) st.removeItem(PREFIX + key);
   if (slot !== 'own') resetExample();
 }

@@ -44,6 +44,12 @@ export function itineraryText(
         stopPlace(s),
       );
       if (s.mismatch) lines.push(s.mismatch);
+      for (const e of s.evidence)
+        lines.push(
+          [e.market, e.standard, e.requiredUse, e.source.text, e.source.source, e.source.checked]
+            .filter(Boolean)
+            .join(' · '),
+        );
       lines.push(
         ...(s.evidence.length ? s.evidence.map((e) => e.question) : [s.question]).map(
           (q) => '현장 질문 · ' + q,

@@ -23,7 +23,8 @@ export function leadVisit(plan: Plan) {
   return { lead, matched };
 }
 
-function companyTitle(stop: Visit) {
+function companyTitle(stop: Visit, companyId?: string) {
+  if (companyId && companies.has(companyId)) return companies.get(companyId)!;
   const names = Array.from(new Set(stop.companyIds.map((id) => companies.get(id)).filter(Boolean)));
   return names.length
     ? names.slice(0, 2).join(' · ') + (names.length > 2 ? ' 외 ' + (names.length - 2) + '곳' : '')
@@ -61,11 +62,16 @@ export function proposalSummary(trip: Trip, p: Plan) {
             : '방문안 검토';
   if (lead.place.booth) {
     const proof =
-      lead.evidence.find((e) => e.goal === objective?.goal && e.target === objective.target) ??
-      lead.evidence[0];
+      lead.evidence.find(
+        (e) =>
+          e.goal === objective?.goal &&
+          e.target === objective.target &&
+          e.market === objective.market &&
+          e.businessId === objective.businessId,
+      ) ?? lead.evidence[0];
     const why = lead.mismatch ?? proof?.source.text ?? lead.reasons[0];
     return {
-      title: companyTitle(lead),
+      title: companyTitle(lead, proof?.companyId),
       description: why || stopPlace(lead),
       status,
       location: when + ' 방문 제안 · ' + stopPlace(lead),
@@ -96,7 +102,14 @@ export function proposalHeader(
   const { title, description, location, status } = proposalSummary(trip, p);
   const { budgetUsd, limit } = trip.decision;
   const held = p.pass?.options.some((o) => ['held-standard', 'held-premium'].includes(o.id));
-  const label = options.recommended ? (held ? '보유 패스' : '추천 패스') : '검토 중인 패스';
+  const label =
+    p.purchasePlanId === 'held-external'
+      ? '별도 입장'
+      : options.recommended
+        ? held
+          ? '보유 패스'
+          : '추천 패스'
+        : '검토 중인 패스';
   const product = shortPass(p);
   const passName = held && product.startsWith('보유 ') ? product.slice(3) : product;
   return h(
@@ -111,7 +124,11 @@ export function proposalHeader(
         h(
           'div',
           { class: 'verdict-kicker' },
-          options.recommended ? 'BNP 추천' : status,
+          options.recommended && trip.primaryStatus === 'partial'
+            ? '일부 목적 충족'
+            : options.recommended && trip.primaryStatus !== 'unmet'
+              ? 'BNP 추천'
+              : status,
           options.purpose ? h('span', null, options.purpose) : null,
         ),
         h('h1', null, title),
@@ -133,7 +150,9 @@ export function proposalHeader(
               ),
               h('span', null, '1인 추가 입장비'),
             ),
-            options.extra ? h('span', { class: 'proposal-extra' }, options.extra.trim()) : null,
+            options.extra
+              ? h('span', { class: 'proposal-extra' }, options.extra.trim().replace(/^· /, ''))
+              : null,
             budgetUsd !== null
               ? h(
                   'small',

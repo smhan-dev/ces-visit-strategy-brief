@@ -81,7 +81,7 @@
 .proposal-verdict .verdict-cost a{text-decoration:underline;text-underline-offset:5px}
 .pc-proposal .pc-itinerary .map-selection{background:#f6f6f5;padding:22px 24px}
 .pc-proposal .map-selection h3{line-height:1.45;display:flex;gap:10px}
-.pc-proposal .map-selection h3>span:first-child{color:#bc3c06;font-weight:650;font-variant-numeric:tabular-nums}
+.pc-proposal .map-selection h3>span:first-child{flex:none;color:#bc3c06;font-weight:650;font-variant-numeric:tabular-nums}
 .pc-proposal .map-selection .location-detail{font-size:15px;margin-bottom:18px;color:#545454}
 .pc-proposal .map-selection .visit-prompt strong{font-size:15px;font-weight:600;color:#555}
 .pc-proposal .map-selection .visit-question{margin:5px 0 10px}
@@ -100,3 +100,10 @@
  .pc-proposal .pc-selected .pc-actions{border:0;margin-top:8px;padding-top:0}
  .pc-proposal .example-foot{justify-content:start}
 }
+.external-time{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.external-time>p{grid-column:1/-1}
+.editor-screen .external-time .ux-field{display:grid;min-width:0;gap:6px}
+.scope-rows:not(:empty){margin:12px 0 22px;border-top:1px solid var(--line)}
+.scope-rows>div{display:grid;grid-template-columns:1fr auto;gap:5px 18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.scope-rows .ux-hint{grid-column:1/-1;margin:0}
+@media(max-width:600px){.scope-rows>div{font-size:15px;gap:4px 10px}}

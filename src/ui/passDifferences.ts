@@ -299,7 +299,15 @@ export function comparisonTable({
         'span',
         { class: 'pc-price' },
         amount,
-        extra ? h('small', null, concise(extra, ' + 추가 요금 미확인')) : null,
+        extra
+          ? h(
+              'small',
+              null,
+              p.price.unknown.length
+                ? concise(extra, ' + 추가 요금 미확인')
+                : extra.trim().replace(/^· /, ''),
+            )
+          : null,
       ),
       h(
         'span',

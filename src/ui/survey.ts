@@ -4,6 +4,7 @@ import { EVENT, registrationToday } from '../config.js';
 import { DATE_SHORT } from '../data/labels.js';
 import type { DateId, RoleId } from '../engine/types.js';
 import { parseUsd } from '../engine/validate.js';
+import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 import { cesChoices as c } from '../events/ces2027/choices.js';
 import { cesVersion, type CesRequest } from '../events/ces2027/request.js';
 import { opportunities, type Intent } from '../events/ces2027/intent.js';
@@ -55,7 +56,17 @@ const products: Labels = Object.fromEntries(Object.entries(c.targets).map(([k, v
 const categories: Labels = Object.fromEntries(
   Object.entries(c.exhibitorCategories).map(([k, v]) => [k, v.label]),
 );
-const tests = [...new Set([...Object.values(c.testTargets), ...c.testTargetsRequireChoice])];
+const capabilities = CES_COMPANY_CATALOG.registrations.flatMap((r) => r.capabilities);
+const tests = [
+  ...new Set([
+    ...Object.values(c.testTargets),
+    ...c.testTargetsRequireChoice,
+    ...capabilities
+      .filter((r) => r.goal === 'validate')
+      .flatMap((r) => r.products)
+      .filter((id) => Object.hasOwn(products, id)),
+  ]),
+];
 const testOptions = Object.fromEntries(tests.map((k) => [k, products[k]!]));
 const topicLabels: Labels = { ...c.topics, Audio: '오디오 · 미디어 한정', general: '산업 전반' };
 const knownTests: Labels = c.testTargets;
@@ -93,6 +104,8 @@ function aim(businessId: string, kind = '') {
   const options = Object.keys(journeys[kind]?.[1] ?? {});
   return {
     kind,
+    standard: '',
+    requiredUse: '',
     businessId,
     item: '',
     role: '',
@@ -146,8 +159,18 @@ export function surveyRequest() {
   )
     return null;
   const draft = getDraft();
+  const windows = read<CesRequest['externalWindows']>('ces2027.externalWindows');
   return {
     ...record.request,
+    mode: draft.targets.length && read<boolean>('ces2027.manual') ? ('manual' as const) : record.request.mode,
+    externalWindows: Array.isArray(windows)
+      ? windows.filter(
+          (w) =>
+            draft.targets.some((t) => t.refId === w.activityId) &&
+            draft.confirmedAccess.includes(w.activityId) &&
+            record.request.ownedTickets?.includes(w.activityId),
+        )
+      : undefined,
     targets: draft.targets,
     excludedCompanies: read<string[]>('excluded.' + cesVersion.editionId) ?? [],
     excludedActivities: draft.excludedSessions,
@@ -191,6 +214,8 @@ function intent(p: Profile, g: Aim): Intent {
     categories: g.categories,
     markets: g.markets,
     useSector,
+    standard: g.standard || undefined,
+    requiredUse: g.requiredUse || undefined,
   };
 }
 export function commitDates(days: DateId[]) {
@@ -544,6 +569,10 @@ export const surveyView =
       const b = businessOf(p, g);
       const origin = p.businesses.find((b) => b.id === g.businessId)!;
       const set = (partial: Partial<Aim>) => {
+        if ('products' in partial || 'custom' in partial) {
+          g.requiredUse = '';
+          g.standard = '';
+        }
         Object.assign(g, partial);
         save();
         draw();
@@ -569,6 +598,32 @@ export const surveyView =
         'co-develop',
       ].includes(g.goal);
       const sales = g.kind === 'sales';
+      const chosen = auto && !g.custom ? [auto] : g.products;
+      const standards = [
+        ...new Set(
+          capabilities
+            .filter((cap) => cap.goal === g.goal && cap.products.some((id) => chosen.includes(id)))
+            .flatMap((cap) => cap.standards ?? []),
+        ),
+      ];
+      const uses = [
+        ...new Set(
+          capabilities
+            .filter((cap) => cap.goal === g.goal && cap.products.some((id) => chosen.includes(id)))
+            .flatMap((cap) => cap.uses ?? []),
+        ),
+      ];
+      const canSpecifyUse = uses.length || chosen.some((id) => c.fieldUseProducts.some((p) => p === id));
+      const environments = [
+        ...new Set([
+          ...uses,
+          ...p.businesses
+            .flatMap((b) => [b.item, ...b.otherItems])
+            .map((k) => items[k]!)
+            .filter(Boolean),
+        ]),
+      ];
+
       return h(
         'section',
         { class: 'ux-section' },
@@ -677,6 +732,28 @@ export const surveyView =
                   ? note('제품에 맞는 기업을 확인하기 어렵습니다. 산업 동향을 추가로 살펴볼 수 있습니다.')
                   : null,
               ]
+          : null,
+        standards.length
+          ? choice(
+              'standard-' + i,
+              '필수 기술 규격',
+              labels(standards),
+              g.standard,
+              (v) => set({ standard: v }),
+              '규격 제한 없음',
+              false,
+            )
+          : null,
+        canSpecifyUse
+          ? choice(
+              'use-' + i,
+              '필수 적용 환경',
+              labels(environments),
+              g.requiredUse,
+              (v) => set({ requiredUse: v }),
+              '신청 정보 기준',
+              false,
+            )
           : null,
         sales
           ? [

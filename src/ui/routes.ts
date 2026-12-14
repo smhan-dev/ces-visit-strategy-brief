@@ -212,7 +212,7 @@ export const routesView: View = (ctx) => {
     h('p', { class: 'verdict-sub' }, subLine),
     statusText ? h('p', { class: 'verdict-reason' }, statusText) : null,
     onlyConditional && !option ? h('p',{class:'small'},'방문 시각과 추가 입장비는 거래 역할과 입장 조건을 확인한 후 산정합니다.') : null,
-    mustOver && brief.budgetUsd !== null ? h('p',{class:'verdict-reason'}, mustOver.lower === brief.budgetUsd ? '유료 추가금 때문에 희망 예산을 초과합니다. 초과액은 미확인입니다.' : `선택한 필수 활동의 확인된 입장비가 희망 예산을 ${usd(mustOver.lower - brief.budgetUsd)} 초과합니다.`) : null,
+    mustOver && brief.budgetUsd !== null && (mustOver.lower > brief.budgetUsd || (mustOver.lower === brief.budgetUsd && mustOver.decision?.openLower)) ? h('p',{class:'verdict-reason'}, mustOver.lower === brief.budgetUsd ? '유료 추가금 때문에 희망 예산을 초과합니다. 초과액은 미확인입니다.' : `선택한 필수 활동의 확인된 입장비가 희망 예산을 ${usd(mustOver.lower - brief.budgetUsd)} 초과합니다.`) : null,
     // 인쇄물은 펼침 조건 목록을 싣지 않으므로 누구의 무엇을 위한 판단인지 한 줄로 남긴다
     h(
       'p',

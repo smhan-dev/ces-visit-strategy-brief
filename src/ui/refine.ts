@@ -10,7 +10,7 @@ import { cesVersion } from '../events/ces2027/request.js';
 import type { View, ViewContext } from '../router.js';
 import { getDraft, saveDraft, read, write } from '../store.js';
 import { h } from './dom.js';
-import { button, choice, note, type Labels } from './input.js';
+import { button, choice, note, picks, textInput, type Labels } from './input.js';
 import { companyCards } from './companyCards.js';
 import { commitDates, surveyRequest, surveySummary } from './survey.js';
 import { activityTitle } from './visitItinerary.js';
@@ -37,11 +37,58 @@ const statuses: Labels = {
   'no-evidence': '근거 부족',
 };
 const mapCompany = new Map(CES_COMPANY_CATALOG.registrations.map((c) => [c.id, c]));
+export function scopeRows(rows: Trip['objectives']) {
+  return h(
+    'section',
+    { class: 'scope-rows', 'aria-label': '목적별 확인 범위' },
+    rows
+      .filter((r) => r.market || r.standard || r.requiredUse)
+      .map((r) =>
+        h(
+          'div',
+          null,
+          h(
+            'strong',
+            null,
+            [r.market, r.standard, r.requiredUse, labels[r.target] ?? r.target].filter(Boolean).join(' · '),
+          ),
+          h('span', null, statuses[r.status]),
+          r.status === 'scheduled' ? null : note(r.note),
+        ),
+      ),
+  );
+}
+
+export function educationOptions(t: Trip) {
+  const rows = t.checks.filter(
+    (c) =>
+      c.access.kind === 'separate-ticket' &&
+      c.reasons.length &&
+      !t.plans.some((p) => p.days.some((d) => d.activityIds.includes(c.id))),
+  );
+  if (!rows.length) return null;
+  return h(
+    'details',
+    { class: 'pc-disclosure', open: !t.plans.length },
+    h('summary', null, '별도 유료 교육 ' + rows.length + '건'),
+    rows.map((c) =>
+      h(
+        'p',
+        null,
+        c.timing.kind === 'fixed' ? DATE_SHORT[c.timing.date] + ' ' + c.timing.start + ' · ' : '',
+        c.title,
+        c.access.kind === 'separate-ticket' ? ' · $' + c.access.amount : '',
+        ' · ',
+        c.reasons.join(' '),
+      ),
+    ),
+    h('a', { href: appHref('/booths'), 'data-link': true }, '교육 선택하기'),
+  );
+}
+
 export function objectiveDetails(t: Trip, p?: Plan) {
   const rows = p?.objectives ?? t.objectives;
-  const related = [
-    ...new Map(t.goals.flatMap((g) => g.conditional).map((m) => [m.company.id, m] as const)).values(),
-  ];
+  const related = t.goals.filter((g) => g.conditional.length);
   const pending = t.goals
     .flatMap((g) => g.direct)
     .filter((m) => !p?.days.some((d) => d.stops.some((s) => s.companyIds.includes(m.company.id))));
@@ -61,7 +108,12 @@ export function objectiveDetails(t: Trip, p?: Plan) {
                 'strong',
                 null,
                 r.rank === 1 ? '주목적 · ' : '추가 목적 · ',
-                [r.market, t.goals[i]?.categoryLabel ?? labels[r.target] ?? r.target]
+                [
+                  r.market,
+                  r.standard,
+                  r.requiredUse,
+                  t.goals[i]?.categoryLabel ?? labels[r.target] ?? r.target,
+                ]
                   .filter(Boolean)
                   .join(' · '),
               ),
@@ -76,7 +128,7 @@ export function objectiveDetails(t: Trip, p?: Plan) {
     pending.length
       ? h(
           'details',
-          { class: 'pc-disclosure' },
+          { class: 'pc-disclosure', open: !p },
           h('summary', null, '일정에 넣지 못한 기업'),
           companyCards('추가 방문 검토', pending),
         )
@@ -84,9 +136,15 @@ export function objectiveDetails(t: Trip, p?: Plan) {
     related.length
       ? h(
           'details',
-          { class: 'pc-disclosure', open: !p },
+          { class: 'pc-disclosure', open: !p && !pending.length },
           h('summary', null, '추가 확인이 필요한 기업'),
-          companyCards('거래 조건이나 역할을 먼저 확인하십시오.', related),
+          related.map((g) =>
+            companyCards(
+              [g.market, labels[g.target], g.standard, g.requiredUse].filter(Boolean).join(' · ') ||
+                '거래 조건이나 역할을 먼저 확인하십시오.',
+              g.conditional,
+            ),
+          ),
         )
       : null,
   );
@@ -122,7 +180,9 @@ export function missing(t: Trip, ctx: ViewContext) {
     q?.primary.goal === 'distribute' && !t.goals.some((g) => g.rank === 1 && g.direct.length);
   const title = distribution
     ? '판매 대행사를 확인할 근거가 부족합니다.'
-    : '방문안을 구성하려면 확인이 필요합니다.';
+    : t.goals.some((g) => g.direct.length && !g.activityIds.length)
+      ? '기업은 확인했지만 방문 장소는 미확인입니다.'
+      : '방문안을 구성하려면 확인이 필요합니다.';
   const detail = distribution
     ? [q?.primary.markets?.join('·'), q?.primary.products?.map((k) => labels[k]).join('·')]
         .filter(Boolean)
@@ -166,6 +226,8 @@ export function missing(t: Trip, ctx: ViewContext) {
           button('방문지 수정', () => ctx.navigate('/booths')),
           h('a', { href: appHref('/program'), 'data-link': true }, '전체 일정 보기'),
         ),
+        t.objectives.length > 1 || !distribution ? scopeRows(t.objectives) : null,
+        educationOptions(t),
         objectiveDetails(t),
       ),
     ),
@@ -186,6 +248,7 @@ export const visitEditor: View = (ctx) => {
   }
   const focus = new Set([
     ...(trip?.plans.flatMap((p) => p.days.flatMap((d) => d.activityIds)) ?? []),
+    ...(trip?.checks.filter((c) => c.access.kind === 'separate-ticket').map((c) => c.id) ?? []),
     ...draft.targets.map((t) => t.refId),
     ...draft.excludedSessions,
   ]);
@@ -244,12 +307,35 @@ export const visitEditor: View = (ctx) => {
       ),
     );
   }
+  const mode = h('div');
+  const windows = [...(q.externalWindows ?? [])];
   const exclusions = new Set(excludedCompanies());
   const update = () => {
     saveDraft(draft);
+    if (!draft.targets.length) write('ces2027.manual', false);
+    for (const w of [...windows]) {
+      if (
+        !draft.targets.some((t) => t.refId === w.activityId) ||
+        !draft.confirmedAccess.includes(w.activityId)
+      )
+        windows.splice(windows.indexOf(w), 1);
+    }
+    write('ces2027.externalWindows', windows);
     write('excluded.' + cesVersion.editionId, [...exclusions]);
   };
   function draw() {
+    mode.replaceChildren(
+      ...(draft.targets.length
+        ? [
+            picks(
+              'manual',
+              { only: '직접 지정한 방문지만으로 일정 구성' },
+              read<boolean>('ces2027.manual') ? ['only'] : [],
+              (v) => write('ces2027.manual', !!v.length),
+            ),
+          ]
+        : []),
+    );
     for (const b of filterBar.querySelectorAll('button'))
       b.setAttribute('aria-pressed', String(filter === b.dataset.filter));
     const term = query.value.trim().toLowerCase();
@@ -279,6 +365,11 @@ export const visitEditor: View = (ctx) => {
           document.getElementById('pick-' + a.id)?.focus({ preventScroll: true });
         }
         const admission = a.facts.access;
+        const time = a.facts.timing;
+        const external = a.facts.program?.externalFee;
+        const owned = q?.ownedTickets?.includes(a.id);
+        const window = windows.find((w) => w.activityId === a.id);
+        const canSetTime = external != null && !!target && owned && draft.confirmedAccess.includes(a.id);
         const canConfirm =
           ['invite-only', 'conditional'].includes(admission.kind) || !!a.facts.program?.conditions.length;
         return h(
@@ -289,6 +380,19 @@ export const visitEditor: View = (ctx) => {
             null,
             note(when + ' · ' + place),
             h('h3', null, title),
+            admission.kind === 'separate-ticket'
+              ? note(owned ? '별도 교육권 보유' : '별도 유료 교육 · $' + admission.amount)
+              : null,
+            external != null
+              ? note(
+                  owned
+                    ? '외부 티켓 보유'
+                    : '별도 외부 티켓 · $' + external + ' · 보유 여부는 방문 조건에서 수정합니다.',
+                )
+              : null,
+            names.length > 1
+              ? note('공동 배정 부스입니다. 방문 우선순위는 제외한 기업을 뺀 부스 전체에 적용됩니다.')
+              : null,
             names.map((n) =>
               h(
                 'div',
@@ -349,9 +453,34 @@ export const visitEditor: View = (ctx) => {
                     if (v === 'yes') draft.confirmedAccess.push(a.id);
                     if (v === 'no') draft.deniedAccess.push(a.id);
                     update();
+                    if (external != null) draw();
                   },
                   '미확인',
                   false,
+                )
+              : null,
+            canSetTime && time.kind === 'fixed'
+              ? h(
+                  'div',
+                  { class: 'external-time' },
+                  note('참석 시간 · 라스베이거스 기준'),
+                  (['start', 'end'] as const).map((k) =>
+                    textInput(
+                      k + '-' + a.id,
+                      k === 'start' ? '시작' : '종료',
+                      window?.[k] ?? time[k],
+                      (value) => {
+                        let row = windows.find((w) => w.activityId === a.id);
+                        if (!row) {
+                          row = { activityId: a.id, start: time.start, end: time.end };
+                          windows.push(row);
+                        }
+                        row[k] = value;
+                        update();
+                      },
+                      { type: 'time', min: time.start, max: time.end },
+                    ),
+                  ),
                 )
               : null,
           ),
@@ -375,6 +504,7 @@ export const visitEditor: View = (ctx) => {
       { class: 'survey-wrap ux-form editor-screen' },
       h('h1', null, '방문지 수정'),
       note('원하는 방문지만 변경하면 일정과 비용을 다시 계산합니다.'),
+      mode,
       query,
       filterBar,
       h(
@@ -384,6 +514,7 @@ export const visitEditor: View = (ctx) => {
           draft.targets = [];
           draft.excludedSessions = [];
           exclusions.clear();
+          windows.length = 0;
           update();
           draw();
         }),

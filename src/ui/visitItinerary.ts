@@ -4,10 +4,8 @@ import { EVENT } from '../config.js';
 import { activityLabel, venueText } from '../engine/format.js';
 import { movementSummary } from '../engine/movement.js';
 import { rangeText } from '../engine/time.js';
-import type { Activity, Stop } from '../engine/types.js';
-import type { planCesVisit } from '../events/ces2027/plan.js';
+import type { Stop } from '../engine/types.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
-import { scheduledBoothIds } from '../events/ces2027/companyCatalog.js';
 import { h } from './dom.js';
 import { sourceLink } from './links.js';
 import type { Trip } from './refine.js';
@@ -45,23 +43,12 @@ function locationLine(st: Visit) {
   return [...new Set([v.building, v.floor, v.room, v.booth].filter(Boolean))].join(' · ');
 }
 
-export type VisitPlan = ReturnType<typeof planCesVisit>;
 const activities = new Map(CES_DATASET.activities.map((a) => [a.id, a]));
 
 export function activityTitle(id: string) {
   const a = activities.get(id);
   if (!a) return '활동명 확인 필요';
   return a.type === 'booth' ? activityLabel(a, CES_DATASET) : a.facts.title;
-}
-
-function matchForStop(plan: Pick<VisitPlan, 'companyMatches' | 'visits'>, a: Activity) {
-  const companyIds = new Set([
-    ...plan.visits.filter((v) => v.activityId === a.id).map((v) => v.companyId),
-    ...(a.facts.program?.registrations ?? []).map((r) => r.id),
-  ]);
-  return [...plan.companyMatches.priority, ...plan.companyMatches.conditional].filter(
-    (m) => companyIds.has(m.company.id) || scheduledBoothIds[m.company.id] === a.id,
-  );
 }
 
 export function stopZone(st: Stop) {
@@ -72,18 +59,25 @@ export function stopPlace(st: Stop) {
   return venueText(activities.get(st.activityId)!);
 }
 
-export function stopSummary(st: Stop) {
+export function stopSummary(st: Visit) {
   const a = activities.get(st.activityId)!;
-  return `${st.number}. ${rangeText(st.start, st.end)} · ${st.timeKind === 'official' ? '공식 시각' : '제안 시각'} · ${activityTitle(a.id)} · ${venueText(a)}`;
+  return `${st.number}. ${rangeText(st.start, st.end)} · ${st.timeKind === 'official' ? '공식 시각' : '제안 시각'} · ${visitName(st)} · ${venueText(a)}`;
 }
 
-export function stopQuestions(plan: Pick<VisitPlan, 'companyMatches' | 'visits'>, st: Stop): string[] {
-  const matches = matchForStop(plan, activities.get(st.activityId)!);
-  return matches.length ? matches.map((m) => m.company.name + ' · ' + m.capability.question) : [st.question];
+export function stopQuestions(st: Visit): string[] {
+  if (!st.evidence.length) return [st.question];
+  return [
+    ...new Set(
+      st.evidence.map((e) =>
+        [CES_COMPANY_CATALOG.registrations.find((c) => c.id === e.companyId)?.name, e.market, e.question]
+          .filter(Boolean)
+          .join(' · '),
+      ),
+    ),
+  ];
 }
 
 export function itinerary(
-  plan: Pick<VisitPlan, 'companyMatches' | 'visits'>,
   option: Pick<Day, 'stops' | 'lunch'> & { moves: number },
   fieldMode = false,
   selectedId?: string,
@@ -123,7 +117,21 @@ export function itinerary(
             'div',
             { class: 'visit-prompt' },
             h('strong', null, '현장 질문'),
-            h('p', { class: 'visit-question' }, st.evidence[0]?.question ?? st.question),
+            h(
+              'p',
+              { class: 'visit-question' },
+              st.evidence.length > 1 ? stopQuestions(st)[0] : (st.evidence[0]?.question ?? st.question),
+            ),
+            st.evidence.length > 1
+              ? h(
+                  'details',
+                  null,
+                  h('summary', null, '다른 현장 질문'),
+                  stopQuestions(st)
+                    .slice(1)
+                    .map((q) => h('p', null, q)),
+                )
+              : '',
           )
         : '',
       h(
@@ -199,9 +207,7 @@ export function itinerary(
           { class: 'phone-only phone-question' },
           h('summary', null, '현장 질문과 확인 사항'),
           sessionTopics[st.activityId] ? h('p', null, '공식 명칭 · ', visitName(st)) : null,
-          (st.evidence.length ? st.evidence.map((e) => e.question) : [st.question]).map((q) =>
-            h('p', null, q),
-          ),
+          stopQuestions(st).map((q) => h('p', null, q)),
           st.meetingNote ? h('p', null, '기업 담당자와의 미팅은 별도 확인이 필요합니다.') : null,
           st.mismatch ? h('p', null, st.mismatch) : null,
         ),
@@ -361,9 +367,10 @@ export function itinerary(
                 null,
                 CES_COMPANY_CATALOG.registrations.find((c) => c.id === e.companyId)?.name,
                 ' · ',
-                e.source.text,
+                [e.market, e.standard, e.requiredUse, e.source.text].filter(Boolean).join(' · '),
                 ' ',
                 sourceLink(e.source.section, e.source.source),
+                e.source.checked ? ' · 확인일 ' + e.source.checked : '',
                 h('br'),
                 e.question,
               ),
@@ -371,7 +378,7 @@ export function itinerary(
             floor(st),
             st.evidence.length
               ? null
-              : stopQuestions(plan, st).map((q) => h('p', null, h('strong', null, '현장 질문 '), q)),
+              : stopQuestions(st).map((q) => h('p', null, h('strong', null, '현장 질문 '), q)),
             st.meetingNote ? h('p', null, '기업 담당자와의 미팅은 사전 확인이 필요합니다.') : null,
             st.movement?.steps.map((step) =>
               h(

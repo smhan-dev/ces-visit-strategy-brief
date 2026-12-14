@@ -47,7 +47,7 @@ it('출입 가능한 일정이 같아도 가격이 미정이면 절감액을 단
 });
 it('두 개 이상의 회차가 바뀌는 조합을 단일 시간대로 요약하지 않습니다', () => {
   const info = compareSchedules(
-    planCesRequest({ ...sample, primary: { goal: 'trends', topics: ['Artificial Intelligence'] } }).plans,
+    planCesRequest({ ...sample, primary: { goal: 'trends', topics: ['Computing'] } }).plans,
   );
   assert(info.variants.some((v) => v.changes.length > 1));
   assert.equal(commonTimeLabel(info), '');

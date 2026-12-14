@@ -151,14 +151,7 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   }
   if (!trip.plans.length && submitted) return missing(trip, ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
-  const companyMatches = {
-    edition: CES_COMPANY_CATALOG.edition,
-    version: CES_COMPANY_CATALOG.version,
-    reviewed: CES_COMPANY_CATALOG.registrations.length,
-    priority: trip.goals.flatMap((g) => g.direct),
-    conditional: trip.goals.flatMap((g) => g.conditional),
-  };
-  return multiDayResult(trip, { companyMatches, visits: trip.companyVisits }, signature, ctx, final, first);
+  return multiDayResult(trip, signature, ctx, final, first);
 }
 
 export const compareView: View = (ctx) => display(ctx, false);
