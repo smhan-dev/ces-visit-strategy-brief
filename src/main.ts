@@ -1,3 +1,6 @@
+import { serverMode } from './api/client.js';
+import { beforePortalView } from './api/routes.js';
+import { demoOperatorView } from './operator/demo.js';
 import { createRouter, type View } from './router.js';
 import { cesIntroduction } from './events/ces2027/introduction.js';
 import { eventLanding } from './ui/landing.js';
@@ -11,7 +14,7 @@ import { visitEditor } from './ui/refine.js';
 import { surveyView } from './ui/survey.js';
 import { approvedProfile } from './ui/consultation.js';
 import { compareView, finalView, recommendView } from './ui/passComparison.js';
-import { applicationView, withApprovedRequest, consultView, operatorView, demo } from './ui/consultation.js';
+import { applicationView, withApprovedRequest, consultView, demo } from './ui/consultation.js';
 import { loadExample, type ExampleSlot } from './store.js';
 import { appHref } from './base.js';
 
@@ -57,23 +60,24 @@ if (root) {
           ? recommendView(ctx)
           : compareView(ctx);
     };
+  const protect = serverMode ? (view: View) => view : withApprovedRequest;
   const routes: Record<string, View> = {
     '/': eventLanding(cesIntroduction),
     '/program': programView,
     '/apply': applicationView,
-    '/brief': withApprovedRequest((ctx) => (approvedProfile() ? surveyView(false)(ctx) : briefView(ctx))),
-    '/purpose': withApprovedRequest((ctx) => (approvedProfile() ? surveyView(true)(ctx) : briefView(ctx))),
-    '/recommend': withApprovedRequest(recommendView),
-    '/booths': withApprovedRequest((ctx) => (approvedProfile() ? visitEditor(ctx) : boothsView(ctx))),
-    '/routes': withApprovedRequest((ctx) => (approvedProfile() ? recommendView(ctx) : routesView(ctx))),
-    '/compare': withApprovedRequest(compareView),
-    '/plan': withApprovedRequest(finalView),
+    '/brief': protect((ctx) => (approvedProfile() ? surveyView(false)(ctx) : briefView(ctx))),
+    '/purpose': protect((ctx) => (approvedProfile() ? surveyView(true)(ctx) : briefView(ctx))),
+    '/recommend': protect(recommendView),
+    '/booths': protect((ctx) => (approvedProfile() ? visitEditor(ctx) : boothsView(ctx))),
+    '/routes': protect((ctx) => (approvedProfile() ? recommendView(ctx) : routesView(ctx))),
+    '/compare': protect(compareView),
+    '/plan': protect(finalView),
     '/example': exampleView('sensor-example'),
     '/recommend-example': exampleView('sensor-example', '/recommend'),
     '/vehicles': exampleView('sensor-example', '/booths'),
     '/tour': exampleView('tour-example'),
   };
-  if (demo()) Object.assign(routes, { '/consult': consultView, '/operator': operatorView });
-  const router = createRouter(root, routes, notFound, layout);
+  if (demo()) Object.assign(routes, { '/consult': consultView, '/operator': demoOperatorView });
+  const router = createRouter(root, routes, notFound, layout, serverMode ? beforePortalView : undefined);
   router.render();
 }

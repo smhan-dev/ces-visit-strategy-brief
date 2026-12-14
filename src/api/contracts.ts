@@ -1,0 +1,98 @@
+// 고객 화면과 운영자 화면이 공유하는 HTTP 계약입니다. 프로필은 신청 양식과 같은 자료형입니다.
+export interface BusinessProfile {
+  id: string;
+  sector: string;
+  roles: string[];
+  item: string;
+  otherItems: string[];
+  production: string;
+  related: string[];
+}
+export interface Profile {
+  company: string;
+  person: string;
+  email: string;
+  job: string;
+  stage: string;
+  businesses: BusinessProfile[];
+  website: string;
+  overseas: string;
+  memo: string;
+}
+
+export const profileChoices = {
+  jobs: ['대표·경영', '사업개발·영업', '연구개발·기술', '전략·기획', '구매·조달', '투자', '기타'],
+  stages: ['연구개발', '시제품 완성', '고객 실증', '출시·매출 발생', '사업 확장', '해당 없음'],
+  overseas: ['국내 중심', '해외 진출 준비', '해외 실증·협의', '해외 매출', '해외 거점 운영 중'],
+};
+export const apiRoot = '/api/v1';
+export type Portal = 'customer' | 'operator';
+export const statusNames = {
+  pending: '검토 중',
+  revise: '보완 요청',
+  hold: '이용 보류',
+  approved: '승인',
+  rejected: '거절',
+  withdrawn: '신청 철회',
+} as const;
+export type Status = keyof typeof statusNames;
+export type Decision = 'approved' | 'revise' | 'hold' | 'rejected';
+export const fieldNames = {
+  company: '기업명',
+  person: '신청자',
+  job: '담당 업무',
+  businesses: '사업 분야·역할·품목',
+  stage: '사업화 단계',
+  website: '홈페이지 또는 소개서 주소',
+  overseas: '해외 진출 현황',
+  memo: '추가 설명',
+} as const;
+export type Field = keyof typeof fieldNames;
+export interface Review {
+  expectedRevision: number;
+  decision: Decision;
+  fields: Field[];
+  customerMessage: string;
+}
+export interface Submission {
+  editionId: 'ces-2027';
+  profile: Profile;
+  expectedRevision: number;
+}
+export interface EventRecord {
+  revision: number;
+  version: number;
+  status: Status;
+  createdAt: string;
+  fields: Field[];
+  customerMessage: string;
+}
+export interface Application extends EventRecord {
+  id: string;
+  companyId: string;
+  editionId: 'ces-2027';
+  profile: Profile;
+  history: EventRecord[];
+}
+export interface Account {
+  id: string;
+  email: string;
+  application: Application | null;
+}
+export interface ApplicationRow {
+  id: string;
+  company: string;
+  person: string;
+  status: Status;
+  createdAt: string;
+  revision: number;
+}
+export interface ReviewFile extends Application {
+  versions: { version: number; profile: Profile; submittedAt: string }[];
+  history: (EventRecord & { actor: string; delivery: 'pending' | 'sent' | 'failed' | 'superseded' })[];
+}
+export interface ApiError {
+  code: string;
+  message: string;
+  field?: string;
+}

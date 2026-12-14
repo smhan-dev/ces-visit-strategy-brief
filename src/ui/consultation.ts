@@ -2,7 +2,6 @@ import { appHref, BASE_PATH } from '../base.js';
 import { COUNTERPART_LABELS } from '../data/labels.js';
 import { facts, profileForm, blank, draftProfile, profileKey, type Profile } from './applicant.js';
 import { button, note } from './input.js';
-import type { ViewContext } from '../router.js';
 import {
   setStep,
   write as saveProfile,
@@ -14,7 +13,7 @@ import {
 } from '../store.js';
 import type { View } from '../router.js';
 import { h } from './dom.js';
-import { sourceReview } from './sourceReview.js';
+import { serverMode, getApprovedProfile } from '../api/client.js';
 
 export interface ConsultPlan {
   title: string;
@@ -32,7 +31,7 @@ interface ConsultDraft {
   purpose: string;
 }
 
-const stages = ['신규 접수', '검토 중', '회신 대기', '상담 완료'] as const;
+export const stages = ['신규 접수', '검토 중', '회신 대기', '상담 완료'] as const;
 interface Inquiry extends ConsultDraft {
   email: string;
   request: string;
@@ -49,7 +48,7 @@ export function isLocalDemo(): boolean {
 const memory = new Map<string, string>();
 let usingMemory = false;
 const storageKey = (key: string) => 'ces-consult.v1.' + BASE_PATH + key;
-function read(key: string): unknown {
+export function read(key: string): unknown {
   try {
     const name = storageKey(key);
     const raw = usingMemory ? memory.get(name) : window.sessionStorage.getItem(name);
@@ -59,7 +58,7 @@ function read(key: string): unknown {
   }
 }
 
-function write(key: string, value: unknown) {
+export function write(key: string, value: unknown) {
   const name = storageKey(key);
   const raw = JSON.stringify(value);
   memory.set(name, raw);
@@ -88,7 +87,7 @@ function validDraft(v: unknown): v is ConsultDraft {
   );
 }
 
-function inquiries(): Inquiry[] {
+export function inquiries(): Inquiry[] {
   const saved = read('inquiries');
   return Array.isArray(saved)
     ? saved.filter(
@@ -124,7 +123,7 @@ export function setConsultPlan(plan: ConsultPlan) {
   });
 }
 
-const link = (path: string, label: string, primary = false) =>
+export const link = (path: string, label: string, primary = false) =>
   h(
     'a',
     {
@@ -135,7 +134,7 @@ const link = (path: string, label: string, primary = false) =>
     label,
   );
 
-function frame(title: string, lead: string, ...children: HTMLElement[]) {
+export function frame(title: string, lead: string, ...children: HTMLElement[]) {
   return {
     title: title + ' · BLT & Partners',
     node: h(
@@ -152,7 +151,7 @@ function frame(title: string, lead: string, ...children: HTMLElement[]) {
   };
 }
 
-function planSummary(draft: ConsultDraft) {
+export function planSummary(draft: ConsultDraft) {
   const { plan } = draft;
   return h(
     'section',
@@ -287,7 +286,7 @@ export const consultView: View = (ctx) => {
   );
 };
 
-function localTime(iso: string) {
+export function localTime(iso: string) {
   const time = new Date(iso);
   return Number.isNaN(time.valueOf())
     ? '접수일 미상'
@@ -301,7 +300,7 @@ function localTime(iso: string) {
       });
 }
 
-interface AccessRequest {
+export interface AccessRequest {
   company: string;
   email: string;
   purpose: string;
@@ -316,9 +315,9 @@ export function isSharedPreview() {
   return window.location.origin === 'https://bnp-ces-2027-visit-preview.smhan225.chatgpt.site';
 }
 export function demo() {
-  return isLocalDemo() || isSharedPreview();
+  return !serverMode && (isLocalDemo() || isSharedPreview());
 }
-function accessRequest() {
+export function accessRequest() {
   const a = read(accessKey) as AccessRequest | null;
   return a &&
     typeof a.company === 'string' &&
@@ -329,6 +328,7 @@ function accessRequest() {
     : null;
 }
 export function approvedProfile() {
+  if (serverMode) return getActiveSlot()==='own' ? getApprovedProfile() : null;
   const r = accessRequest();
   return getActiveSlot() === 'own' && r?.status === 'approved' && r.profile?.businesses?.length
     ? r.profile
@@ -341,7 +341,7 @@ export function withApprovedRequest(view: View): View {
     return applicationView(ctx);
   };
 }
-function applicationScreen(step: number, title: string, description: string, ...content: HTMLElement[]) {
+export function applicationScreen(step: number, title: string, description: string, ...content: HTMLElement[]) {
   const progress = ['기업 및 신청자', '기업 특성', '신청 내용 확인', 'BNP 검토', '방문 계획 작성'];
   return {
     title: title + ' · BLT & Partners',
@@ -375,17 +375,17 @@ function applicationScreen(step: number, title: string, description: string, ...
     ),
   };
 }
-function receipt(a: AccessRequest) {
+export function receipt(a: AccessRequest) {
   return a.profile ? facts(a.profile) : h('p', null, [a.company, a.email, a.purpose].join(' · '));
 }
-const statusNames = {
+export const statusNames = {
   pending: '검토 중',
   approved: '승인',
   revise: '보완 요청',
   hold: '이용 보류',
   withdrawn: '신청 철회',
 };
-function change(a: AccessRequest, status: AccessRequest['status'], reason = '', actor = '고객') {
+export function change(a: AccessRequest, status: AccessRequest['status'], reason = '', actor = '고객') {
   const history = [
     ...(a.history ?? []),
     localTime(new Date().toISOString()) +
@@ -551,226 +551,5 @@ export const applicationView: View = (ctx) => {
       link('/vehicles', '공개 방문안 예시'),
       link('/operator', '운영자 승인 미리보기'),
     ),
-  );
-};
-function reviewPanel(ctx: ViewContext, a: AccessRequest) {
-  const internal = read('review-notes') as { owner: string; note: string } | null;
-  const owner = h('input', { id: 'assignee', value: internal?.owner ?? '', maxLength: 60 });
-  const memo = h('textarea', { id: 'note', rows: 2, maxLength: 600 }, internal?.note ?? '');
-  const reason = h('input', {
-    id: 'reason',
-    maxLength: 180,
-    value: a.reason ?? '',
-    placeholder: '예) 대표 품목을 확인해 주십시오.',
-  });
-  const feedback = h('p', { role: 'status' });
-  function keep() {
-    write('review-notes', { owner: owner.value, note: memo.value });
-    feedback.textContent = '담당자와 메모를 저장했습니다.';
-  }
-  function act(s: AccessRequest['status']) {
-    if (s !== 'approved' && !reason.value.trim()) {
-      feedback.textContent = '고객에게 전달할 항목과 사유를 입력하십시오.';
-      reason.focus();
-      return;
-    }
-    if (JSON.stringify(a) !== JSON.stringify(accessRequest())) {
-      feedback.textContent = '신청 상태가 변경되었습니다. 새로고침 후 다시 확인하십시오.';
-      return;
-    }
-    keep();
-    change(a, s, s === 'approved' ? '' : reason.value.trim(), owner.value.trim() || 'BNP');
-    write('applicationPage', 'status');
-    ctx.rerender({ focusMain: true });
-  }
-  return h(
-    'section',
-    { class: 'ops-box access-review' },
-    h(
-      'header',
-      { class: 'ops-review-title' },
-      h('h2', null, a.company),
-      h('span', null, statusNames[a.status]),
-    ),
-    h(
-      'div',
-      { class: 'ux-pair' },
-      h(
-        'div',
-        null,
-        h('h3', null, '신청 정보'),
-        receipt(a),
-        h(
-          'details',
-          null,
-          h('summary', null, '처리 이력 · 제출 ' + (a.revision ?? 1) + '회'),
-          a.history?.map((row) => note(row)),
-        ),
-      ),
-      h(
-        'div',
-        { class: 'ux-form' },
-        h('h3', null, '신청 검토'),
-        h('label', { class: 'ux-field' }, '신청 담당자', owner),
-        h('label', { class: 'ux-field' }, '기업 검토 메모 · 내부용', memo),
-        button('검토 메모 저장', keep),
-        feedback,
-        a.status === 'approved'
-          ? link('/apply', '승인된 고객 화면 열기', true)
-          : a.status === 'withdrawn'
-            ? null
-            : [
-                h('label', { class: 'ux-field' }, '고객 안내', reason),
-                h(
-                  'div',
-                  { class: 'apply-actions' },
-                  button('이용 승인', () => act('approved'), true),
-                  button('보완 요청', () => act('revise')),
-                  button('이용 보류', () => act('hold')),
-                ),
-                link('/apply', '신청 내역 확인'),
-              ],
-      ),
-    ),
-  );
-}
-export const operatorView: View = (ctx) => {
-  if (!demo())
-    return frame('운영 안내', '운영자 시연은 로컬 미리보기에서 이용할 수 있습니다.', link('/', '처음 화면'));
-  const section = h('div', { class: 'ops-content' });
-  const request = accessRequest();
-  const review = request ? reviewPanel(ctx, request) : null;
-  const reviewButton = h(
-    'button',
-    { type: 'button', onclick: () => showSection('application') },
-    '이용 신청',
-  );
-  const inboxButton = h('button', { type: 'button', onclick: () => showSection('inbox') }, '상담 접수함');
-  const dataButton = h('button', { type: 'button', onclick: () => showSection('data') }, '행사 자료 검토');
-  function showSection(tab: 'application' | 'inbox' | 'data') {
-    reviewButton.setAttribute('aria-pressed', String(tab === 'application'));
-    inboxButton.setAttribute('aria-pressed', String(tab === 'inbox'));
-    dataButton.setAttribute('aria-pressed', String(tab === 'data'));
-    if (tab === 'application') {
-      section.replaceChildren(
-        review ??
-          h(
-            'div',
-            { class: 'ops-empty' },
-            h('h2', null, '검토할 이용 신청이 없습니다.'),
-            link('/apply', '신청 화면 열기'),
-          ),
-      );
-    } else if (tab === 'data') {
-      const ids = read('marked-sources');
-      const marked = new Set<string>(Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []);
-      section.replaceChildren(sourceReview(marked, (updated) => write('marked-sources', updated)));
-    } else showInbox();
-  }
-  function showInbox(selected?: string, focus = false) {
-    const entries = inquiries();
-    const selectedEntry = entries.find((i) => i.id === selected) ?? entries[0];
-    if (!selectedEntry) {
-      section.replaceChildren(
-        h(
-          'section',
-          { class: 'ops-empty ops-box' },
-          h('h2', null, '접수된 상담이 없습니다.'),
-          link('/compare', '방문안 비교로 이동'),
-        ),
-      );
-      return;
-    }
-    const heading = h('h2', { tabindex: '-1' }, selectedEntry.company);
-    const stage = h(
-      'select',
-      { id: 'ops-stage' },
-      stages.map((s) => h('option', { value: s, selected: s === selectedEntry.stage }, s)),
-    );
-    const assignee = h('input', {
-      id: 'ops-owner',
-      maxLength: 60,
-      value: selectedEntry.assignee,
-      placeholder: '담당자 이름',
-    });
-    const memo = h('textarea', { id: 'ops-memo', rows: 3, maxLength: 1200 }, selectedEntry.memo);
-    const message = h('p', { role: 'status', class: 'small' });
-    const list = h(
-      'section',
-      { class: 'ops-box ops-list' },
-      h('h2', null, '접수 목록 · ' + entries.length),
-      entries.map((i) =>
-        h(
-          'button',
-          {
-            type: 'button',
-            'aria-pressed': String(i.id === selectedEntry.id),
-            onclick: () => showInbox(i.id, true),
-          },
-          h('strong', null, i.company),
-          h('span', null, i.stage + ' · ' + (i.assignee || '미배정')),
-          h('small', null, localTime(i.created)),
-        ),
-      ),
-    );
-    const detail = h(
-      'section',
-      { class: 'ops-detail' },
-      h(
-        'div',
-        { class: 'ops-box' },
-        heading,
-        h('p', { class: 'small' }, localTime(selectedEntry.created) + ' 접수 · 한국 시각'),
-        h(
-          'dl',
-          { class: 'ops-facts' },
-          h('dt', null, '예시 연락처'),
-          h('dd', null, selectedEntry.email),
-          h('dt', null, '고객 요청'),
-          h('dd', { class: 'ops-verbatim' }, selectedEntry.request),
-        ),
-      ),
-      planSummary(selectedEntry),
-      h(
-        'form',
-        {
-          class: 'ops-box ops-form',
-          onsubmit: (e: SubmitEvent) => {
-            e.preventDefault();
-            write(
-              'inquiries',
-              inquiries().map((i) =>
-                i.id === selectedEntry.id
-                  ? { ...i, stage: stage.value, assignee: assignee.value.trim(), memo: memo.value.trim() }
-                  : i,
-              ),
-            );
-            const row = list.querySelector('button[aria-pressed="true"] span');
-            if (row) row.textContent = stage.value + ' · ' + (assignee.value.trim() || '미배정');
-            message.textContent = '처리 내용을 저장했습니다.';
-          },
-        },
-        h('h2', null, '처리 기록'),
-        h('label', { for: 'ops-owner' }, '담당자'),
-        assignee,
-        h('label', { for: 'ops-stage' }, '진행 상태'),
-        stage,
-        h('label', { for: 'ops-memo' }, '내부 메모'),
-        memo,
-        h('button', { class: 'btn btn-primary', type: 'submit' }, '처리 내용 저장'),
-        message,
-      ),
-    );
-    section.replaceChildren(h('div', { class: 'ops-inbox' }, list, detail));
-    if (focus) heading.focus();
-  }
-  showSection(
-    request && request.status !== 'approved' ? 'application' : inquiries().length ? 'inbox' : 'application',
-  );
-  return frame(
-    '방문 계획 관리',
-    '현재 탭에서 작성한 체험용 신청과 상담 기록만 표시합니다.',
-    h('nav', { class: 'ops-tabs', 'aria-label': '운영 업무' }, reviewButton, inboxButton, dataButton),
-    section,
   );
 };

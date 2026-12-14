@@ -14,6 +14,10 @@
     "test": "tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js tests/ces-refresh.test.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
+    "operator": "npm run build && node server/start.mjs",
+    "operator:staff": "node server/staff.mjs",
+    "operator:test": "node --test server/*.test.mjs",
+    "operator:e2e": "node scripts/operator-flow.mjs",
     "e2e": "node scripts/e2e.mjs"
   },
   "devDependencies": {

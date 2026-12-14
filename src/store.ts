@@ -18,6 +18,22 @@ export interface UiState {
 }
 
 const PREFIX = 'cesbrief.v1.';
+let scope = '';
+export function scopeDraft(applicationId:string, version:number) {
+  scope = applicationId + '.' + version + '.';
+}
+function storageKey(key:string) {
+  const shared = key==='active' || /\.(example|sensor-example|tour-example)(\.|$)/.test(key);
+  return PREFIX + (shared?'':scope) + key;
+}
+export function forgetCustomer() {
+  for (const key of ['applicationDraft','draft.own','submitted.own','step.own','ui.own','passChoice.own','itinerary.own',
+    'itinerary.own.review','itinerary.own.previous','ces2027.answers','ces2027.answers.submitted','excluded.ces-2027','focus']) {
+    st.removeItem(storageKey(key));
+  }
+  scope='';
+  setActiveSlot('own');
+}
 const memory = new Map<string, string>();
 
 function storage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
@@ -38,7 +54,7 @@ function storage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
 const st = storage();
 
 export function read<T>(key: string): T | null {
-  const raw = st.getItem(PREFIX + key);
+  const raw = st.getItem(storageKey(key));
   if (raw === null) return null;
   try {
     return JSON.parse(raw) as T;
@@ -48,7 +64,7 @@ export function read<T>(key: string): T | null {
 }
 
 export function write(key: string, value: unknown): void {
-  st.setItem(PREFIX + key, JSON.stringify(value));
+  st.setItem(storageKey(key), JSON.stringify(value));
 }
 
 const TARGET_KINDS = ['booth', 'session', 'meeting'];
@@ -194,7 +210,7 @@ export function setPendingFocus(f: PendingFocus): void {
 
 export function takePendingFocus(): PendingFocus | null {
   const f = read<PendingFocus>('focus');
-  st.removeItem(PREFIX + 'focus');
+  st.removeItem(storageKey('focus'));
   if (!f || (f.step !== 1 && f.step !== 2 && f.step !== 3) || typeof f.id !== 'string' || !/^[a-zA-Z0-9-]{1,40}$/.test(f.id)) return null;
   return f;
 }
@@ -202,8 +218,8 @@ export function takePendingFocus(): PendingFocus | null {
 /** 입력 지우기: 이 탭에 저장한 브리프·예시 수정값·화면 상태를 모두 지운다. */
 export function clearAll(): void {
   for (const slot of ['own', ...Object.keys(examples)]) {
-    for (const k of ['draft', 'submitted', 'step', 'ui', 'passChoice']) st.removeItem(`${PREFIX}${k}.${slot}`);
+    for (const k of ['draft', 'submitted', 'step', 'ui', 'passChoice']) st.removeItem(storageKey(`${k}.${slot}`));
   }
-  st.removeItem(PREFIX + 'focus');
+  st.removeItem(storageKey('focus'));
   setActiveSlot('own');
 }

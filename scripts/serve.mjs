@@ -18,13 +18,24 @@ const TYPES = {
   '.json': 'application/json; charset=utf-8',
 };
 
-export function startServer(port = Number(process.env.PORT) || 5173, host = process.env.HOST || '127.0.0.1') {
+export function startServer(port = Number(process.env.PORT) || 5173, host = process.env.HOST || '127.0.0.1', api) {
   if (!existsSync(join(root, 'index.html'))) {
     throw new Error('dist/index.html이 없습니다. 먼저 npm run build를 실행하세요.');
   }
   const server = createServer((req, res) => {
-    const url = new URL(req.url || '/', 'http://localhost');
-    let rel = decodeURIComponent(url.pathname);
+    if (api && req.headers.host !== '127.0.0.1:' + req.socket.localPort) {
+      res.writeHead(403).end();
+      return;
+    }
+    if (api && req.url.startsWith('/api/')) return api.handle(req, res);
+    let rel;
+    try {
+      rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+      if (rel.includes('\0')) throw new Error();
+    } catch {
+      res.writeHead(400).end();
+      return;
+    }
     const target = resolve(root, '.' + normalize(rel));
     if (!target.startsWith(root)) {
       res.writeHead(400).end();
@@ -49,9 +60,11 @@ export function startServer(port = Number(process.env.PORT) || 5173, host = proc
       'content-security-policy':
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
     });
-    res.end(readFileSync(file));
+    if (api && extname(file) === '.html') {
+      res.end(readFileSync(file, 'utf8').replace('<head>', '<head><meta name="bnp-api" content="v1">'));
+    } else res.end(readFileSync(file));
   });
-  return new Promise((ok) => server.listen(port, host, () => ok(server)));
+  return new Promise((ok,fail) => server.once('error',fail).listen(port, host, () => ok(server)));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

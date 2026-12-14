@@ -1,3 +1,4 @@
+import {serverMode} from '../api/client.js';
 import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
@@ -138,8 +139,9 @@ function footer(path: string) {
                   'div',
                   { class: 'foot-links' },
                   h('a', { href: appHref('/tour'), 'data-link': true }, '부스·발표 동선 예시'),
+                  serverMode ? h('a',{href:appHref('/apply'),'data-link':true},'신청 내역') : null,
                   isLocalDemo()
-                    ? h('a', { href: appHref('/operator'), 'data-link': true }, '운영자 미리보기')
+                    ? h('a', { href: appHref('/operator'), 'data-link': true }, serverMode?'운영자 로그인':'운영자 미리보기')
                     : null,
                   isLocalDemo() && path === '/'
                     ? h(
@@ -197,7 +199,7 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
           h('span', { class: 'wordmark' }, BRAND.operatorName),
           intro
             ? null
-            : h('span', { class: 'product' }, operator ? 'CES 운영자 미리보기' : BRAND.productName),
+            : h('span', { class: 'product' }, operator ? (serverMode?'CES 운영 관리':'CES 운영자 미리보기') : BRAND.productName),
         ),
         intro ? null : nav,
       ),

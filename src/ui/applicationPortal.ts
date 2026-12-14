@@ -1,0 +1,199 @@
+import type { Account, Application, Submission } from '../api/contracts.js';
+import { fieldNames, statusNames } from '../api/contracts.js';
+import { api, errorText, RequestError } from '../api/client.js';
+import { read, write, setActiveSlot, setStep, scopeDraft, isSubmitted } from '../store.js';
+import type { View } from '../router.js';
+import { applicationScreen, localTime } from './consultation.js';
+import { blank, facts, profileForm, type Profile } from './applicant.js';
+import { button, note } from './input.js';
+import { h } from './dom.js';
+import { failure, signOut } from './session.js';
+
+type Step = 'person' | 'business' | 'review';
+interface Draft {
+  profile: Profile;
+  step: Step;
+  key: string;
+  revision: number;
+}
+
+export function customerPortal(account: Account): View {
+  return (ctx) => {
+    const app = account.application;
+    setActiveSlot('own');
+    scopeDraft(app?.id ?? account.id, app?.version ?? 0);
+    const key = 'applicationDraft';
+    const previous = read<Draft>(key);
+    const revision = app?.revision ?? 0;
+    const restoring =
+      previous?.revision === revision &&
+      previous.profile?.email === account.email &&
+      ['person', 'business', 'review'].includes(previous.step) &&
+      Array.isArray(previous.profile.businesses) &&
+      previous.profile.businesses.length > 0 &&
+      previous.profile.businesses.every(
+        (b) => b && Array.isArray(b.roles) && Array.isArray(b.related) && Array.isArray(b.otherItems),
+      );
+    const draft: Draft = restoring
+      ? previous
+      : {
+          profile: app ? structuredClone(app.profile) : blank('', account.email),
+          revision,
+          step: 'person',
+          key: crypto.randomUUID(),
+        };
+    draft.profile.email = account.email;
+    const edits = app?.status !== 'rejected';
+    const host = h('div');
+    const feedback = h('div', { role: 'status', class: 'portal-feedback' });
+    const refresh = () => ctx.rerender({ focusMain: true });
+    let busy = false;
+    function show(...content: Parameters<typeof applicationScreen>) {
+      host.replaceChildren(applicationScreen(...content).node);
+      host.querySelector('h1')?.setAttribute('tabindex', '-1');
+      host.querySelector('h1')?.focus();
+    }
+    async function send(withdraw = false) {
+      if (busy) return;
+      busy = true;
+      const buttons = host.querySelectorAll('button');
+      buttons.forEach((b) => (b.disabled = true));
+      const expectedRevision = app?.revision ?? 0;
+      const path = app ? '/applications/' + app.id + (withdraw ? '/withdraw' : '/versions') : '/applications';
+      const body: Submission = { profile: draft.profile, editionId: 'ces-2027', expectedRevision };
+      try {
+        await api<Application>(path, withdraw ? { expectedRevision } : body, draft.key);
+        if (host.isConnected) {
+          write(key, null);
+          refresh();
+        }
+      } catch (error) {
+        buttons.forEach((b) => (b.disabled = false));
+        busy = false;
+        if (error instanceof RequestError && error.status === 422) feedback.textContent = error.message;
+        else failure(ctx, feedback, errorText(error));
+      }
+    }
+    function status() {
+      if (!app) return;
+      const actions = h('div', { class: 'apply-actions' });
+      if (app.status === 'approved') {
+        actions.append(
+          button(
+            '방문 조건 입력',
+            () => {
+              setStep(2);
+              ctx.navigate('/brief');
+            },
+            true,
+          ),
+        );
+        if (isSubmitted()) actions.append(button('방문안 다시 보기', () => ctx.navigate('/recommend')));
+      }
+      if (edits)
+        actions.append(
+          button(
+            app.status === 'revise'
+              ? '보완하기'
+              : app.status === 'withdrawn'
+                ? '다시 신청'
+                : '신청 정보 수정',
+            () =>
+              edit(app.fields.some((f) => !['company', 'person', 'job'].includes(f)) ? 'business' : 'person'),
+            app.status === 'revise',
+          ),
+        );
+      if (['pending', 'revise', 'hold'].includes(app.status))
+        actions.append(
+          button('신청 철회', () => {
+            if (confirm('현재 신청을 철회하시겠습니까?')) void send(true);
+          }),
+        );
+      const help = {
+        pending: '제출한 신청서를 담당자가 검토합니다.',
+        revise: '요청받은 항목을 수정해 다시 제출하십시오.',
+        approved: '승인된 기업 정보로 방문 계획을 작성할 수 있습니다.',
+        withdrawn: '신청을 철회했습니다.',
+        rejected: '검토 결과 이번 신청이 거절되었습니다.',
+        hold: '추가 검토가 필요한 신청입니다.',
+      };
+      show(
+        app.status === 'approved' ? 4 : 3,
+        statusNames[app.status],
+        help[app.status],
+        h(
+          'section',
+          { class: 'portal-status' },
+          h('h2', null, app.profile.company),
+          note('제출 ' + app.version + '회 · ' + localTime(app.createdAt) + ' 기준'),
+          app.fields.length
+            ? h('strong', null, '보완 항목 · ' + app.fields.map((f) => fieldNames[f]).join(', '))
+            : null,
+          app.customerMessage ? h('p', { class: 'ops-verbatim' }, app.customerMessage) : null,
+          actions,
+          feedback,
+        ),
+        h('details', { class: 'ux-expand' }, h('summary', null, '제출한 신청서'), facts(app.profile)),
+        h(
+          'details',
+          { class: 'ux-expand' },
+          h('summary', null, '처리 이력'),
+          app.history.map((e) =>
+            h('p', null, localTime(e.createdAt), ' · ', statusNames[e.status], ' ', e.customerMessage),
+          ),
+        ),
+        button('신청 상태 새로고침', refresh),
+        signOut('customer'),
+      );
+    }
+    function edit(step: Step, focus = '', restore = false) {
+      draft.step = step;
+      if (!restore) draft.key = crypto.randomUUID();
+      write(key, draft);
+      feedback.replaceChildren();
+      const cancel = button('신청 내역으로 돌아가기', () => {
+        write(key, null);
+        refresh();
+      });
+      if (step === 'review') {
+        show(
+          2,
+          '신청 내용 확인',
+          '제출할 기업 정보와 인증된 이메일을 확인하십시오.',
+          facts(draft.profile, (id) => edit(id.startsWith('apply-') ? 'person' : 'business', id)),
+          h(
+            'div',
+            { class: 'apply-actions' },
+            button(app ? '수정 내용 제출' : '이용 신청 제출', () => void send(), true),
+            button('다시 작성', () => edit('person')),
+          ),
+          feedback,
+          ...(app ? [cancel] : []),
+        );
+        return;
+      }
+      const businessStep = step === 'business';
+      show(
+        businessStep ? 1 : 0,
+        '방문 계획 신청',
+        app?.status === 'approved'
+          ? '수정한 신청서를 제출하면 다시 승인을 받습니다.'
+          : '로컬 검수용입니다. 제출한 정보는 이 컴퓨터의 신청 서버에 저장됩니다.',
+        ...(app?.customerMessage ? [note(app.customerMessage)] : []),
+        profileForm(
+          draft.profile,
+          businessStep,
+          (company) => edit(company ? 'business' : 'person'),
+          () => edit('review'),
+          focus,
+          () => write(key, draft),
+        ),
+        ...(app ? [cancel] : []),
+        signOut('customer'),
+      );
+    }
+    if (app && (!edits || !restoring)) status();
+    else edit(draft.step, '', restoring);
+    return { title: '방문 계획 신청 및 조회', node: host };
+  };
+}
