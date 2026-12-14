@@ -158,3 +158,9 @@
   .map-area rect {fill:Canvas; stroke:Highlight;}
   .map-area text {fill:CanvasText;}
 }
+
+.company-evidence-label {color:var(--muted); font-size:.9rem; font-weight:650; margin-block:5px 8px;}
+.company-section > .field {margin-top:16px; margin-bottom:10px;}
+.result-range {margin:8px 0 12px; scroll-margin-top:20px;}
+.result-pages {display:flex; flex-wrap:wrap; gap:8px; margin-block:14px;}
+.result-pages button:disabled {opacity:.55; cursor:default;}
