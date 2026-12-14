@@ -342,6 +342,15 @@ async function mainFlow(width, height, tag) {
   await page.goto(base + '/');
   const intro = page.locator('.event-intro');
   const cta = page.getByRole('link',{name:'방문 계획 신청',exact:true});
+  const scale=await intro.locator('.event-scale').innerText();
+  check(tag+' 전년도 실적과 출처', ['CES 2026','4,100여 곳','148,392명'].every(t=>scale.includes(t))&&
+    await intro.locator('.event-scale a[href*="ces2026_auditsummary.pdf"]').count()===1);
+  if(width<=760){
+    const margins=await page.evaluate(()=>['.event-figure','.event-apply h2','.event-actions .btn-primary','.event-actions a:not(.btn)'].map(s=>{
+      const r=document.querySelector(s).getBoundingClientRect();return [r.left,innerWidth-r.right];
+    }));
+    check(tag+' 사진과 신청·예시 링크 좌우 정렬',margins.every(([l,r])=>Math.abs(l-r)<1)&&Math.abs(margins[1][0]-margins[2][0])<1);
+  }
   const eventMore=intro.locator('.event-more summary');
   const phoneIntro=await eventMore.isVisible();
   if(phoneIntro)await eventMore.click();
@@ -351,7 +360,7 @@ async function mainFlow(width, height, tag) {
   check(tag+' 행사명과 날짜', ['CES 2027','1월 6일–9일','CTA'].every(x=>introText.includes(x)));
   const info = page.locator('.service-info');
   check(tag+' 사진 아래에는 장소와 연도만 표시', await intro.locator('figcaption').innerText()==='LVCC West Hall · CES 2025' &&
-    await intro.locator('a').count()===0 && !await info.evaluate(d=>d.open));
+    await intro.locator('figure a').count()===0 && !await info.evaluate(d=>d.open));
   await info.locator('summary').click();
   check(tag+' 공식 자료와 사진 출처 열람',await info.locator('.event-sources a[href^="https://www.ces.tech/"]:visible').count()===4 &&
     await info.getByRole('link',{name:'Xuthoria'}).isVisible() && await info.getByRole('link',{name:'CC BY-SA 4.0'}).isVisible());

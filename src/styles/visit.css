@@ -387,3 +387,42 @@
 @media(min-width:761px) and (max-width:1000px){
  .event-figure:after{background:linear-gradient(90deg,#101111 0%,rgba(16,17,17,.86) 18%,rgba(16,17,17,.68) 30%,transparent 63%),linear-gradient(180deg,rgba(0,0,0,.69),transparent 39%,transparent 69%,rgba(0,0,0,.54))}
 }
+
+/* Last year's audited figures stay separate from the upcoming dates. */
+.event-copy .event-scale{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:12px 0 16px;color:#cbcccb;line-height:1.55;font-size:15px}
+.event-scale a.src-link{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;font-size:inherit}
+.event-scale b{font-weight:630;color:#fff}
+.event-scale span{white-space:nowrap}
+.event-scale a:focus-visible{outline-color:#fff}
+@media(max-width:760px){
+ .event-intro .event-layout{align-items:stretch}
+ .event-intro .event-figure{width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter))}
+ .event-figure img{object-position:center 43%}
+ .event-landing .event-apply-inner{width:100%;grid-template-columns:minmax(0,1fr);align-items:stretch;justify-items:stretch}
+ .event-landing .event-actions,.event-landing .event-actions .btn-primary{width:100%}
+ .event-landing .event-actions a:not(.btn){width:100%;justify-content:center}
+ .event-copy .event-scale{font-size:clamp(13px,3.65vw,16px);margin:6px 0 0;justify-content:space-between;gap:0 6px;max-width:408px}
+ .event-copy .event-more{border-top:1px solid #ffffff35}
+ .event-more summary{display:flex;justify-content:space-between;width:100%}
+ .event-copy .event-overview{line-height:1.55;text-wrap:pretty}
+}
+@media(max-width:360px){
+ .event-copy .event-scale{column-gap:4px;letter-spacing:-.025em}
+}
+@media(max-width:760px) and (max-height:720px){
+ .customer-shell .event-intro .event-figure{height:clamp(148px,26svh,188px)}
+ .customer-shell .event-copy .event-overview{font-size:15px;line-height:1.5}
+ .customer-shell .event-copy .event-dateline{margin:9px 0 10px}
+ .customer-shell .event-intro .event-layout{padding-bottom:6px}
+ .customer-shell .event-landing .event-apply{padding-block:18px}
+ .customer-shell .event-apply-inner{gap:12px}
+}
+/* The West Hall sign sits just to the right of the source photo's centre. */
+@media(max-width:760px){
+ .event-intro .event-figure{overflow:hidden}
+ .event-intro .event-figure img{position:absolute;inset:0 0 0 auto;width:106%;max-width:none;object-position:80% 43%}
+}
+@media(min-width:761px) and (max-width:980px){
+ .event-intro .event-figure img{object-position:60% 50%}
+ .event-copy .event-scale{font-size:14px;gap:4px 10px}
+}

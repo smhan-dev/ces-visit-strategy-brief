@@ -86,7 +86,7 @@
   .event-organizer {margin-top:16px; font-size:.79rem;}
   .event-figure img {aspect-ratio:2.05;}
   .event-apply {padding:28px 0;}
-  .event-apply-inner {display:grid; gap:18px;}
+  .event-apply-inner {display:grid; grid-template-columns:minmax(0,1fr); gap:18px;}
   .event-apply p {font-size:.96rem;}
   .event-actions .btn-primary {width:100%;}
   .footer-row {gap:0 14px;}

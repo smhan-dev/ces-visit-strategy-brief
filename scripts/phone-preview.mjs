@@ -12,6 +12,7 @@ const types = {
   '.js': 'text/javascript',
   '.json': 'application/json',
   '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
   '.webp': 'image/webp',
 };
 const files = new Map();

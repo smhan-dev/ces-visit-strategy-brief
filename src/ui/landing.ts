@@ -1,3 +1,4 @@
+import { sourceLink } from './links.js';
 import { concise } from './phone.js';
 import { BRAND } from '../config.js';
 import { appHref } from '../base.js';
@@ -10,7 +11,8 @@ export interface EventIntroduction {
   place: string;
   organizer: string;
   overview: string;
-  compact?: { overview: string; venues: string; preview: string };
+  compact?: { venues: string; preview: string };
+  pastEdition?: { label: string; exhibitors: string; attendees: number; source: string };
   visitNote: string;
   links: { label: string; href: string }[];
   photo: {
@@ -28,6 +30,7 @@ export interface EventIntroduction {
 export function eventLanding(event: EventIntroduction): View {
   return () => {
     const photo = event.photo;
+    const past = event.pastEdition;
     const year = event.name.match(/ \d{4}$/)?.[0] ?? '';
     const heading = event.name + ' 방문 계획';
     return {
@@ -59,11 +62,16 @@ export function eventLanding(event: EventIntroduction): View {
                   h('span', null, event.dates),
                   h('span', null, event.place),
                 ),
-                h(
-                  'p',
-                  { class: 'event-overview' },
-                  event.compact ? concise(event.overview, event.compact.overview) : event.overview,
-                ),
+                h('p', { class: 'event-overview' }, event.overview),
+                past
+                  ? h(
+                      'div',
+                      { class: 'event-scale' },
+                      sourceLink(past.label + ' ↗', past.source),
+                      h('span', null, '전시사 ', h('b', null, past.exhibitors)),
+                      h('span', null, '참가자 ', h('b', null, past.attendees.toLocaleString('ko-KR') + '명')),
+                    )
+                  : null,
                 event.compact
                   ? h(
                       'details',
