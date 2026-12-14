@@ -27,8 +27,8 @@ const emptyDay = { date: '2027-01-09' as const, availStart: '00:00', availEnd: '
 
 it('상한 2천 달러에서 가격 미확인 대안을 유지하고 상한 1천 달러에서는 추가금 허용액을 계산합니다', () => {
   for (const [budgetUsd, breakEven, maxAdditional] of [
-    [2000, 1401, 1651],
-    [1000, null, 651],
+    [2000, 1400, 1650],
+    [1000, null, 650],
   ] as const) {
     const request = { ...base, budgetUsd };
     const r = planCesTrip(request);
@@ -116,11 +116,11 @@ it('외부 행사 티켓은 시간이 겹칠 때만 별도 합계에 포함하�
     confirmedAccess: [event.id],
   };
   const trip = planCesTrip(request);
-  assert.equal(trip.plans[0]!.price.knownLower, 349);
-  assert.equal(trip.plans[0]!.withExternal!.knownLower, 449);
+  assert.equal(trip.plans[0]!.price.knownLower, 350);
+  assert.equal(trip.plans[0]!.withExternal!.knownLower, 450);
   assert.equal(trip.plans[0]!.withExternal!.state, 'over-limit');
   assert.equal(planCesTrip({ ...request, ownedTickets: [event.id] }).plans[0]!.withExternal, null);
   const early = { ...request, availEnd: '11:30' };
-  assert.equal(planCesVisit(early).requestedPasses.groups[0]!.lower, 349);
+  assert.equal(planCesVisit(early).requestedPasses.groups[0]!.lower, 350);
   assert.equal(planCesTrip(early).externalTickets.length, 0);
 });

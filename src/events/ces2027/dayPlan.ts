@@ -72,7 +72,12 @@ export function prepareCesVisit(brief: Brief) {
   const discovery = discoverBooths(brief, SAMPLE_EXHIBITORS.filter(ex => !hidden.has(ex.activityId)));
   const selection = applyBoothSelection({...brief, targets, excludedBooths:[...excludedBooths]}, discovery, SAMPLE_EXHIBITORS, additionalBooths);
   const confirmed = new Set(brief.confirmedAccess);
-  const dataset = confirmed.size || ranks.size ? {...CES_DATASET, activities: CES_DATASET.activities.map((original) => {
+  const dataset = accessDataset(brief, confirmed, ranks);
+  return { companyMatches, objectiveGroups, visits, inactive, dataset, targets, suggestedSessions, selection, discovery, rankByRegistration };
+}
+
+export function accessDataset(brief: Brief, confirmed = new Set(brief.confirmedAccess), ranks = new Map<string,number>()) {
+  return confirmed.size || ranks.size ? {...CES_DATASET, activities: CES_DATASET.activities.map((original) => {
     const rank = ranks.get(original.id);
     const a = rank ? {...original, planner:{...original.planner,objectiveRank:rank}} : original;
     if (!confirmed.has(a.id) || brief.deniedAccess?.includes(a.id)) return a;
@@ -83,7 +88,6 @@ export function prepareCesVisit(brief: Brief) {
       access:{kind:'conditional' as const, confirmed:true, reason:'별도 자격은 확보했다고 입력했습니다. CES 패스의 적용 범위와 회차 입장을 별도로 확인해야 합니다.'}}};
     return a;
   })} : CES_DATASET;
-  return { companyMatches, objectiveGroups, visits, inactive, dataset, targets, suggestedSessions, selection, discovery, rankByRegistration };
 }
 
 export function planCesDay(brief: Brief) {

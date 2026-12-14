@@ -32,7 +32,7 @@ const HEALTH = 'CES27-8e2bc83576d41861'; // 1/7 15:00–15:40 Venetian, Health
 const STANDARD_TALK = 'CES27-3f5258f49d1b02b4'; // 1/7 11:00–11:40 West Hall, Standard
 const SHARK_TANK = 'CES27-4164b8583de22918'; // 1/8 08:00–19:00 Venetian Expo, includedAfterApproval
 const JAN8_TRACK = 'CES27-43453432b6eebc99'; // 1/8 09:00–09:40 Resilient Communities 트랙
-const HOLD_JAN6 = 'CES27-0dc78dc70de92cff'; // 1/6 11:45–12:15 층 표기 상충
+const HOLD_JAN6 = 'CES27-25199b286e923caa'; // 1/6 Abbott 장소 보류
 const TRAININGS = ds.activities.filter((a) => a.facts.access.kind === 'separate-ticket').map((a) => a.id);
 
 describe('N-01..N-04a 희망 목록 견적의 승인 행사·타일 교육·장소 보류·점심 규칙 일치', () => {
@@ -64,7 +64,7 @@ describe('N-01..N-04a 희망 목록 견적의 승인 행사·타일 교육·장�
     }));
     const all = p.requestedPasses.groups.at(-1)!;
     assert.equal(all.state, 'confirmed');
-    assert.equal(all.lower, 349);
+    assert.equal(all.lower, 350);
     assert.equal(all.timeBlocked.length, 2);
   });
 

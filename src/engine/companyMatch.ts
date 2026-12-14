@@ -23,6 +23,7 @@ export interface CompanyRegistration {
   id: string;
   name: string;
   directory: string;
+  categories?: readonly string[];
   checked: string;
   product: Evidence;
   participation: Evidence | null;

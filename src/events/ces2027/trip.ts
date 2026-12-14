@@ -8,8 +8,9 @@ import { mergeTargets, questionFor, relevance } from '../../engine/scoring.js';
 import { transfer } from '../../engine/schedule.js';
 import type { Brief, LunchSlot, PassAnalysis, Stop } from '../../engine/types.js';
 import { briefToDraft, validateAll, type BriefDraft, type FieldError } from '../../engine/validate.js';
-import { allocateTrip, type TripCandidate } from '../../headless/trip.js';
+import { allocateTrip, compareOrder, type TripCandidate } from '../../headless/trip.js';
 import { planCesDay, prepareCesVisit } from './dayPlan.js';
+import { visitChoices } from './visits.js';
 import { CES_DATASET } from './program.js';
 import { cesPurchasePlans } from './purchasePlans.js';
 
@@ -51,7 +52,12 @@ export function validateCesTripDraft(draft: BriefDraft) {
       if (seen.has(day.date))
         errors.push({ dayIndex, field: 'date', step: 2, message: '같은 방문일이 두 번 입력되었습니다.' });
       seen.add(day.date);
-      const result = validateAll({ ...draft, date: day.date, availStart: day.availStart, availEnd: day.availEnd });
+      const result = validateAll({
+        ...draft,
+        date: day.date,
+        availStart: day.availStart,
+        availEnd: day.availEnd,
+      });
       for (const error of result.errors) errors.push({ ...error, dayIndex });
       if (result.brief) days.push(result.brief);
     }
@@ -107,7 +113,8 @@ function singleDay(brief: Brief, legacy: ReturnType<typeof planCesDay>): TripPla
   );
   return legacy.passPlans.plans.flatMap((p) => {
     const variants = [{ id: p.id, option: p.option, price: p.price }];
-    if (p.budgetAlternative) variants.push({ id: p.id + '/' + p.budgetAlternative.kind, ...p.budgetAlternative });
+    if (p.budgetAlternative)
+      variants.push({ id: p.id + '/' + p.budgetAlternative.kind, ...p.budgetAlternative });
     for (const option of p.conflictOptions) {
       variants.push({
         id: p.id + '/conflict/' + option.id,
@@ -152,7 +159,29 @@ function singleDay(brief: Brief, legacy: ReturnType<typeof planCesDay>): TripPla
   });
 }
 
-function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisit>): TripPlan[] {
+export interface VisitPolicy {
+  ranks: Map<string, number>;
+  groups: string[][];
+  reasons: Map<string, string[]>;
+  preference: (ids: string[], days: string[][]) => number[];
+  blockers: (plan: TripPlan) => string[];
+  merit: (plan: TripPlan) => number[];
+  review: string[];
+  pendingMust: Missed[];
+}
+
+type PlanningContext = Pick<
+  ReturnType<typeof prepareCesVisit>,
+  'dataset' | 'targets' | 'suggestedSessions'
+> & {
+  selection: Pick<ReturnType<typeof prepareCesVisit>['selection'], 'brief' | 'dropped'>;
+};
+
+export function scheduleTrip(
+  briefs: Brief[],
+  context: PlanningContext,
+  policyRules?: VisitPolicy,
+): TripPlan[] {
   const { dataset, targets, selection, suggestedSessions } = context;
   const brief = selection.brief;
   const wishes = mergeTargets(brief.targets);
@@ -172,7 +201,10 @@ function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisi
       continue;
     const priority = priorities.get(a.id);
     const rel = relevance(a, brief, dataset);
-    if (!priority && (a.type === 'booth' || !(rel.autoCandidate || suggestedSessions.has(a.id)))) continue;
+    const suggested = policyRules
+      ? policyRules.ranks.has(a.id)
+      : a.type !== 'booth' && (rel.autoCandidate || suggestedSessions.has(a.id));
+    if (!priority && !suggested) continue;
     const dayIndexes = briefs.flatMap((b, i) => (evaluateEligibility(a, b, cfg).eligible ? [i] : []));
     eligible.set(a.id, dayIndexes);
     if (dayIndexes.length)
@@ -180,19 +212,23 @@ function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisi
         id: a.id,
         dayIndexes,
         priority: priority ?? 'suggested',
-        objectiveRank: a.planner.objectiveRank,
-        score: rel.score + (suggestedSessions.has(a.id) ? 3 : 0),
+        objectiveRank: policyRules?.ranks.get(a.id) ?? a.planner.objectiveRank,
+        score: policyRules
+          ? 1 + Number(a.planner.roles.includes(brief.role))
+          : rel.score + (suggestedSessions.has(a.id) ? 3 : 0),
       });
   }
   // With no candidates on any other day the same daily request must yield the same alternatives.
   const activeDays = new Set(candidates.flatMap((c) => c.dayIndexes));
-  if (activeDays.size === 1) {
+  if (!policyRules && activeDays.size === 1) {
     const index = [...activeDays][0]!;
     const active = briefs[index]!;
     return singleDay(active, planCesDay(active)).map((p) => ({
       ...p,
       days: briefs.map((b, i) =>
-        i === index ? p.days[0]! : { ...windowOf(b), activityIds: [], stops: [], lunch: null, lunchWarning: null },
+        i === index
+          ? p.days[0]!
+          : { ...windowOf(b), activityIds: [], stops: [], lunch: null, lunchWarning: null },
       ),
     }));
   }
@@ -201,7 +237,10 @@ function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisi
   const fits = (day: number, ids: string[]) => {
     if (ids.length > cfg.maxStops) return false;
     const s = sched(day, ids);
-    return !!s && (!s.lunchRequired || !!s.lunch || ids.every((id) => priorities.get(id) === 'must'));
+    return (
+      !!s &&
+      (!s.lunchRequired || !!s.lunch || (!policyRules && ids.every((id) => priorities.get(id) === 'must')))
+    );
   };
   const policy = budgetPolicy(brief.budgetPolicy);
   const specs = cesPurchasePlans(brief, dataset, activities(candidates.map((c) => c.id)));
@@ -218,13 +257,34 @@ function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisi
       briefs.flatMap((_, i) =>
         allowed
           .filter((c) => c.priority === 'suggested' && c.dayIndexes.includes(i))
-          .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+          .sort(
+            (a, b) =>
+              (a.objectiveRank ?? Infinity) - (b.objectiveRank ?? Infinity) ||
+              b.score - a.score ||
+              a.id.localeCompare(b.id),
+          )
           .slice(0, cfg.maxPool)
           .map((c) => c.id),
       ),
     );
+    // A dense first topic must not crowd out every representative of another goal.
+    if (policyRules)
+      for (const group of policyRules.groups) {
+        const representative = allowed.find((c) => group.includes(c.id));
+        if (representative && !allowed.some((c) => group.includes(c.id) && autoIds.has(c.id)))
+          autoIds.add(representative.id);
+      }
     const shortlist = allowed.filter((c) => c.priority !== 'suggested' || autoIds.has(c.id));
-    const pool = shortlist.map((c) => ({ ...c, preferred: spec.prefersActivity?.(byId.get(c.id)!) ?? false }));
+    const pool = shortlist.map((c) => {
+      const a = byId.get(c.id)!;
+      const alternative =
+        policyRules &&
+        spec.id !== 'standard' &&
+        spec.id !== 'held-premium' &&
+        a.facts.access.kind === 'track' &&
+        !specs[0]!.admits(a);
+      return { ...c, preferred: alternative || !!spec.prefersActivity?.(a) };
+    });
     const memo = new Map<string, { pass: PassAnalysis; price: PassPlanPrice }>();
     function quote(ids: string[]) {
       const key = JSON.stringify([...ids].sort());
@@ -237,19 +297,52 @@ function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisi
       }
       return cached;
     }
-    function run(enforceCap: boolean) {
-      return allocateTrip(briefs.length, pool, fits, (ids) => {
-        const { price } = quote(ids);
-        if (price.state === 'unavailable' || (enforceCap && price.state !== 'confirmed')) return null;
-        return [price.knownLower ?? Infinity, price.unknown.length, price.confirmedUpper ?? Infinity];
-      });
+    function run(enforceCap: boolean, minimizeTracks = false) {
+      return allocateTrip(
+        briefs.length,
+        pool,
+        fits,
+        (ids) => {
+          const { price } = quote(ids);
+          if (price.state === 'unavailable' || (enforceCap && price.state !== 'confirmed')) return null;
+          return [price.knownLower ?? Infinity, price.unknown.length, price.confirmedUpper ?? Infinity];
+        },
+        policyRules
+          ? (ids, days) => {
+              const merit = policyRules.preference(ids, days);
+              // A requested arrival should not become uncertain merely to fill a gap.
+              const atRisk = days.some((list, i) => {
+                if (list.length < 2 || !list.some((id) => priorities.get(id) === 'must')) return false;
+                const { placed } = sched(i, list)!;
+                return placed.some(
+                  (p, j) =>
+                    j > 0 &&
+                    priorities.get(p.activity.id) === 'must' &&
+                    transfer(
+                      placed[j - 1]!,
+                      p.activity,
+                      p.start,
+                      cfg,
+                      briefs[i]!.date,
+                      schedulers[i]!.movement,
+                    ).status === 'unknown',
+                );
+              });
+              merit.splice(1, 0, Number(atRisk));
+              if (minimizeTracks) merit.push(ids.length ? quote(ids).pass.trackIds.length : 0);
+              return merit;
+            }
+          : undefined,
+      );
     }
     function describe(
       alloc: { days: string[][]; ids: string[] },
       enforceCap: boolean,
       limited: boolean,
     ): TripPlan {
-      const price = alloc.ids.length ? quote(alloc.ids).price : priceOfPurchases(null, brief.budgetUsd, policy);
+      const price = alloc.ids.length
+        ? quote(alloc.ids).price
+        : priceOfPurchases(null, brief.budgetUsd, policy);
       const pass = alloc.ids.length ? quote(alloc.ids).pass : null;
       const days = alloc.days.map((ids, i): TripDay => {
         const b = briefs[i]!;
@@ -277,7 +370,8 @@ function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisi
               bufferBeforeMin: movement?.required ?? 0,
               isMust: priorities.get(p.activity.id) === 'must',
               isNice: priorities.get(p.activity.id) === 'nice',
-              reasons: relevance(p.activity, brief, dataset).reasons,
+              reasons:
+                policyRules?.reasons.get(p.activity.id) ?? relevance(p.activity, brief, dataset).reasons,
               question: questionFor(p.activity, brief),
               meetingNote: p.activity.type === 'booth' ? '담당자 면담은 별도 확인이 필요합니다.' : null,
             };
@@ -289,7 +383,10 @@ function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisi
         .map((t) => {
           const a = byId.get(t.refId);
           let reason = selection.dropped.find((d) => d.activityId === t.refId)?.reason;
-          if (!reason && (brief.excludedSessions?.includes(t.refId) || brief.excludedBooths.includes(t.refId)))
+          if (
+            !reason &&
+            (brief.excludedSessions?.includes(t.refId) || brief.excludedBooths.includes(t.refId))
+          )
             reason = '고객이 제외한 활동입니다.';
           if (!reason && brief.deniedAccess?.includes(t.refId)) reason = '입장 자격을 확보하지 못했습니다.';
           if (!reason && !a) reason = '현재 행사 자료에서 해당 활동을 확인할 수 없습니다.';
@@ -329,12 +426,27 @@ function multipleDays(briefs: Brief[], context: ReturnType<typeof prepareCesVisi
     }
     const unrestricted = run(false);
     const primary = describe(unrestricted, false, unrestricted.searchLimited);
+    // A second track can add a paid alternative without advancing the request.
+    // Retain the same coverage using fewer unowned tracks as the first quote.
+    if (policyRules && spec.id === 'tracks' && (primary.pass?.trackIds.length ?? 0) > 1) {
+      const cheaper = run(false, true);
+      const variant = describe(cheaper, false, cheaper.searchLimited);
+      if (variant.pass?.trackIds.length && variant.pass.trackIds.length < primary.pass!.trackIds.length) {
+        primary.id = spec.id + '/switch';
+        plans.push(variant);
+      }
+    }
     plans.push(primary);
     for (const alternative of unrestricted.alternatives) {
       const variant = describe(alternative, false, unrestricted.searchLimited);
       plans.push({ ...variant, id: spec.id + '/conflict/' + alternative.ids.slice().sort().join('|') });
     }
-    if (policy === 'limit' && brief.budgetUsd !== null && primary.pass && primary.price.state !== 'confirmed') {
+    if (
+      policy === 'limit' &&
+      brief.budgetUsd !== null &&
+      primary.pass &&
+      primary.price.state !== 'confirmed'
+    ) {
       const constrained = run(true);
       const within = describe(constrained, true, constrained.searchLimited);
       if (within.pass) plans.push({ ...within, id: spec.id + '/within-limit' });
@@ -348,6 +460,21 @@ export function planCesTrip(input: CesTripBrief | Brief) {
   return evaluateTrip(dailyBriefs(input)).trip;
 }
 
+// Older forms carried ranked company objectives without the new intent envelope.
+// Keep their explicit activities, but do not promote a secondary-only trip.
+function legacyPrimary(brief: Brief, context: Pick<ReturnType<typeof prepareCesVisit>, 'objectiveGroups'>) {
+  if (!brief.additionalObjectives?.length || brief.counterpart === 'other') return;
+  const direct = new Set(
+    context.objectiveGroups[0]!.matches.flatMap((m) => m.priority.map((c) => c.company.id)),
+  );
+  const ids = new Set(
+    [...direct].flatMap((id) => visitChoices(id).flatMap((v) => (v.activityId ? [v.activityId] : []))),
+  );
+  for (const a of CES_DATASET.activities)
+    if (a.facts.program?.registrations.some((r) => direct.has(r.id))) ids.add(a.id);
+  return ids;
+}
+
 function evaluateTrip(briefs: Brief[]) {
   const first = briefs[0]!;
   if (briefs.length === 1) {
@@ -359,15 +486,42 @@ function evaluateTrip(briefs: Brief[]) {
         briefs,
         singleDay(first, day),
         pendingGoals(first, { visits: day.visits, inactive: day.inactiveVisits }),
+        undefined,
+        legacyPrimary(first, day),
       ),
     };
   }
   const context = prepareCesVisit(first);
-  const plans = multipleDays(briefs, context);
-  return { day: null, context, trip: decide(briefs, plans, pendingGoals(first, context)) };
+  const plans = scheduleTrip(briefs, context);
+  return {
+    day: null,
+    context,
+    trip: decide(briefs, plans, pendingGoals(first, context), undefined, legacyPrimary(first, context)),
+  };
 }
 
-function decide(briefs: Brief[], variants: TripPlan[], pendingChecks: Missed[]) {
+export function decide(
+  briefs: Brief[],
+  variants: TripPlan[],
+  pendingChecks: Missed[],
+  rules?: VisitPolicy,
+  primaryIds?: Set<string>,
+) {
+  if (rules) {
+    const seen = new Set<string>();
+    variants = variants.filter((p) => {
+      p.missedMust.push(...rules.pendingMust);
+      const key = JSON.stringify([
+        p.days.map((d) => d.stops.map((s) => [s.activityId, s.start, s.end])),
+        p.pass?.options.map((o) => o.id),
+        p.price,
+        p.missedMust,
+      ]);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
   const first = briefs[0]!;
   const main = variants.filter((p) => !p.id.includes('/conflict/'));
   const covered = new Set(main.flatMap((p) => p.days.flatMap((d) => d.activityIds)));
@@ -375,7 +529,9 @@ function decide(briefs: Brief[], variants: TripPlan[], pendingChecks: Missed[]) 
   for (const p of variants) {
     if (!p.id.includes('/conflict/')) continue;
     const ids = p.days.flatMap((d) => d.activityIds);
-    if (!ids.some((id) => !covered.has(id) && main.some((other) => other.missedMust.some((m) => m.id === id))))
+    if (
+      !ids.some((id) => !covered.has(id) && main.some((other) => other.missedMust.some((m) => m.id === id)))
+    )
       continue;
     alternatives.push(p);
     for (const id of ids) covered.add(id);
@@ -398,10 +554,18 @@ function decide(briefs: Brief[], variants: TripPlan[], pendingChecks: Missed[]) 
         ];
       }),
     );
-    return { ...p, separateTickets };
+    const blockers = rules?.blockers(p) ?? [];
+    if (primaryIds && !p.days.some((day) => day.activityIds.some((id) => primaryIds.has(id))))
+      blockers.push('주목적에 해당하는 직접 방문 기회가 없습니다.');
+    const merit = rules?.merit(p) ?? [];
+    return { ...p, separateTickets, blockers, merit };
   });
   const externalTickets = mergeTargets(first.targets).flatMap((t) => {
-    if (t.kind !== 'session' || first.deniedAccess?.includes(t.refId) || first.excludedSessions?.includes(t.refId))
+    if (
+      t.kind !== 'session' ||
+      first.deniedAccess?.includes(t.refId) ||
+      first.excludedSessions?.includes(t.refId)
+    )
       return [];
     const facts = activityById.get(t.refId)?.facts;
     const amount = facts?.program?.externalFee;
@@ -442,12 +606,15 @@ function decide(briefs: Brief[], variants: TripPlan[], pendingChecks: Missed[]) 
   });
   const limit = first.budgetPolicy === 'limit' && first.budgetUsd !== null;
   const available = plans.filter((p) => p.pass && p.price.state !== 'unavailable');
-  const order = (a: TripPlan, b: TripPlan) =>
+  const compareBenefits = (a: (typeof plans)[number], b: (typeof plans)[number]) =>
+    compareOrder(a.merit, b.merit) || b.requestedCount - a.requestedCount;
+  const order = (a: (typeof plans)[number], b: (typeof plans)[number]) =>
     a.missedMust.length - b.missedMust.length ||
-    b.requestedCount - a.requestedCount ||
+    compareBenefits(a, b) ||
     (a.price.confirmedUpper ?? Infinity) - (b.price.confirmedUpper ?? Infinity) ||
-    (a.price.knownLower ?? Infinity) - (b.price.knownLower ?? Infinity);
-  const complete = available.filter((p) => !p.missedMust.length).sort(order);
+    (a.price.knownLower ?? Infinity) - (b.price.knownLower ?? Infinity) ||
+    (rules ? (a.pass?.trackIds.length ?? 0) - (b.pass?.trackIds.length ?? 0) : 0);
+  const complete = available.filter((p) => !p.missedMust.length && !p.blockers.length).sort(order);
   const confirmed = complete.filter((p) => p.price.state === 'confirmed');
   const firm = limit ? confirmed : complete.filter((p) => p.price.confirmedUpper !== null);
   const best = firm[0];
@@ -456,23 +623,35 @@ function decide(briefs: Brief[], variants: TripPlan[], pendingChecks: Missed[]) 
       p.price.state !== 'over-limit' &&
       (p.price.confirmedUpper === null || (limit && p.price.state === 'unconfirmed')) &&
       (!best ||
-        p.requestedCount > best.requestedCount ||
-        (p.requestedCount === best.requestedCount &&
-          (p.price.knownLower ?? Infinity) < best.price.confirmedUpper!)),
+        compareBenefits(p, best) < 0 ||
+        (compareBenefits(p, best) === 0 && (p.price.knownLower ?? Infinity) < best.price.confirmedUpper!)),
   );
   const partial = available
-    .filter((p) => p.missedMust.length && (!limit || p.price.state === 'confirmed'))
+    .filter(
+      (p) =>
+        (p.missedMust.length || p.blockers.length) &&
+        (!limit || p.price.state === 'confirmed' || (rules && p.price.state === 'unconfirmed')),
+    )
     .sort(order);
-  const state = possible.length
-    ? 'check-price'
-    : best
-      ? 'selected'
-      : partial.length
-        ? 'partial'
-        : 'no-eligible-plan';
+  const state =
+    best && rules?.review.length
+      ? 'review'
+      : possible.length
+        ? 'check-price'
+        : best
+          ? 'selected'
+          : partial.length
+            ? 'partial'
+            : 'no-eligible-plan';
   const recommendedPlanId = state === 'selected' ? best!.id : null;
   const previewPlanId =
-    recommendedPlanId ?? possible[0]?.id ?? partial[0]?.id ?? complete[0]?.id ?? available[0]?.id ?? null;
+    recommendedPlanId ??
+    possible[0]?.id ??
+    best?.id ??
+    partial[0]?.id ??
+    complete[0]?.id ??
+    available[0]?.id ??
+    null;
   const compare = possible.length
     ? [...(best ? [best] : []), ...possible]
     : best
@@ -497,13 +676,15 @@ function decide(briefs: Brief[], variants: TripPlan[], pendingChecks: Missed[]) 
     return [
       {
         id: p.id,
-        maxAdditional: limit && first.budgetUsd !== null ? Number((first.budgetUsd - lower).toFixed(2)) : null,
+        maxAdditional:
+          limit && first.budgetUsd !== null ? Number((first.budgetUsd - lower).toFixed(2)) : null,
         breakEven: known != null && known > lower ? Number((known - lower).toFixed(2)) : null,
         against: reference?.id ?? null,
       },
     ];
   });
   const decision = {
+    review: rules?.review ?? [],
     priceChecks,
     baseMissedGoals: plans[0]?.missedMust ?? [],
     fullWithinBudget: confirmed.length > 0,

@@ -2,6 +2,7 @@ import type { CounterpartId, IndustryId, NextStepId, OutcomeId, ProductCategoryI
 
 // The original topic names are the keys published for individual CES sessions.
 export const PROGRAM_TOPIC_LABELS = {
+  Audio: '오디오',
   'Accessibility': '접근성',
   'AgTech': '농업 기술',
   'Artificial Intelligence': '인공지능',
@@ -58,12 +59,14 @@ export const TOPIC_LABELS: Record<TopicId, string> = {
 };
 
 export const ROLE_LABELS: Record<RoleId, string> = {
+  unspecified: '미지정',
   bizdev: '사업개발',
   tech: '기술',
   exec: '경영',
 };
 
 export const OUTCOME_LABELS: Record<OutcomeId, string> = {
+  unspecified: '미지정',
   partner: '파트너 발굴',
   'tech-review': '기술 검토',
   market: '시장 조사',

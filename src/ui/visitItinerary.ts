@@ -79,12 +79,13 @@ export function itinerary(plan: Pick<VisitPlan,'companyMatches'|'visits'>, optio
   for (const st of option.stops) {
     const a = activities.get(st.activityId)!;
     const previous = option.stops[option.stops.indexOf(st) - 1];
+    const names=[...new Set(matchForStop(plan,a).map(m=>m.company.name))].filter(name=>!activityTitle(a.id).includes(name));
     timeline.append(h('li', { class: 'pc-stop', 'data-activity-id': st.activityId },
       h('button', { type:'button', class:'pc-number' + (st === first ? ' is-selected' : ''), 'data-stop':st.number,
         'aria-label':`${st.number}번 방문지 지도에서 확인`, 'aria-pressed':String(st === first), onclick:() => selectStop(st.number) }, st.number),
       h('div', {class:'pc-stop-copy'},
         h('p', {class:'pc-time'}, rangeText(st.start, st.end), h('span',null,st.timeKind === 'official' ? '공식 시각' : '방문 제안')),
-        h('h3',null,activityTitle(a.id)),
+        h('h3',null,names.length&&a.type==='booth'?names.join(' · ')+' · ':'',activityTitle(a.id)),
         h('p',{class:'pc-venue'},venueText(a)),
         previous && (st.movement?.minutes == null)
           ? h('div',{class:'pc-leg'},h('strong',null,'이동시간 확인 필요'),
@@ -94,6 +95,8 @@ export function itinerary(plan: Pick<VisitPlan,'companyMatches'|'visits'>, optio
           previous && st.movement?.minutes == null ? h('p',null,stopPlace(previous),' → ',stopPlace(st),
             st.movement ? h('small',{class:'block'},movementSummary(st.movement)) : null) : null,
           st.reasons.map(text => h('p',null,text)),
+          matchForStop(plan,a).map(m=>h('p',null,m.company.name,' · ',m.capability.evidence.text,' ',
+            sourceLink(m.capability.evidence.section,m.capability.evidence.source))),
           stopQuestions(plan,st).map(q => h('p',null,h('strong', null,'현장 질문 '),q)),
           st.meetingNote ? h('p',null,'기업 담당자와의 미팅은 사전 확인이 필요합니다.') : null,
           st.movement?.steps.map(step => h('p', null,step.text,' ', step.sources.map(s => sourceLink(s.label,s.url)))),

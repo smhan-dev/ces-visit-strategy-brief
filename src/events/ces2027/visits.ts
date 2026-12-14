@@ -121,5 +121,6 @@ export function shuttleLeg(from: Activity, to: Activity, date: string, depart: n
   };
   const hall = a === 'lvcc' ? lvccHall(from) : lvccHall(to);
   const extra = hall ? (a === 'lvcc' ? ` 출발 건물(${hall})에서 Central Plaza 승차장까지의 경로는 확인하지 않았습니다.` : ` Central Plaza에서 도착 건물(${hall})까지의 경로는 확인하지 않았습니다.`) : '';
-  return {text: `${shuttle.number}번 ${shuttle.name}: ${stops.join(' → ')}. ${DATE_SHORT[date]} 운행 ${window.start}–${window.end}, 배차 ${shuttle.headway}분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.${extra}`, url: shuttle.source};
+  return {stops, window, headwayMinutes:shuttle.headway, totalMinutes:null,
+    text: `${shuttle.number}번 ${shuttle.name}: ${stops.join(' → ')}. ${DATE_SHORT[date]} 운행 ${window.start}–${window.end}, 배차 ${shuttle.headway}분입니다. 승차장까지의 이동·대기·주행·하차 후 이동시간은 미확인입니다.${extra}`, url: shuttle.source};
 }

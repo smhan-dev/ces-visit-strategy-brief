@@ -60,10 +60,38 @@ export async function tripSurveyFlow(page, base) {
   assert.equal(await days.count(), 2);
   assert.match(await days.nth(0).innerText(), /SDV at Scale/);
   assert.match(await days.nth(1).innerText(), /dSPACE/);
+  await page.getByRole('button',{name:'가격 미확인 대안 자세히 보기'}).click();
+  assert.equal(await page.locator('h1').innerText(),'가격 미확인 대안');
+  await page.getByRole('link',{name:'패스 비교로 돌아가기'}).click();
+  await page.locator('[data-pass-choice="premium"]').click();
   await page.getByRole('button', { name: '이 방문안 선택' }).click();
   await page.reload();
   assert.equal(await page.locator('h1').innerText(), '최종 방문안');
   assert.equal(await days.count(), 2);
   assert.equal(await page.locator('.pc-venue-map .pin').count(), 2);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
+
+  // A customer with no manually selected activities can reach a complete proposal.
+  await page.evaluate(() => {
+    const key = 'cesbrief.v1.draft.sensor-example';
+    const draft = JSON.parse(sessionStorage.getItem(key));
+    delete draft.visitDays;
+    Object.assign(draft, {
+      date:'2027-01-07',availStart:'09:00',availEnd:'17:00',targets:[],interests:[],
+      productCategory:'other',productName:'음성',counterpart:'integration-partner',
+      companyVisits:[],additionalObjectives:[],heldPass:'none',budgetUndecided:true,
+    });
+    sessionStorage.setItem(key,JSON.stringify(draft));
+  });
+  await page.goto(base+'/brief');
+  const next = page.getByRole('button',{name:'다음 단계 · 방문 목적'});
+  if (await next.count()) await next.click();
+  await page.getByRole('button',{name:'추천 방문안 보기'}).click();
+  assert.match(await page.locator('.trip-answer').innerText(), /Standard 구매/);
+  assert.match(await page.locator('.pc-timeline').innerText(), /Whispp.*60822/);
+  await page.getByRole('button',{name:'이 방문안 선택'}).click();
+  await page.reload();
+  assert.match(await page.locator('.final-cover').innerText(), /\$350/);
+  assert.match(await page.locator('.pc-timeline').innerText(), /Whispp.*60822/);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
 }

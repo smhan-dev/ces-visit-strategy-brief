@@ -15,6 +15,7 @@ export async function passUiFlow(page, base) {
   const boothButtons = await booth.locator('.cand-actions button:visible').evaluateAll(buttons=>
     buttons.map(b=>Math.round(b.getBoundingClientRect().top)));
   assert.equal(new Set(boothButtons).size,1,'부스 선택·제외·취소 버튼은 같은 줄을 사용합니다.');
+  await page.locator('select[aria-label*="dSPACE"][aria-label*="우선순위"]').selectOption('nice');
   await page.getByRole('link', {name:'패스별 방문안 비교', exact:true}).click();
   await page.waitForURL('**/compare');
   const stops = page.locator('.pc-timeline [data-activity-id]');
@@ -28,8 +29,8 @@ export async function passUiFlow(page, base) {
   await page.waitForURL('**/compare');
   assert.deepEqual(await stopIds(), basicStops);
   await page.locator('[data-pass-choice="premium"]').click();
-  assert.match(await page.locator('.switch-facts').innerText(), /\$1,401 추가/);
-  const budgetOption = page.locator('[data-pass-choice="tracks/over-limit"]');
+  assert.match(await page.locator('.switch-facts').innerText(), /\$1,400 추가/);
+  const budgetOption = page.locator('[data-pass-choice="tracks"]');
   await budgetOption.click();
   const prices = await page.locator('.pc-price').evaluateAll(prices => prices.map(price=>Math.round(price.getBoundingClientRect().top)));
   assert.equal(new Set(prices).size,1,'세 가지 패스의 금액은 같은 높이에서 시작합니다.');
@@ -37,7 +38,7 @@ export async function passUiFlow(page, base) {
   assert.deepEqual(await stopIds(), trackStops);
   assert.match(await stops.first().innerText(), /W218/);
   assert.match(await stops.last().innerText(), /4401/);
-  assert.match(await budgetOption.innerText(), /\$349[\s\S]*미확인/);
+  assert.match(await budgetOption.innerText(), /\$350[\s\S]*미확인/);
   assert.match(await budgetOption.innerText(), /상한 초과/);
   assert.match(await page.locator('.switch-facts').innerText(), /차액 확인 필요/);
   assert.match(await page.locator('.switch-event').filter({hasText:'겹쳐 제외'}).innerText(), /W232/);

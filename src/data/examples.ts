@@ -1,3 +1,5 @@
+import { PRICING } from './pricing.js';
+import { priceTier } from '../engine/costs.js';
 import type { Brief } from '../engine/types.js';
 
 /**
@@ -53,9 +55,9 @@ export const EXAMPLE_PASS_COMPARE: Brief = {
   productCategory: 'vehicle-sensor', productName: '차량용 인지 센서', counterpart: 'validation-partner',
   nextStep: 'joint-validation',
   date: '2027-01-06', registrationDate: '2026-12-08', availStart: '10:30', availEnd: '12:30',
-  heldPass: 'none', budgetPolicy: 'limit', budgetUsd: 349, interests: [],
+  heldPass: 'none', budgetPolicy: 'limit', budgetUsd: priceTier('2026-12-08', PRICING)!.standard, interests: [],
   targets: [
-    { kind: 'booth', refId: 'booth-dspace', priority: 'must' },
+    { kind: 'booth', refId: 'booth-dspace', priority: 'nice' },
     { kind: 'session', refId: 'session-ey-disposable-car', priority: 'nice' },
     { kind: 'session', refId: 'session-sdv-scale', priority: 'nice' },
   ],

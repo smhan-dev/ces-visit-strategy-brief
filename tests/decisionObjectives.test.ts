@@ -49,7 +49,7 @@ it('예산 상한 때문에 필수 발표를 빠뜨린 안을 전체 충족으�
   const trip = planCesTrip({
     ...EXAMPLE_HANBIT,
     registrationDate: '2026-12-08',
-    budgetUsd: 349,
+    budgetUsd: 350,
     budgetPolicy: 'limit',
     targets: [
       { kind: 'session', refId: 'session-sdv-scale', priority: 'must' },

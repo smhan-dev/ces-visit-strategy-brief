@@ -13,6 +13,9 @@ export interface Eligibility {
 export function boothWindow(brief: Brief, cfg: PlanConfig, activity?: Activity): { start: number; end: number } {
   const timing = activity?.facts.timing;
   const opening = timing?.kind === 'flexible' ? timing.hours?.find((h) => h.date === brief.date) : undefined;
+  if (brief.useExhibitHours && opening) {
+    return {start: Math.max(toMin(brief.availStart),toMin(opening.start)), end: Math.min(toMin(brief.availEnd),toMin(opening.end))};
+  }
   return {
     start: Math.max(toMin(brief.availStart), toMin(cfg.boothWindow.start), opening ? toMin(opening.start) : 0),
     end: Math.min(toMin(brief.availEnd), toMin(cfg.boothWindow.end), opening ? toMin(opening.end) : 1440),
@@ -77,7 +80,7 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
       if (w.end - w.start < cfg.boothVisitMin) {
         codes.push('booth-no-slot');
         reasons.push(
-          `가용 시간과 부스 방문 제안 범위(${cfg.boothWindow.start}–${cfg.boothWindow.end}, 공식 운영시간 아님)가 겹치는 시간이 ${cfg.boothVisitMin}분보다 짧습니다.`,
+          `가용 시간과 부스 방문 제안 범위(${brief.useExhibitHours ? '공식 운영시간 기준' : cfg.boothWindow.start + '–' + cfg.boothWindow.end + ', 공식 운영시간 아님'})가 겹치는 시간이 ${cfg.boothVisitMin}분보다 짧습니다.`,
         );
       }
     }

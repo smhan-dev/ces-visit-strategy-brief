@@ -18,12 +18,12 @@ export async function reviewDecisionFlow(page, base) {
   }
   const comparison = await load({ budgetText: '2000' });
   assert.match(comparison, /Connect2Car/);
-  assert.match(comparison, /\$1,401/);
+  assert.match(comparison, /\$1,400/);
   assert.match(comparison, /Premium/);
   assert.doesNotMatch(comparison, /Premium 구매를 권합니다/);
-  assert.match(await load({ budgetText: '1000' }), /\$651/);
+  assert.match(await load({ budgetText: '1000' }), /\$650/);
   assert.match(
-    await load({ targets: [targets[0]], companyVisits: ['0013A00001eXqrVQAS/meeting'] }),
+    await load({ targets: [{...targets[0],priority:'must'}], optionalCompanyVisits:['0013A00001eXqrVQAS/meeting'], companyVisits: ['0013A00001eXqrVQAS/meeting'] }),
     /별도로 확인할 요청/,
   );
   assert.match(await page.locator('.pc-selected').innerText(), /미팅 신청 준비/);
@@ -49,6 +49,6 @@ export async function reviewDecisionFlow(page, base) {
   const receipt = await page.locator('.ops-plan').innerText();
   assert.match(receipt, /상한 초과/);
   assert.match(receipt, /\$1,750/);
-  assert.match(receipt, /상한 \$349/);
+  assert.match(receipt, /상한 \$350/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
 }

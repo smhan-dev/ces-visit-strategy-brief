@@ -1350,7 +1350,7 @@ async function companyVisitFlow(width, height, tag) {
   check(tag+' 공동관·개별 부스·실제 셔틀 구간',timeline.includes('62100') && timeline.includes('MantiSpectra') &&
     timeline.includes('36830') && timeline.includes('배차 10분') && timeline.includes('도착 시각 미확인'));
   check(tag+' 미팅 별도·입장비 한 번', (await page.locator('.saved-visits').innerText()).includes('미팅 신청 준비') &&
-    !timeline.includes('미팅 신청 준비') && (await page.locator('.cost-table').innerText()).includes('$349'));
+    !timeline.includes('미팅 신청 준비') && (await page.locator('.cost-table').innerText()).includes('$350'));
   const memo = await copyMemo(page);
   check(tag+' 메모에도 미확정 미팅 구분',memo.includes('추가 확인 · Tunoptix') && memo.includes('62100'));
   await noOverflow(page,tag+' 기업 방문안');
@@ -1381,9 +1381,9 @@ async function programFlow(width, height, tag) {
   await page.goto(base + '/');
   await page.getByRole('link', {name: 'CES 전체 일정 보기'}).click();
   const rows = page.locator('.program-results article');
-  check(tag+' 전체 363회 열람', await rows.count() === 363);
+  check(tag+' 전체 401회 열람', await rows.count() === 401);
   await page.locator('#program-date').selectOption('2027-01-07');
-  check(tag+' 1월 7일 126회', await rows.count() === 126);
+  check(tag+' 1월 7일 140회', await rows.count() === 140);
   await page.locator('#program-query').fill('The Invisible Health System');
   const selected = rows.first();
   const id = await selected.getAttribute('data-id');
@@ -1463,7 +1463,7 @@ async function purchaseFlow(width, height, tag) {
   await access.selectOption('confirmed');
   await openBreakdown(externalPanel);
   check(tag+' 외부 승인 확보 후 별도 요금 100달러',await choice.getAttribute('data-state')==='confirmed' &&
-    (await choice.innerText()).includes('$100') && !(await choice.innerText()).includes('$349'));
+    (await choice.innerText()).includes('$100') && !(await choice.innerText()).includes('$350'));
   await separate.page.reload();
   check(tag+' 개별 자격 보존',await access.inputValue()==='confirmed' && !separate.log.errors.length);
   await separate.ctx.close();

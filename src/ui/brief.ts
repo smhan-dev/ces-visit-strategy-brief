@@ -741,7 +741,8 @@ export const briefView: View = (ctx) => {
     const question = h('p', { class: 'step-q' }, STEP_QUESTIONS[step]);
     const nav = h('div', {class:'form-nav'},
       step === 1 ? h('button', { type: 'button', class: 'btn btn-text', onclick: () => goTo(2) }, '이전 단계') : null,
-      step === 3 ? null : h('button', { type:'submit', class:'btn btn-primary' },
+      step === 1 ? h('button',{type:'submit',value:'auto',class:'btn btn-primary'},'추천 방문안 보기'):null,
+      step === 3 ? null : h('button', { type:'submit', class:step===1?'btn btn-secondary':'btn btn-primary' },
         step === 2 ? '다음 단계 · 방문 목적' : '추천 기업·활동 보기'));
     const answers =
       step !== 2
@@ -782,7 +783,7 @@ export const briefView: View = (ctx) => {
     }
     markSubmitted(slot);
     setUi({ optionId: null, stopNumber: null });
-    ctx.navigate('/booths');
+    ctx.navigate((e as SubmitEvent).submitter?.getAttribute('value')==='auto'?'/compare':'/booths');
   };
 
   const message = takeFlash();

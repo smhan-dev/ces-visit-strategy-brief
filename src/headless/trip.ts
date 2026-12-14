@@ -10,6 +10,27 @@ export interface TripCandidate {
   objectiveRank?: number;
 }
 
+// Count a purpose/target once, even if several visits support it. Negative counts
+// let the common minimising comparator preserve the explicit order of priorities.
+export function objectiveOrder(
+  groups: readonly { rank: number; activityIds: readonly string[] }[],
+  requested: readonly string[],
+) {
+  const levels = [...new Set(groups.map((g) => g.rank))].sort((a, b) => a - b);
+  if (levels[0] !== 1 || levels.some((r) => !Number.isSafeInteger(r)))
+    throw new RangeError('주목적과 추가 목적 순위를 확인하십시오.');
+  const byLevel = levels.map((rank) => groups.filter((g) => g.rank === rank));
+  const direct = new Set(requested);
+  return (ids: readonly string[]) => {
+    const selected = new Set(ids);
+    const counts = byLevel.map(
+      (list) => -list.filter((g) => g.activityIds.some((id) => selected.has(id))).length,
+    );
+    counts.splice(1, 0, -[...direct].filter((id) => selected.has(id)).length);
+    return counts;
+  };
+}
+
 interface Allocation {
   days: string[][];
   ids: string[];
@@ -18,10 +39,11 @@ interface Allocation {
   objectiveRanks: number[];
   preferred: number;
   score: number;
+  merit: number[];
   costOrder: number[];
 }
 
-function compareOrder(a: readonly number[], b: readonly number[]): number {
+export function compareOrder(a: readonly number[], b: readonly number[]): number {
   for (let i = 0; i < Math.min(a.length, b.length); i++) {
     if (a[i] !== b[i]) return a[i]! < b[i]! ? -1 : 1;
   }
@@ -38,6 +60,9 @@ export function allocateTrip(
   candidates: readonly TripCandidate[],
   fits: (day: number, ids: string[]) => boolean,
   costOrder: (ids: string[], days: string[][]) => number[] | null,
+  // A lower vector ranks first after mandatory coverage. This can count distinct
+  // objectives from the complete selection rather than rewarding duplicate stops.
+  preference?: (ids: string[], days: string[][]) => number[],
 ) {
   if (!Number.isInteger(dayCount) || dayCount < 1) throw new Error('방문일 수를 확인하십시오.');
   const seen = new Set<string>();
@@ -61,6 +86,11 @@ export function allocateTrip(
     objectiveRanks: [],
     preferred: 0,
     score: 0,
+    merit:
+      preference?.(
+        [],
+        Array.from({ length: dayCount }, () => []),
+      ) ?? [],
     costOrder: [],
   };
   let states = [empty];
@@ -99,6 +129,7 @@ export function allocateTrip(
           preferred: state.preferred + Number(!!item.preferred),
           nice: state.nice + Number(item.priority === 'nice'),
           score: state.score + item.score,
+          merit: preference?.(ids, days) ?? [],
           costOrder: price,
         });
       }
@@ -106,6 +137,7 @@ export function allocateTrip(
     next.sort(
       (a, b) =>
         b.must - a.must ||
+        compareOrder(a.merit, b.merit) ||
         b.nice - a.nice ||
         compareOrder(a.objectiveRanks, b.objectiveRanks) ||
         b.preferred - a.preferred ||
