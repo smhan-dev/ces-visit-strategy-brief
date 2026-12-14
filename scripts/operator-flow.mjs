@@ -16,7 +16,10 @@ const staff = 'reviewer@example.org',
   password = randomUUID();
 const db = openDatabase(directory);
 await changeStaff(db, staff, password);
-setRoles(db, staff, ['review', 'consult', 'assign', 'invest']);
+setRoles(db, staff, ['review', 'consult', 'assign', 'invest', 'data']);
+const approver = 'approver@example.org';
+await changeStaff(db, approver, password);
+setRoles(db, approver, ['data']);
 db.close();
 const api = createApi(directory);
 const server = await startServer(0, '127.0.0.1', api);
@@ -188,6 +191,51 @@ try {
       width,
       '고객 신청 → 별도 담당자 보완 → 재제출 → 승인 → 재접속 → 추천 → 상담 배정 → 투자 기록 및 철회 확인',
     );
+  }
+  for (const width of [1440, 390]) {
+    const editor = await open(width, '/operator/events');
+    const reviewer = await open(width, '/operator/events');
+    editor.setDefaultTimeout(15000);
+    reviewer.setDefaultTimeout(15000);
+    await login(editor, staff, true);
+    const price = width === 1440 ? 'Standard' : 'Premium';
+    await editor
+      .locator('.queue-list button')
+      .filter({ hasText: price })
+      .filter({ hasText: '2027-01-09' })
+      .first()
+      .click();
+    await editor.getByLabel('변경할 금액 · USD').fill(width === 1440 ? '371' : '1771');
+    await editor.getByLabel('공식 출처 주소').fill('https://example.org/fixture');
+    await editor.getByLabel('원문 표·쪽·문단').fill('가상 검수 표');
+    await editor.getByLabel('확인일').fill('2026-12-14');
+    await editor.getByLabel('변경 사유').fill('가격 비교 검수');
+    await click(editor, '변경 전후 비교');
+    await editor.locator('.event-impact').waitFor();
+    await check(editor, 'event-change');
+    await click(editor, '검토 요청 제출');
+    await editor.waitForURL('**/operator/events?tab=pending');
+    await editor.getByText('다른 자료 담당자가 승인할 수 있습니다.').waitFor({ state: 'attached' });
+    const pending = editor.locator('.queue-list button').filter({ hasText: price });
+    await pending.first().click();
+    assert.equal(await editor.getByText('변경안 승인').count(), 0);
+    await login(reviewer, approver, true);
+    await click(reviewer, '검토 대기 1건');
+    await reviewer.locator('.queue-list button').filter({ hasText: price }).first().click();
+    await reviewer.getByLabel('처리 사유').fill('별도 계정으로 검수');
+    await click(reviewer, '변경안 승인');
+    await reviewer.waitForURL('**/operator/events?tab=history');
+    await reviewer.locator('.queue-list button').filter({ hasText: price }).first().click();
+    await reviewer.getByText('데이터 담당자용 파일 저장').waitFor();
+    await check(reviewer, 'event-approved');
+    const file = reviewer.waitForEvent('download');
+    await click(reviewer, '데이터 담당자용 파일 저장');
+    const contents = JSON.parse(readFileSync(await (await file).path(), 'utf8'));
+    assert.equal(contents.proposal.after, width === 1440 ? '371' : '1771');
+    assert.ok(!JSON.stringify(contents).includes(approver));
+    await editor.close();
+    await reviewer.close();
+    console.log(width, '자료 비교 · 독립 승인 · 인계 파일 확인');
   }
   assert.equal(errors.length, 0);
 } finally {

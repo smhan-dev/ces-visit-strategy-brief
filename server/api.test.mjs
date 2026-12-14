@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
+import { matchesRelease } from './event-review.mjs';
 import { createApi } from './api.mjs';
 import { openDatabase } from './database.mjs';
 import { changeStaff, setRoles } from './auth.mjs';
@@ -388,4 +389,84 @@ test('투자 요청의 선택·철회, 투자 메모와 담당자 권한 격리'
   assert.equal((await manager('/admin/consultations')).items.length, 2);
   setRoles(db, 'investment@example.org', ['review']);
   await investor.client('/admin/investments', null, 401);
+});
+
+test('행사 자료 신청은 공개 근거만 인계하며 승인과 실제 반영을 구별합니다', async (t) => {
+  const { manager, employee, user, db } = await crmFixture(t);
+  const path = '/admin/event-changes';
+  await manager(path, null, 403);
+  await user(path, null, 401);
+  const { client: editor } = await employee('editor@example.org', ['data']);
+  const { client: reviewer } = await employee('approver@example.org', ['data']);
+  await editor('/admin/applications', null, 403);
+  await editor('/admin/investments', null, 403);
+  const { rows, version } = await editor(path);
+  assert.equal(rows.filter((r) => r.target.kind === 'company').length, 180);
+  assert.equal(rows.filter((r) => r.target.kind === 'role').length, 32);
+  const tracks = rows.filter((r) => r.target.kind === 'track');
+  assert.equal(tracks.length, 107);
+  assert.equal(tracks.filter((r) => r.before === '연결 미확인').length, 4);
+  const tier = rows.find((r) => r.target.kind === 'price' && r.before === '350');
+  const request = {
+    key: tier.key,
+    action: 'edit',
+    version,
+    after: '371',
+    source: 'https://example.org/fixture',
+    section: '검증 표 1행',
+    reason: '검수용 변경',
+    checked: '2026-12-14',
+  };
+  await editor(path + '/preview', { ...request, version: { ...version, snapshot: 'outdated' } }, 409);
+  await editor(path + '/preview', { ...request, source: 'https://example.org/?token=example' }, 422);
+  await editor(path + '/preview', { ...request, after: '350' }, 422);
+  const pendingTrack = tracks.find((r) => r.before === '연결 미확인');
+  const assign = { ...request, key: pendingTrack.key, after: 'CONNECTIONS Summit: Business of Smart Home' };
+  await editor(path + '/preview', { ...assign, after: '없는 상품' }, 422);
+  const trackPreview = await editor(path + '/preview', assign);
+  assert.ok(trackPreview.comparison.before.saleHold);
+  assert.ok(!trackPreview.comparison.after.saleHold);
+  const checked = await editor(path + '/preview', request);
+  assert.equal(checked.comparison.before.price.knownLower, 350);
+  assert.equal(checked.comparison.after.price.knownLower, 371);
+  assert.equal(checked.impact.count, 1);
+  await editor(path, { ...request, previewId: 'invalid' }, 409);
+  const result = await editor(path, { ...request, previewId: checked.previewId });
+  const change = path + '/' + result.id;
+  await editor(change + '/handoff', null, 409);
+  const approve = { decision: 'approved', reason: '독립 검토' };
+  await editor(change + '/decision', approve, 403);
+  await reviewer(change + '/decision', approve);
+  await reviewer(change + '/decision', approve, 409);
+  const packet = await reviewer(change + '/handoff');
+  assert.equal(packet.proposal.after, '371');
+  const release = { ...version, ledger: 'next', snapshot: packet.comparison.after.snapshot };
+  assert.ok(matchesRelease('approved', packet.proposal, packet.comparison, release));
+  assert.ok(!matchesRelease('pending', packet.proposal, packet.comparison, release));
+  assert.ok(
+    !matchesRelease('approved', packet.proposal, packet.comparison, { ...release, snapshot: 'different' }),
+  );
+  assert.ok(
+    !matchesRelease('approved', packet.proposal, packet.comparison, { ...release, editionId: 'other' }),
+  );
+  assert.doesNotMatch(
+    JSON.stringify(packet),
+    /example\.org"|"impact"|actor_id|투자 전용 비공개|박예시|김예시/,
+  );
+  await reviewer(change + '/verify', {}, 409);
+  assert.equal((await editor(path)).rows.find((r) => r.key === tier.key).before, '350');
+  assert.equal(db.prepare('SELECT state FROM event_changes').get().state, 'approved');
+  const role = rows.find(
+    (r) => r.target.kind === 'role' && r.name === 'dSPACE' && r.detail.includes('차량용 센서'),
+  );
+  const withdraw = { ...request, key: role.key, action: 'withdraw' };
+  const comparison = await editor(path + '/preview', withdraw);
+  assert.ok(comparison.comparison.before.activities.includes('booth-dspace'));
+  assert.ok(!comparison.comparison.after.activities.includes('booth-dspace'));
+  const other = await editor(path, { ...withdraw, previewId: comparison.previewId });
+  await reviewer(path + '/' + other.id + '/decision', { decision: 'returned', reason: '원문 추가 확인' });
+  await editor(path + '/' + other.id + '/handoff', null, 409);
+  const history = await editor(path);
+  assert.equal(history.changes.length, 2);
+  assert.equal(history.changes[0].state, 'returned');
 });

@@ -2,6 +2,7 @@ import { apiRoot } from '../src/api/contracts.ts';
 import { openDatabase, Problem, dataPath } from './database.mjs';
 import { authenticate, authService, staffRoles, requireRole } from './auth.mjs';
 import { application, current, listApplications, mutate, retry } from './applications.mjs';
+import { eventReview } from './event-review.mjs';
 import { crm } from './crm.mjs';
 import { deliverPending, localMailbox } from './mail.mjs';
 
@@ -57,6 +58,10 @@ export function createApi(directory = dataPath, mail = localMailbox(directory)) 
     const user = authenticate(db, req, admin ? 'operator' : 'customer');
     if (admin) {
       user.roles = staffRoles(db, user.id);
+      if (path === '/admin/event-changes' || path.startsWith('/admin/event-changes/')) {
+        requireRole(user, 'data');
+        return eventReview(db, user, path, body);
+      }
       if (!post && path === '/admin/session') return user;
       if (path.startsWith('/admin/applications')) requireRole(user, 'review');
     }

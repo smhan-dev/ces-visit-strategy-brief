@@ -1,6 +1,6 @@
 # BLT & Partners · CES 2027 방문 전략 (가칭)
 
-**운영자 브랜치의 로컬 접수 서버**는 Node.js 24 이상과 프로젝트 TypeScript가 설치된 환경에서 `npm run operator`로 실행합니다. 기본 주소는 [고객 신청](http://127.0.0.1:47827/apply)과 [운영자 로그인](http://127.0.0.1:47827/operator)입니다. 서버 시작 전후로 이 폴더에서 `npm run operator:staff -- reviewer@example.org`를 실행하면 운영자 비밀번호를 직접 설정할 수 있습니다. 상담·기업 이력·투자 검토는 업무별 권한을 추가한 뒤 사용할 수 있습니다. [권한 설정과 API 계약](docs/operator-api.md)
+**운영자 브랜치의 로컬 접수 서버**는 Node.js 24 이상과 프로젝트 TypeScript가 설치된 환경에서 `npm run operator`로 실행합니다. 기본 주소는 [고객 신청](http://127.0.0.1:47827/apply)과 [운영자 로그인](http://127.0.0.1:47827/operator)입니다. 서버 시작 전후로 이 폴더에서 `npm run operator:staff -- reviewer@example.org`를 실행하면 운영자 비밀번호를 직접 설정할 수 있습니다. 상담·기업 이력·투자 검토와 [행사 자료 검토](http://127.0.0.1:47827/operator/events)는 업무별 권한을 추가한 뒤 사용할 수 있습니다. [권한 설정과 API 계약](docs/operator-api.md)
 
 아래의 정적 체험판은 기존 `npm start` 경로입니다. 두 모드의 계정·접수 데이터는 분리됩니다.
 

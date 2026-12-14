@@ -8,6 +8,21 @@ export const dataPath = fileURLToPath(new URL('../.local-operator/', import.meta
 export function openDatabase(directory = dataPath) {
   mkdirSync(directory, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(join(directory, 'applications.sqlite'));
+  // Keep existing grants when extending the original four-role constraint.
+  const roles = db.prepare("SELECT sql FROM sqlite_schema WHERE name='staff_roles'").get();
+  if (roles && !roles.sql.includes("'data'")) {
+    transaction(db, () =>
+      db.exec(`
+      ALTER TABLE staff_roles RENAME TO old_roles;
+      CREATE TABLE staff_roles (
+        user_id TEXT NOT NULL REFERENCES staff(user_id) ON DELETE CASCADE,
+        role TEXT NOT NULL CHECK(role IN ('review','assign','consult','invest','data')),
+        PRIMARY KEY(user_id,role)
+      );
+      INSERT INTO staff_roles SELECT * FROM old_roles;
+      DROP TABLE old_roles;`),
+    );
+  }
   db.exec(`
     PRAGMA foreign_keys = ON;
     PRAGMA busy_timeout = 3000;
@@ -20,7 +35,7 @@ export function openDatabase(directory = dataPath) {
     );
     CREATE TABLE IF NOT EXISTS staff_roles (
       user_id TEXT NOT NULL REFERENCES staff(user_id) ON DELETE CASCADE,
-      role TEXT NOT NULL CHECK(role IN ('review','assign','consult','invest')),
+      role TEXT NOT NULL CHECK(role IN ('review','assign','consult','invest','data')),
       PRIMARY KEY(user_id,role)
     );
     CREATE TABLE IF NOT EXISTS sessions (
@@ -74,6 +89,14 @@ export function openDatabase(directory = dataPath) {
       UNIQUE(consultation_id,revision), UNIQUE(investment_id,revision)
     );
     CREATE INDEX IF NOT EXISTS case_owner ON case_events(owner_id);
+    CREATE TABLE IF NOT EXISTS event_changes (
+      id TEXT PRIMARY KEY, author TEXT NOT NULL REFERENCES users, created_at TEXT NOT NULL,
+      target TEXT NOT NULL, proposal TEXT NOT NULL, comparison TEXT NOT NULL,
+      state TEXT NOT NULL CHECK(state IN ('pending','approved','returned','cancelled','verified')),
+      reviewer TEXT REFERENCES users, reviewed_at TEXT, reason TEXT, verified_at TEXT, release TEXT,
+      CHECK (reviewer IS NULL OR reviewer<>author)
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS reviewing_target ON event_changes(target) WHERE state='pending';
     CREATE TABLE IF NOT EXISTS outbox (
       application_id TEXT NOT NULL, revision INTEGER NOT NULL,
       delivery TEXT NOT NULL DEFAULT 'pending' CHECK(delivery IN ('pending','sent','failed','superseded')),

@@ -8,7 +8,7 @@ const [address, action] = process.argv.slice(2);
 const roles = action?.startsWith('--roles=') ? action.slice(8).split(',') : null;
 if (!address || !process.stdin.isTTY || (action && action !== '--revoke' && !roles)) {
   console.error(
-    '터미널에서 npm run operator:staff -- 이메일 [--revoke 또는 --roles=review,assign,consult,invest] 형식으로 실행하십시오.',
+    '터미널에서 npm run operator:staff -- 이메일 [--revoke 또는 --roles=review,assign,consult,invest,data] 형식으로 실행하십시오.',
   );
   process.exit(1);
 }

@@ -99,6 +99,7 @@ export interface ApiError {
 
 export const roleNames = {
   review: '신청 검토',
+  data: '행사 자료 검토',
   assign: '상담 배정',
   consult: '상담 담당',
   invest: '투자 검토',
@@ -152,7 +153,7 @@ export interface PlanRecord {
   review: boolean;
   label: string;
   purpose: string;
-  release?: Record<string,string>;
+  release?: Record<string, string>;
   ledger: string;
   rules: string;
   registrationDate: string;
@@ -242,4 +243,54 @@ export interface CompanyHistory {
     stage: string;
   }[];
   cases: CaseFile[];
+}
+
+export interface Material {
+  key: string;
+  target: { kind: 'price' | 'session' | 'company' | 'role' | 'booth' | 'track'; id: string; field: string };
+  name: string;
+  detail: string;
+  category: string;
+  before: string;
+  source: string;
+  section: string;
+  checked: string;
+}
+export interface SampleResult {
+  saleHold: boolean;
+  recommended: string | null;
+  preview: string | null;
+  price: PlanRecord['price'] | null;
+  activities: string[];
+  companies: string[];
+  reason: string | null;
+}
+export interface ImpactReport {
+  comparison: { before: SampleResult; after: SampleResult };
+  impact: { count: number; earlier: number };
+}
+export interface ChangeRequest extends ImpactReport {
+  id: string;
+  proposal: Omit<Material, 'key'> & {
+    after: string;
+    reason: string;
+    previousEvidence: Pick<Material, 'checked' | 'section' | 'source'>;
+    version: Record<string, string>;
+  };
+  author: string;
+  own: boolean;
+  reviewer: string | null;
+  createdAt: string;
+  reviewedAt: string | null;
+  verifiedAt: string | null;
+  reason: string | null;
+  state: 'pending' | 'approved' | 'returned' | 'cancelled' | 'verified';
+  stale: boolean;
+  canVerify: boolean;
+}
+export interface EventReview {
+  trackNames: string[];
+  version: Record<string, string>;
+  rows: Material[];
+  changes: ChangeRequest[];
 }

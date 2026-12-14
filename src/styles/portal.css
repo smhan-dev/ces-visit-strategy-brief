@@ -384,3 +384,64 @@
     width: 100%;
   }
 }
+
+.work-nav[hidden] {
+  display: none;
+}
+.event-panel .event-impact {
+  margin: 1rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+}
+.event-impact h3,
+.event-impact h4 {
+  margin: 0 0 0.6rem;
+}
+.event-impact .ux-pair {
+  margin-bottom: 1rem;
+}
+.event-impact .ux-pair > div {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--paper);
+}
+.event-impact .ux-pair > div:last-child {
+  background: var(--orange-tint);
+}
+.event-impact .ux-pair p {
+  margin: 0.4rem 0;
+}
+.event-panel .event-ref {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.event-panel .queue-detail > div > h3 {
+  margin-bottom: 0.5rem;
+}
+.event-panel .queue-detail > div > p {
+  margin: 0.4rem 0 0.85rem;
+}
+.event-panel .queue-detail .apply-actions {
+  margin-top: 1.25rem;
+}
+.event-panel .queue-detail .ops-form [hidden] {
+  display: none;
+}
+.event-panel .queue-detail .ops-form input {
+  max-width: none;
+}
+.event-panel .ops-tabs button {
+  min-height: 44px;
+}
+@media (max-width: 740px) {
+  .event-panel .ops-tabs {
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+  .event-panel .ops-tabs button {
+    font-size: 0.9rem;
+  }
+  .event-panel .queue-detail .apply-actions .btn {
+    width: 100%;
+  }
+}

@@ -19,6 +19,8 @@ import { localTime } from '../ui/consultation.js';
 import { planRecord } from '../ui/customerHistory.js';
 import { failure, signOut } from '../ui/session.js';
 import type { View, ViewContext } from '../router.js';
+import { eventPanel, eventApi } from './eventPanel.js';
+import type { EventReview } from '../api/contracts.js';
 import { board } from './board.js';
 
 const inbox = '/operator/consultations';
@@ -36,11 +38,12 @@ export async function workspace(path: string): Promise<View> {
   if (session.roles.some((r) => r === 'assign' || r === 'consult')) tabs.set(inbox, '상담 접수함');
   if (tabs.size) tabs.set(companies, '기업 이력');
   if (session.roles.includes('invest')) tabs.set(investments, '투자 검토');
+  if (session.roles.includes('data')) tabs.set('/operator/events', '행사 자료 검토');
   const active = tabs.has(path) ? path : [...tabs.keys()][0]!;
   const title = tabs.get(active)!;
   const nav = h(
     'nav',
-    { class: 'work-nav', 'aria-label': '담당 업무' },
+    { class: 'work-nav', hidden: tabs.size === 1, 'aria-label': '담당 업무' },
     [...tabs].map(([href, name]) => link(href, name, href === active)),
   );
   if (active === '/operator') {
@@ -52,9 +55,11 @@ export async function workspace(path: string): Promise<View> {
     };
   }
   const data =
-    active === companies
-      ? await api<CompanyHistory[]>('/admin/companies')
-      : await api<Queue>('/admin' + active.slice('/operator'.length));
+    active === '/operator/events'
+      ? await api<EventReview>(eventApi)
+      : active === companies
+        ? await api<CompanyHistory[]>('/admin/companies')
+        : await api<Queue>('/admin' + active.slice('/operator'.length));
   return (ctx) => ({
     title,
     node: h(
@@ -72,7 +77,11 @@ export async function workspace(path: string): Promise<View> {
         h('div', { class: 'account-actions' }, session.email, signOut('operator')),
       ),
       nav,
-      Array.isArray(data) ? companyList(data) : caseList(ctx, session, data, active === investments),
+      Array.isArray(data)
+        ? companyList(data)
+        : 'changes' in data
+          ? eventPanel(ctx, data)
+          : caseList(ctx, session, data, active === investments),
     ),
   });
 }
