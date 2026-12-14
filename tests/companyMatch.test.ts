@@ -187,3 +187,8 @@ describe('행사 자료를 사용하는 기업 추천', () => {
     assert.equal(matchCompanies({ ...event, registrations: [] }, request).reviewed, 0);
   });
 });
+
+it('배터리 데이터에서 단어가 겹쳐도 더 구체적인 제품을 유지합니다',()=>{
+ const t=matchCompanies(CES_COMPANY_CATALOG,{edition:'ces-2027',product:'',description:'배터리 데이터',goal:'integrate'});
+ assert.ok(t.priority.some(m=>m.company.name==='Liion Power'));
+});

@@ -242,6 +242,7 @@ export interface BudgetCheck {
 }
 
 export type PassOptionId =
+  | 'held-external'
   | 'standard'
   | 'standard-tracks'
   | 'premium'

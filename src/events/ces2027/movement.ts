@@ -36,6 +36,13 @@ export const routeBooths: Activity[] = surveyBooths.map((b) => ({
 export const cesMovement: ResolveMovement = (from,to,date,depart,start) => {
   const key = (a:Activity) => a.facts.program?.id ?? a.id;
   const edge = surveyEdges.find((e) => e.from === key(from) && e.to === key(to) && (!e.date || e.date === date));
+  const room=from.facts.program?.publishedVenue;
+  // A shared hall alone does not establish an identical room.
+  if(!edge && room && from.facts.venue.disclosed && to.facts.venue.disclosed &&
+     room===to.facts.program?.publishedVenue && /, Level [^,]+, [^,]*[0-9]+$/i.test(room)){
+    const sources=[from,to].map(a=>a.facts.sources[0]).filter(s=>!!s);
+    if(sources.length===2)return {minutes:0,durationSource:sources[0],steps:[{text:'두 회차의 공식 발표실이 같습니다. 좌석은 회차별로 확인하십시오.',sources}]};
+  }
   const shuttle = shuttleLeg(from,to,date,depart,start);
   const shuttleDetails = shuttle
     ? {text:shuttle.text, sources:[{label:'공식 셔틀 운행표',url:shuttle.url}]}

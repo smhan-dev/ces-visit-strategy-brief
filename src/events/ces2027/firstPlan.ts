@@ -1,5 +1,6 @@
 import { toMin } from '../../engine/time.js';
 import { EVENT, PLAN_CONFIG } from '../../config.js';
+import { createShared, transfer, type Placed } from '../../engine/schedule.js';
 import { evaluateEligibility } from '../../engine/eligibility.js';
 import { compareOrder, objectiveOrder } from '../../headless/trip.js';
 import { supportsOccurrence } from './intent.js';
@@ -21,18 +22,8 @@ const risks = (p: TripPlan) =>
 
 function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof accessDataset>): VisitPolicy {
   const booths = new Set(dataset.activities.filter((a) => a.type === 'booth').map((a) => a.id));
-  const optionalFees = new Set(
-    dataset.activities
-      .filter(
-        (a) =>
-          a.facts.access.kind === 'separate-ticket' &&
-          !q.ownedTickets?.includes(a.id) &&
-          !n.targets.some((t) => t.refId === a.id),
-      )
-      .map((a) => a.id),
-  );
   const coverageOrder = objectiveOrder(
-    n.goals,
+    q.mode === 'manual' ? [{ rank: 1, activityIds: n.targets.map((t) => t.refId) }] : n.goals,
     n.targets.map((t) => t.refId),
   );
   function coverage(ids: string[]) {
@@ -50,6 +41,8 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
     return [...counts, -preferred];
   }
   return {
+    shared: createShared(),
+    activityPreference: q.preference,
     groups: n.goals.map((g) => g.activityIds),
     ranks: n.ranks,
     reasons: n.reasons,
@@ -57,10 +50,7 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
     pendingMust: n.pending.filter((p) => p.required).map(({ id, reason }) => ({ id, reason })),
     preference(ids, days) {
       const order = coverage(ids);
-      // Avoid a paid automatic filler if the same objectives and requests are already met.
-      if (q.budgetPreference !== 'flexible')
-        order.splice(order.length - 1, 0, ids.filter((id) => optionalFees.has(id)).length);
-      if (q.density === 'highlights') order.splice(order.length - 1, 0, ids.length);
+      if (q.density === 'highlights') order.push(ids.length);
       if (q.density === 'variety') order.push(-ids.length);
       order.push(-days.filter((d) => d.length).length);
       return order;
@@ -69,7 +59,7 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
       const ids = idsOf(p);
       const order = coverage(ids);
       if (q.budgetPreference === 'basic')
-        order.splice(1, 0, Number(!['standard', 'held-premium'].includes(p.purchasePlanId)));
+        order.splice(2, 0, Number(!['standard', 'held-premium'].includes(p.purchasePlanId)));
       if (q.budgetPreference === 'flexible') order.push(-ids.length);
       return order;
     },
@@ -89,14 +79,14 @@ function combinations<T>(items: T[], size: number): T[][] {
   );
 }
 
-function objectiveStatus(n: Normalized, ids: string[], limited: boolean) {
+function objectiveStatus(n: Normalized, ids: string[], limited: boolean, eligible: Set<string>) {
   const selected = new Set(ids);
   return n.goals.map((g) => {
     const placed = g.activityIds.filter((id) => selected.has(id));
     const status = placed.length
       ? 'scheduled'
       : g.activityIds.length
-        ? limited
+        ? limited && g.activityIds.some((id) => eligible.has(id))
           ? 'limited'
           : 'unplaced'
         : g.companyIds.length || g.conditional.length
@@ -160,14 +150,16 @@ function dateOrder(trip: Trip) {
 
 export function planCesRequest(q: CesRequest) {
   const n = normalizeRequest(q);
-  const dataset = accessDataset(n.brief(n.dates[0]!));
+  const dataset = accessDataset(n.brief(n.dates[0]!), undefined, undefined, n.externalWindows);
   const byId = new Map(dataset.activities.map((a) => [a.id, a]));
   const rules = planningRules(q, n, dataset);
   const candidates = new Set([...n.ranks.keys(), ...n.targets.map((t) => t.refId)]);
   const active = n.dates.filter((d) =>
     [...candidates].some((id) => evaluateEligibility(byId.get(id)!, n.brief(d), PLAN_CONFIG).eligible),
   );
-  const sets = n.fixed ? [n.fixed] : combinations(active, Math.min(n.count, active.length));
+  // A single physical visit cannot fill multiple dates. Compare every eligible day.
+  const size = Math.min(n.count, active.length, candidates.size);
+  const sets = n.fixed ? [n.fixed] : combinations(active, size);
   const proposed = sets
     .filter((s) => s.length)
     .map((s) => evaluate(s, n, dataset, rules))
@@ -188,6 +180,8 @@ export function planCesRequest(q: CesRequest) {
     const reasons = evaluations.some((e) => e.eligible)
       ? []
       : [...new Set(evaluations.flatMap((e) => e.reasons))];
+    if (n.optionalTickets.has(id))
+      reasons.push('별도 유료 교육입니다. 직접 선택하면 일정과 비용에 포함합니다.');
     return {
       id,
       title: a.facts.title,
@@ -201,6 +195,7 @@ export function planCesRequest(q: CesRequest) {
       reasons,
     };
   });
+  const eligible = new Set(checks.filter((c) => !c.reasons.length && candidates.has(c.id)).map((c) => c.id));
   const companies = new Set([
     ...n.goals.flatMap((g) => g.companyIds),
     ...[...n.selectedCompanies.values()].flatMap((set) => [...set]),
@@ -210,7 +205,7 @@ export function planCesRequest(q: CesRequest) {
     .filter((p) => p.pass || p.missedMust.length)
     .map((p) => {
       const ids = idsOf(p);
-      const objectives = objectiveStatus(n, ids, p.searchLimited);
+      const objectives = objectiveStatus(n, ids, p.searchLimited, eligible);
       const days = p.days.map((d) => {
         const stops = d.stops.map((s, i) => {
           const a = byId.get(s.activityId)!;
@@ -255,6 +250,23 @@ export function planCesRequest(q: CesRequest) {
               });
             }
           }
+          if (s.isMust || s.isNice)
+            for (const companyId of companyIds) {
+              if (evidence.some((entry) => entry.companyId === companyId)) continue;
+              const company = registrations.find((c) => c.id === companyId);
+              if (company)
+                evidence.push({
+                  companyId,
+                  goal: 'activities',
+                  businessId: undefined,
+                  target: company.name,
+                  market: undefined,
+                  standard: undefined,
+                  requiredUse: undefined,
+                  question: '현장에서 확인할 수 있는 제품과 후속 문의 방법은 무엇입니까?',
+                  source: company.product,
+                });
+            }
           const row = f.program && rows.get(f.program.id);
           const map = assigned
             .flatMap((v) => v.sources)
@@ -273,6 +285,7 @@ export function planCesRequest(q: CesRequest) {
             mismatch: mismatch
               ? '직접 지정한 방문입니다. 현재 목적에 대한 직접 근거를 확인해야 합니다.'
               : null,
+            timeKind: n.externalWindows.has(s.activityId) ? ('proposed' as const) : s.timeKind,
             origin: s.isMust ? 'must' : s.isNice ? 'nice' : 'auto',
             title: f.title,
             companyIds,
@@ -310,7 +323,11 @@ export function planCesRequest(q: CesRequest) {
       if (p.price.state === 'over-limit') review.push('추가 입장비가 절대 상한을 초과합니다.');
       if (p.price.confirmedUpper === null || p.price.state === 'unconfirmed')
         review.push('구매 조건과 추가 금액을 확인해야 합니다.');
-      const measure = p.price.confirmedUpper;
+      const measure = p.price.conditional ? null : p.price.confirmedUpper;
+      const publicOverBy =
+        p.price.conditional && q.budgetUsd != null && p.price.confirmedUpper != null
+          ? Math.max(0, Number((p.price.confirmedUpper - q.budgetUsd).toFixed(2)))
+          : null;
       const minimumOverBy =
         q.budgetUsd != null && p.price.knownLower != null && p.price.knownLower > q.budgetUsd
           ? Number((p.price.knownLower - q.budgetUsd).toFixed(2))
@@ -321,18 +338,25 @@ export function planCesRequest(q: CesRequest) {
           : null;
       const hasBooth = ids.some((id) => byId.get(id)?.type === 'booth');
       const hasTalk = ids.some((id) => byId.get(id)?.type !== 'booth');
+      const absent = (kind: 'booth' | 'session', name: string) => {
+        const available = checks.some(
+          (c) =>
+            eligible.has(c.id) &&
+            (kind === 'booth' ? c.timing.kind === 'flexible' : c.timing.kind === 'fixed'),
+        );
+        if (!available) return '방문 조건에 맞는 ' + name + ' 후보가 없습니다.';
+        return name + ' 후보가 있으나 이번 일정에 포함되지 않았습니다. 제외 사유를 확인하십시오.';
+      };
       const preferenceReason =
         (q.preference === 'session' || q.preference === 'balanced') && !hasTalk
-          ? '목적과 입장·시간 조건에 맞춰 배정할 수 있는 발표가 없습니다.'
+          ? absent('session', '발표')
           : (q.preference === 'booth' || q.preference === 'balanced') && !hasBooth
-            ? '목적과 입장·시간 조건에 맞춰 배정할 수 있는 부스가 없습니다.'
-            : ids.length < 2
-              ? '배정할 수 있는 활동의 수가 제한되어 있습니다.'
-              : q.density === 'highlights'
-                ? '같은 목적을 충족하는 범위에서 정차 수를 줄였습니다.'
-                : q.density === 'variety'
-                  ? '시간과 입장 조건이 맞는 추가 방문을 우선했습니다.'
-                  : null;
+            ? absent('booth', '부스')
+            : q.density === 'highlights'
+              ? '방문 선호를 반영한 뒤 주요 일정 중심으로 구성했습니다.'
+              : q.density === 'variety'
+                ? '시간과 입장 조건이 맞는 추가 방문을 우선했습니다.'
+                : null;
       return {
         ...p,
         days,
@@ -340,6 +364,7 @@ export function planCesRequest(q: CesRequest) {
         review,
         selectable: !review.length,
         overBy,
+        publicOverBy,
         minimumOverBy,
         preferenceReason,
         purchaseLabel: p.pass?.phrase ?? null,
@@ -365,13 +390,54 @@ export function planCesRequest(q: CesRequest) {
             if (
               c.access.kind === 'track' &&
               p.purchasePlanId === 'standard' &&
-              !q.ownedTracks?.includes(c.access.trackId)
+              !n.ownedTracks.includes(c.access.trackId)
             )
               reasons.push('이 구매안에 해당 유료 트랙이 포함되지 않습니다.');
             if (conflict && timing.kind === 'fixed')
               reasons.push(
                 timing.start + '~' + timing.end + '에 ‘' + conflict.title + '’ 일정과 시간이 겹칩니다.',
               );
+            if (!reasons.length && timing.kind === 'fixed') {
+              const day = days.find((d) => d.date === timing.date);
+              const placed = (id: string, start: number, end: number): Placed => {
+                const activity = byId.get(id)!;
+                return {
+                  activity,
+                  start,
+                  end,
+                  zone: activity.facts.venue.zone!,
+                  fixed: activity.facts.timing.kind === 'fixed',
+                };
+              };
+              const added = placed(c.id, toMin(timing.start), toMin(timing.end));
+              const sequence = [
+                ...(day?.stops ?? []).map((stop) => placed(stop.activityId, stop.start, stop.end)),
+                added,
+              ].sort((a, b) => a.start - b.start);
+              const pos = sequence.indexOf(added);
+              for (const k of [pos, pos + 1]) {
+                const before = sequence[k - 1],
+                  after = sequence[k];
+                if (!before || !after) continue;
+                const move = transfer(
+                  before,
+                  after.activity,
+                  after.start,
+                  PLAN_CONFIG,
+                  timing.date,
+                  dataset.movement,
+                );
+                if (move.status === 'insufficient')
+                  reasons.push(
+                    '일정 간격 ' +
+                      move.gap +
+                      '분으로 ' +
+                      (move.minutes === null ? '계획상 이동 여유 ' : '확인된 이동시간 ') +
+                      move.required +
+                      '분을 확보할 수 없습니다.',
+                  );
+              }
+            }
             if (!reasons.length)
               reasons.push(
                 p.missedMust.find((m) => m.id === c.id)?.reason ??
@@ -397,7 +463,7 @@ export function planCesRequest(q: CesRequest) {
       },
     ];
   });
-  const objectives = objectiveStatus(n, base ? idsOf(base) : [], !!base?.searchLimited);
+  const objectives = objectiveStatus(n, base ? idsOf(base) : [], !!base?.searchLimited, eligible);
   const primary = objectives.filter((o) => o.rank === 1);
   const primaryMet = primary.some((o) => o.activityIds.length);
   const primaryStatus = primaryMet
@@ -419,7 +485,31 @@ export function planCesRequest(q: CesRequest) {
   function nextAction() {
     if (trip.recommendedPlanId) return null;
     if (unresolved.length) return unresolved[0]!.reason;
+    if (!n.fixed) {
+      const unavailable = n.targets.find(
+        (t) =>
+          t.priority === 'must' &&
+          !n.dates.some((d) => evaluateEligibility(byId.get(t.refId)!, n.brief(d), PLAN_CONFIG).eligible),
+      );
+      if (unavailable) {
+        const a = byId.get(unavailable.refId)!;
+        const timing = a.facts.timing;
+        const date = timing.kind === 'fixed' ? n.dates.find((d) => d.date === timing.date) : undefined;
+        if (date) return evaluateEligibility(a, n.brief(date), PLAN_CONFIG).reasons.join(' ');
+      }
+      if (rules.pendingMust.length) return rules.pendingMust[0]!.reason;
+    }
     if (!primaryMet) {
+      if (
+        checks.some(
+          (c) =>
+            primaryIds.has(c.id) &&
+            n.optionalTickets.has(c.id) &&
+            c.timing.kind === 'fixed' &&
+            selectedDays.map((d) => d.date).includes(c.timing.date),
+        )
+      )
+        return '별도 유료 교육을 직접 선택하거나 다른 방문일을 확인하십시오.';
       if (checks.some((c) => primaryIds.has(c.id) && c.otherDates.length))
         return '다른 방문일을 확인하십시오.';
       return (

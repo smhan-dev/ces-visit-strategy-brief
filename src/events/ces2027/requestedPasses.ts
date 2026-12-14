@@ -3,8 +3,7 @@ import {budgetPolicy, comparePurchases, requestedGroups} from '../../engine/admi
 import {PRICING} from '../../data/pricing.js';
 import {PLAN_CONFIG} from '../../config.js';
 import {evaluateEligibility} from '../../engine/eligibility.js';
-import {createShared, sharedScheduler} from '../../engine/recommend.js';
-import type {ScheduleResult} from '../../engine/schedule.js';
+import {createShared, sharedScheduler,type ScheduleResult} from '../../engine/schedule.js';
 import {quoteCesActivities} from './passPricing.js';
 import {checkBudget} from '../../engine/costs.js';
 import type {VisitChoice} from './visits.js';

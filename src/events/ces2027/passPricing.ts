@@ -50,7 +50,7 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
     const label = '개별 구매 상품과 추가금 확인 필요';
     const reason =
       '회차와 판매 상품의 연결이 미확인입니다. 보유권 적용과 개별 구매 가능 여부를 확인해야 합니다.';
-    const unknown: UnknownItem = { label, reason };
+    const unknown: UnknownItem = { label, reason, positiveFee: !b.ownedTracks?.length };
     const options = result.options.map((o): PassOption => {
       if (o.id === 'premium' || o.id === 'held-standard-upgrade' || o.unavailable) return o;
       const add = (m: Money) => ({ ...m, unknown: [...m.unknown, unknown] });
@@ -78,7 +78,7 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
     };
   };
   const result = estimate(brief);
-  if (brief.budgetPolicy === 'limit' && brief.heldPass === 'none' && brief.delegation === 'secured' &&
+  if (brief.heldPass === 'none' && brief.delegation === 'secured' &&
       result.options.some((o) => o.conditional)) {
     const regular = estimate({...brief,delegation:'none'});
     const publicIds = {standard:'public-standard','standard-tracks':'public-standard-tracks',premium:'public-premium'} as const;

@@ -1,6 +1,6 @@
 import type { PlanConfig } from '../config.js';
 import type { Activity, Brief, LunchSlot, ZoneId } from './types.js';
-import {assessMovement, type ResolveMovement} from './movement.js';
+import {assessMovement, memoMovement, type ResolveMovement} from './movement.js';
 import { boothWindow } from './eligibility.js';
 import { toMin } from './time.js';
 
@@ -196,4 +196,40 @@ function compareKey(a: number[], b: number[]): number {
     if (a[i]! !== b[i]!) return a[i]! - b[i]!;
   }
   return 0;
+}
+
+/** 같은 의뢰를 여러 구매안으로 계산할 때 일정 배치와 이동 판정 결과를 함께 쓴다. */
+export interface RecommendShared {
+  schedules: Map<string, ScheduleResult | null>;
+  movementSource?: ResolveMovement;
+  movement?: ResolveMovement;
+  stats: { scheduleRuns: number; scheduleReuses: number };
+}
+
+export function createShared(): RecommendShared {
+  return { schedules: new Map(), stats: { scheduleRuns: 0, scheduleReuses: 0 } };
+}
+
+/** 공유 기억 장치를 쓰는 일정 배치 함수. 같은 날·같은 가용 시간·같은 활동 묶음이면 결과를 다시 쓴다. */
+export function sharedScheduler(shared: RecommendShared, brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement) {
+  if (shared.movementSource !== resolve || !shared.movement) {
+    shared.movementSource = resolve;
+    shared.movement = memoMovement(resolve);
+  }
+  const movement = shared.movement;
+  const required = brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId).sort();
+  const prefix = JSON.stringify([brief.date,brief.availStart,brief.availEnd,brief.useExhibitHours,required])+'|';
+  const schedule = (acts: readonly Activity[]) => {
+    const key = prefix + acts.map((a) => a.id).sort().join('|');
+    const cached = shared.schedules.get(key);
+    if (cached !== undefined) {
+      shared.stats.scheduleReuses++;
+      return cached;
+    }
+    shared.stats.scheduleRuns++;
+    const result = scheduleSet([...acts], brief, cfg, movement);
+    shared.schedules.set(key, result);
+    return result;
+  };
+  return { schedule, movement };
 }

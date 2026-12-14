@@ -285,6 +285,7 @@ function parseCapabilities(id: string, value: unknown): Capability[] {
         (v) => v !== undefined && !validList(v),
       ) ||
       [...products, ...(relatedProducts ?? [])].some((key) => !Object.hasOwn(vocabulary, key)) ||
+      (goal === 'compare' && !profileItems?.length) ||
       profileItems?.some((key: string) => !Object.hasOwn(profileVocabulary.items, key)) ||
       (supportingRole !== undefined && typeof supportingRole !== 'boolean') ||
       typeof question !== 'string' ||
@@ -334,7 +335,14 @@ export function registrationFor(row: RegistrationRow, reviewed?: readonly string
   } = row;
   const legacy = reviewedCapabilities === undefined;
   const capabilities: Capability[] = legacy ? [] : parseCapabilities(id, reviewedCapabilities);
-  const products = approvedProducts(id, reviewed ?? (legacy ? undefined : []));
+  const explicit = new Set(
+    capabilities
+      .filter((c) => c.goal === 'explore')
+      .flatMap((c) => [...c.products, ...(c.relatedProducts ?? [])]),
+  );
+  const products = approvedProducts(id, reviewed ?? (legacy ? undefined : [])).filter(
+    (k) => !explicit.has(k),
+  );
   if (products.length)
     capabilities.push({
       goal: 'explore',
@@ -346,9 +354,9 @@ export function registrationFor(row: RegistrationRow, reviewed?: readonly string
   if (legacy)
     for (const { sourceField, ...review } of roles[id] ?? []) {
       const evidence = row[sourceField];
-      const scope = reviewed ? review.products.filter(key => reviewed.includes(key)) : review.products;
+      const scope = reviewed ? review.products.filter((key) => reviewed.includes(key)) : review.products;
       if (evidence && (scope.length || (!reviewed && review.relatedProducts?.length)))
-        capabilities.push({ ...review, products:scope, evidence });
+        capabilities.push({ ...review, products: scope, evidence });
     }
   return {
     id,

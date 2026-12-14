@@ -44,9 +44,15 @@ console.log(chosen.price.confirmedUpper, result.currency, chosen.schedule.stops.
 
 `createCatalogPlanner(catalog, { additionalOffers(catalog, request) { /* … */ } })`로 행사별 추가 구매안을 공급할 수 있습니다. 함수는 판매 기간, 고객의 보유 상품과 적용 자격을 확인한 뒤 유효한 구매안의 배열을 반환합니다. 각 항목은 `{ id, name, passIds, amount, sourceId }`입니다. `passIds`는 이번 구매로 새로 확보하는 패스 ID 배열, `amount`는 보유분을 제외하고 지금 추가로 내야 할 **전체 금액**입니다. 정산액 미확인은 `null`로 둡니다. 개별 패스와 보유분으로만 방문하는 안도 함께 비교합니다.
 
+## 가격 미확인과 여러 날의 권리 · 0.4
+
+판매 구간과 행사별 추가 구매안에 amount를 null로 주면 가격 확인 대상으로 둡니다. 확인된 기본 금액이 있으면 knownLower, 그보다 반드시 더 지불한다는 근거가 있으면 positiveFee를 true로 전달합니다. 금액 하한이 예산과 같고 추가 지출이 필수라면 상한 초과입니다. 확정 안보다 직접 선택을 더 충족하지 못하고 자동 방문 수도 적은 미정 가격 안은 확정 권고를 막지 않습니다.
+
+planDailyPassTrip의 세 번째 인자에는 날짜별 EventRules를 전달할 수 있습니다. 여러 날 같은 장소와 기업 등록 조합의 유연 부스는 자동으로 한 번 배정합니다. 직접 지정한 날짜별 목표와 시각이 고정된 회차는 각자 보존합니다. 행사 전체 상품은 allocateTrip에서 견적합니다.
+
 ## 결과 해석
 
-버전 0.3에서는 필수 방문이 빠지거나 미확인 금액이 구매 결론을 바꿀 수 있으면 `recommendedPlanId`가 비어 있습니다. 검토할 일정은 `previewPlanId`로 찾아 `missedMust`와 함께 표시합니다. 기업 접점이 주목적이면 `requireCompanyVisit: true`를 지정합니다. `deniedActivityIds`로 거절된 회차를 제외합니다.
+버전 0.3부터 필수 방문이 빠지거나 미확인 금액이 구매 결론을 바꿀 수 있으면 `recommendedPlanId`가 비어 있습니다. 검토할 일정은 `previewPlanId`로 찾아 `missedMust`와 함께 표시합니다. 기업 접점이 주목적이면 `requireCompanyVisit: true`를 지정합니다. `deniedActivityIds`로 거절된 회차를 제외합니다.
 
 `planDailyPassTrip(catalog, request)`은 날짜마다 독립적으로 판매하는 하루권 전용입니다. 단일일 의뢰의 date, window, heldPassIds 세 필드를 같은 필드의 배열인 `days`로 교체합니다. 방문 목표와 예산은 출장 단위이며 회차마다 고유한 날짜와 ID가 필요합니다. `days[].plan`은 사용한 날의 단일 구매안이고 `confirmedTotal`은 확인된 합계입니다. 여러 날 유효한 권리와 묶음 할인은 `allocateTrip`에서 전체 방문에 대한 행사별 견적 함수를 전달합니다. `scripts/verify-headless.mjs`를 별도 설치 프로젝트로 복사해 두 가상 행사를 대조할 수 있습니다.
 

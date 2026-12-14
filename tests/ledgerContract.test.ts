@@ -209,3 +209,19 @@ it('기존 하루 입력의 견적도 미확인 판매 상품을 확정하지 �
   assert.equal(d.requestedPasses.groups[0]!.state,'check-access');
   assert.match(d.rec.headline,/개별 구매 상품/);
 });
+
+it('명시적인 탐색 제약은 일반 제품 분류와 병존해도 완화되지 않습니다',()=>{
+ const record=registrationFor({...company,reviewedCapabilities:[
+   {...claim,goal:'explore',supportingRole:true,uses:['병원'],occurrenceIds:[],question:'해당 조건을 충족합니까?'},
+ ]},['audio','charging']);
+ const catalog={...CES_COMPANY_CATALOG,registrations:[record]};
+ const find=(product:string)=>matchCompanies(catalog,{edition:catalog.edition,goal:'explore',product,description:''});
+ const result=find('audio');
+ assert.equal(result.priority.length,0);
+ assert.equal(result.conditional[0]!.capability.question,'해당 조건을 충족합니까?');
+ assert.ok(!supportsOccurrence(result.conditional[0]!,{id:'CES27-000',registrations:[{id:company.id}]}));
+ assert.equal(find('charging').priority.length,1);
+ assert.throws(()=>registrationFor({...company,reviewedCapabilities:[{...claim,goal:'compare'}]}));
+ const compare=registrationFor({...company,reviewedCapabilities:[{...claim,goal:'compare',profileItems:['P030']}]});
+ assert.equal(matchCompanies({...catalog,registrations:[compare]},{edition:catalog.edition,goal:'compare',product:'audio',description:''}).priority.length,0);
+});

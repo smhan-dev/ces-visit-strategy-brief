@@ -4,7 +4,7 @@ import { mergeTargets } from '../../engine/scoring.js';
 import type { Brief, DateId, Target } from '../../engine/types.js';
 import { profileVocabulary } from '../../headless/profile.js';
 import { opportunities, type Business, type Intent } from './intent.js';
-import { CES_DATASET } from './program.js';
+import { CES_DATASET, trackId } from './program.js';
 import { CES_COMPANY_CATALOG } from './companyCatalog.js';
 import { visitChoices } from './visits.js';
 import { programRows } from './programFacts.js';
@@ -31,7 +31,7 @@ export const cesVersion = {
   editionId: 'ces-2027',
   ledger: 'fc15b4ed714423d165217a1e3c2fa645e5dc4ab7',
   vocabulary: profileVocabulary.version,
-  rules: '2026-12-14.3',
+  rules: '2026-12-14.4',
   snapshot: snapshotId([
     CES_COMPANY_CATALOG,
     CES_DATASET,
@@ -60,6 +60,7 @@ export interface CesRequest {
   budgetPolicy?: Brief['budgetPolicy'];
   ownedTracks?: string[];
   ownedTickets?: string[];
+  externalWindows?: { activityId: string; start: string; end: string }[];
   confirmedAccess?: string[];
   deniedAccess?: string[];
   excludedCompanies?: string[];
@@ -165,6 +166,12 @@ export function normalizeRequest(q: CesRequest) {
   const registrationDate = q.registrationDate ?? registrationToday();
   if (!isIsoDate(registrationDate) || registrationDate > EVENT.supportedDates.at(-1)!)
     throw new RangeError('registrationDate · 구매 가능 기간을 확인하십시오.');
+  // Compare with the effective sale window of the published snapshot.
+  if (
+    (q.heldPass === 'none' || q.heldPass === 'unknown') &&
+    passFacts.tiers.some((t) => t.until < passFacts.checked && registrationDate <= t.until)
+  )
+    throw new RangeError('registrationDate · 종료된 등록 요금입니다. 구매 예정일을 다시 선택하십시오.');
   const dates = EVENT.supportedDates.filter((date) => date >= registrationDate);
   const fixed = q.visitDays
     ?.map((d) => windowFor(d.date, d.availStart, d.availEnd))
@@ -179,7 +186,11 @@ export function normalizeRequest(q: CesRequest) {
   const count = fixed?.length ?? q.desiredDays ?? 1;
   if (!Number.isInteger(count) || count < 1 || count > dates.length)
     throw new RangeError('desiredDays · 방문 일수를 확인하십시오.');
-  const excluded = q.excludedCompanies ?? [];
+  const companyId = (id: string) =>
+    id.startsWith(cesVersion.editionId + '/') ? id.slice(cesVersion.editionId.length + 1) : id;
+  const excluded = [...new Set((q.excludedCompanies ?? []).map(companyId))];
+  if (excluded.some((id) => !CES_COMPANY_CATALOG.registrations.some((c) => c.id === id)))
+    throw new RangeError('excludedCompanies · 제외 기업의 등록 번호를 확인하십시오.');
   const blocked = (q.excludedActivities ?? []).map(canonical);
   const denied = (q.deniedAccess ?? []).map(canonical);
   const approved = (q.confirmedAccess ?? []).map(canonical);
@@ -188,7 +199,7 @@ export function normalizeRequest(q: CesRequest) {
   if ([...approved, ...denied, ...blocked].some((id) => !activities.has(id)))
     throw new RangeError('activities · 현재 회차의 활동을 다시 확인하십시오.');
   const review: string[] = [];
-  const ownedTracks = (q.ownedTracks ?? []).filter((id) => {
+  const ownedTracks = [...new Set((q.ownedTracks ?? []).map(trackId))].filter((id) => {
     if (CES_DATASET.tracks.some((t) => t.id === id)) return true;
     if (
       CES_DATASET.activities.some(
@@ -219,7 +230,7 @@ export function normalizeRequest(q: CesRequest) {
   const selectedCompanies = new Map<string, Set<string>>();
   const targets = mergeTargets(
     (q.targets ?? []).flatMap((t) => {
-      if (!q.version && t.refId.startsWith('ces27-exhibit-'))
+      if (!q.version && (t.refId.startsWith('ces27-exhibit-') || t.refId.startsWith('booth-')))
         throw new RangeError(
           'version · 장소 번호로 저장한 부스는 원장 버전 또는 기업별 방문 ID가 필요합니다.',
         );
@@ -227,23 +238,19 @@ export function normalizeRequest(q: CesRequest) {
       const id = choice?.activityId ?? canonical(t.refId);
       const a = activities.get(id);
       const required = t.priority === 'must';
+      const owner = choice?.companyId ?? (t.kind === 'meeting' ? companyId(t.refId) : undefined);
       if (!['nice', 'must'].includes(t.priority)) throw new RangeError('targets · 우선순위를 확인하십시오.');
-      if (
-        required &&
-        (blocked.includes(id) || denied.includes(id) || (choice && excluded.includes(choice.companyId)))
-      )
+      if (required && (blocked.includes(id) || denied.includes(id) || (owner && excluded.includes(owner))))
         throw new RangeError('targets · 필수 방문과 제외 또는 거절이 상충합니다. ' + id);
-      if (choice && excluded.includes(choice.companyId)) return [];
-      if (
-        a?.type === 'booth' &&
-        !choice &&
-        excluded.some((companyId) => visitChoices(companyId).some((v) => v.activityId === id)) &&
-        !CES_COMPANY_CATALOG.registrations.some(
-          (c) => !excluded.includes(c.id) && visitChoices(c.id).some((v) => v.activityId === id),
-        )
-      ) {
-        if (required) throw new RangeError('targets · 제외 기업과 필수 부스가 상충합니다.');
-        return [];
+      if (owner && excluded.includes(owner)) return [];
+      if (a?.type === 'booth' && !choice) {
+        const occupants = [...companyChoices.values()].filter((v) => v.activityId === id);
+        const eligible = occupants.filter((v) => !excluded.includes(v.companyId));
+        if (occupants.length && !eligible.length) {
+          if (required) throw new RangeError('targets · 제외 기업과 필수 부스가 상충합니다.');
+          return [];
+        }
+        if (eligible.length) selectedCompanies.set(id, new Set(eligible.map((v) => v.companyId)));
       }
       if (t.kind === 'meeting' || !a) {
         pending.push({
@@ -266,6 +273,30 @@ export function normalizeRequest(q: CesRequest) {
       return [{ ...t, refId: id }];
     }),
   ).sort((a, b) => a.refId.localeCompare(b.refId));
+  const externalWindows = new Map<string, { start: string; end: string }>();
+  if (q.externalWindows !== undefined && !Array.isArray(q.externalWindows))
+    throw new RangeError('externalWindows · 외부 행사 시간 목록을 확인하십시오.');
+  for (const window of q.externalWindows ?? []) {
+    const id = canonical(window?.activityId);
+    const facts = activities.get(id)?.facts;
+    const timing = facts?.timing;
+    if (
+      !window ||
+      facts?.program?.externalFee == null ||
+      timing?.kind !== 'fixed' ||
+      !targets.some((t) => t.refId === id) ||
+      !approved.includes(id) ||
+      !tickets.includes(id) ||
+      externalWindows.has(id) ||
+      !isValidHHMM(window.start) ||
+      !isValidHHMM(window.end) ||
+      window.start >= window.end ||
+      window.start < timing.start ||
+      window.end > timing.end
+    )
+      throw new RangeError('externalWindows · 외부 행사 시간과 승인·구매 여부를 확인하십시오.');
+    externalWindows.set(id, { start: window.start, end: window.end });
+  }
   const goals = opportunities(
     q.primary,
     q.additional ?? [],
@@ -282,6 +313,18 @@ export function normalizeRequest(q: CesRequest) {
       why.push(g.note);
       reasons.set(id, why);
     }
+  // Automatic suggestions cannot authorize a separate training purchase.
+  const optionalTickets = new Set<string>();
+  for (const id of ranks.keys()) {
+    if (
+      activities.get(id)?.facts.access.kind === 'separate-ticket' &&
+      !tickets.includes(id) &&
+      !targets.some((t) => t.refId === id)
+    ) {
+      optionalTickets.add(id);
+      ranks.delete(id);
+    }
+  }
   if (!fixed) review.push('방문 날짜를 선택해야 합니다.');
   if (q.heldPass === 'unknown') review.push('미구매를 가정했습니다. 보유권을 확인해야 합니다.');
   const brief = (day: VisitDay): Brief => ({
@@ -318,6 +361,9 @@ export function normalizeRequest(q: CesRequest) {
   return {
     goals,
     review,
+    optionalTickets,
+    ownedTracks,
+    externalWindows,
     brief,
     targets,
     ranks,

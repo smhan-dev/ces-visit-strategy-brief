@@ -35,7 +35,7 @@ const legacyProducts: readonly string[] = [
   'Connect2Car: Connected Vehicle Intelligence',
 ];
 const productNames = (passFacts as { trackNames?: readonly string[] }).trackNames ?? legacyProducts;
-const trackId = (name: string) =>
+export const trackId = (name: string) =>
   name === 'Connect2Car: Connected Vehicle Intelligence'
     ? 'connect2car'
     : name === 'Vehicle Tech and Advanced Mobility'
@@ -43,20 +43,19 @@ const trackId = (name: string) =>
       : name;
 const tracks = new Map(productNames.map((name) => [trackId(name), name]));
 
-function productFor(row: ProgramRow) {
+export function productFor(row: ProgramRow) {
   const label = row.trackProduct === undefined ? row.track : row.trackProduct;
-  if (!label || !productNames.includes(label)) return null;
-  if (label !== row.track) {
-    const ref = row.trackEvidence;
-    if (
-      !ref?.source?.startsWith('https://') ||
-      !URL.canParse(ref.source) ||
-      !ref.section?.trim() ||
-      !isIsoDate(ref.checked)
-    )
-      return null;
-    const url = new URL(ref.source);
-    if (url.username || url.password) return null;
+  if (row.trackProduct === undefined && !row.trackEvidence)
+    return label && productNames.includes(label) ? trackId(label) : null;
+  if (label===null && !row.trackEvidence) return null;
+  const invalid = () => new Error('회차 판매 상품과 연결 근거를 확인하십시오. '+row.id);
+  if (!label || !productNames.includes(label) || row.access!=='유료 트랙') throw invalid();
+  if (label !== row.track || row.trackEvidence) {
+    const ref=row.trackEvidence;
+    if (!ref?.source?.startsWith('https://') || !URL.canParse(ref.source) ||
+      !ref.section?.trim() || !isIsoDate(ref.checked)) throw invalid();
+    const url=new URL(ref.source);
+    if (url.username || url.password) throw invalid();
   }
   return trackId(label);
 }
@@ -136,6 +135,7 @@ const savedIds: Record<string, string> = {
 };
 const previousById = new Map(SAMPLE_DATASET.activities.map((a) => [a.id, a]));
 const sessions: Activity[] = programRows.map((row) => {
+  if (row.trackEvidence || row.trackProduct!==undefined) productFor(row);
   const previous = previousById.get(savedIds[row.id] ?? '');
   const access = accessOf(row);
   return {

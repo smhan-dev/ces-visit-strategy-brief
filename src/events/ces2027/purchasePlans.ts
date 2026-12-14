@@ -57,7 +57,7 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
   if (needed.size) plans.push({
     id: 'tracks', label: neededList.length ? tracksLabel(neededList) : '개별 구매 상품과 추가금 확인 필요',
     labelFor: (option) => {
-      if (option?.pass.pendingTrackIds?.length) return '개별 구매 상품과 추가금 확인 필요';
+      if (option?.pass.pendingTrackIds?.length) return option.pass.phrase;
       const used = option?.pass.trackIds.filter((t) => !owned.has(t)) ?? [];
       return used.length ? tracksLabel(used) : standardLabel;
     },

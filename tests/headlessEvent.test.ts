@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { createCatalogPlanner, planEvent, type EventCatalog, type EventRequest, type VisitActivity } from '../src/headless/index.js';
+import { createCatalogPlanner, planDailyPassTrip, planEvent, type EventCatalog, type EventRequest, type VisitActivity } from '../src/headless/index.js';
 import type { CompanyCatalog, CompanyRegistration } from '../src/engine/companyMatch.js';
 
 // 검수용 가상 행사. 실제 기업, 입장권, 운영시간을 나타내지 않습니다.
@@ -256,4 +256,33 @@ describe('행사별 묶음 판매 규칙', () => {
     }
     assert.throws(() => planEvent(createCatalogPlanner(event, { additionalOffers: () => [bundle, bundle] }), request));
   });
+});
+
+it('같은 자동 방문 목적을 덜 충족하는 가격 미확인권과 초과 미리보기를 구별합니다',()=>{
+ const event:EventCatalog={...catalog,passes:[...catalog.passes,{id:'vip',name:'VIP',
+ sales:[{from:date,through:date,amount:null,sourceId:'program',knownLower:10000,positiveFee:true}]}],
+ activities:[activity('first',500,{companyIds:['supplier'],admission:['day','vip']}),activity('second',590,{companyIds:['supplier']})]};
+ const request={registrationDate:date,targets:[],heldPassIds:[],budget:null};
+ const p=run(request,event);
+ assert.equal(p.recommendedPlanId,'buy/day');
+ const limited=run({...request,budget:{amount:10000,currency:'KRW'}},event);
+ assert.equal(limited.recommendedPlanId,null);
+ assert.ok(limited.previewPlanId);
+ assert.equal(limited.plans.find(p=>p.id==='buy/vip')!.price.state,'over-limit');
+});
+
+it('미확인 추가 일정이 확정된 필수 일정을 취소하지 않으며 같은 유연 부스를 반복하지 않습니다',()=>{
+ const next='2027-06-16';
+ const event:EventCatalog={...catalog,dates:[date,next],passes:[...catalog.passes,{id:'vip',name:'VIP',
+ sales:[{from:'2027-06-01',through:next,amount:null,sourceId:'program'}]}],
+ activities:[activity('must',510),activity('extra',560,{date:next,admission:['vip']}),
+ ...[date,next].map(date=>activity('booth'+date,600,{date,companyIds:['supplier'],timing:{kind:'flexible',start:600,end:700,duration:25}}))]};
+ const days=[date,next].map(date=>({date,window:brief.window,heldPassIds:[] as string[]}));
+ const q={...brief,days,targets:[{id:'must',priority:'must' as const},{id:'extra',priority:'nice' as const}],budget:{amount:20000,currency:'KRW'}};
+ const paid=planDailyPassTrip(event,q);
+ assert.ok(paid.recommendedPlanId);
+ assert.equal(paid.confirmedTotal,20000);
+ const held=planDailyPassTrip(event,{...q,days:days.map(d=>({...d,heldPassIds:['day','vip']}))});
+ assert.equal(held.days.flatMap(d=>d.plan.schedule.stops).filter(s=>s.id.startsWith('booth')).length,1);
+ assert.equal(held.confirmedTotal,0);
 });

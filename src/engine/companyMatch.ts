@@ -89,19 +89,31 @@ export function productKeys(
       .trim();
   const description = normalize(request.description);
   const compact = description.replaceAll(' ', '');
-  const products = new Set<string>();
+  const matches: { key: string; start: number; end: number }[] = [];
   for (const [key, aliases] of Object.entries(catalog.vocabulary)) {
-    const matched = aliases.some((value) => {
+    for (const value of aliases) {
       const alias = normalize(value);
-      if (!alias) return false;
-      // Abbreviations such as IoT must not match the end of an unrelated English word.
-      if (/^[a-z0-9 ]+$/.test(alias))
-        return new RegExp(`(^|[^a-z0-9])${alias.replaceAll(' ', ' ?')}($|[^a-z0-9])`).test(description);
-      return compact.includes(alias.replaceAll(' ', ''));
-    });
-    if (matched) products.add(key);
+      if (!alias) continue;
+      const english = /^[a-z0-9 ]+$/.test(alias);
+      const text = english ? description : compact;
+      const pattern = english
+        ? '\\b' + alias.replaceAll(' ', ' ?') + '\\b'
+        : alias.replaceAll(' ', '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      for (const hit of text.matchAll(new RegExp(pattern, 'g'))) {
+        const start = english ? text.slice(0, hit.index).replaceAll(' ', '').length : hit.index!;
+        matches.push({ key, start, end: start + hit[0].replaceAll(' ', '').length });
+      }
+    }
   }
-  return products;
+  // Drop a broad term only where it is actually part of a more specific term.
+  const terms = matches.filter(
+    (m) =>
+      !matches.some(
+        (longer) =>
+          longer.start <= m.start && longer.end >= m.end && (longer.start < m.start || longer.end > m.end),
+      ),
+  );
+  return new Set(terms.map((m) => m.key));
 }
 
 export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest) {
@@ -137,8 +149,7 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
       if (
         adjacent ||
         (request.goal === 'compare' &&
-          request.profileItem &&
-          !capability.profileItems?.includes(request.profileItem))
+          (!request.profileItem || !capability.profileItems?.includes(request.profileItem)))
       ) {
         missing.push('같은 용도와 제품 유형을 비교할 수 있는지 확인해야 합니다.');
       }

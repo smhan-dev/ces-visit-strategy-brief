@@ -140,7 +140,9 @@ export function opportunities(
     if (goal === 'trends' || goal === 'funding-trends' || goal === 'scout') {
       const topics = unique([
         ...(intent.topics ?? []),
-        ...(intent.useSector ? (sector?.topics ?? []) : []),
+        ...(intent.useSector
+          ? (sector?.topics ?? []).filter((t) => !Object.hasOwn(cesChoices.filters, t))
+          : []),
         ...(goal === 'funding-trends' ? ['Investment & Venture Capital'] : []),
       ]);
       const categories = unique([
@@ -239,11 +241,16 @@ export function opportunities(
           add(product, '등록된 탐색 대상과 연결되지 않았습니다. 관심 분야를 선택하십시오.', { market });
           continue;
         }
+        const fieldUse =
+          business &&
+          business.roles.some((r) => r === 'R08' || r === 'R10') &&
+          ['explore', 'integrate', 'buy'].includes(goal) &&
+          cesChoices.fieldUseProducts.some((p) => p === product);
         const application =
           intent.requiredUse?.trim() ||
-          cesChoices.applicationRequirements.find(
-            (rule) => rule.item === business?.item && rule.product === product && rule.goal === goal,
-          )?.label;
+          (fieldUse
+            ? profileVocabulary.items[business.item as keyof typeof profileVocabulary.items]
+            : undefined);
         const standard = intent.standard?.trim() || undefined;
         const matches = matchCompanies(catalog, {
           edition: catalog.edition,
@@ -257,15 +264,17 @@ export function opportunities(
           excluded: excluded.map((id) => catalog.edition + '/' + id),
         });
         const hold =
-          goal === 'validate' &&
-          !matches.priority.length &&
-          ![...Object.values(cesChoices.testTargets), ...cesChoices.testTargetsRequireChoice].some(
-            (key) => key === product,
-          )
-            ? '시험 대상을 구체적으로 선택하십시오.'
-            : business?.rolePending && ['supply', 'buy', 'distribute', 'contract'].includes(goal)
-              ? '해당 품목의 공급 역할을 확인해야 합니다.'
-              : '';
+          fieldUse && !application
+            ? '필수 적용 환경을 확인해야 합니다.'
+            : goal === 'validate' &&
+                !matches.priority.length &&
+                ![...Object.values(cesChoices.testTargets), ...cesChoices.testTargetsRequireChoice].some(
+                  (key) => key === product,
+                )
+              ? '시험 대상을 구체적으로 선택하십시오.'
+              : business?.rolePending && ['supply', 'buy', 'distribute', 'contract'].includes(goal)
+                ? '해당 품목의 공급 역할을 확인해야 합니다.'
+                : '';
         const direct = hold ? [] : matches.priority;
         const conditional = hold
           ? [...matches.conditional, ...matches.priority.map((m) => ({ ...m, missing: [hold] }))]
