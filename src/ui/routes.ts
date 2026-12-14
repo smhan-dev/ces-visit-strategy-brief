@@ -176,7 +176,9 @@ export const routesView: View = (ctx) => {
   const onlyConditional = proposedCompanies.length === 0 && conditional.length > 0;
   const matchesById = new Map([...proposedCompanies, ...conditional].map((m) => [m.company.id,m]));
   const assessments = plan.requestedPasses.groups;
-  const mustOver = assessments.find((g) => g.title === '필수 방문' && g.state === 'over-target');
+  // A confirmed alternative can exceed the target even if the cheapest track is still unpriced.
+  const mustOver = assessments.find((g) => g.title === '필수 방문' && g.state === 'over-target' &&
+    brief.budgetUsd !== null && (g.lower > brief.budgetUsd || (g.lower === brief.budgetUsd && g.decision?.openLower)));
   const budgetConflict = rec.budgetIssue;
   const accessIssue = assessments.find((g) => g.title === '필수 방문' && ['ineligible','check-access','exclusive'].includes(g.state));
   const statusText = budgetConflict ? budgetConflict.text : onlyConditional ? `검토한 전시사 ${plan.companyMatches.reviewed}곳 중 현재 조건에서 우선 추천할 수 있는 기업은 0곳입니다. 희망 상대는 ${COUNTERPART_LABELS[brief.counterpart]}${brief.salesMarket ? ' · '+brief.salesMarket+' 시장' : ''}입니다.` : !plan.visits.length && !proposedCompanies.length && rec.status === 'empty' ? (rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null) : null;

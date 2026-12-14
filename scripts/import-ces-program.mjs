@@ -1,5 +1,5 @@
 import {emitFacts} from './ces-facts-output.mjs';
-import {activeCompanies, ledgerPath} from './current-ces-directory.mjs';
+import {activeCompanies, ledgerPath, readLedger} from './current-ces-directory.mjs';
 // node scripts/import-ces-program.mjs <방문활동.json> <목적지-대조.json> <기업근거.json>
 import { readFileSync } from 'node:fs';
 
@@ -29,6 +29,21 @@ function publicLink(value) {
     throw new Error('공개 출처 주소를 확인하십시오.');
   return url.href;
 }
+const products = new Set(readLedger('pass_prices').tracks.map(t => t.name));
+function trackLink(row) {
+  const name = row.track_product;
+  const proof = row.track_evidence;
+  if (name === undefined && proof === undefined) return {};
+  if (row.access !== '유료 트랙') throw new Error('유료 트랙 회차를 확인하십시오. '+row.id);
+  if (name === null && proof === undefined) return {trackProduct:null};
+  if (!products.has(name)) throw new Error('판매 상품명을 확인하십시오. '+row.id);
+  if (!proof && name === row.track) return {trackProduct:name};
+  const checked = proof?.checked_at?.slice(0,10);
+  if (!proof?.section?.trim() || !checked || !Number.isFinite(Date.parse(proof.checked_at)) ||
+      !Number.isFinite(Date.parse(checked)) || new Date(checked).toISOString().slice(0,10)!==checked)
+    throw new Error('판매 상품 연결 근거를 확인하십시오. '+row.id);
+  return {trackProduct:name,trackEvidence:{source:publicLink(proof.source),section:proof.section,checked}};
+}
 const rows = ledger.activities.map((row) => {
   const place = byId.get(row.id);
   if (!place || seen.has(row.id) || !/^CES27-[a-f0-9]+$/.test(row.id) ||
@@ -48,6 +63,7 @@ const rows = ledger.activities.map((row) => {
   return {
     id: row.id, title: row.title, date: row.date, start: row.start, end: row.end,
     location: row.location, locationHold: place.hold_location ? place.lookup : null,
+    ...trackLink(row),
     access: row.access, conditions: row.conditions, track: row.track, topics: [...new Set(topics)], eventType: row.event_type,
     standardExtra: row.standard_extra_usd, premiumExtra: row.premium_extra_usd,
     registrations: (references.get(row.id) ?? []).map(({ id, name, ref }) => {

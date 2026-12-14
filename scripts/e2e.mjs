@@ -550,6 +550,7 @@ async function mainFlow(width, height, tag) {
     noReasonDup: (await page.locator('.verdict-reason, .keyfigs, .alts, .risks').count()) === 0,
   };
   check(`${tag} 결과 첫 화면: 사실 한 문장·조건·안 이름·미확인 비용·예산 충족을 나란히`, first.fact && first.sub && first.names && first.unknown && first.budget && first.noReasonDup, JSON.stringify(first));
+  check(tag+' 미확인 단가에서 음수 초과액 표시 방지', !/\$-\d/.test(await page.locator('main').textContent()));
   const costEdge = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.cost-table')].map((t) => t.getBoundingClientRect().right)) - document.documentElement.clientWidth);
   check(`${tag} 비용표 오른쪽 끝이 화면 안`, costEdge <= 0, `${costEdge.toFixed(1)}px`);
   const invites = ((await page.locator('main').innerText()).match(/초청 전용 행사라 확정 일정에서 제외/g) || []).length;

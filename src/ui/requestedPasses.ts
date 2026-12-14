@@ -18,6 +18,9 @@ function conclusion(group: RequestedPasses['groups'][number], brief: Brief) {
   if (group.state === 'exclusive') return '주최 측이 같은 시간의 두 교육 중 한 과정만 허용합니다. 수강할 과정을 먼저 선택하십시오.';
   const cap = brief.budgetUsd;
   if (group.state === 'unavailable') return '등록 예정일에 구매할 수 있는 패스를 확인하지 못했습니다.';
+  if (cap !== null && group.state === 'over-target' && d?.best &&
+      (group.lower < cap || (group.lower === cap && !d.openLower)))
+    return `${d.best.label} 기준으로 희망 예산을 ${usd(d.upper - cap)} 초과합니다. 다른 구매 방법은 추가금 또는 자격을 확인해야 합니다.`;
   if (cap !== null && cap === group.lower && (group.state === 'over-limit' || group.state === 'over-target'))
     return '확인된 금액이 예산과 같고 미확인 추가 결제가 더 필요합니다. 정확한 초과액은 금액 확인 후 알 수 있습니다.';
   if (cap !== null && group.state === 'over-limit') return `절대 예산 ${usd(cap)}으로 충족할 수 없습니다. 확인된 추가 입장비만으로 ${usd(group.lower - cap)} 초과합니다.`;

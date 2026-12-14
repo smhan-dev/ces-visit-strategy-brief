@@ -14,7 +14,11 @@ if (standard?.amount?.type !== 'published_registration_fee' || premium?.amount?.
   throw new Error('대표단 등록 경로의 적용 금액을 확인하십시오.');
 if (!Number.isInteger(ledger.premium_from_distinct_tracks) || ledger.premium_from_distinct_tracks < 1)
   throw new Error('유료 트랙의 Premium 전환 기준을 확인하십시오.');
-const facts = {premiumFromTracks:ledger.premium_from_distinct_tracks, checked:ledger.as_of.slice(0,10), tiers,
+const trackNames = ledger.tracks.map(t => t.name);
+if (!trackNames.length || new Set(trackNames).size !== trackNames.length ||
+    trackNames.some(name => typeof name !== 'string' || !name.trim() || name.trim() !== name))
+  throw new Error('판매 상품 목록을 확인하십시오.');
+const facts = {trackNames,premiumFromTracks:ledger.premium_from_distinct_tracks, checked:ledger.as_of.slice(0,10), tiers,
   delegation:{standardFree:standard.amount.value === 0, premiumDiscountRate:premium.amount.value/100},
   purchase:ledger.purchase_url, passSource:ledger.public_prices.at(-1).source, trackSource:ledger.track_source,
   trackRule:ledger.track_rule, eligibility:ledger.eligibility, delegationSource:premium.sources[0]};
