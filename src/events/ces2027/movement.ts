@@ -33,13 +33,25 @@ export const routeBooths: Activity[] = surveyBooths.map((b) => ({
     verifiedAt:surveyChecked,
   }, planner:{topics:[],roles:[],outcomes:[],question:{default:'현장에서 확인할 제품과 후속 상담 절차는 무엇입니까?'}},
 }));
+// Compare the entire published address, then require a specific room or stage.
+// A campus, level, hall or lobby alone does not identify a physical stop.
+export function specificVenue(address: string): boolean {
+  const parts = address.split(',').map(part => part.trim());
+  const name = parts.at(-1)!;
+  if (parts.length < 2 || !parts.every(Boolean) || /^(?:Level|Hall|Building|Floor|Zone|Lot|Lobby)\b/i.test(name))
+    return false;
+  return /\b(?:Stage|Ballroom|Theat(?:er|re)|Studio)$/i.test(name) ||
+    /^[A-Za-z][A-Za-z ]*\d+(?:[A-Z]|[–-]\d+)?$/.test(name) ||
+    /^[A-Za-z]+(?: [A-Za-z]+)* [A-Z]{1,4}$/.test(name);
+}
+
 export const cesMovement: ResolveMovement = (from,to,date,depart,start) => {
   const key = (a:Activity) => a.facts.program?.id ?? a.id;
   const edge = surveyEdges.find((e) => e.from === key(from) && e.to === key(to) && (!e.date || e.date === date));
   const room=from.facts.program?.publishedVenue;
   // A shared hall alone does not establish an identical room.
   if(!edge && room && from.facts.venue.disclosed && to.facts.venue.disclosed &&
-     room===to.facts.program?.publishedVenue && /, Level [^,]+, [^,]*[0-9]+$/i.test(room)){
+     room===to.facts.program?.publishedVenue && specificVenue(room)){
     const sources=[from,to].map(a=>a.facts.sources[0]).filter(s=>!!s);
     if(sources.length===2)return {minutes:0,durationSource:sources[0],steps:[{text:'두 회차의 공식 발표실이 같습니다. 좌석은 회차별로 확인하십시오.',sources}]};
   }

@@ -1,3 +1,4 @@
+import { useLabel } from './useLabels.js';
 import { sessionTopics } from '../events/ces2027/introduction.js';
 import { concise, switcher, phoneWidth } from './phone.js';
 import { EVENT } from '../config.js';
@@ -374,7 +375,7 @@ export function itinerary(
                 null,
                 CES_COMPANY_CATALOG.registrations.find((c) => c.id === e.companyId)?.name,
                 ' · ',
-                [e.market, e.standard, e.requiredUse, e.source.text].filter(Boolean).join(' · '),
+                [e.market, e.standard, useLabel(e.requiredUse), e.source.text].filter(Boolean).join(' · '),
                 ' ',
                 sourceLink(e.source.section, e.source.source),
                 e.source.checked ? ' · 확인일 ' + e.source.checked : '',

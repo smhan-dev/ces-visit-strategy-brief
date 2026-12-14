@@ -286,3 +286,65 @@ it('미확인 추가 일정이 확정된 필수 일정을 취소하지 않으며
  assert.equal(held.days.flatMap(d=>d.plan.schedule.stops).filter(s=>s.id.startsWith('booth')).length,1);
  assert.equal(held.confirmedTotal,0);
 });
+
+it('같은 필수 회차에서 저렴할 수 있는 미정 상품은 단일일과 복수일 모두 정가 확정을 보류합니다', () => {
+  const next = '2027-06-16';
+  const event: EventCatalog = {
+    ...catalog,
+    dates: [date, next],
+    passes: [
+      {
+        id: 'track',
+        name: 'track',
+        sales: [
+          {
+            from: date,
+            through: next,
+            sourceId: 'program',
+            amount: null,
+            knownLower: 350,
+            positiveFee: true,
+          },
+        ],
+      },
+      {
+        id: 'premium',
+        name: 'premium',
+        sales: [{ from: date, through: next, sourceId: 'program', amount: 1750 }],
+      },
+    ],
+    activities: [
+      activity('first', 540, { admission: ['track', 'premium'] }),
+      activity('second', 600, { date: next, admission: ['track', 'premium'] }),
+    ],
+  };
+  const days = [date, next].map((date) => ({ date, heldPassIds: [], window: brief.window }));
+  const q = {
+    ...brief,
+    registrationDate: date,
+    heldPassIds: [],
+    targets: [{ id: 'first', priority: 'must' as const }],
+    budget: null,
+  };
+  assert.equal(run(q, event).recommendedPlanId, null);
+  for (const count of [1, 2]) {
+    const t = planDailyPassTrip(event, {
+      ...q,
+      days: days.slice(0, count),
+      targets: event.activities.slice(0, count).map((a) => ({ id: a.id, priority: 'must' })),
+    });
+    assert.equal(t.recommendedPlanId, null);
+    assert.equal(t.confirmedTotal, null);
+    assert.equal(t.knownLower, 350 * count);
+    assert.ok(
+      t.days.every((d) => d.plan.id === 'buy/track' && d.alternatives.some((a) => a.id === 'buy/premium')),
+    );
+  }
+  const above = {
+    ...event,
+    passes: event.passes.map((p) =>
+      p.id === 'track' ? { ...p, sales: p.sales.map((s) => ({ ...s, knownLower: 1750 })) } : p,
+    ),
+  };
+  assert.equal(planDailyPassTrip(above, { ...q, days: days.slice(0, 1) }).confirmedTotal, 1750);
+});

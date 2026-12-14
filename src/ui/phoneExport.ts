@@ -1,3 +1,4 @@
+import { useLabel } from './useLabels.js';
 import { h } from './dom.js';
 import { button } from './input.js';
 import { DATE_SHORT } from '../data/labels.js';
@@ -46,7 +47,7 @@ export function itineraryText(
       if (s.mismatch) lines.push(s.mismatch);
       for (const e of s.evidence)
         lines.push(
-          [e.market, e.standard, e.requiredUse, e.source.text, e.source.source, e.source.checked]
+          [e.market, e.standard, useLabel(e.requiredUse), e.source.text, e.source.source, e.source.checked]
             .filter(Boolean)
             .join(' · '),
         );

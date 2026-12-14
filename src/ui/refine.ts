@@ -1,3 +1,4 @@
+import { useLabel } from './useLabels.js';
 import { appHref } from '../base.js';
 import { DATE_SHORT } from '../data/labels.js';
 import { venueText } from '../engine/format.js';
@@ -54,7 +55,9 @@ export function scopeRows(rows: Trip['objectives']) {
           h(
             'strong',
             null,
-            [r.market, r.standard, r.requiredUse, labels[r.target] ?? r.target].filter(Boolean).join(' · '),
+            [r.market, r.standard, useLabel(r.requiredUse), labels[r.target] ?? r.target]
+              .filter(Boolean)
+              .join(' · '),
           ),
           h('span', null, statuses[r.status]),
           r.status === 'scheduled' ? null : note(r.note),
@@ -115,7 +118,7 @@ export function objectiveDetails(t: Trip, p?: Plan) {
                 [
                   r.market,
                   r.standard,
-                  r.requiredUse,
+                  useLabel(r.requiredUse),
                   t.goals[i]?.categoryLabel ?? labels[r.target] ?? r.target,
                 ]
                   .filter(Boolean)
@@ -144,7 +147,7 @@ export function objectiveDetails(t: Trip, p?: Plan) {
           h('summary', null, '추가 확인이 필요한 기업'),
           related.map((g) =>
             companyCards(
-              [g.market, labels[g.target], g.standard, g.requiredUse].filter(Boolean).join(' · ') ||
+              [g.market, labels[g.target], g.standard, useLabel(g.requiredUse)].filter(Boolean).join(' · ') ||
                 '거래 조건이나 역할을 먼저 확인하십시오.',
               g.conditional,
             ),
@@ -395,8 +398,8 @@ export const visitEditor: View = (ctx) => {
             external != null
               ? note(
                   owned
-                    ? '외부 티켓 보유'
-                    : '별도 외부 티켓 · $' + external + ' · 보유 여부는 방문 조건에서 수정합니다.',
+                    ? '외부 행사 티켓 보유'
+                    : '별도 외부 티켓 · $' + external + ' · 구매했다면 방문 조건에서 티켓을 선택하십시오.',
                 )
               : null,
             names.length > 1
@@ -476,7 +479,7 @@ export const visitEditor: View = (ctx) => {
             canConfirm
               ? choice(
                   'access-' + a.id,
-                  '별도 입장 자격',
+                  external != null ? '주최자 승인' : '별도 입장 자격',
                   { yes: '확보', no: '거절' },
                   draft.confirmedAccess.includes(a.id)
                     ? 'yes'

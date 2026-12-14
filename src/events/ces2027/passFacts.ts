@@ -1,5 +1,26 @@
 // CES 입장 상품 원장에서 생성합니다.
 export const passFacts = {
+  "trackNames": [
+    "Artificial Intelligence",
+    "Energy Future",
+    "Enterprise Innovation",
+    "Health",
+    "Home Entertainment and Streaming",
+    "Manufacturing",
+    "Resilient Communities",
+    "Retail",
+    "Robotics",
+    "Vehicle Tech and Advanced Mobility",
+    "Wearables",
+    "XR and Spatial Computing",
+    "The Spoon: AgTech Summit",
+    "The Spoon: Food Tech Summit",
+    "Novaspace: Exploring Tomorrow's Space Technologies",
+    "CONNECTIONS Summit: Business of Smart Home",
+    "Quantum Means Business: A Quantum World Congress Program",
+    "Digital Hollywood: AI & Super Creativity",
+    "Connect2Car: Connected Vehicle Intelligence"
+  ],
   "premiumFromTracks": 3,
   "checked": "2026-12-14",
   "tiers": [

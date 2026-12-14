@@ -124,7 +124,7 @@ export function outstanding(trip: Trip, plan: Plan) {
           t.title +
           ' · ' +
           (t.owned ? '기구매' : '별도 티켓 ' + usd(t.additional)) +
-          (t.approved ? ' · 자격 확보 입력' : ' · 입장 자격 확인 필요') +
+          (t.approved ? ' · 주최자 승인 완료' : ' · 주최자 승인 확인 필요') +
           (plan.externalConflicts
             .find((c) => c.id === t.activityId)
             ?.overlaps.map((id) => ' · ' + activityTitle(id) + ' 일정과 겹쳐 합계에서 제외했습니다.')
@@ -763,9 +763,18 @@ export function multiDayResult(
       p.price.state === 'over-limit' && p.overBy === null && !p.minimumOverBy
         ? note('상한 초과 · 추가금 확인 필요')
         : '',
+      firstView &&
+        trip.nextAction &&
+        trip.externalTickets.length &&
+        p.days.some((d) => d.stops.length) &&
+        !trip.additionalOnly &&
+        trip.primaryStatus !== 'unmet'
+        ? h('p', { class: 'pc-caption' }, trip.nextAction)
+        : '',
       ...[...new Set(p.review)]
         .filter(
           (reason) =>
+            !p.missedMust.some((m) => m.reason === reason) &&
             !(
               (reason === '추가 입장비가 절대 상한을 초과합니다.' &&
                 p.price.state === 'over-limit' &&

@@ -5,7 +5,7 @@ import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
 const base = 'http://127.0.0.1:47684';
-const out = 'artifacts/engine11';
+const out = 'artifacts/engine12';
 mkdirSync(out, { recursive: true });
 let failures = 0;
 const cases = [
@@ -26,6 +26,12 @@ const cases = [
   'sameRoom',
   'shared',
   'registrant',
+  'approvedOnly',
+  'ticketOnly',
+  'sameStage',
+  'lateMust',
+  'healthDays',
+  'warehouse',
 ];
 try {
   for (const width of (process.env.WIDTHS || '390,1440').split(',').map(Number))
@@ -66,9 +72,15 @@ try {
         await $('#apply-email').fill('test@example.com');
         await $('#apply-job').selectOption('사업개발·영업');
         await press('기업 특성 입력');
-        await $('#sector-0').selectOption('S02');
-        await pick('roles-0', 'R01');
-        await $('input[name=item-0]').first().check();
+        if (name === 'warehouse') {
+          await $('#sector-0').selectOption('S09');
+          await pick('roles-0', 'R08');
+          await pick('item-0', 'P161');
+        } else {
+          await $('#sector-0').selectOption('S02');
+          await pick('roles-0', 'R01');
+          await $('input[name=item-0]').first().check();
+        }
         await $('#stage').selectOption('시제품 완성');
         for (const t of ['신청 내용 확인', '이용 신청 제출', '승인 후 화면 체험', '방문 조건 입력'])
           await press(t);
@@ -80,15 +92,21 @@ try {
         await apply();
         const date = ['training', 'ownedTraining'].includes(name) ? '09' : name === 'smart' ? '06' : '07';
         await pick('days', '2027-01-' + date);
+        if (name === 'healthDays') for (const day of ['06', '08', '09']) await pick('days', '2027-01-' + day);
+        if (name === 'lateMust') {
+          await $('#hours-2027-01-07').selectOption('custom');
+          await $('#start-2027-01-07').fill('09:00');
+          await $('#end-2027-01-07').fill('17:00');
+        }
         await pick('held', name === 'ownedTraining' ? 'standard' : 'none');
-        if (['discount', 'external', 'ownedTraining', 'soft', 'smart'].includes(name)) {
+        if (['discount', 'external', 'ticketOnly', 'ownedTraining', 'soft', 'smart'].includes(name)) {
           await press('등록 예정일 · 대표단 초청 · 별도 티켓');
           if (['discount', 'soft', 'smart'].includes(name)) {
             if (name !== 'smart') await $('#delegation').selectOption('secured');
             await pick('fee', 'amount');
             await $('#limit').fill(name === 'smart' ? '350' : '349');
             await $('#policy').selectOption(name === 'soft' ? 'target' : 'limit');
-          } else await pick('tickets', name === 'external' ? external : training);
+          } else await pick('tickets', name === 'ownedTraining' ? training : external);
         }
         await press('다음 단계 · 방문 목적');
         if (['singapore', 'us', 'partial', 'noLocation'].includes(name)) {
@@ -98,6 +116,17 @@ try {
           await pick('target-0', name === 'noLocation' ? 'computing' : 'audio');
           if (name !== 'singapore') await pick('market-0', '미국');
           if (['singapore', 'partial'].includes(name)) await pick('market-0', '싱가포르');
+        } else if (name === 'warehouse') {
+          await pick('goal-0', 'partner');
+          await $('#sub-0').selectOption('integrate');
+          await pick('target-0', 'iot');
+          await $('#use-0').selectOption({ label: '창고 운영' });
+        } else if (name === 'healthDays') {
+          await pick('goal-0', 'trends');
+          await pick('category-0', '1|198');
+          await press('방문 방식 조정');
+          await $('#preference').selectOption('booth');
+          await $('#density').selectOption('variety');
         } else if (name === 'battery') {
           await pick('goal-0', 'verify');
           if (await page.getByText('대상 변경', { exact: true }).count()) await press('대상 변경');
@@ -119,6 +148,37 @@ try {
           assert.match(await body(), /미국/);
           if (name === 'noLocation') assert.match(await $('main').textContent(), /TD Synnex/);
           else assert.match(await body(), /근거가 부족/);
+        } else if (name === 'warehouse') {
+          assert.match(await body(), /창고 운영/);
+          assert.doesNotMatch(await $('main').textContent(), /P161/);
+          assert.equal(
+            await page.evaluate(
+              () =>
+                JSON.parse(sessionStorage.getItem('cesbrief.v1.ces2027.answers.submitted')).request.primary
+                  .requiredUse,
+            ),
+            'P161',
+          );
+        } else if (name === 'healthDays') {
+          async function verifyDays() {
+            assert.deepEqual(
+              await $('.route-day').evaluateAll((days) =>
+                days.map((d) => d.querySelectorAll('.pc-stop').length),
+              ),
+              [5, 5, 5, 5],
+            );
+            const list = await $('.pc-stop').evaluateAll((rows) => rows.map((r) => r.dataset.activityId));
+            assert.equal(new Set(list).size, 20);
+            return list;
+          }
+          const planned = await verifyDays();
+          assert.match(await $('.ux-amount').innerText(), /^\$350/);
+          await step(3);
+          assert.deepEqual(await verifyDays(), planned);
+          await press('이 방문안 선택');
+          await page.reload();
+          assert.deepEqual(await verifyDays(), planned);
+          assert.match(await $('.final-cover').innerText(), /\$350/);
         } else if (name === 'ownedTraining') {
           assert.match(await body(), /기구매 티켓/);
           assert.match(await $('.ux-amount').innerText(), /^\$0/);
@@ -146,7 +206,19 @@ try {
           assert.match(await body(), /495/);
           assert.equal(await $('.pc-stop[data-activity-id="' + training + '"]').count(), 1);
         } else if (
-          ['external', 'conflict', 'movement', 'sameRoom', 'smart', 'shared', 'registrant'].includes(name)
+          [
+            'external',
+            'conflict',
+            'movement',
+            'sameRoom',
+            'smart',
+            'shared',
+            'registrant',
+            'approvedOnly',
+            'ticketOnly',
+            'sameStage',
+            'lateMust',
+          ].includes(name)
         ) {
           await press('기업·활동 수정');
           const target = async (id, priority) => {
@@ -158,7 +230,14 @@ try {
             );
             await $('#pick-' + id).selectOption(priority);
           };
-          if (name === 'smart') await target('CES27-d7c5a1967b1699e6', 'must');
+          if (name === 'lateMust') await target('CES27-6feffd08e114d939', 'must');
+          else if (name === 'sameStage') {
+            await target('CES27-1903f31948831090', 'must');
+            await target('CES27-be013a98d0fea1bf', 'must');
+          } else if (name === 'approvedOnly' || name === 'ticketOnly') {
+            await target(external, 'must');
+            if (name === 'approvedOnly') await $('#access-' + external).selectOption('yes');
+          } else if (name === 'smart') await target('CES27-d7c5a1967b1699e6', 'must');
           else if (name === 'sameRoom') {
             await target('CES27-3f5258f49d1b02b4', 'must');
             await target(pm, 'must');
@@ -176,9 +255,31 @@ try {
             if (name === 'external') await $('#access-' + external).selectOption('yes');
             else await target(pm, 'must');
           }
-          await pick('manual', 'only');
+          if (!['lateMust', 'approvedOnly', 'ticketOnly'].includes(name)) await pick('manual', 'only');
           await press('방문안 다시 계산');
-          if (name === 'smart') {
+          if (name === 'lateMust') {
+            assert.match(await $('.pc-stop').first().innerText(), /09:.*[\s\S]*(Whispp|Legato)/);
+            assert.equal(
+              await $('.pc-stop').last().getAttribute('data-activity-id'),
+              'CES27-6feffd08e114d939',
+            );
+            assert.match(await body(), /이동시간.*확인/);
+            await step(3);
+            assert.doesNotMatch(await body(), /구매를 권합니다|이 방문안 선택/);
+            await press('검토안 자세히 보기');
+            assert.equal(await $('h1').innerText(), '검토 방문안');
+          } else if (name === 'sameStage') {
+            assert.equal(await $('.pc-stop').count(), 2);
+            assert.match(await $('.pc-stop').last().innerText(), /이동시간 0분/);
+            assert.doesNotMatch(await body(), /이동시간 확인 필요/);
+          } else if (name === 'approvedOnly' || name === 'ticketOnly') {
+            if (name === 'approvedOnly') assert.match(await body(), /주최자 승인과 별도로 외부 행사 티켓/);
+            else assert.match(await body(), /기구매.*주최자 승인 확인 필요/);
+            assert.equal(await $('[data-activity-id="' + external + '"]').count(), 0);
+            assert.doesNotMatch(await body(), /이 방문안 선택/);
+            await step(3);
+            assert.doesNotMatch(await body(), /구매를 권합니다|이 방문안 선택/);
+          } else if (name === 'smart') {
             await step(3);
             await click($('[data-pass-choice=tracks]'));
             assert.match(await body(), /개별 판매 상품.*Power Moves/);

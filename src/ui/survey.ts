@@ -1,3 +1,4 @@
+import { useCode, useLabel } from './useLabels.js';
 import { plannerHeading, questionRow } from './plannerForm.js';
 import { planTools, takeFlash } from './shared.js';
 import { EVENT, registrationToday } from '../config.js';
@@ -216,7 +217,7 @@ function intent(p: Profile, g: Aim): Intent {
     markets: g.markets,
     useSector,
     standard: g.standard || undefined,
-    requiredUse: g.requiredUse || undefined,
+    requiredUse: g.requiredUse ? useCode(g.requiredUse) : undefined,
   };
 }
 export function commitDates(days: DateId[]) {
@@ -615,15 +616,12 @@ export const surveyView =
         ),
       ];
       const canSpecifyUse = uses.length || chosen.some((id) => c.fieldUseProducts.some((p) => p === id));
-      const environments = [
-        ...new Set([
+      const environments = Object.fromEntries(
+        [
           ...uses,
-          ...p.businesses
-            .flatMap((b) => [b.item, ...b.otherItems])
-            .map((k) => items[k]!)
-            .filter(Boolean),
-        ]),
-      ];
+          ...p.businesses.flatMap((b) => [b.item, ...b.otherItems]).filter((id) => Object.hasOwn(items, id)),
+        ].map((value) => [useCode(value), useLabel(value)]),
+      );
 
       return h(
         'section',
@@ -749,8 +747,8 @@ export const surveyView =
           ? choice(
               'use-' + i,
               '필수 적용 환경',
-              labels(environments),
-              g.requiredUse,
+              environments,
+              useCode(g.requiredUse ?? ''),
               (v) => set({ requiredUse: v }),
               '신청 정보 기준',
               false,

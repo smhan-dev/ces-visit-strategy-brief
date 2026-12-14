@@ -266,3 +266,66 @@ it('수동 공동관의 목적 충족과 근거는 직접 지정한 기업 범�
     [[leyden]],
   );
 });
+
+it('오후 필수 도착이 불확실해도 오전 주목적 부스의 방문 기회를 검토안에 보존합니다', () => {
+  const last = 'CES27-6feffd08e114d939';
+  const r = run({ visitDays: [{ date, availStart: '09:00', availEnd: '17:00' }], targets: [talk(last)] });
+  assert.equal(r.primaryStatus, 'covered');
+  assert.equal(r.recommendedPlanId, null);
+  const p = r.plans.find((p) => p.id === r.decision.previewPlanId)!;
+  assert.ok(!p.selectable);
+  assert.ok(p.days[0]!.stops.some((s) => s.place.booth && s.end <= 960));
+  assert.equal(p.days[0]!.stops.at(-1)!.activityId, last);
+  assert.match(p.blockers.join(' '), /이동시간/);
+});
+
+it('동일한 구체적 무대는 이동이 없고 넓은 전시 구역은 장소 동일성을 보장하지 않습니다', async () => {
+  const { specificVenue } = await import('../src/events/ces2027/movement.js');
+  for (const label of [
+    'LVCC, Central Hall, Level 1, CES Creator Stage',
+    'Mandalay Bay, Level 2, Oceanside F',
+    'Venetian, Level 5, Palazzo Ballroom',
+    'Venetian Expo, Level 1, Hall G, Startup Stage',
+  ])
+    assert.ok(specificVenue(label));
+  for (const label of [
+    'LVCC Central Hall',
+    'LVCC, Central Hall',
+    'Venetian Expo, Level 1, Hall G',
+    'LVCC, Level 1',
+  ])
+    assert.ok(!specificVenue(label));
+  const t = run({
+    primary: direct,
+    targets: [talk('CES27-1903f31948831090'), talk('CES27-be013a98d0fea1bf')],
+  });
+  assert.equal(recommended(t).days[0]!.stops[1]!.movement?.minutes, 0);
+});
+
+it('2~4일 헬스케어 부스 요청에서 하루 후보 수에 갇히지 않고 각 방문을 한 번만 배치합니다', () => {
+  const dates = [six, { date } as const, { date: '2027-01-08' } as const, nine];
+  for (const count of [2, 3, 4]) {
+    const q = { visitDays: dates.slice(0, count), preference: 'booth' as const, density: 'variety' as const };
+    const t = run({ ...q, primary: { goal: 'trends', categories: ['1|198'] } });
+    const p = recommended(t);
+    assert.equal(new Set(p.days.flatMap((d) => d.activityIds)).size, count * 5);
+    assert.ok(p.days.every((d) => d.stops.length === 5));
+    assert.equal(p.price.confirmedUpper, 350);
+    assert.ok(p.searchLimited);
+  }
+  const mixed = run({
+    visitDays: dates,
+    primary: { ...topic('Health'), categories: ['1|198'] },
+    preference: 'booth',
+    density: 'variety',
+  });
+  assert.ok(recommended(mixed).days.every((d) => d.stops.some((s) => s.place.booth)));
+});
+
+it('승인된 외부 행사는 티켓 입력 전까지 구매 보류와 필요한 조치를 안내합니다', () => {
+  const id = 'CES27-2365a195cf12e640';
+  const t = run({ primary: direct, targets: [talk(id)], confirmedAccess: [id] });
+  assert.equal(t.recommendedPlanId, null);
+  assert.equal(t.externalTickets[0]!.additional, 100);
+  assert.match(t.nextAction!, /티켓/);
+});

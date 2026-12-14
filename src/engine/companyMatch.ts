@@ -54,6 +54,8 @@ export interface CompanyCatalog {
   edition: string;
   version: string;
   vocabulary: Readonly<Record<string, readonly string[]>>;
+  /** Only explicit equivalences from the event vocabulary. Other uses require exact evidence. */
+  useCodes?: Readonly<Record<string, string>>;
   registrations: readonly CompanyRegistration[];
 }
 
@@ -121,6 +123,9 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
     throw new Error('요청한 행사와 기업 자료의 개최 회차가 일치하지 않습니다.');
   }
   const products = productKeys(catalog, request);
+  const useKey = (value: string) =>
+    catalog.useCodes && Object.hasOwn(catalog.useCodes, value) ? catalog.useCodes[value]! : value;
+  const requiredUse = request.requiredUse && useKey(request.requiredUse);
   const priority: CompanyMatch[] = [];
   const conditional: CompanyMatch[] = [];
   const seen = new Set<string>();
@@ -155,7 +160,7 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
       }
       if (request.standard && !capability.standards?.includes(request.standard))
         missing.push('요청 규격에 대한 별도 근거가 필요합니다.');
-      if (request.requiredUse && !capability.uses?.includes(request.requiredUse))
+      if (requiredUse && !capability.uses?.some((value) => useKey(value) === requiredUse))
         missing.push('요청하신 사용 환경에 적용할 수 있는지 확인해야 합니다.');
       if (!direct) missing.push('요청 제품에 적용 가능한지 확인해야 합니다.');
       if (capability.supportingRole) {
