@@ -283,7 +283,7 @@ export function opportunities(
         const activityIds = unique([
           ...booths(companyIds),
           ...sessions
-            .filter((a) => direct.some((m) => supportsOccurrence(m, a.facts.program!)))
+            .filter((a) => direct.some((m) => supportsOccurrence(m, a.facts.program!, product)))
             .map((a) => a.id),
         ]);
         const note =
@@ -313,14 +313,32 @@ export function opportunities(
   );
 }
 
-// A speaker affiliation alone cannot establish the subject of a business meeting.
+// Only broad product exploration can use an equivalent official topic. A narrower
+// product (e.g. a vehicle sensor) needs an explicit link, even on a mobility panel.
+const explorationTopics: ReadonlyMap<string, keyof typeof cesChoices.topics> = new Map([
+  ['accessibility', 'Accessibility'],
+  ['audio', 'Audio'],
+  ['health', 'Health'],
+  ['quantum', 'Quantum'],
+  ['wearable', 'Wearables'],
+]);
+
 export function supportsOccurrence(
   match: CompanyMatch,
   occurrence: { id: string; registrations: { id: string }[] },
+  product?: string,
 ) {
-  if (!occurrence.registrations.some((r) => r.id === match.company.id)) return false;
-  const ids = match.capability.occurrenceIds;
-  return ids ? ids.includes(occurrence.id) : match.capability.goal === 'explore';
+  if (match.missing.length || !occurrence.registrations.some((r) => r.id === match.company.id)) return false;
+  const { goal, products, occurrenceIds } = match.capability;
+  if (product && !products.includes(product)) return false;
+  if (occurrenceIds) return occurrenceIds.includes(occurrence.id);
+  if (goal !== 'explore') return false;
+  const topics = program.get(occurrence.id)?.topics;
+  const targets = product ? [product] : products;
+  return targets.length > 0 && targets.every(key => {
+    const topic = explorationTopics.get(key);
+    return !!topic && !!topics?.includes(topic);
+  });
 }
 
 function booths(ids: string[]) {

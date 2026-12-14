@@ -245,3 +245,58 @@ it('사업 품목 코드와 검증된 사용처 동의어만 같은 환경으로
   for (const use of ['P053', '공장', '식품', '외식 운영']) assert.equal(find(use).priority.length, 0);
   assert.throws(() => registrationFor({ ...company, reviewedCapabilities: [{ ...claim, uses: ['P999'] }] }));
 });
+
+it('기업 등록과 제품 근거만으로 주제가 다른 발표를 자동 방문에 넣지 않습니다', () => {
+  const visitDays = [{ date: '2027-01-07' as const }];
+  for (const [product, id] of [
+    ['audio', 'CES27-18f574ebc1d06f79'],
+    ['automotive-testing', 'CES27-611b9ac283c9abac'],
+  ] as const) {
+    const primary = { goal: 'explore' as const, products: [product] };
+    const auto = run({ visitDays, primary });
+    assert.ok(auto.plans.some(p => p.days[0]!.stops.some(s => s.place.booth)));
+    for (const p of auto.plans) assert.ok(!p.days[0]!.stops.some(s => s.occurrenceId === id), product);
+    const manual = run({ visitDays, primary, mode: 'manual', targets: [session(id)] });
+    assert.equal(manual.primaryStatus, 'unmet');
+    const stop = manual.plans.flatMap(p => p.days[0]!.stops).find(s => s.occurrenceId === id);
+    assert.ok(stop?.mismatch);
+    assert.ok(stop.evidence.every(e => e.goal === 'activities'));
+  }
+});
+
+it('역할에 지정된 회차도 시장이 다르면 직접 근거로 쓸 수 없습니다', () => {
+  const occurrence = { id: 'CES27-abc', registrations: [{ id: company.id }] };
+  const record = registrationFor({
+    ...company, reviewedCapabilities: [{ ...claim, occurrenceIds: [occurrence.id] }],
+  });
+  const find = (requiredMarket: string) => matchCompanies(
+    { ...CES_COMPANY_CATALOG, registrations: [record] },
+    { edition: CES_COMPANY_CATALOG.edition, goal: 'distribute', product: 'audio', description: '', requiredMarket },
+  );
+  assert.ok(supportsOccurrence(find('미국').priority[0]!, occurrence));
+  assert.ok(!supportsOccurrence(find('일본').conditional[0]!, occurrence));
+});
+
+it('구형 복수 목적 의뢰의 순위와 직접 선택한 회차 설명에도 기업 소속만 사용하지 않습니다', async () => {
+  const { prepareCesVisit } = await import('../src/events/ces2027/dayPlan.js');
+  const { EXAMPLE_HANBIT } = await import('../src/data/examples.js');
+  const legacy = prepareCesVisit({
+    ...EXAMPLE_HANBIT,
+    productCategory: 'other', productName: '오디오', counterpart: 'product-provider',
+    additionalObjectives: [{
+      productCategory: 'vehicle-sensor', productName: '차량용 센서', counterpart: 'validation-partner',
+      salesMarket: '', note: '', nextStep: 'joint-validation',
+    }],
+  });
+  const id = 'CES27-18f574ebc1d06f79';
+  const activity = legacy.dataset.activities.find(a => a.facts.program?.id === id)!;
+  assert.ok(!legacy.suggestedSessions.has(activity.id));
+  assert.equal(activity.planner.objectiveRank, undefined);
+  const result = run({
+    visitDays: [{ date: '2027-01-07' }], mode: 'manual', targets: [session(id)],
+    primary: { goal: 'trends', categories: ['1|192'] },
+  });
+  const stop = result.plans.flatMap(p => p.days[0]!.stops).find(s => s.occurrenceId === id);
+  assert.ok(stop?.mismatch && stop.companyIds.length);
+  assert.ok(stop.evidence.every(e => e.goal === 'activities'));
+});

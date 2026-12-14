@@ -9,6 +9,7 @@ import { PLAN_CONFIG } from '../../config.js';
 import { applyBoothSelection, planFromSelection } from '../../engine/plan.js';
 import { discoverBooths } from '../../engine/discover.js';
 import { supportsOccurrence } from './intent.js';
+import { productKeys } from '../../engine/companyMatch.js';
 import { matchObjectives } from './objectives.js';
 import { comparePassPlans } from '../../engine/passPlans.js';
 import { createShared, sharedScheduler } from '../../engine/schedule.js';
@@ -32,12 +33,24 @@ function externalHold(a: Activity, brief: Brief, fee: number): string {
     : `주최자 승인은 확보했다고 입력했습니다. 남은 조건: 주최자 티켓 ${usd(fee)} 구매(구매 전). 주최자가 따로 운영하는 외부 행사라 CES 방문 일정에는 넣지 않고 구매 판단에만 반영합니다. ${where}`;
 }
 
+// One registration can play different roles for different objectives. Rank the
+// occurrence only for the objective whose evidence actually supports it.
+export function objectiveSessions(brief: Brief, group: ReturnType<typeof matchObjectives>['groups'][number]) {
+  const matches = group.matches.flatMap(m => m.priority);
+  if (!matches.length) return [];
+  const products = [...productKeys(CES_COMPANY_CATALOG, cesCompanyRequest({ ...brief, ...group.objective }))];
+  return CES_DATASET.activities.flatMap(a => {
+    const row = a.facts.program;
+    return row?.registrations.length && products.length &&
+      matches.some(m => products.every(product => supportsOccurrence(m, row, product))) ? [a.id] : [];
+  });
+}
+
 export function prepareCesVisit(brief: Brief) {
   const request = cesCompanyRequest(brief);
   const {companyMatches, groups:objectiveGroups, rankByRegistration} = matchObjectives(brief);
   const recommended = new Set(companyMatches.priority.map((m) => m.company.id));
-  const suggestedSessions = new Set(CES_DATASET.activities.filter((a) =>
-    a.facts.program && companyMatches.priority.some(m=>supportsOccurrence(m,a.facts.program!))).map((a) => a.id));
+  const suggestedSessions = new Set<string>();
   const eligibleCompanies = new Set([...recommended, ...companyMatches.conditional.map((m) => m.company.id)]);
   const visits = selectedVisits(brief, eligibleCompanies);
   // 현재 조건에서 빠진 기업 활동은 계산에서만 빼고 고객의 선택은 그대로 둔다.
@@ -64,8 +77,11 @@ export function prepareCesVisit(brief: Brief) {
     }
   }
   for (const v of visits) if (v.activityId) linkObjective(v.activityId, v.companyId);
-  for (const a of CES_DATASET.activities)
-    for (const r of a.facts.program?.registrations ?? []) linkObjective(a.id, r.id);
+  for (const group of objectiveGroups)
+    for (const id of objectiveSessions(brief, group)) {
+      suggestedSessions.add(id);
+      if (objectiveGroups.length > 1 && !ranks.has(id)) ranks.set(id, group.rank);
+    }
 
   // Explicitly excluded companies have a separate undo control. A booth-only exclusion stays on its card.
   const hidden = new Set(Object.entries(scheduledBoothIds)
