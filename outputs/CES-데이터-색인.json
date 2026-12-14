@@ -276,6 +276,19 @@
         "데이터 출처.md#companies-05",
         "데이터 출처.md#companies-06"
       ]
+    },
+    {
+      "id": "profile_harvest_20261215",
+      "label": "CES 2027 전시 등록별 공개 프로필 조사본",
+      "status": "확보·검토 대기",
+      "file": "CES2027-프로필-전수-20261215/프로필-수집.json",
+      "collection": "rows",
+      "count": 4267,
+      "unit": "전시 등록 ID",
+      "lookup_by": "exhibitor_id",
+      "used_by": "공개 기업 소개와 도메인 검토 후보",
+      "limit": "제품·역할·참가·판매·현장 활동에 대한 개별 검증 전 자료. 상업적 이용 범위 확인 전.",
+      "evidence_reference": "데이터 출처.md#profile-survey-20261215"
     }
   ],
   "planned": [
