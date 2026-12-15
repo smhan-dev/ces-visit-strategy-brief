@@ -17,8 +17,11 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const path = '/admin/event-changes';
 const source = 'https://example.org/ces-review-fixture';
 const checked = '2026-12-14';
+const fixtureCount = 64;
+const directoryOnlyId = 'operator-fixture-directory-only';
+const profileLink = id => 'https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=' + id;
 
-function checkout(parent, name, role, price, withdraw) {
+async function checkout(parent, name, role, price, withdraw) {
   const release = join(parent, name);
   mkdirSync(release);
   for (const item of ['dist', 'outputs', 'scripts', 'server', 'src', 'package.json'])
@@ -32,17 +35,40 @@ function checkout(parent, name, role, price, withdraw) {
   const write = (id, value) => writeFileSync(file(id), JSON.stringify(value));
   const directory = read('directory');
   const evidence = read('company_evidence_2027');
-  const originalCount = evidence.companies.length;
-  for (let i = originalCount; i < 800; i++) {
-    const id = 'operator-fixture-' + i;
+  const mapped = read('mapped_booths');
+  const existing = new Set(directory.exhibitors.map(row => row.exhibitor_id));
+  const reviewedIds = evidence.companies
+    .filter(row => existing.has(row.exhibitor_id) && !row.directory_only)
+    .map(row => row.exhibitor_id);
+  const fixtures = [];
+  for (let i = 0; i < fixtureCount; i++) {
+    const id = 'operator-fixture-reviewed-' + i;
+    assert.ok(!existing.has(id));
     const company = '운영 검수용 가상 기업 ' + i;
     directory.exhibitors.push({ exhibitor_id: id, official_name: company, categories: [] });
     evidence.companies.push({
-      exhibitor_id: id, directory_url: 'https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=' + id,
+      exhibitor_id: id, directory_url: profileLink(id),
       checked_at: checked, product_or_role: { text: '규모 검수용 근거', source, section: '가상 기업' },
     });
+    fixtures.push(id);
   }
+  // A mapped exhibitor with only an official category must have a booth row.
+  // It must never become editable product evidence or a trade role.
+  const directoryName = '명부 탐색 전용 가상 기업';
+  assert.ok(!existing.has(directoryOnlyId));
+  const usedBooths = new Set(mapped.assignments.map(row => row.location));
+  let boothNumber = 90000;
+  while (usedBooths.has(String(boothNumber))) boothNumber++;
+  directory.exhibitors.push({ exhibitor_id: directoryOnlyId, official_name: directoryName, categories: ['1|215'] });
+  mapped.assignments.push({
+    exhibitor_id: directoryOnlyId, name: directoryName, location: String(boothNumber),
+    map_area: 'LVCC, West Hall and Diamond Lot',
+    map_url: 'https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1',
+    detail_url: profileLink(directoryOnlyId), status: '배정 및 같은 도면에서 동일 번호 확인',
+  });
   dataset('directory').count = directory.exhibitors.length;
+  dataset('mapped_booths').count = mapped.assignments.length;
+  dataset('company_evidence_2027').count = evidence.companies.length;
   const target = evidence.companies.find((c) => c.exhibitor_id === role.target.id);
   if (withdraw) {
     target.reviewed_capabilities.splice(role.target.index, 1);
@@ -57,6 +83,7 @@ function checkout(parent, name, role, price, withdraw) {
   writeFileSync(indexPath, JSON.stringify(index));
   write('directory', directory);
   write('company_evidence_2027', evidence);
+  write('mapped_booths', mapped);
   try {
     execFileSync(process.execPath, ['scripts/refresh-ces.mjs'], { cwd: release, timeout: 15000, stdio: 'pipe' });
   } catch {
@@ -70,10 +97,11 @@ function checkout(parent, name, role, price, withdraw) {
   const versionFile = join(release, 'dist/assets/js/events/ces2027/request.js');
   const versionSource = readFileSync(versionFile, 'utf8');
   writeFileSync(versionFile, versionSource.replace(cesVersion.ledger, 'operator-fixture-' + name));
-  return import(pathToFileURL(join(release, 'server/api.mjs')).href);
+  const { createApi } = await import(pathToFileURL(join(release, 'server/api.mjs')).href);
+  return { createApi, reviewedIds, fixtures };
 }
 
-test('800개 기업을 묶어 반영할 때 승인 항목과 과거 상담본을 검증합니다', { timeout: 90000 }, async (t) => {
+test('기업 근거를 일괄 반영할 때 승인 항목과 과거 상담본을 검증합니다', { timeout: 90000 }, async (t) => {
   const temp = mkdtempSync(join(tmpdir(), 'ces-rollout-'));
   const directory = join(temp, 'db');
   const db = openDatabase(directory);
@@ -93,9 +121,10 @@ test('800개 기업을 묶어 반영할 때 승인 항목과 과거 상담본을
     rmSync(temp, { recursive: true, force: true });
   });
   async function activate(release) {
-    const { createApi: next } = await release;
+    const { createApi: next, reviewedIds, fixtures } = await release;
     api.close();
     api = next(directory, mail);
+    return { reviewedIds, fixtures };
   }
   async function login(name, roles) {
     const email = name + '@example.org';
@@ -178,16 +207,29 @@ test('800개 기업을 묶어 반영할 때 승인 항목과 과거 상담본을
   assert.deepEqual(roleChange.preview.impact, { count: 1, earlier: 0 });
   assert.ok(!roleChange.preview.comparison.after.activities.includes('booth-dspace'));
 
-  await activate(checkout(temp, 'unrelated', role, price, false));
+  const expected = await activate(checkout(temp, 'unrelated', role, price, false));
   const expanded = await editor(path);
-  assert.equal(expanded.rows.filter((r) => r.target.kind === 'company').length, 800);
+  const companyIds = (rows) => rows.filter(r => r.target.kind === 'company').map(r => r.target.id).sort();
+  const assertExpansion = ({ rows }, { reviewedIds, fixtures }) => {
+    assert.equal(fixtures.length, fixtureCount);
+    assert.deepEqual(companyIds(rows), [...reviewedIds, ...fixtures].sort());
+    assert.deepEqual(
+      rows.filter(row => row.target.id === directoryOnlyId).map(row => row.target.kind),
+      ['booth'],
+    );
+    const added = rows.filter(row => row.target.kind === 'company' && fixtures.includes(row.target.id));
+    assert.ok(added.every(row => row.before === '규모 검수용 근거' && row.source === source));
+  };
+  assert.deepEqual(companyIds(rows), expected.reviewedIds.sort());
+  assertExpansion(expanded, expected);
   for (const change of [roleChange, priceChange]) {
     assert.equal(expanded.changes.find((c) => c.id === change.id).canVerify, false);
     await reviewer(change.endpoint + '/verify', {}, 409);
   }
 
-  await activate(checkout(temp, 'bundled', role, price, true));
+  const bundled = await activate(checkout(temp, 'bundled', role, price, true));
   const released = await editor(path);
+  assertExpansion(released, bundled);
   for (const change of [roleChange, priceChange]) {
     assert.notEqual(released.version.snapshot, change.preview.comparison.after.snapshot);
     assert.equal(released.changes.find((c) => c.id === change.id).canVerify, true);
@@ -222,7 +264,7 @@ test('800개 기업을 묶어 반영할 때 승인 항목과 과거 상담본을
   assert.deepEqual(reopened.stops, oldPlan.stops);
   const updated = await editor(path + '/preview', {
     key: price.key, version: released.version, action: 'edit', after: '372',
-    source, section: '가상 정가표', checked, reason: '800개 기업 원장에서 후속 변경 검수',
+    source, section: '가상 정가표', checked, reason: '기업 근거 일괄 반영 후속 변경 검수',
   });
   assert.equal(updated.comparison.before.snapshot, released.version.snapshot);
   assert.notEqual(updated.comparison.after.snapshot, released.version.snapshot);

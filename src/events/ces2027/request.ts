@@ -30,7 +30,7 @@ export function snapshotId(facts: unknown): string {
 
 export const cesVersion = {
   editionId: 'ces-2027',
-  ledger: '9827021dc846be569315e876d99c9e26b57933a0',
+  ledger: '40cd4c8fa0c575b81cde288da110865c7aa8ad9f',
   vocabulary: profileVocabulary.version,
   rules: '2026-12-15.5',
   snapshot: snapshotId([

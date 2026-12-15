@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-15T17:03:13+09:00",
+  "as_of": "2026-12-15T18:12:22+09:00",
   "purpose": "서비스를 설계할 때 어느 원장과 수집 계획을 참조할지 찾는 내부 색인. 경로는 outputs 기준. 업무 데이터의 원본은 각 원장.",
   "datasets": [
     {
@@ -224,7 +224,7 @@
       "status": "2026-12-15 · 등록별 출처 및 역할 검토",
       "file": "CES2027-갱신-20261214/기업근거.json",
       "collection": "companies",
-      "count": 742,
+      "count": 1545,
       "unit": "전시 등록 ID",
       "lookup_by": "exhibitor_id, occurrence_refs[].id",
       "used_by": "회사별 방문 이유와 문의 안내",
@@ -239,7 +239,8 @@
         "데이터 출처.md#business-20261214",
         "데이터 출처.md#company-review-20261215",
         "데이터 출처.md#source-review-1215",
-        "데이터 출처.md#trade-application-1215"
+        "데이터 출처.md#trade-application-1215",
+        "데이터 출처.md#profile-sweep-1215"
       ]
     },
     {

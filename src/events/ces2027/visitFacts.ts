@@ -16244,6 +16244,16459 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
+    "id": "00130000008RpsFAAS",
+    "places": [
+      {
+        "number": "Bellagio Hospitality Suites",
+        "site": "Bellagio Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=MM",
+        "floor": "MM",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RqCbAAK",
+    "places": [
+      {
+        "number": "27321",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RqFhAAK",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RqXSAA0",
+    "places": [
+      {
+        "number": "26026",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RqkwAAC",
+    "places": [
+      {
+        "number": "N111",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RqlrAAC",
+    "places": [
+      {
+        "number": "Suite 29-310",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Suite 29-312",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008Rr71AAC",
+    "places": [
+      {
+        "number": "7073",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RrfbAAC",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Venetian Palazzo Hospitality Suites 2",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008Rrz8AAC",
+    "places": [
+      {
+        "number": "Resorts World Hospitality Suites",
+        "site": "Resorts World",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=TT",
+        "floor": "TT",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RsFUAA0",
+    "places": [
+      {
+        "number": "Fontainebleau Hospitality Suites",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RsGjAAK",
+    "places": [
+      {
+        "number": "6175",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RsGkAAK",
+    "places": [
+      {
+        "number": "26040",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "00130000008RscnAAC",
+    "places": [
+      {
+        "number": "Bellini 2105",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Bellini 2106",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000000H2yfVAAR",
+    "places": [
+      {
+        "number": "52853",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000000NLXjqAAH",
+    "places": [
+      {
+        "number": "10905",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000000k539uAAA",
+    "places": [
+      {
+        "number": "52065",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001BpcBjAAJ",
+    "places": [
+      {
+        "number": "W324",
+        "site": "LVCC, West Level 3, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=RR&level=3",
+        "floor": "RR",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001JxrIhAAJ",
+    "places": [
+      {
+        "number": "15938",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001JxrIqAAJ",
+    "places": [
+      {
+        "number": "Suite 29-209",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYV08AAH",
+    "places": [
+      {
+        "number": "23041",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYV4ZAAX",
+    "places": [
+      {
+        "number": "28603",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYV5DAAX",
+    "places": [
+      {
+        "number": "27848",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYV7dAAH",
+    "places": [
+      {
+        "number": "30232",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYV7fAAH",
+    "places": [
+      {
+        "number": "27148",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYV8jAAH",
+    "places": [
+      {
+        "number": "Primrose 1",
+        "site": "C Space Campus, ARIA - East Level 3",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=DD&level=3",
+        "floor": "DD",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Primrose 2",
+        "site": "C Space Campus, ARIA - East Level 3",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=DD&level=3",
+        "floor": "DD",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVA3AAP",
+    "places": [
+      {
+        "number": "27744",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVAFAA5",
+    "places": [
+      {
+        "number": "13707",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVBrAAP",
+    "places": [
+      {
+        "number": "20836",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVCYAA5",
+    "places": [
+      {
+        "number": "W202",
+        "site": "LVCC, West Level 2, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=EE&level=2",
+        "floor": "EE",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVHYAA5",
+    "places": [
+      {
+        "number": "51423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVIeAAP",
+    "places": [
+      {
+        "number": "26029",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVImAAP",
+    "places": [
+      {
+        "number": "31106",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVIpAAP",
+    "places": [
+      {
+        "number": "21541",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVJ3AAP",
+    "places": [],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVJ6AAP",
+    "places": [
+      {
+        "number": "Suite 29-315",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVJAAA5",
+    "places": [
+      {
+        "number": "30300",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVJTAA5",
+    "places": [
+      {
+        "number": "35111",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVJyAAP",
+    "places": [
+      {
+        "number": "6618",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVK2AAP",
+    "places": [
+      {
+        "number": "52162",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVKJAA5",
+    "places": [
+      {
+        "number": "31348",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVKNAA5",
+    "places": [
+      {
+        "number": "31236",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVLJAA5",
+    "places": [
+      {
+        "number": "31156",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVM0AAP",
+    "places": [
+      {
+        "number": "28009",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVMRAA5",
+    "places": [
+      {
+        "number": "Suite 30-223",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVNdAAP",
+    "places": [
+      {
+        "number": "31766",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVPMAA5",
+    "places": [
+      {
+        "number": "26048",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVQ3AAP",
+    "places": [
+      {
+        "number": "27314",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVQJAA5",
+    "places": [
+      {
+        "number": "28246",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVR2AAP",
+    "places": [
+      {
+        "number": "27545",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVRsAAP",
+    "places": [
+      {
+        "number": "30235",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVU9AAP",
+    "places": [
+      {
+        "number": "30332",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVV1AAP",
+    "places": [
+      {
+        "number": "21129",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVVYAA5",
+    "places": [
+      {
+        "number": "53815",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Bassano 2705",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Suite 35-305",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMEMAA3",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMG3AAN",
+    "places": [
+      {
+        "number": "25537",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMHkAAN",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMJ3AAN",
+    "places": [
+      {
+        "number": "35957",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMMzAAN",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMPrAAN",
+    "places": [
+      {
+        "number": "Lido 3101A",
+        "site": "Venetian Campus, Venetian Expo, Level 3 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=H&level=3",
+        "floor": "H",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Lido 3101B",
+        "site": "Venetian Campus, Venetian Expo, Level 3 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=H&level=3",
+        "floor": "H",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMTJAA3",
+    "places": [
+      {
+        "number": "6829",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "6877",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMV2AAN",
+    "places": [
+      {
+        "number": "3401",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMXeAAN",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Wynn Encore Hospitality Suites 2",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMZKAA3",
+    "places": [
+      {
+        "number": "28537",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMa4AAF",
+    "places": [
+      {
+        "number": "26734",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMaWAAV",
+    "places": [
+      {
+        "number": "53959",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMbDAAV",
+    "places": [
+      {
+        "number": "30213",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMeKAAV",
+    "places": [
+      {
+        "number": "21914",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMfUAAV",
+    "places": [
+      {
+        "number": "Aria Hospitality Suites",
+        "site": "C Space Campus, ARIA, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AA",
+        "floor": "AA",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMl6AAF",
+    "places": [
+      {
+        "number": "Fontainebleau Hospitality Suites",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMrGAAV",
+    "places": [
+      {
+        "number": "36123",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaNAoAAN",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaNCsAAN",
+    "places": [
+      {
+        "number": "5261",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaNvwAAF",
+    "places": [
+      {
+        "number": "Suite 35-209",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaOFiAAN",
+    "places": [
+      {
+        "number": "Bellagio Hospitality Suites",
+        "site": "Bellagio Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=MM",
+        "floor": "MM",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Bellagio Hospitality Suites 2",
+        "site": "Bellagio Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=MM",
+        "floor": "MM",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaOGyAAN",
+    "places": [
+      {
+        "number": "Veronese 2402",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KbijCAAR",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Wynn Encore Hospitality Suites 2",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Wynn Encore Hospitality Suites 3",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Wynn Encore Hospitality Suites 4",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001Kc9M9AAJ",
+    "places": [
+      {
+        "number": "30800",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001LVI7dAAH",
+    "places": [
+      {
+        "number": "Veronese 2506",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001LVe0wAAD",
+    "places": [
+      {
+        "number": "Suite 35-203",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Suite 35-207",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001LYKehAAH",
+    "places": [
+      {
+        "number": "28339",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001LYiA6AAL",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001MeUUaAAN",
+    "places": [
+      {
+        "number": "W317",
+        "site": "LVCC, West Level 3, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=RR&level=3",
+        "floor": "RR",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "W318",
+        "site": "LVCC, West Level 3, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=RR&level=3",
+        "floor": "RR",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "W319",
+        "site": "LVCC, West Level 3, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=RR&level=3",
+        "floor": "RR",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "W321",
+        "site": "LVCC, West Level 3, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=RR&level=3",
+        "floor": "RR",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001MeZsnAAF",
+    "places": [
+      {
+        "number": "51239",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001Mewf6AAB",
+    "places": [
+      {
+        "number": "Suite 29-201",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001MgdChAAJ",
+    "places": [
+      {
+        "number": "Royal 11-12",
+        "site": "Fontainebleau, Level 6",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=G&level=6",
+        "floor": "G",
+        "level": "6",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001Mhct3AAB",
+    "places": [
+      {
+        "number": "40074",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001N8WRIAA3",
+    "places": [
+      {
+        "number": "11935",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001N8WXuAAN",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001N8bYzAAJ",
+    "places": [
+      {
+        "number": "21533",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001N9IpvAAF",
+    "places": [
+      {
+        "number": "21136",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001N9Zo8AAF",
+    "places": [
+      {
+        "number": "4168",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001N9iwHAAR",
+    "places": [
+      {
+        "number": "30841",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001N9jUGAAZ",
+    "places": [
+      {
+        "number": "Suite 29-326",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NAzQ3AAL",
+    "places": [
+      {
+        "number": "31632",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NB0rMAAT",
+    "places": [
+      {
+        "number": "54559",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NB4sEAAT",
+    "places": [
+      {
+        "number": "31153",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NBH9WAAX",
+    "places": [
+      {
+        "number": "51452",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NrxCoAAJ",
+    "places": [
+      {
+        "number": "Suite 30-233",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NuJb5AAF",
+    "places": [
+      {
+        "number": "13209",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001P7y5dAAB",
+    "places": [
+      {
+        "number": "54612",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001P8ScyAAF",
+    "places": [
+      {
+        "number": "40021",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001Q5wRzQAJ",
+    "places": [
+      {
+        "number": "4369",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001QBhpZQAT",
+    "places": [
+      {
+        "number": "Suite 30-221",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001QDhIKQA1",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001QkJHCQA3",
+    "places": [
+      {
+        "number": "22159",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001Ql4j9QAB",
+    "places": [
+      {
+        "number": "53555",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001RALGDQA5",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001RBRfLQAX",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001SOhE8QAL",
+    "places": [
+      {
+        "number": "N233",
+        "site": "LVCC, North Level 2 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=E&level=2",
+        "floor": "E",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001TOM8JQAX",
+    "places": [
+      {
+        "number": "Suite 35-112",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Suite 35-309",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Suite 35-310",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001TOaMTQA1",
+    "places": [],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001TOpohQAD",
+    "places": [
+      {
+        "number": "28524",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001UJz8tQAD",
+    "places": [
+      {
+        "number": "41244",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001UaPmiQAF",
+    "places": [
+      {
+        "number": "12331",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001UabotQAB",
+    "places": [
+      {
+        "number": "31754",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001Uad3fQAB",
+    "places": [
+      {
+        "number": "53417",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001UavaSQAR",
+    "places": [
+      {
+        "number": "20948",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001UbIlXQAV",
+    "places": [
+      {
+        "number": "51671",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001UbQ6FQAV",
+    "places": [
+      {
+        "number": "4877",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001VJssVQAT",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001VKmuiQAD",
+    "places": [
+      {
+        "number": "Fontainebleau Hospitality Suites",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001VL75HQAT",
+    "places": [
+      {
+        "number": "54123q",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001VMVmCQAX",
+    "places": [
+      {
+        "number": "Fontainebleau Hospitality Suites",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Fontainebleau Hospitality Suites 2",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Fontainebleau Hospitality Suites 3",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001VMgtsQAD",
+    "places": [
+      {
+        "number": "27645",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001W5ZEYQA3",
+    "places": [
+      {
+        "number": "20160",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001W600aQAB",
+    "places": [
+      {
+        "number": "52352",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001W664nQAB",
+    "places": [
+      {
+        "number": "Suite 29-322",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001WK4BkQAL",
+    "places": [
+      {
+        "number": "52529",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001WrwzcQAB",
+    "places": [
+      {
+        "number": "31335",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001WrxEcQAJ",
+    "places": [
+      {
+        "number": "52623",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001XVYGGQA5",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001XX2DvQAL",
+    "places": [
+      {
+        "number": "N112",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001Xq9PGQAZ",
+    "places": [
+      {
+        "number": "3741",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Suite 35-111",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "W206",
+        "site": "LVCC, West Level 2, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=EE&level=2",
+        "floor": "EE",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001XqHb6QAF",
+    "places": [
+      {
+        "number": "21757",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001XqKGuQAN",
+    "places": [
+      {
+        "number": "10512",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001XrcvXQAR",
+    "places": [
+      {
+        "number": "60400",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001XrmxiQAB",
+    "places": [
+      {
+        "number": "51959",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YUsd5QAD",
+    "places": [
+      {
+        "number": "54115",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YV5YqQAL",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YWbGhQAL",
+    "places": [
+      {
+        "number": "3361",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YYSOFQA5",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YYThDQAX",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001ZVbqdQAD",
+    "places": [
+      {
+        "number": "Resorts World Hospitality Suites",
+        "site": "Resorts World",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=TT",
+        "floor": "TT",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Resorts World Hospitality Suites 2",
+        "site": "Resorts World",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=TT",
+        "floor": "TT",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001ZWDRoQAP",
+    "places": [
+      {
+        "number": "56632",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a0oyxQAA",
+    "places": [
+      {
+        "number": "31306",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a0y5oQAA",
+    "places": [
+      {
+        "number": "Resorts World Hospitality Suites",
+        "site": "Resorts World",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=TT",
+        "floor": "TT",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a0z5XQAQ",
+    "places": [
+      {
+        "number": "N110",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a1PcdQAE",
+    "places": [
+      {
+        "number": "27844",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a1WrSQAU",
+    "places": [
+      {
+        "number": "24108",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a1rKtQAI",
+    "places": [
+      {
+        "number": "4469",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a21CXQAY",
+    "places": [
+      {
+        "number": "Suite 29-325",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a29onQAA",
+    "places": [
+      {
+        "number": "26948",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001aJDFFQA4",
+    "places": [
+      {
+        "number": "56029",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001axOPiQAM",
+    "places": [
+      {
+        "number": "26015",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001axQuIQAU",
+    "places": [
+      {
+        "number": "35908",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eX9xKQAS",
+    "places": [
+      {
+        "number": "30339",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eXuIDQA0",
+    "places": [
+      {
+        "number": "28549",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eYON8QAO",
+    "places": [
+      {
+        "number": "Suite 29-124",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eYfU1QAK",
+    "places": [
+      {
+        "number": "Suite 29-120",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eYgJdQAK",
+    "places": [
+      {
+        "number": "6252",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eYtNpQAK",
+    "places": [
+      {
+        "number": "13331",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eZGKyQAO",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eg6kbQAA",
+    "places": [
+      {
+        "number": "16031",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eg9gwQAA",
+    "places": [
+      {
+        "number": "4069",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001egFQ6QAM",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001egKv5QAE",
+    "places": [
+      {
+        "number": "31941",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001egL0xQAE",
+    "places": [
+      {
+        "number": "30640",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001egn3kQAA",
+    "places": [
+      {
+        "number": "14738",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eh4eTQAQ",
+    "places": [
+      {
+        "number": "50759",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001hDsxYQAS",
+    "places": [
+      {
+        "number": "Suite 29-311",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001gaJuuQAE",
+    "places": [
+      {
+        "number": "36318",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001gaUTAQA2",
+    "places": [
+      {
+        "number": "54848",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001gadMLQAY",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001gakrgQAA",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001vEAAJQA4",
+    "places": [
+      {
+        "number": "21934",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001vEBYkQAO",
+    "places": [
+      {
+        "number": "52832",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9EoQAI",
+    "places": [
+      {
+        "number": "54547",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9HTQAY",
+    "places": [
+      {
+        "number": "30856",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9LWQAY",
+    "places": [
+      {
+        "number": "31759",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9NxQAI",
+    "places": [
+      {
+        "number": "53973",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9RmQAI",
+    "places": [
+      {
+        "number": "15431",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9T1QAI",
+    "places": [
+      {
+        "number": "30242",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9YZQAY",
+    "places": [
+      {
+        "number": "31266",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9cEQAQ",
+    "places": [
+      {
+        "number": "28244",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9gYQAQ",
+    "places": [
+      {
+        "number": "30652",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9mrQAA",
+    "places": [
+      {
+        "number": "31735",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9ohQAA",
+    "places": [
+      {
+        "number": "26548",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9roQAA",
+    "places": [
+      {
+        "number": "FL-26",
+        "site": "Fontainebleau, CES Foundry, Level 4",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AAA&level=4",
+        "floor": "AAA",
+        "level": "4",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001znIf8QAE",
+    "places": [
+      {
+        "number": "20748",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zncu7QAA",
+    "places": [
+      {
+        "number": "21862",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002HbzXSQAZ",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002JH6ZhQAL",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002JHpJcQAL",
+    "places": [
+      {
+        "number": "52745",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002JJ0XDQA1",
+    "places": [
+      {
+        "number": "50123",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002Ws5gJQAR",
+    "places": [
+      {
+        "number": "52311",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002mBR2IQAW",
+    "places": [
+      {
+        "number": "24631",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "N102",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002mBgMYQA0",
+    "places": [
+      {
+        "number": "51226",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002uhRZNQA2",
+    "places": [
+      {
+        "number": "40708",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002uiRhMQAU",
+    "places": [
+      {
+        "number": "21529",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000036qWHHQA2",
+    "places": [
+      {
+        "number": "11522",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "N105",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000036r1wGQAQ",
+    "places": [
+      {
+        "number": "31362",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Avrp1QAB",
+    "places": [
+      {
+        "number": "30345",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003AxS1IQAV",
+    "places": [
+      {
+        "number": "21860",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Iv9i2QAB",
+    "places": [
+      {
+        "number": "Titian 2201A",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003IxHLMQA3",
+    "places": [
+      {
+        "number": "31633",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Q1No3QAF",
+    "places": [
+      {
+        "number": "31336",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Q4fMKQAZ",
+    "places": [
+      {
+        "number": "10326",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Q4fMMQAZ",
+    "places": [
+      {
+        "number": "50759",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Q4wz3QAB",
+    "places": [
+      {
+        "number": "35926",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003TfZlYQAV",
+    "places": [
+      {
+        "number": "62643",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003TfxHxQAJ",
+    "places": [
+      {
+        "number": "6169",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003ThX74QAF",
+    "places": [
+      {
+        "number": "15117",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003ThaajQAB",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Zcm97QAB",
+    "places": [
+      {
+        "number": "Suite 29-222",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003ZcqN2QAJ",
+    "places": [
+      {
+        "number": "Resorts World Hospitality Suites",
+        "site": "Resorts World",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=TT",
+        "floor": "TT",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Resorts World Hospitality Suites 2",
+        "site": "Resorts World",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=TT",
+        "floor": "TT",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Resorts World Hospitality Suites 3",
+        "site": "Resorts World",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=TT",
+        "floor": "TT",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003guOjjQAE",
+    "places": [
+      {
+        "number": "52332",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003lwKUKQA2",
+    "places": [
+      {
+        "number": "50732",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003pPC1CQAW",
+    "places": [
+      {
+        "number": "52548",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003pQanFQAS",
+    "places": [
+      {
+        "number": "55144",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003pQkzCQAS",
+    "places": [
+      {
+        "number": "31138",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003pR7rtQAC",
+    "places": [
+      {
+        "number": "Aria Hospitality Suites",
+        "site": "C Space Campus, ARIA, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AA",
+        "floor": "AA",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003sqBSzQAM",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003wZAkfQAG",
+    "places": [
+      {
+        "number": "54112",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003wZSE3QAO",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003wZda7QAC",
+    "places": [
+      {
+        "number": "21145",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003wZih4QAC",
+    "places": [
+      {
+        "number": "31125",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003waNGbQAM",
+    "places": [
+      {
+        "number": "52049",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003wafSoQAI",
+    "places": [
+      {
+        "number": "60801",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003wamrQQAQ",
+    "places": [
+      {
+        "number": "Suite 29-116",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000042F52yQAC",
+    "places": [
+      {
+        "number": "10318",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000042FPDNQA4",
+    "places": [
+      {
+        "number": "51532",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046BClQQAW",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046BFfKQAW",
+    "places": [
+      {
+        "number": "31115",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046BUjbQAG",
+    "places": [
+      {
+        "number": "41519",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046OMZpQAO",
+    "places": [
+      {
+        "number": "52616",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046P9w6QAC",
+    "places": [
+      {
+        "number": "14324",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046PvXyQAK",
+    "places": [
+      {
+        "number": "W314",
+        "site": "LVCC, West Level 3, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=RR&level=3",
+        "floor": "RR",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046QUkMQAW",
+    "places": [
+      {
+        "number": "5677",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000002Kd5hIAC",
+    "places": [
+      {
+        "number": "Suite 29-122",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000002KyTWIA0",
+    "places": [
+      {
+        "number": "30268",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000002QjQAIA0",
+    "places": [
+      {
+        "number": "24145",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000002Y3IVIA0",
+    "places": [
+      {
+        "number": "Veronese 2501B",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000002f24jIAA",
+    "places": [
+      {
+        "number": "Suite 29-130",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp0000033QViIAM",
+    "places": [
+      {
+        "number": "30254",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp0000039Jg4IAE",
+    "places": [
+      {
+        "number": "55535",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000003BQjqIAG",
+    "places": [
+      {
+        "number": "50759",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000003GaPDIA0",
+    "places": [
+      {
+        "number": "7168",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000003HppBIAS",
+    "places": [
+      {
+        "number": "28525",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000003KL51IAG",
+    "places": [
+      {
+        "number": "35227",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000003NsNpIAK",
+    "places": [
+      {
+        "number": "10723",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000003QNaNIAW",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000004QIexIAG",
+    "places": [
+      {
+        "number": "56227",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000005lF7DIAU",
+    "places": [
+      {
+        "number": "Fontainebleau Hospitality Suites",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000AED4XIAX",
+    "places": [
+      {
+        "number": "52371",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000Az6lyIAB",
+    "places": [
+      {
+        "number": "52552",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000DORtGIAX",
+    "places": [
+      {
+        "number": "Suite 29-119",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000DgPP8IAN",
+    "places": [
+      {
+        "number": "3320",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000E8BeJIAV",
+    "places": [
+      {
+        "number": "30850",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000EtBSdIAN",
+    "places": [
+      {
+        "number": "15135",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000G1LEAIA3",
+    "places": [
+      {
+        "number": "14315",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000HWnwfIAD",
+    "places": [
+      {
+        "number": "30226",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000HkE6FIAV",
+    "places": [
+      {
+        "number": "20145",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000HuTtaIAF",
+    "places": [
+      {
+        "number": "10333",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000IIEGhIAP",
+    "places": [
+      {
+        "number": "30668",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000IIbtBIAT",
+    "places": [
+      {
+        "number": "30465",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000L1sLjIAJ",
+    "places": [
+      {
+        "number": "31650",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000LJxUzIAL",
+    "places": [
+      {
+        "number": "28441",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000Lsk6fIAB",
+    "places": [
+      {
+        "number": "23246",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000R9bglIAB",
+    "places": [
+      {
+        "number": "54726",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000TCFIjIAP",
+    "places": [
+      {
+        "number": "54569",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000TEBm5IAH",
+    "places": [
+      {
+        "number": "31368",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000TXE3WIAX",
+    "places": [
+      {
+        "number": "Suite 29-211",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000Ywhk9IAB",
+    "places": [
+      {
+        "number": "30462",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000a8t2cIAA",
+    "places": [
+      {
+        "number": "35720",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000bOWz7IAG",
+    "places": [
+      {
+        "number": "54607",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000cROy1IAG",
+    "places": [
+      {
+        "number": "62100",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000ddbMVIAY",
+    "places": [
+      {
+        "number": "12506",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000dfwkrIAA",
+    "places": [
+      {
+        "number": "13120",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000f8YwAIAU",
+    "places": [
+      {
+        "number": "13938",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000fbmChIAI",
+    "places": [
+      {
+        "number": "56232",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000hiBv3IAE",
+    "places": [
+      {
+        "number": "36732",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000hpztVIAQ",
+    "places": [
+      {
+        "number": "51962",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000hqD0WIAU",
+    "places": [
+      {
+        "number": "28418",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000hsG5TIAU",
+    "places": [
+      {
+        "number": "50732",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000ht2ohIAA",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000hzcJ0IAI",
+    "places": [
+      {
+        "number": "21062",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000jQekkIAC",
+    "places": [
+      {
+        "number": "35702",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000jSXf6IAG",
+    "places": [
+      {
+        "number": "20958",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000kPbOVIA0",
+    "places": [
+      {
+        "number": "10518",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000kpW1nIAE",
+    "places": [
+      {
+        "number": "35314",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000kruUsIAI",
+    "places": [
+      {
+        "number": "53362",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000ksOVtIAM",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000lS6sEIAS",
+    "places": [
+      {
+        "number": "36424",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000nZAbNIAW",
+    "places": [
+      {
+        "number": "35155",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000nd4ItIAI",
+    "places": [
+      {
+        "number": "41220",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000nmB0CIAU",
+    "places": [
+      {
+        "number": "50759",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000noLQ1IAM",
+    "places": [
+      {
+        "number": "50765",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000nsqhaIAA",
+    "places": [
+      {
+        "number": "41543",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000nyueEIAQ",
+    "places": [
+      {
+        "number": "14924",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000o003FIAQ",
+    "places": [
+      {
+        "number": "62817",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000pkia9IAA",
+    "places": [
+      {
+        "number": "56543",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000ys1iAIAQ",
+    "places": [
+      {
+        "number": "21262",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000yv0omIAA",
+    "places": [
+      {
+        "number": "11535",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000zUolsIAC",
+    "places": [
+      {
+        "number": "N235",
+        "site": "LVCC, North Level 2 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=E&level=2",
+        "floor": "E",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000zZzyLIAS",
+    "places": [
+      {
+        "number": "30010",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000ztl1bIAA",
+    "places": [
+      {
+        "number": "51566",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp0000116ejHIAQ",
+    "places": [
+      {
+        "number": "26529",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000012UYPEIA4",
+    "places": [
+      {
+        "number": "10523",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000012UvGvIAK",
+    "places": [
+      {
+        "number": "30056",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000014EH2xIAG",
+    "places": [
+      {
+        "number": "12703",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000016WXrOIAW",
+    "places": [
+      {
+        "number": "28330",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001887FUIAY",
+    "places": [
+      {
+        "number": "26721",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000018XkqIIAS",
+    "places": [
+      {
+        "number": "56033",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001A0OjJIAV",
+    "places": [
+      {
+        "number": "51471",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ADLRsIAP",
+    "places": [
+      {
+        "number": "31638",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001AVduuIAD",
+    "places": [
+      {
+        "number": "6661",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001As0ZWIAZ",
+    "places": [
+      {
+        "number": "16128",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001B11g3IAB",
+    "places": [
+      {
+        "number": "FT-03",
+        "site": "Fontainebleau, CES Foundry, Level 4",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AAA&level=4",
+        "floor": "AAA",
+        "level": "4",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001BGg3WIAT",
+    "places": [
+      {
+        "number": "12931",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "N103",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001BJyjHIAT",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Wynn Encore Hospitality Suites 2",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001BKbEHIA1",
+    "places": [
+      {
+        "number": "5477",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001CTHNCIA5",
+    "places": [
+      {
+        "number": "52952",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001DcnawIAB",
+    "places": [
+      {
+        "number": "25531",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001F4QNrIAN",
+    "places": [
+      {
+        "number": "28136",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001F8BekIAF",
+    "places": [
+      {
+        "number": "12913",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001FOCF3IAP",
+    "places": [
+      {
+        "number": "16103",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001FYrLkIAL",
+    "places": [
+      {
+        "number": "12123",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001FbzZjIAJ",
+    "places": [
+      {
+        "number": "31838",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001G5xFRIAZ",
+    "places": [
+      {
+        "number": "22162",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001GX9UbIAL",
+    "places": [
+      {
+        "number": "31627",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001GXALhIAP",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001GXGfVIAX",
+    "places": [
+      {
+        "number": "54403",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001GcGIEIA3",
+    "places": [
+      {
+        "number": "55226",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001Gs8S5IAJ",
+    "places": [
+      {
+        "number": "40714",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001HXUA0IAP",
+    "places": [
+      {
+        "number": "51752",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001Ir8uDIAR",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001IufX6IAJ",
+    "places": [
+      {
+        "number": "Suite 29-309",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001JDaa9IAD",
+    "places": [
+      {
+        "number": "53162",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001K8esSIAR",
+    "places": [
+      {
+        "number": "10515",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001LPG52IAH",
+    "places": [
+      {
+        "number": "52747",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001LXayzIAD",
+    "places": [
+      {
+        "number": "10526",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001LYpebIAD",
+    "places": [
+      {
+        "number": "11926",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001LaDLYIA3",
+    "places": [
+      {
+        "number": "12526",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001M2syVIAR",
+    "places": [
+      {
+        "number": "16115",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001Miy3SIAR",
+    "places": [
+      {
+        "number": "50262",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001MxL6UIAV",
+    "places": [
+      {
+        "number": "10323",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001N56v5IAB",
+    "places": [
+      {
+        "number": "6474",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001NQ6ybIAD",
+    "places": [
+      {
+        "number": "20554",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001Na9dMIAR",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001O4JPKIA3",
+    "places": [
+      {
+        "number": "55035",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001O4yvQIAR",
+    "places": [
+      {
+        "number": "51459",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001OaEXcIAN",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001OajpyIAB",
+    "places": [
+      {
+        "number": "13515",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001Os1xCIAR",
+    "places": [
+      {
+        "number": "61653",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001OtuRRIAZ",
+    "places": [
+      {
+        "number": "13103",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001OuQweIAF",
+    "places": [
+      {
+        "number": "51571",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001Pg0zHIAR",
+    "places": [
+      {
+        "number": "35306",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001PjUCjIAN",
+    "places": [
+      {
+        "number": "61236",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001QP1UTIA1",
+    "places": [
+      {
+        "number": "54123c",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001QsIA9IAN",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001RMBUbIAP",
+    "places": [
+      {
+        "number": "61665",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001RxN0bIAF",
+    "places": [
+      {
+        "number": "61015",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001S9SHNIA3",
+    "places": [
+      {
+        "number": "53171",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001SQy3DIAT",
+    "places": [
+      {
+        "number": "21945",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001TYWwIIAX",
+    "places": [
+      {
+        "number": "54123s",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001TxEWLIA3",
+    "places": [
+      {
+        "number": "41371",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001UidYXIAZ",
+    "places": [
+      {
+        "number": "61701",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001UkBczIAF",
+    "places": [
+      {
+        "number": "28601",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001VbdmQIAR",
+    "places": [
+      {
+        "number": "6809",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001W08HNIAZ",
+    "places": [
+      {
+        "number": "35538",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001W0HiqIAF",
+    "places": [
+      {
+        "number": "36133",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001W0Jm5IAF",
+    "places": [
+      {
+        "number": "31936",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001W0LmNIAV",
+    "places": [
+      {
+        "number": "52165",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001WpLUFIA3",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001WrAUbIAN",
+    "places": [
+      {
+        "number": "51269",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001X07AyIAJ",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001XWct4IAD",
+    "places": [
+      {
+        "number": "60601",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001XeGCEIA3",
+    "places": [
+      {
+        "number": "62036",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001XmSM1IAN",
+    "places": [
+      {
+        "number": "23629n",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001XmuaOIAR",
+    "places": [
+      {
+        "number": "63750",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001Y2OITIA3",
+    "places": [
+      {
+        "number": "28533",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001YbxoEIAR",
+    "places": [
+      {
+        "number": "61667",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001YcX2CIAV",
+    "places": [
+      {
+        "number": "28014",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001YcX7WIAV",
+    "places": [
+      {
+        "number": "62145",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZXvRNIA1",
+    "places": [
+      {
+        "number": "50117",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZY8wHIAT",
+    "places": [
+      {
+        "number": "61312",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZdjNCIAZ",
+    "places": [
+      {
+        "number": "16135",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZjDnoIAF",
+    "places": [
+      {
+        "number": "35646",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZjLdBIAV",
+    "places": [
+      {
+        "number": "62401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZoAFhIAN",
+    "places": [
+      {
+        "number": "50716",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZoCpOIAV",
+    "places": [
+      {
+        "number": "62805",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZolWwIAJ",
+    "places": [
+      {
+        "number": "63432",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZqBfRIAV",
+    "places": [
+      {
+        "number": "60451",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001aAjWVIA0",
+    "places": [
+      {
+        "number": "61655",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001aRYJmIAO",
+    "places": [
+      {
+        "number": "60313",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001aRlqTIAS",
+    "places": [
+      {
+        "number": "62401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001bWpsnIAC",
+    "places": [
+      {
+        "number": "50031",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001bbcgRIAQ",
+    "places": [
+      {
+        "number": "60666",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001botdmIAA",
+    "places": [
+      {
+        "number": "60646",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Suite 29-210",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001bw8pBIAQ",
+    "places": [
+      {
+        "number": "61941",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001cKjSVIA0",
+    "places": [
+      {
+        "number": "60822",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001cWSnhIAG",
+    "places": [
+      {
+        "number": "61015",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001cf5qAIAQ",
+    "places": [
+      {
+        "number": "Fontainebleau Hospitality Suites",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001coyc5IAA",
+    "places": [
+      {
+        "number": "55526",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001dLi3uIAC",
+    "places": [
+      {
+        "number": "36505",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001dLiLeIAK",
+    "places": [
+      {
+        "number": "36505",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001hH8HeIAK",
+    "places": [
+      {
+        "number": "28506",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001pNtabIAC",
+    "places": [
+      {
+        "number": "31944",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001pxEkJIAU",
+    "places": [
+      {
+        "number": "53271",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001qECE9IAO",
+    "places": [
+      {
+        "number": "55751",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001rJ0cFIAS",
+    "places": [
+      {
+        "number": "10738",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001rJeEHIA0",
+    "places": [
+      {
+        "number": "56333",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001rLGnaIAG",
+    "places": [
+      {
+        "number": "N216",
+        "site": "LVCC, North Level 2 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=E&level=2",
+        "floor": "E",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001rLpRSIA0",
+    "places": [
+      {
+        "number": "40370",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001sfgseIAA",
+    "places": [
+      {
+        "number": "28545",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001sgAGHIA2",
+    "places": [
+      {
+        "number": "56151",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001siqQ2IAI",
+    "places": [
+      {
+        "number": "28540",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001sk53eIAA",
+    "places": [
+      {
+        "number": "W312",
+        "site": "LVCC, West Level 3, Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=RR&level=3",
+        "floor": "RR",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001tgI1xIAE",
+    "places": [
+      {
+        "number": "56342",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001u14AUIAY",
+    "places": [
+      {
+        "number": "13326",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001v7bmIIAQ",
+    "places": [
+      {
+        "number": "12937",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001v7ks2IAA",
+    "places": [
+      {
+        "number": "55129",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001vAy8CIAS",
+    "places": [
+      {
+        "number": "12738",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001vbD6hIAE",
+    "places": [
+      {
+        "number": "14726",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001wWw0sIAC",
+    "places": [
+      {
+        "number": "53673",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001wmScnIAE",
+    "places": [
+      {
+        "number": "30354",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001yGybRIAS",
+    "places": [
+      {
+        "number": "62901",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000023xUovIAE",
+    "places": [
+      {
+        "number": "27847",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000026QPBCIA4",
+    "places": [
+      {
+        "number": "51568",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000026SBIhIAO",
+    "places": [
+      {
+        "number": "28541",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000027u7WYIAY",
+    "places": [
+      {
+        "number": "10312",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp0000283OOMIA2",
+    "places": [
+      {
+        "number": "53571",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000028YlyFIAS",
+    "places": [
+      {
+        "number": "16117",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000028lwVzIAI",
+    "places": [
+      {
+        "number": "23008",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "N101",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ADqZwIAL",
+    "places": [
+      {
+        "number": "40738",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002BxJiQIAV",
+    "places": [
+      {
+        "number": "30366",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002C5cxaIAB",
+    "places": [
+      {
+        "number": "28530",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002D29trIAB",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Dq9OTIAZ",
+    "places": [
+      {
+        "number": "31960",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Epm37IAB",
+    "places": [
+      {
+        "number": "40017",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002GoOwCIAV",
+    "places": [
+      {
+        "number": "6209",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002GtX3pIAF",
+    "places": [
+      {
+        "number": "31866",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002HTAeMIAX",
+    "places": [
+      {
+        "number": "Suite 29-223",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002HThGcIAL",
+    "places": [
+      {
+        "number": "51272",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002HnUQOIA3",
+    "places": [
+      {
+        "number": "16123",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002HodkxIAB",
+    "places": [
+      {
+        "number": "61037",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002IQnwFIAT",
+    "places": [
+      {
+        "number": "Aria Hospitality Suites",
+        "site": "C Space Campus, ARIA, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AA",
+        "floor": "AA",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Bluethorn 3",
+        "site": "C Space Campus, ARIA - West Level 1",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=UU&level=1",
+        "floor": "UU",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002IXOjKIAX",
+    "places": [
+      {
+        "number": "7059",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002IhZIZIA3",
+    "places": [
+      {
+        "number": "51572",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002JhlPYIAZ",
+    "places": [
+      {
+        "number": "41226",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Jip7nIAB",
+    "places": [
+      {
+        "number": "41008",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Jj561IAB",
+    "places": [
+      {
+        "number": "41015",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002JkYFmIAN",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002JltRpIAJ",
+    "places": [
+      {
+        "number": "40043",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KSTiZIAX",
+    "places": [
+      {
+        "number": "41146",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KbppAIAR",
+    "places": [
+      {
+        "number": "40049",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KcQZeIAN",
+    "places": [
+      {
+        "number": "27940",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KclPfIAJ",
+    "places": [
+      {
+        "number": "40058",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KmATlIAN",
+    "places": [
+      {
+        "number": "40044",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KvIK1IAN",
+    "places": [
+      {
+        "number": "24847",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002LCVfgIAH",
+    "places": [
+      {
+        "number": "40053",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002LYIn0IAH",
+    "places": [
+      {
+        "number": "60650",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002LbN9EIAV",
+    "places": [
+      {
+        "number": "60842",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002LhJ5bIAF",
+    "places": [
+      {
+        "number": "40064",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002LpSTPIA3",
+    "places": [
+      {
+        "number": "6819",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002MF1B2IAL",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Wynn Encore Hospitality Suites 2",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002McYFwIAN",
+    "places": [
+      {
+        "number": "11911",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002MeA34IAF",
+    "places": [
+      {
+        "number": "60448",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Msi1bIAB",
+    "places": [
+      {
+        "number": "55935",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002NE3uGIAT",
+    "places": [
+      {
+        "number": "40061",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002NESuFIAX",
+    "places": [
+      {
+        "number": "35312",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002NRWM0IAP",
+    "places": [
+      {
+        "number": "52815",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002NpaCsIAJ",
+    "places": [
+      {
+        "number": "31863",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002O9RyDIAV",
+    "places": [
+      {
+        "number": "41273",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002OJnqgIAD",
+    "places": [
+      {
+        "number": "60634",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Os0AiIAJ",
+    "places": [
+      {
+        "number": "40070",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002POiTfIAL",
+    "places": [
+      {
+        "number": "50123",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002PPGIJIA5",
+    "places": [
+      {
+        "number": "15922",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002PSbYKIA1",
+    "places": [
+      {
+        "number": "61047",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002PSjxOIAT",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Q5hnbIAB",
+    "places": [
+      {
+        "number": "50359",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Q67ExIAJ",
+    "places": [
+      {
+        "number": "50123",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Q8eWbIAJ",
+    "places": [
+      {
+        "number": "62401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Q8zhTIAR",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002QGtOQIA1",
+    "places": [
+      {
+        "number": "50123",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002QHFeiIAH",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002QSJu9IAH",
+    "places": [
+      {
+        "number": "61032",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002QxWqHIAV",
+    "places": [
+      {
+        "number": "41564",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RCyPeIAL",
+    "places": [
+      {
+        "number": "55529",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002REeRjIAL",
+    "places": [
+      {
+        "number": "50732",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002REmxFIAT",
+    "places": [
+      {
+        "number": "50765",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RMJQOIA5",
+    "places": [
+      {
+        "number": "60455",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RMeuNIAT",
+    "places": [
+      {
+        "number": "50765",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RMvbnIAD",
+    "places": [
+      {
+        "number": "50765",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ROn0dIAD",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RP8JZIA1",
+    "places": [
+      {
+        "number": "50117",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RX5V4IAL",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Ri27IIAR",
+    "places": [
+      {
+        "number": "62917",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SGCQfIAP",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SHmiGIAT",
+    "places": [
+      {
+        "number": "61711",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SIBK2IAP",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SOsD4IAL",
+    "places": [
+      {
+        "number": "41557",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SP6JhIAL",
+    "places": [
+      {
+        "number": "61847",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SPmqQIAT",
+    "places": [
+      {
+        "number": "62046",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SQCPOIA5",
+    "places": [
+      {
+        "number": "52973",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SSO9dIAH",
+    "places": [
+      {
+        "number": "62050",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TBQS7IAP",
+    "places": [
+      {
+        "number": "50262",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TYRiQIAX",
+    "places": [
+      {
+        "number": "63312",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TYV4qIAH",
+    "places": [
+      {
+        "number": "50262",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TgLNqIAN",
+    "places": [
+      {
+        "number": "61201",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TiiJnIAJ",
+    "places": [
+      {
+        "number": "50759",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UBK7ZIAX",
+    "places": [
+      {
+        "number": "62059",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ULpiBIAT",
+    "places": [
+      {
+        "number": "35939",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UMHEOIA5",
+    "places": [
+      {
+        "number": "62061",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UOVBgIAP",
+    "places": [
+      {
+        "number": "41544",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UaS0RIAV",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UiU5XIAV",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UkCjpIAF",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Um3m5IAB",
+    "places": [
+      {
+        "number": "36129",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UvuxfIAB",
+    "places": [
+      {
+        "number": "36111",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Uvv2bIAB",
+    "places": [
+      {
+        "number": "36111",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VKitFIAT",
+    "places": [
+      {
+        "number": "60657",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VSwFxIAL",
+    "places": [
+      {
+        "number": "60914",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VcJd4IAF",
+    "places": [
+      {
+        "number": "35924",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VfflzIAB",
+    "places": [
+      {
+        "number": "35902",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VncuRIAR",
+    "places": [
+      {
+        "number": "41370",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VwqRZIAZ",
+    "places": [
+      {
+        "number": "35252",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Vx3yJIAR",
+    "places": [
+      {
+        "number": "35543",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002W0UIuIAN",
+    "places": [
+      {
+        "number": "35843",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002W0ejbIAB",
+    "places": [
+      {
+        "number": "36726",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WIXZxIAP",
+    "places": [
+      {
+        "number": "35902",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WUIAXIA5",
+    "places": [
+      {
+        "number": "35908",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WWI4uIAH",
+    "places": [
+      {
+        "number": "36055",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Wh1tSIAR",
+    "places": [
+      {
+        "number": "63001",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WiSWbIAN",
+    "places": [
+      {
+        "number": "61947",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WqnLPIAZ",
+    "places": [
+      {
+        "number": "61248",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002X42QbIAJ",
+    "places": [
+      {
+        "number": "62917",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002X47i4IAB",
+    "places": [
+      {
+        "number": "35961",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XJxd3IAD",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XKAbxIAH",
+    "places": [
+      {
+        "number": "36127",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XMNuqIAH",
+    "places": [
+      {
+        "number": "62633",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XYwOvIAL",
+    "places": [
+      {
+        "number": "61267",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XZ9IvIAL",
+    "places": [
+      {
+        "number": "61303",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XfxHpIAJ",
+    "places": [
+      {
+        "number": "63743",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XrxNmIAJ",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "62901",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XtTdJIAV",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XtURJIA3",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Y1ZBxIAN",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Y4w7FIAR",
+    "places": [
+      {
+        "number": "35908",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YTsRxIAL",
+    "places": [
+      {
+        "number": "28209",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YUiIOIA1",
+    "places": [
+      {
+        "number": "62817",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YXVd8IAH",
+    "places": [
+      {
+        "number": "63101",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YfA5sIAF",
+    "places": [
+      {
+        "number": "62817",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YfrMJIAZ",
+    "places": [
+      {
+        "number": "62401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YgbD3IAJ",
+    "places": [
+      {
+        "number": "62805",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YirQdIAJ",
+    "places": [
+      {
+        "number": "63330",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YjRPFIA3",
+    "places": [
+      {
+        "number": "63538",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YumTbIAJ",
+    "places": [
+      {
+        "number": "15916",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Yv6gpIAB",
+    "places": [
+      {
+        "number": "60860",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Z4T88IAF",
+    "places": [
+      {
+        "number": "60400",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Z6KLeIAN",
+    "places": [
+      {
+        "number": "5369",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ZlM4jIAF",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002a0LPYIA2",
+    "places": [
+      {
+        "number": "15339",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002a0o5eIAA",
+    "places": [
+      {
+        "number": "35354",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002a0rUTIAY",
+    "places": [
+      {
+        "number": "36635",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002a1JUIIA2",
+    "places": [
+      {
+        "number": "35226",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002a4XZ9IAM",
+    "places": [
+      {
+        "number": "36829",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002a9tynIAA",
+    "places": [
+      {
+        "number": "28209",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002aEZ9rIAG",
+    "places": [
+      {
+        "number": "62901",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002aEil1IAC",
+    "places": [
+      {
+        "number": "62901",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002amQQiIAM",
+    "places": [
+      {
+        "number": "35915",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002amUhEIAU",
+    "places": [
+      {
+        "number": "50732",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002b4byxIAA",
+    "places": [
+      {
+        "number": "63101",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bMTbJIAW",
+    "places": [
+      {
+        "number": "35915",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bR16ZIAS",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bvnTvIAI",
+    "places": [
+      {
+        "number": "35024",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002c6OnOIAU",
+    "places": [
+      {
+        "number": "62817",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002c6UDdIAM",
+    "places": [
+      {
+        "number": "35426",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cGGrZIAW",
+    "places": [
+      {
+        "number": "63638",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cIAmxIAG",
+    "places": [
+      {
+        "number": "63753",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cKx58IAC",
+    "places": [
+      {
+        "number": "35426",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cLRpWIAW",
+    "places": [
+      {
+        "number": "35426",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cLYB6IAO",
+    "places": [
+      {
+        "number": "35426",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cOSvVIAW",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dPMERIA4",
+    "places": [
+      {
+        "number": "30245",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dUGCkIAO",
+    "places": [
+      {
+        "number": "60822",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002divW9IAI",
+    "places": [
+      {
+        "number": "50123",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dtTRkIAM",
+    "places": [
+      {
+        "number": "60301",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002egRblIAE",
+    "places": [
+      {
+        "number": "61001",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002fBVmJIAW",
+    "places": [
+      {
+        "number": "63330",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZYUJzIAP",
+    "places": [
+      {
+        "number": "62401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Xt8YtIAJ",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaMVCAA3",
+    "places": [
+      {
+        "number": "35157",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XIAt3IAH",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002a1IoOIAU",
+    "places": [
+      {
+        "number": "35326",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001pA5rsIAC",
+    "places": [
+      {
+        "number": "54409",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001qsNPQIA2",
+    "places": [
+      {
+        "number": "11138",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YTzrXIAT",
+    "places": [
+      {
+        "number": "35872",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WhGqrIAF",
+    "places": [
+      {
+        "number": "62817",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VHwntIAD",
+    "places": [
+      {
+        "number": "63101",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002drIvWIAU",
+    "places": [
+      {
+        "number": "4577",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002X0IsuIAF",
+    "places": [
+      {
+        "number": "61415",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Jv52HIAR",
+    "places": [
+      {
+        "number": "41252",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002fL9loIAC",
+    "places": [
+      {
+        "number": "63718",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000FJq78IAD",
+    "places": [
+      {
+        "number": "61701",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YXBheIAH",
+    "places": [
+      {
+        "number": "61415",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001egfVgQAI",
+    "places": [
+      {
+        "number": "52818",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002NpVt7IAF",
+    "places": [
+      {
+        "number": "61201",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001TOcoDQAT",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cLglNIAS",
+    "places": [
+      {
+        "number": "35426",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002apzoWIAQ",
+    "places": [
+      {
+        "number": "62901",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XNCXWIA5",
+    "places": [
+      {
+        "number": "62917",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WfVEUIA3",
+    "places": [
+      {
+        "number": "62401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001W4VozQAF",
+    "places": [
+      {
+        "number": "4060",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UBIVZIA5",
+    "places": [
+      {
+        "number": "4577",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000000k52a6AAA",
+    "places": [
+      {
+        "number": "22346",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "25644",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "31305",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Xqe0fIAB",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Q6RjuIAF",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dx1iIIAQ",
+    "places": [
+      {
+        "number": "63839",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001SBnUhIAL",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VS2DhIAL",
+    "places": [
+      {
+        "number": "62067",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ejkmbIAA",
+    "places": [
+      {
+        "number": "61305",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VUeV2IAL",
+    "places": [
+      {
+        "number": "63432",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dC7RfIAK",
+    "places": [
+      {
+        "number": "50332",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Wh0J4IAJ",
+    "places": [
+      {
+        "number": "62817",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002HSxIsIAL",
+    "places": [
+      {
+        "number": "Suite 29-118",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Xgu3AIAR",
+    "places": [
+      {
+        "number": "62917",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WfUdJIAV",
+    "places": [
+      {
+        "number": "62817",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KeUCZIA3",
+    "places": [
+      {
+        "number": "40373",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bJsfwIAC",
+    "places": [
+      {
+        "number": "62843",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002JHoLpQAL",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TWrlrIAD",
+    "places": [
+      {
+        "number": "63312",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001M3Vi2IAF",
+    "places": [
+      {
+        "number": "41243",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Qd8oxIAB",
+    "places": [
+      {
+        "number": "35318",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Y4elUIAR",
+    "places": [
+      {
+        "number": "63635",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001P3oVGIAZ",
+    "places": [
+      {
+        "number": "Suite 30-212",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002c9YDLIA2",
+    "places": [
+      {
+        "number": "35560",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp0000048iPnIAI",
+    "places": [
+      {
+        "number": "36045",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zlgkrQAA",
+    "places": [
+      {
+        "number": "50339",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YWfjjQAD",
+    "places": [
+      {
+        "number": "Fontainebleau Hospitality Suites",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000fLsVtIAK",
+    "places": [
+      {
+        "number": "61036",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000jlAV8IAM",
+    "places": [
+      {
+        "number": "Suite 29-218",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000003RkufIAC",
+    "places": [
+      {
+        "number": "61306",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Ud9iiIAB",
+    "places": [
+      {
+        "number": "63101",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a12neQAA",
+    "places": [
+      {
+        "number": "40008l",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WKyCiIAL",
+    "places": [
+      {
+        "number": "60822",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002S5WZCIA3",
+    "places": [
+      {
+        "number": "50765",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ZscJHIAZ",
+    "places": [
+      {
+        "number": "63548",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002EjTeLIAV",
+    "places": [
+      {
+        "number": "31965",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001pwwk5IAA",
+    "places": [
+      {
+        "number": "3453",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001YUq7pQAD",
+    "places": [
+      {
+        "number": "36308",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NBeZJAA1",
+    "places": [
+      {
+        "number": "50359",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002fLV0VIAW",
+    "places": [
+      {
+        "number": "63718",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaO5jAAF",
+    "places": [
+      {
+        "number": "San Polo 3502",
+        "site": "Venetian Campus, Venetian Expo, Level 3 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=H&level=3",
+        "floor": "H",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "San Polo 3503",
+        "site": "Venetian Campus, Venetian Expo, Level 3 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=H&level=3",
+        "floor": "H",
+        "level": "3",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XJmzbIAD",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TsMzVIAV",
+    "places": [
+      {
+        "number": "50759",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Q8umbIAB",
+    "places": [
+      {
+        "number": "41074",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VuAwHIAV",
+    "places": [
+      {
+        "number": "36148",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YXMwQIAX",
+    "places": [
+      {
+        "number": "61415",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001hDojUQAS",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001hDzp6QAC",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001WQEe1IAH",
+    "places": [
+      {
+        "number": "35610",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001r2hoJIAQ",
+    "places": [
+      {
+        "number": "10401",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XMyZNIA1",
+    "places": [
+      {
+        "number": "62917",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KaO71AAF",
+    "places": [
+      {
+        "number": "51916",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XJixTIAT",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KZf9HAAT",
+    "places": [
+      {
+        "number": "Aria Hospitality Suites",
+        "site": "C Space Campus, ARIA, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AA",
+        "floor": "AA",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "Aria Hospitality Suites 2",
+        "site": "C Space Campus, ARIA, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AA",
+        "floor": "AA",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002SFryvIAD",
+    "places": [
+      {
+        "number": "50262",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ST45WIAT",
+    "places": [
+      {
+        "number": "61263",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002W0a3GIAR",
+    "places": [
+      {
+        "number": "50716",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WqUc4IAF",
+    "places": [
+      {
+        "number": "60215",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": "일본 공동관",
+        "pavilionSource": "https://www.jetro.go.jp/ext_images/usa/2027/CES2027_JapanPavilion_ExhibitorList.pdf"
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001us0rxIAA",
+    "places": [
+      {
+        "number": "41514",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002NSBFBIA5",
+    "places": [
+      {
+        "number": "61844",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YVAhdIAH",
+    "places": [
+      {
+        "number": "63001",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YWWkuIAH",
+    "places": [
+      {
+        "number": "FT-12",
+        "site": "Fontainebleau, CES Foundry, Level 4",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AAA&level=4",
+        "floor": "AAA",
+        "level": "4",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001mia5KIAQ",
+    "places": [
+      {
+        "number": "27540",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XMTycIAH",
+    "places": [
+      {
+        "number": "41570",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001hBbXlIAK",
+    "places": [
+      {
+        "number": "40773",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NsQPoAAN",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KRReIIAX",
+    "places": [
+      {
+        "number": "63345",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002KfY9GIAV",
+    "places": [],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000nushAIAQ",
+    "places": [
+      {
+        "number": "35915",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00002JHcYPQA1",
+    "places": [
+      {
+        "number": "50262",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002eiQlAIAU",
+    "places": [
+      {
+        "number": "61311",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Xox7JIAR",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XWeRLIA1",
+    "places": [
+      {
+        "number": "62100",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YWuH0IAL",
+    "places": [
+      {
+        "number": "FT-12",
+        "site": "Fontainebleau, CES Foundry, Level 4",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AAA&level=4",
+        "floor": "AAA",
+        "level": "4",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002edmzBIAQ",
+    "places": [
+      {
+        "number": "41808",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002G4ifdIAB",
+    "places": [
+      {
+        "number": "36526",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XoyctIAB",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Z4R33IAF",
+    "places": [
+      {
+        "number": "60601",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bAv6mIAC",
+    "places": [
+      {
+        "number": "62037",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XfJ7ZIAV",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Le0xVIAR",
+    "places": [
+      {
+        "number": "54123o",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002D8Y7KIAV",
+    "places": [
+      {
+        "number": "28547",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002QgBn5IAF",
+    "places": [
+      {
+        "number": "40177",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bumBhIAI",
+    "places": [
+      {
+        "number": "63312",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002fCGtCIAW",
+    "places": [
+      {
+        "number": "63330",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bAc4BIAS",
+    "places": [
+      {
+        "number": "62032",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WLOaJIAX",
+    "places": [
+      {
+        "number": "41569",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RNvLBIA1",
+    "places": [
+      {
+        "number": "60902",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TVLbbIAH",
+    "places": [
+      {
+        "number": "61201",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bvqgHIAQ",
+    "places": [
+      {
+        "number": "35238",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002PT00PIAT",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002efh90IAA",
+    "places": [
+      {
+        "number": "36505",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002BpYYEIA3",
+    "places": [
+      {
+        "number": "61033",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001UatK1QAJ",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001NYC93IAH",
+    "places": [
+      {
+        "number": "51867",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00001zm9TPQAY",
+    "places": [
+      {
+        "number": "51369",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ZKr7yIAD",
+    "places": [
+      {
+        "number": "61461",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002XifU7IAJ",
+    "places": [
+      {
+        "number": "61015",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Wi05hIAB",
+    "places": [
+      {
+        "number": "62805",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Y0UVnIAN",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001t3Os4IAE",
+    "places": [
+      {
+        "number": "52659",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VUu6nIAD",
+    "places": [
+      {
+        "number": "60858",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dQSUFIA4",
+    "places": [
+      {
+        "number": "60822",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TW1TyIAL",
+    "places": [
+      {
+        "number": "60462",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000agkeUIAQ",
+    "places": [
+      {
+        "number": "60822",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dEoOwIAK",
+    "places": [
+      {
+        "number": "41559",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WceiZIAR",
+    "places": [
+      {
+        "number": "15438",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VHnJGIA1",
+    "places": [
+      {
+        "number": "63101",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000027oQcSIAU",
+    "places": [
+      {
+        "number": "52873",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001aWD6dIAG",
+    "places": [
+      {
+        "number": "13306",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001KYVP8AAP",
+    "places": [
+      {
+        "number": "27924",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003Q35JPQAZ",
+    "places": [
+      {
+        "number": "62501",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002QfpbFIAR",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002NsIphIAF",
+    "places": [
+      {
+        "number": "41268",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Y4fO9IAJ",
+    "places": [
+      {
+        "number": "60655",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001UbHFDQA3",
+    "places": [
+      {
+        "number": "50732",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000042FQP8QAO",
+    "places": [
+      {
+        "number": "56032",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp0000285Z2xIAE",
+    "places": [
+      {
+        "number": "15725",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cLjZVIA0",
+    "places": [
+      {
+        "number": "35426",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dW47UIAS",
+    "places": [
+      {
+        "number": "62833",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dU2TBIA0",
+    "places": [
+      {
+        "number": "60822",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002aPO9RIAW",
+    "places": [
+      {
+        "number": "63339",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001hDsNxQAK",
+    "places": [
+      {
+        "number": "Fontainebleau Hospitality Suites",
+        "site": "Fontainebleau, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=O",
+        "floor": "O",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002R4Jl3IAF",
+    "places": [
+      {
+        "number": "50765",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001qEAgzIAG",
+    "places": [
+      {
+        "number": "53365",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001eYAnlQAG",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002cLTY4IAO",
+    "places": [
+      {
+        "number": "35426",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000nhcnPIAQ",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001VKqMHQA1",
+    "places": [
+      {
+        "number": "11335",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002JknEvIAJ",
+    "places": [
+      {
+        "number": "41021",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VirsAIAR",
+    "places": [
+      {
+        "number": "41552",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000osakwIAA",
+    "places": [
+      {
+        "number": "28148",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001q2Xr5IAE",
+    "places": [
+      {
+        "number": "54562",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002JiRn4IAF",
+    "places": [
+      {
+        "number": "41068",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001mf87LIAQ",
+    "places": [
+      {
+        "number": "52368",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003nkAdtQAE",
+    "places": [
+      {
+        "number": "31547",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002a3w6YIAQ",
+    "places": [
+      {
+        "number": "35030",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000013ngYcIAI",
+    "places": [
+      {
+        "number": "40029",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001ZZvwRIAT",
+    "places": [
+      {
+        "number": "35432",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000002GA8nIAG",
+    "places": [
+      {
+        "number": "53771",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002MfPhaIAF",
+    "places": [
+      {
+        "number": "60446",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001efoSmQAI",
+    "places": [
+      {
+        "number": "52571",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002HooDMIAZ",
+    "places": [
+      {
+        "number": "31942",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001FEpb1IAD",
+    "places": [
+      {
+        "number": "53552",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002UsxTIIAZ",
+    "places": [
+      {
+        "number": "15716",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Xs4M2IAJ",
+    "places": [
+      {
+        "number": "63401",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ZgjRpIAJ",
+    "places": [
+      {
+        "number": "61117",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000jiPWTIA2",
+    "places": [
+      {
+        "number": "62649",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001TpcWJQAZ",
+    "places": [
+      {
+        "number": "Aria Hospitality Suites",
+        "site": "C Space Campus, ARIA, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AA",
+        "floor": "AA",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V00003pRZN4QAO",
+    "places": [
+      {
+        "number": "51519",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002LYMtpIAH",
+    "places": [
+      {
+        "number": "13734",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a1aOqQAI",
+    "places": [
+      {
+        "number": "41368",
+        "site": "LVCC, South Hall 3, Upper Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
+        "floor": "C",
+        "level": "2",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001KWbdEIAT",
+    "places": [
+      {
+        "number": "24445",
+        "site": "LVCC, Central Hall",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
+        "floor": "B",
+        "level": "1",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VHl9NIAT",
+    "places": [
+      {
+        "number": "63101",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Ud4pSIAR",
+    "places": [
+      {
+        "number": "63101",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dBxQdIAK",
+    "places": [
+      {
+        "number": "35461",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002ZIRmFIAX",
+    "places": [
+      {
+        "number": "50852",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000It00EIAR",
+    "places": [
+      {
+        "number": "52755",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VKRUHIA5",
+    "places": [
+      {
+        "number": "60661",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000001NA9DKAA1",
+    "places": [
+      {
+        "number": "Suite 29-320",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001a1lh5QAA",
+    "places": [
+      {
+        "number": "Venetian Palazzo Hospitality Suites",
+        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
+        "floor": "U",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000cbTIBIA2",
+    "places": [
+      {
+        "number": "FL-14",
+        "site": "Fontainebleau, CES Foundry, Level 4",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AAA&level=4",
+        "floor": "AAA",
+        "level": "4",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002dtZ2VIAU",
+    "places": [
+      {
+        "number": "62939",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RYranIAD",
+    "places": [
+      {
+        "number": "60253",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000pwaCDIAY",
+    "places": [
+      {
+        "number": "50031",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002TCzpEIAT",
+    "places": [
+      {
+        "number": "50759",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002USHmuIAH",
+    "places": [
+      {
+        "number": "Westgate Hospitality Suites",
+        "site": "Westgate, Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=N&level=0",
+        "floor": "N",
+        "level": "0",
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002OsKKhIAN",
+    "places": [
+      {
+        "number": "50716",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bLNr5IAG",
+    "places": [
+      {
+        "number": "62843",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046PS2YQAW",
+    "places": [
+      {
+        "number": "50123",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002DT7SJIA1",
+    "places": [
+      {
+        "number": "53118",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp000021G4NqIAK",
+    "places": [
+      {
+        "number": "30059",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002P5lQJIAZ",
+    "places": [
+      {
+        "number": "Bellagio Hospitality Suites",
+        "site": "Bellagio Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=MM",
+        "floor": "MM",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000jlDCtIAM",
+    "places": [
+      {
+        "number": "50732",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RhWseIAF",
+    "places": [
+      {
+        "number": "13939",
+        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
+        "floor": "A",
+        "level": "1",
+        "zone": "lvcc-north",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VRUGbIAP",
+    "places": [
+      {
+        "number": "50128",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013A00001egZPaQAM",
+    "places": [
+      {
+        "number": "50423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000FuFS4IAN",
+    "places": [
+      {
+        "number": "Suite 29-129",
+        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
+        "floor": "J",
+        "level": "29",
+        "zone": null,
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002bAIsfIAG",
+    "places": [
+      {
+        "number": "62038",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0014V000046OJbBQAW",
+    "places": [
+      {
+        "number": "4169",
+        "site": "LVCC, West Hall and Diamond Lot",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
+        "floor": "NN",
+        "level": "1",
+        "zone": "lvcc-west",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002VQ2jHIAT",
+    "places": [
+      {
+        "number": "61863",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "0013000000aI9QqAAK",
+    "places": [
+      {
+        "number": "Wynn Encore Hospitality Suites",
+        "site": "Wynn/Encore Hospitality Suites",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
+        "floor": "P",
+        "level": null,
+        "zone": null,
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002MqXtUIAV",
+    "places": [
+      {
+        "number": "61432",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002YXRrGIAX",
+    "places": [
+      {
+        "number": "36318",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Vu3hyIAB",
+    "places": [
+      {
+        "number": "35845",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002WePUAIA3",
+    "places": [
+      {
+        "number": "35551",
+        "site": "LVCC, South Halls 1-2, Ground Level",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
+        "floor": "D",
+        "level": "1",
+        "zone": "LVCC South Hall",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00001q2HW9IAM",
+    "places": [
+      {
+        "number": "55254",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": false,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002RP95xIAD",
+    "places": [
+      {
+        "number": "50117",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00000jcXAnIAM",
+    "places": [
+      {
+        "number": "53423",
+        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
+        "floor": "X",
+        "level": "2",
+        "zone": "Venetian Expo Halls A–D",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
+    "id": "001Pp00002Uae35IAB",
+    "places": [
+      {
+        "number": "63101",
+        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
+        "floor": "M",
+        "level": "1",
+        "zone": "Venetian Expo Hall G",
+        "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      }
+    ],
+    "demo": false,
+    "demoOccurrences": [],
+    "meetingChannel": "행사 면담 미확인",
+    "meetingUrl": null
+  },
+  {
     "id": "001Pp000003MkX8IAK",
     "places": [
       {
@@ -16344,26 +32797,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001ZYUJzIAP",
-    "places": [
-      {
-        "number": "62401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002OJZfxIAH",
     "places": [
       {
@@ -16374,66 +32807,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002Xt8YtIAJ",
-    "places": [
-      {
-        "number": "63401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002YgbD3IAJ",
-    "places": [
-      {
-        "number": "62805",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001ZY8wHIAT",
-    "places": [
-      {
-        "number": "61312",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -16565,46 +32938,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002bR16ZIAS",
-    "places": [
-      {
-        "number": "63401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KYVJTAA5",
-    "places": [
-      {
-        "number": "35111",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -16815,26 +33148,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001UbQ6FQAV",
-    "places": [
-      {
-        "number": "4877",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013A00001egyetQAA",
     "places": [
       {
@@ -16885,46 +33198,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-north",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002OJnqgIAD",
-    "places": [
-      {
-        "number": "60634",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000003QNaNIAW",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -17095,26 +33368,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00002Ws5gJQAR",
-    "places": [
-      {
-        "number": "52311",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002QVaIXIA1",
     "places": [
       {
@@ -17155,46 +33408,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001S9SHNIA3",
-    "places": [
-      {
-        "number": "53171",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001WpLUFIA3",
-    "places": [
-      {
-        "number": "62501",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001WpBBQIA3",
     "places": [
       {
@@ -17205,46 +33418,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001NuJb5AAF",
-    "places": [
-      {
-        "number": "13209",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001qsNPQIA2",
-    "places": [
-      {
-        "number": "11138",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -17405,26 +33578,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000G1LEAIA3",
-    "places": [
-      {
-        "number": "14315",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -18075,26 +34228,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KYVJyAAP",
-    "places": [
-      {
-        "number": "6618",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001Vjbp6IAB",
     "places": [
       {
@@ -18245,46 +34378,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000Ywhk9IAB",
-    "places": [
-      {
-        "number": "30462",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002SP6JhIAL",
-    "places": [
-      {
-        "number": "61847",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -18595,26 +34688,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V000042FPDNQA4",
-    "places": [
-      {
-        "number": "51532",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Zl6T6IAJ",
     "places": [
       {
@@ -18679,46 +34752,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "54766",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002SSO9dIAH",
-    "places": [
-      {
-        "number": "62050",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001WK4BkQAL",
-    "places": [
-      {
-        "number": "52529",
         "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
         "floor": "X",
@@ -18855,26 +34888,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002cLRpWIAW",
-    "places": [
-      {
-        "number": "35426",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00001zlaYMQAY",
     "places": [
       {
@@ -18884,26 +34897,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001aRlqTIAS",
-    "places": [
-      {
-        "number": "62401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -19055,26 +35048,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002POiTfIAL",
-    "places": [
-      {
-        "number": "50123",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002dC0PpIAK",
     "places": [
       {
@@ -19135,26 +35108,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KaMV2AAN",
-    "places": [
-      {
-        "number": "3401",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002dUOTfIAO",
     "places": [
       {
@@ -19195,46 +35148,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp000002KyTWIA0",
-    "places": [
-      {
-        "number": "30268",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001egfVgQAI",
-    "places": [
-      {
-        "number": "52818",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013A00001eXxlbQAC",
     "places": [
       {
@@ -19264,26 +35177,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001wWw0sIAC",
-    "places": [
-      {
-        "number": "53673",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -19857,26 +35750,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001vbD6hIAE",
-    "places": [
-      {
-        "number": "14726",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002UlLrVIAV",
     "places": [
       {
@@ -20188,37 +36061,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KaMTJAA3",
-    "places": [
-      {
-        "number": "6829",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "6877",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002YjLGnIAN",
     "places": [
       {
@@ -20289,26 +36131,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001W0HiqIAF",
-    "places": [
-      {
-        "number": "36133",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -20419,26 +36241,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001v7bmIIAQ",
-    "places": [
-      {
-        "number": "12937",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001Zyb6TIAR",
     "places": [
       {
@@ -20448,46 +36250,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002XJxd3IAD",
-    "places": [
-      {
-        "number": "53423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000kPbOVIA0",
-    "places": [
-      {
-        "number": "10518",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -20539,46 +36301,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000L1sLjIAJ",
-    "places": [
-      {
-        "number": "31650",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002UaS0RIAV",
-    "places": [
-      {
-        "number": "62501",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002WtM1FIAV",
     "places": [
       {
@@ -20609,26 +36331,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001zm9EoQAI",
-    "places": [
-      {
-        "number": "54547",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -20729,26 +36431,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002dx1iIIAQ",
-    "places": [
-      {
-        "number": "63839",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -20919,26 +36601,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002TiiJnIAJ",
-    "places": [
-      {
-        "number": "50759",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002TBPmAIAX",
     "places": [
       {
@@ -21039,26 +36701,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001YbxoEIAR",
-    "places": [
-      {
-        "number": "61667",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002WtERuIAN",
     "places": [
       {
@@ -21099,26 +36741,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001PjUCjIAN",
-    "places": [
-      {
-        "number": "61236",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002VgAEbIAN",
     "places": [
       {
@@ -21148,26 +36770,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003ThX74QAF",
-    "places": [
-      {
-        "number": "15117",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -21279,26 +36881,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002ROn0dIAD",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Wi0FSIAZ",
     "places": [
       {
@@ -21349,26 +36931,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001GcGIEIA3",
-    "places": [
-      {
-        "number": "55226",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -21449,26 +37011,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003pQkzCQAS",
-    "places": [
-      {
-        "number": "31138",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -21830,26 +37372,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001M2syVIAR",
-    "places": [
-      {
-        "number": "16115",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013000001JxrGfAAJ",
     "places": [
       {
@@ -22019,26 +37541,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001YWbGhQAL",
-    "places": [
-      {
-        "number": "3361",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -22250,48 +37752,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KYVVYAA5",
-    "places": [
-      {
-        "number": "53815",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Bassano 2705",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Suite 35-305",
-        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
-        "floor": "U",
-        "level": null,
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001hBjLWIA0",
     "places": [
       {
@@ -22361,26 +37821,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000012UvGvIAK",
-    "places": [
-      {
-        "number": "30056",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -22572,86 +38012,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001W08HNIAZ",
-    "places": [
-      {
-        "number": "35538",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp0000033QViIAM",
-    "places": [
-      {
-        "number": "30254",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V000036r1wGQAQ",
-    "places": [
-      {
-        "number": "31362",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003Q4wz3QAB",
-    "places": [
-      {
-        "number": "35926",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001By9EWIAZ",
     "places": [
       {
@@ -22676,26 +38036,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "36226",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001ZjDnoIAF",
-    "places": [
-      {
-        "number": "35646",
         "site": "LVCC, South Halls 1-2, Ground Level",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
         "floor": "D",
@@ -22952,26 +38292,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001NB4sEAAT",
-    "places": [
-      {
-        "number": "31153",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000027I38wIAC",
     "places": [
       {
@@ -22981,26 +38301,6 @@ export const visitFacts = [
         "floor": "NN",
         "level": "1",
         "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001zm9HTQAY",
-    "places": [
-      {
-        "number": "30856",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -23036,46 +38336,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "35261",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002X47i4IAB",
-    "places": [
-      {
-        "number": "35961",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001UabotQAB",
-    "places": [
-      {
-        "number": "31754",
         "site": "LVCC, South Halls 1-2, Ground Level",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
         "floor": "D",
@@ -23156,26 +38416,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "35149",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003Avrp1QAB",
-    "places": [
-      {
-        "number": "30345",
         "site": "LVCC, South Halls 1-2, Ground Level",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
         "floor": "D",
@@ -23301,26 +38541,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003waNGbQAM",
-    "places": [
-      {
-        "number": "52049",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -23532,26 +38752,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KaNCsAAN",
-    "places": [
-      {
-        "number": "5261",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002R3H0VIAV",
     "places": [
       {
@@ -23682,46 +38882,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001eg9gwQAA",
-    "places": [
-      {
-        "number": "4069",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KYVHYAA5",
-    "places": [
-      {
-        "number": "51423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -23867,26 +39027,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "54572",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000AED4XIAX",
-    "places": [
-      {
-        "number": "52371",
         "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
         "floor": "X",
@@ -24092,26 +39232,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003wafSoQAI",
-    "places": [
-      {
-        "number": "60801",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -24594,26 +39714,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001ZoAFhIAN",
-    "places": [
-      {
-        "number": "50716",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002bMAAWIA4",
     "places": [
       {
@@ -24658,26 +39758,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "63101",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001egFQ6QAM",
-    "places": [
-      {
-        "number": "62501",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -24744,26 +39824,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-north",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000003BQjqIAG",
-    "places": [
-      {
-        "number": "50759",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -24965,26 +40025,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002YfA5sIAF",
-    "places": [
-      {
-        "number": "62817",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002YXF3kIAH",
     "places": [
       {
@@ -24995,26 +40035,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002REeRjIAL",
-    "places": [
-      {
-        "number": "50732",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -25389,26 +40409,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001yGybRIAS",
-    "places": [
-      {
-        "number": "62901",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002TJM00IAH",
     "places": [
       {
@@ -25489,46 +40489,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KYVLJAA5",
-    "places": [
-      {
-        "number": "31156",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002SPmqQIAT",
-    "places": [
-      {
-        "number": "62046",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002c9icPIAQ",
     "places": [
       {
@@ -25539,26 +40499,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00002mBgMYQA0",
-    "places": [
-      {
-        "number": "51226",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -25669,26 +40609,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002YfrMJIAZ",
-    "places": [
-      {
-        "number": "62401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000UiYUZIA3",
     "places": [
       {
@@ -25738,26 +40658,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KaMrGAAV",
-    "places": [
-      {
-        "number": "36123",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -25819,26 +40719,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "LVCC South Hall",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002amQQiIAM",
-    "places": [
-      {
-        "number": "35915",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -25989,50 +40869,10 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Q67ExIAJ",
-    "places": [
-      {
-        "number": "50123",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000002YeLFIA0",
     "places": [
       {
         "number": "50123",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001ZXvRNIA1",
-    "places": [
-      {
-        "number": "50117",
         "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
         "floor": "X",
@@ -26142,26 +40982,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001XqKGuQAN",
-    "places": [
-      {
-        "number": "10512",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Vx3S4IAJ",
     "places": [
       {
@@ -26191,26 +41011,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002bvnTvIAI",
-    "places": [
-      {
-        "number": "35024",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -26262,26 +41062,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00002JJ0XDQA1",
-    "places": [
-      {
-        "number": "50123",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013A00001ZVbqYQAT",
     "places": [
       {
@@ -26312,86 +41092,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001vEBYkQAO",
-    "places": [
-      {
-        "number": "52832",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002HnUQOIA3",
-    "places": [
-      {
-        "number": "16123",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001As0ZWIAZ",
-    "places": [
-      {
-        "number": "16128",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KaMJ3AAN",
-    "places": [
-      {
-        "number": "35957",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -26633,26 +41333,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002NESuFIAX",
-    "places": [
-      {
-        "number": "35312",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003Th4HyQAJ",
     "places": [
       {
@@ -26693,66 +41373,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000kruUsIAI",
-    "places": [
-      {
-        "number": "53362",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000hiBv3IAE",
-    "places": [
-      {
-        "number": "36732",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000zZzyLIAS",
-    "places": [
-      {
-        "number": "30010",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000017N7pDIAS",
     "places": [
       {
@@ -26762,66 +41382,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001zm9LWQAY",
-    "places": [
-      {
-        "number": "31759",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002a4XZ9IAM",
-    "places": [
-      {
-        "number": "36829",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001vAy8CIAS",
-    "places": [
-      {
-        "number": "12738",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -26857,26 +41417,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "35032",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001N9iwHAAR",
-    "places": [
-      {
-        "number": "30841",
         "site": "LVCC, South Halls 1-2, Ground Level",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
         "floor": "D",
@@ -26993,26 +41533,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001WrwzcQAB",
-    "places": [
-      {
-        "number": "31335",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001ZabE9IAJ",
     "places": [
       {
@@ -27093,26 +41613,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001coyc5IAA",
-    "places": [
-      {
-        "number": "55526",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002RMZ6dIAH",
     "places": [
       {
@@ -27123,26 +41623,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KYVU9AAP",
-    "places": [
-      {
-        "number": "30332",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -27217,26 +41697,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "30062",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002Dq9OTIAZ",
-    "places": [
-      {
-        "number": "31960",
         "site": "LVCC, South Halls 1-2, Ground Level",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
         "floor": "D",
@@ -27806,66 +42266,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp000026QPBCIA4",
-    "places": [
-      {
-        "number": "51568",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002NpaCsIAJ",
-    "places": [
-      {
-        "number": "31863",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000004QIexIAG",
-    "places": [
-      {
-        "number": "56227",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000nib7lIAA",
     "places": [
       {
@@ -28015,26 +42415,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001VL75HQAT",
-    "places": [
-      {
-        "number": "54123q",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -28346,26 +42726,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Q5hnbIAB",
-    "places": [
-      {
-        "number": "50359",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000SCO9iIAH",
     "places": [
       {
@@ -28526,26 +42886,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002X42QbIAJ",
-    "places": [
-      {
-        "number": "62917",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013000001KaMKhAAN",
     "places": [
       {
@@ -28597,46 +42937,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000hpztVIAQ",
-    "places": [
-      {
-        "number": "51962",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001WQEe1IAH",
-    "places": [
-      {
-        "number": "35610",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -28968,46 +43268,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001JDaa9IAD",
-    "places": [
-      {
-        "number": "53162",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KaO71AAF",
-    "places": [
-      {
-        "number": "51916",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002SoqYZIAZ",
     "places": [
       {
@@ -29088,26 +43348,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002XMNuqIAH",
-    "places": [
-      {
-        "number": "62633",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002WtPjtIAF",
     "places": [
       {
@@ -29117,26 +43357,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002XJixTIAT",
-    "places": [
-      {
-        "number": "53423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -29160,26 +43380,6 @@ export const visitFacts = [
         "shared": true,
         "pavilion": "네덜란드 공동관",
         "pavilionSource": "https://nlplatform.com/mission-ces"
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001zm9NxQAI",
-    "places": [
-      {
-        "number": "53973",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
       }
     ],
     "demo": false,
@@ -29283,46 +43483,6 @@ export const visitFacts = [
         "floor": "NN",
         "level": "1",
         "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V000046OMZpQAO",
-    "places": [
-      {
-        "number": "52616",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001A0OjJIAV",
-    "places": [
-      {
-        "number": "51471",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -29474,26 +43634,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001YcX7WIAV",
-    "places": [
-      {
-        "number": "62145",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002UbjbmIAB",
     "places": [
       {
@@ -29554,46 +43694,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000DgPP8IAN",
-    "places": [
-      {
-        "number": "3320",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000000NLXjqAAH",
-    "places": [
-      {
-        "number": "10905",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002YX65FIAT",
     "places": [
       {
@@ -29604,26 +43704,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001eYgJdQAK",
-    "places": [
-      {
-        "number": "6252",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -29803,26 +43883,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000f8YwAIAU",
-    "places": [
-      {
-        "number": "13938",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -30202,26 +44262,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001FOCF3IAP",
-    "places": [
-      {
-        "number": "16103",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -30634,46 +44674,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KYVJAAA5",
-    "places": [
-      {
-        "number": "30300",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KYVAFAA5",
-    "places": [
-      {
-        "number": "13707",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000XwHK7IAN",
     "places": [
       {
@@ -30765,26 +44765,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001YV5YqQAL",
-    "places": [
-      {
-        "number": "62501",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp0000141NB7IAM",
     "places": [
       {
@@ -30795,26 +44775,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002NSBFBIA5",
-    "places": [
-      {
-        "number": "61844",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -30905,26 +44865,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001OtuRRIAZ",
-    "places": [
-      {
-        "number": "13103",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001Xta5qIAB",
     "places": [
       {
@@ -30965,26 +44905,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000lS6sEIAS",
-    "places": [
-      {
-        "number": "36424",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002a05x5IAA",
     "places": [
       {
@@ -30994,46 +44914,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000014EH2xIAG",
-    "places": [
-      {
-        "number": "12703",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001N56v5IAB",
-    "places": [
-      {
-        "number": "6474",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -31115,26 +44995,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-west",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002amUhEIAU",
-    "places": [
-      {
-        "number": "50732",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -31525,26 +45385,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001LPG52IAH",
-    "places": [
-      {
-        "number": "52747",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001rNZZAIA4",
     "places": [
       {
@@ -31574,26 +45414,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000028YlyFIAS",
-    "places": [
-      {
-        "number": "16117",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -32356,26 +46176,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001Miy3SIAR",
-    "places": [
-      {
-        "number": "50262",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000016qrs5IAA",
     "places": [
       {
@@ -32696,26 +46496,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002REmxFIAT",
-    "places": [
-      {
-        "number": "50765",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002TgjWNIAZ",
     "places": [
       {
@@ -32896,46 +46676,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Y4w7FIAR",
-    "places": [
-      {
-        "number": "35908",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001X07AyIAJ",
-    "places": [
-      {
-        "number": "62501",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003ThyPSQAZ",
     "places": [
       {
@@ -32965,26 +46705,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001F8BekIAF",
-    "places": [
-      {
-        "number": "12913",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -33076,26 +46796,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001FbzZjIAJ",
-    "places": [
-      {
-        "number": "31838",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002UwMvWIAV",
     "places": [
       {
@@ -33140,26 +46840,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "36623",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001W0Jm5IAF",
-    "places": [
-      {
-        "number": "31936",
         "site": "LVCC, South Halls 1-2, Ground Level",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
         "floor": "D",
@@ -33356,26 +47036,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002divW9IAI",
-    "places": [
-      {
-        "number": "50123",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002SklfaIAB",
     "places": [
       {
@@ -33556,26 +47216,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001OajpyIAB",
-    "places": [
-      {
-        "number": "13515",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002dUdfcIAC",
     "places": [
       {
@@ -33736,46 +47376,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002UMHEOIA5",
-    "places": [
-      {
-        "number": "62061",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002ZlM4jIAF",
-    "places": [
-      {
-        "number": "63401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003waDGhQAM",
     "places": [
       {
@@ -33825,46 +47425,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003guOjjQAE",
-    "places": [
-      {
-        "number": "52332",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002UBK7ZIAX",
-    "places": [
-      {
-        "number": "62059",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -34056,26 +47616,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002VcJd4IAF",
-    "places": [
-      {
-        "number": "35924",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00002JHzLTQA1",
     "places": [
       {
@@ -34196,66 +47736,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00001zm9RmQAI",
-    "places": [
-      {
-        "number": "15431",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003wZih4QAC",
-    "places": [
-      {
-        "number": "31125",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002egRblIAE",
-    "places": [
-      {
-        "number": "61001",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002K5wdGIAR",
     "places": [
       {
@@ -34296,26 +47776,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002XtTdJIAV",
-    "places": [
-      {
-        "number": "63401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002XOZOpIAP",
     "places": [
       {
@@ -34325,26 +47785,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000noLQ1IAM",
-    "places": [
-      {
-        "number": "50765",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -34456,26 +47896,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001eh4eTQAQ",
-    "places": [
-      {
-        "number": "50759",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001aRmWOIA0",
     "places": [
       {
@@ -34538,26 +47958,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001MeZsnAAF",
-    "places": [
-      {
-        "number": "51239",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -35014,26 +48414,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00003Q4fMKQAZ",
-    "places": [
-      {
-        "number": "10326",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001Pfn4NIAR",
     "places": [
       {
@@ -35064,26 +48444,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002c6OnOIAU",
-    "places": [
-      {
-        "number": "62817",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -35314,26 +48674,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002UkCjpIAF",
-    "places": [
-      {
-        "number": "62501",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002X0zdlIAB",
     "places": [
       {
@@ -35404,26 +48744,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001AVduuIAD",
-    "places": [
-      {
-        "number": "6661",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -35518,46 +48838,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00003ThaajQAB",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001ZolWwIAJ",
-    "places": [
-      {
-        "number": "63432",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000002KE45IAG",
     "places": [
       {
@@ -35638,26 +48918,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Uvv2bIAB",
-    "places": [
-      {
-        "number": "36111",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Wi1Y5IAJ",
     "places": [
       {
@@ -35668,46 +48928,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002RNvLBIA1",
-    "places": [
-      {
-        "number": "60902",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002QSJu9IAH",
-    "places": [
-      {
-        "number": "61032",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -35738,50 +48958,10 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001Uad3fQAB",
-    "places": [
-      {
-        "number": "53417",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002ZgBErIAN",
     "places": [
       {
         "number": "61111",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002Z4T88IAF",
-    "places": [
-      {
-        "number": "60400",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -35827,26 +49007,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001Os1xCIAR",
-    "places": [
-      {
-        "number": "61653",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -36058,26 +49218,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001XrcvXQAR",
-    "places": [
-      {
-        "number": "60400",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002WtIvSIAV",
     "places": [
       {
@@ -36087,46 +49227,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002XKAbxIAH",
-    "places": [
-      {
-        "number": "36127",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002PT00PIAT",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -36178,46 +49278,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001QP1UTIA1",
-    "places": [
-      {
-        "number": "54123c",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002TYV4qIAH",
-    "places": [
-      {
-        "number": "50262",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002cLWlyIAG",
     "places": [
       {
@@ -36227,26 +49287,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002Wh1tSIAR",
-    "places": [
-      {
-        "number": "63001",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -36318,26 +49358,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KaMaWAAV",
-    "places": [
-      {
-        "number": "53959",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Xfe0kIAB",
     "places": [
       {
@@ -36367,66 +49387,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001XWct4IAD",
-    "places": [
-      {
-        "number": "60601",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001VbdmQIAR",
-    "places": [
-      {
-        "number": "6809",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002QGtOQIA1",
-    "places": [
-      {
-        "number": "50123",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -36487,57 +49447,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002a0o5eIAA",
-    "places": [
-      {
-        "number": "35354",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V000036qWHHQA2",
-    "places": [
-      {
-        "number": "11522",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "N105",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": null,
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -36789,26 +49698,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001a1rKtQAI",
-    "places": [
-      {
-        "number": "4469",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003AvyzzQAB",
     "places": [
       {
@@ -36818,26 +49707,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001NYC93IAH",
-    "places": [
-      {
-        "number": "51867",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -36869,26 +49738,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00001zm9T1QAI",
-    "places": [
-      {
-        "number": "30242",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001v9JYLIA2",
     "places": [
       {
@@ -36898,26 +49747,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KYV7dAAH",
-    "places": [
-      {
-        "number": "30232",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -36958,26 +49787,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001zm9TPQAY",
-    "places": [
-      {
-        "number": "51369",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -37149,37 +49958,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001botdmIAA",
-    "places": [
-      {
-        "number": "60646",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Suite 29-210",
-        "site": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=J&level=29",
-        "floor": "J",
-        "level": "29",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002exHbAIAU",
     "places": [
       {
@@ -37240,26 +50018,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002TYRiQIAX",
-    "places": [
-      {
-        "number": "63312",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002TNSjUIAX",
     "places": [
       {
@@ -37304,26 +50062,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "60452",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002PSbYKIA1",
-    "places": [
-      {
-        "number": "61047",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -37449,26 +50187,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001bbcgRIAQ",
-    "places": [
-      {
-        "number": "60666",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -37740,26 +50458,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001cWSnhIAG",
-    "places": [
-      {
-        "number": "61015",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013000001KYVJZAA5",
     "places": [
       {
@@ -37810,26 +50508,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-north",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001cKjSVIA0",
-    "places": [
-      {
-        "number": "60822",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -37900,26 +50578,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002NRWM0IAP",
-    "places": [
-      {
-        "number": "52815",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002efAriIAE",
     "places": [
       {
@@ -37969,26 +50627,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000nZAbNIAW",
-    "places": [
-      {
-        "number": "35155",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -38120,26 +50758,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Wi05hIAB",
-    "places": [
-      {
-        "number": "62805",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002S5My9IAF",
     "places": [
       {
@@ -38149,26 +50767,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000003GaPDIA0",
-    "places": [
-      {
-        "number": "7168",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -38190,26 +50788,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003TfxHxQAJ",
-    "places": [
-      {
-        "number": "6169",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -38400,26 +50978,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001LYpebIAD",
-    "places": [
-      {
-        "number": "11926",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000003zCXBIA2",
     "places": [
       {
@@ -38429,46 +50987,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002b4byxIAA",
-    "places": [
-      {
-        "number": "63101",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002TW1TyIAL",
-    "places": [
-      {
-        "number": "60462",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -38600,37 +51118,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001BGg3WIAT",
-    "places": [
-      {
-        "number": "12931",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "N103",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002RP3uzIAD",
     "places": [
       {
@@ -38731,26 +51218,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00001gakrgQAA",
-    "places": [
-      {
-        "number": "62501",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000OpCuIIAV",
     "places": [
       {
@@ -38831,26 +51298,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002dUGCkIAO",
-    "places": [
-      {
-        "number": "60822",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002UbCJIIA3",
     "places": [
       {
@@ -38861,26 +51308,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002cGGrZIAW",
-    "places": [
-      {
-        "number": "63638",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -39111,46 +51538,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001LXayzIAD",
-    "places": [
-      {
-        "number": "10526",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000027u7WYIAY",
-    "places": [
-      {
-        "number": "10312",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002WzgtYIAR",
     "places": [
       {
@@ -39200,26 +51587,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V000046QUkMQAW",
-    "places": [
-      {
-        "number": "5677",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -39301,46 +51668,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002WiSWbIAN",
-    "places": [
-      {
-        "number": "61947",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001NAzQ3AAL",
-    "places": [
-      {
-        "number": "31632",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -39592,70 +51919,10 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001axQuIQAU",
-    "places": [
-      {
-        "number": "35908",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002UZow4IAD",
     "places": [
       {
         "number": "63101",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001aJDFFQA4",
-    "places": [
-      {
-        "number": "56029",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000o003FIAQ",
-    "places": [
-      {
-        "number": "62817",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -39812,26 +52079,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001Q5wRzQAJ",
-    "places": [
-      {
-        "number": "4369",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002bOOu6IAG",
     "places": [
       {
@@ -39912,37 +52159,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002XrxNmIAJ",
-    "places": [
-      {
-        "number": "53423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "62901",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002PDV8GIAX",
     "places": [
       {
@@ -39973,26 +52189,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-west",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002SGCQfIAP",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -40052,26 +52248,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001dLi3uIAC",
-    "places": [
-      {
-        "number": "36505",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -40143,26 +52319,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001JxrIhAAJ",
-    "places": [
-      {
-        "number": "15938",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002QfHWfIAN",
     "places": [
       {
@@ -40173,26 +52329,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-north",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001ZjLdBIAV",
-    "places": [
-      {
-        "number": "62401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -40303,26 +52439,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V000046BFfKQAW",
-    "places": [
-      {
-        "number": "31115",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002SPbB3IAL",
     "places": [
       {
@@ -40353,26 +52469,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "00130000008RsGjAAK",
-    "places": [
-      {
-        "number": "6175",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -40433,46 +52529,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-north",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000003NsNpIAK",
-    "places": [
-      {
-        "number": "10723",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002XZ9IvIAL",
-    "places": [
-      {
-        "number": "61303",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -40643,26 +52699,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002PSjxOIAT",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002R1OZDIA3",
     "places": [
       {
@@ -40732,26 +52768,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001bWpsnIAC",
-    "places": [
-      {
-        "number": "50031",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -40863,46 +52879,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00003wZAkfQAG",
-    "places": [
-      {
-        "number": "54112",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001HXUA0IAP",
-    "places": [
-      {
-        "number": "51752",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Ui8EwIAJ",
     "places": [
       {
@@ -40943,130 +52919,10 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001RMBUbIAP",
-    "places": [
-      {
-        "number": "61665",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013A00001Ql56IQAR",
     "places": [
       {
         "number": "15020",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000hsG5TIAU",
-    "places": [
-      {
-        "number": "50732",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002WIXZxIAP",
-    "places": [
-      {
-        "number": "35902",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001ZoCpOIAV",
-    "places": [
-      {
-        "number": "62805",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001TYWwIIAX",
-    "places": [
-      {
-        "number": "54123s",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001N8WRIAA3",
-    "places": [
-      {
-        "number": "11935",
         "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
         "floor": "A",
@@ -41143,46 +52999,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001egL0xQAE",
-    "places": [
-      {
-        "number": "30640",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002dU2TBIA0",
-    "places": [
-      {
-        "number": "60822",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013000001KaODZAA3",
     "places": [
       {
@@ -41192,26 +53008,6 @@ export const visitFacts = [
         "floor": "NN",
         "level": "1",
         "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002HThGcIAL",
-    "places": [
-      {
-        "number": "51272",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -41628,26 +53424,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002SHmiGIAT",
-    "places": [
-      {
-        "number": "61711",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002TJRKbIAP",
     "places": [
       {
@@ -41718,26 +53494,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "LVCC South Hall",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002R4Jl3IAF",
-    "places": [
-      {
-        "number": "50765",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -42088,26 +53844,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002WUIAXIA5",
-    "places": [
-      {
-        "number": "35908",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002ZsAZwIAN",
     "places": [
       {
@@ -42208,46 +53944,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001CTHNCIA5",
-    "places": [
-      {
-        "number": "52952",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001Pg0zHIAR",
-    "places": [
-      {
-        "number": "35306",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000maCojIAE",
     "places": [
       {
@@ -42272,26 +53968,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "63540",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002WqnLPIAZ",
-    "places": [
-      {
-        "number": "61248",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -42337,26 +54013,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002UvuxfIAB",
-    "places": [
-      {
-        "number": "36111",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -42419,26 +54075,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001dLiLeIAK",
-    "places": [
-      {
-        "number": "36505",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000002WwsaIAC",
     "places": [
       {
@@ -42449,26 +54085,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001VKqMHQA1",
-    "places": [
-      {
-        "number": "11335",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -42519,26 +54135,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002VwqRZIAZ",
-    "places": [
-      {
-        "number": "35252",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003wZKaIQAW",
     "places": [
       {
@@ -42568,66 +54164,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000003KL51IAG",
-    "places": [
-      {
-        "number": "35227",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002GtX3pIAF",
-    "places": [
-      {
-        "number": "31866",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003pQanFQAS",
-    "places": [
-      {
-        "number": "55144",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -42689,46 +54225,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "LVCC South Hall",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002a1JUIIA2",
-    "places": [
-      {
-        "number": "35226",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002XfxHpIAJ",
-    "places": [
-      {
-        "number": "63743",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -42879,26 +54375,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001FYrLkIAL",
-    "places": [
-      {
-        "number": "12123",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000004Hs52IAC",
     "places": [
       {
@@ -42954,26 +54430,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "35952",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000IIEGhIAP",
-    "places": [
-      {
-        "number": "30668",
         "site": "LVCC, South Halls 1-2, Ground Level",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
         "floor": "D",
@@ -43050,26 +54506,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KYVRsAAP",
-    "places": [
-      {
-        "number": "30235",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002WUPYbIAP",
     "places": [
       {
@@ -43110,46 +54546,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000000k539uAAA",
-    "places": [
-      {
-        "number": "52065",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001ZWDRoQAP",
-    "places": [
-      {
-        "number": "56632",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013A00001Qk0xFQAR",
     "places": [
       {
@@ -43170,46 +54566,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002WWI4uIAH",
-    "places": [
-      {
-        "number": "36055",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001zm9YZQAY",
-    "places": [
-      {
-        "number": "31266",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013A00001eYkxZQAS",
     "places": [
       {
@@ -43219,66 +54575,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000Az6lyIAB",
-    "places": [
-      {
-        "number": "52552",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000E8BeJIAV",
-    "places": [
-      {
-        "number": "30850",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001pNtabIAC",
-    "places": [
-      {
-        "number": "31944",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -43370,46 +54666,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013A00001a0oyxQAA",
-    "places": [
-      {
-        "number": "31306",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000018XkqIIAS",
-    "places": [
-      {
-        "number": "56033",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001WgNdEIAV",
     "places": [
       {
@@ -43419,26 +54675,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000a8t2cIAA",
-    "places": [
-      {
-        "number": "35720",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -43510,26 +54746,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001P7y5dAAB",
-    "places": [
-      {
-        "number": "54612",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013000001P7D0sAAF",
     "places": [
       {
@@ -43559,26 +54775,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002RCyPeIAL",
-    "places": [
-      {
-        "number": "55529",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -43690,46 +54886,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KYVK2AAP",
-    "places": [
-      {
-        "number": "52162",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001sgAGHIA2",
-    "places": [
-      {
-        "number": "56151",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001hKSF3IAO",
     "places": [
       {
@@ -43790,46 +54946,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001WrAUbIAN",
-    "places": [
-      {
-        "number": "51269",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003nkAdtQAE",
-    "places": [
-      {
-        "number": "31547",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003Q2A8xQAF",
     "places": [
       {
@@ -43870,26 +54986,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001NBH9WAAX",
-    "places": [
-      {
-        "number": "51452",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00001zm9bIQAQ",
     "places": [
       {
@@ -43910,26 +55006,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001ZqBfRIAV",
-    "places": [
-      {
-        "number": "60451",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000S7Pw1IAF",
     "places": [
       {
@@ -43939,26 +55015,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000HuTtaIAF",
-    "places": [
-      {
-        "number": "10333",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -44050,26 +55106,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002ULpiBIAT",
-    "places": [
-      {
-        "number": "35939",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000020HDZcIAO",
     "places": [
       {
@@ -44119,26 +55155,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001K8esSIAR",
-    "places": [
-      {
-        "number": "10515",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -44281,46 +55297,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001tgI1xIAE",
-    "places": [
-      {
-        "number": "56342",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002MfPhaIAF",
-    "places": [
-      {
-        "number": "60446",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001bmtahIAA",
     "places": [
       {
@@ -44330,26 +55306,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002MeA34IAF",
-    "places": [
-      {
-        "number": "60448",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -44521,26 +55477,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001KYVKJAA5",
-    "places": [
-      {
-        "number": "31348",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001oXynIIAS",
     "places": [
       {
@@ -44590,26 +55526,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001FEpb1IAD",
-    "places": [
-      {
-        "number": "53552",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -44741,50 +55657,10 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00003Q1No3QAF",
-    "places": [
-      {
-        "number": "31336",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013000001KYVVfAAP",
     "places": [
       {
         "number": "54159",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001WrxEcQAJ",
-    "places": [
-      {
-        "number": "52623",
         "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
         "floor": "X",
@@ -44821,26 +55697,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000IIbtBIAT",
-    "places": [
-      {
-        "number": "30465",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002VRJQHIA5",
     "places": [
       {
@@ -44850,26 +55706,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001zm9gYQAQ",
-    "places": [
-      {
-        "number": "30652",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -45001,26 +55837,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001Kc9M9AAJ",
-    "places": [
-      {
-        "number": "30800",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000002sLMYIA2",
     "places": [
       {
@@ -45045,46 +55861,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "31741",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KaMbDAAV",
-    "places": [
-      {
-        "number": "30213",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000kpW1nIAE",
-    "places": [
-      {
-        "number": "35314",
         "site": "LVCC, South Halls 1-2, Ground Level",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
         "floor": "D",
@@ -45301,46 +56077,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000ztl1bIAA",
-    "places": [
-      {
-        "number": "51566",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001eX9xKQAS",
-    "places": [
-      {
-        "number": "30339",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000Z61tSIAR",
     "places": [
       {
@@ -45391,26 +56127,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "LVCC South Hall",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp0000039Jg4IAE",
-    "places": [
-      {
-        "number": "55535",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -45481,26 +56197,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000TCFIjIAP",
-    "places": [
-      {
-        "number": "54569",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002JbuljIAB",
     "places": [
       {
@@ -45530,66 +56226,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001NB0rMAAT",
-    "places": [
-      {
-        "number": "54559",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001GX9UbIAL",
-    "places": [
-      {
-        "number": "31627",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001v7ks2IAA",
-    "places": [
-      {
-        "number": "55129",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -45661,26 +56297,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001OuQweIAF",
-    "places": [
-      {
-        "number": "51571",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Y4lqBIAR",
     "places": [
       {
@@ -45730,26 +56346,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001rJ0cFIAS",
-    "places": [
-      {
-        "number": "10738",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -45901,26 +56497,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00003pPC1CQAW",
-    "places": [
-      {
-        "number": "52548",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Z5QpXIAV",
     "places": [
       {
@@ -46021,90 +56597,10 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002HodkxIAB",
-    "places": [
-      {
-        "number": "61037",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003Th4GYQAZ",
     "places": [
       {
         "number": "52373",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001W600aQAB",
-    "places": [
-      {
-        "number": "52352",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001rJeEHIA0",
-    "places": [
-      {
-        "number": "56333",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000pkia9IAA",
-    "places": [
-      {
-        "number": "56543",
         "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
         "floor": "X",
@@ -46161,26 +56657,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002bMTbJIAW",
-    "places": [
-      {
-        "number": "35915",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002XsysnIAB",
     "places": [
       {
@@ -46211,26 +56687,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000nmB0CIAU",
-    "places": [
-      {
-        "number": "50759",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -46291,46 +56747,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KYVNdAAP",
-    "places": [
-      {
-        "number": "31766",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001pxEkJIAU",
-    "places": [
-      {
-        "number": "53271",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -46521,46 +56937,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000dfwkrIAA",
-    "places": [
-      {
-        "number": "13120",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002Y1ZBxIAN",
-    "places": [
-      {
-        "number": "63401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001aeIc6IAE",
     "places": [
       {
@@ -46570,46 +56946,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002RP8JZIA1",
-    "places": [
-      {
-        "number": "50117",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001Ir8uDIAR",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -46701,46 +57037,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001UidYXIAZ",
-    "places": [
-      {
-        "number": "61701",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002RMeuNIAT",
-    "places": [
-      {
-        "number": "50765",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Kf0oeIAB",
     "places": [
       {
@@ -46770,26 +57066,6 @@ export const visitFacts = [
         "floor": "NN",
         "level": "1",
         "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003pRZN4QAO",
-    "places": [
-      {
-        "number": "51519",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -46890,66 +57166,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002VfflzIAB",
-    "places": [
-      {
-        "number": "35902",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002Z6KLeIAN",
-    "places": [
-      {
-        "number": "5369",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003lwKUKQA2",
-    "places": [
-      {
-        "number": "50732",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -47091,26 +57307,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001aRYJmIAO",
-    "places": [
-      {
-        "number": "60313",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -47421,26 +57617,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002cOSvVIAW",
-    "places": [
-      {
-        "number": "63401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002XZ3BtIAL",
     "places": [
       {
@@ -47501,50 +57677,10 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0013000001N9Zo8AAF",
-    "places": [
-      {
-        "number": "4168",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002XW9QlIAL",
     "places": [
       {
         "number": "61015",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002aEZ9rIAG",
-    "places": [
-      {
-        "number": "62901",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -47571,26 +57707,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-west",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002TBQS7IAP",
-    "places": [
-      {
-        "number": "50262",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -47630,26 +57746,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000EtBSdIAN",
-    "places": [
-      {
-        "number": "15135",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -47772,26 +57868,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Q8zhTIAR",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002WrSKRIA3",
     "places": [
       {
@@ -47861,86 +57937,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001LaDLYIA3",
-    "places": [
-      {
-        "number": "12526",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp0000283OOMIA2",
-    "places": [
-      {
-        "number": "53571",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002SQCPOIA5",
-    "places": [
-      {
-        "number": "52973",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001O4JPKIA3",
-    "places": [
-      {
-        "number": "55035",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -48073,26 +58069,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000It00EIAR",
-    "places": [
-      {
-        "number": "52755",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -48543,26 +58519,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00001zm9mrQAA",
-    "places": [
-      {
-        "number": "31735",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002PPkkzIAD",
     "places": [
       {
@@ -48573,26 +58529,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001XrmxiQAB",
-    "places": [
-      {
-        "number": "51959",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -48724,26 +58660,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001XmuaOIAR",
-    "places": [
-      {
-        "number": "63750",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -48974,26 +58890,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00001gaJuuQAE",
-    "places": [
-      {
-        "number": "36318",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003Q4L21QAF",
     "places": [
       {
@@ -49024,26 +58920,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000jQekkIAC",
-    "places": [
-      {
-        "number": "35702",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -49123,46 +58999,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002YUiIOIA1",
-    "places": [
-      {
-        "number": "62817",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001UaPmiQAF",
-    "places": [
-      {
-        "number": "12331",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -49314,26 +59150,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002TCzpEIAT",
-    "places": [
-      {
-        "number": "50759",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000Ku2bcIAB",
     "places": [
       {
@@ -49454,26 +59270,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000R9bglIAB",
-    "places": [
-      {
-        "number": "54726",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001VdZbfIAF",
     "places": [
       {
@@ -49504,26 +59300,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00001gaUTAQA2",
-    "places": [
-      {
-        "number": "54848",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -49794,26 +59570,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000nyueEIAQ",
-    "places": [
-      {
-        "number": "14924",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002WZUauIAH",
     "places": [
       {
@@ -49864,46 +59620,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "lvcc-west",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002UiU5XIAV",
-    "places": [
-      {
-        "number": "62501",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V00003Q4fMMQAZ",
-    "places": [
-      {
-        "number": "50759",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -49994,26 +59710,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001W0LmNIAV",
-    "places": [
-      {
-        "number": "52165",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002YWuIbIAL",
     "places": [
       {
@@ -50038,26 +59734,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "60801",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000cROy1IAG",
-    "places": [
-      {
-        "number": "62100",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -50163,26 +59839,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000TEBm5IAH",
-    "places": [
-      {
-        "number": "31368",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -50334,26 +59990,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002YjRPFIA3",
-    "places": [
-      {
-        "number": "63538",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001SofHBIAZ",
     "places": [
       {
@@ -50363,46 +59999,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V000046PS2YQAW",
-    "places": [
-      {
-        "number": "50123",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002LbN9EIAV",
-    "places": [
-      {
-        "number": "60842",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -50443,26 +60039,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000ddbMVIAY",
-    "places": [
-      {
-        "number": "12506",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -50834,26 +60410,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002VKitFIAT",
-    "places": [
-      {
-        "number": "60657",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001YfhzOIAR",
     "places": [
       {
@@ -50945,46 +60501,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001MxL6UIAV",
-    "places": [
-      {
-        "number": "10323",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000bOWz7IAG",
-    "places": [
-      {
-        "number": "54607",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002SGiGsIAL",
     "places": [
       {
@@ -50995,46 +60511,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000jlDCtIAM",
-    "places": [
-      {
-        "number": "50732",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001egKv5QAE",
-    "places": [
-      {
-        "number": "31941",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -51074,26 +60550,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001UbIlXQAV",
-    "places": [
-      {
-        "number": "51671",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -51165,26 +60621,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001aAjWVIA0",
-    "places": [
-      {
-        "number": "61655",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V00003Thqa3QAB",
     "places": [
       {
@@ -51194,46 +60630,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001u14AUIAY",
-    "places": [
-      {
-        "number": "13326",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002c6UDdIAM",
-    "places": [
-      {
-        "number": "35426",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -51485,26 +60881,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002aEil1IAC",
-    "places": [
-      {
-        "number": "62901",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0014V000028kvGUQAY",
     "places": [
       {
@@ -51554,26 +60930,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002YXVd8IAH",
-    "places": [
-      {
-        "number": "63101",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -51687,26 +61043,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001ADLRsIAP",
-    "places": [
-      {
-        "number": "31638",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002UXop2IAD",
     "places": [
       {
@@ -51737,48 +61073,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001Xq9PGQAZ",
-    "places": [
-      {
-        "number": "3741",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Suite 35-111",
-        "site": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=U",
-        "floor": "U",
-        "level": null,
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "W206",
-        "site": "LVCC, West Level 2, Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=EE&level=2",
-        "floor": "EE",
-        "level": "2",
-        "zone": null,
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -51889,26 +61183,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002RMvbnIAD",
-    "places": [
-      {
-        "number": "50765",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002Llw3RIAR",
     "places": [
       {
@@ -51969,26 +61243,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000yv0omIAA",
-    "places": [
-      {
-        "number": "11535",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002P3Ui6IAF",
     "places": [
       {
@@ -52013,26 +61267,6 @@ export const visitFacts = [
     "places": [
       {
         "number": "60200",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001XeGCEIA3",
-    "places": [
-      {
-        "number": "62036",
         "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
         "floor": "M",
@@ -52079,26 +61313,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "LVCC South Hall",
         "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002cKx58IAC",
-    "places": [
-      {
-        "number": "35426",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -52158,46 +61372,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KYVKNAA5",
-    "places": [
-      {
-        "number": "31236",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001Na9dMIAR",
-    "places": [
-      {
-        "number": "50423",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": true,
         "pavilion": null,
         "pavilionSource": null
@@ -52269,46 +61443,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002XtURJIA3",
-    "places": [
-      {
-        "number": "63401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002IXOjKIAX",
-    "places": [
-      {
-        "number": "7059",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001sQeWuIAK",
     "places": [
       {
@@ -52329,26 +61463,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Ri27IIAR",
-    "places": [
-      {
-        "number": "62917",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002XqLFRIA3",
     "places": [
       {
@@ -52358,26 +61472,6 @@ export const visitFacts = [
         "floor": "M",
         "level": "1",
         "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp000012UYPEIA4",
-    "places": [
-      {
-        "number": "10523",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -52509,66 +61603,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002a0rUTIAY",
-    "places": [
-      {
-        "number": "36635",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001egn3kQAA",
-    "places": [
-      {
-        "number": "14738",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V000046OJbBQAW",
-    "places": [
-      {
-        "number": "4169",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002a408YIAQ",
     "places": [
       {
@@ -52629,26 +61663,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002PPGIJIA5",
-    "places": [
-      {
-        "number": "15922",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002R45i5IAB",
     "places": [
       {
@@ -52689,26 +61703,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001qECE9IAO",
-    "places": [
-      {
-        "number": "55751",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002bQgWmIAK",
     "places": [
       {
@@ -52738,26 +61732,6 @@ export const visitFacts = [
         "floor": "D",
         "level": "1",
         "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001YUsd5QAD",
-    "places": [
-      {
-        "number": "54115",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -52869,26 +61843,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002IhZIZIA3",
-    "places": [
-      {
-        "number": "51572",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp000003mtenIAA",
     "places": [
       {
@@ -52929,26 +61883,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Um3m5IAB",
-    "places": [
-      {
-        "number": "36129",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002SPWrNIAX",
     "places": [
       {
@@ -52978,26 +61912,6 @@ export const visitFacts = [
         "floor": "NN",
         "level": "1",
         "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001O4yvQIAR",
-    "places": [
-      {
-        "number": "51459",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -53069,26 +61983,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002Q8eWbIAJ",
-    "places": [
-      {
-        "number": "62401",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000ovE6IIAU",
     "places": [
       {
@@ -53099,26 +61993,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "Venetian Expo Hall G",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001BKbEHIA1",
-    "places": [
-      {
-        "number": "5477",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -53219,26 +62093,6 @@ export const visitFacts = [
         "level": "1",
         "zone": "LVCC South Hall",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00001GXGfVIAX",
-    "places": [
-      {
-        "number": "54403",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -53469,46 +62323,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00002JHpJcQAL",
-    "places": [
-      {
-        "number": "52745",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001eYtNpQAK",
-    "places": [
-      {
-        "number": "13331",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00002UlLq2IAF",
     "places": [
       {
@@ -53609,26 +62423,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002LpSTPIA3",
-    "places": [
-      {
-        "number": "6819",
-        "site": "LVCC, West Hall and Diamond Lot",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1",
-        "floor": "NN",
-        "level": "1",
-        "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001Soe02IAB",
     "places": [
       {
@@ -53638,26 +62432,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00000fbmChIAI",
-    "places": [
-      {
-        "number": "56232",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -53689,46 +62463,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001RxN0bIAF",
-    "places": [
-      {
-        "number": "61015",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002cLYB6IAO",
-    "places": [
-      {
-        "number": "35426",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000FKS4MIAX",
     "places": [
       {
@@ -53749,26 +62483,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002XYwOvIAL",
-    "places": [
-      {
-        "number": "61267",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001375VTIAY",
     "places": [
       {
@@ -53778,26 +62492,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002Vx3yJIAR",
-    "places": [
-      {
-        "number": "35543",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -53909,26 +62603,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "0014V00003IxHLMQA3",
-    "places": [
-      {
-        "number": "31633",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00001X4gWbIAJ",
     "places": [
       {
@@ -53949,46 +62623,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00002YumTbIAJ",
-    "places": [
-      {
-        "number": "15916",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0014V000042F52yQAC",
-    "places": [
-      {
-        "number": "10318",
-        "site": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=A&level=1",
-        "floor": "A",
-        "level": "1",
-        "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000JchXSIAZ",
     "places": [
       {
@@ -53998,26 +62632,6 @@ export const visitFacts = [
         "floor": "X",
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002W0UIuIAN",
-    "places": [
-      {
-        "number": "35843",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
@@ -54129,66 +62743,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00001wmScnIAE",
-    "places": [
-      {
-        "number": "30354",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000001KYVImAAP",
-    "places": [
-      {
-        "number": "31106",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013000000H2yfVAAR",
-    "places": [
-      {
-        "number": "52853",
-        "site": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2",
-        "floor": "X",
-        "level": "2",
-        "zone": "Venetian Expo Halls A–D",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "0013A00001XW0iDQAT",
     "places": [
       {
@@ -54249,46 +62803,6 @@ export const visitFacts = [
     "meetingUrl": null
   },
   {
-    "id": "001Pp00000HWnwfIAD",
-    "places": [
-      {
-        "number": "30226",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002LYIn0IAH",
-    "places": [
-      {
-        "number": "60650",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
     "id": "001Pp00000ovwc5IAA",
     "places": [
       {
@@ -54338,26 +62852,6 @@ export const visitFacts = [
         "floor": "NN",
         "level": "1",
         "zone": "lvcc-west",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002RMJQOIA5",
-    "places": [
-      {
-        "number": "60455",
-        "site": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1",
-        "floor": "M",
-        "level": "1",
-        "zone": "Venetian Expo Hall G",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null

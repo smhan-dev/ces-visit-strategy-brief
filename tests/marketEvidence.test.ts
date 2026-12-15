@@ -83,3 +83,23 @@ it('일본의 특정 FPGA 유통과 햅틱 장갑 개발자 프로그램은 범�
   assert.ok(xr.conditional.some(m=>m.company.id==='0014V00002JHpxWQAT' && m.missing.length));
   assert.ok(!xr.direct.some(m=>m.company.id==='0014V00002JHpxWQAT'));
 });
+
+it('미국 내 특정 브랜드 로봇 판매 이력은 신규 브랜드 수락이나 매입으로 확대하지 않습니다', () => {
+  const id='001Pp00002c6UDdIAM';
+  const channel = run('distribute','physical-ai',['미국']).goals[0]!;
+  const lead = channel.conditional.find(m=>m.company.id===id);
+  assert.ok(lead?.capability.supportingRole && lead.missing.length);
+  assert.match(lead.capability.evidence.text,/Pudu/);
+  assert.ok(!channel.direct.some(m=>m.company.id===id));
+  const buyers=run('buy','physical-ai',['미국']).goals[0]!;
+  assert.ok(![...buyers.direct,...buyers.conditional].some(m=>m.company.id===id));
+});
+
+it('도로 표시 로봇의 행사 예고만으로 시연 회차나 면담 수락을 만들지 않습니다', () => {
+  const id='001Pp00002UvuxfIAB';
+  const goal=run('explore','physical-ai').goals[0]!;
+  const company=goal.direct.find(m=>m.company.id===id)?.company;
+  assert.ok(company?.participation && !company.meeting);
+  assert.match(company.participation.text,/도로 표시/);
+  assert.ok(company.capabilities.every(c=>c.goal==='explore' && !c.occurrenceIds?.length));
+});
