@@ -1,3 +1,4 @@
+import { courseNames } from '../events/ces2027/courses.js';
 import { discoveryPanel } from './discovery.js';
 import { api, errorText, getAccess, serverMode } from '../api/client.js';
 import { planPrimaryStatus, reviewRequired } from '../api/contracts.js';
@@ -17,7 +18,7 @@ import {
 import { datesPanel, objectiveDetails, scopeRows, educationOptions } from './refine.js';
 import { surveyRequest, surveySummary } from './survey.js';
 import { fieldPosition, historyPanel, savePlan, savePosition, savedPlan } from './selection.js';
-import { compareVisits } from '../events/ces2027/firstPlan.js';
+import { courseReviewNotice, compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
 import { getActiveSlot, getDraft, read, setStep, write } from '../store.js';
 import { appHref } from '../base.js';
@@ -180,6 +181,8 @@ export function purchaseConclusion(
 
   let title: string;
   if (selected?.purchasePlanId === 'held-external') title = '보유한 외부 행사 티켓으로 참여할 수 있습니다.';
+  else if (trip.course && trip.primaryStatus === 'unmet' && !noRoute && !d.baseMissedGoals.length)
+    title = courseNames[trip.course] + '에 필요한 입장 조건입니다.';
   else if (trip.additionalOnly) title = '기준안은 추가 목적만 충족합니다.';
   else if (trip.recommendationState === 'partial' && !d.baseMissedGoals.length)
     title = trip.nextAction ?? '방문 조건을 확인하십시오.';
@@ -567,12 +570,13 @@ export function multiDayResult(
   ctx: ViewContext,
   final: boolean,
   firstView = false,
+  picker?: HTMLElement,
 ) {
   const saved = getPassChoice();
   const stored = savedPlan();
   const survey = surveyRequest();
   const draft = getDraft();
-  const purpose = survey
+  const originalPurpose = survey
     ? surveySummary()
     : getActiveSlot() !== 'own'
       ? [
@@ -583,6 +587,7 @@ export function multiDayResult(
           .filter(Boolean)
           .join(' · ')
       : (draft.primaryNote ?? '');
+  const purpose = trip.course ? [courseNames[trip.course], originalPurpose].filter(Boolean).join(' · ') : originalPurpose;
   const baseline =
     trip.plans.find((p) => p.id === trip.recommendedPlanId) ??
     trip.plans.find((p) => p.id === trip.decision.previewPlanId) ??
@@ -692,7 +697,7 @@ export function multiDayResult(
           const { id } = await api<{ id: string }>('/plans', {
             applicationId: access.applicationId,
             version: access.version,
-            request: survey,
+            request: trip.course ? { ...survey, course: trip.course } : survey,
             optionId: p.id,
           });
           if (!control.isConnected || getAccess() !== access) return;
@@ -723,7 +728,7 @@ export function multiDayResult(
             h(
               'div',
               { class: 'pc-selected-head' },
-              h('h2', null, p.label),
+              h('h2', null, trip.course ? courseNames[trip.course] + ' · ' + p.label : p.label),
               h(
                 'div',
                 { class: 'final-price' },
@@ -801,6 +806,7 @@ export function multiDayResult(
       ...[...new Set(p.review)]
         .filter(
           (reason) =>
+            !(firstView && trip.course && reason === courseReviewNotice) &&
             !p.missedMust.some((m) => m.reason === reason) &&
             !(
               (reason === '추가 입장비가 절대 상한을 초과합니다.' &&
@@ -897,7 +903,7 @@ export function multiDayResult(
               planHeading(trip, p),
               costSummary(trip, p),
               trip.registrationDate,
-              outstanding(trip, p),
+              [...(trip.course ? [courseNames[trip.course]] : []), ...outstanding(trip, p)],
             ),
           )
         : '',
@@ -1056,7 +1062,7 @@ export function multiDayResult(
     const example = getActiveSlot() !== 'own';
     const hero = firstView
       ? proposalHeader(trip, baseline, {
-          purpose,
+          purpose: originalPurpose,
           recommended: baseline.id === trip.recommendedPlanId && !reviewOnly(trip, baseline),
           ...priceParts(baseline.price),
           compare: plans.length > 1,
@@ -1074,6 +1080,7 @@ export function multiDayResult(
             class:
               'wrap pc-page ' + (firstView ? 'pc-proposal' : table ? 'pc-compare' : 'pc-compare single-pass'),
           },
+          picker,
           table?.node,
           detail,
           example

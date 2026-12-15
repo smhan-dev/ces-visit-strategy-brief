@@ -151,3 +151,15 @@ Poppins Bold 라틴 글꼴(@fontsource/poppins 5.2.5)과 Pretendard Variable 1.3
 정적 체험은 현재 탭에 예시 신청과 작성 내용을 저장합니다. 통합 검수에서는 인증한 이메일과 신청서, 선택한 방문안과 검토안이 서버에 저장됩니다. 입력 지우기는 현재 탭의 작성 내용에 적용합니다. 상담 담당자는 고객이 공유한 저장본을 확인합니다. 투자 검토는 고객이 별도로 요청하며 내부 기록은 업무 권한에 따라 조회합니다.
 
 법인 운영 전에는 실제 발신·인증, 개인정보 보관·삭제, 외부 백업과 복구, 실제 서버 부하, 아임웹 메뉴 연결을 검수해야 합니다. 운영자 경로는 서버와 비공개 저장 공간 및 자료 검토용 파일이 필요합니다. 정적 파일 게시 안내는 체험판에 적용합니다.
+
+
+### CES 자동 관람 코스 검증
+
+[고객과 운영자 저장 규격](docs/operator-api.md#방문-후보와-상담-기록)과 [코스 구성](src/events/ces2027/courses.ts)을 함께 확인합니다. `npm test` 후 아래 명령으로 가상 의뢰 96건과 별도 경계 8건을 재현할 수 있습니다. 첫 결과는 직접 근거에 따른 기업 추천 범위입니다. 두 번째 결과는 고객 화면에 제시하는 관람 일정입니다. 관람 일정 수를 거래 상대 확보 건수로 집계하지 않습니다.
+
+```sh
+mkdir -p artifacts/courses
+node scripts/measure-ces-coverage.mjs > artifacts/courses/panel.json
+node scripts/check-ces-courses.mjs artifacts/courses/panel.json > artifacts/courses/courses.json
+node scripts/check-ces-course-dates.mjs artifacts/courses/panel.json > artifacts/courses/dates.json
+```

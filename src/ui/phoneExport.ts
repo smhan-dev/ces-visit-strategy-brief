@@ -44,6 +44,7 @@ export function itineraryText(
         rangeText(s.start, s.end) + ' · ' + (s.timeKind === 'official' ? '공식 시각' : '방문 제안'),
         stopPlace(s),
       );
+      if (s.courseReason) lines.push(s.courseReason);
       if (s.mismatch) lines.push(s.mismatch);
       for (const e of s.evidence)
         lines.push(

@@ -331,6 +331,7 @@ export function itinerary(
               ? null
               : [' · ', st.origin === 'auto' ? '자동 제안' : st.isMust ? '필수 방문' : '선택 방문'],
           ),
+          st.courseReason ? h('p', { class: 'pc-reason course-reason' }, st.courseReason) : null,
           st.mismatch ? h('p', { class: 'pc-reason wide-copy' }, st.mismatch) : null,
 
           previous && st.movement?.minutes == null
@@ -368,7 +369,7 @@ export function itinerary(
               ? h('p', { class: 'phone-only official-title' }, '공식 명칭 · ', visitName(st))
               : null,
             st.mismatch ? h('p', { class: 'phone-only' }, st.mismatch) : null,
-            st.reasons.map((text) => h('p', null, text)),
+            st.reasons.filter(text => text !== st.courseReason).map((text) => h('p', null, text)),
             st.evidence.map((e) =>
               h(
                 'p',
@@ -400,7 +401,7 @@ export function itinerary(
             h(
               'p',
               null,
-              a.facts.sources.map((s) => sourceLink(s.label, s.url)),
+              st.sources.map((s) => sourceLink(s.label, s.url)),
               ' · 확인일 ',
               a.facts.verifiedAt,
             ),

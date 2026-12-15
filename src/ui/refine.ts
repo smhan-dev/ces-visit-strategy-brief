@@ -8,7 +8,8 @@ import { cesChoices as c } from '../events/ces2027/choices.js';
 import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 import { visitChoices } from '../events/ces2027/visits.js';
 import { planCesRequest } from '../events/ces2027/firstPlan.js';
-import { cesVersion } from '../events/ces2027/request.js';
+import { cesVersion, snapshotId } from '../events/ces2027/request.js';
+import type { CourseId } from '../events/ces2027/courses.js';
 import type { View, ViewContext } from '../router.js';
 import { getDraft, saveDraft, read, write } from '../store.js';
 import { h } from './dom.js';
@@ -77,7 +78,7 @@ export function educationOptions(t: Trip) {
   if (!rows.length) return null;
   return h(
     'details',
-    { class: 'pc-disclosure', open: !t.plans.length },
+    { class: 'pc-disclosure', open: !t.plans.length || (!!t.course && t.primaryStatus === 'unmet') },
     h('summary', null, '별도 유료 교육 ' + rows.length + '건'),
     rows.map((c) =>
       h(
@@ -263,7 +264,10 @@ export const visitEditor: View = (ctx) => {
   const draft = getDraft();
   let trip: Trip | undefined;
   try {
-    trip = planCesRequest(q);
+    const current = read<{key:string; id:CourseId}>('ces2027.course.own');
+    const course = current?.key === snapshotId([cesVersion, q.requestId]) && current.id !== 'direct' &&
+      q.mode !== 'manual' && ['industry','business','overview'].includes(current.id) ? current.id : undefined;
+    trip = planCesRequest({...q, course});
   } catch (e) {
     if (!(e instanceof RangeError)) throw e;
   }

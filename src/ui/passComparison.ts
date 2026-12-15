@@ -3,17 +3,19 @@ import { productKeys } from '../engine/companyMatch.js';
 import type { Brief } from '../engine/types.js';
 import { CES_COMPANY_CATALOG, cesCompanyRequest } from '../events/ces2027/companyCatalog.js';
 import { marketsOf } from '../events/ces2027/objectives.js';
-import { planCesRequest } from '../events/ces2027/firstPlan.js';
-import { cesVersion, type CesRequest } from '../events/ces2027/request.js';
+import { courseNames, coursePreview, planCesCourses, type CourseId } from '../events/ces2027/courses.js';
+import { coursePicker, type CourseChoice } from './coursePicker.js';
+import { visitName } from './visitItinerary.js';
+import { cesVersion, snapshotId, type CesRequest } from '../events/ces2027/request.js';
 import { cesChoices } from '../events/ces2027/choices.js';
 import { validateCesTripDraft } from '../events/ces2027/trip.js';
 import type { View, ViewContext } from '../router.js';
-import { getActiveSlot, getDraft, isSubmitted, getPassChoice } from '../store.js';
+import { getActiveSlot, getDraft, isSubmitted, getPassChoice, read, write } from '../store.js';
 import { h } from './dom.js';
 import { historyPanel, savedPlan } from './selection.js';
 import { missing } from './refine.js';
 import { surveyRequest } from './survey.js';
-import { multiDayResult, pendingPlan } from './tripComparison.js';
+import { multiDayResult, pendingPlan, priceText, reviewOnly } from './tripComparison.js';
 
 function intent(b: Brief): CesRequest['primary'] {
   const request = cesCompanyRequest(b);
@@ -103,7 +105,27 @@ function empty(message: string) {
 }
 
 // Only reuse the last computation in this tab. Never reuse a saved choice or a rendered screen.
-let lastResult: { key: string; trip: ReturnType<typeof planCesRequest> } | undefined;
+type Results = ReturnType<typeof planCesCourses>;
+let lastResult: { key: string; options: Results } | undefined;
+const descriptions = {
+  direct: '방문 목적과 직접 지정한 활동을 우선합니다.',
+  business: '관련 사업을 하는 기업에 거래 조건을 확인합니다.',
+  industry: '관심 분야의 제품과 기술을 비교합니다.',
+  overview: '여러 분야의 전시와 기술 동향을 살펴봅니다.',
+};
+function summary({id, trip}: Results[number]): CourseChoice {
+  const plan = coursePreview(trip)!;
+  const stops = plan.days.flatMap(d => d.stops);
+  return {
+    id, label: courseNames[id], description: id === 'business'
+      ? '사업 조건 확인 ' + stops.filter(s => s.courseBasis === 'role').length + '곳' +
+        (stops.some(s => s.courseBasis && s.courseBasis !== 'role') ? ' · 같은 전시장의 관련 제품 비교' : '')
+      : descriptions[id],
+    stops: stops.map(s => visitName(s).split(' · 전시 부스')[0]!),
+    cost: priceText(plan.price) + (plan.price.state === 'over-limit' ? ' · 상한 초과' : ''),
+    days: plan.days.filter(d => d.stops.length).length, review: reviewOnly(trip, plan),
+  };
+}
 
 function display(ctx: ViewContext, final: boolean, first = false) {
   const previous = savedPlan();
@@ -122,26 +144,25 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   if (!isSubmitted()) return empty('방문일과 목적을 입력하십시오.');
   const draft = getDraft();
   const submitted = surveyRequest();
-  const signature = JSON.stringify([cesVersion, submitted ?? draft]);
-  if (final && previous?.signature !== signature) {
-    const choice = getPassChoice();
-    if (choice?.confirmedFor !== signature && choice?.previewFor !== signature) return pendingPlan();
-  }
+  const originalKey = JSON.stringify([cesVersion, submitted ?? draft]);
+  const storeKey = 'ces2027.course.' + getActiveSlot();
+  const chosen = read<{key:string; id:CourseId}>(storeKey);
+  const courseKey = snapshotId([cesVersion, submitted?.requestId ?? draft]);
   const { days, errors } = submitted ? { days: [], errors: [] } : validateCesTripDraft(draft);
   if (!submitted && errors.length) return empty(errors[0]!.message);
   const request = submitted ?? requestForDays(days, getActiveSlot());
-  let trip;
+  let options: Results;
   try {
     const key = JSON.stringify([request, draft.unlisted]);
-    if (lastResult?.key === key) trip = lastResult.trip;
+    if (lastResult?.key === key) options = lastResult.options;
     else {
-      trip = planCesRequest(request);
-      for (const check of trip.pendingChecks) {
+      options = planCesCourses(request);
+      for (const {trip} of options) for (const check of trip.pendingChecks) {
         if (!check.id.startsWith('unlisted/')) continue;
         const item = days[0]?.unlisted[Number(check.id.split('/')[1])];
         if (item) check.reason = item.name + ' · ' + check.reason;
       }
-      lastResult = { key, trip };
+      lastResult = { key, options };
     }
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;
@@ -149,9 +170,24 @@ function display(ctx: ViewContext, final: boolean, first = false) {
       error.message.replace(/^[a-zA-Z]+ · /, '').replace(/ (?:CES27-|ces27-|session-|booth-)\S+$/, ''),
     );
   }
+  const active = options.find(o => chosen?.key === courseKey && o.id === chosen.id) ?? options[0]!;
+  const { trip } = active;
+  if (!final && first) write(storeKey, { key: courseKey, id: active.id });
+  const signature = trip.course ? JSON.stringify([originalKey, trip.course]) : originalKey;
+  if (final && previous?.signature !== signature) {
+    const choice = getPassChoice();
+    if (choice?.confirmedFor !== signature && choice?.previewFor !== signature) return pendingPlan();
+  }
   if (!trip.plans.length && (submitted || trip.discovery)) return missing(trip, ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
-  return multiDayResult(trip, signature, ctx, final, first);
+  const picker = first && options.length > 1
+    ? coursePicker(options.map(summary), active.id, id => {
+        if (id === active.id) return;
+        write(storeKey, {key: courseKey, id});
+        ctx.rerender({focusMain: true});
+      })
+    : undefined;
+  return multiDayResult(trip, signature, ctx, final, first, picker);
 }
 
 export const compareView: View = (ctx) => display(ctx, false);

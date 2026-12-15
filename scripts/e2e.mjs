@@ -134,7 +134,7 @@ async function revisitPlan(width, tag) {
   await ctx.route('**/assets/js/events/ces2027/firstPlan.js', async (route) => {
     const response = await route.fetch();
     const body = (await response.text()).replace('export function planCesRequest(q) {',
-      'export function planCesRequest(q) { globalThis.__calls = (globalThis.__calls || 0) + 1;');
+      'export function planCesRequest(q) { (globalThis.__courseCalls ??= []).push(q.course ?? "direct");');
     await route.fulfill({ response, body });
   });
   async function step(index) {
@@ -153,11 +153,16 @@ async function revisitPlan(width, tag) {
       await page.locator('.stepper li[aria-current]').textContent()==='최종 방문안' &&
       await page.locator('main h1').innerText()===title && (await page.locator('.final-cover').innerText()).includes('Standard'));
   }
-  check(tag+' 동일 조건의 추천·비교·최종안 전체 계산 1회', await page.evaluate(()=>globalThis.__calls===1));
+  const calculated = await page.evaluate(() => globalThis.__courseCalls ?? []);
+  check(tag+' 동일 조건의 추천·비교·최종안 코스별 계산 1회',
+    ['direct','industry','overview'].every(id=>calculated.includes(id)) &&
+    new Set(calculated).size === calculated.length, calculated.join(', '));
   await step(0);
   await page.locator('#f-budget').fill('2000');
   await step(3);
-  check(tag+' 입장 예산 변경 후 재계산', await page.evaluate(()=>globalThis.__calls===2));
+  const recalculated = await page.evaluate(() => globalThis.__courseCalls ?? []);
+  check(tag+' 입장 예산 변경 후 코스별 재계산',
+    JSON.stringify(recalculated) === JSON.stringify([...calculated, ...calculated]), recalculated.join(', '));
   await step(4);
   check(tag+' 변경 전 방문안은 기록으로 분리', await page.locator('.plan-pending details').isVisible() &&
     await page.locator('.final-cover').count()===0 && log.errors.length===0);

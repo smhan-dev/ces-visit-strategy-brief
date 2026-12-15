@@ -169,30 +169,32 @@ try {
         await press('추천 방문안 보기');
         await shot('recommend');
         if (name === 'japan' || name === 'noLocation') {
-          assert.equal(await $('.phone-confirm').count(), 0);
-          assert.equal(await $('.pc-stop').count(), 0);
+          const visits = () => $('.pc-stop').evaluateAll(stops => stops.map(s => s.dataset.activityId));
+          const initial = await visits();
+          assert.ok(initial.length > 0);
           assert.match(await body(), name === 'japan' ? /일본/ : /미국/);
           if (name === 'noLocation') assert.match(await $('main').textContent(), /TD Synnex/);
-          else assert.match(await body(), /근거가 부족/);
-          const picks = $('.discovery article');
-          assert.ok(await picks.count() > 0 && await picks.count() <= 3);
-          const first = picks.first();
-          const company = await first.locator('h3').innerText();
-          const add = $('.discovery-action button');
-          assert.ok(await add.isDisabled());
-          assert.ok(await first.locator('a[href^="https://"]').count() >= 2);
-          await click(first.locator('label'));
-          assert.ok(await add.isEnabled());
-          assert.equal(await $('.pc-stop').count(), 0);
-          await click(add);
-          await $('.verdict-kicker').filter({ hasText: '주목적 미충족' }).first().waitFor();
-          assert.ok((await body()).includes(company));
-          assert.ok(await $('.pc-stop').count() > 0);
-          assert.doesNotMatch(await body(), /추천 패스/);
-          await shot('explore-selected');
+          assert.doesNotMatch(await body(), /추천 패스|구매를 권합니다|이 방문안 선택/);
+          assert.ok(await $('.course-picker button').count() >= 2);
+          assert.ok(await $('.course-reason').count() > 0);
+          assert.ok(await $('.pc-stop a[href^="https:"]').count() > 0);
+          const alternative = $('.course-option[data-course=overview]');
+          await click(alternative);
+          await $('.course-option[data-course=overview][aria-pressed=true]').waitFor();
+          const changed = await visits();
+          assert.ok(changed.length && JSON.stringify(initial.slice().sort()) !== JSON.stringify(changed.slice().sort()));
+          await shot('overview');
           await page.reload();
           await $('.pc-stop').first().waitFor();
-          assert.ok((await body()).includes(company));
+          assert.deepEqual(await visits(), changed);
+          await step(3);
+          assert.deepEqual(await visits(), changed);
+          assert.doesNotMatch(await body(), /구매를 권합니다|이 방문안 선택/);
+          await press('검토안 자세히 보기');
+          await page.reload();
+          assert.equal(await $('h1').innerText(), '검토 방문안');
+          assert.match(await $('.final-cover').textContent(), /CES 종합 관람/);
+          assert.deepEqual(await visits(), changed);
         } else if (name === 'warehouse') {
           assert.match(await body(), /창고 운영/);
           assert.doesNotMatch(await $('main').textContent(), /P161/);
@@ -244,7 +246,11 @@ try {
           await click($('.phone-confirm'));
           assert.match(await body(), /일반 등록.*\$350/);
         } else if (name === 'training') {
-          assert.equal(await $('.phone-confirm').count(), 0);
+          // General admission still provides a tour. Paid training remains opt-in.
+          assert.ok(await $('.pc-stop').count() > 0);
+          assert.equal(await $('.pc-stop[data-activity-id="' + training + '"]').count(), 0);
+          assert.match(await $('.ux-amount').innerText(), /^\$350/);
+          assert.doesNotMatch(await body(), /이 방문안 선택|추천 패스/);
           assert.match(await body(), /교육/);
           await press('교육 선택하기');
           await $('#pick-' + training).selectOption('must');

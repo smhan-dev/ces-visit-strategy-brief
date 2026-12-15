@@ -1,3 +1,4 @@
+import { courseNames } from '../events/ces2027/courses.js';
 import { planPrimaryStatus } from '../api/contracts.js';
 import { appHref } from '../base.js';
 import { DATE_SHORT } from '../data/labels.js';
@@ -40,6 +41,16 @@ export function proposalSummary(trip: Trip, p: Plan) {
       description: trip.nextAction ?? '방문 조건을 확인하십시오.',
       status: '조건 확인',
     };
+  if (trip.course) {
+    const stops = p.days.flatMap(d => d.stops);
+    const first = stops[0]!;
+    return {
+      title: courseNames[trip.course] + ' · 방문 ' + stops.length + '건',
+      description: trip.nextAction ?? first.courseReason ?? '현장 방문 순서와 입장 조건을 확인하십시오.',
+      location: '첫 방문지 · ' + shortVisit(first) + ' · ' + stopPlace(first),
+      status: '관람 제안',
+    };
+  }
   if (planPrimaryStatus(p) === 'unmet') {
     const additional = p.objectives.some((o) => o.rank > 1 && o.activityIds.length);
     return {
