@@ -1,14 +1,11 @@
 // 같은 희망 목록을 구매안별로 다시 계산해 나란히 비교한다(행사 공통 부분).
 // 일정 배치·이동 판정·예산 비교는 여기서 하고, 상품명·트랙 전환·할인·초청 규칙은 행사 쪽 구매안 정의(PurchasePlanSpec)에 둔다.
-import { PLAN_CONFIG } from '../config.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
-import { PRICING } from '../data/pricing.js';
 import type { Activity, Brief, PassOption, RouteOption, SkippedItem } from './types.js';
 import { budgetPolicy, comparePurchases } from './admission.js';
 import { evaluateEligibility } from './eligibility.js';
 import { activityLabel, typeNoun } from './format.js';
 import { findActivityTarget, mergeTargets, relevance } from './scoring.js';
-import { createShared, recommend, type PurchasePlanSpec, type RecommendOptions, type RecommendShared } from './recommend.js';
+import { admissionReason, createShared, recommend, type PurchasePlanSpec, type RecommendOptions, type RecommendShared } from './recommend.js';
 
 export interface PassPlanPrice {
   /** confirmed: 예산 안 확정(예산 미정이면 금액 확정) / unconfirmed: 미확인 금액 때문에 판단 보류 / over-*: 확인된 금액만으로 초과 */
@@ -93,10 +90,11 @@ export function priceOfPurchases(options: readonly PassOption[] | null, budget: 
  * specs[0]은 실제 보유 상태에 가장 가까운 기본 구매안이다. 나머지는 기본안보다 더 많은 활동에 입장할 수 있을 때만 비교한다.
  * 각 구매안은 같은 시간·장소·필수 조건에서 후보를 다시 고르고, 그 구매안의 가격으로 예산을 판정한다.
  */
-export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts: RecommendOptions = {}): PassPlanComparison {
+export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts: RecommendOptions & Required<Pick<RecommendOptions, 'dataset' | 'config' | 'pricing'>>): PassPlanComparison {
+  if (!opts?.dataset || !opts.config || !opts.pricing)
+    throw new TypeError('행사 자료와 일정 설정, 가격표가 모두 필요합니다.');
   const shared = opts.shared ?? createShared();
-  const ds = opts.dataset ?? SAMPLE_DATASET;
-  const cfg = opts.config ?? PLAN_CONFIG;
+  const { dataset: ds, config: cfg } = opts;
   const merged: Brief = { ...brief, targets: mergeTargets(brief.targets) };
   const excludedBooths = new Set(merged.excludedBooths);
   const targetOf = (a: Activity) => a.type === 'booth' && excludedBooths.has(a.id) ? null : findActivityTarget(merged, a.id);
@@ -123,7 +121,7 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
     // 절대 예산: 같은 구매안으로 같은 수의 필수를 충족하는 예산 내 안이 있으면 그 안을 대표로 두고, 초과안은 대안으로 보존한다.
     // 미확인 가격을 예산 초과로 단정하지 않는다.
     // 활동 없이 이 구매안만 사도 확인된 금액이 상한을 넘으면(활동을 더해도 금액은 줄지 않는다) 예산 내 안은 없으므로 찾지 않는다.
-    const floorOver = () => comparePurchases(spec.quote([], brief, ds, opts.pricing ?? PRICING).options, brief.budgetUsd, policy).state === 'over-limit';
+    const floorOver = () => comparePurchases(spec.quote([], brief, ds, opts.pricing).options, brief.budgetUsd, policy).state === 'over-limit';
     if (limited && option && priceOf(option, brief.budgetUsd, policy).state === 'over-limit' && !floorOver()) {
       const constrained = recommend(brief, { ...recOpts, enforceBudgetLimit: true });
       searchLimited ||= !!constrained.searchLimited;
@@ -146,10 +144,8 @@ export function comparePassPlans(brief: Brief, source: PurchasePlanSource, opts:
     // 넣을 수 있는 조합이 없을 때도 필수 활동과 사유를 남긴다(구매안 사이에서 필수 수를 같은 기준으로 센다).
     const skipped: SkippedItem[] = option?.skipped ?? desired.map((a) => {
       const eligibility = evaluateEligibility(a, merged, cfg);
-      const access = a.facts.access;
-      const track = access.kind === 'track' ? ds.tracks.find((t) => t.id === access.trackId)?.name ?? '상품 확인이 필요한' : '';
       const reason = !eligibility.eligible ? eligibility.reasons.join(' ')
-        : !spec.admits(a) ? `‘${spec.label}’ 구매안에는 ${track ? `${track} 트랙이 포함되지 않아` : '이 활동의 입장이 포함되지 않아'} 넣을 수 없습니다.`
+        : !spec.admits(a) ? admissionReason(spec, a)
           : rec.conflicts[0]?.text ?? '이 구매안으로 함께 배치할 수 있는 조합이 없습니다.';
       const isMust = targetOf(a)?.priority === 'must';
       const label = `${isMust ? '필수' : '선택'} ${typeNoun(a)} ${isMust ? '포기' : '제외'}: ${activityLabel(a, ds)}`;

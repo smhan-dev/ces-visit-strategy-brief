@@ -97,14 +97,20 @@ interface VisitValue {
   requested: number;
   visits: number;
   amount: number;
+  openLower: boolean;
 }
 
 // Compare the same evidence on both the single-day and daily-pass paths.
-// An optional upgrade with no remaining budget cannot displace a complete plan.
+// A closed lower bound can tie a budget or price. A tie alone never displaces a known offer.
 export function priceCouldChangeChoice(pending: VisitValue, firm: VisitValue, cap?: number) {
-  if (pending.requested > firm.requested) return cap === undefined || pending.amount < cap;
+  if (cap !== undefined && (pending.amount > cap || (pending.openLower && pending.amount === cap)))
+    return false;
+  if (pending.requested > firm.requested) return true;
   return (
-    pending.requested === firm.requested && pending.visits >= firm.visits && pending.amount < firm.amount
+    pending.requested === firm.requested &&
+    pending.visits >= firm.visits &&
+    (pending.amount < firm.amount ||
+      (!pending.openLower && pending.amount === firm.amount && pending.visits > firm.visits))
   );
 }
 
@@ -231,6 +237,7 @@ export function createCatalogPlanner(source: EventCatalog, rules: EventRules = {
         requested: p.requestedVisits,
         visits: p.schedule.stops.length,
         amount: p.price.knownLower,
+        openLower: p.price.openLower,
       });
       const uncertain = ranked.find(
         (p) =>

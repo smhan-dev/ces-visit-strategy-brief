@@ -45,6 +45,7 @@ export interface PurchasePlanSpec {
   /** 선택된 방문안이 실제로 쓰는 구성에 맞춰 구매안 표시 이름을 다듬을 때 쓴다. */
   labelFor?: (option: RouteOption | null) => string;
   admits: (a: Activity) => boolean;
+  exclusionReason?: (activity: Activity) => string;
   coversTrack: (trackId: string) => boolean;
   /** 이 구매안을 검토하는 고객이 직접 지정한 활동 중 추가 구매로 방문할 수 있는 것. */
   prefersActivity?: (activity: Activity) => boolean;
@@ -52,6 +53,10 @@ export interface PurchasePlanSpec {
 }
 
 export { createShared, sharedScheduler, type RecommendShared } from './schedule.js';
+
+export function admissionReason(spec: PurchasePlanSpec, activity: Activity) {
+  return spec.exclusionReason?.(activity) ?? `‘${spec.label}’ 구매안에는 이 활동의 입장이 포함되지 않습니다.`;
+}
 
 export interface RecommendOptions {
   dataset?: Dataset;
@@ -391,7 +396,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
         // 이 구매안으로는 입장할 수 없는 활동. 시간상으로도 넣을 수 없으면 시간 사유를 먼저 쓴다.
         const fit = fitOf(c, e.a);
         reason = fit.kind === 'must' ? blockingReason(c, e.a, true)
-          : `‘${plan!.label}’ 구매안에는 ${trackName ? `${trackName} 트랙이 포함되지 않아` : '이 활동의 입장이 포함되지 않아'} 넣을 수 없습니다.`;
+          : admissionReason(plan!, e.a);
       } else if (!poolIds.has(e.a.id) && soloBlocked.has(e.a.id))
         reason = '이 활동 하나만으로도 절대 예산 안의 입장비를 확인할 수 없어 일정 조합 검토에서 뒤로 미뤘습니다.';
       else if (!poolIds.has(e.a.id))

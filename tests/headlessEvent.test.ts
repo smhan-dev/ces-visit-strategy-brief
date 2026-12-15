@@ -271,7 +271,7 @@ it('같은 자동 방문 목적을 덜 충족하는 가격 미확인권과 초�
  assert.equal(limited.plans.find(p=>p.id==='buy/vip')!.price.state,'over-limit');
 });
 
-it('미확인 추가 일정이 확정된 필수 일정을 취소하지 않으며 같은 유연 부스를 반복하지 않습니다',()=>{
+it('추가 요금이 반드시 드는 일정은 예산이 소진되면 제외하며 같은 유연 부스를 반복하지 않습니다',()=>{
  const next='2027-06-16';
  const event:EventCatalog={...catalog,dates:[date,next],passes:[...catalog.passes,{id:'vip',name:'VIP',
  sales:[{from:'2027-06-01',through:next,amount:null,sourceId:'program'}]}],
@@ -279,7 +279,12 @@ it('미확인 추가 일정이 확정된 필수 일정을 취소하지 않으며
  ...[date,next].map(date=>activity('booth'+date,600,{date,companyIds:['supplier'],timing:{kind:'flexible',start:600,end:700,duration:25}}))]};
  const days=[date,next].map(date=>({date,window:brief.window,heldPassIds:[] as string[]}));
  const q={...brief,days,targets:[{id:'must',priority:'must' as const},{id:'extra',priority:'nice' as const}],budget:{amount:20000,currency:'KRW'}};
- const paid=planDailyPassTrip(event,q);
+ const uncertain=planDailyPassTrip(event,q);
+ assert.equal(uncertain.recommendedPlanId,null);
+ assert.equal(uncertain.confirmedTotal,null);
+ assert.equal(uncertain.missedMust.length,0);
+ const paid=planDailyPassTrip({...event,passes:event.passes.map(p=>p.id==='vip'
+   ? {...p,sales:p.sales.map(s=>({...s,positiveFee:true}))} : p)},q);
  assert.ok(paid.recommendedPlanId);
  assert.equal(paid.confirmedTotal,20000);
  const held=planDailyPassTrip(event,{...q,days:days.map(d=>({...d,heldPassIds:['day','vip']}))});
@@ -347,4 +352,38 @@ it('같은 필수 회차에서 저렴할 수 있는 미정 상품은 단일일�
     ),
   };
   assert.equal(planDailyPassTrip(above, { ...q, days: days.slice(0, 1) }).confirmedTotal, 1750);
+});
+
+describe('같은 가격 하한에서 미확인 상품의 추가 방문', () => {
+  for (const positiveFee of [false, true]) for (const extra of ['requested', 'automatic', 'none']) {
+    it('하한 포함 ' + !positiveFee + ' · ' + extra + ' · 하루와 이틀', () => {
+      const tomorrow = '2027-06-16';
+      const event: EventCatalog = {
+        ...catalog, dates: [date, tomorrow],
+        passes: [...catalog.passes, { id: 'vip', name: '추가권',
+          sales: [{ from: '2027-06-01', through: date, amount: null, sourceId: 'program',
+            knownLower: 20_000, positiveFee }] }],
+        activities: [
+          activity('first', 480, { admission: ['day', 'vip'] }),
+          activity('second', 540, { admission: ['vip'], companyIds: extra === 'automatic' ? ['supplier'] : [] }),
+          activity('last', 600, { date: tomorrow }),
+        ],
+      };
+      const request: EventRequest = { ...brief, heldPassIds: [], requireCompanyVisit: false,
+        budget: { amount: 20_000, currency: 'KRW' }, targets: [{ id: 'first', priority: 'must' }] };
+      if (extra === 'requested') request.targets = [...request.targets, { id: 'second', priority: 'nice' }];
+      const one = run(request, event);
+      const pending = !positiveFee && extra !== 'none';
+      assert.equal(one.plans.find(p => p.id === 'buy/vip')!.price.state, positiveFee ? 'over-limit' : 'unconfirmed');
+      assert.equal(one.recommendedPlanId, pending ? null : 'buy/day');
+      const two = planDailyPassTrip(event, { ...request,
+        targets: [...request.targets, { id: 'last', priority: 'must' }],
+        days: [{ date, window: brief.window, heldPassIds: [] },
+          { date: tomorrow, window: brief.window, heldPassIds: ['day'] }] });
+      assert.equal(two.days.length, 2);
+      assert.equal(two.recommendedPlanId === null, pending);
+      assert.equal(two.days[0]!.plan.id, pending ? 'buy/vip' : 'buy/day');
+      assert.equal(two.confirmedTotal, pending ? null : 20_000);
+    });
+  }
 });

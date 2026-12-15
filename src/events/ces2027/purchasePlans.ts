@@ -72,5 +72,12 @@ export function cesPurchasePlans(brief: Brief, ds: Dataset, candidates?: readonl
     prefersActivity,
     quote: (acts, b, d, p) => keep(quoteCesActivities(acts, b, d, p, { forcePremium: true }), PREMIUM),
   });
-  return plans;
+  return plans.map((plan) => ({
+    ...plan,
+    exclusionReason: (a: Activity) => {
+      const track = trackOf(a);
+      const item = track ? name(track) + ' 트랙' : '이 활동의 입장';
+      return `‘${plan.label}’ 구매안에는 ${item}이 포함되지 않아 넣을 수 없습니다.`;
+    },
+  }));
 }
