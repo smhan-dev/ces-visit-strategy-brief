@@ -1,6 +1,7 @@
-import { DATA_VERIFIED_AT, DEFAULT_REGISTRATION_DATE, EVENT } from '../config.js';
+import { PRODUCT_LABELS, COUNTERPART_LABELS } from '../data/labels.js';
+import { DATA_VERIFIED_AT, registrationToday, EVENT } from '../config.js';
 import type {
-  Brief,
+  Brief, VisitObjective,
   CounterpartId,
   DateId,
   Delegation,
@@ -21,13 +22,19 @@ export { isIsoDate };
 
 /** 폼 입력 상태. 숫자 칸은 잘못된 값도 단계 이동 중에 유지하려고 문자열로 둔다. */
 export interface BriefDraft {
+  additionalObjectives?: VisitObjective[];
+  companyContext?: string;
+  primaryNote?: string;
   companyName: string;
   productCategory: ProductCategoryId | '';
   productName: string;
+  salesMarket: string;
   counterpart: CounterpartId | '';
   nextStep: NextStepId | '';
   interestCompaniesText: string;
   excludedBooths: string[];
+  companyVisits: string[];
+  excludedSessions: string[];
   industry: IndustryId | '';
   industryOther: string;
   interests: TopicId[];
@@ -37,11 +44,19 @@ export interface BriefDraft {
   outcome: OutcomeId | '';
   targets: Target[];
   unlisted: UnlistedTarget[];
+  /** New trip form. Missing on existing single-day drafts. */
+  visitDays?: {date: DateId | ''; availStart: string; availEnd: string}[];
   date: DateId | '';
   availStart: string;
   availEnd: string;
   registrationDate: string;
   budgetText: string;
+  budgetPolicy: 'target' | 'limit';
+  optionalCompanyVisits: string[];
+  ownedTracks: string[];
+  ownedTickets: string[];
+  confirmedAccess: string[];
+  deniedAccess: string[];
   budgetUndecided: boolean;
   heldPass: HeldPass;
   delegation: Delegation;
@@ -52,6 +67,7 @@ export interface BriefDraft {
 export type FieldId =
   | 'companyName'
   | 'productCategory'
+  | 'salesMarket'
   | 'productName'
   | 'counterpart'
   | 'nextStep'
@@ -76,15 +92,18 @@ export interface FieldError {
   message: string;
 }
 
-const PRODUCT_IDS: ProductCategoryId[] = ['vehicle-sensor', 'vehicle-software', 'physical-ai', 'other'];
-const COUNTERPART_IDS: CounterpartId[] = ['buyer', 'distributor', 'validation-partner'];
-const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation'];
+const PRODUCT_IDS: ProductCategoryId[] = Object.keys(PRODUCT_LABELS) as ProductCategoryId[];
+const COUNTERPART_IDS: CounterpartId[] = Object.keys(COUNTERPART_LABELS) as CounterpartId[];
+const NEXT_STEP_IDS: NextStepId[] = ['demo', 'sample-supply', 'joint-validation', 'other'];
 
 /** 빈 칸은 null, 숫자가 아니거나 음수면 오류 문자열 */
 export function parseUsd(text: string): { value: number | null; error: string | null } {
-  const t = text.trim().replace(/,/g, '').replace(/^\$/, '');
-  if (t === '') return { value: null, error: null };
-  if (!/^-?\d+(\.\d{1,2})?$/.test(t)) return { value: null, error: '숫자(USD)로 입력하십시오. 예: 300' };
+  const raw = text.trim();
+  if (raw === '') return { value: null, error: null };
+  // 쉼표는 올바른 천 단위 구분(1,000 · 12,500.50)일 때만 지운다. ‘$’·‘,’만 있거나 100,00처럼 어긋나면 오류로 돌려준다.
+  const body = raw.replace(/^\$\s*/, '');
+  if (!/^-?(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?$/.test(body)) return { value: null, error: '숫자(USD)로 입력하십시오. 예: 300' };
+  const t = body.replace(/,/g, '');
   const v = Number(t);
   if (v < 0) return { value: null, error: '0 이상 금액을 입력하십시오.' };
   if (v > 1_000_000) return { value: null, error: '1인 기준 금액은 1,000,000달러 이하로 입력하십시오.' };
@@ -96,10 +115,12 @@ export function emptyDraft(): BriefDraft {
     companyName: '',
     productCategory: '',
     productName: '',
+    salesMarket: '',
     counterpart: '',
     nextStep: '',
     interestCompaniesText: '',
     excludedBooths: [],
+    companyVisits: [], excludedSessions: [],
     industry: '',
     industryOther: '',
     interests: [],
@@ -112,8 +133,8 @@ export function emptyDraft(): BriefDraft {
     date: '',
     availStart: '10:00',
     availEnd: '17:00',
-    registrationDate: DEFAULT_REGISTRATION_DATE,
-    budgetText: '',
+    registrationDate: registrationToday(),
+    budgetText: '', budgetPolicy: 'target', optionalCompanyVisits: [], ownedTracks: [], ownedTickets: [], confirmedAccess: [], deniedAccess: [],
     budgetUndecided: false,
     heldPass: 'none',
     delegation: 'none',
@@ -136,6 +157,7 @@ export const FIELD_STEP: Record<FieldId, 1 | 2 | 3> = {
   interestOther: 1,
   companyName: 1,
   productName: 1,
+  salesMarket: 1,
   industryOther: 1,
   interestCompanies: 1,
   date: 2,
@@ -171,6 +193,18 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
 
   if (draft.companyName.length > 60) push('companyName', 1, '회사명·별칭은 60자 이내로 입력하십시오.');
   if (!PRODUCT_IDS.includes(draft.productCategory as ProductCategoryId)) push('productCategory', 1, '우리 제품 또는 기술 분류를 하나 선택하십시오.');
+  const additional = draft.additionalObjectives ?? [];
+  for (const [i, goal] of additional.entries()) {
+    if (!PRODUCT_IDS.includes(goal.productCategory) || !COUNTERPART_IDS.includes(goal.counterpart) ||
+        !NEXT_STEP_IDS.includes(goal.nextStep) || goal.productName.length > 80 || goal.salesMarket.length > 160 ||
+        goal.note.length > 400 || ((goal.counterpart === 'other' || goal.nextStep === 'other') && !goal.note.trim())) {
+      push('counterpart', 1, `${i + 2}순위의 제품·상대·방문 목표와 기타 목적 설명을 확인하십시오.`);
+    }
+  }
+  if ((draft.counterpart === 'other' || draft.nextStep === 'other') && !(draft.primaryNote?.trim() || draft.companyContext?.trim()))
+    push('counterpart', 1, '직접 입력한 목적을 회사 특성·기타 목적에 적어 주십시오.');
+  const salesMarket = (draft.salesMarket ?? '').trim();
+  if (salesMarket.length > 160) push('salesMarket', 1, '판매 대상 시장은 160자 이내로 입력하십시오.');
   if (draft.productName.length > 80) push('productName', 1, '제품명·설명은 80자 이내로 입력하십시오.');
   if (!COUNTERPART_IDS.includes(draft.counterpart as CounterpartId)) push('counterpart', 1, '만나고 싶은 상대 유형을 하나 선택하십시오.');
   if (!NEXT_STEP_IDS.includes(draft.nextStep as NextStepId)) push('nextStep', 1, '현장에서 얻고 싶은 다음 단계를 하나 선택하십시오.');
@@ -190,7 +224,7 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
   }
 
   if (!draft.date || !(EVENT.supportedDates as readonly string[]).includes(draft.date)) {
-    push('date', 2, '방문일을 1월 6일 또는 1월 7일 중에서 선택하십시오.');
+    push('date', 2, '방문일을 1월 4일부터 9일 사이에서 선택하십시오.');
   }
   const startOk = isValidHHMM(draft.availStart);
   const endOk = isValidHHMM(draft.availEnd);
@@ -230,9 +264,15 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
     companyName: draft.companyName.trim(),
     productCategory: draft.productCategory as ProductCategoryId,
     productName: draft.productName.trim(),
+    ...(additional.length ? {additionalObjectives: additional.map(g => ({...g}))} : {}),
+    ...(draft.primaryNote?.trim() ? {primaryNote:draft.primaryNote.trim()} : {}),
+    ...(draft.companyContext?.trim() ? {companyContext:draft.companyContext.trim()} : {}),
+    ...(salesMarket ? { salesMarket } : {}),
     counterpart: draft.counterpart as CounterpartId,
     nextStep: draft.nextStep as NextStepId,
     interestCompanies: parseInterestCompanies(draft.interestCompaniesText),
+    ...(draft.companyVisits?.length ? {companyVisits: [...new Set(draft.companyVisits)]} : {}),
+    ...(draft.excludedSessions?.length ? {excludedSessions: [...new Set(draft.excludedSessions)]} : {}),
     excludedBooths: [...new Set(draft.excludedBooths.filter((x) => typeof x === 'string'))],
     industry: draft.industry,
     industryOther: draft.industry === 'other' ? draft.industryOther.trim() : '',
@@ -247,6 +287,12 @@ export function validateAll(draft: BriefDraft): { brief: Brief | null; errors: F
     availEnd: draft.availEnd,
     registrationDate: draft.registrationDate,
     budgetUsd: draft.budgetUndecided ? null : budgetUsd,
+    ...(budgetUsd !== null && draft.budgetPolicy === 'limit' ? {budgetPolicy:'limit' as const} : {}),
+    ...(draft.optionalCompanyVisits?.length ? {optionalCompanyVisits: [...new Set(draft.optionalCompanyVisits.filter((id) => draft.companyVisits.includes(id)))]} : {}),
+    ...(draft.heldPass === 'standard' && draft.ownedTracks?.length ? {ownedTracks: [...new Set(draft.ownedTracks)]} : {}),
+    ...(draft.confirmedAccess?.length ? {confirmedAccess:[...new Set(draft.confirmedAccess.filter((id) => !draft.deniedAccess?.includes(id)))]} : {}),
+    ...(draft.deniedAccess?.length ? {deniedAccess:[...new Set(draft.deniedAccess)]} : {}),
+    ...(draft.ownedTickets?.length ? {ownedTickets: [...new Set(draft.ownedTickets)]} : {}),
     heldPass: draft.heldPass,
     delegation: draft.delegation,
     transportUsd: tr.value,
@@ -260,10 +306,15 @@ export function briefToDraft(b: Brief): BriefDraft {
     companyName: b.companyName,
     productCategory: b.productCategory,
     productName: b.productName,
+    ...(b.additionalObjectives?.length ? {additionalObjectives:b.additionalObjectives.map(g=>({...g}))} : {}),
+    ...(b.primaryNote ? {primaryNote:b.primaryNote} : {}),
+    ...(b.companyContext ? {companyContext:b.companyContext} : {}),
+    salesMarket: b.salesMarket ?? '',
     counterpart: b.counterpart,
     nextStep: b.nextStep,
     interestCompaniesText: b.interestCompanies.join(', '),
     excludedBooths: [...b.excludedBooths],
+    companyVisits: [...(b.companyVisits ?? [])], excludedSessions: [...(b.excludedSessions ?? [])],
     industry: b.industry,
     industryOther: b.industryOther,
     interests: [...b.interests],
@@ -277,6 +328,9 @@ export function briefToDraft(b: Brief): BriefDraft {
     availStart: b.availStart,
     availEnd: b.availEnd,
     registrationDate: b.registrationDate,
+    budgetPolicy: b.budgetPolicy ?? 'target',
+    confirmedAccess:[...(b.confirmedAccess ?? [])], deniedAccess:[...(b.deniedAccess ?? [])],
+    optionalCompanyVisits: [...(b.optionalCompanyVisits ?? [])], ownedTracks: [...(b.ownedTracks ?? [])], ownedTickets: [...(b.ownedTickets ?? [])],
     budgetText: b.budgetUsd === null ? '' : String(b.budgetUsd),
     budgetUndecided: b.budgetUsd === null,
     heldPass: b.heldPass,

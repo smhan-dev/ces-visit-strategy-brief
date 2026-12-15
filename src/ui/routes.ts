@@ -1,17 +1,21 @@
+import {purchasePanel} from './requestedPasses.js';
+import {movementSummary} from '../engine/movement.js';
+import { companyCards, companyRationale } from './companyCards.js';
+import { scheduledBoothIds } from '../events/ces2027/companyCatalog.js';
 import { DATA_VERIFIED_AT, EVENT } from '../config.js';
 import { COUNTERPART_LABELS, DATE_SHORT, NEXT_STEP_LABELS, PRODUCT_LABELS } from '../data/labels.js';
 import { PRICING } from '../data/pricing.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
+import { CES_DATASET } from '../events/ces2027/program.js';
 import { COMMON_SOURCES, DELEGATION_SOURCES, PASS_SOURCES } from '../data/sources.js';
 import { activityLabel, usd, venueText } from '../engine/format.js';
 import { buildMemo } from '../engine/memo.js';
-import { planFromBrief } from '../engine/plan.js';
+import { planCesVisit } from '../events/ces2027/plan.js';
 import { rangeText } from '../engine/time.js';
 import type { Activity, Brief, CostBreakdown, PassOption, Recommendation, RouteOption, SourceRef } from '../engine/types.js';
+import { compareView } from './passComparison.js';
 import { briefToDraft, validateAll } from '../engine/validate.js';
 import { shortActivityName, shortVerdict } from '../engine/verdict.js';
-import { getActiveSlot, getDraft, getUi, isSubmitted, loadExample, saveDraft, setActiveSlot, setUi } from '../store.js';
-import { pruneDroppedPicks } from './booths.js';
+import { getActiveSlot, getDraft, getUi, isSubmitted, loadExample, setActiveSlot, setUi } from '../store.js';
 import { sourceLink } from './links.js';
 import type { View, ViewContext } from '../router.js';
 import { h, srOnly, type Child } from './dom.js';
@@ -20,7 +24,7 @@ import { appHref } from '../base.js';
 import { mapLegend, renderMap } from './map.js';
 import { answerItems, answersList, clearControl, jumpTo, moneyNode, takeFlash, TERMS } from './shared.js';
 
-const ds = SAMPLE_DATASET;
+const ds = CES_DATASET;
 const act = (id: string): Activity => ds.activities.find((a) => a.id === id)!;
 
 function sourceLinks(sources: SourceRef[], verifiedAt: string): HTMLElement {
@@ -30,12 +34,13 @@ function sourceLinks(sources: SourceRef[], verifiedAt: string): HTMLElement {
 function budgetShort(p: PassOption): string {
   const b = p.budget;
   if (b.status === 'within') return `충족 · 남는 금액 ${usd(b.diff ?? 0)}`;
-  if (b.status === 'over') return `확인된 금액만으로 ${usd(b.diff ?? 0)} 초과`;
+  if (b.status === 'over') return b.diff === null ? '초과 · 추가금 미확인' : `확인된 금액만으로 ${usd(b.diff)} 초과`;
   if (b.status === 'undetermined') return `확인 불가 · 추가금 ${TERMS.unknown}`;
   return `예산 ${TERMS.undecided}`;
 }
 
 function accessText(a: Activity): string {
+  if (a.facts.program) return a.facts.program.admission;
   const ac = a.facts.access;
   if (ac.kind === 'standard') return 'Standard로 입장';
   if (ac.kind === 'track') return `${ds.tracks.find((t) => t.id === ac.trackId)?.name ?? ac.trackId} 트랙 또는 Premium${a.facts.seating === 'first-come' ? ', 좌석 선착순' : ''}`;
@@ -44,13 +49,15 @@ function accessText(a: Activity): string {
 
 /** 예산 충족 칸: 가장 싼 패스 선택지 기준. 추가금이 미확인이면 단정하지 않고 ‘확인 불가’ */
 function budgetCell(o: RouteOption, budget: number | null): { text: string; cls: string } {
-  const p = o.pass.options[0];
-  if (budget === null || !p) return { text: TERMS.undecided, cls: '' };
-  const b = p.budget;
-  if (b.status === 'within') return { text: '충족', cls: 'ok' };
-  if (b.status === 'over') return { text: `${usd(b.diff ?? 0)} 초과`, cls: 'bad' };
-  if (b.status === 'undetermined') return { text: '확인 불가', cls: 'warn' };
-  return { text: TERMS.undecided, cls: '' };
+  if (budget === null) return { text: TERMS.undecided, cls: '' };
+  const available = o.pass.options.filter((p) => !p.unavailable);
+  if (!available.length) return { text: '구매 불가', cls: 'warn' };
+  const fits = available.find((p) => !p.conditional && p.budget.status === 'within');
+  if (fits) return { text: available.length === 1 ? '충족' : fits.shortLabel + ' 충족', cls: 'ok' };
+  if (available.some((p) => p.conditional && p.budget.status === 'within')) return {text:'조건부 충족',cls:'warn'};
+  if (available.some((p) => p.budget.status !== 'over')) return { text: '확인 불가', cls: 'warn' };
+  if (available.some((p) => p.budget.diff === null)) return {text:'초과 · 금액 미확인',cls:'bad'};
+  return {text: usd(Math.min(...available.map((p) => p.budget.diff!))) + ' 초과', cls: 'bad'};
 }
 
 /**
@@ -80,7 +87,7 @@ function termLines(rec: Recommendation, budget: number | null): string[] {
     out.push(`${p.spend.unknown.map((u) => u.label).join(', ')} ${TERMS.unknown}${parts.length ? `: ${parts.join(', ')}` : '. 공식 단가를 찾지 못했습니다.'}`);
   }
   if (rec.options.some((o) => o.pass.options.some((p) => p.conditional))) out.push(`대표단 ${TERMS.conditional} 금액: 초청 확보와 전용 경로 등록이 확인돼야 적용.`);
-  const invites = rec.exclusions.filter((e) => e.codes.includes('invite-only'));
+  const invites = rec.exclusions.filter((e) => e.isTarget && e.codes.includes('invite-only') && !e.codes.includes('other-day'));
   if (invites.length) out.push(`초청 전용 행사 ${invites.length}개는 일정에서 뺌(패스로 입장을 확정할 수 없음).`);
   return out;
 }
@@ -139,21 +146,19 @@ function emptyState(ctx: ViewContext, kind: 'none' | 'draft' | 'invalid', messag
 
 export const routesView: View = (ctx) => {
   const slot = getActiveSlot();
-  let draft = getDraft(slot);
+  const draft = getDraft(slot);
   if (!isSubmitted(slot)) {
     const started = draft.role !== '' || draft.interests.length > 0 || draft.targets.length > 0 || draft.companyName !== '';
     return emptyState(ctx, started ? 'draft' : 'none');
   }
+  if ((draft.visitDays?.length ?? 0) > 1) return compareView(ctx);
   const v = validateAll(draft);
   if (!v.brief) return emptyState(ctx, 'invalid', v.errors.map((e) => e.message).join(' '));
   // 부스 발견과 같은 계산 경로: 발견 → 선택한 부스 정리 → 루트 계산
-  const plan = planFromBrief(v.brief);
+  const plan = planCesVisit(v.brief);
   const { rec, selection } = plan;
   const brief = selection.brief;
-  if (selection.dropped.length) {
-    draft = pruneDroppedPicks(draft, selection.dropped.map((d) => d.activityId));
-    saveDraft(draft, slot);
-  }
+  // 현재 조건에서 빠진 기업 활동·부스는 계산에서만 빼고 고객의 저장값은 덮어쓰지 않는다.
   const ui = getUi();
   const primary = rec.options[0] ?? null;
   let option: RouteOption | null = rec.options.find((o) => o.id === ui.optionId) ?? primary;
@@ -166,7 +171,15 @@ export const routesView: View = (ctx) => {
     brief.budgetUsd === null ? `입장 예산 ${TERMS.undecided}` : `입장 예산 ${usd(brief.budgetUsd)}`,
     '1인 기준',
   ].join(' · ');
-  const statusText = rec.status === 'empty' ? (rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null) : null;
+  const proposedCompanies = plan.companyMatches.priority;
+  const conditional = plan.companyMatches.conditional;
+  const onlyConditional = proposedCompanies.length === 0 && conditional.length > 0;
+  const matchesById = new Map([...proposedCompanies, ...conditional].map((m) => [m.company.id,m]));
+  const assessments = plan.requestedPasses.groups;
+  const mustOver = assessments.find((g) => g.title === '필수 방문' && g.state === 'over-target');
+  const budgetConflict = rec.budgetIssue;
+  const accessIssue = assessments.find((g) => g.title === '필수 방문' && ['ineligible','check-access','exclusive'].includes(g.state));
+  const statusText = budgetConflict ? budgetConflict.text : onlyConditional ? `검토한 전시사 ${plan.companyMatches.reviewed}곳 중 현재 조건에서 우선 추천할 수 있는 기업은 0곳입니다. 희망 상대는 ${COUNTERPART_LABELS[brief.counterpart]}${brief.salesMarket ? ' · '+brief.salesMarket+' 시장' : ''}입니다.` : !plan.visits.length && !proposedCompanies.length && rec.status === 'empty' ? (rec.reasonPoints.find((p) => p.kind === 'status')?.text ?? null) : null;
   const terms = termLines(rec, brief.budgetUsd);
   const header = h(
     'header',
@@ -191,10 +204,15 @@ export const routesView: View = (ctx) => {
         )
       : null,
     flash ? h('p', { class: 'notice', role: 'status' }, flash) : null,
-    h('h1', { class: 'verdict no-print' }, shortVerdict(rec, ds)),
+    h('h1', { class: 'verdict no-print' }, budgetConflict ? (budgetConflict.kind === 'over-limit'
+        ? (budgetConflict.scope === 'must' ? '필수 방문과 절대 예산을 동시에 충족할 수 없습니다.' : '선택한 활동을 절대 예산 안에서 넣을 수 없습니다.')
+        : '절대 예산 이내의 구매 여부를 확인해야 합니다.')
+      : accessIssue ? (accessIssue.state === 'check-access' ? '필수 방문의 입장 조건을 확인해야 합니다.' : '선택한 필수 활동을 모두 이용할 수 없습니다.') : rec.status === 'empty' && plan.visits.length ? '선택한 방문 · 추가 확인' : rec.status === 'empty' && onlyConditional ? '거래 조건 확인이 필요합니다' : rec.status === 'empty' && proposedCompanies.length ? '기업 방문 제안' : shortVerdict(rec, ds)),
     h('p', { class: 'verdict print-only', id: 'print-verdict', role: 'heading', 'aria-level': '1' }, option ? `선택한 일정 · ${option.title}` : '선택한 일정'),
     h('p', { class: 'verdict-sub' }, subLine),
     statusText ? h('p', { class: 'verdict-reason' }, statusText) : null,
+    onlyConditional && !option ? h('p',{class:'small'},'방문 시각과 추가 입장비는 거래 역할과 입장 조건을 확인한 후 산정합니다.') : null,
+    mustOver && brief.budgetUsd !== null && (mustOver.lower > brief.budgetUsd || (mustOver.lower === brief.budgetUsd && mustOver.decision?.openLower)) ? h('p',{class:'verdict-reason'}, mustOver.lower === brief.budgetUsd ? '유료 추가금 때문에 희망 예산을 초과합니다. 초과액은 미확인입니다.' : `선택한 필수 활동의 확인된 입장비가 희망 예산을 ${usd(mustOver.lower - brief.budgetUsd)} 초과합니다.`) : null,
     // 인쇄물은 펼침 조건 목록을 싣지 않으므로 누구의 무엇을 위한 판단인지 한 줄로 남긴다
     h(
       'p',
@@ -455,7 +473,7 @@ export const routesView: View = (ctx) => {
             )
           : null,
         row(listDiffers ? '지금부터 입장비' : '입장비(패스 정가)', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'entry'))),
-        opts.some((p) => p.spend.unknown.length) ? row('트랙·업그레이드 추가금', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'addon')), 'addon') : null,
+        opts.some((p) => p.spend.unknown.length || p.tickets?.length) ? row(opts.some((p) => p.tickets?.length) ? '별도 티켓' : '트랙·업그레이드 추가금', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'addon')), 'addon') : null,
         row('현지 교통비', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'transport'))),
         row('식비', opts.map((p, i) => cellFor(costOf(p.id), p, i, 'meals'))),
         row(
@@ -504,6 +522,14 @@ export const routesView: View = (ctx) => {
     }
   }
 
+  /** 한 장소(공동관)에 필수·선택 기업이 섞이면 기업마다 구분을 붙인다. */
+  function visitNames(activityId: string): string {
+    const here = plan.visits.filter((v) => v.activityId === activityId);
+    const optional = new Set(brief.optionalCompanyVisits ?? []);
+    const mixed = here.some((v) => optional.has(v.id)) && here.some((v) => !optional.has(v.id));
+    return here.map((v) => mixed ? `${v.companyName}(${optional.has(v.id) ? TERMS.nice : TERMS.must})` : v.companyName).join(', ');
+  }
+
   function timeline(o: RouteOption): HTMLElement {
     const items: HTMLElement[] = [];
     const pause = () => h('li', { class: 'pause' }, h('span', { class: 'num' }, rangeText(o.lunch!.start, o.lunch!.end)), '점심·휴식 여유 (장소 미지정)');
@@ -511,19 +537,19 @@ export const routesView: View = (ctx) => {
       if (o.lunch && o.lunch.start >= (o.stops[i - 1]?.end ?? 0) && o.lunch.end <= st.start) items.push(pause());
       const a = act(st.activityId);
       const company = ds.companies.filter((c) => a.facts.companyIds.includes(c.id));
-      const prev = o.stops[i - 1];
-      const transition =
-        st.transition === 'start'
-          ? null
-          : st.transition === 'same-zone'
-            ? `같은 홀 안 이동 · 여유 ${st.bufferBeforeMin}분`
-            : `건물 이동 ${venueText(act(prev!.activityId)).split(' ')[0]} → ${venueText(a).split(' ')[0]} · 여유 ${st.bufferBeforeMin}분`;
+      const movement = st.movement;
+      const visitMatches = [...new Set(plan.visits.filter((v) => v.activityId === a.id).map((v) => v.companyId))]
+        .flatMap((id) => matchesById.get(id) ?? []);
       const role = st.isMust ? TERMS.must : st.isNice ? TERMS.nice : '추천';
       items.push(
         h(
           'li',
           { class: `stop${selectedStop === st.number ? ' is-selected' : ''}`, 'data-stop': st.number, id: `stop-${st.number}` },
-          transition ? h('p', { class: `transition ${st.transition}` }, transition, srOnly(' (계획용 여유, 실제 소요 시간 아님)')) : null,
+          movement ? h('p', {class:`transition ${st.transition}`, 'data-arrival':movement.status},
+            movementSummary(movement),
+            movement.minutes === null && !movement.steps.length ? ' · 출입구와 연결 통로의 소요시간을 확인해야 합니다.' : null) : null,
+          movement?.steps.length ? h('ol',{class:'small transport-leg'},movement.steps.map((step) =>
+            h('li',null,step.text,' ',step.sources.map((source) => [sourceLink(source.label,source.url),' '])))) : null,
           h(
             'button',
             { type: 'button', class: 'stop-num', 'aria-pressed': String(selectedStop === st.number), 'aria-label': `${st.number}번 방문지를 지도에서 표시`, onclick: () => selectStop(st.number, 'list') },
@@ -534,6 +560,8 @@ export const routesView: View = (ctx) => {
             { class: 'stop-headtext' },
             h('p', { class: 'stop-time' }, h('span', { class: 'num' }, rangeText(st.start, st.end)), st.timeKind === 'official' ? '공식 시각' : '방문 제안(운영시간 아님)'),
             h('h4', { class: 'stop-title' }, a.type === 'booth' ? activityLabel(a, ds) : a.facts.title, h('span', { class: 'role' }, role)),
+            plan.visits.some((v) => v.activityId === a.id)
+              ? h('p', {class:'small'}, '선택한 기업 · ', visitNames(a.id)) : null,
             h('p', { class: 'stop-venue' }, venueText(a), ' · ', accessText(a)),
             h('p', { class: 'sel-mark', hidden: selectedStop !== st.number }, '지도에서 선택됨'),
           ),
@@ -541,7 +569,11 @@ export const routesView: View = (ctx) => {
             'div',
             { class: 'stop-body' },
             h('p', null, h('span', { class: 'label' }, '이유'), st.reasons.slice(0, 2).join(' ') || '관심 주제와 일정이 맞는 활동입니다.'),
-            h('p', { class: 'question' }, h('span', { class: 'label' }, '질문'), st.question),
+            visitMatches.length ? visitMatches.map((m) => h('div',null,
+              visitMatches.length > 1 ? h('strong',null,m.company.name) : null, companyRationale(m),
+              m.company.participation ? h('p',{class:'small'},m.company.participation.text,' ',
+                sourceLink('참가 근거',m.company.participation.source)) : null)) :
+              h('p', { class: 'question' }, h('span', { class: 'label' }, '질문'), st.question),
             st.meetingNote ? h('p', { class: 'stop-warn' }, '미팅 미확정 · 해당 기업에 직접 문의') : null,
             h('p', { class: 'meta' }, company.length ? company.map((c) => `${c.name} — ${c.intro}`).join(' ') : a.facts.descriptionKo, ' ', sourceLinks(a.facts.sources, a.facts.verifiedAt)),
           ),
@@ -552,13 +584,47 @@ export const routesView: View = (ctx) => {
     return h('ol', { class: 'timeline' }, items);
   }
 
+  const companyHost = h('div', {class:'proposed-companies'});
   function renderDetail() {
+    const timed = new Set(option?.stops.map(s => s.activityId));
+    const waiting = proposedCompanies.filter(m => !timed.has(scheduledBoothIds[m.company.id]) &&
+      !plan.visits.some((v) => v.companyId === m.company.id && v.activityId && timed.has(v.activityId)));
+    const pending = plan.visits.filter((v) => !v.activityId || !timed.has(v.activityId));
+    companyHost.replaceChildren();
+    if (pending.length) companyHost.append(h('section', {class:'saved-visits exhibit'},
+      h('h2', {class:'col-label'}, '선택한 방문 · 추가 확인'),
+      h('ul', {class:'visit-choices'}, pending.map((v) => h('li', null,
+        h('strong', null, v.companyName + ' · ' + v.label), h('p', {class:'small'}, v.note),
+        matchesById.has(v.companyId) ? companyRationale(matchesById.get(v.companyId)!, '사전에 확인할 질문') : null,
+        h('p', {class:'small'}, v.activityId ? '현재 일정안에 배치되지 않았습니다.' : '시간·비용 미정 · 일정 합계에서 제외했습니다.'),
+        v.sources.map((s) => [sourceLink(s.label,s.url), ' ']))))));
+    if (onlyConditional) {
+      const unsaved = conditional.filter((m) => !plan.visits.some((v) => v.companyId === m.company.id));
+      const panel = companyCards('거래 역할을 확인할 기업', unsaved);
+      if (panel) companyHost.append(panel);
+    }
+    if (waiting.length) {
+      const panel = companyCards('방문 제안 · 시간 미정', waiting);
+      if (panel) companyHost.append(panel, h('p', {class:'small muted'}, '방문 시각과 접근 조건은 추가 확인이 필요합니다. 시간표와 비용 합계에는 포함되지 않습니다.'));
+    }
     if (!option) {
       detailHost.replaceChildren();
       return;
     }
     const o = option;
-    const memo = buildMemo(brief, rec, o, ds);
+    const companyNotes = plan.visits.map((v) => {
+      const stop = o.stops.find((s) => s.activityId === v.activityId);
+      return `${stop ? stop.number + '번 방문' : '추가 확인'} · ${v.companyName} · ${v.label} · ${v.note} ${v.sources.map((s) => s.url).join(' ')}`;
+    });
+    const businessNotes = [...new Set(plan.visits.map((v) => v.companyId))].flatMap((id) => {
+      const match = matchesById.get(id);
+      if (!match) return [];
+      const facts = [...new Set([match.company.product,match.capability.evidence,
+        ...(match.company.participation ? [match.company.participation] : [])])];
+      return [match.company.name,...facts.map((f) => f.text + ' ' + f.source),
+        ...match.missing,'확인할 질문 · ' + match.capability.question];
+    });
+    const memo = [buildMemo(brief, rec, o, ds), ...companyNotes, ...businessNotes].join('\n');
     const fallbackArea = h('textarea', { class: 'memo-text', rows: 12, readonly: true, 'aria-label': '미팅 준비 메모' }) as HTMLTextAreaElement;
     fallbackArea.value = memo;
     const fallback = h('div', { class: 'memo-fallback', hidden: true }, h('p', { class: 'small' }, '아래 메모를 선택해 복사할 수 있습니다.'), fallbackArea);
@@ -612,6 +678,8 @@ export const routesView: View = (ctx) => {
           null,
           h('p', { class: 'exhibit-label' }, '선택한 일정'),
           h('h2', { id: 'detail-h', tabindex: '-1' }, `${o.title} · 상세 일정 및 비용`),
+          o.stops.some((s) => s.movement?.status === 'unknown') ? h('p',{class:'small arrival-note'},
+            `도착 여부를 확인해야 할 구간이 ${o.stops.filter((s) => s.movement?.status === 'unknown').length}곳 있습니다. 시간표에서 구간별 근거를 확인할 수 있습니다.`) : null,
           h(
             'nav',
             { class: 'jumps no-print', 'aria-label': '이 안에서 바로 가기' },
@@ -651,7 +719,7 @@ export const routesView: View = (ctx) => {
             mapCaption,
             h('h4', { class: 'route-text-h' }, '텍스트 동선'),
             h('ol', { class: 'route-text' }, o.routeText.map((t) => h('li', null, t.replace(/^\d+\.\s*/, '')))),
-            h('p', { class: 'small' }, '전시장 위치 확인 · ', sourceLink('CES 공식 지도(LVCC Campus)', EVENT.officialMapUrl)),
+            h('p', { class: 'small' }, '전시장 위치 확인 · ', sourceLink('CES 공식 행사장 지도', EVENT.officialMapUrl)),
           ),
         ),
         h(
@@ -685,7 +753,12 @@ export const routesView: View = (ctx) => {
           { class: 'exhibit unverified', 'aria-labelledby': 'unv-h' },
           h('h3', { id: 'unv-h', class: 'col-label', tabindex: '-1' }, '확인되지 않은 항목'),
           h('ol', { class: 'notes-list' }, notes.map((u) => h('li', null, u))),
-          routeSources(o, brief),
+          routeSources(o, brief, plan.visits.flatMap((v) => {
+            const m = matchesById.get(v.companyId);
+            if (!m || !o.stops.some((stop) => stop.activityId === v.activityId)) return [];
+            return [m.company.product,m.capability.evidence,...(m.company.participation ? [m.company.participation] : [])]
+              .map((f) => ({label:m.company.name+' · '+f.section,url:f.source,verifiedAt:f.checked ?? m.company.checked}));
+          })),
         ),
       ),
     );
@@ -746,14 +819,14 @@ export const routesView: View = (ctx) => {
         `패스 정가: ${PRICING.tiers.map((t) => `${t.from ? `${t.from}~` : ''}${t.until}${t.from ? '' : '까지'} Standard ${usd(t.standard)} / Premium ${usd(t.premium)}`).join(', ')}. 개별 트랙 단가는 확인하지 못했습니다. 대표단 혜택은 초청 확보와 전용 경로 이용을 가정할 때만 조건부로 반영합니다.`,
       ),
       h('ul', { class: 'source-list' }, [...COMMON_SOURCES, ...DELEGATION_SOURCES.filter((d) => !COMMON_SOURCES.includes(d))].map((src) => h('li', null, sourceLink(src.label, src.url)))),
-      h('p', { class: 'muted small' }, `데이터 확인일 ${DATA_VERIFIED_AT}. 패스 필터만으로 개별 초청·좌석을 보장하지 않습니다.`),
+      h('p', { class: 'muted small' }, `공개 일정 확인일 ${ds.verifiedAt}. 패스 필터만으로 개별 초청·좌석을 보장하지 않습니다.`),
     ),
   );
 
   const node = h(
     'section',
     { class: 'band-paper page results', 'data-status': rec.status },
-    h('div', { class: 'wrap' }, header, conflictBox, compare, termsBox, actions, detailHost, rec.options.length === 0 ? noRouteHelp() : null, conditions, lower),
+    h('div', { class: 'wrap' }, header, conflictBox, compare, termsBox, actions, plan.requestedPasses.items.length ? h('details',{class:'no-print requested-summary'}, h('summary',null,'선택한 활동 전체의 패스 비교'),purchasePanel(plan.requestedPasses,brief)) : null, detailHost, companyHost, rec.options.length === 0 && !proposedCompanies.length && !plan.visits.length && !onlyConditional ? noRouteHelp() : null, conditions, lower),
   );
 
   updateCompareSelection();
@@ -767,15 +840,16 @@ function noRouteHelp(): Child {
 }
 
 /** 인쇄·화면 공통: 보고 있는 안에 실제로 쓰인 출처와 확인일만 모은다. */
-function routeSources(o: RouteOption, brief: Brief): HTMLElement {
+function routeSources(o: RouteOption, brief: Brief, business: (SourceRef & {verifiedAt:string})[]): HTMLElement {
   const seen = new Map<string, { label: string; url: string; verifiedAt: string }>();
   for (const st of o.stops) {
     const a = act(st.activityId);
     for (const src of a.facts.sources) if (!seen.has(src.url)) seen.set(src.url, { ...src, verifiedAt: a.facts.verifiedAt });
   }
+  for (const src of business) if (!seen.has(src.url)) seen.set(src.url,src);
   for (const src of PASS_SOURCES) if (!seen.has(src.url)) seen.set(src.url, { ...src, verifiedAt: DATA_VERIFIED_AT });
   if (brief.delegation !== 'none') for (const src of DELEGATION_SOURCES) if (!seen.has(src.url)) seen.set(src.url, { ...src, verifiedAt: DATA_VERIFIED_AT });
-  seen.set(EVENT.officialMapUrl, { label: 'CES 공식 지도(LVCC Campus)', url: EVENT.officialMapUrl, verifiedAt: DATA_VERIFIED_AT });
+  seen.set(EVENT.officialMapUrl, { label: 'CES 공식 행사장 지도', url: EVENT.officialMapUrl, verifiedAt: DATA_VERIFIED_AT });
   return h(
     'section',
     { class: 'route-sources', 'aria-labelledby': 'rs-h' },

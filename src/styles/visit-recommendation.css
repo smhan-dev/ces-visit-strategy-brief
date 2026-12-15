@@ -1,0 +1,111 @@
+/* 추천 방문안과 패스별 비교는 같은 머리말과 일정을 공유합니다. */
+.proposal-verdict .verdict-layout{align-items:center;grid-template-columns:minmax(0,1fr) minmax(275px,29%);gap:6%}
+.proposal-verdict .verdict-text h1{line-height:1.14;letter-spacing:-.045em}
+.proposal-verdict .verdict-text .proposal-place{color:#bdbfbe;font-size:15px;margin-top:14px}
+.proposal-verdict .verdict-cost{margin:0;gap:8px}
+.proposal-verdict .proposal-product{color:#fff;font-weight:600;line-height:1.45;font-size:17px}
+.proposal-amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.proposal-amount .ux-amount{font-size:clamp(32px,3.2vw,43px)}
+.proposal-amount .ux-amount.long-amount{font-size:26px}
+.proposal-verdict .verdict-cost a{display:inline-flex;align-items:center;gap:12px;color:var(--orange);font-weight:650;font-size:16px;min-height:44px;text-decoration:none;justify-self:start}
+.proposal-verdict .verdict-cost a span{font-size:21px;color:inherit;font-weight:400;line-height:1}
+.proposal-verdict .verdict-cost a:hover{text-decoration:underline;text-underline-offset:5px}
+.proposal-verdict a:focus-visible {outline-color:var(--orange)}
+.proposal-report .pc-selected{margin-top:0}
+.pc-proposal .itinerary-heading{border-bottom:2px solid var(--ink);padding-bottom:13px;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-bottom:0}
+.pc-proposal .itinerary-heading>div{display:flex;align-items:baseline;gap:7px 17px;flex-wrap:wrap}
+.pc-proposal .itinerary-heading>div>span{font-size:15px;color:#626262}
+.pc-proposal .itinerary-heading h2{white-space:nowrap}
+.pc-proposal .itinerary-heading a.btn{border:none;font-size:15px;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-weight:550}
+.pc-proposal .pc-selected>:not(.itinerary-heading)+.itinerary-heading{margin-top:24px}
+.pc-proposal .pc-selected>.route-day{margin:20px 0 34px}
+.pc-proposal .pc-selected>.route-day+.route-day{border-top:1px solid var(--ink);padding-top:24px}
+.pc-proposal .pc-venue-map{padding-top:0}
+.pc-proposal .pc-itinerary .map-selection{padding:0;margin-top:0;display:block;color:#333}
+.pc-proposal .map-selection h3{margin:0;font-size:17px;letter-spacing:-.035em}
+.pc-proposal .map-selection .visit-question{font-size:18px;color:#171717;font-weight:550;line-height:1.55;letter-spacing:-.02em;margin:9px 0 16px}
+.pc-proposal .map-selection strong{display:block;border-top:1px solid var(--line);padding-top:14px;line-height:1.5}
+.pc-proposal .map-selection .location-detail{display:block;line-height:1.45;margin-top:4px}
+.pc-proposal .map-selection .visit-meeting{color:var(--muted);font-size:14px;line-height:1.5;margin:.4rem 0 0}
+.pc-proposal .pc-number{cursor:pointer}
+.pc-proposal .pc-stop:has(.is-selected) .pc-stop-copy h3{font-weight:720}
+.pc-proposal .pc-selected .pc-actions{align-items:center}
+.pc-proposal .suggested-dates{margin-top:0;border:0}
+.pc-proposal .suggested-dates h2{font-size:var(--fs-l);margin:0}
+.pc-proposal .suggested-dates .ux-summary{gap:12px}
+.pc-proposal .suggested-dates .text-action{color:#222;text-decoration:underline}
+.no-matches .matrix-heading{margin-bottom:12px}
+.no-matches .pc-actions{border-top:2px solid var(--ink);padding:20px 0;display:flex;gap:10px 22px;align-items:center}
+.no-matches .pc-actions a{font-size:15px;color:#454545}
+.no-matches .pc-disclosure{padding-top:6px}
+.no-matches .company-section{margin-top:16px}
+.proposal-report .verdict-layout:has(.verdict-text:only-child){grid-template-columns:minmax(0,1fr)}
+@media(max-width:960px){
+ .proposal-verdict .verdict-layout{grid-template-columns:minmax(0,1fr) minmax(220px,31%);gap:26px}
+ .proposal-verdict .verdict-cost{padding-left:22px}
+}
+@media(max-width:720px){
+ .proposal-verdict .verdict-layout{display:block;padding-bottom:20px}
+ .proposal-verdict .verdict-text h1{font-size:clamp(28px,7.8vw,35px);line-height:1.2}
+ .proposal-verdict .verdict-text .proposal-place{margin-top:9px;font-size:14px}
+ .proposal-verdict .verdict-kicker{gap:2px 8px}
+ .proposal-verdict .verdict-cost{padding:15px 0 0;margin:18px 0 0;border-top:1px solid #ffffff3b;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+ .proposal-verdict .verdict-cost>*{grid-column:1}
+ .proposal-verdict .verdict-cost a{grid-column:2;grid-row:1 / span 2;align-self:center;gap:7px;font-size:15px}
+ .proposal-verdict .proposal-product{font-size:15px}
+ .proposal-verdict .verdict-cost:has(.proposal-extra) .proposal-product{grid-column:1/-1}
+ .proposal-verdict .verdict-cost:has(.proposal-extra) a{grid-row:2 / span 2}
+ .proposal-amount .ux-amount{font-size:26px}
+ .proposal-verdict .verdict-cost small{margin:0}
+ .pc-proposal .itinerary-heading{padding-bottom:12px;flex-wrap:nowrap}
+ .pc-proposal .itinerary-heading a.btn{flex:none;font-size:14px}
+ .pc-proposal .itinerary-heading>div{display:grid;gap:3px}
+ .pc-proposal .itinerary-heading>div>span{font-size:14px}
+ .pc-proposal .pc-selected>.route-day{margin:18px 0 24px}
+ .pc-proposal .pc-itinerary .pc-venue-map{padding:18px 0 0;border-top:1px solid var(--line)}
+ .pc-proposal .map-selection .visit-question{font-size:16px}
+ .pc-proposal .map-selection h3{font-size:16px}
+ .pc-proposal .pc-itinerary{gap:14px}
+ .pc-proposal .pc-selected .pc-actions{display:flex;gap:10px 22px;align-items:center;justify-content:flex-start}
+ .no-matches .pc-actions{display:flex;gap:8px 14px;margin-top:14px}
+ .no-matches .pc-actions .btn-primary{order:-1}
+}
+@media print{
+ .proposal-verdict .verdict-cost .proposal-product,.proposal-verdict .verdict-text .proposal-place{color:#171717}
+ .proposal-verdict .verdict-cost a,.itinerary-heading a{display:none}
+}
+.pc-proposal .visit-focus{font:inherit;letter-spacing:inherit;text-align:left;color:inherit;border:0;padding:0;background:transparent;cursor:pointer;overflow-wrap:anywhere}
+.pc-proposal .visit-focus:hover,.pc-proposal .visit-focus:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.pc-proposal .map-selection{scroll-margin-block:20px}
+.pc-proposal .pc-stop:has(.pc-number.is-selected) .visit-focus{font-weight:700}
+.proposal-verdict .verdict-cost a{text-decoration:underline;text-underline-offset:5px}
+.pc-proposal .pc-itinerary .map-selection{background:#f6f6f5;padding:22px 24px}
+.pc-proposal .map-selection h3{line-height:1.45;display:flex;gap:10px}
+.pc-proposal .map-selection h3>span:first-child{flex:none;color:#bc3c06;font-weight:650;font-variant-numeric:tabular-nums}
+.pc-proposal .map-selection .location-detail{font-size:15px;margin-bottom:18px;color:#545454}
+.pc-proposal .map-selection .visit-prompt strong{font-size:15px;font-weight:600;color:#555}
+.pc-proposal .map-selection .visit-question{margin:5px 0 10px}
+.pc-proposal .map-selection .visit-meeting{margin:4px 0 0;line-height:1.5}
+.pc-proposal .pc-stop:has(.is-selected){background:#fff6f0}
+.pc-proposal .pc-stop{padding-inline:12px}
+.pc-proposal .pc-stop .pc-number{background:transparent}
+.pc-proposal .pc-itinerary .pc-venue-map{border-left:0;padding-left:0}
+.pc-proposal .pc-venue-map{border-left:0;padding-left:0}
+.pc-proposal .pc-actions:has(.phone-confirm) .phone-confirm{order:2;margin-left:auto}
+.pc-proposal .example-foot{justify-content:flex-end;border:none;margin-top:0;padding-top:0}
+@media(max-width:720px){
+ .pc-proposal .pc-selected .pc-itinerary .map-selection{padding:16px}
+ .pc-proposal .pc-itinerary[data-mode=proposal] .pc-venue-map{padding:0;border:0}
+ .pc-proposal .pc-itinerary .pc-timeline .pc-stop{padding-inline:8px}
+ .pc-proposal .pc-selected .pc-actions{border:0;margin-top:8px;padding-top:0}
+ .pc-proposal .example-foot{justify-content:start}
+}
+.external-time{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.external-time>p{grid-column:1/-1}
+.editor-screen .external-time .ux-field{display:grid;min-width:0;gap:6px}
+.scope-rows:not(:empty){margin:12px 0 22px;border-top:1px solid var(--line)}
+.scope-rows>div{display:grid;grid-template-columns:1fr auto;gap:5px 18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.scope-rows .ux-hint{grid-column:1/-1;margin:0}
+@media(max-width:600px){.scope-rows>div{font-size:15px;gap:4px 10px}}
+.editor-screen .edit-row .ux-expand .ux-picks{grid-template-columns:1fr;max-height:300px;overflow-y:auto}
+.editor-screen .edit-row .ux-expand .ux-picks label{padding:10px;min-height:44px}

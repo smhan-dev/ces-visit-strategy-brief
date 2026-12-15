@@ -8,11 +8,19 @@
     "node": ">=20"
   },
   "scripts": {
+    "research:refresh": "node scripts/refresh-ces.mjs",
     "build": "node scripts/build.mjs --clean && tsc -p tsconfig.json && node scripts/build.mjs",
+    "build:headless": "tsc -p tsconfig.headless.json && node -e \"const fs=require('node:fs'); fs.copyFileSync('src/headless/package.json', 'dist-headless/package.json'); fs.copyFileSync('docs/headless.md', 'dist-headless/README.md')\"",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js",
+    "test": "tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js tests/ces-refresh.test.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
+    "operator": "npm run build && node server/start.mjs",
+    "operator:staff": "node server/staff.mjs",
+    "operator:test": "npm run build && node --test server/*.test.mjs",
+    "operator:load": "node scripts/operator-load.mjs",
+    "operator:recovery": "node server/recovery-cli.mjs",
+    "operator:e2e": "node scripts/operator-flow.mjs",
     "e2e": "node scripts/e2e.mjs"
   },
   "devDependencies": {

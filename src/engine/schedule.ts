@@ -1,5 +1,6 @@
 import type { PlanConfig } from '../config.js';
 import type { Activity, Brief, LunchSlot, ZoneId } from './types.js';
+import {assessMovement, memoMovement, type ResolveMovement} from './movement.js';
 import { boothWindow } from './eligibility.js';
 import { toMin } from './time.js';
 
@@ -25,12 +26,18 @@ export function bufferBetween(a: ZoneId, b: ZoneId, cfg: PlanConfig): number {
 }
 
 /** 두 활동을 한 사람이 계획용 여유를 지키며 모두 소화할 수 있는가 */
-export function compatible(x: Placed, y: Placed, cfg: PlanConfig): boolean {
-  if (x.start <= y.start) return x.end + bufferBetween(x.zone, y.zone, cfg) <= y.start;
-  return y.end + bufferBetween(y.zone, x.zone, cfg) <= x.start;
+export function transfer(previous: Placed, activity: Activity, start: number, cfg: PlanConfig, day: string, resolve?: ResolveMovement) {
+  const fallback = bufferBetween(previous.zone, activity.facts.venue.zone!, cfg);
+  return assessMovement(start - previous.end, fallback, resolve?.(previous.activity, activity, day, previous.end, start));
 }
 
-function lunchSlot(placed: Placed[], brief: Brief, cfg: PlanConfig): LunchSlot | null {
+export function compatible(x: Placed, y: Placed, cfg: PlanConfig, day = '', resolve?: ResolveMovement): boolean {
+  const [before, after] = x.start <= y.start ? [x,y] : [y,x];
+  const m = transfer(before, after.activity, after.start, cfg, day, resolve);
+  return m.status === 'unknown' || m.status === 'fits';
+}
+
+function lunchSlot(placed: Placed[], brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement): LunchSlot | null {
   const availS = toMin(brief.availStart);
   const availE = toMin(brief.availEnd);
   const lwS = toMin(cfg.lunchWindow.start);
@@ -39,7 +46,7 @@ function lunchSlot(placed: Placed[], brief: Brief, cfg: PlanConfig): LunchSlot |
     const prev = placed[i - 1];
     const next = placed[i];
     // 이동 여유를 먼저 쓰고 다음 장소 근처에서 쉰다고 가정한다.
-    const gapStart = prev ? prev.end + (next ? bufferBetween(prev.zone, next.zone, cfg) : 0) : availS;
+    const gapStart = prev ? prev.end + (next ? transfer(prev,next.activity,next.start,cfg,brief.date,resolve).required : 0) : availS;
     const gapEnd = next ? next.start : availE;
     const s = Math.max(gapStart, lwS);
     const e = s + cfg.lunchMin;
@@ -70,7 +77,7 @@ function countMoves(placed: Placed[]): { moves: number; same: number } {
  * 같은 활동 집합에 대해서는 (점심 여유 확보 → 장소 이동 최소 → 이른 시각) 순으로 가장 좋은 배치 하나만 돌려준다.
  * 배치할 수 없으면 null.
  */
-export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig): ScheduleResult | null {
+export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement): ScheduleResult | null {
   const fixed: Placed[] = [];
   const flex: Activity[] = [];
   for (const a of acts) {
@@ -82,48 +89,105 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig): Sc
   }
   for (let i = 0; i < fixed.length; i++) {
     for (let j = i + 1; j < fixed.length; j++) {
-      if (!compatible(fixed[i]!, fixed[j]!, cfg)) return null;
+      if (fixed[i]!.start < fixed[j]!.end && fixed[j]!.start < fixed[i]!.end) return null;
     }
   }
   flex.sort((a, b) => a.id.localeCompare(b.id));
 
   const needLunch = lunchRequired(brief, cfg);
-  const w = boothWindow(brief, cfg);
+  const mustArrive = new Set(brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId));
+  const windows = new Map(flex.map((a) => [a.id, boothWindow(brief, cfg, a)]));
   const step = cfg.slotStepMin;
-  const firstSlot = Math.ceil(w.start / step) * step;
   const dur = cfg.boothVisitMin;
-
-  let best: { result: ScheduleResult; key: [number, number, number] } | null = null;
-  const current: Placed[] = [...fixed];
+  fixed.sort((a, b) => a.start - b.start);
+  let best: { result: ScheduleResult; key: number[] } | null = null;
+  const current: Placed[] = [];
 
   const evaluate = () => {
     const placed = [...current].sort((a, b) => a.start - b.start || a.activity.id.localeCompare(b.activity.id));
-    const lunch = needLunch ? lunchSlot(placed, brief, cfg) : null;
+    const lunch = needLunch ? lunchSlot(placed, brief, cfg, resolve) : null;
     const { moves, same } = countMoves(placed);
     const sumStarts = placed.reduce((s, p) => s + (p.fixed ? 0 : p.start), 0);
-    const key: [number, number, number] = [needLunch && !lunch ? 1 : 0, moves, sumStarts];
+    // 5분 단위가 아닌 방문 제안 시각은 그 시각이어야만 일정이 성립할 때만 쓴다.
+    const offGrid = placed.filter((p) => !p.fixed && p.start % cfg.slotStepMin !== 0).length;
+    const transitions = placed.slice(1).map((p,i) => transfer(placed[i]!,p.activity,p.start,cfg,brief.date,resolve));
+    // A later booth can remove an unverified transfer before a required appointment.
+    const riskyArrivals = transitions.filter((m,i)=>m.status==='unknown' && mustArrive.has(placed[i+1]!.activity.id)).length;
+    const key = [needLunch && !lunch ? 1 : 0, riskyArrivals, moves, transitions.filter((m) => m.status === 'unknown').length,
+      transitions.filter((m) => !m.steps.length).length, offGrid, sumStarts];
     if (!best || compareKey(key, best.key) < 0) {
       best = { result: { placed, lunch, lunchRequired: needLunch, moves, sameZoneMoves: same }, key };
     }
   };
 
-  const place = (idx: number) => {
-    if (idx === flex.length) {
-      evaluate();
-      return;
+  // For each visit order, the earliest placement leaves the most time for later stops.
+  // Try reserving lunch in each gap once, instead of enumerating every five-minute slot.
+  const place = (fixedIndex: number, remaining: Activity[], reservedLunch: boolean) => {
+    if (fixedIndex === fixed.length && !remaining.length) { evaluate(); return; }
+    if (best && best.key[0] === 0 && best.key[1] === 0) {
+      const { moves: movesSoFar } = countMoves(current);
+      const remZones = new Set<ZoneId>();
+      for (const r of remaining) remZones.add(r.facts.venue.zone!);
+      for (let i = fixedIndex; i < fixed.length; i++) remZones.add(fixed[i]!.zone);
+      const lastZone = current.at(-1)?.zone;
+      const minExtra = remZones.size === 0 ? 0 : lastZone === undefined ? remZones.size - 1 : remZones.has(lastZone) ? remZones.size - 1 : remZones.size;
+      if (movesSoFar + minExtra > best.key[2]) return;
     }
-    const a = flex[idx]!;
-    const zone = a.facts.venue.zone as ZoneId;
-    for (let s = firstSlot; s + dur <= w.end; s += step) {
-      const cand: Placed = { activity: a, start: s, end: s + dur, zone, fixed: false };
-      if (current.every((p) => compatible(p, cand, cfg))) {
-        current.push(cand);
-        place(idx + 1);
+    const previous = current.at(-1);
+    const insert = (a: Activity, fixedStop: Placed | undefined, rest: Activity[]) => {
+      const zone = a.facts.venue.zone!;
+      const arrival = previous ? previous.end + transfer(previous,a,fixedStop?.start ?? previous.end,cfg,brief.date,resolve).required : toMin(brief.availStart);
+      const window = windows.get(a.id);
+      const earliest = Math.max(arrival, window?.start ?? 0);
+      const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
+      const lunchEnd = lunchStart + cfg.lunchMin;
+      // 부스 시작은 5분 단위로 먼저 맞추고, 가용 시간이나 이동 여유가 5분 단위가 아니면 정확한 시각도 함께 검토한다
+      // (올림한 시각으로는 뒤 고정 일정·가용 시간 안에 들어가지 않아도 정확한 시각으로는 들어갈 수 있다).
+      const tryStart = (initial: number, after: number, lunch: boolean, snap: boolean): boolean => {
+        let start = initial;
+        let sawOffGridNeed = false;
+        if (start < after || (!fixedStop && start + dur > window!.end)) return false;
+        if (previous && resolve) {
+          let move = transfer(previous,a,start,cfg,brief.date,resolve);
+          while (move.gap < move.required) {
+            if (fixedStop) return sawOffGridNeed;
+            const need = previous.end + move.required;
+            if (need % step !== 0) sawOffGridNeed = true;
+            start = snap ? Math.ceil(need / step) * step : need;
+            if (start + dur > window!.end) return sawOffGridNeed;
+            move = transfer(previous,a,start,cfg,brief.date,resolve);
+          }
+        }
+        const stop = fixedStop ?? {activity:a, start, end:start + dur, zone, fixed:false};
+        current.push(stop);
+        place(fixedIndex + Number(!!fixedStop), rest, lunch);
         current.pop();
-      }
-    }
+        return sawOffGridNeed;
+      };
+      const tryAt = (after: number, lunch: boolean) => {
+        if (fixedStop) { tryStart(fixedStop.start, after, lunch, false); return; }
+        const rounded = Math.ceil(after / step) * step;
+        // 직전 유연 부스가 5분 격자에 들어갈 수 있었는데도 비격자 시각을 택한 경로에서는,
+        // 이번 부스를 다시 5분 격자로 올리는 배치가 직전 부스부터 격자에 맞춘 배치에 지배되므로 중복 분기(2^k)를 생략한다.
+        const prevVoluntaryOffGrid = !!previous && !previous.fixed && previous.start % step !== 0 &&
+          dur % step === 0 && (after - previous.end) % step === 0 &&
+          Math.ceil(previous.start / step) * step + dur <= (windows.get(previous.activity.id)?.end ?? 0);
+        const sawOffGridNeed = prevVoluntaryOffGrid ? false : tryStart(rounded, after, lunch, true);
+        if (rounded !== after || sawOffGridNeed) tryStart(after, after, lunch, false);
+      };
+      tryAt(earliest, reservedLunch);
+      if (needLunch && !reservedLunch && !fixedStop && earliest < lunchEnd && lunchEnd <= toMin(cfg.lunchWindow.end))
+        tryAt(lunchEnd, true);
+    };
+    const next = fixed[fixedIndex];
+    if (next) insert(next.activity, next, remaining);
+    // 같은 구역 부스를 먼저 이어 배치해 최소 이동 상한을 일찍 찾고 불필요한 왕복 순열을 가지치기한다.
+    const ordered = previous
+      ? [...remaining.filter((r) => r.facts.venue.zone === previous.zone), ...remaining.filter((r) => r.facts.venue.zone !== previous.zone)]
+      : remaining;
+    for (const a of ordered) insert(a, undefined, remaining.filter((r) => r !== a));
   };
-  place(0);
+  place(0, flex, false);
   return best ? (best as { result: ScheduleResult }).result : null;
 }
 
@@ -132,4 +196,40 @@ function compareKey(a: number[], b: number[]): number {
     if (a[i]! !== b[i]!) return a[i]! - b[i]!;
   }
   return 0;
+}
+
+/** 같은 의뢰를 여러 구매안으로 계산할 때 일정 배치와 이동 판정 결과를 함께 쓴다. */
+export interface RecommendShared {
+  schedules: Map<string, ScheduleResult | null>;
+  movementSource?: ResolveMovement;
+  movement?: ResolveMovement;
+  stats: { scheduleRuns: number; scheduleReuses: number };
+}
+
+export function createShared(): RecommendShared {
+  return { schedules: new Map(), stats: { scheduleRuns: 0, scheduleReuses: 0 } };
+}
+
+/** 공유 기억 장치를 쓰는 일정 배치 함수. 같은 날·같은 가용 시간·같은 활동 묶음이면 결과를 다시 쓴다. */
+export function sharedScheduler(shared: RecommendShared, brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement) {
+  if (shared.movementSource !== resolve || !shared.movement) {
+    shared.movementSource = resolve;
+    shared.movement = memoMovement(resolve);
+  }
+  const movement = shared.movement;
+  const required = brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId).sort();
+  const prefix = JSON.stringify([brief.date,brief.availStart,brief.availEnd,brief.useExhibitHours,required])+'|';
+  const schedule = (acts: readonly Activity[]) => {
+    const key = prefix + acts.map((a) => a.id).sort().join('|');
+    const cached = shared.schedules.get(key);
+    if (cached !== undefined) {
+      shared.stats.scheduleReuses++;
+      return cached;
+    }
+    shared.stats.scheduleRuns++;
+    const result = scheduleSet([...acts], brief, cfg, movement);
+    shared.schedules.set(key, result);
+    return result;
+  };
+  return { schedule, movement };
 }

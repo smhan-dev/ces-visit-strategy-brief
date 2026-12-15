@@ -1,5 +1,7 @@
+.local-operator/
 node_modules/
 dist/
+dist-headless/
 .test-build/
 artifacts/
 *.log

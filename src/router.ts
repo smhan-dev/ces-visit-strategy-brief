@@ -1,5 +1,10 @@
 /** afterMount가 true를 돌려주면 화면이 초점을 직접 옮긴 것이므로 제목 초점을 건너뛴다. */
-export type View = (ctx: ViewContext) => { title: string; node: Node; afterMount?: () => boolean | void };
+export type View = (ctx: ViewContext) => {
+  title: string;
+  node: Node;
+  navigation?: HTMLElement;
+  afterMount?: () => boolean | void;
+};
 
 export interface ViewContext {
   navigate: (path: string) => void;
@@ -15,15 +20,33 @@ export function normalizePath(p: string): string {
 
 import { appHref, toAppPath } from './base.js';
 
-export function createRouter(root: HTMLElement, routes: Record<string, View>, notFound: View, wrap: (path: string, node: Node) => Node) {
+export function createRouter(
+  root: HTMLElement,
+  routes: Record<string, View>,
+  notFound: View,
+  wrap: (path: string, node: Node, navigation?: HTMLElement) => Node,
+  before?: (path: string, view: View) => Promise<View | undefined>,
+) {
   let lastPath = '';
-  const render = (opts: { focusMain?: boolean } = {}) => {
+  let generation = 0;
+  const render = async (opts: { focusMain?: boolean } = {}) => {
     const path = normalizePath(toAppPath(window.location.pathname));
-    lastPath = path;
-    const view = routes[path] ?? notFound;
+    const current = ++generation;
+    if (before) {
+      lastPath = path;
+      const loading = document.createElement('p');
+      loading.className = 'sr-only';
+      loading.setAttribute('role', 'status');
+      loading.textContent = '신청 정보를 확인하고 있습니다.';
+      root.replaceChildren(loading);
+    }
+    const override = before ? await before(path, routes[path] ?? notFound) : undefined;
+    if (current !== generation) return;
+    const view = override ?? routes[path] ?? notFound;
     const out = view(ctx);
     document.title = out.title;
-    root.replaceChildren(wrap(path, out.node));
+    lastPath = normalizePath(toAppPath(window.location.pathname));
+    root.replaceChildren(wrap(lastPath, out.node, out.navigation));
     const handled = out.afterMount?.() === true;
     if (opts.focusMain && !handled) {
       const h1 = root.querySelector<HTMLElement>('main h1');

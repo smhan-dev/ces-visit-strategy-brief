@@ -1,7 +1,9 @@
 import type { Activity, Company, Dataset, Track } from '../engine/types.js';
-import { DATA_VERIFIED_AT, EVENT } from '../config.js';
+import { DATA_VERIFIED_AT } from '../config.js';
 import { buildDataset, type DatasetBase } from '../engine/dataset.js';
 import { validateExhibitorRecords, type VerifiedExhibitor } from '../engine/exhibitors.js';
+import { scheduledBoothIds, CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
+import { visitFacts } from '../events/ces2027/visitFacts.js';
 import { EXHIBITOR_RECORDS } from './exhibitors.js';
 import { sessionUrl } from './sources.js';
 
@@ -287,7 +289,19 @@ export const SESSIONS: Activity[] = [
   },
 ];
 
-const VALIDATED = validateExhibitorRecords(EXHIBITOR_RECORDS);
+// The original two saved booth IDs are aliases for live registrations. Do not resurrect
+// a removed registration or an outdated location through a saved example or draft.
+const currentRecords = EXHIBITOR_RECORDS.flatMap(record => {
+  const id = Object.entries(scheduledBoothIds).find(([, booth]) => booth === 'booth-' + record.facts.id)?.[0];
+  if (!id) return [record];
+  const company = CES_COMPANY_CATALOG.registrations.find(c => c.id === id);
+  const location = record.facts.location;
+  if (!company || location.status !== 'confirmed') return [];
+  const current = visitFacts.find(v => v.id === id);
+  if (!current?.places.some(p => p.zone === location.zone && '#' + p.number === location.booth)) return [];
+  return [{ ...record, facts: { ...record.facts, name: company.name } }];
+});
+const VALIDATED = validateExhibitorRecords(currentRecords);
 /** 검사를 통과한 전시사(동결됨) */
 export const SAMPLE_EXHIBITORS: readonly VerifiedExhibitor[] = VALIDATED.exhibitors;
 /** 운영 데이터 검사에서 나온 문제(필수 항목 누락·잘못된 출처 등) */
@@ -296,10 +310,14 @@ export const EXHIBITOR_ISSUES = VALIDATED.issues;
 export const SAMPLE_BASE: DatasetBase = {
   label: 'CES 2027 모빌리티·차량 소프트웨어·피지컬 AI 공개 자료',
   verifiedAt: V,
-  companies: COMPANIES,
+  companies: COMPANIES.flatMap(c => {
+    if (!EXHIBITOR_RECORDS.some(r => r.facts.companyId === c.id)) return [c];
+    const active = SAMPLE_EXHIBITORS.find(e => e.companyId === c.id);
+    return active ? [{...c, name: active.name}] : [];
+  }),
   tracks: TRACKS,
   sessions: SESSIONS,
-  dates: EVENT.supportedDates,
+  dates: ['2027-01-06', '2027-01-07'],
 };
 
 export const SAMPLE_DATASET: Dataset = buildDataset(SAMPLE_BASE, SAMPLE_EXHIBITORS);

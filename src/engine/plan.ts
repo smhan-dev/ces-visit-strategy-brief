@@ -4,7 +4,8 @@ import type { Brief, Dataset, Pricing, Recommendation, Target } from './types.js
 import { buildDataset } from './dataset.js';
 import { discoverBooths, type DiscoveryResult } from './discover.js';
 import type { VerifiedExhibitor } from './exhibitors.js';
-import { recommend } from './recommend.js';
+import { recommend, type RecommendOptions } from './recommend.js';
+import { mergeTargets } from './scoring.js';
 import { withOptionTitles } from './verdict.js';
 
 export interface DroppedPick {
@@ -27,17 +28,18 @@ export interface BoothSelection {
  * - 제외한 부스·현재 목적의 후보가 아닌 부스·위치 미확인 부스는 루트에 넣지 않음
  * - 세션 목표(필수 발표)는 그대로 둔다(같은 회사 부스를 제외해도 발표는 유지)
  */
-export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, exhibitors: readonly VerifiedExhibitor[]): BoothSelection {
+export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, exhibitors: readonly VerifiedExhibitor[], additionalBooths?: ReadonlySet<string>): BoothSelection {
   const excluded = [...new Set(brief.excludedBooths)];
   const wanted = [...new Set(brief.targets.filter((t) => t.kind === 'booth').map((t) => t.refId))];
   const picked: string[] = [];
   const dropped: DroppedPick[] = [];
   for (const id of wanted) {
     if (excluded.includes(id)) continue;
+    if (additionalBooths?.has(id)) { picked.push(id); continue; }
     const cand = discovery.candidates.find((c) => c.activityId === id);
     const name = exhibitors.find((e) => e.activityId === id)?.name ?? id;
     if (!cand) {
-      dropped.push({ activityId: id, name, reason: '현재 입력(제품·상대 유형)에서는 공식 근거가 확인되지 않아 선택에서 뺐습니다.' });
+      dropped.push({ activityId: id, name, reason: '현재 입력(제품·상대 유형)에서는 공식 근거가 확인되지 않아 이번 일정 계산에서 뺐습니다. 조건을 되돌리면 다시 반영합니다.' });
       continue;
     }
     if (!cand.pickable) {
@@ -47,8 +49,8 @@ export function applyBoothSelection(brief: Brief, discovery: DiscoveryResult, ex
     picked.push(id);
   }
   const targets: Target[] = [
-    ...brief.targets.filter((t) => t.kind !== 'booth'),
-    ...picked.map((refId) => ({ kind: 'booth' as const, refId, priority: 'must' as const })),
+    ...mergeTargets(brief.targets.filter((t) => t.kind !== 'booth')),
+    ...picked.map((refId): Target => ({kind:'booth', refId, priority: brief.targets.some((t) => t.kind === 'booth' && t.refId === refId && t.priority === 'must') ? 'must' : 'nice'})),
   ];
   return { picked, excluded, dropped, brief: { ...brief, targets, excludedBooths: excluded } };
 }
@@ -58,6 +60,11 @@ export interface PlanOptions {
   dataset?: Dataset;
   pricing?: Pricing;
   config?: PlanConfig;
+  quoteAdmission?: RecommendOptions['quoteAdmission'];
+  additionalBooths?: ReadonlySet<string>;
+  suggestedSessions?: ReadonlySet<string>;
+  /** 구매안 비교와 일정 배치 결과를 함께 쓰려면 같은 값을 넘긴다. */
+  shared?: RecommendOptions['shared'];
 }
 
 export interface PlanResult {
@@ -72,7 +79,15 @@ export function planFromBrief(brief: Brief, opts: PlanOptions = {}): PlanResult 
   const exhibitors = opts.exhibitors ?? SAMPLE_EXHIBITORS;
   const dataset = opts.dataset ?? (opts.exhibitors ? buildDataset(SAMPLE_BASE, exhibitors) : SAMPLE_DATASET);
   const discovery = discoverBooths(brief, exhibitors);
-  const selection = applyBoothSelection(brief, discovery, exhibitors);
-  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config }), dataset);
+  const selection = applyBoothSelection(brief, discovery, exhibitors, opts.additionalBooths);
+  return planFromSelection({ discovery, selection, dataset }, opts);
+}
+
+/** Use the identical selected visits for the day view and the whole-trip search. */
+export function planFromSelection(
+  { discovery, selection, dataset }: Pick<PlanResult, 'discovery' | 'selection' | 'dataset'>,
+  opts: Pick<PlanOptions, 'pricing' | 'config' | 'suggestedSessions' | 'quoteAdmission' | 'shared'>,
+): PlanResult {
+  const rec = withOptionTitles(recommend(selection.brief, { dataset, pricing: opts.pricing, config: opts.config, suggestedSessions: opts.suggestedSessions, quoteAdmission: opts.quoteAdmission, shared: opts.shared }), dataset);
   return { discovery, selection, dataset, rec };
 }

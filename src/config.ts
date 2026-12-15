@@ -12,14 +12,16 @@ export const BRAND = {
 /** 데이터 확인일(고정 기준일). 가격 계산용 등록 예정일과는 별개다. */
 export const DATA_VERIFIED_AT = '2026-11-26';
 
-/** 시연용 등록 예정일 기본값. 사용자가 폼에서 바꿀 수 있다. */
-export const DEFAULT_REGISTRATION_DATE = '2026-11-26';
+/** 날짜를 지정하지 않은 신규 의뢰는 행사 현지의 오늘을 기준으로 계산한다. */
+export function registrationToday(): string {
+  return new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+}
 
 export const EVENT = {
   name: 'CES 2027',
   timezoneLabel: '현지 시각(PST, America/Los_Angeles)',
-  supportedDates: ['2027-01-06', '2027-01-07'] as const,
-  officialMapUrl: 'https://www.ces.tech/explore-ces/maps-and-locations/lvcc-campus/',
+  supportedDates: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09'] as const,
+  officialMapUrl: 'https://www.ces.tech/explore-ces/maps-and-locations/',
 };
 
 /**

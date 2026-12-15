@@ -1,0 +1,74 @@
+import { planCesRequest } from './firstPlan.js';
+import type { CesRequest } from './request.js';
+import type { CourseKind } from './courseCandidates.js';
+
+type Trip = ReturnType<typeof planCesRequest>;
+export type CourseId = CourseKind | 'direct';
+export const courseNames = {
+  direct: '방문 목적 중심',
+  business: '사업 기회 탐색',
+  industry: '산업·기술 탐색',
+  overview: 'CES 종합 관람',
+} as const;
+
+export function coursePreview(trip: Trip) {
+  return trip.plans.find(p => p.id === trip.recommendedPlanId)
+    ?? trip.plans.find(p => p.id === trip.decision.previewPlanId)
+    ?? trip.plans[0];
+}
+
+function destinations(trip: Trip) {
+  // Two courses visiting the same booths in a different order are one option.
+  return coursePreview(trip)?.days.flatMap(d => d.activityIds).sort() ?? [];
+}
+
+function courseAvailable(trip: Trip) {
+  const p = coursePreview(trip);
+  if (!p?.pass || p.missedMust.length || p.price.state === 'unavailable' ||
+      (trip.decision.limit && p.price.state !== 'confirmed')) return false;
+  const stops = p.days.flatMap(d => d.stops);
+  if (trip.course === 'business') return stops.some(s => s.courseBasis === 'role');
+  if (trip.course === 'industry') return stops.some(s => s.courseBasis && s.courseBasis !== 'general');
+  return stops.some(s => s.courseBasis);
+}
+
+// Keep the original request and the event rules on every path. Only the automatic
+// shortlist changes. The server can reproduce one option from { ...request, course }.
+export function planCesCourses(request: CesRequest) {
+  const original = planCesRequest(request);
+  const direct = { id: 'direct' as CourseId, trip: original };
+  if (request.course || request.mode === 'manual' || request.primary.goal === 'activities')
+    return [{ id: request.course ?? direct.id, trip: original }];
+  const options: {id: CourseId; trip: Trip}[] = [];
+  const seen = new Set<string>();
+  const add = (id: CourseId, trip: Trip) => {
+    const ids = destinations(trip);
+    const key = JSON.stringify(ids);
+    if (!ids.length || seen.has(key)) return;
+    options.push({id, trip});
+    seen.add(key);
+  };
+  const plan = coursePreview(original);
+  if (plan?.pass) add('direct', original);
+  const kinds: CourseKind[] = original.primaryStatus === 'unmet' &&
+    original.goals.some(g => g.rank === 1 && g.conditional.length)
+      ? ['business', 'industry', 'overview'] : ['industry', 'overview'];
+  for (const course of kinds) {
+    const trip = planCesRequest({...request, course});
+    if (courseAvailable(trip)) add(course, trip);
+  }
+  // Never replace an explicit selection with an automatic tour. Otherwise start
+  // with an affordable purpose match or an itinerary with enough visits to compare.
+  if (!request.targets?.length) {
+    const score = ({trip, id}: typeof direct) => {
+      const p = coursePreview(trip)!;
+      if (p.price.state === 'over-limit' || p.price.state === 'unavailable') return 5;
+      if (id === 'direct' && trip.primaryStatus !== 'unmet') return 0;
+      if (id === 'business' && destinations(trip).length >= 2) return 1;
+      if (id === 'industry') return 2;
+      return id === 'overview' ? 4 : 3;
+    };
+    options.sort((a,b) => score(a) - score(b));
+  }
+  return options.length ? options : [direct];
+}

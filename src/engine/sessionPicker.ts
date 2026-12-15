@@ -44,7 +44,7 @@ export function classifySessions(input: SessionPickInput, ds: Dataset, cfg: Plan
           .filter((m) => m.id !== a.id && (m.facts.timing as { date: string }).date === t.date)
           .filter((m) => {
             const other = placedOf(m);
-            return other ? !compatible(me, other, cfg) : false;
+            return other ? !compatible(me, other, cfg, t.date, ds.movement) : false;
           })
           .map((m) => m.id)
       : [];

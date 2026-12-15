@@ -1,124 +1,149 @@
-import { BRAND, DATA_VERIFIED_AT } from '../config.js';
-import { EXAMPLE_HANBIT } from '../data/examples.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
-import { activityLabel, usd } from '../engine/format.js';
-import { planFromBrief } from '../engine/plan.js';
-import type { Brief, RouteOption } from '../engine/types.js';
-import { shortActivityName } from '../engine/verdict.js';
-import { loadExample, setActiveSlot } from '../store.js';
-import type { View } from '../router.js';
-import { h, type Child } from './dom.js';
+import { sourceLink } from './links.js';
+import { concise } from './phone.js';
+import { BRAND } from '../config.js';
 import { appHref } from '../base.js';
-import { productTitle } from './layout.js';
-import { moneyNode } from './shared.js';
+import type { View } from '../router.js';
+import { h } from './dom.js';
 
-const ds = SAMPLE_DATASET;
-const BOOTH = 'booth-sonatus';
-const TALK = 'session-sdv-scale';
-
-/** 예시 두 안: 부스만 / 부스 + CMO 발표. 결과 화면과 같은 계산 경로로 만든다. */
-const EXAMPLES: { goal: string; brief: Brief }[] = [
-  { goal: 'Sonatus 부스 방문', brief: EXAMPLE_HANBIT },
-  { goal: '부스 방문 + CMO 발표', brief: { ...EXAMPLE_HANBIT, targets: [...EXAMPLE_HANBIT.targets, { kind: 'session', refId: TALK, priority: 'must' }] } },
-];
-
-function passName(o: RouteOption): string {
-  const m = o.pass.mode;
-  return m === 'standard-only' ? 'Standard' : m === 'standard-or-premium' ? 'Standard + 트랙' : m === 'premium-only' ? 'Premium' : (o.pass.options[0]?.label ?? '');
+export interface EventIntroduction {
+  name: string;
+  dates: string;
+  place: string;
+  organizer: string;
+  overview: string;
+  compact?: { venues: string; preview: string };
+  pastEdition?: { label: string; exhibitors: string; attendees: number; source: string };
+  visitNote: string;
+  links: { label: string; href: string }[];
+  photo: {
+    file: string;
+    alt: string;
+    caption: string;
+    credit: string;
+    source: string;
+    license: string;
+    licenseUrl: string;
+  };
+  example: { label: string; path: string };
 }
 
-/** 예시 한 열: 목표 → 패스 → 금액(상태어) → 무엇이 들어가고 빠지는지 */
-function exampleColumn(goal: string, brief: Brief): HTMLElement | null {
-  const o = planFromBrief(brief).rec.options[0];
-  if (!o) return null;
-  const [p0, p1] = o.pass.options;
-  const inRoute = (id: string) => o.stops.some((s) => s.activityId === id);
-  const booth = ds.activities.find((a) => a.id === BOOTH)!;
-  const talk = ds.activities.find((a) => a.id === TALK)!;
-  const item = (ok: boolean, text: string) =>
-    h('li', { class: ok ? 'is-in' : 'is-out' }, h('span', { class: `mk ${ok ? 'mk-check' : 'mk-cross'}`, 'aria-hidden': 'true' }), h('span', { class: 'sr-only' }, ok ? '포함: ' : '제외: '), text);
-  const price: Child = p0 ? [h('span', { class: 'num' }, usd(p0.spend.known)), p0.spend.unknown.length ? ' + 추가금' : ''] : '—';
-  return h(
-    'section',
-    { class: 'pv-col' },
-    h('h3', { class: 'pv-goal' }, goal),
-    h('p', { class: 'pv-pass' }, passName(o)),
-    h('p', { class: 'pv-price' }, price),
-    p0 && p0.spend.unknown.length
-      ? h('p', { class: 'pv-note' }, h('span', { class: 'amt-s is-unknown' }, '추가금 미확인'), p1 ? [' 또는 ', `${p1.label} `, moneyNode(p1)] : null)
-      : null,
-    h(
-      'ul',
-      { class: 'pv-items' },
-      item(inRoute(BOOTH), activityLabel(booth, ds)),
-      inRoute(TALK) ? item(true, `${shortActivityName(talk, ds)} 입장 자격`) : item(false, `${shortActivityName(talk, ds)}`),
-    ),
-  );
+export function eventLanding(event: EventIntroduction): View {
+  return () => {
+    const photo = event.photo;
+    const past = event.pastEdition;
+    const year = event.name.match(/ \d{4}$/)?.[0] ?? '';
+    const heading = event.name + ' 방문 계획';
+    return {
+      title: heading + ' | ' + BRAND.operatorName,
+      node: h(
+        'div',
+        { class: 'event-landing' },
+        h(
+          'section',
+          { class: 'event-intro', 'aria-labelledby': 'edition-name' },
+          h(
+            'div',
+            { class: 'wrap' },
+            h(
+              'div',
+              { class: 'event-layout' },
+              h(
+                'div',
+                { class: 'event-copy' },
+                h(
+                  'h1',
+                  { id: 'edition-name' },
+                  year ? event.name.slice(0, -year.length) : event.name,
+                  year ? h('span', null, year) : null,
+                ),
+                h(
+                  'p',
+                  { class: 'event-dateline' },
+                  h('span', null, event.dates),
+                  h('span', null, event.place),
+                ),
+                h('p', { class: 'event-overview' }, event.overview),
+                past
+                  ? h(
+                      'div',
+                      { class: 'event-scale' },
+                      sourceLink(past.label + ' ↗', past.source),
+                      h('span', null, '전시사 ', h('b', null, past.exhibitors)),
+                      h('span', null, '참가자 ', h('b', null, past.attendees.toLocaleString('ko-KR') + '명')),
+                    )
+                  : null,
+                event.compact
+                  ? h(
+                      'details',
+                      { class: 'phone-only event-more' },
+                      h('summary', null, '행사 정보'),
+                      h(
+                        'dl',
+                        null,
+                        h('dt', null, '전시장'),
+                        h('dd', null, event.compact.venues),
+                        h('dt', null, '미디어 데이'),
+                        h('dd', null, event.compact.preview),
+                        h('dt', null, '주최'),
+                        h('dd', null, event.organizer),
+                      ),
+                    )
+                  : null,
+                h('p', { class: 'event-notes' }, event.visitNote),
+                h('p', { class: 'event-organizer' }, '주최 · ', event.organizer),
+              ),
+              h(
+                'figure',
+                { class: 'event-figure' },
+                h('img', {
+                  src: appHref('/assets/images/' + photo.file),
+                  alt: photo.alt,
+                  width: 1440,
+                  height: 960,
+                  fetchpriority: 'high',
+                }),
+                h('figcaption', null, photo.caption),
+              ),
+            ),
+          ),
+        ),
+        h(
+          'section',
+          { class: 'event-apply', 'aria-labelledby': 'apply-title' },
+          h(
+            'div',
+            { class: 'wrap event-apply-inner' },
+            h(
+              'div',
+              null,
+              h('h2', { id: 'apply-title' }, '맞춤 방문 계획'),
+              h(
+                'p',
+                null,
+                concise(
+                  '기업과 발표를 추천받고 패스별 비용과 일정을 비교할 수 있습니다.',
+                  '방문할 기업과 발표, 입장료와 동선을 안내합니다.',
+                ),
+              ),
+            ),
+            h(
+              'div',
+              { class: 'event-actions' },
+              h(
+                'a',
+                {
+                  class: 'btn btn-primary',
+                  href: appHref('/apply'),
+                  'aria-label': '방문 계획 신청',
+                  'data-link': true,
+                },
+                '방문 계획 신청',
+              ),
+              h('a', { href: appHref(event.example.path), 'data-link': true }, event.example.label),
+            ),
+          ),
+        ),
+      ),
+    };
+  };
 }
-
-export const landingView: View = (ctx) => {
-  const boothCount = ds.activities.filter((a) => a.type === 'booth').length;
-  const sessionCount = ds.activities.length - boothCount;
-
-  const openExample = () => {
-    loadExample();
-    ctx.navigate('/routes');
-  };
-  const openOwn = (e: Event) => {
-    e.preventDefault();
-    setActiveSlot('own');
-    ctx.navigate('/brief');
-  };
-
-  const node = h(
-    'div',
-    { class: 'landing' },
-    h(
-      'section',
-      { class: 'hero band-ink', 'aria-labelledby': 'hero-title' },
-      h(
-        'div',
-        { class: 'wrap hero-grid' },
-        h(
-          'div',
-          { class: 'hero-copy' },
-          h('h1', { id: 'hero-title', class: 'display' }, 'CES 2027에서 방문할 기업과 ', h('span', { class: 'accent' }, '일정을 검토합니다.')),
-          h('p', { class: 'lead' }, '출장 목적에 맞는 전시 기업과 추천 이유를 확인하고, 방문 순서와 1인 입장비를 비교할 수 있습니다.'),
-          h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-primary', href: appHref('/brief'), onclick: openOwn }, '방문 계획 작성')),
-        ),
-        // 서비스 설명 대신 결과물을 미리 보여 준다: 목표 하나가 바뀌면 패스와 금액이 어떻게 달라지는지
-        h(
-          'aside',
-          { class: 'hero-preview', 'aria-labelledby': 'preview-title' },
-          h('h2', { id: 'preview-title', class: 'preview-title' }, '모빌리티 기업 방문 예시'),
-          h('p', { class: 'preview-sub' }, 'CES 2027 · 1인 기준'),
-          h('div', { class: 'pv-cols' }, EXAMPLES.map((x) => exampleColumn(x.goal, x.brief))),
-          h('button', { type: 'button', class: 'btn btn-text btn-on-ink-text', onclick: openExample }, '전체 방문 계획 예시 보기'),
-          h('p', { class: 'preview-foot' }, `CES 2027 공개 일정·전시사 자료 기준 · ${DATA_VERIFIED_AT} 확인`),
-        ),
-      ),
-    ),
-    h(
-      'section',
-      { class: 'band-paper', 'aria-labelledby': 'scope-title' },
-      h(
-        'div',
-        { class: 'wrap' },
-        h('h2', { id: 'scope-title' }, '이용 범위 및 자료 출처'),
-        h(
-          'dl',
-          { class: 'scope' },
-          h('dt', null, '발행'),
-          h('dd', null, `${BRAND.operatorName}. CES·CTA 공식 서비스가 아닙니다.`),
-          h('dt', null, '대상'),
-          h('dd', null, 'CES 2027, 1월 6일(수) 또는 7일(목) 중 하루, 1인 기준'),
-          h('dt', null, '자료'),
-          h('dd', null, `모빌리티·차량 소프트웨어·피지컬 AI 분야 공개 자료(전시사 ${boothCount}곳, 발표·행사 ${sessionCount}개). 확인일 `, h('span', { class: 'num' }, DATA_VERIFIED_AT), '. 전체 일정·실시간 정보가 아닙니다.'),
-          h('dt', null, '제공 범위'),
-          h('dd', null, '기업 추천, 방문 일정·입장비 비교, 미팅 준비 메모 및 인쇄'),
-        ),
-      ),
-    ),
-  );
-  return { title: `${productTitle()} | ${BRAND.operatorName}`, node };
-};

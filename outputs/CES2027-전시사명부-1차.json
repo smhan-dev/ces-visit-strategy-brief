@@ -1,0 +1,52 @@
+[
+  {
+    "event": "CES 2027",
+    "official_exhibitor_id": "001Pp00000UiYUZIA3",
+    "company": "Geely Auto Group Co., Ltd.",
+    "site": "LVCC, West Hall",
+    "location_type": "전시 부스",
+    "location_number": "5901",
+    "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000UiYUZIA3",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "event": "CES 2027",
+    "official_exhibitor_id": "0013000001KaNaqAAF",
+    "company": "Jabil Automotive & Transportation",
+    "site": "LVCC, West Hall Mtg Rms",
+    "location_type": "미팅룸",
+    "location_number": "W308",
+    "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNaqAAF",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "event": "CES 2027",
+    "official_exhibitor_id": "0013A00001ZWYZFQA5",
+    "company": "Caterpillar Inc.",
+    "site": "LVCC, West Hall",
+    "location_type": "전시 부스",
+    "location_number": "4600",
+    "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001ZWYZFQA5",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "event": "CES 2027",
+    "official_exhibitor_id": "001Pp00000tdgREIAY",
+    "company": "Emotiv Mobility",
+    "site": "LVCC, West Hall",
+    "location_type": "전시 부스",
+    "location_number": "4352",
+    "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000tdgREIAY",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "event": "CES 2027",
+    "official_exhibitor_id": "0013000001KYV9pAAH",
+    "company": "Gentex Corporation",
+    "site": "LVCC, West Hall",
+    "location_type": "전시 부스",
+    "location_number": "4340",
+    "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYV9pAAH",
+    "checked_on": "2026-12-07"
+  }
+]

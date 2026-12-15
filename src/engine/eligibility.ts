@@ -10,10 +10,15 @@ export interface Eligibility {
 }
 
 /** 부스 방문 제안이 가능한 시간 범위(가용 시간 ∩ 부스 제안 범위) */
-export function boothWindow(brief: Brief, cfg: PlanConfig): { start: number; end: number } {
+export function boothWindow(brief: Brief, cfg: PlanConfig, activity?: Activity): { start: number; end: number } {
+  const timing = activity?.facts.timing;
+  const opening = timing?.kind === 'flexible' ? timing.hours?.find((h) => h.date === brief.date) : undefined;
+  if (brief.useExhibitHours && opening) {
+    return {start: Math.max(toMin(brief.availStart),toMin(opening.start)), end: Math.min(toMin(brief.availEnd),toMin(opening.end))};
+  }
   return {
-    start: Math.max(toMin(brief.availStart), toMin(cfg.boothWindow.start)),
-    end: Math.min(toMin(brief.availEnd), toMin(cfg.boothWindow.end)),
+    start: Math.max(toMin(brief.availStart), toMin(cfg.boothWindow.start), opening ? toMin(opening.start) : 0),
+    end: Math.min(toMin(brief.availEnd), toMin(cfg.boothWindow.end), opening ? toMin(opening.end) : 1440),
   };
 }
 
@@ -26,6 +31,14 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
   const reasons: string[] = [];
   const f = a.facts;
 
+  if (brief.deniedAccess?.includes(a.id)) {
+    codes.push('denied');
+    reasons.push('입장 자격을 확보하지 못했다고 입력했습니다.');
+  }
+  if (brief.excludedSessions?.includes(a.id) || brief.excludedBooths?.includes(a.id)) {
+    codes.push('excluded');
+    reasons.push('고객이 제외한 활동입니다.');
+  }
   if (f.access.kind === 'invite-only') {
     codes.push('invite-only');
     reasons.push(
@@ -35,9 +48,13 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
         (brief.heldPass === 'premium' ? ' Premium 패스로도 초청을 대신할 수 없습니다.' : ' 어떤 패스로도 초청을 대신할 수 없습니다.'),
     );
   }
+  if (f.access.kind === 'conditional') {
+    codes.push('conditional-access');
+    reasons.push(f.access.reason);
+  }
   if (!f.venue.disclosed || f.venue.zone === null) {
     codes.push('undisclosed-venue');
-    reasons.push('장소가 공개되지 않아 동선에 넣을 수 없습니다.');
+    reasons.push(f.program?.locationHold === '층 표기 상충' ? '공개 자료의 층 표기가 달라 방문 위치를 확인해야 합니다.' : '장소가 공개되지 않아 동선에 넣을 수 없습니다.');
   }
 
   const availS = toMin(brief.availStart);
@@ -59,11 +76,11 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
       codes.push('other-day');
       reasons.push('선택한 방문일에 부스 정보가 없습니다.');
     } else {
-      const w = boothWindow(brief, cfg);
+      const w = boothWindow(brief, cfg, a);
       if (w.end - w.start < cfg.boothVisitMin) {
         codes.push('booth-no-slot');
         reasons.push(
-          `가용 시간과 부스 방문 제안 범위(${cfg.boothWindow.start}–${cfg.boothWindow.end}, 공식 운영시간 아님)가 겹치는 시간이 ${cfg.boothVisitMin}분보다 짧습니다.`,
+          `가용 시간과 부스 방문 제안 범위(${brief.useExhibitHours ? '공식 운영시간 기준' : cfg.boothWindow.start + '–' + cfg.boothWindow.end + ', 공식 운영시간 아님'})가 겹치는 시간이 ${cfg.boothVisitMin}분보다 짧습니다.`,
         );
       }
     }

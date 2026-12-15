@@ -99,10 +99,15 @@ describe('결과 첫 문장(shortVerdict)과 비교안 이름(optionTitles)', ()
     assert.ok(moves < rec.options[0]!.moves);
   });
 
-  it('필수를 빼는 안이 없으면 기본안은 ‘필수 일정 유지’, 이름은 서로 겹치지 않는다', () => {
+  // 기대값 변경: 두 안이 같은 필수 일정을 모두 담으면 ‘필수 일정 유지’로는 차이를 설명할 수 없으므로
+  // 기본안은 다른 안에 없는 활동으로 부른다(1·2차 검토의 안 이름 요구).
+  it('필수를 빼는 안이 없으면 기본안은 더 담은 활동으로 부르고, 이름은 서로 겹치지 않는다', () => {
     const r = recommend(EXAMPLE_HANBIT);
     const t = optionTitles(r, ds);
-    assert.equal(t.get(r.options[0]!.id), '필수 일정 유지');
+    assert.equal(r.options.length, 2);
+    assert.ok(r.options.every((o) => o.mustMissed.length === 0));
+    assert.equal(t.get(r.options[0]!.id), 'Azure Ballroom 발표 포함');
+    assert.equal(t.get(r.options[1]!.id), '이동 최소');
     assert.equal(new Set(t.values()).size, r.options.length);
     for (const v of t.values()) assert.doesNotMatch(v, /목적 우선|부분 충족/);
   });

@@ -20,8 +20,11 @@ export function companyNames(a: Activity, ds: Dataset): string[] {
 /** 위치 한 줄: West Hall 2층 W218 / West Hall 부스 #5925 */
 export function venueText(a: Activity): string {
   const v = a.facts.venue;
+  if (a.facts.program?.locationHold) return a.facts.program.locationHold === '층 표기 상충' ? '행사장 층 확인 필요' : '장소 미공개';
+  if (a.type === 'booth' && !a.facts.companyIds.length && v.booth) return v.building + ' · ' + v.booth;
+  if (a.facts.program?.publishedVenue) return a.facts.program.publishedVenue;
   if (!v.disclosed || !v.zone) return '장소 미공개';
-  const parts: string[] = [ZONE_SHORT[v.zone]];
+  const parts: string[] = [ZONE_SHORT[v.zone] ?? v.zone];
   if (v.floor) parts.push(v.floor);
   if (v.booth) parts.push(`부스 ${v.booth}`);
   if (v.room) parts.push(v.room);
@@ -41,8 +44,10 @@ export function pinLabel(a: Activity): string {
 /** 표·목록용 짧은 이름 */
 export function activityLabel(a: Activity, ds: Dataset): string {
   if (a.type === 'booth') {
+    if (!a.facts.companyIds.length) return a.facts.title;
     return `${companyNames(a, ds).join('·')} 부스 ${a.facts.venue.booth ?? ''}`.trim();
   }
+  if (a.facts.program && !a.facts.venue.room && !a.facts.venue.stage && a.type !== 'invite') return a.facts.title;
   const short = a.facts.title.split(':')[0]!.trim();
   if (a.type === 'invite') return `${short} — 초청 전용`;
   const where = a.facts.venue.room ?? a.facts.venue.stage ?? '장소 미공개';
@@ -56,5 +61,8 @@ export function officialTimeText(a: Activity): string {
 }
 
 export function typeNoun(a: Activity): string {
-  return a.type === 'booth' ? '부스' : a.type === 'invite' ? '행사' : '발표';
+  if (a.type === 'booth') return '부스';
+  if (a.facts.program?.kind === 'Training') return '교육';
+  if (a.facts.program?.kind === 'Foundry Demo') return '시연';
+  return a.type === 'invite' || ['Event', '외부 행사', 'Media Days'].includes(a.facts.program?.kind ?? '') ? '행사' : '발표';
 }

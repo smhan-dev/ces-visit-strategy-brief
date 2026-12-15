@@ -13,6 +13,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { extname, resolve } from 'node:path';
 import { startServer } from './serve.mjs';
+import {reviewDecisionFlow} from './decision-review-flow.mjs';
+import {tripSurveyFlow} from './trip-survey-flow.mjs';
+import { passUiFlow } from './pass-ui-flow.mjs';
 import { useHangulProxy } from './hangul-proxy-font.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,6 +62,14 @@ async function newPage(width, height, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, locale: 'ko-KR', deviceScaleFactor: opts.scale || 1, reducedMotion: opts.reducedMotion || 'no-preference' });
   if (!process.env.E2E_NO_PROXY_FONT && !opts.noProxyFont) await useHangulProxy(ctx);
   await ctx.addInitScript(clipboardStub, opts.clipboard || 'ok');
+  // Existing planner regressions start with an approved customer. The admission journey below starts empty.
+  if (!opts.newApplicant) await ctx.addInitScript(prefix => {
+    const path = location.pathname.startsWith(prefix) ? prefix : '/';
+    const key = 'ces-consult.v1.' + path + 'ces2027-access';
+    if (!sessionStorage.getItem(key)) sessionStorage.setItem(key, JSON.stringify({
+      company:'검수 기업', email:'contact@example.com', purpose:'부스 방문', status:'approved',
+    }));
+  }, PREFIX);
   if (opts.storage) {
     await ctx.addInitScript((d) => {
       if (sessionStorage.getItem('__seeded')) return;
@@ -67,6 +78,8 @@ async function newPage(width, height, opts = {}) {
     }, opts.storage);
   }
   const page = await ctx.newPage();
+  // Original fee comparisons use the early registration window. New schedule cases specify their own date.
+  await page.clock.setFixedTime(new Date(opts.today ?? '2026-11-26T20:00:00Z'));
   const log = { errors: [], console: [], requests: [] };
   page.on('pageerror', (e) => log.errors.push(e.message));
   page.on('console', (m) => {
@@ -96,10 +109,77 @@ async function smallTargets(page, label) {
   check(`${label}: 터치 영역 44px 이상`, bad.length === 0, bad.length ? JSON.stringify(bad.slice(0, 5)) : '');
 }
 
+/** 부스 선택 화면은 첫 진입에 전체 계산(planCesVisit)을 한 번만 하고, 선택을 바꿀 때 한 번 다시 계산합니다(Codex X10: 이전에는 첫 진입 3회). */
+async function boothPlanCalls(w, hgt, tag) {
+  const { ctx, page, log } = await newPage(w, hgt, { storage: { 'cesbrief.v1.active': JSON.stringify('example') } });
+  await ctx.route('**/assets/js/events/ces2027/plan.js', async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace('export function planCesVisit(brief) {',
+      'export function planCesVisit(brief) { globalThis.__planCalls = (globalThis.__planCalls || 0) + 1;');
+    await route.fulfill({ response: res, body });
+  });
+  await page.goto(base + '/booths');
+  await page.waitForSelector('main h1');
+  const first = await page.evaluate(() => globalThis.__planCalls ?? 0);
+  check(`${tag} 부스 화면 첫 진입의 전체 계산 1회`, first === 1, `호출 ${first}회`);
+  await page.locator('main button[aria-pressed="false"]').first().click();
+  const after = await page.evaluate(() => globalThis.__planCalls ?? 0);
+  check(`${tag} 부스 선택 변경 후 다시 계산 1회`, after - first === 1, `호출 ${after - first}회`);
+  check(`${tag} 부스 화면 계산 횟수 확인 중 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
+  await ctx.close();
+}
+
+async function revisitPlan(width, tag) {
+  const { ctx, page, log } = await newPage(width, 860, { today: '2026-12-14T20:00:00Z' });
+  await ctx.route('**/assets/js/events/ces2027/firstPlan.js', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace('export function planCesRequest(q) {',
+      'export function planCesRequest(q) { (globalThis.__courseCalls ??= []).push(q.course ?? "direct");');
+    await route.fulfill({ response, body });
+  });
+  async function step(index) {
+    if (await page.locator('.step-toggle').isVisible()) await page.locator('.step-toggle').click();
+    await page.locator('.stepper li').nth(index).locator('a,button').click();
+  }
+  await page.goto(base + '/recommend-example');
+  await page.locator('button.phone-confirm').click();
+  const title = await page.locator('main h1').innerText();
+  for (const index of [0, 1, 2, 3]) {
+    await step(index);
+    const label = await page.locator('.stepper li').nth(2).textContent();
+    await step(4);
+    check(tag+' 단계 '+(index+1)+'에서 최종 방문안 유지',
+      label==='추천 방문안' && new URL(page.url()).pathname==='/plan' &&
+      await page.locator('.stepper li[aria-current]').textContent()==='최종 방문안' &&
+      await page.locator('main h1').innerText()===title && (await page.locator('.final-cover').innerText()).includes('Standard'));
+  }
+  const calculated = await page.evaluate(() => globalThis.__courseCalls ?? []);
+  check(tag+' 동일 조건의 추천·비교·최종안 코스별 계산 1회',
+    ['direct','industry','overview'].every(id=>calculated.includes(id)) &&
+    new Set(calculated).size === calculated.length, calculated.join(', '));
+  await step(0);
+  await page.locator('#f-budget').fill('2000');
+  await step(3);
+  const recalculated = await page.evaluate(() => globalThis.__courseCalls ?? []);
+  check(tag+' 입장 예산 변경 후 코스별 재계산',
+    JSON.stringify(recalculated) === JSON.stringify([...calculated, ...calculated]), recalculated.join(', '));
+  await step(4);
+  check(tag+' 변경 전 방문안은 기록으로 분리', await page.locator('.plan-pending details').isVisible() &&
+    await page.locator('.final-cover').count()===0 && log.errors.length===0);
+  await ctx.close();
+}
+
 const radio = (page, field, value) => page.locator(`input[name="r-${field}"][value="${value}"]`).check({ force: true });
 const nextStep = (page) => page.getByRole('button', { name: /^다음 단계/ }).click();
-const submitBrief = (page) => page.getByRole('button', { name: /부스 후보 보기$/ }).click();
-const routeCta = (page) => page.getByRole('link', { name: /일정 보기$/ }).first();
+const submitBrief = (page) => page.getByRole('button', { name: /^(기업·활동 직접 선택|기업·활동 선택으로 돌아가기)$/ }).click();
+const routeCta = (page) => page.locator('.route-cta a[href$="/compare"]');
+const openActivities = (page) => page.getByRole('link',{name:'전체 발표·활동에서 추가'}).click();
+// Preserve the legacy report's price, map, memo and print regression cases on its own URL.
+const openLegacyReport = (page) => page.goto(base + '/routes');
+async function openLegacyExample(page, baseUrl = base + '/') {
+  await page.goto(baseUrl + 'routes');
+  await page.getByRole('button', { name: '방문 계획 예시 보기', exact: true }).click();
+}
 const activeId = (page) => page.evaluate(() => document.activeElement?.id || '');
 
 async function openPanel(page, name) {
@@ -112,7 +192,14 @@ async function openOptional(page) {
 }
 const stepOf = async (page) => Number(await page.locator('.step-title').getAttribute('data-step'));
 async function toStep(page, n) {
-  if ((await stepOf(page)) !== n) await page.locator('.stepper .step').nth(n - 1).locator('button').click();
+  if ((await stepOf(page)) === n) return;
+  if (await page.locator('.step-toggle').isVisible()) await page.locator('.step-toggle').click();
+  await page.locator('.stepper .step').nth([2,1,3].indexOf(n)).locator('button').click();
+}
+async function startPurpose(page) {
+  await radio(page, 'date', '2027-01-06');
+  await page.locator('#f-budget').fill('300');
+  await nextStep(page);
 }
 async function errorState(page) {
   return page.evaluate(() => ({
@@ -123,13 +210,30 @@ async function errorState(page) {
   }));
 }
 
-/** 브리프 1단계로 가서 세 단계를 차례로 입력한다(목적 → 일정·예산 → 발표·미팅). */
+/** 방문 조건과 목적을 입력하고, 희망 회차가 있으면 기업·활동 화면에서 추가한다. */
 async function fillBrief(page, v) {
   await page.goto(base + '/brief');
-  await toStep(page, 1);
+  await toStep(page, 2);
+  if (v.fromProgram) {
+    check('전체 일정에서 담은 날짜·현재 가격 기준일 유지',
+      await page.locator(`input[name="r-date"][value="${v.date}"]`).isChecked() &&
+      (await page.locator('#f-registrationDate').inputValue()) === '2026-12-07');
+  }
+  await radio(page, 'date', v.date || '2027-01-06');
+  await page.locator('#f-availStart').fill(v.start || '10:30');
+  await page.locator('#f-availEnd').fill(v.end || '16:00');
+  await page.locator('#f-budget').fill(String(v.budget ?? 300));
+  if (v.budgetPolicy) await radio(page,'budgetPolicy',v.budgetPolicy);
+  if (v.heldPass) await radio(page,'heldPass',v.heldPass);
+  if (v.paidTicket) {
+    await page.getByText('구매한 트랙과 별도 티켓',{exact:true}).click();
+    await page.locator(`input[type="checkbox"][value="${v.paidTicket}"]`).check();
+  }
+  await nextStep(page);
   await radio(page, 'productCategory', v.product);
   await radio(page, 'counterpart', v.counterpart);
   await radio(page, 'nextStep', v.nextStep);
+  if (v.salesMarket) await page.locator('#f-salesMarket').fill(v.salesMarket);
   for (const t of v.interests || []) await page.locator(`#f-interests input[value="${t}"]`).check({ force: true });
   await radio(page, 'role', v.role || 'bizdev');
   await radio(page, 'outcome', v.outcome || 'partner');
@@ -138,16 +242,16 @@ async function fillBrief(page, v) {
   if (v.interest !== undefined) await page.locator('#f-interestCompanies').fill(v.interest);
   if (v.companyName) await page.locator('#f-companyName').fill(v.companyName);
   if (v.industry) await page.locator('#f-industry').selectOption(v.industry);
-  await nextStep(page);
-  await radio(page, 'date', v.date || '2027-01-06');
-  await page.locator('#f-availStart').fill(v.start || '10:30');
-  await page.locator('#f-availEnd').fill(v.end || '16:00');
-  await page.locator('#f-budget').fill(String(v.budget ?? 300));
-  await nextStep(page);
+  await submitBrief(page);
+  if (!v.targets?.length) return;
+  await openActivities(page);
   for (const [kind, id, pr] of v.targets || []) {
     if (kind === 'session') {
       await openPanel(page, '발표 목록에서 추가');
+      if (v.fromProgram) check('새로고침 후 담은 회차 유지', await page.locator(`input[name="p-${kind}-${id}"][value="nice"]`).isChecked());
       if (!(await page.locator(`input[name="p-${kind}-${id}"]`).first().isVisible())) await openPanel(page, /다른 날 발표도 보기/);
+    } else if (kind === 'booth') {
+      await openPanel(page, '추가 전시 부스 선택');
     } else await openPanel(page, '담당팀 미팅 희망 추가');
     await page.locator(`input[name="p-${kind}-${id}"][value="${pr}"]`).check({ force: true });
   }
@@ -155,9 +259,9 @@ async function fillBrief(page, v) {
   await page.waitForURL('**/booths');
 }
 
-/** 부스 화면의 ‘입력 수정’ → 1단계에서 상대·다음 단계 등을 바꾸고 다시 부스 발견으로 */
-async function editStep1(page, v) {
-  await page.getByRole('link', { name: '조건 수정' }).click();
+/** 부스 화면의 ‘방문 목적 수정’에서 상대·다음 단계 등을 바꾸고 다시 부스 발견으로 */
+async function editPurpose(page, v) {
+  await page.getByRole('link', { name: '방문 목적 수정' }).click();
   await page.waitForURL('**/brief');
   if (v.counterpart) await radio(page, 'counterpart', v.counterpart);
   if (v.nextStep) await radio(page, 'nextStep', v.nextStep);
@@ -165,8 +269,6 @@ async function editStep1(page, v) {
     await openOptional(page);
     await page.locator('#f-interestCompanies').fill(v.interest);
   }
-  await nextStep(page);
-  await nextStep(page);
   await submitBrief(page);
   await page.waitForURL('**/booths');
 }
@@ -245,42 +347,76 @@ async function inFirstScreen(page, selector) {
 }
 
 /* ---------- E + C: 랜딩 예시 → 조건 수정 → 부스 발견 → 담기·제외 → 루트 비교 → 메모·인쇄 ---------- */
+async function applicationFlow(width,height,tag) {
+  const {ctx,page}=await newPage(width,height,{newApplicant:true});
+  await page.goto(base+'/');
+  await page.getByRole('link',{name:'방문 계획 신청',exact:true}).click();
+  await page.getByLabel('기업명',{exact:true}).fill('센서 검토팀');
+  await page.locator('#apply-person').fill('김예시');
+  await page.locator('#apply-job').selectOption('연구개발·기술');
+  const email = page.getByLabel('업무 이메일',{exact:true});
+  check(tag+' 이메일 예시는 빈 입력칸에 표시',await email.inputValue()==='');
+  await email.fill('sensor@example.com');
+  await page.getByRole('button',{name:'기업 특성 입력'}).click();
+  await page.locator('#sector-0').selectOption('S04');
+  await page.locator('input[value="R03"]').check();
+  await page.locator('input[value="P028"]').check();
+  await page.locator('#stage').selectOption('연구개발');
+  await page.getByRole('button',{name:'신청 내용 확인',exact:true}).click();
+  await page.getByRole('button',{name:'이용 신청 제출',exact:true}).click();
+  await page.goto(base+'/brief');
+  check(tag+' 검토 대기 단계 보존',await page.locator('h1').innerText()==='신청 내용을 검토 중입니다.');
+  await page.getByRole('link',{name:'공개 방문안 예시'}).click();
+  check(tag+' 승인 전 공개 사례 이용',await page.locator('.cand[data-activity="booth-dspace"]').count()===1);
+  await page.goto(base+'/apply');
+  await page.getByRole('link',{name:'운영자 승인 미리보기'}).click();
+  await page.getByRole('button',{name:'이용 승인'}).click();
+  await page.getByRole('link',{name:'승인된 고객 화면 열기'}).click();
+  await page.getByRole('button',{name:'방문 조건 입력'}).click();
+  await page.reload();
+  check(tag+' 승인 후 방문 조건 입력과 회사명 인계',await page.locator('.step-title').count()===1 &&
+    await page.evaluate(()=>JSON.parse(sessionStorage.getItem('cesbrief.v1.draft.own')).companyName)==='센서 검토팀');
+  await ctx.close();
+}
+
 async function mainFlow(width, height, tag) {
   const { ctx, page, log } = await newPage(width, height);
   await page.goto(base + '/');
-  const cols = await page.locator('.hero-preview .pv-col').allInnerTexts();
-  check(`${tag} 랜딩: 부스안 미리보기(Standard $149, W218 제외)`, cols.length === 2 && /Standard\n/.test(cols[0]) && cols[0].includes('$149') && cols[0].includes('Sonatus 부스 #5925') && cols[0].includes('W218 발표'), cols[0]?.replace(/\n/g, ' / '));
-  check(`${tag} 랜딩: 발표안 미리보기(Standard + 트랙, 추가금 미확인, Premium $1,450)`, cols[1]?.includes('Standard + 트랙') && cols[1].includes('$149 + 추가금') && cols[1].includes('추가금 미확인') && cols[1].includes('Premium') && cols[1].includes('$1,450') && cols[1].includes('W218 발표 입장 자격'), cols[1]?.replace(/\n/g, ' / '));
-  const landingText = await page.locator('main').innerText();
-  check(`${tag} 랜딩: 서비스 설명 문구·3단 소개 없음`, !/한 명의 CES 하루|이 브리프가 답하는 질문|핵심 판단 예시|결과 화면과 같은 계산/.test(landingText));
-  const landing = await page.evaluate(() => {
-    const vh = window.innerHeight;
-    const r = (sel) => document.querySelector(sel)?.getBoundingClientRect();
-    return {
-      lead: document.querySelector('.hero .lead')?.textContent || '',
-      ctaIn: r('.hero .btn-primary').bottom <= vh,
-      cta: document.querySelector('.hero .btn-primary')?.textContent,
-      exampleIn: r('.pv-cols').top < vh,
-      brandName: document.querySelector('.site-header .brand')?.getAttribute('aria-label'),
-      brandH: r('.site-header .brand').height,
-      wordmarks: document.querySelectorAll('.wordmark').length,
-      headerH: r('.site-header').height,
-      sameLine: Math.abs(r('.wordmark').top - r('.brand .product').top) < 8,
-      nav: [...document.querySelectorAll('.site-nav a')].map((a) => a.textContent),
-    };
-  });
-  check(`${tag} 랜딩 첫 화면: 무엇을 비교하는지·예시 결과·‘방문 계획 작성’`, landing.lead === '출장 목적에 맞는 전시 기업과 추천 이유를 확인하고, 방문 순서와 1인 입장비를 비교할 수 있습니다.' && landing.ctaIn && landing.cta === '방문 계획 작성' && landing.exampleIn, JSON.stringify(landing));
-  check(
-    `${tag} 헤더: 발행 주체 워드마크 1회, 도구명 ‘CES 2027 방문 전략’, 메뉴 방문 조건·부스 선택·일정 비교`,
-    landing.wordmarks === 1 && landing.brandName === 'BLT & Partners CES 2027 방문 전략 (가칭) 처음으로' && landing.brandH >= 44 && landing.nav.join('|') === '방문 조건|부스 선택|일정 비교',
-    `${landing.brandName} · ${Math.round(landing.brandH)}px · 헤더 ${Math.round(landing.headerH)}px`,
-  );
-  check(`${tag} 헤더: ${width < 760 ? '좁은 화면은 워드마크와 도구명이 한 줄' : '넓은 화면은 워드마크 아래 도구명'}`, width < 760 ? landing.sameLine : !landing.sameLine);
+  const intro = page.locator('.event-intro');
+  const cta = page.getByRole('link',{name:'방문 계획 신청',exact:true});
+  const scale=await intro.locator('.event-scale').innerText();
+  check(tag+' 전년도 실적과 출처', ['CES 2026','4,100여 곳','148,392명'].every(t=>scale.includes(t))&&
+    await intro.locator('.event-scale a[href*="ces2026_auditsummary.pdf"]').count()===1);
+  if(width<=760){
+    const margins=await page.evaluate(()=>['.event-figure','.event-apply h2','.event-actions .btn-primary','.event-actions a:not(.btn)'].map(s=>{
+      const r=document.querySelector(s).getBoundingClientRect();return [r.left,innerWidth-r.right];
+    }));
+    check(tag+' 사진과 신청·예시 링크 좌우 정렬',margins.every(([l,r])=>Math.abs(l-r)<1)&&Math.abs(margins[1][0]-margins[2][0])<1);
+  }
+  const eventMore=intro.locator('.event-more summary');
+  const phoneIntro=await eventMore.isVisible();
+  if(phoneIntro)await eventMore.click();
+  const introText = await intro.innerText();
+  check(tag+' 행사 소개에 전시일·주최자·사전 행사 표기', ['미디어 데이','1월 4~5일','LVCC','C Space'].every(s=>introText.includes(s)));
+  if(phoneIntro)await eventMore.click();
+  check(tag+' 행사명과 날짜', ['CES 2027','1월 6일–9일','CTA'].every(x=>introText.includes(x)));
+  const info = page.locator('.service-info');
+  check(tag+' 사진 아래에는 장소와 연도만 표시', await intro.locator('figcaption').innerText()==='LVCC West Hall · CES 2025' &&
+    await intro.locator('figure a').count()===0 && !await info.evaluate(d=>d.open));
+  await info.locator('summary').click();
+  check(tag+' 공식 자료와 사진 출처 열람',await info.locator('.event-sources a[href^="https://www.ces.tech/"]:visible').count()===4 &&
+    await info.getByRole('link',{name:'Xuthoria'}).isVisible() && await info.getByRole('link',{name:'CC BY-SA 4.0'}).isVisible());
+  await info.locator('summary').click();
+  const introBox = await intro.boundingBox();
+  const applyBox = await page.locator('.event-apply').boundingBox();
+  check(tag+' 짧은 신청 영역은 행사 소개 아래에 배치',applyBox.y>=introBox.y+introBox.height-1 && applyBox.height<introBox.height);
+  check(tag+' 신청과 공개 예시 분리',await cta.getAttribute('href')==='/apply' && await page.locator('.event-actions a[href="/example"]').count()===1);
+  check(tag+' 홈에 워드마크 한 개',await page.locator('.wordmark').count()===1);
   await noOverflow(page, `${tag} 랜딩`);
   await smallTargets(page, `${tag} 랜딩`);
   await page.screenshot({ path: join(outDir, `${tag}-1-landing.png`), fullPage: true });
 
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(page);
   await page.waitForURL('**/routes');
   const exampleHeadline = await page.locator('main h1').innerText();
   check(`${tag} 예시 결과: Standard $149`, exampleHeadline.includes('Standard 패스($149)') && !exampleHeadline.includes('Premium'), exampleHeadline);
@@ -317,13 +453,15 @@ async function mainFlow(width, height, tag) {
   await smallTargets(page, `${tag} 브리프 3단계`);
 
   // 방문일을 바꿔도 필수 발표는 지우지 않고 충돌로 표시
-  await page.locator('.stepper .step').nth(1).locator('button').click();
+  await toStep(page, 2);
   await radio(page, 'date', '2027-01-07');
   const dateNote = await page.locator('#date-note').innerText();
   await nextStep(page);
+  await submitBrief(page);
+  await openActivities(page);
   const chosen = await page.locator('#chosen').innerText();
   check(`${tag} 방문일 변경: 필수 W218 유지 + 다른 날 경고`, dateNote.includes('W218') && chosen.includes('W218') && chosen.includes('방문일과 다른 날'), `${dateNote.slice(0, 40)} / ${chosen.replace(/\n/g, ' ').slice(0, 80)}`);
-  await page.locator('.stepper .step').nth(1).locator('button').click();
+  await toStep(page, 2);
   await radio(page, 'date', '2027-01-06');
   check(`${tag} 방문일 되돌리면 경고 사라짐`, await page.locator('#date-note').isHidden());
 
@@ -357,23 +495,24 @@ async function mainFlow(width, height, tag) {
   const interpLabel = await sonatus.locator('.cand-fit strong').innerText();
   const factTerms = await sonatus.locator('details.cand-more dt').allTextContents();
   const factLinks = await sonatus.locator('details.cand-more .cand-fact a.src-link').count();
-  check(`${tag} 공식 사실과 추천 해석 구분 표시`, interpLabel === '방문 추천 이유' && factTerms[0] === '공식 전시 정보' && factTerms.includes('상대 유형(공식 자료)') && factTerms.includes('미팅 질문(BLT 제안)') && factLinks > 0, `${interpLabel} / ${factTerms.join(', ')}`);
+  check(`${tag} 공식 사실과 추천 해석 구분 표시`, interpLabel === '방문 추천 이유' && factTerms[0] === '공식 전시 정보' && factTerms.includes('상대 유형(공식 자료)') && factTerms.includes('현장 질문(BLT 제안)') && factLinks > 0, `${interpLabel} / ${factTerms.join(', ')}`);
   const cardOrder = await sonatus.evaluate((c) => {
     const y = (sel) => c.querySelector(sel)?.getBoundingClientRect().top ?? 1e9;
     return { why: y('.cand-fit'), where: y('.cand-loc .loc'), pick: y('button[data-act="picked"]'), more: y('details.cand-more'), moreOpen: c.querySelector('details.cand-more').open, summary: c.querySelector('details.cand-more summary')?.textContent };
   });
-  check(`${tag} 카드: 추천 이유 → 위치 → 부스 담기/제외, ‘추천 근거(공식 자료)와 미팅 질문’은 접힘`, cardOrder.why < cardOrder.where && cardOrder.where < cardOrder.pick && cardOrder.pick < cardOrder.more && !cardOrder.moreOpen && cardOrder.summary === '추천 근거(공식 자료)와 미팅 질문', JSON.stringify(cardOrder));
+  check(`${tag} 카드: 추천 이유 → 위치 → 부스 담기/제외, ‘추천 근거와 현장 질문’은 접힘`, cardOrder.why < cardOrder.where && cardOrder.where < cardOrder.pick && cardOrder.pick < cardOrder.more && !cardOrder.moreOpen && cardOrder.summary === '추천 근거와 현장 질문', JSON.stringify(cardOrder));
   const h1b = await page.locator('main h1').innerText();
-  check(`${tag} 부스 제목: ‘검증된’ 대신 ‘부스 후보 N곳’, 검토 범위 표시`, h1b === '추천 기업 2곳' && (await page.locator('.criteria-line').innerText()).includes('검토 범위: 전시사'), h1b);
+  check(`${tag} 부스 제목: ‘검증된’ 대신 ‘부스 후보 N곳’, 검토 범위 표시`, h1b === '추천 기업 2곳' && (await page.locator('.criteria-line').innerText()).includes('전시사'), h1b);
   const cta1 = await routeCta(page).innerText();
   const cta1Cls = await routeCta(page).getAttribute('class');
-  check(`${tag} 루트 버튼 문구 = 실제로 들어갈 것(부스 1곳 + 필수 발표 1개), 담은 뒤에는 주 버튼`, cta1 === '선택한 부스 1곳 · 필수 발표 1개 일정 보기' && cta1Cls.includes('btn-primary'), `${cta1} / ${cta1Cls}`);
+  check(`${tag} 선택 위치에 부스와 필수 발표 표시, 패스 비교가 주 버튼`, cta1 === '패스별 방문안 비교' && cta1Cls.includes('btn-primary') &&
+    (await page.locator('.loc-zones').innerText()).includes('5925') && (await page.locator('.loc-zones').innerText()).includes('W218'), `${cta1} / ${cta1Cls}`);
   await noOverflow(page, `${tag} 부스 발견`);
   await smallTargets(page, `${tag} 부스 발견`);
   await page.screenshot({ path: join(outDir, `${tag}-3-booths.png`), fullPage: true });
 
   // C: 제외 전 루트 기록
-  await routeCta(page).click();
+  await openLegacyReport(page);
   await page.waitForURL('**/routes');
   const obs = () =>
     page.evaluate(() => ({
@@ -402,8 +541,8 @@ async function mainFlow(width, height, tag) {
   );
   const cta2 = await routeCta(page).innerText();
   const cta2Cls = await routeCta(page).getAttribute('class');
-  check(`${tag} 부스를 담지 않으면 ‘발표 일정 보기’ 보조 링크, 부스 담기가 주 버튼`, cta2 === '발표 일정 보기' && cta2Cls.includes('btn-text') && !cta2Cls.includes('btn-primary') && (await page.locator('.cand[data-activity="booth-dspace"] button[data-act="picked"]').getAttribute('class')).includes('btn-primary') && (await page.locator('.pick-summary').first().innerText()).includes('제외한 부스 1곳'), `${cta2} / ${cta2Cls}`);
-  await routeCta(page).click();
+  check(`${tag} 제외한 부스가 후보 지도에서 사라지고 패스 비교로 진행`, cta2 === '패스별 방문안 비교' && cta2Cls.includes('btn-primary') && (await page.locator('.cand[data-activity="booth-dspace"] button[data-act="picked"]').getAttribute('class')).includes('btn-primary') && !(await page.locator('.loc-zones').innerText()).includes('5925'), `${cta2} / ${cta2Cls}`);
+  await openLegacyReport(page);
   await page.waitForURL('**/routes');
   const afterObs = await obs();
   observations[`${tag}-C`] = { before: beforeObs, after: afterObs };
@@ -414,7 +553,7 @@ async function mainFlow(width, height, tag) {
   );
   check(
     `${tag} C 제외 후: 부스 빠지고 W218·패스 요건 유지`,
-    !afterObs.stops.some((x) => x.includes('Sonatus 부스')) && !afterObs.pins.includes('#5925') && afterObs.stops.some((x) => x.startsWith('11:00') && x.includes('SDV at Scale')) && /Standard \+ Connect2Car 또는 Premium 패스 필요/.test(afterObs.pass || '') && /Premium/.test(afterObs.cost || ''),
+    !afterObs.stops.some((x) => x.includes('Sonatus 부스')) && !afterObs.pins.includes('#5925') && afterObs.stops.some((x) => x.startsWith('11:00') && x.includes('SDV at Scale')) && /Standard \+ Connect2Car: Connected Vehicle Intelligence 또는 Premium 패스 필요/.test(afterObs.pass || '') && /Premium/.test(afterObs.cost || ''),
     JSON.stringify(afterObs),
   );
   const budgetCells = await page.locator('table.compare .budget').allInnerTexts();
@@ -434,7 +573,7 @@ async function mainFlow(width, height, tag) {
   await pickBtn.click();
   await pickBtn.click();
   check(`${tag} 담기 두 번: 상태 ‘담음’ 유지`, (await sonatus.getAttribute('data-state')) === 'picked' && (await pickBtn.getAttribute('aria-pressed')) === 'true');
-  await routeCta(page).click();
+  await openLegacyReport(page);
   await page.waitForURL('**/routes');
   const againStops = await page.locator('.timeline .stop .stop-title').allInnerTexts();
   const againPins = await page.locator('.route-map .pin-label').allTextContents();
@@ -465,6 +604,7 @@ async function mainFlow(width, height, tag) {
     noReasonDup: (await page.locator('.verdict-reason, .keyfigs, .alts, .risks').count()) === 0,
   };
   check(`${tag} 결과 첫 화면: 사실 한 문장·조건·안 이름·미확인 비용·예산 충족을 나란히`, first.fact && first.sub && first.names && first.unknown && first.budget && first.noReasonDup, JSON.stringify(first));
+  check(tag+' 미확인 가격을 음수 초과액으로 표시하지 않음', !/\$-\d/.test(await page.locator('main').textContent()));
   const costEdge = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.cost-table')].map((t) => t.getBoundingClientRect().right)) - document.documentElement.clientWidth);
   check(`${tag} 비용표 오른쪽 끝이 화면 안`, costEdge <= 0, `${costEdge.toFixed(1)}px`);
   const invites = ((await page.locator('main').innerText()).match(/초청 전용 행사라 확정 일정에서 제외/g) || []).length;
@@ -540,7 +680,7 @@ async function mainFlow(width, height, tag) {
   writeFileSync(join(outDir, `${tag}-memo.txt`), memo);
 
   const ps = await printState(page);
-  const allowed = new Set([...ps.stopLinks, 'https://www.ces.tech/attend/conference-program/', 'https://www.ces.tech/attendee-guides/registration-information/', 'https://www.ces.tech/explore-ces/maps-and-locations/lvcc-campus/']);
+  const allowed = new Set([...ps.stopLinks, 'https://www.ces.tech/attend/conference-program/', 'https://www.ces.tech/attendee-guides/registration-information/', 'https://www.ces.tech/explore-ces/maps-and-locations/']);
   check(
     `${tag} 인쇄: 선택 루트만(비교표·다른 선택지·제외 목록·전체 출처 숨김)`,
     !ps.compare && !ps.terms && !ps.extras && !ps.exclusions && !ps.basis && !ps.conditions && ps.detail && ps.timeline && ps.map && ps.cost && ps.unverified && ps.routeSources,
@@ -584,14 +724,15 @@ async function mainFlow(width, height, tag) {
 async function briefSteps(width, height, tag) {
   const { ctx, page, log } = await newPage(width, height);
   await page.goto(base + '/brief');
+  await startPurpose(page);
   const s1 = await page.evaluate(() => ({
     radios: document.querySelectorAll('.step-host input[type=radio]').length,
     checks: document.querySelectorAll('.step-host input[type=checkbox]').length,
     optionalOpen: document.querySelector('#optional-1')?.open,
     order: [...document.querySelectorAll('.stepper .step')].map((s) => s.textContent.replace(/\s+/g, ' ').trim()),
   }));
-  check(`${tag} 단계 순서: 목적 → 일정·예산 → 발표·미팅`, /방문 목적/.test(s1.order[0]) && /일정·예산/.test(s1.order[1]) && /발표·미팅/.test(s1.order[2]), s1.order.join(' / '));
-  check(`${tag} 1단계: 선택 사항 묶음은 접힘`, s1.optionalOpen === false);
+  check(`${tag} 단계 순서: 방문 조건 → 목적 → 추천 방문안 → 패스 비교 → 최종 방문안`, s1.order.join('/') === '방문 조건/방문 목적/추천 방문안/패스 비교/최종 방문안', s1.order.join(' / '));
+  check(`${tag} 방문 목적: 선택 사항 묶음은 접힘`, s1.optionalOpen === false);
   const top = await page.evaluate(() => ({
     h1: document.querySelector('main h1')?.textContent,
     q: document.querySelector('.step-q')?.textContent,
@@ -602,7 +743,7 @@ async function briefSteps(width, height, tag) {
     vh: innerHeight,
     save: document.querySelector('.save-note')?.textContent,
   }));
-  check(`${tag} 1단계 상단: ‘회사 브리프’ 제목·도입문 없이 단계 제목(h1)과 질문`, top.h1 === '3단계 중 1단계: 방문 목적' && top.q === '이번 CES에서 어떤 상대를 만나 무엇을 논의하고 싶으십니까?' && top.pageTitle === 0 && top.why === 0 && top.nextLegend === '방문 목표' && top.save === '입력 내용은 현재 브라우저 탭에 임시 저장됩니다.', JSON.stringify(top));
+  check(`${tag} 방문 목적 상단: ‘회사 브리프’ 제목·도입문 없이 단계 제목(h1)과 질문`, top.h1 === '2단계 · 방문 목적' && top.q === '어떤 기업을 만나 무엇을 논의하고 싶으십니까?' && top.pageTitle === 0 && top.why === 0 && top.nextLegend === '방문 목표' && top.save === '이 탭에 임시 저장됩니다.', JSON.stringify(top));
   observations[`${tag}-first-choice-top`] = top.firstChoiceTop;
 
   // 라벨: 고르기 전후 굵기·폭·높이·이웃 위치가 같다
@@ -648,7 +789,8 @@ async function briefSteps(width, height, tag) {
   await page.goto(base + '/brief');
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
-  await nextStep(page);
+  await startPurpose(page);
+  await submitBrief(page);
   const e0 = await errorState(page);
   await radio(page, 'counterpart', 'validation-partner');
   const e1 = await errorState(page);
@@ -657,7 +799,7 @@ async function briefSteps(width, height, tag) {
   await firstLink.click();
   const linkFocus = await page.evaluate(() => document.activeElement?.closest('fieldset')?.id || document.activeElement?.id);
   observations[`${tag}-step1-errors`] = { e0, e1 };
-  check(`${tag} 1단계 오류 5개 → 하나 고치면 4개(요약·인라인·aria-invalid 일치)`, e0.summary === 5 && e0.inline === 5 && e0.invalid === 5 && e1.summary === 4 && e1.inline === 4 && e1.invalid === 4 && e1.title.includes('4개'), JSON.stringify({ e0, e1 }));
+  check(`${tag} 방문 목적 오류 5개 → 하나 고치면 4개(요약·인라인·aria-invalid 일치)`, e0.summary === 5 && e0.inline === 5 && e0.invalid === 5 && e1.summary === 4 && e1.inline === 4 && e1.invalid === 4 && e1.title.includes('4개'), JSON.stringify({ e0, e1 }));
   check(`${tag} 오류 요약 링크 → 그 질문으로 초점`, `#${linkFocus}` === href, `${href} → ${linkFocus}`);
 
   // 가장 짧은 길: 3단계에서 아무것도 펼치지 않고 바로 계속
@@ -665,10 +807,10 @@ async function briefSteps(width, height, tag) {
   await radio(page, 'nextStep', 'demo');
   await radio(page, 'role', 'bizdev');
   await radio(page, 'outcome', 'partner');
-  await nextStep(page);
-  await radio(page, 'date', '2027-01-06');
-  await page.locator('#f-budget').fill('300');
-  await nextStep(page);
+  await submitBrief(page);
+  await openActivities(page);
+  // The sessions picker opens directly from the activity search link. Collapsing it restores the overview.
+  await page.getByRole('button',{name:'발표 목록에서 추가'}).click();
   const s3 = await page.evaluate(() => {
     const btn = [...document.querySelectorAll('.step-host button[type=submit]')][0];
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -681,11 +823,11 @@ async function briefSteps(width, height, tag) {
     };
   });
   check(`${tag} 3단계: 펼쳐진 묶음 없음, 보이는 라디오 0개`, s3.panelsOpen === 0 && s3.visibleRadios === 0 && s3.toggles.every((t) => t === 'false'), JSON.stringify(s3));
-  check(`${tag} 3단계: ‘부스 후보 보기’ 버튼이 첫 화면 안, 고른 것 없으면 ‘선택 사항입니다.’`, s3.label === '부스 후보 보기' && s3.inView && (await page.locator('#chosen').innerText()).includes('선택 사항입니다.'), JSON.stringify(s3));
+  check(`${tag} 활동 추가: ‘기업·활동 선택으로 돌아가기’ 버튼이 첫 화면 안, 고른 것 없으면 ‘선택 사항입니다.’`, s3.label === '기업·활동 선택으로 돌아가기' && s3.inView && (await page.locator('#chosen').innerText()).includes('선택 사항입니다.'), JSON.stringify(s3));
   await openPanel(page, '발표 목록에서 추가');
   check(`${tag} 발표 목록 펼침 → 목록 제목으로 초점`, (await activeId(page)) === 'sessions-panel-h');
   await page.locator('input[name="p-session-session-sdv-scale"][value="must"]').check({ force: true });
-  check(`${tag} 발표를 고르면 고른 목록에 바로 표시`, (await page.locator('#chosen').innerText()).includes('W218') && (await page.locator('.step-host button[type=submit]').innerText()) === '부스 후보 보기');
+  check(`${tag} 발표를 고르면 고른 목록에 바로 표시`, (await page.locator('#chosen').innerText()).includes('W218') && (await page.locator('.step-host button[type=submit]').innerText()) === '기업·활동 선택으로 돌아가기');
   await page.reload();
   check(`${tag} 새로고침 후 3단계·고른 값 유지`, (await stepOf(page)) === 3 && (await page.locator('#chosen').innerText()).includes('W218'));
   await noOverflow(page, `${tag} 3단계`);
@@ -717,33 +859,33 @@ async function scenarioAB(width, height, tag) {
   check(`${tag} A: 가상 제품명은 글자로 표시`, aText.includes(FAKE));
   const loc = ((await page.locator('.cand').first().innerText()).match(/#4401/g) || []).length;
   check(`${tag} A: 카드 안 부스 위치 한 번만`, loc === 1, String(loc));
-  const aCta = await page.locator('.route-cta a').first().evaluate((a) => ({ text: a.textContent, cls: a.className, afterList: !!(a.closest('.route-cta')?.previousElementSibling?.matches('.cand-list')) }));
-  check(`${tag} A: 루트 버튼은 후보 목록 뒤 한 곳, 아직 안 담았으면 보조 링크`, (await page.locator('.route-cta').count()) === 1 && aCta.afterList && aCta.text === '발표 일정 보기' && aCta.cls.includes('btn-text'), JSON.stringify(aCta));
+  const aCta = await page.locator('.route-cta a').first().evaluate((a) => ({ text: a.textContent, cls: a.className, afterList: !!(document.querySelector('.cand-list').compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) }));
+  check(`${tag} A: 패스 비교는 후보 목록 다음 한 곳`, (await page.locator('.route-cta').count()) === 1 && aCta.afterList && aCta.text === '패스별 방문안 비교' && aCta.cls.includes('btn-primary'), JSON.stringify(aCta));
   await noOverflow(page, `${tag} A 부스 발견`);
   await page.screenshot({ path: join(outDir, `${tag}-A-booths.png`), fullPage: true });
 
-  await editStep1(page, { counterpart: 'distributor', nextStep: 'sample-supply' });
+  await editPurpose(page, { counterpart: 'distributor', nextStep: 'sample-supply' });
   const bNames = await candNames(page);
   const bH1 = await page.locator('main h1').innerText();
   const bLine = await page.locator('.shortfall-line').innerText().catch(() => '');
   const bText = await page.locator('main').innerText();
   observations[`${tag}-B`] = { h1: bH1, candidates: bNames, shortfall: bLine };
-  check(`${tag} B: 목록 비고 ‘조건에 맞는 기업이 없습니다’`, bNames.length === 0 && bH1 === '조건에 맞는 기업이 없습니다' && bLine.length > 0, bLine);
+  check(`${tag} B: 우선 추천 없이 유통 지원 역할을 조건부로 표시`, bNames.length === 0 && bH1 === '거래 조건 확인이 필요합니다' && bText.includes('Exertis') && bLine.length > 0, bLine);
   check(`${tag} B: A의 기술 후보를 다시 보이지 않음`, !bText.includes('dSPACE') && !bText.includes('HIL/SIL'));
 
-  await editStep1(page, { interest: 'dSPACE' });
+  await editPurpose(page, { interest: 'dSPACE' });
   const b2Names = await candNames(page);
   const b2H1 = await page.locator('main h1').innerText();
   const b2Interest = await page.locator('.interest-checks').innerText().catch(() => '');
   observations[`${tag}-B-named`] = { h1: b2H1, candidates: b2Names, interestNote: b2Interest };
-  check(`${tag} B: 관심 기업에 dSPACE를 넣어도 판정 동일`, b2Names.length === 0 && b2H1 === '조건에 맞는 기업이 없습니다' && (await page.locator('.shortfall-line').innerText()) === bLine, b2Interest.replace(/\n/g, ' '));
-  const bCta = await page.getByRole('link', { name: /일정 보기$/ }).allInnerTexts();
+  check(`${tag} B: 관심 기업에 dSPACE를 넣어도 판정 동일`, b2Names.length === 0 && b2H1 === '거래 조건 확인이 필요합니다' && (await page.locator('.shortfall-line').innerText()) === bLine, b2Interest.replace(/\n/g, ' '));
+  const bCta = await routeCta(page).allInnerTexts();
   const bCtaCls = await routeCta(page).getAttribute('class');
-  check(`${tag} B: 후보 0곳이면 ‘발표 일정 보기’가 주 버튼`, bCta.length === 1 && bCta[0] === '발표 일정 보기' && bCtaCls.includes('btn-primary'), `${bCta.join(' | ')} / ${bCtaCls}`);
+  check(`${tag} B: 후보 0곳에서도 패스 비교로 진행`, bCta.length === 1 && bCta[0] === '패스별 방문안 비교' && bCtaCls.includes('btn-primary'), `${bCta.join(' | ')} / ${bCtaCls}`);
   await page.screenshot({ path: join(outDir, `${tag}-B-booths.png`), fullPage: true });
 
   // 세션 중심 루트로 계속 + 인쇄 미리보기
-  await routeCta(page).click();
+  await openLegacyReport(page);
   await page.waitForURL('**/routes');
   const bStops = await page.locator('.timeline .stop .stop-title').allInnerTexts();
   const bHead = await page.locator('main h1').innerText();
@@ -787,7 +929,7 @@ async function scenarioAB(width, height, tag) {
   const cancelled = { hidden: await page.locator('#clear-confirm').isHidden(), focus: await page.evaluate(() => document.activeElement?.textContent), stops: await page.locator('.timeline .stop').count() };
   check(`${tag} 결과 ‘입력 지우기’: 확인 단계, 취소하면 그대로·초점 복귀`, confirmShown && cancelled.hidden && cancelled.focus === '입력 지우기' && cancelled.stops > 0, JSON.stringify(cancelled));
   await page.getByRole('button', { name: '입력 지우기' }).click();
-  await page.getByRole('button', { name: '모두 지우기' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '지우기', exact: true }).click();
   const after = [];
   const snap = async (label) => {
     const text = await page.locator('main').innerText();
@@ -805,6 +947,7 @@ async function scenarioAB(width, height, tag) {
   await page.goto(base + '/booths');
   await snap('/booths 직접');
   await page.goto(base + '/brief');
+  await startPurpose(page);
   await openOptional(page);
   const productField = await page.locator('#f-productName').inputValue();
   after.push({ label: '/brief 제품명 칸', value: productField });
@@ -823,7 +966,7 @@ async function scenarioAB(width, height, tag) {
 async function exampleEqualsManual(width, height, tag) {
   const ex = await newPage(width, height);
   await ex.page.goto(base + '/');
-  await ex.page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(ex.page);
   await ex.page.waitForURL('**/routes');
   const exH = await ex.page.locator('main h1').innerText();
   const exT = await ex.page.locator('table.compare').innerText();
@@ -845,7 +988,7 @@ async function exampleEqualsManual(width, height, tag) {
     targets: [['meeting', 'sonatus', 'nice']],
   });
   await m.page.locator('.cand[data-activity="booth-sonatus"] button[data-act="picked"]').click();
-  await routeCta(m.page).click();
+  await openLegacyReport(m.page);
   await m.page.waitForURL('**/routes');
   const mH = await m.page.locator('main h1').innerText();
   const mT = await m.page.locator('table.compare').innerText();
@@ -858,10 +1001,11 @@ async function exampleEqualsManual(width, height, tag) {
 async function exampleOwn(width, height, tag) {
   const { ctx, page, log } = await newPage(width, height);
   await page.goto(base + '/brief');
+  await startPurpose(page);
   await radio(page, 'productCategory', 'vehicle-sensor');
   await radio(page, 'counterpart', 'distributor');
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(page);
   await page.waitForURL('**/routes');
   // 예시를 고친다: 입장 예산 $300 → $500
   await page.getByRole('button', { name: '조건 확인·수정' }).click();
@@ -869,32 +1013,33 @@ async function exampleOwn(width, height, tag) {
   await page.waitForURL('**/brief');
   const budgetFocus = await activeId(page);
   await page.locator('#f-budget').fill('500');
-  check(`${tag} 결과 ‘수정 입장 예산’ → 2단계 예산 칸에 초점`, budgetFocus === 'f-budget' && (await stepOf(page)) === 2, budgetFocus);
+  check(`${tag} 결과 ‘수정 입장 예산’ → 방문 조건의 예산 칸에 초점`, budgetFocus === 'f-budget' && (await stepOf(page)) === 2, budgetFocus);
   await page.getByRole('button', { name: '내 회사 입력으로 전환' }).click();
   const own = {
     product: await page.locator('input[name="r-productCategory"][value="vehicle-sensor"]').isChecked(),
     counterpart: await page.locator('input[name="r-counterpart"][value="distributor"]').isChecked(),
   };
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(page);
   await page.waitForURL('**/routes');
   const exBudget = await page.locator('.verdict-sub').innerText();
   check(`${tag} 예시 ↔ 내 입력: 양쪽 값 보존`, own.product && own.counterpart && exBudget.includes('$500'), `${JSON.stringify(own)} / ${exBudget.slice(0, 60)}`);
   await page.goto(base + '/brief');
-  await page.getByRole('button', { name: '예시 처음 값으로' }).click();
-  await toStep(page, 1);
-  await nextStep(page);
-  check(`${tag} ‘예시 처음 값으로’ → 예산 $300`, (await page.locator('#f-budget').inputValue()) === '300');
-
-  // 브리프 화면 입력 지우기: 결과 화면과 같은 확인 절차
-  await page.getByRole('button', { name: '입력 지우기' }).click();
-  await page.getByRole('button', { name: '취소' }).click();
+  const reset = page.getByRole('button', { name: '예시 초기화' });
+  await reset.click();
+  check(tag+' 확인창 기본 초점은 취소', await page.evaluate(()=>document.activeElement?.textContent==='취소'));
+  await page.keyboard.press('Escape');
   const keep = await page.locator('#f-budget').inputValue();
-  await page.getByRole('button', { name: '입력 지우기' }).click();
-  await page.getByRole('button', { name: '모두 지우기' }).click();
-  const flash = await page.locator('main [role=status]').first().innerText().catch(() => '');
-  const ss = await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.includes('draft')).length);
-  check(`${tag} 브리프 ‘입력 지우기’: 취소하면 그대로, 확인하면 예시·내 입력 모두 지움`, keep === '300' && flash.includes('입력을 지웠습니다') && ss === 0 && (await stepOf(page)) === 1, `${keep} / ${flash} / drafts ${ss}`);
+  await reset.click();
+  await page.getByRole('dialog').getByRole('button', { name:'초기화', exact:true }).click();
+  const flash = await page.locator('main [role=status]').first().innerText();
+  check(tag+' 취소하면 $500 유지, 예시 초기화 시 $300 복원', keep==='500' && flash.includes('초기화') &&
+    (await stepOf(page))===2 && (await page.locator('#f-budget').inputValue())==='300');
+  await page.getByRole('button', { name: '내 회사 입력으로 전환' }).click();
+  await page.reload();
+  check(tag+' 예시를 초기화해도 내 응답 보존',
+    await page.locator('input[name="r-productCategory"][value="vehicle-sensor"]').isChecked() &&
+    await page.locator('input[name="r-counterpart"][value="distributor"]').isChecked());
   check(`${tag} 예시·내 입력 콘솔 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
   await ctx.close();
 }
@@ -903,7 +1048,7 @@ async function exampleOwn(width, height, tag) {
 async function clipboardDenied(tag) {
   const { ctx, page, log } = await newPage(1280, 900, { clipboard: 'deny' });
   await page.goto(base + '/');
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
+  await openLegacyExample(page);
   await page.waitForURL('**/routes');
   await page.getByRole('button', { name: '미팅 준비 메모 복사' }).click();
   await page.locator('.copy-status').filter({ hasText: /막았습니다/ }).waitFor({ timeout: 5000 }).catch(() => {});
@@ -979,7 +1124,7 @@ async function specialText(width, height, tag) {
   const ic = await page.locator('.interest-checks').innerText();
   check(`${tag} 꺾쇠 포함 관심 기업명은 표본 밖으로 처리`, ic.includes('<b>dSPACE</b>') && ic.includes('검토한 자료에 없음'));
   await page.locator('.cand[data-activity="booth-dspace"] button[data-act="picked"]').click();
-  await routeCta(page).click();
+  await openLegacyReport(page);
   await page.waitForURL('**/routes');
   const memo = await copyMemo(page);
   check(`${tag} 메모는 평문으로 복사`, memo.includes(odd));
@@ -1065,7 +1210,11 @@ async function operatorData(width, height, tag) {
   check(`${tag} 출처 링크는 HTTPS만`, links.length > 0 && links.every((u) => u.startsWith('https://') && !u.includes('ZQX')), links.join(' '));
   const unc = page.locator('.cand[data-activity="booth-unconfirmed-loc"]');
   check(`${tag} 위치 미확인 후보는 담기 비활성`, (await unc.count()) === 1 && (await unc.locator('button[data-act="picked"]').isDisabled()));
-  check(`${tag} 운영 데이터 제외 건수 안내`, text.includes('운영 데이터 4건'), (text.match(/운영 데이터 \d+건[^\n]*/) || [''])[0]);
+  const rejected = await page.evaluate(async () => {
+    const {EXHIBITOR_ISSUES} = await import('/assets/js/data/sample.js');
+    return EXHIBITOR_ISSUES.filter(issue => issue.rejected).length;
+  });
+  check(`${tag} 자료 검토에서 오류 4건 제외`, rejected === 4 && !text.includes('운영 데이터'), String(rejected));
   check(`${tag} 후보 2곳 이상이어도 루트 버튼은 목록 뒤 한 곳`, (await page.locator('.route-cta').count()) === 1);
   check(`${tag} 운영 데이터 이상값에도 화면 동작`, log.errors.length === 0 && names.length >= 2, log.errors.join(' | '));
   await ctx.close();
@@ -1089,6 +1238,7 @@ async function oldStorage(width, height, tag) {
   const b1 = await page.locator('main h1').innerText();
   check(`${tag} 구버전 저장값: 멈추지 않고 확인 요청`, r1.includes('확인할 항목') && b1.includes('확인할 항목'), `${r1} / ${b1}`);
   await page.goto(base + '/brief');
+  await nextStep(page);
   check(`${tag} 구버전 저장값: 브리프에서 이전 값 유지`, (await page.locator('#f-companyName').inputValue()) === '구버전');
   await page.evaluate(() => sessionStorage.setItem('cesbrief.v1.draft.own', '{broken json'));
   await page.goto(base + '/routes');
@@ -1124,20 +1274,35 @@ async function hosting(tag) {
   const { ctx, page, log } = await newPage(1280, 900);
   const bad = [];
   page.on('response', (r) => r.status() >= 400 && bad.push(`${r.status()} ${new URL(r.url()).pathname}`));
-  for (const [p, want] of [['', 'CES 2027에서 방문할 기업'], ['brief/', '방문 목적'], ['booths', '방문 조건'], ['routes', '일정']]) {
+  for (const [p, want] of [['', 'CES 2027'], ['brief/', '방문 조건'], ['booths', '방문 조건'], ['routes', '일정']]) {
     await page.goto(sub + p);
     const h1 = await page.locator('main h1').innerText();
     const css = await page.evaluate(() => getComputedStyle(document.body).fontSize);
     check(`${tag} 하위 경로 ${PREFIX}${p}: 화면·스타일 로드`, h1.includes(want) && css === '17px', `${h1.slice(0, 30)} / ${css}`);
   }
   check(`${tag} 하위 경로: 자산 4xx 없음`, bad.length === 0, bad.join(' '));
-  await page.goto(sub);
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
-  await page.waitForURL(`**${PREFIX}routes`);
+  await openLegacyExample(page, sub);
+  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === PREFIX + 'routes');
   const navHrefs = await page.locator('.site-nav a, .site-header .brand, .jumps a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   check(`${tag} 하위 경로: 이동 주소·링크가 기준 경로 안에 있음`, navHrefs.every((h) => h.startsWith(PREFIX)), navHrefs.join(' '));
   await page.reload();
   check(`${tag} 하위 경로: 결과 새로고침 유지`, (await page.locator('main h1').innerText()).includes('Standard 패스($149)'));
+  await page.goto(sub + 'example/');
+  await page.waitForURL(`**${PREFIX}compare`);
+  const selected = page.locator('.pc-timeline');
+  const comparisonText = await selected.innerText();
+  check(`${tag} 하위 경로 패스 예시에서 차량 센서 고객의 실제 부스와 발표 표시`,
+    ['dSPACE','W232'].every(term => comparisonText.includes(term)));
+  await page.reload();
+  check(`${tag} 하위 경로 패스 비교 새로고침 유지`, (await selected.innerText()).includes('W232'));
+  await page.goto(sub + 'vehicles/');
+  await page.waitForURL(`**${PREFIX}booths`);
+  check(`${tag} 하위 경로 추천 예시에서 차량용 센서 조건과 dSPACE 기업 카드 표시`,
+    (await page.locator('.context-line').innerText()).includes('차량용 센서') &&
+    (await candNames(page)).includes('dSPACE'));
+  await page.reload();
+  check(`${tag} 하위 경로 차량 센서 기업 선택 새로고침 유지`, (await candNames(page)).includes('dSPACE'));
+  check(`${tag} 새 예시 하위 경로 자산 4xx 없음`, bad.length === 0, bad.join(' '));
   check(`${tag} 하위 경로 콘솔 오류 없음`, log.errors.length === 0, log.errors.join(' | '));
   await ctx.close();
   srv.close();
@@ -1187,6 +1352,321 @@ async function costLabels() {
   await ctx.close();
 }
 
+async function companyEvidence(width, height, tag) {
+  const { ctx, page, log } = await newPage(width, height);
+  await fillBrief(page, {product:'food-analysis', productName:'휴대형 식품 검사기', counterpart:'integration-partner',
+    salesMarket:'미국', nextStep:'demo', date:'2027-01-07'});
+  const primary = page.locator('[data-registration="0014V00001gaXFvQAM"]');
+  const conditional = page.locator('[data-registration="001Pp00001Q9KMmIAN"]');
+  check(tag+' 식품 검사기 통합 후보', await primary.count() === 1 && await conditional.count() === 1);
+  await conditional.getByText('제품·거래·방문 근거', {exact:true}).click();
+  const conditionalText = await conditional.innerText();
+  check(tag+' 조건과 미팅 근거', conditionalText.includes('추가 확인 필요') && conditionalText.includes('확인해야') &&
+    conditionalText.includes('상대 기업의 회신') && (await conditional.locator('a.src-link').count()) > 1);
+  await noOverflow(page,tag+' 기업 추천');
+  await primary.getByRole('button',{name:'이 기업 제외'}).click();
+  await page.reload();
+  check(tag+' 제외 유지',await primary.count() === 0);
+  await page.getByRole('button',{name:'MantiSpectra BV 제외 취소'}).click();
+  await openLegacyReport(page);
+  check(tag+' 자동 방문 제안', await primary.count() === 1 && await conditional.count() === 0 && (await page.locator('.proposed-companies').innerText()).includes('시간 미정'));
+  await page.goto(base+'/booths');
+  await primary.getByText('방문 활동 선택',{exact:true}).click();
+  const pavilion = primary.locator('button[data-visit-kind="company"]').first();
+  await pavilion.click();
+  await conditional.getByText('방문 활동 선택',{exact:true}).click();
+  await conditional.locator('button[data-visit-id$="/meeting"]').click();
+  check(tag+' 미팅은 확인 목록에만 담김', await page.getByText('미팅 문의를 확인 목록에 담았습니다.',{exact:true}).count()===1 &&
+    (await conditional.innerText()).includes('상대 기업이 일시와 장소를 수락하면 확정됩니다.'));
+  await page.reload();
+  await primary.getByText('방문 활동 선택',{exact:true}).click();
+  check(tag+' 공동관 선택 새로고침 유지', await pavilion.getAttribute('aria-pressed')==='true');
+  await openLegacyReport(page);
+  const route = await page.locator('.timeline').innerText();
+  check(tag+' 실제 공동관 일정',route.includes('62100') && route.includes('MantiSpectra') && route.includes('방문 제안'));
+  check(tag+' 미팅 준비를 확인 목록에 보관', (await page.locator('.saved-visits').innerText()).includes('Tunoptix') && !route.includes('미팅 신청 준비'));
+  check(tag+' 메모에 선택한 장소와 미팅 준비 반영',(await copyMemo(page)).includes('미팅 신청 준비'));
+  await noOverflow(page,tag+' 공동관 방문안');
+  await page.goto(base+'/booths');
+  await primary.getByText('방문 활동 선택',{exact:true}).click();
+  await pavilion.click();
+  await openLegacyReport(page);
+  check(tag+' 취소한 공동관의 시간 배정 해제', !(await page.locator('.timeline').allInnerTexts()).join('').includes('62100'));
+  await page.goto(base+'/booths');
+  await editPurpose(page,{counterpart:'distributor'});
+  const text = await page.locator('main').innerText();
+  check(tag+' 유통 목적 전환',text.includes('Exertis') && text.includes('미국 시장') && await primary.count()===0);
+  check(tag+' 기업 추천 콘솔', log.errors.length===0, log.errors.join(' | '));
+  await ctx.close();
+}
+
+async function candidateBrowsing(width, height, tag) {
+  const {ctx, page, log} = await newPage(width, height);
+  try {
+    await page.goto(base + '/program');
+    const directory = page.locator('.program-evidence').filter({has:page.locator('#directory-query')});
+    await directory.getByText('전시사 명부 검색',{exact:true}).click();
+    await directory.locator('input').fill('inc');
+    await directory.locator('.result-range').filter({hasText:/1–40건 표시/}).waitFor();
+    await directory.getByRole('button',{name:'다음 결과'}).click();
+    check(tag+' 실제 명부 첫 40건 이후 탐색', /41–80건 표시/.test(await directory.locator('.result-range').innerText()));
+    await directory.locator('input').fill('없는 전시사 EXAMPLE-900000');
+    check(tag+' 명부 검색 결과가 비면 재검색 안내', (await directory.locator('.result-range').innerText()).includes('일치하는 전시사가 없습니다'));
+
+    // Simulate the planned data volume without inserting test rows into the ledger.
+    await page.evaluate(async () => {
+      const {companyCards}=await import('/assets/js/ui/companyCards.js');
+      const {CES_COMPANY_CATALOG:{registrations}}=await import('/assets/js/events/ces2027/companyCatalog.js');
+      const rows=registrations.flatMap(company=>company.capabilities.map(capability=>({company,capability,missing:[],key:company.id})));
+      const reference=rows.find(m=>m.capability.goal==='distribute' && !m.capability.supportingRole && m.capability.evidence.checked);
+      const candidates=Array.from({length:750},(_,i)=>({...reference,key:'test-'+i,
+        company:{...reference.company,id:'test-'+i,name:'가상 후보 '+String(i+1).padStart(3,'0')}}));
+      const container=document.querySelector('main');
+      container.replaceChildren(companyCards('추천 기업',candidates));
+    });
+    const cards=page.locator('.company-card');
+    check(tag+' 750개에서 처음 12개만 표시', await cards.count()===12);
+    await page.getByRole('button',{name:'다음 결과',exact:true}).click();
+    check(tag+' 기업 후보 다음 페이지', /013/.test(await cards.first().locator('h3').innerText()));
+    await page.getByRole('searchbox',{name:'기업 이름 또는 부스 번호'}).fill('가상 후보 750');
+    check(tag+' 마지막 후보 직접 검색 및 역할 표시', await cards.count()===1 &&
+      (await cards.first().innerText()).includes('판매 대행 근거 확인'));
+    await cards.first().getByText('제품·거래·방문 근거',{exact:true}).click();
+    check(tag+' 역할 근거 원문과 확인일', await cards.first().locator('details a.src-link').count()>=2 &&
+      /확인일 20\d{2}-\d{2}-\d{2}/.test(await cards.first().locator('details').innerText()));
+    await noOverflow(page,tag+' 대량 기업 목록');
+    check(tag+' 대량 기업 목록 콘솔 오류 없음',log.errors.length===0);
+  } finally { await ctx.close(); }
+}
+
+async function companyVisitFlow(width, height, tag) {
+  const {ctx, page, log} = await newPage(width, height, {today:'2026-12-07T20:00:00Z'});
+  await fillBrief(page, {product:'food-analysis', productName:'식품 검사기', counterpart:'integration-partner',
+    nextStep:'demo',date:'2027-01-07',budget:1000});
+  const manti = page.locator('[data-registration="0014V00001gaXFvQAM"] .company-visits');
+  const tunoptix = page.locator('[data-registration="001Pp00001Q9KMmIAN"] .company-visits');
+  await manti.locator('summary').click();
+  await manti.locator('button').click();
+  await tunoptix.locator('summary').click();
+  await tunoptix.getByRole('button',{name:'방문 계획에 담기'}).click();
+  await tunoptix.getByRole('button',{name:'확인 목록에 담기'}).click();
+  await page.reload();
+  check(tag+' 기업 방문 선택 3건 유지', await page.locator('.company-visits button[aria-pressed=true]').count() === 3);
+  await openLegacyReport(page);
+  const timeline = await page.locator('.timeline').innerText();
+  check(tag+' 공동관·개별 부스·실제 셔틀 구간',timeline.includes('62100') && timeline.includes('MantiSpectra') &&
+    timeline.includes('36830') && timeline.includes('배차 10분') && timeline.includes('도착 시각 미확인'));
+  check(tag+' 미팅 별도·입장비 한 번', (await page.locator('.saved-visits').innerText()).includes('미팅 신청 준비') &&
+    !timeline.includes('미팅 신청 준비') && (await page.locator('.cost-table').innerText()).includes('$350'));
+  const memo = await copyMemo(page);
+  check(tag+' 메모에도 미확정 미팅 구분',memo.includes('추가 확인 · Tunoptix') && memo.includes('62100'));
+  await noOverflow(page,tag+' 기업 방문안');
+  await page.goto(base+'/booths');
+  await manti.locator('summary').click();
+  await manti.getByRole('button',{name:'선택 취소'}).click();
+  await openLegacyReport(page);
+  check(tag+' 취소한 공동관은 시간표에서 제외',!(await page.locator('.timeline').innerText()).includes('62100'));
+  await ctx.close();
+
+  const fresh = await newPage(width,height);
+  await fillBrief(fresh.page,{product:'other',productName:'양자',counterpart:'product-provider',
+    nextStep:'demo',date:'2027-01-06',start:'09:00',end:'14:00'});
+  const panel = fresh.page.locator('[data-registration="001Pp00001TRnBZIA1"] .company-visits');
+  await panel.locator('summary').click();
+  const talk = panel.locator('li').filter({hasText:'Can You Optimize the Impossible'});
+  check(tag+' 공식 시연 회차와 날짜 구분', (await talk.innerText()).includes('시연을 예고한 회차') &&
+    (await panel.innerText()).includes('현재 방문일과 다른 날짜'));
+  await talk.locator('button').click();
+  await openLegacyReport(fresh.page);
+  check(tag+' 기업에서 선택한 발표가 시간표에 반영', (await fresh.page.locator('.timeline').innerText()).includes('Can You Optimize the Impossible'));
+  check(tag+' 기업 방문 콘솔', !log.errors.length && !fresh.log.errors.length);
+  await fresh.ctx.close();
+}
+
+async function programFlow(width, height, tag) {
+  const {ctx, page, log} = await newPage(width, height, {today: '2026-12-07T20:00:00Z'});
+  await page.goto(base + '/');
+  await page.getByRole('link', {name: 'CES 전체 일정 보기'}).click();
+  const rows = page.locator('.program-results article');
+  check(tag+' 전체 401회 열람', await rows.count() === 401);
+  await page.locator('#program-date').selectOption('2027-01-07');
+  check(tag+' 1월 7일 140회', await rows.count() === 140);
+  await page.locator('#program-query').fill('The Invisible Health System');
+  const selected = rows.first();
+  const id = await selected.getAttribute('data-id');
+  await selected.locator('.program-evidence summary').click();
+  const text = await selected.innerText();
+  check(tag+' 발표 원문·장소·패스 차이', await rows.count() === 1 && text.includes('4404') && text.includes('Premium 포함') &&
+    text.includes('Standard 추가금 미확인') && !!await selected.getByRole('link', {name:'회차 원문'}).getAttribute('href'));
+  await selected.getByRole('button').click();
+  await page.waitForURL('**/brief');
+  await page.reload();
+  await fillBrief(page, {product:'food-analysis',counterpart:'integration-partner',nextStep:'demo',
+    date:'2027-01-07', fromProgram:true, interests:[], targets:[['session',id,'must']]});
+  await page.goto(base + '/routes');
+  const route = await page.locator('.timeline').innerText();
+  check(tag+' 조회한 발표가 실제 시간표와 비용에 연결', route.includes('The Invisible Health System') && route.includes('15:00') &&
+    route.includes('4404') && (await page.locator('.terms').innerText()).includes('미확인'));
+  await page.goto(base + '/program');
+  await page.locator('#program-query').fill('no-match-no-event');
+  check(tag+' 빈 검색 결과', (await page.locator('.program-results').innerText()).includes('조건에 맞는 회차가 없습니다.'));
+  await page.locator('#program-query').fill('AI Solutions Design');
+  check(tag+' 1월 9일 교육 티켓', (await rows.first().innerText()).includes('$495'));
+  await noOverflow(page,tag+' 전체 일정');
+  check(tag+' 전체 일정 콘솔 오류 없음', !log.errors.length,log.errors.join(' | '));
+  await ctx.close();
+}
+
+async function purchaseFlow(width, height, tag) {
+  const {ctx,page,log}=await newPage(width,height,{today:'2026-12-07T20:00:00Z'});
+  await page.goto(base+'/program');
+  await page.locator('#program-query').fill('AI Solutions Design');
+  const id=await page.locator('.program-results article').getAttribute('data-id');
+  const input={product:'food-analysis',counterpart:'integration-partner',nextStep:'demo',date:'2027-01-09',
+    start:'08:00',end:'16:00',heldPass:'premium',budget:300,targets:[['session',id,'must']]};
+  await fillBrief(page,{...input,budgetPolicy:'target'});
+  const panel=page.locator('.purchase-host');
+  const openBreakdown = async (host) => {
+    const details = host.locator('section.purchase-review > details');
+    if (!(await details.evaluate(el => el.open))) await details.locator(':scope > summary').click();
+  };
+  await openBreakdown(panel);
+  const group=(title)=>panel.locator(`[data-scope="${title}"]`);
+  check(tag+' 희망 예산은 교육을 유지하고 195달러 초과 표시',
+    (await group('필수 방문').innerText()).includes('$195') && await group('필수 방문').getAttribute('data-state')==='over-target');
+  await fillBrief(page,{...input,budgetPolicy:'limit'});
+  check(tag+' 절대 예산과 필수 교육 충돌',await group('필수 방문').getAttribute('data-state')==='over-limit');
+  await page.goto(base+'/routes');
+  check(tag+' 절대 상한 초과 교육을 일정에 추천하지 않음',
+    await page.locator('.timeline').count()===0 && (await page.locator('main').innerText()).includes('$195'));
+  await page.goto(base+'/booths');
+  const manti=page.locator('[data-registration="0014V00001gaXFvQAM"] .company-visits');
+  await manti.locator('summary').click();
+  await manti.locator('button').click();
+  await panel.getByRole('combobox',{name:/AI Solutions Design.*방문 우선순위/}).selectOption('nice');
+  check(tag+' 필수 부스와 선택 교육의 비용 분리',await group('필수 방문').getAttribute('data-state')==='confirmed' &&
+    await group('필수와 선택 방문 전체').getAttribute('data-state')==='over-limit');
+  await page.reload();
+  check(tag+' 새로고침 후 우선순위 유지',await panel.getByRole('combobox',{name:/AI Solutions Design.*방문 우선순위/}).inputValue()==='nice');
+  await page.goto(base+'/routes');
+  check(tag+' 선택 교육 제외 후 이미 보유한 패스로 부스 방문',
+    (await page.locator('.timeline').innerText()).includes('62100') && !(await page.locator('.timeline').innerText()).includes('AI Solutions Design'));
+  await fillBrief(page,{...input,budgetPolicy:'limit',paidTicket:id});
+  await openBreakdown(panel);
+  check(tag+' 교육 티켓 재청구 없음',(await group('필수 방문').innerText()).includes('$0') &&
+    await group('필수 방문').getAttribute('data-state')==='confirmed');
+  await page.goto(base+'/program');
+  await page.locator('#program-query').fill('Global Hardware Festival');
+  const external=await page.locator('.program-results article').getAttribute('data-id');
+  const separate=await newPage(width,height,{today:'2026-12-07T20:00:00Z'});
+  await fillBrief(separate.page,{product:'other',productName:'전시 조사',counterpart:'product-provider',nextStep:'demo',
+    date:'2027-01-07',budget:120,budgetPolicy:'limit',targets:[['session',external,'must']]});
+  const externalPanel=separate.page.locator('.purchase-host');
+  const access=externalPanel.getByRole('combobox',{name:/Global Hardware Festival.*입장 확인/});
+  const choice=externalPanel.locator('[data-scope="필수 방문"]');
+  check(tag+' 외부 행사 확인 전에는 구매 보류', await choice.getAttribute('data-state')==='check-access');
+  await access.selectOption('denied');
+  check(tag+' 개별 입장 불가',await choice.getAttribute('data-state')==='ineligible');
+  await access.selectOption('confirmed');
+  await openBreakdown(externalPanel);
+  check(tag+' 외부 승인 확보 후 별도 요금 100달러',await choice.getAttribute('data-state')==='confirmed' &&
+    (await choice.innerText()).includes('$100') && !(await choice.innerText()).includes('$350'));
+  await separate.page.reload();
+  check(tag+' 개별 자격 보존',await access.inputValue()==='confirmed' && !separate.log.errors.length);
+  await separate.ctx.close();
+  await page.goto(base+'/booths');
+  await noOverflow(page, tag+' 구매안');
+  check(tag+' 구매안 콘솔 오류 없음',!log.errors.length);
+  await ctx.close();
+}
+
+async function movementFlow(width,height,tag) {
+  const {page,ctx,log}=await newPage(width,height,{today:'2026-12-08T20:00:00Z'});
+  const booth='ces27-booth-0013000001NBPgYAAX-B-1-20154';
+  const session='CES27-8e2bc83576d41861';
+  const input={product:'other',productName:'현장 방문',counterpart:'product-provider',nextStep:'demo',date:'2027-01-07',
+    start:'13:45',end:'15:40',heldPass:'standard',budget:1000,targets:[['booth',booth,'must'],['session',session,'nice']]};
+  await fillBrief(page,input);
+  await openLegacyReport(page);
+  const timeline=page.locator('.timeline');
+  const details=await timeline.innerText();
+  check(tag+' Insta360에서 15시 발표까지 50분 간격·도착 미확인',details.includes('20154') && details.includes('일정 사이 50분') && details.includes('도착 시각 미확인') && details.includes('Marcello 4404'));
+  check(tag+' 실제 도보·승차·하차 구간 및 근거',details.includes('Central 2 Entrance') && details.includes('Sands') && details.includes('배차 10분') && await timeline.locator('.transport-leg a').count()>=3);
+  const memo=await copyMemo(page);
+  check(tag+' 복사 메모에 같은 경로와 근거',memo.includes('배차 10분') && memo.includes('도착 시각 미확인') && memo.includes('Central Plaza'));
+  await noOverflow(page, tag+' 이동 근거');
+  await fillBrief(page,{...input,start:'14:15'});
+  await openLegacyReport(page);
+  const short=await timeline.innerText();
+  check(tag+' 계획 여유 부족 시 필수 부스만 배치',short.includes('20154') && !short.includes('The Invisible Health System'));
+  // 기대값 변경: 필수 부스와 함께 넣을 수 없는 Health 발표는 희망 목록 견적에서도 빼고, 뺀 이유를 따로 보입니다.
+  const requested=await page.locator('.requested-summary').textContent();
+  check(tag+' 남은 활동의 입장비와 최초 요청 비교', (await page.locator('.cost-table').innerText()).includes('$0') &&
+    !requested.includes('Health 트랙 추가금') && requested.includes('시간이 맞지 않아 구매 판단에서 뺀 활동') && requested.includes('The Invisible Health System'));
+  check(tag+' 이동 판정 콘솔',!log.errors.length,log.errors.join(' | '));
+  await ctx.close();
+}
+
+async function foodBriefReview(width,height,tag) {
+  const {ctx,page,log}=await newPage(width,height,{today:'2026-12-08T18:00:00Z'});
+  const boothPage=base+'/booths';
+  await fillBrief(page,{product:'food-analysis',productName:'휴대형 식품 품질 검사기',counterpart:'integration-partner',
+    salesMarket:'미국',nextStep:'joint-validation',date:'2027-01-07',start:'10:00',end:'16:00',budget:300,budgetPolicy:'limit',heldPass:'standard'});
+  const primary=page.locator('[data-registration="0014V00001gaXFvQAM"]');
+  const tunoptix=page.locator('[data-registration="001Pp00001Q9KMmIAN"]');
+  const exertis=page.locator('[data-registration="001Pp00002HtmPNIAZ"]');
+  await tunoptix.getByText('제품·거래·방문 근거', {exact:true}).click();
+  check(tag+' A 기술 통합 기업과 확인 질문', /ChipSense/.test(await primary.innerText()) &&
+    (await tunoptix.innerText()).includes('파장'));
+  await primary.locator('.company-visits summary').click();
+  await primary.locator('.company-visits button').first().click();
+  await tunoptix.locator('.company-visits summary').click();
+  await tunoptix.locator('button[data-visit-id$="/meeting"]').click();
+  await openLegacyReport(page);
+  const timeline=page.locator('.timeline');
+  const aText=await timeline.innerText();
+  const pending=page.locator('.saved-visits');
+  const memo=await copyMemo(page);
+  check(tag+' A 일정에 공동관 한 곳만 배치',await timeline.locator('li.stop').count()===1 &&
+    aText.includes('62100') && aText.includes('MantiSpectra') && !aText.includes('Tunoptix'));
+  check(tag+' A 시간표에 모듈 통합 근거와 질문 보존',aText.includes('모듈') &&
+    await timeline.locator('a[href*="mantispectra.com/partners"]').count()>0);
+  check(tag+' A 상담 준비와 확정 비용 분리', (await pending.innerText()).includes('Tunoptix') &&
+    (await pending.innerText()).includes('시간·비용 미정') && (await page.locator('.cost-table').innerText()).includes('$0'));
+  check(tag+' A 메모에 기술 질문·기업 근거 보존',memo.includes('파장') && memo.includes('https://www.mantispectra.com/partners') && memo.includes('미팅 신청 준비'));
+  await page.goto(boothPage);
+  await tunoptix.locator('.company-visits summary').click();
+  await tunoptix.locator('button[data-visit-kind="company"]').filter({hasText:'방문 계획에 담기'}).click();
+  await openLegacyReport(page);
+  const twoStops=await timeline.innerText();
+  check(tag+' A 두 부스를 선택했을 때 셔틀 배차·도착 미확인과 비용 유지', await timeline.locator('li.stop').count()===2 &&
+    twoStops.includes('62100') && twoStops.includes('36830') && twoStops.includes('배차 10분') &&
+    twoStops.includes('도착 시각 미확인') && (await page.locator('.cost-table').innerText()).includes('$0'));
+  await page.goto(boothPage);
+  // All dates, product, budget, held pass, market and meeting objective stay fixed.
+  await editPurpose(page,{counterpart:'distributor'});
+  await page.reload();
+  check(tag+' B 목적 전환 후 이전 선택 제거',!await primary.count() && !await tunoptix.count() &&
+    await exertis.count()===1 && !(await page.locator('.purchase-host').innerText()).includes('62100'));
+  const action=routeCta(page);
+  check(tag+' B 우선 후보 0곳에서도 결과 진입',await action.count()===1);
+  await openLegacyReport(page);
+  const bText=await page.locator('main').innerText();
+  check(tag+' B 빈 결과에 미국·유통 근거와 확인 후보 보존',bText.includes('Exertis') && bText.includes('미국') &&
+    bText.includes('유통') && !(await timeline.count()) && !await page.locator('.cost-table').count());
+  await page.goto(boothPage);
+  await exertis.locator('.company-visits summary').click();
+  await exertis.locator('.company-visits button').first().click();
+  await openLegacyReport(page);
+  const bSaved=await pending.innerText();
+  check(tag+' B 스위트는 확인 목록·거래 질문에만 반영',bSaved.includes('29-221') && bSaved.includes('미국') &&
+    bSaved.includes('유통') && !await timeline.count() && !await page.locator('.cost-table').count());
+  observations[tag+'-food-brief']={technicalStop:aText,technicalTwoStops:twoStops, pendingDistribution:bSaved, unselectedDistribution:bText.slice(0,750)};
+  await noOverflow(page,tag+' 유통 결과');
+  check(tag+' 두 의뢰 콘솔 오류 없음',!log.errors.length);
+  await ctx.close();
+}
+
 // 개발 중 일부만 돌릴 때: E2E_ONLY=mainFlow,layoutWidths
 const only = process.env.E2E_ONLY ? new Set(process.env.E2E_ONLY.split(',')) : null;
 const run = (name, fn) => (!only || only.has(name) ? fn() : undefined);
@@ -1197,6 +1677,30 @@ try {
     [390, 844, 'm390'],
     [1280, 900, 'd1280'],
   ]) {
+    await run('revisitPlan',()=>revisitPlan(w,tag));
+    await run('application',()=>applicationFlow(w,hgt,tag));
+    await run('passUI', async () => {
+      const {ctx, page} = await newPage(w,hgt);
+      try {
+        await passUiFlow(page, base);
+        check(tag + ' 새 패스 비교·최종안·상담 흐름', true);
+      } finally { await ctx.close(); }
+    });
+    await run('decisionReview', async () => {
+      const {ctx,page}=await newPage(w,hgt);
+      try { await reviewDecisionFlow(page,base); check(tag+' 예산 경계·미팅·대안 상담 상태',true); } finally { await ctx.close(); }
+    });
+    await run('tripSurvey', async () => {
+      const {ctx,page}=await newPage(w,hgt);
+      try { await tripSurveyFlow(page,base); check(tag+' 복수 목적·방문일과 패스 구매 판단',true); } finally { await ctx.close(); }
+    });
+    await run('foodBriefReview', () => foodBriefReview(w,hgt,tag));
+    await run('movementFlow', () => movementFlow(w,hgt,tag));
+    await run('purchaseFlow', () => purchaseFlow(w,hgt,tag));
+    await run('companyVisitFlow', () => companyVisitFlow(w, hgt, tag));
+    await run('programFlow', () => programFlow(w, hgt, tag));
+    await run('companyEvidence', () => companyEvidence(w, hgt, tag));
+    await run('candidateBrowsing', () => candidateBrowsing(w, hgt, tag));
     await run('mainFlow', () => mainFlow(w, hgt, tag));
     await run('briefSteps', () => briefSteps(w, hgt, tag));
     await run('scenarioAB', () => scenarioAB(w, hgt, tag));
@@ -1209,6 +1713,7 @@ try {
   await run('layoutWidths', async () => layoutWidths(await seedW218()));
   await run('operatorData', () => operatorData(1280, 900, 'd1280'));
   await run('oldStorage', () => oldStorage(390, 844, 'm390'));
+  await run('boothPlanCalls', () => boothPlanCalls(1280, 900, 'd1280'));
 } finally {
   await browser.close();
   server.close();

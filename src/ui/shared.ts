@@ -1,15 +1,17 @@
+import { serverMode } from '../api/client.js';
 import { COUNTERPART_LABELS, DATE_SHORT, NEXT_STEP_LABELS, OUTCOME_LABELS, PRODUCT_LABELS, ROLE_LABELS, TOPIC_LABELS } from '../data/labels.js';
-import { SAMPLE_DATASET } from '../data/sample.js';
+import { CES_DATASET } from '../events/ces2027/program.js';
 import { activityLabel, usd } from '../engine/format.js';
 import type { PassOption } from '../engine/types.js';
 import type { BriefDraft } from '../engine/validate.js';
 import { shortActivityName } from '../engine/verdict.js';
-import { clearAll, setPendingFocus, setStep } from '../store.js';
+import { cesVersion } from '../events/ces2027/request.js';
+import { getActiveSlot, resetCurrentPlan, setPendingFocus, setStep } from '../store.js';
 import type { ViewContext } from '../router.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
 
-const ds = SAMPLE_DATASET;
+const ds = CES_DATASET;
 
 /* ---------- 용어 사전: 화면 전체에서 같은 뜻에 같은 말을 쓴다 ---------- */
 export const TERMS = {
@@ -27,7 +29,7 @@ export function moneyNode(p: PassOption): HTMLElement {
   if (p.unavailable) return h('span', { class: 'amt' }, h('span', { class: 'amt-v' }, '구매 불가'));
   const unknown = p.spend.unknown.length > 0;
   const knownLabel = p.listPrice === null
-    ? '추가 비용 없음'
+    ? (p.spend.known === 0 ? '추가 비용 없음' : '추가 비용')
     : p.listPrice.known === p.spend.known ? '공개 정가' : '확인된 금액';
   const statusLabel = unknown ? TERMS.unknown : p.conditional ? TERMS.conditional : knownLabel;
   return h(
@@ -81,8 +83,8 @@ export function answerItems(d: BriefDraft, opts: { picked?: string[]; include?: 
       step: 1,
       focusId: 'f-interests',
     },
-    { key: 'date', label: '방문', value: d.date ? `${DATE_SHORT[d.date]} ${d.availStart}–${d.availEnd}` : '—', step: 2, focusId: 'f-date' },
-    { key: 'budget', label: '입장 예산', value: d.budgetUndecided ? TERMS.undecided : d.budgetText ? `$${d.budgetText}` : '—', step: 2, focusId: 'f-budget' },
+    { key: 'date', label: '방문', value: (d.visitDays ?? [d]).map(w=>w.date ? `${DATE_SHORT[w.date]} ${w.availStart}–${w.availEnd}` : '—').join(' / '), step: 2, focusId: 'f-date' },
+    { key: 'budget', label: '입장 예산', value: d.budgetUndecided ? TERMS.undecided : d.budgetText ? `${d.budgetPolicy === 'limit' ? '절대 상한' : '희망 예산'} $${d.budgetText}` : '—', step: 2, focusId: 'f-budget' },
     {
       key: 'pass',
       label: '보유 패스·대표단',
@@ -157,36 +159,35 @@ export function takeFlash(): string | null {
 }
 
 export function clearControl(ctx: ViewContext): HTMLElement {
-  const btn = h('button', { type: 'button', class: 'btn btn-text', 'aria-expanded': 'false', 'aria-controls': 'clear-confirm' }, '입력 지우기');
-  const row = h('div', { class: 'confirm-row', id: 'clear-confirm', hidden: true, role: 'group', 'aria-label': '입력 지우기 확인' });
-  const cancel = () => {
-    row.hidden = true;
-    btn.setAttribute('aria-expanded', 'false');
-    btn.focus();
-  };
-  btn.addEventListener('click', () => {
-    row.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-    row.querySelector<HTMLButtonElement>('button')?.focus();
-  });
-  row.append(
-    h('span', null, '이 탭에 저장한 방문 조건·부스 선택·예시 수정값을 모두 지웁니다.'),
-    h(
-      'button',
-      {
-        type: 'button',
-        class: 'btn btn-secondary',
-        onclick: () => {
-          clearAll();
-          flashMessage = '입력을 지웠습니다.';
-          ctx.rerender({ focusMain: true });
-        },
-      },
-      '모두 지우기',
-    ),
-    h('button', { type: 'button', class: 'btn btn-text', onclick: cancel }, '취소'),
+  const example = getActiveSlot() !== 'own';
+  const dialog = h('dialog', { class: 'plan-reset', id: 'clear-confirm', 'aria-labelledby': 'reset-title',
+    'aria-describedby': 'reset-description' });
+  const trigger = h('button', {
+    type: 'button', class: 'reset-link', 'aria-haspopup': 'dialog',
+    onclick: () => dialog.showModal(),
+  }, example ? '예시 초기화' : '입력 지우기');
+  dialog.append(
+    h('h2', { id: 'reset-title' }, example ? '처음 예시로 돌아가시겠습니까?' : '방문 계획을 지우시겠습니까?'),
+    h('p', { id: 'reset-description' }, example
+      ? '이 예시에서 바꾼 조건과 저장한 일정을 지웁니다. 직접 작성한 방문 계획은 유지됩니다.'
+      : serverMode
+        ? '현재 탭의 설문 응답과 방문지 선택을 지웁니다. 계정에 저장한 방문안과 상담 내역은 신청 내역에서 확인할 수 있습니다.'
+        : '이 탭의 설문 응답과 선택한 활동, 저장한 방문안을 지웁니다. 신청 내역과 승인 상태는 유지됩니다.'),
+    h('div', { class: 'reset-actions' },
+      h('button', { type: 'button', class: 'btn btn-secondary', autofocus: true, onclick: () => dialog.close() }, '취소'),
+      h('button', { type: 'button', class: 'btn reset-accept', onclick: () => {
+        dialog.close();
+        resetCurrentPlan(cesVersion.editionId);
+        flashMessage = example ? '예시를 초기화했습니다.' : '입력을 지웠습니다.';
+        ctx.navigate('/brief');
+      } }, example ? '초기화' : '지우기')),
   );
-  return h('div', { class: 'clear-area no-print' }, btn, row);
+  return h('div', { class: 'plan-tools no-print' }, trigger, dialog);
+}
+
+export function planTools(ctx: ViewContext) {
+  return h('div', { class: 'plan-utility no-print' },
+    h('span', { class: 'save-note' }, '이 탭에 임시 저장됩니다.'), clearControl(ctx));
 }
 
 /** 화면 안에서 위치로 이동(주소·기록을 바꾸지 않고 초점까지 옮긴다) */

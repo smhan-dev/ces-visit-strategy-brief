@@ -1,0 +1,2607 @@
+{
+  "checked": "2026-12-14T05:28:27+09:00",
+  "previous_commit": "67f21ca42938f5a9f136122ef84ce56dd9ebb0cd",
+  "source": "https://exhibitors.ces.tech/8_0/explore/exhibitor-gallery.cfm?featured=false",
+  "added": [
+    "0013000000NMLALAA5",
+    "0013000000k52zhAAA",
+    "0013000001EOIttAAH",
+    "0013000001KaMVCAA3",
+    "0013000001KaMeHAAV",
+    "0013000001KaMfMAAV",
+    "0013000001KaMlqAAF",
+    "0013000001KaNOFAA3",
+    "0013000001KaNrTAAV",
+    "0013000001LXFfuAAH",
+    "0013000001Mej92AAB",
+    "0013A00001QDQ9fQAH",
+    "0013A00001SKgwgQAD",
+    "0013A00001TOaTFQA1",
+    "0013A00001UaqpaQAB",
+    "0013A00001VJrziQAD",
+    "0013A00001XVrLWQA1",
+    "0013A00001XqJRqQAN",
+    "0013A00001a12neQAA",
+    "0013A00001a1KlxQAE",
+    "0013A00001aJDhhQAG",
+    "0013A00001eY81YQAS",
+    "0013A00001eZK4NQAW",
+    "0013A00001eZTeTQAW",
+    "0013A00001hDxtHQAS",
+    "0014V00001gaJuuQAE",
+    "0014V00001gaUS1QAM",
+    "0014V00002JGx64QAD",
+    "0014V00002JHpxWQAT",
+    "0014V00002JI8sTQAT",
+    "0014V00003OupPYQAZ",
+    "0014V00003Oupb0QAB",
+    "0014V00003OupgFQAR",
+    "0014V00003Q4HYpQAN",
+    "0014V00003wZzcPQAS",
+    "001Pp000002IKn8IAG",
+    "001Pp000003Q0HEIA0",
+    "001Pp000003RkufIAC",
+    "001Pp000004YFLhIAO",
+    "001Pp00000FJq78IAD",
+    "001Pp00000bwG5VIAU",
+    "001Pp00000lGGx0IAG",
+    "001Pp00000nZKpUIAW",
+    "001Pp00000na3raIAA",
+    "001Pp00000oD3bFIAS",
+    "001Pp00000oKXsrIAG",
+    "001Pp00000ofFj3IAE",
+    "001Pp00000pwaCDIAY",
+    "001Pp00001KtHChIAN",
+    "001Pp00001O41s8IAB",
+    "001Pp00001QllqPIAR",
+    "001Pp00001TYWwIIAX",
+    "001Pp00001UnuSHIAZ",
+    "001Pp00001VybnEIAR",
+    "001Pp00001ZSzQVIA1",
+    "001Pp00001ZT5dzIAD",
+    "001Pp00001ZVZmQIAX",
+    "001Pp00001ZVeNvIAL",
+    "001Pp00001ZVgeDIAT",
+    "001Pp00001ZVoOsIAL",
+    "001Pp00001ZY8wHIAT",
+    "001Pp00001aRYJmIAO",
+    "001Pp00001b12LJIAY",
+    "001Pp00001bWc9DIAS",
+    "001Pp00001bmv7sIAA",
+    "001Pp00001cf5qAIAQ",
+    "001Pp00001coQqaIAE",
+    "001Pp00001cohudIAA",
+    "001Pp00001dLGVxIAO",
+    "001Pp00001dLazEIAS",
+    "001Pp00001dLi3uIAC",
+    "001Pp00001dLiLeIAK",
+    "001Pp00002IY3UkIAL",
+    "001Pp00002IY5pxIAD",
+    "001Pp00002J1WnzIAF",
+    "001Pp00002JP4fqIAD",
+    "001Pp00002JXIv7IAH",
+    "001Pp00002Kf0oeIAB",
+    "001Pp00002MyFO2IAN",
+    "001Pp00002NoHSTIA3",
+    "001Pp00002NpVt7IAF",
+    "001Pp00002NyWPtIAN",
+    "001Pp00002TORGfIAP",
+    "001Pp00002TUt8kIAD",
+    "001Pp00002TUzy5IAD",
+    "001Pp00002TVLbbIAH",
+    "001Pp00002TVxmrIAD",
+    "001Pp00002Tg0l5IAB",
+    "001Pp00002TgLNqIAN",
+    "001Pp00002ThOoZIAV",
+    "001Pp00002VRP9AIAX",
+    "001Pp00002WfVfyIAF",
+    "001Pp00002XWeRLIA1",
+    "001Pp00002YgbD3IAJ",
+    "001Pp00002ZKAFoIAP",
+    "001Pp00002apvOLIAY",
+    "001Pp00002apwAgIAI",
+    "001Pp00002apz3jIAA",
+    "001Pp00002bWkO2IAK",
+    "001Pp00002d3ULWIA2",
+    "001Pp00002d3lJ4IAI",
+    "001Pp00002dCYuXIAW",
+    "001Pp00002dDkKAIA0",
+    "001Pp00002dEmWsIAK",
+    "001Pp00002dPMERIA4",
+    "001Pp00002dPxQPIA0",
+    "001Pp00002dUDTOIA4",
+    "001Pp00002dUsbPIAS",
+    "001Pp00002deWUoIAM",
+    "001Pp00002dgo5lIAA",
+    "001Pp00002dheioIAA",
+    "001Pp00002drIvWIAU",
+    "001Pp00002ds5aTIAQ",
+    "001Pp00002dtgYdIAI",
+    "001Pp00002dx1iIIAQ",
+    "001Pp00002ePxUlIAK",
+    "001Pp00002eSFIeIAO",
+    "001Pp00002eTx4yIAC",
+    "001Pp00002eU0qgIAC",
+    "001Pp00002eUDvyIAG",
+    "001Pp00002eUrQDIA0",
+    "001Pp00002eUtYXIA0",
+    "001Pp00002eV4dZIAS",
+    "001Pp00002eW3ahIAC",
+    "001Pp00002eWplkIAC",
+    "001Pp00002edEctIAE",
+    "001Pp00002edmzBIAQ",
+    "001Pp00002efAriIAE",
+    "001Pp00002efBcLIAU",
+    "001Pp00002efFYuIAM",
+    "001Pp00002efJORIA2",
+    "001Pp00002efZjMIAU",
+    "001Pp00002efh90IAA",
+    "001Pp00002efqAnIAI",
+    "001Pp00002egRblIAE",
+    "001Pp00002egyFuIAI",
+    "001Pp00002eh0CuIAI",
+    "001Pp00002ehXf5IAE",
+    "001Pp00002ehd9LIAQ",
+    "001Pp00002eiI61IAE",
+    "001Pp00002eiQlAIAU",
+    "001Pp00002eiar9IAA",
+    "001Pp00002eihhCIAQ",
+    "001Pp00002eipBiIAI",
+    "001Pp00002eizFuIAI",
+    "001Pp00002ej0FBIAY",
+    "001Pp00002ejB43IAE",
+    "001Pp00002ejBybIAE",
+    "001Pp00002ejCRhIAM",
+    "001Pp00002ejJcmIAE",
+    "001Pp00002ejJmQIAU",
+    "001Pp00002ejQuOIAU",
+    "001Pp00002ejdq2IAA",
+    "001Pp00002ejkmbIAA",
+    "001Pp00002ejwURIAY",
+    "001Pp00002es96TIAQ",
+    "001Pp00002escggIAA",
+    "001Pp00002et2XcIAI",
+    "001Pp00002eta30IAA",
+    "001Pp00002etiefIAA",
+    "001Pp00002evbyuIAA",
+    "001Pp00002ewQbeIAE",
+    "001Pp00002exAzSIAU",
+    "001Pp00002exHbAIAU",
+    "001Pp00002exLRpIAM",
+    "001Pp00002exUoQIAU",
+    "001Pp00002exmLVIAY",
+    "001Pp00002f23qsIAA",
+    "001Pp00002f6YxGIAU",
+    "001Pp00002f6dY4IAI",
+    "001Pp00002f7xgwIAA",
+    "001Pp00002f85SCIAY",
+    "001Pp00002f8Kk8IAE",
+    "001Pp00002fAsY2IAK",
+    "001Pp00002fB1jMIAS",
+    "001Pp00002fBVmJIAW",
+    "001Pp00002fBn00IAC",
+    "001Pp00002fBr3cIAC",
+    "001Pp00002fC89HIAS",
+    "001Pp00002fCDXAIA4",
+    "001Pp00002fCDaMIAW",
+    "001Pp00002fCDqUIAW",
+    "001Pp00002fCEjNIAW",
+    "001Pp00002fCGtCIAW",
+    "001Pp00002fCIN8IAO",
+    "001Pp00002fCIjjIAG",
+    "001Pp00002fL4FKIA0",
+    "001Pp00002fL9loIAC",
+    "001Pp00002fLV0VIAW",
+    "001Pp00002fMoP1IAK",
+    "001Pp00002fMrt7IAC",
+    "001Pp00002fOyC7IAK"
+  ],
+  "not_listed": [
+    "0013000001KYVIGAA5",
+    "0013000001KaM6oAAF",
+    "0013000001MeIrBAAV",
+    "0013000001N9ZsPAAV",
+    "0013000001NOQMqAAP",
+    "0013A00001UZu7bQAD",
+    "0014V00003spuYKQAY",
+    "001Pp0000045gApIAI",
+    "001Pp00002Wzs9iIAB",
+    "001Pp00002Z4PynIAF",
+    "001Pp00002bUx9HIAS",
+    "MYS_CTA"
+  ],
+  "renamed": {
+    "00130000008RsP6AAK": [
+      "Razer USA Ltd.",
+      "Razer"
+    ],
+    "0013000001KZetkAAD": [
+      "SpaceXAI",
+      "SpaceXSI"
+    ],
+    "0013000001KZjGFAA1": [
+      "WPP  Media",
+      "WPP Media"
+    ],
+    "0013000001KaLvDAAV": [
+      "Analog Devices",
+      "Analog Devices, Inc"
+    ],
+    "0013A00001UbIrQQAV": [
+      "MIKO",
+      "Inner Sky Labs"
+    ],
+    "0013A00001W4QirQAF": [
+      "Hefei Govisionox Technology GO., Ltd.",
+      "Hefei Govisionox Technology CO., Ltd."
+    ],
+    "0013A00001eYIguQAG": [
+      "MediaMonks B.V.",
+      "Monks"
+    ],
+    "0014V00003waNGbQAM": [
+      "Dreo Corp",
+      "DREO Corp"
+    ],
+    "001Pp00000cOmtmIAC": [
+      "Datavault AI",
+      "WiSA Technologies"
+    ],
+    "001Pp00000zSAJBIA4": [
+      "MYS Global Co., Ltd.",
+      "MYS Global Inc."
+    ],
+    "001Pp00001NzrMgIAJ": [
+      "Hangzhou Xynova Technology Co., Ltd",
+      "Xynova"
+    ],
+    "001Pp00001WQEe1IAH": [
+      "Hong Qiangxing(shenzhen) Electronics  Limited",
+      "Hong Qiangxing(shenzhen) Electronics Limited"
+    ],
+    "001Pp00001XXdS6IAL": [
+      "MediaMonks B.V.",
+      "Monks"
+    ],
+    "001Pp00001Y28QTIAZ": [
+      "Super Q Quantum Computing Inc.",
+      "SuperQ Quantum Computing Inc."
+    ],
+    "001Pp00001YvDVuIAN": [
+      "Migo Intelligence (Hangzhou  Co., Ltd.",
+      "Migo Intelligence (Hangzhou Co., Ltd."
+    ],
+    "001Pp00001coyc5IAA": [
+      "RealWorks Teknoloji A.S.",
+      "HaloScape"
+    ],
+    "001Pp00001puusyIAA": [
+      "Chai Vision dba LifePro",
+      "LifePro"
+    ],
+    "001Pp00001sk53eIAA": [
+      "SeeWay.ai.Co.,Ltd.",
+      "SeeWay.ai Co.,Ltd."
+    ],
+    "001Pp00002Dpx46IAB": [
+      "Ningbo Huaxiang Qiyuan  Technology Co., Ltd.",
+      "Ningbo Huaxiang Qiyuan Technology Co., Ltd."
+    ],
+    "001Pp00002KcHEdIAN": [
+      "Beijing Dexmal Intelligent Technology Co., Ltd.",
+      "Dexmal"
+    ],
+    "001Pp00002Koi9NIAR": [
+      "Domusnext.inc",
+      "Nori"
+    ],
+    "001Pp00002M2zMfIAJ": [
+      "Luxcokron Innovations (Hong Kong)Limited",
+      "Luxokron Innovations (Hong Kong) Limited"
+    ],
+    "001Pp00002NEDiTIAX": [
+      "Persona",
+      "AGENT"
+    ],
+    "001Pp00002VUriTIAT": [
+      "Leoteck Co.,Ltd.",
+      "LEOTEK"
+    ],
+    "001Pp00002VcHbGIAV": [
+      "Hangzhou XZB Tecch Co., Ltd",
+      "Hangzhou Xzb Tech co., ltd"
+    ],
+    "001Pp00002WoLPFIA3": [
+      "Shanghai Runke Juneng  Technology Co.,Ltd",
+      "Shanghai Runke Juneng Technology Co.,Ltd"
+    ],
+    "001Pp00002XrxnYIAR": [
+      "Jinan VMYTH Intelligent  Technology Co., Ltd.",
+      "Jinan VMYTH Intelligent Technology Co., Ltd."
+    ],
+    "001Pp00002ZfEWXIA3": [
+      "HERE North America LLC",
+      "HERE Technologies"
+    ],
+    "001Pp00002at2GOIAY": [
+      "Flamingos Technologies Inc",
+      "Flam"
+    ],
+    "001Pp00002bAcsCIAS": [
+      "CHANGeUP Garden",
+      "Graphene Square Inc"
+    ]
+  },
+  "category_changed": [
+    "0013000001JxrGfAAJ",
+    "0013000001KYVILAA5",
+    "0013000001KaMg0AAF",
+    "0013000001KaNA3AAN",
+    "0013A00001YV5GKQA1",
+    "0013A00001ax5n1QAA",
+    "0014V00001gaivvQAA",
+    "0014V00001zm9qaQAA",
+    "0014V00002JHzLTQA1",
+    "0014V00003Thqa3QAB",
+    "0014V000046OJUeQAO",
+    "001Pp000002UYxbIAG",
+    "001Pp000002WX7oIAG",
+    "001Pp000003e2MLIAY",
+    "001Pp00000EGXEUIA5",
+    "001Pp00000FKS4MIAX",
+    "001Pp00000nyueEIAQ",
+    "001Pp00000o5dFGIAY",
+    "001Pp00000ovwc5IAA",
+    "001Pp00000zSAJBIA4",
+    "001Pp00001G5kv0IAB",
+    "001Pp00001NjpdPIAR",
+    "001Pp00001ORcMHIA1",
+    "001Pp00001V8rkqIAB",
+    "001Pp00001WpBBQIA3",
+    "001Pp00001XmSM1IAN",
+    "001Pp00001YXOVhIAP",
+    "001Pp00001aTIYzIAO",
+    "001Pp00001ab8FvIAI",
+    "001Pp00001bJDYPIA4",
+    "001Pp00001dJ0YRIA0",
+    "001Pp00001rc9peIAA",
+    "001Pp000023YIuGIAW",
+    "001Pp00002HThGcIAL",
+    "001Pp00002IqZUcIAN",
+    "001Pp00002Jip7nIAB",
+    "001Pp00002LWrsCIAT",
+    "001Pp00002NSBFBIA5",
+    "001Pp00002OJCs2IAH",
+    "001Pp00002OWg25IAD",
+    "001Pp00002OrrVdIAJ",
+    "001Pp00002ROx1cIAD",
+    "001Pp00002RVj8OIAT",
+    "001Pp00002SB2TvIAL",
+    "001Pp00002SIj0kIAD",
+    "001Pp00002SPbB3IAL",
+    "001Pp00002T9tDLIAZ",
+    "001Pp00002TJM00IAH",
+    "001Pp00002TOLKxIAP",
+    "001Pp00002TVLKjIAP",
+    "001Pp00002TgjWNIAZ",
+    "001Pp00002TimwrIAB",
+    "001Pp00002UKi4GIAT",
+    "001Pp00002UOVBgIAP",
+    "001Pp00002UPQHxIAP",
+    "001Pp00002UWP94IAH",
+    "001Pp00002UaNBIIA3",
+    "001Pp00002Uluu6IAB",
+    "001Pp00002Uvl6SIAR",
+    "001Pp00002VJUPRIA5",
+    "001Pp00002VxK1TIAV",
+    "001Pp00002Wi0FSIAZ",
+    "001Pp00002Wi6mGIAR",
+    "001Pp00002WqeAoIAJ",
+    "001Pp00002WyTamIAF",
+    "001Pp00002X47i4IAB",
+    "001Pp00002X4AXpIAN",
+    "001Pp00002XJixTIAT",
+    "001Pp00002XNQAhIAP",
+    "001Pp00002XW9QlIAL",
+    "001Pp00002Xg77VIAR",
+    "001Pp00002Xon00IAB",
+    "001Pp00002Y1ZBxIAN",
+    "001Pp00002YQCP7IAP",
+    "001Pp00002YWsdQIAT",
+    "001Pp00002YX52jIAD",
+    "001Pp00002Yep1DIAR",
+    "001Pp00002YjGbuIAF",
+    "001Pp00002YumTbIAJ",
+    "001Pp00002Z4kofIAB",
+    "001Pp00002Z5X1cIAF",
+    "001Pp00002Z5XvpIAF",
+    "001Pp00002ZgEXmIAN",
+    "001Pp00002ZhbDpIAJ",
+    "001Pp00002a35DWIAY",
+    "001Pp00002a408YIAQ",
+    "001Pp00002a4277IAA",
+    "001Pp00002aoFPWIA2",
+    "001Pp00002apqV5IAI",
+    "001Pp00002aq3goIAA",
+    "001Pp00002b2Qg1IAE",
+    "001Pp00002bBE9UIAW",
+    "001Pp00002bvnTvIAI",
+    "001Pp00002byrG5IAI",
+    "001Pp00002c9Bv9IAE",
+    "001Pp00002cKAPKIA4",
+    "001Pp00002cKx58IAC",
+    "001Pp00002cLRpWIAW",
+    "001Pp00002cLWlyIAG",
+    "001Pp00002cLgS3IAK",
+    "001Pp00002d0QEUIA2",
+    "001Pp00002dC0L0IAK",
+    "001Pp00002dC0PpIAK",
+    "001Pp00002dDqMHIA0",
+    "001Pp00002dEw9XIAS",
+    "001Pp00002dF3RAIA0",
+    "001Pp00002dG3P7IAK",
+    "001Pp00002dGAf3IAG",
+    "001Pp00002dW4sGIAS",
+    "001Pp00002df7zTIAQ",
+    "001Pp00002dgcPbIAI",
+    "001Pp00002dirKVIAY"
+  ],
+  "floor_at": "2026-12-14T05:25:12+09:00",
+  "floor_url": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+  "added_assignments": [
+    [
+      "00130000008Rq2VAAS",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites 7"
+    ],
+    [
+      "0013000000NMLALAA5",
+      "LVCC, Central Hall",
+      "21927"
+    ],
+    [
+      "0013000000k52rTAAQ",
+      "LVCC, Central Plaza & Silver 3",
+      "CP1500"
+    ],
+    [
+      "0013000000k52zhAAA",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "53762"
+    ],
+    [
+      "0013000001EOIttAAH",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "0013000001KYVE2AAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36401"
+    ],
+    [
+      "0013000001KYVIDAA5",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35039"
+    ],
+    [
+      "0013000001KaM7tAAF",
+      "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
+      "Venetian Palazzo Hospitality Suites 5"
+    ],
+    [
+      "0013000001KaMKhAAN",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36300"
+    ],
+    [
+      "0013000001KaMVCAA3",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35157"
+    ],
+    [
+      "0013000001KaMXYAA3",
+      "LVCC, Central Hall",
+      "24141"
+    ],
+    [
+      "0013000001KaMeHAAV",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites"
+    ],
+    [
+      "0013000001KaMfMAAV",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36700"
+    ],
+    [
+      "0013000001KaMlqAAF",
+      "LVCC, Central Hall",
+      "21927"
+    ],
+    [
+      "0013000001KaNOFAA3",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35966"
+    ],
+    [
+      "0013000001KaNrTAAV",
+      "LVCC, Central Hall",
+      "21927"
+    ],
+    [
+      "0013000001LXFfuAAH",
+      "C Space Campus, Vdara, Hospitality Suites",
+      "Vdara Hospitality Suites"
+    ],
+    [
+      "0013000001Mej92AAB",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "0013A00001QDQ9fQAH",
+      "Fontainebleau, CES Foundry, Level 4",
+      "Capri 2-3"
+    ],
+    [
+      "0013A00001Ql4j9QAB",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "53555"
+    ],
+    [
+      "0013A00001RBSFsQAP",
+      "Bellagio Hospitality Suites",
+      "Bellagio Hospitality Suites 4"
+    ],
+    [
+      "0013A00001RBSFsQAP",
+      "Bellagio Hospitality Suites",
+      "Bellagio Hospitality Suites 5"
+    ],
+    [
+      "0013A00001SKgwgQAD",
+      "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
+      "Suite 29-324"
+    ],
+    [
+      "0013A00001TOaTFQA1",
+      "Fontainebleau, CES Foundry, Level 4",
+      "Bowtie 6"
+    ],
+    [
+      "0013A00001TOaTFQA1",
+      "Fontainebleau, CES Foundry, Level 4",
+      "FR-02"
+    ],
+    [
+      "0013A00001Tq8O6QAJ",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites"
+    ],
+    [
+      "0013A00001Tq8O6QAJ",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites 2"
+    ],
+    [
+      "0013A00001Tq8O6QAJ",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites 3"
+    ],
+    [
+      "0013A00001UaqpaQAB",
+      "Cosmopolitan, Hospitality Suites",
+      "Cosmopolitan Hospitality Suites"
+    ],
+    [
+      "0013A00001UaqpaQAB",
+      "Cosmopolitan, Hospitality Suites",
+      "Cosmopolitan Hospitality Suites 2"
+    ],
+    [
+      "0013A00001UaqpaQAB",
+      "Cosmopolitan, Meeting Rooms",
+      "Westoria"
+    ],
+    [
+      "0013A00001VJrziQAD",
+      "Fontainebleau, Level 6",
+      "Heron 3-4"
+    ],
+    [
+      "0013A00001VJrziQAD",
+      "Fontainebleau, Level 6",
+      "Heron 5-6"
+    ],
+    [
+      "0013A00001VJrziQAD",
+      "Fontainebleau, Level 6",
+      "Lazuli"
+    ],
+    [
+      "0013A00001VJrziQAD",
+      "Fontainebleau, Level 6",
+      "Navy 1-2"
+    ],
+    [
+      "0013A00001XVrLWQA1",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36318"
+    ],
+    [
+      "0013A00001XqJRqQAN",
+      "Wynn, Lower Level, Meeting Space",
+      "Ruinart"
+    ],
+    [
+      "0013A00001YUdZRQA1",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35335"
+    ],
+    [
+      "0013A00001YWUlXQAX",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "56626"
+    ],
+    [
+      "0013A00001a12neQAA",
+      "LVCC, South Hall 3, Upper Level",
+      "40008l"
+    ],
+    [
+      "0013A00001a1KlxQAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "0013A00001aJDhhQAG",
+      "Resorts World",
+      "Resorts World Hospitality Suites"
+    ],
+    [
+      "0013A00001eY81YQAS",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61701"
+    ],
+    [
+      "0013A00001eYSPYQA4",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "53423"
+    ],
+    [
+      "0013A00001eZK4NQAW",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60822"
+    ],
+    [
+      "0013A00001eZTeTQAW",
+      "LVCC, Central Hall",
+      "21927"
+    ],
+    [
+      "0013A00001egNQXQA2",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites"
+    ],
+    [
+      "0013A00001egfbuQAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63841"
+    ],
+    [
+      "0013A00001hDxtHQAS",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites"
+    ],
+    [
+      "0014V00001gaJuuQAE",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36318"
+    ],
+    [
+      "0014V00001gaUS1QAM",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60601"
+    ],
+    [
+      "0014V00001zm9JeQAI",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35967"
+    ],
+    [
+      "0014V00002JGx64QAD",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35266"
+    ],
+    [
+      "0014V00002JHpxWQAT",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62100"
+    ],
+    [
+      "0014V00002JI8sTQAT",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61307"
+    ],
+    [
+      "0014V00003NBBl9QAH",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60822"
+    ],
+    [
+      "0014V00003OupPYQAZ",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61701"
+    ],
+    [
+      "0014V00003Oupb0QAB",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61701"
+    ],
+    [
+      "0014V00003OupgFQAR",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61701"
+    ],
+    [
+      "0014V00003Q4HYpQAN",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62817"
+    ],
+    [
+      "0014V00003wZzcPQAS",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61310"
+    ],
+    [
+      "0014V000046P7seQAC",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "54123r"
+    ],
+    [
+      "001Pp000002IKn8IAG",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50852"
+    ],
+    [
+      "001Pp000003Q0HEIA0",
+      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+      "10926"
+    ],
+    [
+      "001Pp000003Q0HEIA0",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "Galileo 1001"
+    ],
+    [
+      "001Pp000003Q0HEIA0",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "Galileo 1002"
+    ],
+    [
+      "001Pp000003RkufIAC",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61306"
+    ],
+    [
+      "001Pp000004YFLhIAO",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50352"
+    ],
+    [
+      "001Pp00000FJq78IAD",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61701"
+    ],
+    [
+      "001Pp00000V4sROIAZ",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 8"
+    ],
+    [
+      "001Pp00000bwG5VIAU",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "54123u"
+    ],
+    [
+      "001Pp00000cROy1IAG",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62100"
+    ],
+    [
+      "001Pp00000i32trIAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites"
+    ],
+    [
+      "001Pp00000i32trIAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 2"
+    ],
+    [
+      "001Pp00000lAJskIAG",
+      "LVCC, North Level 2 Meeting Rooms",
+      "N205"
+    ],
+    [
+      "001Pp00000lAJskIAG",
+      "LVCC, North Level 2 Meeting Rooms",
+      "N206"
+    ],
+    [
+      "001Pp00000lGGx0IAG",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36318"
+    ],
+    [
+      "001Pp00000mzsb7IAA",
+      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+      "15222"
+    ],
+    [
+      "001Pp00000nZKpUIAW",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62833"
+    ],
+    [
+      "001Pp00000na3raIAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61317"
+    ],
+    [
+      "001Pp00000oD3bFIAS",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62100"
+    ],
+    [
+      "001Pp00000oKXsrIAG",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36505"
+    ],
+    [
+      "001Pp00000ofFj3IAE",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36705"
+    ],
+    [
+      "001Pp00000pwaCDIAY",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50031"
+    ],
+    [
+      "001Pp00000tdgREIAY",
+      "LVCC, West Hall and Diamond Lot",
+      "4718"
+    ],
+    [
+      "001Pp00001KtHChIAN",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35260"
+    ],
+    [
+      "001Pp00001O41s8IAB",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50259"
+    ],
+    [
+      "001Pp00001QllqPIAR",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63718"
+    ],
+    [
+      "001Pp00001TYWwIIAX",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "54123s"
+    ],
+    [
+      "001Pp00001UUXZSIA5",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61439"
+    ],
+    [
+      "001Pp00001UnuSHIAZ",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60814"
+    ],
+    [
+      "001Pp00001UzdMJIAZ",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35873"
+    ],
+    [
+      "001Pp00001VybnEIAR",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35246"
+    ],
+    [
+      "001Pp00001XmSM1IAN",
+      "LVCC, Central Hall",
+      "23629n"
+    ],
+    [
+      "001Pp00001YUmOCIA1",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61437"
+    ],
+    [
+      "001Pp00001ZSzQVIA1",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00001ZT5dzIAD",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00001ZVZmQIAX",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00001ZVeNvIAL",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00001ZVgeDIAT",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00001ZVoOsIAL",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00001ZY8wHIAT",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61312"
+    ],
+    [
+      "001Pp00001aRYJmIAO",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60313"
+    ],
+    [
+      "001Pp00001b12LJIAY",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "54123h"
+    ],
+    [
+      "001Pp00001bWc9DIAS",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61458"
+    ],
+    [
+      "001Pp00001bmv7sIAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60111"
+    ],
+    [
+      "001Pp00001cf5qAIAQ",
+      "Fontainebleau, Hospitality Suites",
+      "Fontainebleau Hospitality Suites"
+    ],
+    [
+      "001Pp00001coQqaIAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60814"
+    ],
+    [
+      "001Pp00001cohudIAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60814"
+    ],
+    [
+      "001Pp00001dLGVxIAO",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36505"
+    ],
+    [
+      "001Pp00001dLazEIAS",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36505"
+    ],
+    [
+      "001Pp00001dLi3uIAC",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36505"
+    ],
+    [
+      "001Pp00001dLiLeIAK",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36505"
+    ],
+    [
+      "001Pp000021tyy3IAA",
+      "LVCC, West Hall and Diamond Lot",
+      "7200"
+    ],
+    [
+      "001Pp000023YIuGIAW",
+      "LVCC, North Level 2 Meeting Rooms",
+      "N220"
+    ],
+    [
+      "001Pp00002IY3UkIAL",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "54123b"
+    ],
+    [
+      "001Pp00002IY5pxIAD",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002J1WnzIAF",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002JP4fqIAD",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002JXIv7IAH",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002Kf0oeIAB",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002Le0xVIAR",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "54123o"
+    ],
+    [
+      "001Pp00002Msi1bIAB",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "55935"
+    ],
+    [
+      "001Pp00002MyFO2IAN",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002NoHSTIA3",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002NpVt7IAF",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002NyWPtIAN",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002RMV86IAH",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35970"
+    ],
+    [
+      "001Pp00002TORGfIAP",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002TUt8kIAD",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002TUzy5IAD",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002TVLbbIAH",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002TVxmrIAD",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002Tg0l5IAB",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002TgLNqIAN",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002ThOoZIAV",
+      "Fontainebleau, CES Foundry, Level 4",
+      "Bowtie 3"
+    ],
+    [
+      "001Pp00002USHmuIAH",
+      "Westgate, Hospitality Suites",
+      "Westgate Hospitality Suites"
+    ],
+    [
+      "001Pp00002UlNmwIAF",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60832"
+    ],
+    [
+      "001Pp00002UldbXIAR",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60836"
+    ],
+    [
+      "001Pp00002VRP9AIAX",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002WKyCiIAL",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60822"
+    ],
+    [
+      "001Pp00002WfVfyIAF",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61300"
+    ],
+    [
+      "001Pp00002X2xCsIAJ",
+      "Fontainebleau, CES Foundry, Level 4",
+      "FL-07"
+    ],
+    [
+      "001Pp00002XWeRLIA1",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62100"
+    ],
+    [
+      "001Pp00002XZ9IvIAL",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61303"
+    ],
+    [
+      "001Pp00002YTzrXIAT",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35872"
+    ],
+    [
+      "001Pp00002YgbD3IAJ",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62805"
+    ],
+    [
+      "001Pp00002YrPAXIA3",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35973"
+    ],
+    [
+      "001Pp00002ZKAFoIAP",
+      "LVCC, Central Hall",
+      "23629j"
+    ],
+    [
+      "001Pp00002ZorvBIAR",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35867"
+    ],
+    [
+      "001Pp00002apvOLIAY",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62917"
+    ],
+    [
+      "001Pp00002apwAgIAI",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62917"
+    ],
+    [
+      "001Pp00002apz3jIAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62917"
+    ],
+    [
+      "001Pp00002bKAP3IAO",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35870"
+    ],
+    [
+      "001Pp00002bOOu6IAG",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35366"
+    ],
+    [
+      "001Pp00002bWBuWIAW",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50043"
+    ],
+    [
+      "001Pp00002bWkO2IAK",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50029"
+    ],
+    [
+      "001Pp00002bw66kIAA",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35166"
+    ],
+    [
+      "001Pp00002c9f1qIAA",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35972"
+    ],
+    [
+      "001Pp00002cHVBVIA4",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35466"
+    ],
+    [
+      "001Pp00002d3ULWIA2",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50017"
+    ],
+    [
+      "001Pp00002d3fX2IAI",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50268"
+    ],
+    [
+      "001Pp00002d3lJ4IAI",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50352"
+    ],
+    [
+      "001Pp00002dC1kcIAC",
+      "Bellagio Hospitality Suites",
+      "Bellagio Hospitality Suites"
+    ],
+    [
+      "001Pp00002dCYuXIAW",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35918"
+    ],
+    [
+      "001Pp00002dDkKAIA0",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35918"
+    ],
+    [
+      "001Pp00002dEmWsIAK",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35918"
+    ],
+    [
+      "001Pp00002dG3P7IAK",
+      "LVCC, West Hall and Diamond Lot",
+      "6476"
+    ],
+    [
+      "001Pp00002dPMERIA4",
+      "LVCC, South Halls 1-2, Ground Level",
+      "30245"
+    ],
+    [
+      "001Pp00002dPxQPIA0",
+      "LVCC, South Halls 1-2, Ground Level",
+      "30440"
+    ],
+    [
+      "001Pp00002dUDTOIA4",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60822"
+    ],
+    [
+      "001Pp00002dUFFBIA4",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62833"
+    ],
+    [
+      "001Pp00002dUsbPIAS",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62833"
+    ],
+    [
+      "001Pp00002dVrBrIAK",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62833"
+    ],
+    [
+      "001Pp00002deWUoIAM",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63840"
+    ],
+    [
+      "001Pp00002dgcPbIAI",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36520"
+    ],
+    [
+      "001Pp00002dgo5lIAA",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "56627"
+    ],
+    [
+      "001Pp00002dheioIAA",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36520"
+    ],
+    [
+      "001Pp00002drIvWIAU",
+      "LVCC, West Hall and Diamond Lot",
+      "4577"
+    ],
+    [
+      "001Pp00002ds5aTIAQ",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63744"
+    ],
+    [
+      "001Pp00002dt7HuIAI",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62939"
+    ],
+    [
+      "001Pp00002dtGG0IAM",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62939"
+    ],
+    [
+      "001Pp00002dtTRkIAM",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60301"
+    ],
+    [
+      "001Pp00002dta51IAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62939"
+    ],
+    [
+      "001Pp00002dtgYdIAI",
+      "LVCC, Central Hall",
+      "26841"
+    ],
+    [
+      "001Pp00002dwrCZIAY",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61441"
+    ],
+    [
+      "001Pp00002dx1iIIAQ",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63839"
+    ],
+    [
+      "001Pp00002dzwruIAA",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35261"
+    ],
+    [
+      "001Pp00002e0BBVIA2",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35161"
+    ],
+    [
+      "001Pp00002ePxUlIAK",
+      "Fontainebleau, CES Foundry, Level 4",
+      "FL-16"
+    ],
+    [
+      "001Pp00002eSFIeIAO",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35911"
+    ],
+    [
+      "001Pp00002eTx4yIAC",
+      "LVCC, Central Hall",
+      "26740"
+    ],
+    [
+      "001Pp00002eU0qgIAC",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61447"
+    ],
+    [
+      "001Pp00002eUDvyIAG",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60314"
+    ],
+    [
+      "001Pp00002eUrQDIA0",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61447"
+    ],
+    [
+      "001Pp00002eUtYXIA0",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63551"
+    ],
+    [
+      "001Pp00002eV4dZIAS",
+      "LVCC, South Halls 1-2, Ground Level",
+      "30051"
+    ],
+    [
+      "001Pp00002eW3ahIAC",
+      "LVCC, Central Hall",
+      "21927"
+    ],
+    [
+      "001Pp00002eWplkIAC",
+      "LVCC, Central Hall",
+      "21927"
+    ],
+    [
+      "001Pp00002edEctIAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61514"
+    ],
+    [
+      "001Pp00002edmzBIAQ",
+      "LVCC, South Hall 3, Upper Level",
+      "41808"
+    ],
+    [
+      "001Pp00002efAriIAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60200"
+    ],
+    [
+      "001Pp00002efBcLIAU",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50268"
+    ],
+    [
+      "001Pp00002efFYuIAM",
+      "LVCC, South Hall 3, Upper Level",
+      "40008m"
+    ],
+    [
+      "001Pp00002efJORIA2",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36505"
+    ],
+    [
+      "001Pp00002efZjMIAU",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35911"
+    ],
+    [
+      "001Pp00002efh90IAA",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36505"
+    ],
+    [
+      "001Pp00002efqAnIAI",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35360"
+    ],
+    [
+      "001Pp00002egRblIAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00002egyFuIAI",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35235"
+    ],
+    [
+      "001Pp00002eh0CuIAI",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00002ehXf5IAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00002ehd9LIAQ",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62100"
+    ],
+    [
+      "001Pp00002eiI61IAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00002eiQlAIAU",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61311"
+    ],
+    [
+      "001Pp00002eiar9IAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00002eihhCIAQ",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35223"
+    ],
+    [
+      "001Pp00002eipBiIAI",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61302"
+    ],
+    [
+      "001Pp00002eizFuIAI",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35158"
+    ],
+    [
+      "001Pp00002ej0FBIAY",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00002ejB43IAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00002ejBybIAE",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35160"
+    ],
+    [
+      "001Pp00002ejCRhIAM",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61316"
+    ],
+    [
+      "001Pp00002ejJcmIAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61001"
+    ],
+    [
+      "001Pp00002ejJmQIAU",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35460"
+    ],
+    [
+      "001Pp00002ejQuOIAU",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61304"
+    ],
+    [
+      "001Pp00002ejdq2IAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61315"
+    ],
+    [
+      "001Pp00002ejkmbIAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61305"
+    ],
+    [
+      "001Pp00002ejwURIAY",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61313"
+    ],
+    [
+      "001Pp00002es96TIAQ",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002escggIAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002et2XcIAI",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002eta30IAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002etiefIAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62000"
+    ],
+    [
+      "001Pp00002evbyuIAA",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36318"
+    ],
+    [
+      "001Pp00002ewQbeIAE",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002exAzSIAU",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36705"
+    ],
+    [
+      "001Pp00002exHbAIAU",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002exLRpIAM",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61201"
+    ],
+    [
+      "001Pp00002exUoQIAU",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "61701"
+    ],
+    [
+      "001Pp00002exmLVIAY",
+      "Fontainebleau, CES Foundry, Level 4",
+      "FT-17"
+    ],
+    [
+      "001Pp00002f23qsIAA",
+      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+      "11835"
+    ],
+    [
+      "001Pp00002f6YxGIAU",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60814"
+    ],
+    [
+      "001Pp00002f6dY4IAI",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60814"
+    ],
+    [
+      "001Pp00002f7xgwIAA",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60814"
+    ],
+    [
+      "001Pp00002f85SCIAY",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60814"
+    ],
+    [
+      "001Pp00002f8Kk8IAE",
+      "LVCC, South Halls 1-2, Ground Level",
+      "36505"
+    ],
+    [
+      "001Pp00002fAsY2IAK",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60703"
+    ],
+    [
+      "001Pp00002fB1jMIAS",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60814"
+    ],
+    [
+      "001Pp00002fBVmJIAW",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fBn00IAC",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fBr3cIAC",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fC89HIAS",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fCDXAIA4",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fCDaMIAW",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fCDqUIAW",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fCEjNIAW",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fCGtCIAW",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fCIN8IAO",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fCIjjIAG",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63330"
+    ],
+    [
+      "001Pp00002fL4FKIA0",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63718"
+    ],
+    [
+      "001Pp00002fL9loIAC",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63718"
+    ],
+    [
+      "001Pp00002fLV0VIAW",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63718"
+    ],
+    [
+      "001Pp00002fMoP1IAK",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50339"
+    ],
+    [
+      "001Pp00002fMrt7IAC",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "50332"
+    ],
+    [
+      "001Pp00002fOyC7IAK",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "62100"
+    ]
+  ],
+  "retired_assignments": [
+    [
+      "00130000008Rq2xAAC",
+      "C Space Campus, ARIA - West Level 2",
+      "Copperleaf 12"
+    ],
+    [
+      "00130000008Rq2xAAC",
+      "C Space Campus, ARIA - West Level 2",
+      "Copperleaf 5"
+    ],
+    [
+      "0013000001KYVIGAA5",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35158"
+    ],
+    [
+      "0013000001KaM6oAAF",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35223"
+    ],
+    [
+      "0013000001KaNOFAA3",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35161"
+    ],
+    [
+      "0013000001KaNOFAA3",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35261"
+    ],
+    [
+      "0013000001Kbip3AAB",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35157"
+    ],
+    [
+      "0013000001Kbip3AAB",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35160"
+    ],
+    [
+      "0013000001Kbip3AAB",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35260"
+    ],
+    [
+      "0013000001MeIrBAAV",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites"
+    ],
+    [
+      "0013000001N9ZsPAAV",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35246"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35235"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35335"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35336"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35435"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35436"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35535"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35536"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35635"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35636"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35735"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35736"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35835"
+    ],
+    [
+      "0013000001NOQMqAAP",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35836"
+    ],
+    [
+      "0013A00001QD8FaQAL",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites"
+    ],
+    [
+      "0013A00001QD8FaQAL",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites 2"
+    ],
+    [
+      "0013A00001RBSFsQAP",
+      "Bellagio Hospitality Suites",
+      "Bellagio Hospitality Suites 7"
+    ],
+    [
+      "0013A00001RBSFsQAP",
+      "Bellagio Hospitality Suites",
+      "Bellagio Hospitality Suites 8"
+    ],
+    [
+      "0013A00001UZu7bQAD",
+      "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
+      "11906"
+    ],
+    [
+      "0013A00001egNQXQA2",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 2"
+    ],
+    [
+      "0014V00001zm92oQAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites"
+    ],
+    [
+      "0014V00001zm92oQAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 2"
+    ],
+    [
+      "0014V00001zm92oQAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 3"
+    ],
+    [
+      "0014V00001zm92oQAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 4"
+    ],
+    [
+      "0014V00001zm92oQAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 5"
+    ],
+    [
+      "0014V00001zm92oQAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 6"
+    ],
+    [
+      "0014V00001zm92oQAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 7"
+    ],
+    [
+      "0014V00001zm92oQAA",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 8"
+    ],
+    [
+      "0014V00001zm9JeQAI",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35062"
+    ],
+    [
+      "0014V00003spuYKQAY",
+      "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
+      "51965"
+    ],
+    [
+      "001Pp0000045gApIAI",
+      "Wynn/Encore Hospitality Suites",
+      "Wynn Encore Hospitality Suites"
+    ],
+    [
+      "001Pp00000V4sROIAZ",
+      "C Space Campus, ARIA, Hospitality Suites",
+      "Aria Hospitality Suites 7"
+    ],
+    [
+      "001Pp00000tdgREIAY",
+      "LVCC, West Hall and Diamond Lot",
+      "4352"
+    ],
+    [
+      "001Pp00001UzdMJIAZ",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35070"
+    ],
+    [
+      "001Pp000021tyy3IAA",
+      "LVCC, West Hall and Diamond Lot",
+      "7401"
+    ],
+    [
+      "001Pp000027GvzmIAC",
+      "LVCC, Central Hall",
+      "21356"
+    ],
+    [
+      "001Pp00002RMV86IAH",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35063"
+    ],
+    [
+      "001Pp00002USHmuIAH",
+      "LVCC, West Hall and Diamond Lot",
+      "6769"
+    ],
+    [
+      "001Pp00002UlNmwIAF",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60836"
+    ],
+    [
+      "001Pp00002UldbXIAR",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "60832"
+    ],
+    [
+      "001Pp00002Wr1yfIAB",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63701"
+    ],
+    [
+      "001Pp00002Wzs9iIAB",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63701"
+    ],
+    [
+      "001Pp00002XZ9IvIAL",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63401"
+    ],
+    [
+      "001Pp00002YTzrXIAT",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35067"
+    ],
+    [
+      "001Pp00002YrPAXIA3",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35069"
+    ],
+    [
+      "001Pp00002Z4PynIAF",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63341"
+    ],
+    [
+      "001Pp00002ZorvBIAR",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35058"
+    ],
+    [
+      "001Pp00002bKAP3IAO",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35064"
+    ],
+    [
+      "001Pp00002bOOu6IAG",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35072"
+    ],
+    [
+      "001Pp00002bUx9HIAS",
+      "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
+      "63952"
+    ],
+    [
+      "001Pp00002c9f1qIAA",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35065"
+    ],
+    [
+      "001Pp00002cHVBVIA4",
+      "LVCC, South Halls 1-2, Ground Level",
+      "35071"
+    ]
+  ],
+  "schedule_source": "https://www.ces.tech/schedule/",
+  "session_added": [
+    {
+      "id": "CES27-6c68de9605439725",
+      "url": "https://www.ces.tech/schedule/showstoppers-launchit/"
+    },
+    {
+      "id": "CES27-865887137d888135",
+      "url": "https://www.ces.tech/schedule/turnkey-press-conference-agi-inc/"
+    },
+    {
+      "id": "CES27-f9818b37833a37ef",
+      "url": "https://www.ces.tech/schedule/turnkey-press-conference-visual-semiconductor-inc/"
+    },
+    {
+      "id": "CES27-e676b5858644d68c",
+      "url": "https://www.ces.tech/schedule/turnkey-press-conference-wisecode-inc/"
+    },
+    {
+      "id": "CES27-514627174ce82736",
+      "url": "https://www.ces.tech/schedule/turnkey-press-conference-kpit-technologies-ltd/"
+    },
+    {
+      "id": "CES27-41458bce0235c865",
+      "url": "https://www.ces.tech/schedule/capture-learn-act-own-the-ai-agent-playbook-for-brands/"
+    },
+    {
+      "id": "CES27-7d9f64045f798fc3",
+      "url": "https://www.ces.tech/schedule/who-does-ai-trust-the-new-rules-of-brand-authority/"
+    },
+    {
+      "id": "CES27-a318555a2c8a3e52",
+      "url": "https://www.ces.tech/schedule/venetian-resort-lusso-lounge-unveiled-media-tour-ribbon-cutting/"
+    },
+    {
+      "id": "CES27-25199b286e923caa",
+      "url": "https://www.ces.tech/schedule/beyond-the-screen-rethinking-how-we-find-cancer-presented-by-abbott/"
+    },
+    {
+      "id": "CES27-495c9ba829c13228",
+      "url": "https://www.ces.tech/schedule/from-vehicle-to-grid-how-electrification-is-reshaping-infrastructure/"
+    },
+    {
+      "id": "CES27-7937154b74f122fc",
+      "url": "https://www.ces.tech/schedule/belgium-s-ambassador-on-the-historic-impact-at-ces-consolidated-key-press-announcements/"
+    },
+    {
+      "id": "CES27-91ac1558f21d10c7",
+      "url": "https://www.ces.tech/schedule/which-media-get-consumers-to-buy-in-2027-new-research-from-syracuse/"
+    },
+    {
+      "id": "CES27-bd66d8d54188d52a",
+      "url": "https://www.ces.tech/schedule/attention-isn-t-enough-gaming-s-participation-advantage/"
+    },
+    {
+      "id": "CES27-5d19376a26fb8537",
+      "url": "https://www.ces.tech/schedule/reinventing-brands-for-the-agentic-ai-era/"
+    },
+    {
+      "id": "CES27-ef95abaf46db8dbb",
+      "url": "https://www.ces.tech/schedule/physical-ai-earning-a-place-in-everyday-life-presented-by-aws/"
+    },
+    {
+      "id": "CES27-e8ea624c42eb788b",
+      "url": "https://www.ces.tech/schedule/smart-guidelines-for-the-future-of-ai-regulation/"
+    },
+    {
+      "id": "CES27-1ef2f07ffba6ebb3",
+      "url": "https://www.ces.tech/schedule/policy-to-prosperity-how-governments-help-startups-thrive/"
+    },
+    {
+      "id": "CES27-b6eaef5632e81502",
+      "url": "https://www.ces.tech/schedule/the-real-time-engine-operationalizing-speed-and-scale-for-modern-brands/"
+    },
+    {
+      "id": "CES27-d25a2a04b9577cad",
+      "url": "https://www.ces.tech/schedule/the-algorithmic-and-ai-blind-spot-how-brands-can-avoid-losing-human-connection-presented-by-the-marketing-cloud/"
+    },
+    {
+      "id": "CES27-bf1235f702174876",
+      "url": "https://www.ces.tech/schedule/culture-catalysts-converting-brand-relevance-into-commercial-revenue/"
+    },
+    {
+      "id": "CES27-119e373c8633832d",
+      "url": "https://www.ces.tech/schedule/tcs-forum-future-ready-mobility-presented-by-tata-consulting-services/"
+    },
+    {
+      "id": "CES27-a2addefd601ad4e6",
+      "url": "https://www.ces.tech/schedule/womens-health-2030-unlocking-a-527-billion-opportunity-presented-by-deloitte/"
+    },
+    {
+      "id": "CES27-64effd0548085b67",
+      "url": "https://www.ces.tech/schedule/empowering-neurodiverse-talent-as-accessibility-technologists-presented-by-mitsubishi-electric-america-foundation/"
+    },
+    {
+      "id": "CES27-7ab07695bd4a5518",
+      "url": "https://www.ces.tech/schedule/beyond-sdv-mastering-cross-domain-complexity-in-ai-defined-vehicles-presented-by-bosch/"
+    },
+    {
+      "id": "CES27-2f54a08003f3267c",
+      "url": "https://www.ces.tech/schedule/cosmon-unveils-argus-the-ai-engineering-agent-for-cad-cae-and-plm/"
+    },
+    {
+      "id": "CES27-1d724270cdbbda4e",
+      "url": "https://www.ces.tech/schedule/welcome-to-the-machine-physical-ai-without-the-driver-presented-by-deloitte-1/"
+    },
+    {
+      "id": "CES27-1718ce58757f7796",
+      "url": "https://www.ces.tech/schedule/the-physical-ai-full-stack-from-silicon-to-real-world-devices-presented-by-deepx/"
+    },
+    {
+      "id": "CES27-772cbf67dd2ea9c4",
+      "url": "https://www.ces.tech/schedule/access-across-borders-navigating-the-global-policy-landscape/"
+    },
+    {
+      "id": "CES27-63f682ac5d5c0b9b",
+      "url": "https://www.ces.tech/schedule/beyond-the-hype-how-trust-raises-the-bar-for-sleep-health-products-presented-by-the-national-sleep-foundation/"
+    },
+    {
+      "id": "CES27-207f86270651361b",
+      "url": "https://www.ces.tech/schedule/reality-rewired-when-digital-intelligence-meets-our-physical-world-presented-by-ucf/"
+    },
+    {
+      "id": "CES27-1488e0d94a7e4943",
+      "url": "https://www.ces.tech/schedule/the-rx-for-ai-advertising-in-regulated-industries/"
+    },
+    {
+      "id": "CES27-a12834816f0c91c8",
+      "url": "https://www.ces.tech/schedule/physical-frontiers-next-horizon-of-ai-innovation-presented-by-mckinsey/"
+    },
+    {
+      "id": "CES27-ff63731c6f4d5cf9",
+      "url": "https://www.ces.tech/schedule/ai-regulation-landscape-build-once-ship-everywhere/"
+    },
+    {
+      "id": "CES27-6b7f5420aa76a204",
+      "url": "https://www.ces.tech/schedule/how-to-get-to-the-moon-and-beyond-the-future-of-agentic-marketing/"
+    },
+    {
+      "id": "CES27-132dbaf8177bdaf2",
+      "url": "https://www.ces.tech/schedule/the-connected-creator-campus-why-college-is-worth-it/"
+    },
+    {
+      "id": "CES27-6feffd08e114d939",
+      "url": "https://www.ces.tech/schedule/siemens-nvidia-new-startup-accelerator-for-ai-factories/"
+    },
+    {
+      "id": "CES27-bf69d4aecb8f856a",
+      "url": "https://www.ces.tech/schedule/the-future-of-deaf-tech-ai-avatars-and-communication-access-presented-by-deaf-equality/"
+    },
+    {
+      "id": "CES27-fa3ebb244cdafc49",
+      "url": "https://www.ces.tech/schedule/after-the-sale-monetizing-ai-in-devices-and-services-presented-by-pwc/"
+    },
+    {
+      "id": "CES27-ae6b95bcf18c0a8b",
+      "url": "https://www.ces.tech/schedule/the-algorithm-wears-prada/"
+    },
+    {
+      "id": "CES27-691724f1d35edd1f",
+      "url": "https://www.ces.tech/schedule/from-sensing-to-understanding-how-ai-is-reinventing-sensor-perception-presented-by-bosch/"
+    },
+    {
+      "id": "CES27-7db95b09ec4a5cbe",
+      "url": "https://www.ces.tech/schedule/good-enough-isnt-enough-ai-ads-and-the-human-edge/"
+    },
+    {
+      "id": "CES27-e35b6eb580e69c29",
+      "url": "https://www.ces.tech/schedule/cta-foundation-grantee-panel/"
+    },
+    {
+      "id": "CES27-cf4d609c0ba6d520",
+      "url": "https://www.ces.tech/schedule/from-connected-data-to-business-impact-powering-physical-ai-at-scale-presented-by-lora-alliance/"
+    },
+    {
+      "id": "CES27-10e15a9f3856b4dc",
+      "url": "https://www.ces.tech/schedule/beyond-the-pitch-investing-in-opportunity/"
+    },
+    {
+      "id": "CES27-658849579035d2aa",
+      "url": "https://www.ces.tech/schedule/reading-the-signal-using-ai-to-turn-job-demand-into-jobs/"
+    },
+    {
+      "id": "CES27-3c0d8ee6433f30ae",
+      "url": "https://www.ces.tech/schedule/the-next-generation-of-healthcare-a-federal-perspective/"
+    },
+    {
+      "id": "CES27-fc18968a699e4ab8",
+      "url": "https://www.ces.tech/schedule/your-data-your-agents-ownership-in-the-ai-era/"
+    }
+  ],
+  "session_unlisted": [
+    {
+      "id": "CES27-0dc78dc70de92cff",
+      "title": "Beyond the Screen: Rethinking How We Find Cancer",
+      "url": "https://www.ces.tech/schedule/beyond-the-screen-rethinking-how-we-find-cancer/",
+      "response": 404
+    },
+    {
+      "id": "CES27-545aabb652d98c90",
+      "title": "Modernizing Marketing for the Agentic AI Era",
+      "url": "https://www.ces.tech/schedule/modernizing-marketing-for-the-agentic-ai-era/",
+      "response": 404
+    },
+    {
+      "id": "CES27-f628fb9664db8dae",
+      "title": "Women's Health 2030: Unlocking a $527 Billion Market, presented by Deloitte",
+      "url": "https://www.ces.tech/schedule/womens-health-2030-unlocking-a-527-billion-market-presented-by-deloitte/",
+      "response": 404
+    },
+    {
+      "id": "CES27-a913beaa0611844f",
+      "title": "Reality, Rewired: Where Digital Intelligence Meets the Physical World, presented by UCF",
+      "url": "https://www.ces.tech/schedule/reality-rewired-where-digital-intelligence-meets-the-physical-world-presented-by-ucf/",
+      "response": 404
+    },
+    {
+      "id": "CES27-ec0f5de7bb3c99f6",
+      "title": "After the Sale: Monetizing AI in Devices and Services",
+      "url": "https://www.ces.tech/schedule/after-the-sale-monetizing-ai-in-devices-and-services/",
+      "response": 404
+    },
+    {
+      "id": "CES27-1c5b86bddcc3e791",
+      "title": "The Future of Fashion Has No Fabric",
+      "url": "https://www.ces.tech/schedule/the-future-of-fashion-has-no-fabric/",
+      "response": 404
+    },
+    {
+      "id": "CES27-6c68df0d539f5d36",
+      "title": "Beyond the Pitch: Expanding Access to Innovation",
+      "url": "https://www.ces.tech/schedule/beyond-the-pitch-expanding-access-to-innovation/",
+      "response": 404
+    },
+    {
+      "id": "CES27-21eaefb99af22c11",
+      "title": "Innovation vs. Oversight: Regulating AI in Medicine",
+      "url": "https://www.ces.tech/schedule/innovation-vs-oversight-regulating-ai-in-medicine/",
+      "response": 404
+    }
+  ],
+  "changed": [
+    {
+      "id": "CES27-214ef777bbe61794",
+      "url": "https://www.ces.tech/schedule/ces-open-path-awards-presented-by-cta-foundation/",
+      "fields": {
+        "location": {
+          "old": "Venetian, Level 2, Accessibility Stage",
+          "new": "Venetian Expo, Level 2, Accessibility Stage"
+        }
+      }
+    },
+    {
+      "id": "CES27-422fa96c8a1c21af",
+      "url": "https://www.ces.tech/schedule/discover-the-new-eureka-park-accessibility-hub/",
+      "fields": {
+        "location": {
+          "old": "Venetian, Level 2, Accessibility Stage",
+          "new": "Venetian Expo, Level 2, Accessibility Stage"
+        }
+      }
+    },
+    {
+      "id": "CES27-50912b4105b18ee6",
+      "url": "https://www.ces.tech/schedule/frictionless-patient-experiences-how-ai-changes-the-patient-journey-presented-by-deloitte/",
+      "fields": {
+        "end": {
+          "old": "14:35",
+          "new": "14:55"
+        }
+      }
+    },
+    {
+      "id": "CES27-f2261933312bcfcd",
+      "url": "https://www.ces.tech/schedule/beyond-compliance-how-ai-is-transforming-accessibility-presented-by-salesforce/",
+      "fields": {
+        "location": {
+          "old": "Venetian, Level 2, Accessibility Stage",
+          "new": "Venetian Expo, Level 2, Accessibility Stage"
+        }
+      }
+    },
+    {
+      "id": "CES27-8474f9ea919d5783",
+      "url": "https://www.ces.tech/schedule/auracast-in-action-deployments-adoption-and-whats-next-presented-by-bluetooth-sig/",
+      "fields": {
+        "location": {
+          "old": "Venetian, Level 2, Accessibility Stage",
+          "new": "Venetian Expo, Level 2, Accessibility Stage"
+        }
+      }
+    },
+    {
+      "id": "CES27-9c550e107c8709ef",
+      "url": "https://www.ces.tech/schedule/headliner-conversation-with-jim-gaffigan/",
+      "fields": {
+        "end": {
+          "old": "10:15",
+          "new": "10:10"
+        }
+      }
+    },
+    {
+      "id": "CES27-9e3c7489b99acb95",
+      "url": "https://www.ces.tech/schedule/streamings-next-act-from-land-grab-to-lifetime-value/",
+      "fields": {
+        "start": {
+          "old": "10:15",
+          "new": "10:10"
+        },
+        "end": {
+          "old": "10:20",
+          "new": "10:15"
+        }
+      }
+    },
+    {
+      "id": "CES27-d5b713497899edd4",
+      "url": "https://www.ces.tech/schedule/the-power-players-business-of-media-unlocked/",
+      "fields": {
+        "start": {
+          "old": "10:50",
+          "new": "11:05"
+        },
+        "end": {
+          "old": "11:30",
+          "new": "11:45"
+        }
+      }
+    },
+    {
+      "id": "CES27-a1a42452b052c765",
+      "url": "https://www.ces.tech/schedule/the-making-of-how-accessible-entertainment-gets-built-at-hbo-max/",
+      "fields": {
+        "location": {
+          "old": "Venetian, Level 2, Accessibility Stage",
+          "new": "Venetian Expo, Level 2, Accessibility Stage"
+        }
+      }
+    },
+    {
+      "id": "CES27-22fcedc84ddcfde8",
+      "url": "https://www.ces.tech/schedule/new-storytelling-elite/",
+      "fields": {
+        "start": {
+          "old": "11:45",
+          "new": "12:00"
+        },
+        "end": {
+          "old": "12:25",
+          "new": "12:35"
+        }
+      }
+    },
+    {
+      "id": "CES27-90cf78bc86c591ef",
+      "url": "https://www.ces.tech/schedule/headliner-conversation-with-boston-rob-and-nbcunis-jenny-storms/",
+      "fields": {
+        "start": {
+          "old": "13:25",
+          "new": "13:35"
+        },
+        "end": {
+          "old": "13:50",
+          "new": "13:55"
+        }
+      }
+    },
+    {
+      "id": "CES27-2f70d414dcd6703a",
+      "url": "https://www.ces.tech/schedule/the-attention-paradox/",
+      "fields": {
+        "start": {
+          "old": "14:00",
+          "new": "13:55"
+        },
+        "end": {
+          "old": "14:20",
+          "new": "14:15"
+        }
+      }
+    },
+    {
+      "id": "CES27-ac1a311d63be226a",
+      "url": "https://www.ces.tech/schedule/eureka-the-future-of-mining-fandom/",
+      "fields": {
+        "start": {
+          "old": "14:45",
+          "new": "14:15"
+        },
+        "end": {
+          "old": "15:25",
+          "new": "14:50"
+        }
+      }
+    },
+    {
+      "id": "CES27-61ee41f4dd790a6c",
+      "url": "https://www.ces.tech/schedule/in-the-c-suite-a-view-from-the-top/",
+      "fields": {
+        "start": {
+          "old": "14:10",
+          "new": "15:05"
+        },
+        "end": {
+          "old": "14:45",
+          "new": "15:40"
+        }
+      }
+    },
+    {
+      "id": "CES27-86ebf2c0f0c2e8e6",
+      "url": "https://www.ces.tech/schedule/navigating-the-industry-ai-mic-drop/",
+      "fields": {
+        "start": {
+          "old": "15:25",
+          "new": "15:40"
+        },
+        "end": {
+          "old": "16:05",
+          "new": "16:15"
+        }
+      }
+    },
+    {
+      "id": "CES27-48388fda86c2d461",
+      "url": "https://www.ces.tech/schedule/new-rules-of-engagement-cmo-roundtable/",
+      "fields": {
+        "start": {
+          "old": "16:05",
+          "new": "16:30"
+        },
+        "end": {
+          "old": "16:45",
+          "new": "17:05"
+        }
+      }
+    },
+    {
+      "id": "CES27-b9968a92a961fe3b",
+      "url": "https://www.ces.tech/schedule/retailer-council-networking-breakfast/",
+      "fields": {
+        "date": {
+          "old": "2027-01-09",
+          "new": "2027-01-08"
+        }
+      }
+    },
+    {
+      "id": "CES27-dc9fc5c64a0ff80b",
+      "url": "https://www.ces.tech/schedule/accessibility-is-everyones-business-presented-by-next50/",
+      "fields": {
+        "location": {
+          "old": "Venetian, Level 2, Accessibility Stage",
+          "new": "Venetian Expo, Level 2, Accessibility Stage"
+        }
+      }
+    },
+    {
+      "id": "CES27-700cf7939e8977dd",
+      "url": "https://www.ces.tech/schedule/meet-the-winner-of-the-2027-cta-foundations-pitch-competition/",
+      "fields": {
+        "location": {
+          "old": "Venetian, Level 2, Accessibility Stage",
+          "new": "Venetian Expo, Level 2, Accessibility Stage"
+        }
+      }
+    },
+    {
+      "id": "CES27-7776b92795a2102e",
+      "url": "https://www.ces.tech/schedule/every-game-every-player/",
+      "fields": {
+        "location": {
+          "old": "Venetian, Level 2, Accessibility Stage",
+          "new": "Venetian Expo, Level 2, Accessibility Stage"
+        }
+      }
+    }
+  ],
+  "conflict_launchit": {
+    "previous": {
+      "id": "CES27-6dbbe0ce71a493c1",
+      "date": "2027-01-04",
+      "start": "13:00",
+      "end": "16:00",
+      "title": "ShowStoppers LaunchIt",
+      "location": "Mandalay Bay Hotel & Casino, Palm A Ballroom",
+      "event_type": "외부 행사",
+      "source_group": "외부 주최자",
+      "url": "https://showstoppers.com/showstoppers-announces-showstoppers-launchit-for-press-at-ces-2027-journalists-to-discover-10-tech-innovators-from-hong-kong/",
+      "sources": [
+        "https://showstoppers.com/showstoppers-announces-showstoppers-launchit-for-press-at-ces-2027-journalists-to-discover-10-tech-innovators-from-hong-kong/"
+      ],
+      "access": "주최자 별도 조건",
+      "conditions": [
+        "스타트업 피치 및 질의응답. 기자·크리에이터·산업 애널리스트 초청 전용."
+      ],
+      "standard_extra_usd": null,
+      "premium_extra_usd": null,
+      "new_standard_route_usd": null,
+      "cost_note": "별도 주최 행사. 표시 금액은 외부 입장권 기준.",
+      "speakers": [],
+      "organizations": [],
+      "track": null,
+      "status": "주최자 일정 게재",
+      "reservation_status": null,
+      "deadline": null,
+      "detail_checked": "2026-12-07T16:20:13+09:00"
+    },
+    "current": "https://www.ces.tech/schedule/showstoppers-launchit/",
+    "resolution": "이전 행사명과 공식 안내의 날짜·행사 브랜드·시작 시각·호텔 일치. 과거 주최자 안내는 독립 일정 추천에서 보류하고 현행 CES 양쪽의 13~15시 Oceanside F 안내를 채택. 동일 ID로 병합하지 않음."
+  }
+}

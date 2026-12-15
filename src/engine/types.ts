@@ -1,10 +1,11 @@
 /* 도메인 타입. 데이터(src/data)와 엔진(src/engine), UI(src/ui)가 함께 쓴다. */
 
-export type DateId = '2027-01-06' | '2027-01-07';
-export type ZoneId = 'lvcc-west' | 'lvcc-north' | 'fontainebleau';
-export type TopicId = 'sdv' | 'simulation' | 'physical-ai' | 'ai-engineering' | 'mobility-business';
-export type RoleId = 'bizdev' | 'tech' | 'exec';
-export type OutcomeId = 'partner' | 'tech-review' | 'market';
+export type DateId = (typeof import('../config.js').EVENT.supportedDates)[number];
+export type ZoneId = string;
+export type TopicId = 'sdv' | 'simulation' | 'physical-ai' | 'ai-engineering' | 'mobility-business'
+  | keyof typeof import('../data/labels.js').PROGRAM_TOPIC_LABELS;
+export type RoleId = 'unspecified' | 'bizdev' | 'tech' | 'exec';
+export type OutcomeId = 'unspecified' | 'partner' | 'tech-review' | 'market';
 export type IndustryId = 'oem-parts' | 'vehicle-software' | 'sensor-semi' | 'robotics' | 'other';
 export type ActivityType = 'booth' | 'session' | 'invite';
 export type HeldPass = 'none' | 'standard' | 'premium';
@@ -12,11 +13,11 @@ export type Delegation = 'none' | 'reviewing' | 'secured';
 export type Priority = 'must' | 'nice';
 export type TargetKind = 'booth' | 'session' | 'meeting';
 /** 고객 제품·기술 분류(부스 발견의 제품 관련성 판단에 쓴다) */
-export type ProductCategoryId = 'vehicle-sensor' | 'vehicle-software' | 'physical-ai' | 'other';
+export type ProductCategoryId = 'vehicle-sensor' | 'vehicle-software' | 'physical-ai' | 'food-analysis' | 'other';
 /** 만나고 싶은 상대 유형 */
-export type CounterpartId = 'buyer' | 'distributor' | 'validation-partner';
+export type CounterpartId = 'buyer' | 'distributor' | 'validation-partner' | 'integration-partner' | 'product-provider' | 'other';
 /** 현장에서 얻고 싶은 다음 단계 */
-export type NextStepId = 'demo' | 'sample-supply' | 'joint-validation';
+export type NextStepId = 'demo' | 'sample-supply' | 'joint-validation' | 'other';
 
 export interface SourceRef {
   label: string;
@@ -41,7 +42,7 @@ export interface Track {
 /** 공개된 시간 정보. 부스는 고정 시각이 없으므로 flexible. */
 export type Timing =
   | { kind: 'fixed'; date: DateId; start: string; end: string }
-  | { kind: 'flexible'; dates: DateId[] };
+  | { kind: 'flexible'; dates: DateId[]; hours?: {date: string; start: string; end: string}[] };
 
 export interface Venue {
   zone: ZoneId | null;
@@ -55,12 +56,27 @@ export interface Venue {
 
 export type Access =
   | { kind: 'standard' }
-  | { kind: 'track'; trackId: string }
+  | { kind: 'separate-ticket'; amount: number }
+  /** confirmed: 고객이 해당 자격·초청을 확보했다고 입력함(남은 조건은 reason에 적는다) */
+  | { kind: 'conditional'; reason: string; confirmed?: boolean }
+  | { kind: 'track'; trackId: string; productUnverified?: boolean }
   | { kind: 'invite-only'; listedUnderStandardFilter: boolean };
 
 /** 공개 사실 필드 */
 export interface ActivityFacts {
   title: string;
+  program?: {
+    id: string;
+    kind: string;
+    publishedVenue: string | null;
+    registrations: {id: string; name: string}[];
+    locationHold: string | null;
+    track: string | null;
+    admission: string;
+    externalFee?: number | null;
+    includedAfterApproval?: boolean;
+    conditions: string[];
+  };
   /** 공개 정보에 근거한 한국어 설명 */
   descriptionKo: string;
   companyIds: string[];
@@ -76,6 +92,8 @@ export interface ActivityFacts {
 
 /** 기획자가 제안한 필드. 공개 사실과 섞지 않는다. */
 export interface ActivityPlanner {
+  /** 요청한 목적에 등록 또는 회차 근거로 연결된 우선순위. 1이 가장 높습니다. */
+  objectiveRank?: number;
   topics: TopicId[];
   roles: RoleId[];
   outcomes: OutcomeId[];
@@ -92,6 +110,7 @@ export interface Activity {
 }
 
 export interface Dataset {
+  movement?: import('./movement.js').ResolveMovement;
   label: string;
   verifiedAt: string;
   companies: Company[];
@@ -126,18 +145,34 @@ export interface UnlistedTarget {
   priority: Priority;
 }
 
+export interface VisitObjective {
+  productCategory: ProductCategoryId;
+  productName: string;
+  counterpart: CounterpartId;
+  salesMarket: string;
+  nextStep: NextStepId;
+  note: string;
+}
+
 export interface Brief {
+  additionalObjectives?: VisitObjective[];
+  useExhibitHours?: boolean;
+  companyContext?: string;
+  primaryNote?: string;
   companyName: string;
   /** 우리 제품·기술 분류. 부스 후보의 제품 관련성 판단에 쓴다. */
   productCategory: ProductCategoryId;
-  /** 제품명·한 줄 설명(선택). 화면·메모 표시에만 쓰고 추천 판단에 쓰지 않는다. */
+  /** 제품명·한 줄 설명(선택). 그 외 제품 선택 시 행사별 제품 용어와 대조한다. */
   productName: string;
+  salesMarket?: string;
   counterpart: CounterpartId;
   nextStep: NextStepId;
   /** 관심 기업명(선택). 이름이 일치해도 상대 유형 근거를 대신하지 않는다. */
   interestCompanies: string[];
   /** 부스 발견에서 제외한 부스 활동 ID */
   excludedBooths: string[];
+  companyVisits?: string[];
+  excludedSessions?: string[];
   industry: IndustryId | '';
   industryOther: string;
   interests: TopicId[];
@@ -152,6 +187,12 @@ export interface Brief {
   registrationDate: string;
   /** null = 예산 미정 */
   budgetUsd: number | null;
+  budgetPolicy?: import('./admission.js').BudgetPolicy;
+  optionalCompanyVisits?: string[];
+  ownedTracks?: string[];
+  ownedTickets?: string[];
+  confirmedAccess?: string[];
+  deniedAccess?: string[];
   heldPass: HeldPass;
   delegation: Delegation;
   /** null = 입력하지 않음(미산정). 0과 다르다. */
@@ -162,6 +203,9 @@ export interface Brief {
 /* ---------- 엔진 결과 ---------- */
 
 export type ExclusionCode =
+  | 'denied'
+  | 'excluded'
+  | 'conditional-access'
   | 'other-day'
   | 'invite-only'
   | 'undisclosed-venue'
@@ -177,6 +221,7 @@ export interface Exclusion {
 }
 
 export interface UnknownItem {
+  positiveFee?: boolean;
   label: string;
   reason: string;
 }
@@ -197,13 +242,15 @@ export interface BudgetCheck {
 }
 
 export type PassOptionId =
+  | 'held-external'
   | 'standard'
   | 'standard-tracks'
   | 'premium'
   | 'held-standard'
   | 'held-standard-tracks'
   | 'held-standard-upgrade'
-  | 'held-premium';
+  | 'held-premium'
+  | 'public-standard' | 'public-standard-tracks' | 'public-premium';
 
 export interface PassOption {
   id: PassOptionId;
@@ -214,6 +261,7 @@ export interface PassOption {
   listPrice: Money | null;
   /** 지금부터의 추가 입장비 지출 */
   spend: Money;
+  tickets?: { label: string; amount: number }[];
   /** 조건부 적용 문구(대표단 초청 확보 가정 등) */
   conditional: string | null;
   notes: string[];
@@ -225,6 +273,8 @@ export interface PassOption {
 export type PassMode = 'standard-only' | 'standard-or-premium' | 'premium-only' | 'held-covers';
 
 export interface PassAnalysis {
+  pendingTrackIds?: string[];
+  alreadyPurchased?: string[];
   mode: PassMode;
   trackIds: string[];
   trackNames: string[];
@@ -268,6 +318,7 @@ export type StopTimeKind = 'official' | 'proposed';
 export type Transition = 'start' | 'same-zone' | 'cross-zone';
 
 export interface Stop {
+  movement?: import('./movement.js').Movement;
   /** 1부터 시작하는 동선 번호. 시간표·지도·메모가 같은 번호를 쓴다. */
   number: number;
   activityId: string;
@@ -358,6 +409,11 @@ export interface ReasonPoint {
 }
 
 export interface Recommendation {
+  searchLimited?: boolean;
+  /** 목록 밖에서 직접 입력한 필수 활동 수. 일정에 넣지 않고 확인 대기로 둔다. */
+  pendingMustCount?: number;
+  /** scope: 필수를 더 담지 못한 원인이면 'must', 필수 없이 선택 활동을 하나도 넣지 못하면 'selected' */
+  budgetIssue?: {kind:'over-limit'|'unconfirmed'; scope:'must'|'selected'; text:string};
   status: RecommendationStatus;
   headline: string;
   reason: string;
