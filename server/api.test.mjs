@@ -286,6 +286,55 @@ const progress = {
   note: '비공개 상담 메모',
 };
 
+test('지원하지 않는 관람 코스와 수동 일정의 관람 코스를 거절합니다', async (t) => {
+  const { user, plan } = await crmFixture(t);
+  for (const selection of [
+    { course: 'unknown' },
+    { course: null },
+    { course: 'overview', mode: 'manual' },
+  ]) {
+    const error = await user('/plans', { ...plan, request: { ...plan.request, ...selection } }, 422);
+    assert.equal(error.field, 'course');
+  }
+  const { plans } = await user('/plans');
+  assert.equal(plans.length, 1);
+  assert.equal(plans[0].course, undefined);
+  assert.equal(plans[0].courseLabel, undefined);
+});
+
+test('자동 종합 관람의 코스명과 관람 이유를 고객·상담 이력에 저장합니다', async (t) => {
+  const { user, manager, plan, restart } = await crmFixture(t);
+  const request = {
+    ...plan.request,
+    requestId: randomUUID(),
+    mode: 'auto',
+    course: 'overview',
+    primary: { ...plan.request.primary, goal: 'buy' },
+  };
+  const { planCesRequest } = await import('../dist/assets/js/events/ces2027/firstPlan.js');
+  const trip = planCesRequest(request);
+  const candidate = trip.plans.find((option) => option.pass && option.days.some((day) => day.stops.length));
+  assert.ok(candidate, '종합 관람 자동 방문안이 있어야 합니다.');
+  const { id } = await user('/plans', { ...plan, request, optionId: candidate.id });
+  const { id: caseId } = await user('/consultations', {
+    planId: id, request: '종합 관람 상담 저장', sharePlan: true, investment: false,
+  });
+  restart();
+  const record = (await user('/plans')).plans.find((saved) => saved.id === id);
+  assert.equal(record.course, 'overview');
+  assert.equal(record.courseLabel, 'CES 종합 관람');
+  assert.equal(record.primaryStatus, 'unmet');
+  assert.equal(record.review, true);
+  assert.ok(record.stops.some((stop) => stop.courseReason?.trim()));
+  assert.deepEqual(
+    record.stops.map(({ activityId, courseReason }) => ({ activityId, courseReason })),
+    candidate.days.flatMap((day) => day.stops.map(({ activityId, courseReason }) => ({ activityId, courseReason }))),
+  );
+  const shared = (await manager('/admin/consultations/' + caseId)).consultation.plan;
+  assert.equal(shared.courseLabel, record.courseLabel);
+  assert.deepEqual(shared.stops, record.stops);
+});
+
 test('공유 저장안에 시점별 근거와 외부 행사 비용·자격·충돌을 보존합니다', async (t) => {
   const { user, manager, plan } = await crmFixture(t);
   const festival = 'CES27-2365a195cf12e640';

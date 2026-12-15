@@ -1,5 +1,6 @@
 import { randomUUID, createHash } from 'node:crypto';
 import { current } from './applications.mjs';
+import { courseLabels } from '../src/api/contracts.ts';
 import { Problem, only, invalid, transaction } from './database.mjs';
 
 export const goals = {
@@ -46,6 +47,7 @@ function validate(q, profile) {
     'ownedTickets',
     'externalWindows',
     'mode',
+    'course',
     'delegation',
     'role',
     'budgetUsd',
@@ -67,6 +69,11 @@ function validate(q, profile) {
   )
     invalid('request');
   only(q.version, ['editionId', 'ledger', 'rules', 'snapshot', 'vocabulary', 'timezone', 'currency']);
+  if (q.course !== undefined) {
+    if (typeof q.course !== 'string' || !Object.hasOwn(courseLabels, q.course))
+      invalid('course', '관람 코스를 확인하십시오.');
+    if (q.mode === 'manual') invalid('course', '관람 코스는 자동 추천에서 선택할 수 있습니다.');
+  }
   for (const goal of [q.primary, ...list(q.additional, 20)]) {
     only(goal, [
       'goal',

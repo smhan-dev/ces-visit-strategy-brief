@@ -1,5 +1,5 @@
 import { parentPort } from 'node:worker_threads';
-import { planPrimaryStatus, reviewRequired } from '../src/api/contracts.ts';
+import { courseLabels, planPrimaryStatus, reviewRequired } from '../src/api/contracts.ts';
 import { planCesRequest } from '../dist/assets/js/events/ces2027/firstPlan.js';
 import { toHHMM } from '../dist/assets/js/engine/time.js';
 import { CES_COMPANY_CATALOG } from '../dist/assets/js/events/ces2027/companyCatalog.js';
@@ -24,6 +24,7 @@ function selectedPlan(q, optionId) {
     review: reviewRequired(trip, p),
     label: p.label,
     purpose: [q.primary, ...(q.additional ?? [])].map((g) => goals[g.goal]).join(' · '),
+    ...(q.course ? { course: q.course, courseLabel: courseLabels[q.course] } : {}),
     requestId: q.requestId,
     release: trip.version,
     recommendedPlanId: trip.recommendedPlanId,
@@ -53,6 +54,7 @@ function selectedPlan(q, optionId) {
           .filter((name) => name && !s.title.includes(name));
         return {
           activityId: s.activityId,
+          ...(q.course && s.courseReason ? { courseReason: s.courseReason } : {}),
           occurrenceId: s.occurrenceId,
           companyIds: s.companyIds,
           evidence: s.evidence.map((entry) => ({
@@ -65,7 +67,11 @@ function selectedPlan(q, optionId) {
           end: toHHMM(s.end),
           timeKind: s.timeKind,
           title: [...companies, s.title].join(' · '),
-          admission: trip.checks.find((c) => c.id === s.activityId)?.program?.admission ?? '공개 전시 구역',
+          admission: trip.checks.find((c) => c.id === s.activityId)?.program?.admission ??
+            (s.occurrenceId
+              ? CES_DATASET.activities.find((activity) => activity.id === s.activityId)?.facts.program?.admission ??
+                '입장 조건 확인 필요'
+              : '공개 전시 구역'),
           place:
             s.place.official || [s.place.building, s.place.floor, s.place.booth].filter(Boolean).join(' · '),
           questions: s.evidence.length ? s.evidence.map((e) => e.question) : [s.question],

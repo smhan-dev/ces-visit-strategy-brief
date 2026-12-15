@@ -147,6 +147,13 @@ export function reviewRequired(
   );
 }
 
+export const courseLabels = {
+  business: '사업 기회 탐색',
+  industry: '산업·기술 탐색',
+  overview: 'CES 종합 관람',
+} as const;
+export type PlanCourse = keyof typeof courseLabels;
+
 interface StoredPlanPrice {
   knownLower: number | null;
   confirmedUpper: number | null;
@@ -188,6 +195,8 @@ export interface PlanRecord {
   review: boolean;
   label: string;
   purpose: string;
+  course?: PlanCourse;
+  courseLabel?: string;
   release?: Record<string, string>;
   ledger: string;
   rules: string;
@@ -198,6 +207,7 @@ export interface PlanRecord {
   withExternal?: StoredPlanPrice | null;
   stops: {
     activityId: string;
+    courseReason?: string;
     occurrenceId?: string;
     evidence?: StoredPlanEvidence[];
     sources?: StoredPlanSource[];
