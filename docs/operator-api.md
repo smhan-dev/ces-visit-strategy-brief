@@ -90,7 +90,7 @@ npm run operator:staff -- reviewer@example.org --roles=review,assign,consult,inv
 
 ## 행사 자료 검토와 갱신
 
-통합 검수 기준은 엔진 8c06fef와 데이터 4f2acb8입니다. 식별값은 원장 커밋, 엔진 규칙 2026-12-14.6, 자료 내용 표식, 신청 분류 버전과 행사 회차·시간대·통화입니다. 버전 전체가 맞을 때만 같은 계산 결과로 간주합니다. 이전에 저장한 상담은 당시 가격과 일정을 그대로 표시합니다.
+현재 검수 기준은 원장 cd178da와 계산 규칙 2026-12-15.2입니다. 실행 중인 버전은 `src/events/ces2027/request.ts`의 `cesVersion`으로 확인합니다. 식별값은 원장 커밋, 엔진 규칙, 자료 내용 표식, 신청 분류 버전과 행사 회차·시간대·통화입니다. 버전 전체가 맞을 때만 같은 계산 결과로 간주합니다. 이전에 저장한 상담은 당시 가격과 일정을 그대로 표시합니다.
 
 ### 비개발자 검토 절차
 
@@ -120,3 +120,10 @@ npm run operator:staff -- reviewer@example.org --roles=review,assign,consult,inv
 | POST /admin/event-changes/{id}/decision | decision(approved/returned/cancelled)과 처리 사유 reason |
 | GET /admin/event-changes/{id}/handoff | 현행판 기준 승인된 변경에 한해 공개 사실 인계용 파일 제공 |
 | POST /admin/event-changes/{id}/verify | 새 원장과 가정한 자료가 일치하는지 확인한 후 실제 반영 이력 저장 |
+
+
+## 방문 후보와 상담 기록
+
+- 주목적을 충족하는 방문이 없을 때 `planCesRequest`는 `discovery`에 최대 세 곳을 제공합니다. 이 값은 고객 화면에서 살펴보는 전시 정보입니다. 고객이 담으면 기업별 방문 ID가 선택 활동으로 들어갑니다. 필수 일정과 가격, 주목적 충족 여부를 다시 판단합니다. 부스 선택 자체로 거래 의사나 미팅이 확인되지는 않습니다.
+- 저장 시 서버에서 다시 계산한 방문만 기록합니다. 공유 기록의 `stops[].evidence`와 `sources`는 저장 당시 근거입니다. `externalTickets`는 별도 입장권 요청, `externalConflicts`는 저장 일정과 겹치는 항목입니다. `withExternal`은 추가로 결제할 외부 행사 비용까지 포함한 비교용 합계입니다. 기존 입장비와 더하지 않습니다. `null`이면 따로 합계를 제시하지 않습니다.
+- 이전 기록에서 누락된 근거와 합계는 새 자료로 채우지 않습니다. 변동 이후 새 방문안을 만들면 새 기준이 적용됩니다.

@@ -174,6 +174,25 @@ try {
           assert.match(await body(), name === 'japan' ? /일본/ : /미국/);
           if (name === 'noLocation') assert.match(await $('main').textContent(), /TD Synnex/);
           else assert.match(await body(), /근거가 부족/);
+          const picks = $('.discovery article');
+          assert.ok(await picks.count() > 0 && await picks.count() <= 3);
+          const first = picks.first();
+          const company = await first.locator('h3').innerText();
+          const add = $('.discovery-action button');
+          assert.ok(await add.isDisabled());
+          assert.ok(await first.locator('a[href^="https://"]').count() >= 2);
+          await click(first.locator('label'));
+          assert.ok(await add.isEnabled());
+          assert.equal(await $('.pc-stop').count(), 0);
+          await click(add);
+          await $('.verdict-kicker').filter({ hasText: '주목적 미충족' }).first().waitFor();
+          assert.ok((await body()).includes(company));
+          assert.ok(await $('.pc-stop').count() > 0);
+          assert.doesNotMatch(await body(), /추천 패스/);
+          await shot('explore-selected');
+          await page.reload();
+          await $('.pc-stop').first().waitFor();
+          assert.ok((await body()).includes(company));
         } else if (name === 'warehouse') {
           assert.match(await body(), /창고 운영/);
           assert.doesNotMatch(await $('main').textContent(), /P161/);

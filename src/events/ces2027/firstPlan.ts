@@ -1,3 +1,4 @@
+import { discoverExhibits } from './discovery.js';
 import { toMin } from '../../engine/time.js';
 import { EVENT, PLAN_CONFIG } from '../../config.js';
 import { createShared, transfer, type Placed } from '../../engine/schedule.js';
@@ -22,9 +23,14 @@ const risks = (p: TripPlan) =>
 
 function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof accessDataset>): VisitPolicy {
   const booths = new Set(dataset.activities.filter((a) => a.type === 'booth').map((a) => a.id));
+  const requested = n.targets.map((t) => t.refId);
+  // Request normalization already limits manual scheduling to selected visits.
+  // Score those visits against the declared purpose when comparing passes.
   const coverageOrder = objectiveOrder(
-    q.mode === 'manual' ? [{ rank: 1, activityIds: n.targets.map((t) => t.refId) }] : n.goals,
-    n.targets.map((t) => t.refId),
+    q.mode === 'manual' && q.primary.goal === 'activities'
+      ? [{ rank: 1, activityIds: requested }]
+      : n.goals,
+    requested,
   );
   function coverage(ids: string[]) {
     const counts = coverageOrder(ids);
@@ -517,6 +523,12 @@ export function planCesRequest(q: CesRequest) {
     }
     if (!primaryMet) {
       if (
+        q.mode === 'manual' &&
+        q.primary.goal !== 'activities' &&
+        !n.targets.some((t) => primaryIds.has(t.refId))
+      )
+        return '주목적에 맞는 활동을 직접 선택하거나 방문 목적을 수정하십시오.';
+      if (
         checks.some(
           (c) =>
             primaryIds.has(c.id) &&
@@ -549,6 +561,9 @@ export function planCesRequest(q: CesRequest) {
     requestId: q.requestId,
     registrationDate: n.brief(n.dates[0]!).registrationDate,
     primaryStatus,
+    discovery: !primaryMet || !plans.length
+      ? discoverExhibits(q, n, base ? idsOf(base) : [])
+      : null,
     priceEvidence: passFacts,
     goals: n.goals,
     objectives,

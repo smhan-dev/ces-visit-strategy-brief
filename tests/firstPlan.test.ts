@@ -4,6 +4,7 @@ import { cesVersion, planCesRequest, cesChoices, type CesRequest } from '../src/
 import { profileVocabulary } from '../src/headless/index.js';
 import { visitChoices } from '../src/events/ces2027/visits.js';
 import type { Target } from '../src/engine/types.js';
+import { planPrimaryStatus, reviewRequired } from '../src/api/contracts.js';
 
 const day = { date: '2027-01-07', availStart: '09:00', availEnd: '17:00' } as const;
 const audio = { goal: 'integrate', products: ['audio'] } as const;
@@ -156,6 +157,11 @@ it('차량 센서 검증은 자동 dSPACE와 직접 지정한 EY의 비용이 �
   const p = plan(manual, 'standard');
   assert.equal(manual.primaryStatus, 'unmet');
   assert.equal(manual.additionalOnly, false);
+  assert.equal(manual.recommendedPlanId, null);
+  assert.equal(manual.recommendationState, 'partial');
+  assert.equal(manual.decision.previewPlanId, p.id);
+  assert.ok(!p.selectable && reviewRequired(manual, p));
+  assert.match(manual.nextAction!, /주목적에 맞는 활동을 직접 선택/);
   assert.deepEqual(p.objectives[0]!.activityIds, []);
   assert.deepEqual(p.days[0]!.activityIds, ['session-ey-disposable-car']);
   assert.deepEqual(p.missedMust, []);
@@ -163,22 +169,38 @@ it('차량 센서 검증은 자동 dSPACE와 직접 지정한 EY의 비용이 �
   assert.equal(plan(auto).price.confirmedUpper, 350);
 });
 it('E10 수동 기본안의 추가 목적만 충족한 상태와 유료 대안의 주목적 충족을 구분합니다', () => {
-  const t = run({
+  const request: Partial<CesRequest> = {
     mode: 'manual',
     primary: topic('Food Tech'),
     additional: [topic('Lifestyle')],
     targets: [talk(free, 'nice'), talk(paid, 'nice')],
-  });
-  assert.equal(t.additionalOnly, true);
-  assert.equal(t.primaryStatus, 'unmet');
+  };
+  const t = run(request);
+  assert.equal(t.recommendedPlanId, null);
+  assert.equal(t.recommendationState, 'check-price');
+  assert.equal(t.decision.previewPlanId, 'tracks');
+  assert.equal(t.primaryStatus, 'covered');
+  assert.equal(t.additionalOnly, false);
+  assert.deepEqual(t.decision.priceChecks, [
+    { id: 'tracks', maxAdditional: null, breakEven: 1400, against: 'premium' },
+  ]);
+  assert.match(t.nextAction!, /추가 금액/);
   const standard = plan(t, 'standard');
+  const tracks = plan(t, 'tracks');
   const premium = plan(t, 'premium');
+  assert.equal(planPrimaryStatus(standard), 'unmet');
   assert.deepEqual(standard.objectives.map((o) => o.activityIds), [[], [free]]);
+  assert.equal(standard.price.confirmedUpper, 350);
+  assert.ok(!standard.selectable && reviewRequired(t, standard));
+  assert.deepEqual(tracks.objectives.map((o) => o.activityIds), [[paid], []]);
+  assert.equal(tracks.price.confirmedUpper, null);
+  assert.ok(!tracks.selectable && reviewRequired(t, tracks));
   assert.deepEqual(premium.objectives.map((o) => o.activityIds), [[paid], []]);
   assert.equal(premium.price.confirmedUpper, 1750);
-  assert.ok(premium.selectable);
-  assert.equal(plan(t, 'tracks').price.confirmedUpper, null);
-  assert.ok(!plan(t, 'tracks').selectable);
+  assert.ok(premium.selectable && !reviewRequired(t, premium));
+  const capped = run({ ...request, budgetPolicy: 'limit', budgetUsd: 350 });
+  assert.equal(capped.recommendedPlanId, null);
+  assert.ok(!plan(capped, 'standard').selectable && !plan(capped, 'premium').selectable);
 });
 it('E11·22 무료 발표와 유료 교체안에서 실제 트랙만 청구', () => {
   const t = run({ primary: topic('Robotics') });

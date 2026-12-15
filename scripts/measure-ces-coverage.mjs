@@ -9,7 +9,7 @@ import { visitChoices } from '../.test-build/src/events/ces2027/visits.js';
 
 // The calculation version is assigned at integration. Distinguish same-version local revisions too.
 const fingerprint = createHash('sha256');
-for (const name of ['dayPlan', 'firstPlan', 'intent', 'trip']) {
+for (const name of ['dayPlan', 'firstPlan', 'intent', 'trip', 'discovery']) {
   fingerprint.update(readFileSync(new URL('../.test-build/src/events/ces2027/' + name + '.js', import.meta.url)));
 }
 const calculation = fingerprint.digest('hex');
@@ -101,7 +101,19 @@ function measure(q) {
     assert.ok(recommended?.selectable && recommended.price.confirmedUpper !== null
       && recommended.objectives.some(o => o.rank === 1 && o.activityIds.length), q.requestId);
   }
+  if (t.discovery) {
+    const { picks } = t.discovery;
+    assert.ok(picks.length > 0 && picks.length <= 3);
+    assert.equal(new Set(picks.map(c => c.activityId)).size, picks.length);
+    for (const c of picks) {
+      assert.ok(c.product.section && c.product.source && c.map && c.slots.length);
+      assert.ok(visitChoices(c.companyId).some(v => v.id === c.visitId && v.activityId === c.activityId));
+    }
+  }
   return {
+    discovery: t.discovery?.picks.map(p => ({
+      companyId: p.companyId, activityId: p.activityId, basis: p.tier, field: p.field,
+    })) ?? [],
     id: q.requestId, direct: candidates('direct'), conditional: candidates('conditional'),
     publicBooths: unique(t.companyVisits.flatMap(v => v.activityId ? [v.activityId] : [])),
     previewBooths: booths(preview), recommendedBooths: booths(recommended),
@@ -123,6 +135,10 @@ function count(rows) {
     previewBooth: n(r => r.previewBooths.length), recommendedBooth: n(r => r.recommendedBooths.length),
     covered: n(r => r.primary === 'covered'), partial: n(r => r.primary === 'partial'),
     unmet: n(r => r.primary === 'unmet'), noRecommendation: n(r => !r.recommended),
+    discovery: n(r => r.discovery?.length),
+    productDiscovery: n(r => r.discovery?.some(p => p.basis === 0)),
+    emptyWithDiscovery: n(r => !r.plans.length && r.discovery?.length),
+    noVisitOrDiscovery: n(r => !r.previewBooths.length && !r.discovery?.length),
     noPlan: n(r => !r.plans.length), reviewOnly: n(r => r.plans.length && !r.plans.some(p => p.selectable)),
     priceHold: n(r => r.decision === 'check-price'),
     unknownOption: n(r => r.plans.some(p => p.state === 'unconfirmed')),
@@ -133,6 +149,26 @@ const panel = results.slice(0, size);
 const byGoal = Object.fromEntries([...new Set(panel.map(r => r.id.split('/')[1]))].map(goal =>
   [goal, count(panel.filter(r => r.id.split('/')[1] === goal))]));
 const summary = count(panel);
+// Recalculate the same conditions after explicit selection. Do not count browsing as success.
+const selections = [];
+for (const [i, row] of panel.entries()) {
+  if (row.plans.length || !row.discovery.length) continue;
+  const q = cases[i];
+  for (const subset of [row.discovery.slice(0, 1), row.discovery]) {
+    const targets = subset.map(c => ({
+      kind: 'booth', priority: 'nice',
+      refId: visitChoices(c.companyId).find(v => v.activityId === c.activityId).id,
+    }));
+    const t = planCesRequest({ ...q, version: cesVersion, targets: [...(q.targets ?? []), ...targets] });
+    const p = t.plans.find(p => p.id === t.decision.previewPlanId);
+    const stops = p?.days.flatMap(day => day.stops) ?? [];
+    assert.equal(t.recommendedPlanId, null, row.id);
+    assert.equal(t.primaryStatus, 'unmet', row.id);
+    assert.ok(!p?.selectable, row.id);
+    assert.ok(stops.every(s => subset.some(c => c.activityId === s.activityId && s.companyIds.includes(c.companyId))), row.id);
+    selections.push({id: row.id, chosen: subset.length, placed: stops.length});
+  }
+}
 let comparison;
 if (process.argv[2]) {
   const before = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -141,7 +177,7 @@ if (process.argv[2]) {
   assert.deepEqual(before.results.map(r => r.id), results.map(r => r.id));
   comparison = {
     version: before.version, calculation: before.calculation,
-    delta: Object.fromEntries(Object.entries(summary).map(([k, v]) => [k, v - before.summary[k]])),
+    delta: Object.fromEntries(Object.entries(summary).map(([k, v]) => [k, before.summary[k] == null ? null : v - before.summary[k]])),
     changed: results.flatMap((r, i) => {
       const fields = Object.keys(r).filter(k => JSON.stringify(r[k]) !== JSON.stringify(before.results[i][k]));
       return fields.length ? [{ id: r.id, fields }] : [];
@@ -149,4 +185,4 @@ if (process.argv[2]) {
   };
 }
 console.log(JSON.stringify({ version: cesVersion, calculation, size, summary, byGoal, controls: count(results.slice(size)),
-  comparison, cases, results }, null, 2));
+  comparison, cases, results, selections }, null, 2));

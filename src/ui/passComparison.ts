@@ -149,7 +149,7 @@ function display(ctx: ViewContext, final: boolean, first = false) {
       error.message.replace(/^[a-zA-Z]+ · /, '').replace(/ (?:CES27-|ces27-|session-|booth-)\S+$/, ''),
     );
   }
-  if (!trip.plans.length && submitted) return missing(trip, ctx);
+  if (!trip.plans.length && (submitted || trip.discovery)) return missing(trip, ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
   return multiDayResult(trip, signature, ctx, final, first);
 }

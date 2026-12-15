@@ -31,7 +31,7 @@ export const cesVersion = {
   editionId: 'ces-2027',
   ledger: 'cd178da1f2874593cbc83822b2b023b1479526c7',
   vocabulary: profileVocabulary.version,
-  rules: '2026-12-15.1',
+  rules: '2026-12-15.2',
   snapshot: snapshotId([
     CES_COMPANY_CATALOG,
     CES_DATASET,

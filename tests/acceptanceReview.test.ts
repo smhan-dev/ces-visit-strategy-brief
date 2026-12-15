@@ -3,6 +3,7 @@ import { it } from 'node:test';
 import { cesVersion, planCesRequest, type CesRequest } from '../src/events/ces2027/headless.js';
 import { programRows } from '../src/events/ces2027/programFacts.js';
 import { productFor } from '../src/events/ces2027/program.js';
+import { reviewRequired } from '../src/api/contracts.js';
 
 const date = '2027-01-07';
 const six = { date: '2027-01-06' } as const;
@@ -81,9 +82,16 @@ it('대표단 할인액과 정가를 함께 제공하고 조건부 초과액을 
 it('수동 일정은 직접 담은 발표만 배치하고 자동 모드에서는 주목적을 보존합니다', () => {
   const t = run({ mode: 'manual', visitDays: [six], targets: [talk(ey)] });
   assert.equal(t.primaryStatus, 'unmet');
-  const p = recommended(t);
+  assert.equal(t.recommendedPlanId, null);
+  const p = t.plans.find(({ id }) => id === t.decision.previewPlanId)!;
+  assert.ok(reviewRequired(t, p) && !p.selectable);
   assert.deepEqual(p.days[0]!.activityIds, ['session-ey-disposable-car']);
   assert.ok(p.days[0]!.stops[0]!.mismatch);
+  const chosen = run({ mode: 'manual', primary: direct, visitDays: [six], targets: [talk(ey)] });
+  const chosenPass = recommended(chosen);
+  assert.ok(!reviewRequired(chosen, chosenPass));
+  assert.deepEqual(chosenPass.days[0]!.activityIds, p.days[0]!.activityIds);
+  assert.equal(chosenPass.price.confirmedUpper, 350);
   const paid = run({
     visitDays: [six],
     primary: { goal: 'validate', products: ['vehicle-sensor'] },
@@ -241,7 +249,8 @@ it('수동 공동관의 목적 충족과 근거는 직접 지정한 기업 범�
     assert.ok(stop.mismatch);
     assert.ok(!stop.reasons.includes(only.goals[0]!.note));
   }
-  assert.ok(recommended(only).selectable);
+  assert.equal(only.recommendedPlanId, null);
+  assert.equal(only.plans.find(({ id }) => id === only.decision.previewPlanId)?.selectable, false);
   assert.equal(manual([company(legato)]).primaryStatus, 'covered');
   for (const targets of [[company(legato), company(leyden)], [company(leyden), company(legato)], [shared]]) {
     const t = manual(targets);
@@ -261,8 +270,10 @@ it('수동 공동관의 목적 충족과 근거는 직접 지정한 기업 범�
   });
   assert.equal(mixed.primaryStatus, 'unmet');
   assert.ok(mixed.additionalOnly);
+  assert.equal(mixed.recommendedPlanId, null);
   assert.deepEqual(
-    recommended(mixed).days.flatMap((d) => d.stops.map((s) => s.companyIds)),
+    mixed.plans.find(({ id }) => id === mixed.decision.previewPlanId)!.days
+      .flatMap((d) => d.stops.map((s) => s.companyIds)),
     [[leyden]],
   );
 });

@@ -13,6 +13,7 @@ export interface VisitChoice {
   note: string;
   sources: {label: string; url: string}[];
   activityId?: string;
+  shared?: boolean;
 }
 
 /**
@@ -47,7 +48,7 @@ for (const record of visitFacts) {
     list.push({id, companyId: record.id, companyName: company.name, label,
       note: place.site + (place.zone ? place.shared ? ' · 공동 배정 위치까지 안내합니다. 기업별 상담 위치와 담당자 참석은 미확인입니다.' : ' · 전시 구역 방문이 가능합니다. 담당자 참석은 미확인입니다.'
         : ' · 개별 입장 조건과 방문 시각은 주최 측 또는 기업에 확인해야 합니다.'),
-      sources, activityId});
+      sources, activityId, shared: place.shared});
     if (activityId && place.zone && !legacy && !stops.has(activityId)) {
       const title = place.shared ? label : company.name + ' · ' + label;
       stops.set(activityId, {id: activityId, type: 'booth', facts: {

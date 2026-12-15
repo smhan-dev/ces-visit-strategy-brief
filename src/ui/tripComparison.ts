@@ -1,3 +1,4 @@
+import { discoveryPanel } from './discovery.js';
 import { api, errorText, getAccess, serverMode } from '../api/client.js';
 import { planPrimaryStatus, reviewRequired } from '../api/contracts.js';
 import { plannerSteps } from './layout.js';
@@ -839,6 +840,11 @@ export function multiDayResult(
         ? [h('p', { class: 'small' }, '보유 항목 · ' + p.pass.alreadyPurchased.join(', '))]
         : []),
       pendingNotice(trip, p) ?? '',
+      !final && trip.discovery && planPrimaryStatus(p) === 'unmet'
+        ? h('details', { class: 'discovery-more no-print', open: !p.days.some(d => d.stops.length) },
+            h('summary', null, '둘러볼 만한 부스 ' + trip.discovery.picks.length + '곳 보기'),
+            discoveryPanel(trip, ctx, !!survey))
+        : '',
       p.objectives.some((o) => o.market || o.standard || o.requiredUse) ? scopeRows(p.objectives) : '',
       survey && !final ? (educationOptions(trip) ?? '') : '',
       firstView

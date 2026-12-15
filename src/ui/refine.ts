@@ -1,3 +1,4 @@
+import { discoveryPanel } from './discovery.js';
 import { useLabel } from './useLabels.js';
 import { appHref } from '../base.js';
 import { DATE_SHORT } from '../data/labels.js';
@@ -188,11 +189,20 @@ export function missing(t: Trip, ctx: ViewContext) {
   const q = surveyRequest();
   const distribution =
     q?.primary.goal === 'distribute' && !t.goals.some((g) => g.rank === 1 && g.direct.length);
-  const title = distribution
+  const gap = distribution
     ? '판매 대행사를 확인할 근거가 부족합니다.'
     : t.goals.some((g) => g.direct.length && !g.activityIds.length)
       ? '기업은 확인했지만 방문 장소는 미확인입니다.'
       : '방문안을 구성하려면 확인이 필요합니다.';
+  const unmet = distribution ? gap :
+    q?.primary.goal === 'buy' || q?.primary.goal === 'supply'
+      ? '해당 제품을 구매할 의사가 확인된 기업은 아직 찾지 못했습니다.'
+      : t.goals.some(g => g.rank === 1 && g.direct.length && !g.activityIds.length)
+        ? '목적에 맞는 기업은 확인했지만 공개 방문 장소는 미확인입니다.'
+        : t.nextAction ?? '방문 날짜와 입장 조건을 확인하십시오.';
+  const title = !t.discovery ? gap : t.discovery.outside ? '전시장 운영일과 시간을 확인하십시오.'
+    : t.discovery.general ? 'CES 주요 전시 분야를 살펴보십시오.'
+    : '관련 제품을 살펴볼 부스 ' + t.discovery.picks.length + '곳입니다.';
   const detail = distribution
     ? [q?.primary.markets?.join('·'), q?.primary.products?.map((k) => labels[k]).join('·')]
         .filter(Boolean)
@@ -219,13 +229,14 @@ export function missing(t: Trip, ctx: ViewContext) {
               h('span', null, detail || surveySummary()),
             ),
             h('h1', null, title),
-            h('p', null, t.nextAction ?? '방문 날짜와 입장 조건을 확인하십시오.'),
+            h('p', null, t.discovery ? unmet : t.nextAction ?? '방문 날짜와 입장 조건을 확인하십시오.'),
           ),
         ),
       ),
       h(
         'div',
         { class: 'wrap pc-page pc-proposal no-matches' },
+        discoveryPanel(t, ctx, !!q),
         h('div', { class: 'matrix-heading' }, h('h2', null, '방문 조건 조정')),
         t.decision.baseMissedGoals.map((r) => h('p', null, activityTitle(r.id), ' · ', r.reason)),
         h(
