@@ -1,3 +1,4 @@
+import type { CourseKind } from './courseCandidates.js';
 import { EVENT, registrationToday } from '../../config.js';
 import { isIsoDate, isValidHHMM } from '../../engine/time.js';
 import { mergeTargets } from '../../engine/scoring.js';
@@ -31,7 +32,7 @@ export const cesVersion = {
   editionId: 'ces-2027',
   ledger: 'cd178da1f2874593cbc83822b2b023b1479526c7',
   vocabulary: profileVocabulary.version,
-  rules: '2026-12-15.2',
+  rules: '2026-12-15.3',
   snapshot: snapshotId([
     CES_COMPANY_CATALOG,
     CES_DATASET,
@@ -67,6 +68,7 @@ export interface CesRequest {
   excludedActivities?: string[];
   targets?: Target[];
   mode?: 'auto' | 'manual';
+  course?: CourseKind;
   role?: Brief['role'];
   density?: 'highlights' | 'variety';
   preference?: 'booth' | 'session' | 'balanced';
@@ -134,6 +136,8 @@ export function normalizeRequest(q: CesRequest) {
   if (q.density !== undefined && !['variety', 'highlights'].includes(q.density))
     throw new RangeError('density · 일정 선호를 확인하십시오.');
   if (!q.primary?.goal) throw new RangeError('primary · 주목적을 선택하십시오.');
+  if (q.course !== undefined && (q.mode === 'manual' || !['business', 'industry', 'overview'].includes(q.course)))
+    throw new RangeError('course · 자동 관람 코스와 직접 지정 방식을 확인하십시오.');
   if (q.mode && !['manual', 'auto'].includes(q.mode))
     throw new RangeError('mode · 추천 방식을 확인하십시오.');
   if (

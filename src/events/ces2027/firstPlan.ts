@@ -1,3 +1,4 @@
+import { courseCandidates } from './courseCandidates.js';
 import { discoverExhibits } from './discovery.js';
 import { toMin } from '../../engine/time.js';
 import { EVENT, PLAN_CONFIG } from '../../config.js';
@@ -14,6 +15,7 @@ import { programRows } from './programFacts.js';
 import { exhibitHours } from './visitFacts.js';
 import { passFacts } from './passFacts.js';
 
+export const courseReviewNotice = '관람을 위한 제안입니다. 요청하신 사업 목적에 부합하는지는 별도 확인이 필요합니다.';
 const registrations = CES_COMPANY_CATALOG.registrations;
 const choices = registrations.flatMap((c) => visitChoices(c.id));
 const rows = new Map(programRows.map((row) => [row.id, row]));
@@ -21,8 +23,9 @@ const idsOf = (p: TripPlan) => p.days.flatMap((day) => day.activityIds);
 const risks = (p: TripPlan) =>
   p.days.flatMap((d) => d.stops.filter((s) => s.isMust && s.movement?.status === 'unknown'));
 
-function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof accessDataset>): VisitPolicy {
+function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof accessDataset>, leads: Set<string>): VisitPolicy {
   const booths = new Set(dataset.activities.filter((a) => a.type === 'booth').map((a) => a.id));
+  const zones = new Map(dataset.activities.map(a => [a.id, a.facts.venue.zone]));
   const requested = n.targets.map((t) => t.refId);
   // Request normalization already limits manual scheduling to selected visits.
   // Score those visits against the declared purpose when comparing passes.
@@ -44,7 +47,11 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
           : q.preference === 'balanced'
             ? Number(boothCount > 0 && sessionCount > 0)
             : 0;
-    return [...counts, -preferred];
+    if (!q.course) return [...counts, -preferred];
+    // A course is ranked by the visitor's choices first, then its own shortlist.
+    // The first merit entry always measures the original primary purpose.
+    const roleVisit = q.course === 'business' && ids.some(id => leads.has(id));
+    return [...counts, -Number(roleVisit), -preferred, -ids.length, ids.reduce((sum, id) => sum + (n.ranks.get(id) ?? 0), 0)];
   }
   return {
     shared: createShared(),
@@ -56,6 +63,11 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
     pendingMust: n.pending.filter((p) => p.required).map(({ id, reason }) => ({ id, reason })),
     preference(ids, days) {
       const order = coverage(ids);
+      if (q.course) {
+        const changes = days.reduce((sum, day) => sum + Math.max(0, new Set(day.map(id => zones.get(id))).size - 1), 0);
+        order.push(-days.filter(day => day.length).length, changes, Math.max(...days.map(day => day.length)));
+        return order;
+      }
       if (q.density === 'highlights') order.push(ids.length);
       if (q.density === 'variety') order.push(-ids.length);
       order.push(-days.filter((d) => d.length).length);
@@ -71,7 +83,11 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
     },
     blockers(p) {
       const reasons: string[] = [];
-      if (!coverage(idsOf(p))[0]) reasons.push('주목적에 해당하는 직접 방문 기회가 없습니다.');
+      if (!coverage(idsOf(p))[0]) reasons.push(q.course
+        ? courseReviewNotice
+        : '주목적에 해당하는 직접 방문 기회가 없습니다.');
+      if (q.course && !risks(p).length && p.days.some(d => d.stops.some(s => s.movement?.status === 'unknown')))
+        reasons.push('구간별 이동시간을 확인한 뒤 방문 순서를 확정하십시오.');
       if (risks(p).length) reasons.push('필수 방문지까지의 전체 이동시간을 확인해야 합니다.');
       return reasons;
     },
@@ -158,7 +174,34 @@ export function planCesRequest(q: CesRequest) {
   const n = normalizeRequest(q);
   const dataset = accessDataset(n.brief(n.dates[0]!), undefined, undefined, n.externalWindows);
   const byId = new Map(dataset.activities.map((a) => [a.id, a]));
-  const rules = planningRules(q, n, dataset);
+  const suggestions = new Map((q.course ? courseCandidates(q, n, q.course) : []).map(c => [c.activityId, c]));
+  if (q.course) {
+    // Automatic stops never enter the customer's explicit targets. Recompute on the
+    // server from the course key and constrain shared booths to the chosen exhibitor.
+    n.ranks.clear();
+    for (const [id, c] of suggestions) {
+      const a = byId.get(id);
+      if (!a || a.facts.access.kind !== 'standard' || n.targets.some(t => t.refId === id))
+        throw new RangeError('course · 자동 관람 활동의 입장 조건과 중복을 확인하십시오.');
+      if (a.type === 'booth') {
+        if (!c.companyId || n.excluded.includes(c.companyId) ||
+            !visitChoices(c.companyId).some(v => v.id === c.visitId && v.activityId === id))
+          throw new RangeError('course · 관람 기업과 배정 장소를 확인하십시오.');
+        n.selectedCompanies.set(id, new Set([c.companyId]));
+      }
+      n.ranks.set(id, n.ranks.size + 1);
+      n.reasons.set(id, [c.reason]);
+    }
+    for (const goal of n.goals) {
+      if (goal.goal === 'activities') continue;
+      goal.activityIds = goal.activityIds.filter(id => {
+        const occupants = n.selectedCompanies.get(id);
+        return !occupants || goal.companyIds.some(company => occupants.has(company));
+      });
+    }
+  }
+  const leads = new Set([...suggestions].filter(([, c]) => c.basis === 'role').map(([id]) => id));
+  const rules = planningRules(q, n, dataset, leads);
   const candidates = new Set([...n.ranks.keys(), ...n.targets.map((t) => t.refId)]);
   const active = n.dates.filter((d) =>
     [...candidates].some((id) => evaluateEligibility(byId.get(id)!, n.brief(d), PLAN_CONFIG).eligible),
@@ -207,7 +250,7 @@ export function planCesRequest(q: CesRequest) {
     ...[...n.selectedCompanies.values()].flatMap((set) => [...set]),
   ]);
   const companyVisits = choices.filter((v) => {
-    const occupants = q.mode === 'manual' && v.activityId ? n.selectedCompanies.get(v.activityId) : undefined;
+    const occupants = (q.mode === 'manual' || q.course) && v.activityId ? n.selectedCompanies.get(v.activityId) : undefined;
     return occupants ? occupants.has(v.companyId) : companies.has(v.companyId);
   });
   const plans = trip.plans
@@ -259,7 +302,8 @@ export function planCesRequest(q: CesRequest) {
               });
             }
           }
-          if (s.isMust || s.isNice)
+          const suggestion = suggestions.get(s.activityId);
+          if (s.isMust || s.isNice || suggestion?.companyId)
             for (const companyId of companyIds) {
               if (evidence.some((entry) => entry.companyId === companyId)) continue;
               const company = registrations.find((c) => c.id === companyId);
@@ -272,8 +316,8 @@ export function planCesRequest(q: CesRequest) {
                   market: undefined,
                   standard: undefined,
                   requiredUse: undefined,
-                  question: '현장에서 확인할 수 있는 제품과 후속 문의 방법은 무엇입니까?',
-                  source: company.product,
+                  question: suggestion?.question ?? '현장에서 확인할 수 있는 제품과 후속 문의 방법은 무엇입니까?',
+                  source: suggestion?.evidence ?? company.product,
                 });
             }
           const row = f.program && rows.get(f.program.id);
@@ -291,6 +335,9 @@ export function planCesRequest(q: CesRequest) {
           const mismatch = (s.isNice || s.isMust) && !matched && q.primary.goal !== 'activities';
           return {
             ...s,
+            courseReason: suggestion?.reason,
+            courseBasis: suggestion?.basis,
+            question: suggestion?.question ?? s.question,
             mismatch: mismatch
               ? '직접 지정한 방문입니다. 현재 목적에 대한 직접 근거를 확인해야 합니다.'
               : null,
@@ -301,7 +348,8 @@ export function planCesRequest(q: CesRequest) {
             evidence,
             occurrenceId: f.program?.id,
             topicReview: row?.generalTrends,
-            sources: f.sources,
+            sources: suggestion && assigned.length ? [...f.sources, ...assigned.flatMap(v => v.sources)
+              .filter(source => !f.sources.some(s => s.url === source.url))] : f.sources,
             checked: f.verifiedAt,
             place: {
               id: placeId,
@@ -461,7 +509,7 @@ export function planCesRequest(q: CesRequest) {
     });
   const rankedDates = proposed.flatMap((t) => {
     const best = preview(t);
-    if (!best?.merit[0]) return [];
+    if (!best || (!best.merit[0] && !(q.course && idsOf(best).length))) return [];
     return [
       {
         dates: best.days.filter((d) => d.stops.length).map((d) => d.date),
@@ -522,6 +570,15 @@ export function planCesRequest(q: CesRequest) {
       if (rules.pendingMust.length) return rules.pendingMust[0]!.reason;
     }
     if (!primaryMet) {
+      if (q.course && base && idsOf(base).length) {
+        if (base.missedMust.length) return base.missedMust[0]!.reason;
+        if (base.price.state === 'over-limit') return '입장 예산 상한을 확인하십시오.';
+        if (!n.fixed) return '제안한 관람일을 확인하고 방문 날짜를 선택하십시오.';
+        if (q.heldPass === 'unknown') return '보유 패스를 확인하면 입장비를 다시 계산합니다.';
+        return q.course === 'business'
+          ? '사업 조건을 확인할 기업을 중심으로 구성했습니다. 거래 의향과 미팅 가능 여부는 별도 확인이 필요합니다.'
+          : '공개된 전시와 프로그램을 기준으로 구성했습니다. 기업과의 거래나 미팅은 확정되지 않았습니다.';
+      }
       if (
         q.mode === 'manual' &&
         q.primary.goal !== 'activities' &&
@@ -561,7 +618,8 @@ export function planCesRequest(q: CesRequest) {
     requestId: q.requestId,
     registrationDate: n.brief(n.dates[0]!).registrationDate,
     primaryStatus,
-    discovery: !primaryMet || !plans.length
+    course: q.course,
+    discovery: !q.course && (!primaryMet || !plans.length)
       ? discoverExhibits(q, n, base ? idsOf(base) : [])
       : null,
     priceEvidence: passFacts,
