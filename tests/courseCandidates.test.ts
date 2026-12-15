@@ -3,6 +3,7 @@ import { it } from 'node:test';
 import { PLAN_CONFIG } from '../src/config.js';
 import { evaluateEligibility } from '../src/engine/eligibility.js';
 import { courseCandidates, type CourseKind } from '../src/events/ces2027/courseCandidates.js';
+import { coursePreview, planCesCourses } from '../src/events/ces2027/courses.js';
 import { CES_DATASET } from '../src/events/ces2027/program.js';
 import { programRows } from '../src/events/ces2027/programFacts.js';
 import { normalizeRequest, type CesRequest } from '../src/events/ces2027/request.js';
@@ -39,9 +40,15 @@ it('사업 코스는 역할 확인 대상과 같은 홀의 제품 비교 방문�
     assert.equal(stop.basis, 'role');
     assert.ok(expected.some(match =>
       match.company.id === stop.companyId && match.capability.goal === 'distribute' &&
+      (!match.capability.markets?.length || match.capability.markets.includes('일본')) &&
       match.missing.every(reason => stop.reason.includes(reason)),
     ));
+    assert.match(stop.reason, /일본 시장/);
   }
+  const elsewhere = expected.filter(match => match.capability.markets?.length &&
+    !match.capability.markets.includes('일본'));
+  assert.ok(elsewhere.length);
+  assert.ok(leads.every(stop => !elsewhere.some(match => match.company.id === stop.companyId)));
   const absent = get('business', { primary: { goal: 'buy', products: ['quantum'] } });
   assert.deepEqual(absent, []);
 });
@@ -108,6 +115,32 @@ it('산업 코스는 해당 분야의 무료 발표를 고르며 동시 유료 �
   assert.deepEqual(course.map(stop => stop.activityId), ['CES27-3f5258f49d1b02b4']);
   assert.equal(course[0]!.basis, 'session');
   assert.match(course[0]!.reason, /로보틱스/);
+});
+
+it('전시 개장 전 종합은 같은 장소의 서로 다른 주제를 담아 산업 발표와 별도 코스를 만듭니다', () => {
+  const request: CesRequest = {
+    ...base,
+    primary: { goal: 'distribute', products: ['computing'] },
+    business: { sector: 'S01', item: 'P005', roles: ['R03'] },
+    visitDays: [{ ...day, date: '2027-01-05' }],
+  };
+  const courses = planCesCourses(request);
+  const stops = (kind: CourseKind) => {
+    const trip = courses.find(course => course.id === kind)?.trip;
+    assert.ok(trip);
+    return coursePreview(trip)!.days.flatMap(day => day.stops);
+  };
+  const industry = stops('industry');
+  const overview = stops('overview');
+  assert.equal(industry.length, 4);
+  assert.equal(overview.length, 4);
+  assert.ok(overview.some(stop => !industry.some(other => stop.activityId === other.activityId)));
+  const rows = overview.map(stop => programRows.find(row => row.id === stop.occurrenceId)!);
+  assert.ok(rows.every(row => row.access === '패스 포함' && row.standardExtra === 0 &&
+    row.conditions.every(condition => condition === '좌석 선착순')));
+  assert.equal(new Set(rows.map(row => row.location)).size, 1);
+  const topics = new Set(rows.flatMap(row => row.topics));
+  assert.ok(topics.has('Space Tech') && topics.has('Robotics') && topics.has('Vehicle Tech & Advanced Mobility'));
 });
 
 it('종합 코스가 날짜와 선호 일정 밀도를 지키며 공동관을 여러 번 담지 않습니다', () => {

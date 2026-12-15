@@ -66,9 +66,30 @@ export function stopPlace(st: Stop) {
   return venueText(activities.get(st.activityId)!);
 }
 
+export function stopTimeLabel(kind: string) {
+  if (kind === 'official') return '공식 시각';
+  if (kind === 'proposed') return '방문 제안';
+  return '시각 확인 필요';
+}
+
+export function stopNotes(st: Visit) {
+  const program = activities.get(st.activityId)?.facts.program;
+  const admission = program && [
+    program.admission,
+    ...program.conditions.filter((condition) => !program.admission.includes(condition)),
+  ].filter(Boolean).join(' · ');
+  return [st.courseReason, st.mismatch, admission && '입장 조건 · ' + admission]
+    .filter((text): text is string => !!text);
+}
+
 export function stopSummary(st: Visit) {
-  const a = activities.get(st.activityId)!;
-  return `${st.number}. ${rangeText(st.start, st.end)} · ${st.timeKind === 'official' ? '공식 시각' : '제안 시각'} · ${visitName(st, true)} · ${venueText(a)}`;
+  return [
+    `${st.number}. ${rangeText(st.start, st.end)}`,
+    stopTimeLabel(st.timeKind),
+    visitName(st, true),
+    stopPlace(st),
+    ...stopNotes(st),
+  ].join(' · ');
 }
 
 export function stopQuestions(st: Visit): string[] {
@@ -174,7 +195,7 @@ export function itinerary(
           null,
           rangeText(st.start, st.end),
           ' · ',
-          st.timeKind === 'official' ? '공식 시각' : '방문 제안',
+          stopTimeLabel(st.timeKind),
           ' · ',
           venueText(a),
         ),
@@ -217,7 +238,7 @@ export function itinerary(
           st.place.booth && st.companyIds.length > 2 ? h('p', null, visitName(st, true)) : null,
           stopQuestions(st).map((q) => h('p', null, q)),
           st.meetingNote ? h('p', null, '기업 담당자와의 미팅은 별도 확인이 필요합니다.') : null,
-          st.mismatch ? h('p', null, st.mismatch) : null,
+          stopNotes(st).map((text) => h('p', null, text)),
         ),
         h(
           'div',
@@ -305,7 +326,7 @@ export function itinerary(
             'p',
             { class: 'pc-time' },
             rangeText(st.start, st.end),
-            h('span', null, st.timeKind === 'official' ? '공식 시각' : '방문 제안'),
+            h('span', null, stopTimeLabel(st.timeKind)),
           ),
           h(
             'h3',
@@ -368,7 +389,9 @@ export function itinerary(
             sessionTopics[st.activityId]
               ? h('p', { class: 'phone-only official-title' }, '공식 명칭 · ', visitName(st))
               : null,
-            st.mismatch ? h('p', { class: 'phone-only' }, st.mismatch) : null,
+            stopNotes(st)
+              .filter((text) => text !== st.courseReason)
+              .map((text) => h('p', { class: text === st.mismatch ? 'phone-only' : '' }, text)),
             st.reasons.filter(text => text !== st.courseReason).map((text) => h('p', null, text)),
             st.evidence.map((e) =>
               h(

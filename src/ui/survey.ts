@@ -53,6 +53,13 @@ const journeys: Record<string, [string, Partial<Record<Intent['goal'], string>>]
   fund: ['투자 유치', { investor: '투자자 접점', pitch: '피칭 기회', 'funding-trends': '자금조달 동향' }],
   scout: ['투자 대상 발굴', { scout: '투자 대상 발굴' }],
 };
+const purposeScope: Readonly<Partial<Record<string, string>>> = {
+  buy: '구매 의향을 확인하기 어려우면 관련 업종의 관람 일정을 제안합니다. 실제 구매 의향은 기업에 확인해야 합니다.',
+  contract: '위탁 수요를 확인하기 어려우면 관련 업종의 관람 일정을 제안합니다. 실제 위탁 수요는 기업에 확인해야 합니다.',
+  compare: '공개 자료로 제품과 적용 사례를 비교합니다. 비교할 근거가 부족하면 관련 전시나 발표를 제안합니다.',
+  investor: '관련 분야의 관람 일정을 제안합니다. 투자자 미팅은 상대의 수락이 필요합니다.',
+  pitch: '관련 분야의 관람 일정을 제안합니다. 피칭 참가 자격과 신청 절차는 주최 측에 확인해야 합니다.',
+};
 const purposes = Object.fromEntries(Object.entries(journeys).map(([k, v]) => [k, v[0]]));
 const products: Labels = Object.fromEntries(Object.entries(c.targets).map(([k, v]) => [k, v.label]));
 const categories: Labels = Object.fromEntries(
@@ -580,6 +587,7 @@ export const surveyView =
         draw();
       };
       const family = journeys[g.kind];
+      const scope = purposeScope[g.goal];
       const targets = Object.entries(c.targets)
         .filter(([, v]) => (v.relatedProfileItems as readonly string[]).includes(b.item))
         .map(([k]) => k);
@@ -673,6 +681,7 @@ export const surveyView =
               set({ ...aim(g.businessId, g.kind), goal: k }),
             )
           : null,
+        scope ? note(scope) : null,
         needsProduct && origin.otherItems.length
           ? choice(
               'which-' + i,

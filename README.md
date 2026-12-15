@@ -167,4 +167,7 @@ node scripts/measure-ces-coverage.mjs > artifacts/courses/panel.json
 node scripts/check-ces-courses.mjs artifacts/courses/panel.json > artifacts/courses/courses.json
 node scripts/check-ces-course-dates.mjs artifacts/courses/panel.json > artifacts/courses/dates.json
 node scripts/compare-ces-course-quality.mjs artifacts/courses/panel.json > artifacts/courses/quality.json
+node scripts/check-ces-utility.mjs artifacts/courses/panel.json artifacts/courses/quality.json > artifacts/courses/utility.json
 ```
+
+효용 검사에서는 요청 목적의 충족과 대체 일정 제공을 별도로 집계합니다. 96건은 고정된 기술 비교용 의뢰입니다. `unsupportedTestProducts`는 설문에서 시험 대상으로 바로 선택할 수 없는 입력입니다. 추가 사례는 투자 관련 발표를 면담·피칭 수락으로 계산하지 않는지, 해당 국가 이외의 시장 근거만 있는 유통사를 그 나라의 영업 방문으로 편성하지 않는지 확인합니다. 판매·구매 의사나 고객 만족도를 측정하지 않습니다.

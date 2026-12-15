@@ -1,5 +1,6 @@
 import { DATE_SHORT } from '../data/labels.js';
 import { usd } from '../engine/format.js';
+import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 import { exhibitHours } from '../events/ces2027/visitFacts.js';
 import type { ViewContext } from '../router.js';
 import { getDraft, saveDraft } from '../store.js';
@@ -9,6 +10,7 @@ import { sourceLink } from './links.js';
 import type { Trip } from './refine.js';
 
 const reasons = ['관심 제품', '선택한 분야', '사업 품목 관련', '사업 분야 관련', '전시 분야'];
+const directoryOnly = new Set(CES_COMPANY_CATALOG.registrations.filter((company) => company.directoryOnly).map((company) => company.id));
 export function discoveryPanel(trip: Trip, ctx: ViewContext, editable: boolean) {
   const d = trip.discovery;
   if (!d) return null;
@@ -54,18 +56,19 @@ export function discoveryPanel(trip: Trip, ctx: ViewContext, editable: boolean) 
         add.disabled = !selected.size;
         add.textContent = selected.size ? '부스 ' + selected.size + '곳 담고 다시 계산' : '방문 후보 선택 후 다시 계산';
       } });
+      const registrationOnly = directoryOnly.has(c.companyId);
       return h('article', { 'data-visit': c.visitId },
         h('span', { class: 'discovery-field' }, reasons[c.tier], ' · ', c.field),
         h('h3', null, c.name),
-        h('p', null, c.product.text),
+        h('p', null, registrationOnly ? '공식 명부의 참가 분야와 부스를 확인했습니다. 구체적인 전시 제품은 별도 확인이 필요합니다.' : c.product.text),
         h('p', { class: 'discovery-place' }, c.location),
         c.shared ? h('small', null, '공동 배정 부스입니다. 기업별 위치는 현장에서 확인하십시오.') : null,
         commonSlots ? null : h('small', null, times(c), ' · 현지 시각'),
         h('div', { class: 'discovery-links' },
           sourceLink(c.floorMap ? '부스 도면' : '공식 지도', c.map),
           sourceLink('기업 등록', c.directory),
-          c.product.source !== c.directory ? sourceLink('제품 자료', c.product.source) : null),
-        c.product.checked ? h('small', null, '제품 자료 확인일 ', c.product.checked) : null,
+          !registrationOnly && c.product.source !== c.directory ? sourceLink('제품 자료', c.product.source) : null),
+        c.product.checked ? h('small', null, registrationOnly ? '행사 등록 확인일 ' : '제품 자료 확인일 ', c.product.checked) : null,
         canAdd ? h('label', null, toggle, '방문 후보로 선택') : null,
       );
     })),

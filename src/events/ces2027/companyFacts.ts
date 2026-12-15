@@ -1,5 +1,5 @@
 // 기업·전시사 원장에서 생성합니다. 조사 시점과 원문 위치를 유지합니다.
-export const checkedVersion = "2026-12-15T16:41:42+09:00 / 명부 2026-12-14";
+export const checkedVersion = "2026-12-15T17:03:13+09:00 / 명부 2026-12-14";
 export const reviewedProducts: Readonly<Record<string, string[]>> = {
   "0014V00003F0chPQAR": [
     "vehicle-software"
@@ -18492,7 +18492,26 @@ companies.push(...([
     },
     "participation": null,
     "meeting": null,
-    "business": null
+    "business": null,
+    "reviewedCapabilities": [
+      {
+        "goal": "distribute",
+        "products": [
+          "computing"
+        ],
+        "question": "Efinix 외 다른 제조사의 반도체도 일본 유통 대상으로 검토합니까? 신규 품목의 심사 절차는 무엇입니까?",
+        "evidence": {
+          "text": "Efinix는 일본 유통사로 KAGA FEI를 명시합니다. 확인 범위는 Efinix의 FPGA 제품군에 한정됩니다.",
+          "source": "https://www.efinixinc.com/jp/company-distributors.html",
+          "section": "Japan 표 · KAGA FEI Co., Ltd. · Distributor · Region: Japan",
+          "checked": "2026-12-15"
+        },
+        "markets": [
+          "일본"
+        ],
+        "supportingRole": true
+      }
+    ]
   },
   {
     "id": "001Pp00001NbuVJIAZ",
@@ -24508,6 +24527,20 @@ companies.push(...([
         "question": "햅틱 장갑 연동 프로그램에서 XR 소프트웨어 개발사의 참여 조건은 무엇입니까?",
         "evidence": {
           "text": "XR 소프트웨어 조직을 위한 햅틱 장갑 개발 협력 프로그램과 지원 경로를 안내합니다.",
+          "source": "https://senseglove.com/become-a-partner/",
+          "section": "Become a SenseGlove software partner · 3 benefits · Develop for SenseGlove",
+          "checked": "2026-12-15"
+        },
+        "supportingRole": true
+      },
+      {
+        "goal": "integrate",
+        "products": [
+          "wearable"
+        ],
+        "question": "햅틱 장갑과 연동할 수 있는 개발 환경과 프로그램 참여 요건은 무엇입니까?",
+        "evidence": {
+          "text": "SenseGlove는 햅틱 장갑과 XR 소프트웨어를 연동하는 개발 파트너의 신청을 받습니다.",
           "source": "https://senseglove.com/become-a-partner/",
           "section": "Become a SenseGlove software partner · 3 benefits · Develop for SenseGlove",
           "checked": "2026-12-15"

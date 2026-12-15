@@ -4,7 +4,7 @@ import { button } from './input.js';
 import { DATE_SHORT } from '../data/labels.js';
 import { rangeText } from '../engine/time.js';
 import { movementSummary } from '../engine/movement.js';
-import { stopPlace, stopQuestions, visitName, activityTitle } from './visitItinerary.js';
+import { stopNotes, stopPlace, stopQuestions, stopTimeLabel, visitName, activityTitle } from './visitItinerary.js';
 import type { ComparisonPlan } from './passDifferences.js';
 import { EVENT } from '../config.js';
 
@@ -41,11 +41,10 @@ export function itineraryText(
       lines.push(
         '',
         s.number + '. ' + visitName(s, true),
-        rangeText(s.start, s.end) + ' · ' + (s.timeKind === 'official' ? '공식 시각' : '방문 제안'),
+        rangeText(s.start, s.end) + ' · ' + stopTimeLabel(s.timeKind),
         stopPlace(s),
       );
-      if (s.courseReason) lines.push(s.courseReason);
-      if (s.mismatch) lines.push(s.mismatch);
+      lines.push(...stopNotes(s));
       for (const e of s.evidence)
         lines.push(
           [e.market, e.standard, useLabel(e.requiredUse), e.source.text, e.source.source, e.source.checked]

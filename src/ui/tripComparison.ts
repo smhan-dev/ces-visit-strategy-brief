@@ -18,7 +18,7 @@ import {
 import { datesPanel, objectiveDetails, scopeRows, educationOptions } from './refine.js';
 import { surveyRequest, surveySummary } from './survey.js';
 import { fieldPosition, historyPanel, savePlan, savePosition, savedPlan } from './selection.js';
-import { courseReviewNotice, compareVisits } from '../events/ces2027/firstPlan.js';
+import { compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
 import { getActiveSlot, getDraft, read, setStep, write } from '../store.js';
 import { appHref } from '../base.js';
@@ -717,6 +717,7 @@ export function multiDayResult(
     table?.controls
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.passChoice === p.id)));
+    const courseLabel = trip.course ? courseNames[trip.course] : '';
     const dateStops = p.days.flatMap((d) => d.stops.map((s) => DATE_SHORT[d.date] + ' · ' + stopSummary(s)));
     const first = p.days.flatMap((d) => d.stops)[0];
     const photo = cesIntroduction.photo;
@@ -806,7 +807,7 @@ export function multiDayResult(
       ...[...new Set(p.review)]
         .filter(
           (reason) =>
-            !(firstView && trip.course && reason === courseReviewNotice) &&
+            !(firstView && trip.course && reason === trip.nextAction) &&
             !p.missedMust.some((m) => m.reason === reason) &&
             !(
               (reason === '추가 입장비가 절대 상한을 초과합니다.' &&
@@ -903,7 +904,7 @@ export function multiDayResult(
               planHeading(trip, p),
               costSummary(trip, p),
               trip.registrationDate,
-              [...(trip.course ? [courseNames[trip.course]] : []), ...outstanding(trip, p)],
+              [...(courseLabel ? ['목적별 방문안 · ' + courseLabel] : []), ...outstanding(trip, p)],
             ),
           )
         : '',
@@ -990,7 +991,7 @@ export function multiDayResult(
                     class: 'btn btn-primary',
                     onclick: () => {
                       setConsultPlan({
-                        title: planHeading(trip, p),
+                        title: [planHeading(trip, p), courseLabel].filter(Boolean).join(' · '),
                         purchase: p.label,
                         cost: costSummary(trip, p),
                         stops: dateStops,

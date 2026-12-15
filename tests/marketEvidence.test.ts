@@ -69,3 +69,17 @@ it('배터리 규격, 기술 통합, 사용권, 발표 연결을 개별 검증�
   assert.ok(health.goals[0]!.direct.some((m) => m.company.name === 'Withings'));
   assert.ok(health.checks.every((c) => c.timing.kind === 'flexible'));
 });
+
+it('일본의 특정 FPGA 유통과 햅틱 장갑 개발자 프로그램은 범용 거래로 확대하지 않습니다', () => {
+  const kaga='0014V00003pQUBsQAO';
+  const japan=run('distribute','computing',['일본']).goals[0]!;
+  const proof=japan.conditional.find(m=>m.company.id===kaga);
+  assert.ok(proof?.capability.supportingRole && proof.missing.length);
+  assert.match(proof.capability.evidence.text,/FPGA/);
+  assert.ok(!japan.direct.some(m=>m.company.id===kaga));
+  const us=run('distribute','computing',['미국']).goals[0]!;
+  assert.ok(us.conditional.some(m=>m.company.id===kaga && m.missing.some(reason=>reason.includes('미국'))));
+  const xr=run('integrate','wearable').goals[0]!;
+  assert.ok(xr.conditional.some(m=>m.company.id==='0014V00002JHpxWQAT' && m.missing.length));
+  assert.ok(!xr.direct.some(m=>m.company.id==='0014V00002JHpxWQAT'));
+});

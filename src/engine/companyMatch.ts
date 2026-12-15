@@ -130,7 +130,13 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
   const priority: CompanyMatch[] = [];
   const conditional: CompanyMatch[] = [];
   const seen = new Set<string>();
+  // Keep the market attached to the same role and product. An unspecified
+  // territory is a question, not evidence for a different known territory.
+  const marketRank = ({capability}: CompanyMatch) =>
+    !request.requiredMarket || capability.markets?.includes(request.requiredMarket)
+      ? 0 : capability.markets?.length ? 2 : 1;
   const evidenceOrder = (a: CompanyMatch, b: CompanyMatch) =>
+    marketRank(a) - marketRank(b) ||
     a.missing.length - b.missing.length ||
     Number(b.capability.goal === request.goal) - Number(a.capability.goal === request.goal) ||
     Number(!!a.capability.supportingRole) - Number(!!b.capability.supportingRole) ||
@@ -181,7 +187,9 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
         missing.push(`이 회사가 ${role} 확인해야 합니다.`);
       }
       if (request.requiredMarket && !capability.markets?.includes(request.requiredMarket)) {
-        missing.push(`${request.requiredMarket} 시장에서 해당 역할을 수행하는지 확인해야 합니다.`);
+        missing.push(capability.markets?.length
+          ? `확인된 시장은 ${capability.markets[0]}입니다. ${request.requiredMarket} 시장에서 같은 역할을 하는지는 미확인입니다.`
+          : `${request.requiredMarket} 시장에서 해당 역할을 수행하는지 확인해야 합니다.`);
       }
       const candidate = { key, company, capability, missing };
       if (!best || evidenceOrder(candidate, best) < 0) best = candidate;

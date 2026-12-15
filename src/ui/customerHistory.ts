@@ -8,6 +8,7 @@ import { button, note } from './input.js';
 import { localTime } from './consultation.js';
 import { signOut } from './session.js';
 import { sourceLink } from './links.js';
+import { stopTimeLabel } from './visitItinerary.js';
 
 function storedAmount(price: PlanRecord['price']) {
   if (price.knownLower === null) return '금액 확인 필요';
@@ -120,7 +121,7 @@ export function planRecord(plan: PlanRecord) {
     { class: 'shared-record' },
     h('h3', null, plan.review ? '검토 방문안' : '최종 방문안', ' · ', plan.label),
     note(plan.company + ' · ' + plan.purpose),
-    plan.courseLabel ? note('관람 코스 · ' + plan.courseLabel) : null,
+    plan.courseLabel ? note('목적별 방문안 · ' + plan.courseLabel) : null,
     h('strong', null, '저장 일정의 1인 추가 입장비 · ', storedAmount(plan.price)),
     priceNotes(plan.price),
     externalCosts(plan),
@@ -135,11 +136,11 @@ export function planRecord(plan: PlanRecord) {
         h(
           'li',
           null,
-          h('time', null, s.date + ' · ' + s.start + '–' + s.end, s.timeKind === 'proposed' ? ' (제안)' : ''),
+          h('time', null, s.date + ' · ' + s.start + '–' + s.end, ' · ' + stopTimeLabel(s.timeKind)),
           h('strong', null, s.title),
           h('span', null, s.place),
           h('span', null, s.admission),
-          s.courseReason ? note('관람 이유 · ' + s.courseReason) : null,
+          s.courseReason ? note('일정에 포함한 이유 · ' + s.courseReason) : null,
           s.travelUnknown ? note('이동시간 확인 필요') : null,
           stopReferences(s),
           s.questions.length

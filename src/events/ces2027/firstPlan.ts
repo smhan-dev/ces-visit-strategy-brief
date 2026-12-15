@@ -15,7 +15,37 @@ import { programRows } from './programFacts.js';
 import { exhibitHours } from './visitFacts.js';
 import { passFacts } from './passFacts.js';
 
-export const courseReviewNotice = '관람을 위한 제안입니다. 요청하신 사업 목적에 부합하는지는 별도 확인이 필요합니다.';
+function courseReviewNotice(q: CesRequest) {
+  const markets = [...new Set(q.primary.markets ?? [])];
+  const scope = markets.length ? markets.join('·') + ' 시장에서 ' : '';
+  const visit = q.course === 'business'
+    ? '거래 조건을 문의할 후보입니다. 미팅은 확정되지 않았습니다.'
+    : '관련 분야를 살펴볼 수 있는 관람안입니다.';
+  switch (q.primary.goal) {
+    case 'distribute':
+      return scope + '고객사 제품의 판매 대행 가능 여부는 확인되지 않았습니다. ' + visit;
+    case 'buy':
+    case 'supply':
+      return scope + '고객사 제품이나 기술의 구매 의향은 확인되지 않았습니다. ' + visit;
+    case 'contract':
+      return scope + '생산을 위탁할 고객사는 확인되지 않았습니다. ' + visit;
+    case 'pitch':
+    case 'investor':
+      return '투자자 면담과 피칭 참여 기회는 별도 확인이 필요합니다. ' + visit;
+    case 'validate':
+      return '요청한 시험 조건을 충족하는 방문은 이 일정에 포함되지 않았습니다. ' + visit;
+    case 'compare':
+      return '비교할 제품의 용도와 사양이 일치하는지 확인해야 합니다. ' + visit;
+    case 'co-develop':
+      return '공동 개발의 범위와 참여 요건을 확인해야 합니다. ' + visit;
+    case 'license':
+      return '요청하신 기술의 사용권 제공 조건을 확인해야 합니다. ' + visit;
+    case 'integrate':
+      return '고객사 제품에 기술을 적용할 수 있는지는 별도 확인이 필요합니다. ' + visit;
+    default:
+      return '주요 방문 목적을 충족할 수 있는지 별도로 확인해야 합니다. ' + visit;
+  }
+}
 const registrations = CES_COMPANY_CATALOG.registrations;
 const choices = registrations.flatMap((c) => visitChoices(c.id));
 const rows = new Map(programRows.map((row) => [row.id, row]));
@@ -109,7 +139,7 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
     blockers(p) {
       const reasons: string[] = [];
       if (!coverage(idsOf(p))[0]) reasons.push(q.course
-        ? courseReviewNotice
+        ? courseReviewNotice(q)
         : '주목적에 해당하는 직접 방문 기회가 없습니다.');
       if (q.course && !risks(p).length && p.days.some(d => d.stops.some(s => s.movement?.status === 'unknown')))
         reasons.push('구간별 이동시간을 확인한 뒤 방문 순서를 확정하십시오.');
@@ -600,9 +630,7 @@ export function planCesRequest(q: CesRequest) {
         if (base.price.state === 'over-limit') return '입장 예산 상한을 확인하십시오.';
         if (!n.fixed) return '제안한 관람일을 확인하고 방문 날짜를 선택하십시오.';
         if (q.heldPass === 'unknown') return '보유 패스를 확인하면 입장비를 다시 계산합니다.';
-        return q.course === 'business'
-          ? '사업 조건을 확인할 기업을 중심으로 구성했습니다. 거래 의향과 미팅 가능 여부는 별도 확인이 필요합니다.'
-          : '공개된 전시와 프로그램을 기준으로 구성했습니다. 기업과의 거래나 미팅은 확정되지 않았습니다.';
+        return courseReviewNotice(q);
       }
       if (
         q.mode === 'manual' &&

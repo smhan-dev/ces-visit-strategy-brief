@@ -79,7 +79,7 @@ export function savePlan(
         id: s.activityId,
         when: DATE_SHORT[d.date],
         summary:
-          stopSummary(s) + (s.courseReason ? ' · ' + s.courseReason : '') + (s.movement?.minutes == null && s.number > 1 ? ' · 이동시간 확인 필요' : ''),
+          stopSummary(s) + (s.movement?.minutes == null && s.number > 1 ? ' · 이동시간 확인 필요' : ''),
         url: s.sources[0]?.url ?? '',
         evidence: s.evidence.map((e) => ({ companyId: e.companyId, market: e.market, ...e.source })),
       })),

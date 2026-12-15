@@ -6,6 +6,7 @@ import { marketsOf } from '../events/ces2027/objectives.js';
 import { courseNames, coursePreview, planCesCourses, type CourseId } from '../events/ces2027/courses.js';
 import { coursePicker, type CourseChoice } from './coursePicker.js';
 import { visitName } from './visitItinerary.js';
+import { courseDescription } from './recommendation.js';
 import { cesVersion, snapshotId, type CesRequest } from '../events/ces2027/request.js';
 import { cesChoices } from '../events/ces2027/choices.js';
 import { validateCesTripDraft } from '../events/ces2027/trip.js';
@@ -107,21 +108,18 @@ function empty(message: string) {
 // Only reuse the last computation in this tab. Never reuse a saved choice or a rendered screen.
 type Results = ReturnType<typeof planCesCourses>;
 let lastResult: { key: string; options: Results } | undefined;
-const descriptions = {
-  direct: '방문 목적과 직접 지정한 활동을 우선합니다.',
-  business: '관련 사업을 하는 기업에 거래 조건을 확인합니다.',
-  industry: '관심 분야의 제품과 기술을 비교합니다.',
-  overview: '여러 분야의 전시와 기술 동향을 살펴봅니다.',
-};
 function summary({id, trip}: Results[number]): CourseChoice {
   const plan = coursePreview(trip)!;
   const stops = plan.days.flatMap(d => d.stops);
   return {
-    id, label: courseNames[id], description: id === 'business'
-      ? '사업 조건 확인 ' + stops.filter(s => s.courseBasis === 'role').length + '곳' +
-        (stops.some(s => s.courseBasis && s.courseBasis !== 'role') ? ' · 같은 전시장의 관련 제품 비교' : '')
-      : descriptions[id],
-    stops: stops.map(s => visitName(s).split(' · 전시 부스')[0]!),
+    id, label: courseNames[id], description: id === 'direct'
+      ? '방문 목적과 직접 지정한 활동을 우선합니다.'
+      : courseDescription(id, stops),
+    stops: stops.map(s => {
+      const purpose = id !== 'business' ? '' : s.courseBasis === 'role' ? '거래 조건 문의 · '
+        : s.courseBasis === 'product' ? '제품 비교 · ' : '';
+      return purpose + visitName(s).split(' · 전시 부스')[0]!;
+    }),
     cost: priceText(plan.price) + (plan.price.state === 'over-limit' ? ' · 상한 초과' : ''),
     days: plan.days.filter(d => d.stops.length).length, review: reviewOnly(trip, plan),
   };

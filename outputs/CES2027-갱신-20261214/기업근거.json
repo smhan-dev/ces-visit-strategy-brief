@@ -1,6 +1,6 @@
 {
   "edition": "CES 2027",
-  "checked": "2026-12-15T16:41:42+09:00",
+  "checked": "2026-12-15T17:03:13+09:00",
   "counts": {
     "registrations": 4267,
     "profiles_read": 4259,
@@ -17524,7 +17524,32 @@
       ],
       "location_checked": "2026-12-14T05:25:12+09:00",
       "profile_description_sha256": "909ee86c2458ea1bcbc8e2f978bc6c9116c8da57c0ae70e03a272921ad91a310",
-      "reviewed_at": "2026-12-15T03:09:41+09:00"
+      "reviewed_at": "2026-12-15T17:03:13+09:00",
+      "reviewed_capabilities": [
+        {
+          "goal": "distribute",
+          "products": [
+            "computing"
+          ],
+          "supportingRole": true,
+          "question": "Efinix 외 다른 제조사의 반도체도 일본 유통 대상으로 검토합니까? 신규 품목의 심사 절차는 무엇입니까?",
+          "evidence": {
+            "text": "Efinix는 일본 유통사로 KAGA FEI를 명시합니다. 확인 범위는 Efinix의 FPGA 제품군에 한정됩니다.",
+            "source": "https://www.efinixinc.com/jp/company-distributors.html",
+            "section": "Japan 표 · KAGA FEI Co., Ltd. · Distributor · Region: Japan",
+            "checked_at": "2026-12-15T17:01:36+09:00",
+            "limits": "Kaga Devices와 별개 법인입니다. 일반 반도체 전체, 새 한국 제조사의 채택, 미국 유통, CES 현장 상담은 미확인입니다.",
+            "cross_check": {
+              "source": "https://www.kagafei.com/jp/products/efinix/index.html",
+              "section": "Efinix FPGA 제품군과 가가FEI 연락 안내",
+              "checked_at": "2026-12-15T17:01:36+09:00"
+            }
+          },
+          "markets": [
+            "일본"
+          ]
+        }
+      ]
     },
     {
       "exhibitor_id": "001Pp00001NbuVJIAZ",
@@ -24942,10 +24967,25 @@
             "applicable_period": "2026-12-15 열람 시점",
             "limits": "프로그램 참여 자격 심사와 CES 현장 미팅, 물품 구매는 각각 확인이 필요합니다."
           }
+        },
+        {
+          "goal": "integrate",
+          "products": [
+            "wearable"
+          ],
+          "supportingRole": true,
+          "question": "햅틱 장갑과 연동할 수 있는 개발 환경과 프로그램 참여 요건은 무엇입니까?",
+          "evidence": {
+            "text": "SenseGlove는 햅틱 장갑과 XR 소프트웨어를 연동하는 개발 파트너의 신청을 받습니다.",
+            "source": "https://senseglove.com/become-a-partner/",
+            "section": "Become a SenseGlove software partner · 3 benefits · Develop for SenseGlove",
+            "checked_at": "2026-12-15T16:06:24+09:00",
+            "limits": "일반 웨어러블 개발·매입까지 확대하지 않습니다. 호환 개발 환경과 신청 승인, 지역은 별도 확인합니다."
+          }
         }
       ],
       "location_checked": "2026-12-14T05:25:12+09:00",
-      "reviewed_at": "2026-12-15T16:38:11+09:00"
+      "reviewed_at": "2026-12-15T17:03:13+09:00"
     },
     {
       "exhibitor_id": "0013A00001egpuFQAQ",

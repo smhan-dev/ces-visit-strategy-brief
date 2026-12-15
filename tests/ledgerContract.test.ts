@@ -300,3 +300,21 @@ it('구형 복수 목적 의뢰의 순위와 직접 선택한 회차 설명에�
   assert.ok(stop?.mismatch && stop.companyIds.length);
   assert.ok(stop.evidence.every(e => e.goal === 'activities'));
 });
+
+it('한 기업의 여러 유통 근거 중 요청 지역에 맞는 근거를 남기고 거래 확정은 보류합니다', () => {
+  const markets = [
+    {...claim, markets:['독일']},
+    {...claim, markets:['미국'], supportingRole:true},
+    {...claim, markets:[], supportingRole:true},
+  ];
+  for (const ordered of [markets, [...markets].reverse()]) {
+    const row = registrationFor({...company, reviewedCapabilities:ordered}, ['audio']);
+    const find = (requiredMarket: string) => matchCompanies({...CES_COMPANY_CATALOG,registrations:[row]}, {
+      edition:'ces-2027', product:'audio', goal:'distribute', description:'오디오', requiredMarket,
+    });
+    assert.equal(find('독일').priority.length,1);
+    assert.equal(find('미국').priority.length,0);
+    assert.deepEqual(find('미국').conditional[0]?.capability.markets,['미국']);
+    assert.deepEqual(find('일본').conditional[0]?.capability.markets,[]);
+  }
+});

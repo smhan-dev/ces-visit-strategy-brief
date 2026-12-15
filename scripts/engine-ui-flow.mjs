@@ -33,6 +33,10 @@ const cases = [
   'lateMust',
   'healthDays',
   'warehouse',
+  'pitch',
+  'buyer',
+  'fpga',
+  'preOpening',
 ];
 try {
   for (const width of (process.env.WIDTHS || '390,1440').split(',').map(Number))
@@ -49,7 +53,7 @@ try {
         body = () => $('main').innerText();
       const click = async (el) => (width <= 600 ? el.tap() : el.click());
       const press = (t) => click(page.getByText(t, { exact: true }).first());
-      const checksExport = width <= 600 && ['healthDays', 'lateMust'].includes(name);
+      const checksExport = width <= 600 && ['healthDays', 'lateMust', 'buyer', 'pitch', 'fpga'].includes(name);
       if (checksExport) {
         await page.addInitScript(() => {
           Object.defineProperty(navigator, 'share', {
@@ -68,6 +72,9 @@ try {
         const saved = readFileSync(await file.path(), 'utf8').replace(/^\uFEFF/, '');
         assert.equal(saved.split('\n')[0], title);
         await file.delete();
+        if (name === 'buyer') assert.match(saved, /구매 의향은 확인되지 않았습니다/);
+        if (name === 'pitch') assert.match(saved, /피칭 참여 기회는 별도 확인/);
+        if (name === 'fpga') assert.match(saved, /FPGA/);
         await press('공유하기');
         await page.waitForFunction(() => !!window.capturedPlanShare);
         assert.deepEqual(await page.evaluate(() => window.capturedPlanShare), { title, text: saved });
@@ -115,7 +122,8 @@ try {
       const training = 'CES27-4fa390b2900577d4';
       try {
         await apply();
-        const date = ['training', 'ownedTraining'].includes(name) ? '09' : name === 'smart' ? '06' : '07';
+        const date = name === 'preOpening' ? '05' : ['training', 'ownedTraining'].includes(name) ? '09' : name === 'smart' ? '06' : '07';
+        if (name === 'preOpening') await press('사전 행사 · 미디어 데이');
         await pick('days', '2027-01-' + date);
         if (name === 'healthDays') for (const day of ['06', '08', '09']) await pick('days', '2027-01-' + day);
         if (name === 'lateMust') {
@@ -134,7 +142,19 @@ try {
           } else await pick('tickets', name === 'ownedTraining' ? training : external);
         }
         await press('다음 단계 · 방문 목적');
-        if (['singapore', 'us', 'japan', 'partial', 'noLocation'].includes(name)) {
+        if (name === 'pitch') {
+          await pick('goal-0','fund');
+          await $('#sub-0').selectOption('pitch');
+        } else if (name === 'preOpening') {
+          await pick('goal-0','trends');
+          await pick('topic-0','Artificial Intelligence');
+        } else if (name === 'buyer' || name === 'fpga') {
+          await pick('goal-0','sales');
+          await $('#sub-0').selectOption(name === 'buyer' ? 'buy' : 'distribute');
+          if (await page.getByText('대상 변경', {exact:true}).count()) await press('대상 변경');
+          await pick('target-0',name === 'buyer' ? 'battery' : 'computing');
+          await pick('market-0',name === 'buyer' ? '미국' : '일본');
+        } else if (['singapore', 'us', 'japan', 'partial', 'noLocation'].includes(name)) {
           await pick('goal-0', 'sales');
           await $('#sub-0').selectOption('distribute');
           if (await page.getByText('대상 변경', { exact: true }).count()) await press('대상 변경');
@@ -168,7 +188,29 @@ try {
         }
         await press('추천 방문안 보기');
         await shot('recommend');
-        if (name === 'japan' || name === 'noLocation') {
+        if (name === 'preOpening') {
+          const overview = $('.course-option[data-course=overview]');
+          if (await overview.count()) await click(overview);
+          assert.ok(await $('.pc-stop').count());
+          assert.match(await body(),/발표 일정/);
+          assert.doesNotMatch(await $('.pc-stop').first().innerText(),/방문 제안/);
+        } else if (['buyer','pitch','fpga'].includes(name)) {
+          const limit = name === 'buyer' ? /구매 의향은 확인되지 않았습니다/
+            : name === 'pitch' ? /피칭 참여 기회는 별도 확인/ : /일본 시장에서 고객사 제품/;
+          assert.match(await body(),limit);
+          if (name === 'fpga') {
+            assert.match(await $('main').textContent(), /FPGA/);
+            assert.match(await $('.proposal-verdict').innerText(), /거래 조건 문의 후보 · Kaga Fei/i);
+          }
+          if (name === 'pitch') assert.match(await $('main').textContent(), /투자·벤처캐피털/);
+          await step(3);
+          assert.doesNotMatch(await body(), /구매를 권합니다|이 방문안 선택/);
+          await press('검토안 자세히 보기');
+          await page.reload();
+          assert.equal(await $('h1').innerText(),'검토 방문안');
+          assert.match(await $('main').textContent(),limit);
+          await checkExport('검토 방문안');
+        } else if (name === 'japan' || name === 'noLocation') {
           const visits = () => $('.pc-stop').evaluateAll(stops => stops.map(s => s.dataset.activityId));
           const initial = await visits();
           assert.ok(initial.length > 0);

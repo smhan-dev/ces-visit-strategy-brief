@@ -9,6 +9,7 @@ import { CES_COMPANY_CATALOG } from './companyCatalog.js';
 import { CES_DATASET } from './program.js';
 import { programRows } from './programFacts.js';
 import type { CesRequest, Normalized } from './request.js';
+import { exhibitHours } from './visitFacts.js';
 import { buildingZone, shuttleCampus, visitChoices } from './visits.js';
 
 export type CourseKind = 'business' | 'industry' | 'overview';
@@ -27,6 +28,7 @@ interface RankedCandidate {
   entry: CourseCandidate;
   activity: Activity;
   fields: string[];
+  sessionSubjects?: string[];
   tier: number;
   openQuestions?: number;
   featured?: boolean;
@@ -42,6 +44,7 @@ const sectors = new Map(Object.entries(cesChoices.sectorBrowse));
 const products = new Map(Object.entries(cesChoices.targets));
 const program = new Map(programRows.map(row => [row.id, row]));
 const topicLabels = new Map<string, string>(Object.entries(cesChoices.topics));
+const broadSessionTopics = new Set(['Artificial Intelligence', 'Enterprise', 'Research']);
 // Product families describe the main reason for a visit. A booth registered
 // under many official tags must not count as a new industry on every pass.
 const productGroups: [string, string[]][] = [
@@ -70,7 +73,7 @@ function researchQuestion(goal: CesRequest['primary']['goal'], field: string) {
     return field + ' 기술을 기존 제품에 적용할 때 공개된 인터페이스나 검증 사례는 무엇입니까?';
   if (goal === 'compare')
     return field + ' 제품의 용도, 성능 범위와 지원 환경은 어떻게 다릅니까?';
-  return field + ' 분야에서 현장에서 확인할 수 있는 기능과 적용 환경은 무엇입니까?';
+  return field + ' 분야의 어떤 기능과 적용 환경을 현장에서 확인할 수 있습니까?';
 }
 
 // Coarse links identify industry context for talks. They do not establish
@@ -99,15 +102,20 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
   ).map(([key]) => key));
   const linkedTopics = new Set([...requested].flatMap(key => topicByProduct.get(key) ?? []));
   type Match = Normalized['goals'][number]['conditional'][number];
-  const roleMatches = new Map<string, { match: Match; rank: number }>();
+  const roleMatches = new Map<string, { match: Match; rank: number; questions: string[] }>();
   if (kind === 'business') {
     for (const goal of n.goals.filter(g => tradeGoals.has(g.goal))) {
       for (const match of goal.conditional) {
         if (match.capability.goal !== (goal.goal === 'supply' ? 'buy' : goal.goal)) continue;
+        const markets = match.capability.markets;
+        if (goal.market && markets?.length && !markets.includes(goal.market)) continue;
+        const questions = goal.market && !markets?.length
+          ? [...new Set([...match.missing, goal.market + ' 시장에서 해당 역할을 수행하는지 확인해야 합니다.'])]
+          : match.missing;
         const previous = roleMatches.get(match.company.id);
         if (!previous || goal.rank < previous.rank ||
-            (goal.rank === previous.rank && match.missing.length < previous.match.missing.length))
-          roleMatches.set(match.company.id, { match, rank: goal.rank });
+            (goal.rank === previous.rank && questions.length < previous.questions.length))
+          roleMatches.set(match.company.id, { match, rank: goal.rank, questions });
       }
     }
   }
@@ -155,7 +163,7 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
     let basis: CourseCandidate['basis'];
     let evidence = company.product;
     if (role) {
-      reason = '사업 조건 확인 · ' + role.match.capability.evidence.text + ' ' + role.match.missing.join(' ');
+      reason = '사업 조건 확인 · ' + role.match.capability.evidence.text + ' ' + role.questions.join(' ');
       question = role.match.capability.question || '요청한 제품과 시장에서 해당 역할을 맡는지 확인할 수 있습니까?';
       basis = 'role';
       evidence = role.match.capability.evidence;
@@ -202,7 +210,7 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
         relevant: !!primary || !!official || (!primaryProducts.size && !!sector),
         purposeFit: fit,
         tier: role?.rank ?? (kind === 'overview' ? (product ? 0 : 1) : tier),
-        openQuestions: role?.match.missing.length,
+        openQuestions: role?.questions.length,
       });
     }
   }
@@ -234,6 +242,8 @@ function addSessions(pool: RankedCandidate[], kind: CourseKind, n: Normalized, t
     const reason = (kind === 'overview' && broad ? broad : label ? '공식 프로그램에서 ‘' + label + '’ 분야를 다루는 발표입니다.' :
       broad ?? '관심 분야와 연결된 CES 공식 발표입니다.') +
       (activity.facts.seating === 'first-come' ? ' 좌석은 선착순입니다.' : '');
+    const publishedTopics = row.topics.filter(key => topicLabels.has(key));
+    const specificTopics = publishedTopics.filter(key => !broadSessionTopics.has(key));
     pool.push({
       entry: {
         activityId: activity.id, reason, basis: 'session',
@@ -241,6 +251,7 @@ function addSessions(pool: RankedCandidate[], kind: CourseKind, n: Normalized, t
           '발표에서 소개된 주요 기술 중 후속으로 확인할 전시나 공개 자료는 무엇입니까?',
       },
       activity, fields: topic ? [topic] : ['행사 동향'], shared: false,
+      sessionSubjects: specificTopics.length ? specificTopics : publishedTopics,
       featured: !!broad,
       relevant: !!matching,
       tier: kind === 'overview' || label || related.has(activity.id) ? 0 : 3,
@@ -251,7 +262,19 @@ function addSessions(pool: RankedCandidate[], kind: CourseKind, n: Normalized, t
 export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind): CourseCandidate[] {
   if (q.mode === 'manual') return [];
   const { result, topics } = boothCandidates(q, n, kind);
-  addSessions(result, kind, n, topics);
+  // A public talk can inform a fundraising visit. It does not establish an
+  // investor meeting or a pitch slot, so never change the goals used for coverage.
+  const fundraising = kind === 'industry' && ['investor','pitch'].includes(q.primary.goal);
+  addSessions(result, kind, n, fundraising ? new Set(['Investment & Venture Capital']) : topics);
+  if (fundraising) {
+    for (const candidate of result) {
+      if (candidate.entry.basis !== 'session' || !candidate.relevant) continue;
+      candidate.tier = -1;
+      candidate.entry.question = q.primary.goal === 'pitch'
+        ? '기업 발표자를 모집하는 행사와 지원 요건은 어디에서 확인할 수 있습니까?'
+        : '투자 검토 단계별로 준비할 자료와 공개 상담 절차는 무엇입니까?';
+    }
+  }
   // A single potential counterparty is rarely a complete tour. Supplement an
   // existing lead only with relevant exhibits in its hall. Preserve the distinct
   // evidence and never advertise a product comparison as a trade opportunity.
@@ -278,6 +301,7 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
     return {
       picks: [] as RankedCandidate[],
       anchors,
+      beforeExhibits: day.date < exhibitHours[0]!.date,
       pool: result.filter(c => !selected.has(c.activity.id) && c.activity.facts.access.kind === 'standard' && eligible(c.activity, day)),
       schedule: sharedScheduler(shared, day, PLAN_CONFIG, CES_DATASET.movement).schedule,
     };
@@ -316,13 +340,33 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
       const proximity = (c: RankedCandidate) =>
         prior.length ? Math.min(...prior.map(a => nearby(c.activity, a))) : 0;
       const newField = (c: RankedCandidate) => Number(!c.fields.some(field => !seenFields.has(field)));
+      const preOpeningOverview = kind === 'overview' && day.beforeExhibits;
+      const fieldsOf = (c: RankedCandidate) => preOpeningOverview && c.sessionSubjects?.length
+        ? c.sessionSubjects : c.fields;
+      const roomOf = (c: RankedCandidate) =>
+        c.activity.facts.program?.publishedVenue ?? c.activity.facts.venue.zone;
+      const roomSubjects = new Map<string | null, Set<string>>();
+      if (preOpeningOverview && !prior.length) {
+        for (const candidate of day.pool) {
+          if (selected.has(candidate.activity.id)) continue;
+          const room = roomOf(candidate);
+          const subjects = roomSubjects.get(room) ?? new Set<string>();
+          for (const field of fieldsOf(candidate)) subjects.add(field);
+          roomSubjects.set(room, subjects);
+        }
+      }
       const importance = (c: RankedCandidate) => kind === 'overview' && !interestVisit && c.activity.type === 'booth'
         ? Number(!c.relevant) : 0;
       const explicitType = q.preference === 'session' || q.preference === 'booth';
       const canAnchorOnInterest = !prior.length && !interestVisit && day.pool.some(c =>
         c.relevant && c.activity.type === 'booth' && !selected.has(c.activity.id) &&
         (!c.entry.companyId || !seenCompanies.has(c.entry.companyId)));
-      const rank = (c: RankedCandidate) => kind === 'overview' ? [
+      // Before the halls open, a broad talk mixes topics within one stop.
+      // Start in a room with a broad program, then cover its specific subjects.
+      const rank = (c: RankedCandidate) => preOpeningOverview ? [
+        proximity(c), Number(!c.featured), -(roomSubjects.get(roomOf(c))?.size ?? 0),
+        -fieldsOf(c).filter(field => !seenFields.has(field)).length,
+      ] : kind === 'overview' ? [
         explicitType ? preference(c) : 0,
         Number(canAnchorOnInterest && (!c.relevant || c.activity.type !== 'booth')),
         proximity(c),
@@ -359,8 +403,13 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
       day.picks.push(pick);
       selected.add(pick.activity.id);
       if (pick.entry.companyId) seenCompanies.add(pick.entry.companyId);
-      const field = pick.fields.find(key => !seenFields.has(key));
-      if (field) seenFields.add(field);
+      const fields = fieldsOf(pick);
+      if (preOpeningOverview) {
+        for (const field of fields) seenFields.add(field);
+      } else {
+        const field = fields.find(key => !seenFields.has(key));
+        if (field) seenFields.add(field);
+      }
       output.push(pick.entry);
     }
     if (before === output.length) break;
