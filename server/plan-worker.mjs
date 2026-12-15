@@ -4,7 +4,16 @@ import { planCesRequest } from '../dist/assets/js/events/ces2027/firstPlan.js';
 import { toHHMM } from '../dist/assets/js/engine/time.js';
 import { CES_COMPANY_CATALOG } from '../dist/assets/js/events/ces2027/companyCatalog.js';
 
+import { safeHttpsUrl } from '../dist/assets/js/engine/exhibitors.js';
+import { CES_DATASET } from '../dist/assets/js/events/ces2027/program.js';
 import { goals } from './plans.mjs';
+
+function publicSources(sources) {
+  return sources.flatMap(({ label, url }) => {
+    const publicUrl = safeHttpsUrl(url);
+    return publicUrl ? [{ label, url: publicUrl }] : [];
+  });
+}
 function selectedPlan(q, optionId) {
   const trip = planCesRequest(q);
   const p = trip.plans.find((p) => p.id === optionId);
@@ -21,7 +30,14 @@ function selectedPlan(q, optionId) {
     recommendationState: trip.recommendationState,
     primaryStatus: planPrimaryStatus(p),
     pendingTrackIds: p.pass.pendingTrackIds ?? [],
-    externalTickets: trip.externalTickets,
+    externalTickets: trip.externalTickets.map((ticket) => {
+      const facts = CES_DATASET.activities.find((activity) => activity.id === ticket.activityId)?.facts;
+      return {
+        ...ticket,
+        sources: publicSources(facts?.sources ?? []),
+        checked: facts?.verifiedAt,
+      };
+    }),
     externalConflicts: p.externalConflicts,
     withExternal: p.withExternal,
     ledger: trip.version.ledger,
@@ -39,7 +55,10 @@ function selectedPlan(q, optionId) {
           activityId: s.activityId,
           occurrenceId: s.occurrenceId,
           companyIds: s.companyIds,
-          evidence: s.evidence,
+          evidence: s.evidence.map((entry) => ({
+            ...entry,
+            source: { ...entry.source, source: safeHttpsUrl(entry.source.source) ?? undefined },
+          })),
           mismatch: s.mismatch,
           date: day.date,
           start: toHHMM(s.start),
@@ -51,7 +70,8 @@ function selectedPlan(q, optionId) {
             s.place.official || [s.place.building, s.place.floor, s.place.booth].filter(Boolean).join(' · '),
           questions: s.evidence.length ? s.evidence.map((e) => e.question) : [s.question],
           travelUnknown: s.movement?.status === 'unknown',
-          sources: s.sources,
+          sources: publicSources(s.sources),
+          checked: s.checked,
         };
       }),
     ),
@@ -59,11 +79,6 @@ function selectedPlan(q, optionId) {
       ...new Set([
         ...p.review,
         ...(p.pass.pendingTrackIds?.length ? ['유료 회차와 판매 상품의 연결을 확인해야 합니다.'] : []),
-        ...p.externalConflicts.map(
-          (c) =>
-            (trip.externalTickets.find((t) => t.activityId === c.id)?.title ?? '외부 행사') +
-            ' · 선택 일정과 겹쳐 별도 금액 합계에서 제외했습니다.',
-        ),
         ...p.days.flatMap((d) => d.stops.flatMap((s) => (s.mismatch ? [s.mismatch] : []))),
         ...trip.pendingChecks.map((c) => c.reason),
         ...p.missedMust.map((m) => m.reason),

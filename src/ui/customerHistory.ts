@@ -7,29 +7,124 @@ import { h } from './dom.js';
 import { button, note } from './input.js';
 import { localTime } from './consultation.js';
 import { signOut } from './session.js';
+import { sourceLink } from './links.js';
+
+function storedAmount(price: PlanRecord['price']) {
+  if (price.knownLower === null) return '금액 확인 필요';
+  if (price.knownLower === 0 && price.unknown.length) return '추가금 확인 필요';
+  return (
+    usd(price.knownLower) +
+    (price.conditional ? ' (조건부)' : '') +
+    (price.unknown.length ? ' + 미확인 추가금' : '')
+  );
+}
+
+function priceNotes(price: PlanRecord['price']) {
+  return [
+    price.unknown.length ? note(price.unknown.join(' · ')) : null,
+    price.conditional && price.confirmedUpper !== null
+      ? note('일반 등록 ' + usd(price.confirmedUpper))
+      : null,
+  ];
+}
+
+function checkedDate(checked?: string) {
+  return checked ? h('span', null, '확인일 ', h('time', { datetime: checked }, checked)) : null;
+}
+
+function sourceList(sources: NonNullable<PlanRecord['stops'][number]['sources']>) {
+  return sources.map(({ label, url }) => sourceLink(label, url));
+}
+
+function stopReferences(stop: PlanRecord['stops'][number]) {
+  const evidence = stop.evidence ?? [];
+  const sources = stop.sources ?? [];
+  if (!evidence.length && !sources.length && !stop.checked) return null;
+  return h(
+    'details',
+    { class: 'shared-evidence' },
+    h('summary', null, '방문 근거 및 출처'),
+    evidence.map(({ market, source }) =>
+      h(
+        'div',
+        { class: 'shared-proof' },
+        h('p', null, market ? market + ' · ' : '', source.text),
+        h(
+          'div',
+          { class: 'shared-source-links' },
+          sourceLink(source.section, source.source ?? ''),
+          checkedDate(source.checked),
+        ),
+      ),
+    ),
+    sources.length || stop.checked
+      ? h('div', { class: 'shared-source-links' }, sourceList(sources), checkedDate(stop.checked))
+      : null,
+  );
+}
+
+function externalCosts(plan: PlanRecord) {
+  const tickets = plan.externalTickets ?? [];
+  if (!tickets.length && !plan.withExternal) return null;
+  const conflicts = new Map((plan.externalConflicts ?? []).map((conflict) => [conflict.id, conflict.overlaps]));
+  const stops = new Map(plan.stops.flatMap((stop) =>
+    stop.occurrenceId ? [[stop.activityId, stop], [stop.occurrenceId, stop]] : [[stop.activityId, stop]],
+  ));
+  const total = plan.withExternal;
+  return h(
+    'section',
+    { class: 'shared-external' },
+    h('h4', null, '외부 행사 별도 입장권'),
+    tickets.map((ticket) => {
+      const overlaps = conflicts.get(ticket.activityId);
+      const titles = [...new Set((overlaps ?? []).flatMap((id) => {
+        const stop = stops.get(id);
+        return stop ? [stop.title] : [];
+      }))];
+      const placement = overlaps
+        ? '일정 충돌로 합산 제외' + (titles.length ? ' · ' + titles.join(', ') : '')
+        : stops.has(ticket.activityId)
+          ? '저장 일정에 포함'
+          : total && ticket.additional > 0 && plan.externalConflicts
+            ? '저장 일정 밖의 요청 · 외부 행사 합산에 포함'
+            : '저장 일정 밖의 외부 행사 요청';
+      return h(
+        'div',
+        { class: 'shared-external-ticket' },
+        h('strong', null, ticket.title),
+        note(ticket.date + ' · ' + ticket.start + '–' + ticket.end),
+        note(ticket.owned ? '기구매 · 추가 입장비 $0' : '별도 티켓 ' + usd(ticket.additional)),
+        note(ticket.approved ? '주최자 승인 확보로 입력' : '주최자 승인 확인 필요'),
+        note(placement),
+        ticket.sources?.length || ticket.checked
+          ? h('div', { class: 'shared-source-links' }, sourceList(ticket.sources ?? []), checkedDate(ticket.checked))
+          : null,
+      );
+    }),
+    total
+      ? h(
+          'div',
+          { class: 'shared-external-total' },
+          h('strong', null, '겹치지 않는 외부 행사 포함 시 1인 입장비 · ', storedAmount(total)),
+          priceNotes(total),
+          total.state === 'over-limit' ? note('예산 상한 초과') : null,
+          total.state === 'over-target' ? note(total.conditional ? '일반 등록 시 희망 예산 초과' : '희망 예산 초과') : null,
+        )
+      : null,
+  );
+}
 
 export function planRecord(plan: PlanRecord) {
-  const price = plan.price;
-  const amount =
-    price.knownLower === null
-      ? '금액 확인 필요'
-      : price.knownLower === 0 && price.unknown.length
-        ? '추가금 확인 필요'
-        : usd(price.knownLower) +
-          (price.conditional ? ' (조건부)' : '') +
-          (price.unknown.length ? ' + 미확인 추가금' : '');
   return h(
     'section',
     { class: 'shared-record' },
     h('h3', null, plan.review ? '검토 방문안' : '최종 방문안', ' · ', plan.label),
     note(plan.company + ' · ' + plan.purpose),
-    h('strong', null, '1인 추가 입장비 · ', amount),
-    price.unknown.length ? note(price.unknown.join(' · ')) : null,
-    price.conditional && price.confirmedUpper !== null
-      ? note('일반 등록 ' + usd(price.confirmedUpper))
-      : null,
+    h('strong', null, '저장 일정의 1인 추가 입장비 · ', storedAmount(plan.price)),
+    priceNotes(plan.price),
+    externalCosts(plan),
     note(plan.registrationDate + ' 등록 기준 · 신청서 ' + plan.version + '차'),
-    !plan.release || Object.entries(cesVersion).some(([key,value])=>plan.release?.[key]!==value)
+    !plan.release || Object.entries(cesVersion).some(([key, value]) => plan.release?.[key] !== value)
       ? note('저장 이후 행사 자료 또는 추천 기준이 변경되었습니다. 현재 가격과 장소를 다시 확인하십시오.')
       : null,
     h(
@@ -44,6 +139,7 @@ export function planRecord(plan: PlanRecord) {
           h('span', null, s.place),
           h('span', null, s.admission),
           s.travelUnknown ? note('이동시간 확인 필요') : null,
+          stopReferences(s),
           s.questions.length
             ? h(
                 'details',

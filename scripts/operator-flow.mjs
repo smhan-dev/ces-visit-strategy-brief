@@ -8,6 +8,7 @@ import { createApi } from '../server/api.mjs';
 import { changeStaff, setRoles } from '../server/auth.mjs';
 import { openDatabase } from '../server/database.mjs';
 import { startServer } from './serve.mjs';
+import { cesVersion } from '../dist/assets/js/events/ces2027/request.js';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
@@ -64,6 +65,117 @@ async function check(page, step) {
     mkdirSync('artifacts/operator', { recursive: true });
     await page.screenshot({ path: 'artifacts/operator/' + width + '-' + step + '.png', fullPage: true });
   }
+}
+
+async function checkSharedEvidence(root) {
+  const stop = root.locator('.shared-stops > li').filter({ hasText: 'dSPACE' });
+  const evidence = stop.locator('.shared-evidence');
+  await evidence.getByText('방문 근거 및 출처', { exact: true }).click();
+  assert.ok((await evidence.locator('.shared-proof p').first().textContent()).trim());
+  assert.ok((await evidence.getByText(/확인일/).count()) >= 2);
+  for (const link of await evidence.locator('a').all()) {
+    const href = new URL(await link.getAttribute('href'));
+    assert.equal(href.protocol, 'https:');
+    assert.equal(href.username + href.password, '');
+    assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
+  }
+  assert.ok((await evidence.locator('a').count()) >= 2);
+}
+
+async function checkSharedExternal(customer, team) {
+  async function request(route, data) {
+    const response = data
+      ? await customer.request.post(address + '/api/v1' + route, { headers: { origin: address }, data })
+      : await customer.request.get(address + '/api/v1' + route);
+    assert.equal(response.status(), 200, route);
+    return response.json();
+  }
+  const { applicationId, version, profile } = await request('/access');
+  const { id, sector, item, roles } = profile.businesses[0];
+  const festival = 'CES27-2365a195cf12e640';
+  async function saved(request) {
+    return requestPlan({
+      requestId: randomUUID(),
+      version: cesVersion,
+      registrationDate: '2026-12-14',
+      visitDays: [{ date: '2027-01-07', availEnd: '22:00' }],
+      heldPass: 'none',
+      primary: { goal: 'validate', businessId: id, business: { sector, item, roles } },
+      targets: [{ kind: 'session', priority: 'nice', refId: festival }],
+      ...request,
+    });
+  }
+  const requestPlan = (survey) => request('/plans', { applicationId, version, optionId: 'standard', request: survey });
+  const { id: planId } = await saved({ confirmedAccess: [festival] });
+  await customer.goto(address + '/consult?plan=' + planId);
+  const customerRecord = customer.locator('.history-entry[open] .shared-record');
+  const verifyCost = async (root) => {
+    const costs = root.locator('.shared-external');
+    await costs.getByText('별도 티켓 $100', { exact: true }).waitFor();
+    await costs.getByText('주최자 승인 확보로 입력', { exact: true }).waitFor();
+    await costs.getByText('저장 일정 밖의 요청 · 외부 행사 합산에 포함', { exact: true }).waitFor();
+    assert.match(await costs.locator('.shared-external-total').innerText(), /\$450/);
+    assert.ok((await costs.locator('a').count()) > 0);
+  };
+  await verifyCost(customerRecord);
+  await check(customer, 'external-ticket');
+
+  const { id: caseId } = await request('/consultations', {
+    planId, request: '외부 행사 상담 공유 확인', sharePlan: true, investment: false,
+  });
+  await team.goto(address + '/operator/consultations?id=' + caseId);
+  await team.getByText('접수 당시 공유한 방문안').click();
+  await verifyCost(team.locator('.shared-record'));
+  await check(team, 'external-ticket-staff');
+
+  const snapshot = (await request('/plans')).plans.find((record) => record.id === planId);
+  const rendered = await customer.evaluate(async (record) => {
+    const { planRecord } = await import('/assets/js/ui/customerHistory.js');
+    const { externalTickets: _tickets, withExternal: _total, externalConflicts: _conflicts, release: _release, ...rest } = record;
+    const legacy = planRecord({
+      ...rest, stops: rest.stops.map(({ evidence, sources, checked, ...stop }) => stop),
+    });
+    const unsafe = planRecord({
+      ...rest,
+      stops: [{
+        ...rest.stops[0],
+        sources: [{ label: '비공개 주소', url: 'https://fixture-user:fixture-pass@example.org/' }],
+        evidence: [{ source: { section: '비활성 주소', text: '저장 당시 근거', source: 'data:text/plain,fixture' } }],
+      }],
+    });
+    return {
+      legacyText: legacy.textContent,
+      legacyLinks: legacy.querySelectorAll('a').length,
+      unsafeLinks: unsafe.querySelectorAll('a').length,
+      unsafeText: unsafe.textContent,
+    };
+  }, snapshot);
+  assert.match(rendered.legacyText, /\$350/);
+  assert.doesNotMatch(rendered.legacyText, /\$450/);
+  assert.equal(rendered.legacyLinks, 0);
+  assert.equal(rendered.unsafeLinks, 0);
+  assert.match(rendered.unsafeText, /주소 확인 필요/);
+
+  const { id: ownedId } = await saved({
+    confirmedAccess: [festival], ownedTickets: [festival],
+    externalWindows: [{ activityId: festival, start: '13:00', end: '14:00' }],
+  });
+  await customer.goto(address + '/consult?plan=' + ownedId);
+  await customerRecord.getByText('기구매 · 추가 입장비 $0', { exact: true }).waitFor();
+  await customerRecord.getByText('저장 일정에 포함', { exact: true }).waitFor();
+  assert.equal(await customerRecord.locator('.shared-external-total').count(), 0);
+
+  const { id: conflictId } = await saved({
+    mode: 'manual',
+    targets: [
+      { kind: 'session', priority: 'must', refId: 'CES27-4bf36f3305955d0a' },
+      { kind: 'session', priority: 'nice', refId: festival },
+    ],
+  });
+  await customer.goto(address + '/consult?plan=' + conflictId);
+  await customerRecord.getByText('주최자 승인 확인 필요', { exact: true }).waitFor();
+  await customerRecord.getByText(/일정 충돌로 합산 제외/).waitFor();
+  assert.equal(await customerRecord.locator('.shared-external-total').count(), 0);
 }
 
 // A direct choice can be priced even when it does not meet the customer's primary goal.
@@ -211,6 +323,7 @@ try {
     await returning.locator('.shared-stops').waitFor();
     assert.match(await returning.locator('.shared-record h3').innerText(), /최종 방문안/);
     assert.match(await returning.locator('.shared-stops').innerText(), /dSPACE/);
+    await checkSharedEvidence(returning.locator('.shared-record'));
     await check(returning, 'share');
     await returning.getByLabel('요청 사항', { exact: true }).fill('차량 센서 검증 준비');
     await returning.getByLabel(/상담을 위해/).check();
@@ -227,6 +340,7 @@ try {
     await team.getByText('접수 당시 공유한 방문안').click();
     assert.match(await team.locator('.shared-record h3').innerText(), /최종 방문안/);
     assert.match(await team.locator('.shared-stops').innerText(), /dSPACE/);
+    await checkSharedEvidence(team.locator('.shared-record'));
     await team.getByRole('combobox', { name: '담당자', exact: true }).selectOption({ label: staff });
     await team.getByRole('combobox', { name: '진행 단계', exact: true }).selectOption('reviewing');
     await team.getByLabel('상담 내부 메모').fill('검증 준비 내부 기록');
@@ -266,6 +380,7 @@ try {
     await secondTab.goto(address + '/consult');
     await secondTab.locator('.history-entry[open] .case-receipt').waitFor();
     assert.equal(await secondTab.locator('.case-receipt').count(), 2);
+    if (width === 1440 || width === 390) await checkSharedExternal(returning, team);
     await click(returning, '로그아웃');
     await secondTab.getByText('인증번호 받기', { exact: true }).waitFor({ timeout: 6000 });
     assert.equal(await secondTab.locator('.case-receipt').count(), 0);

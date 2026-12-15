@@ -155,6 +155,10 @@ test('800개 기업을 묶어 반영할 때 승인 항목과 과거 상담본을
   const oldPlan = (await reviewer(casePath)).consultation.plan;
   assert.equal(oldPlan.stops.some((s) => s.activityId === 'booth-dspace'), true);
   assert.equal(oldPlan.price.confirmedUpper, 350);
+  const originalStop = oldPlan.stops.find((stop) => stop.activityId === 'booth-dspace');
+  const claim = originalStop.evidence.find((entry) => entry.goal === 'validate');
+  assert.ok(claim?.source.text && claim.source.section && claim.source.checked && claim.source.source);
+  assert.ok(originalStop.sources.length > 0);
 
   const { rows, version } = await editor(path);
   const role = rows.find((r) => r.target.kind === 'role' && r.name === 'dSPACE' && r.detail.includes('차량용 센서'));
@@ -213,8 +217,9 @@ test('800개 기업을 묶어 반영할 때 승인 항목과 과거 상담본을
   const verified = (await editor(path)).changes.find((c) => c.id === roleChange.id);
   assert.equal(verified.state, 'verified');
   assert.deepEqual(verified.impact, { count: 1, earlier: 1 });
-  assert.ok(JSON.stringify((await reviewer(casePath)).consultation.plan) === JSON.stringify(oldPlan),
-    '기존 상담 방문안의 내용은 그대로 보존되어야 합니다.');
+  assert.deepEqual((await reviewer(casePath)).consultation.plan, oldPlan);
+  const reopened = history.find((record) => record.id === saved.id);
+  assert.deepEqual(reopened.stops, oldPlan.stops);
   const updated = await editor(path + '/preview', {
     key: price.key, version: released.version, action: 'edit', after: '372',
     source, section: '가상 정가표', checked, reason: '800개 기업 원장에서 후속 변경 검수',

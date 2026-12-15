@@ -286,6 +286,66 @@ const progress = {
   note: '비공개 상담 메모',
 };
 
+test('공유 저장안에 시점별 근거와 외부 행사 비용·자격·충돌을 보존합니다', async (t) => {
+  const { user, manager, plan } = await crmFixture(t);
+  const festival = 'CES27-2365a195cf12e640';
+  const afternoon = 'CES27-4bf36f3305955d0a';
+  const target = (refId, priority = 'nice') => ({ refId, priority, kind: 'session' });
+  async function saved(request) {
+    const { id } = await user('/plans', {
+      ...plan,
+      request: {
+        ...plan.request,
+        requestId: randomUUID(),
+        visitDays: [{ date: '2027-01-07', availEnd: '22:00' }],
+        targets: [target(festival)],
+        ...request,
+      },
+    });
+    return (await user('/plans')).plans.find((record) => record.id === id);
+  }
+
+  const unpaid = await saved({ confirmedAccess: [festival] });
+  const stop = unpaid.stops.find((entry) => entry.activityId === 'booth-dspace');
+  assert.ok(stop.evidence.some(({ source }) => source.text && source.section && source.checked && source.source));
+  assert.match(stop.checked, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(stop.sources.length > 0);
+  assert.equal(unpaid.price.knownLower, 350);
+  assert.equal(unpaid.withExternal.knownLower, 450);
+  const [ticket] = unpaid.externalTickets;
+  assert.equal(ticket.additional, 100);
+  assert.equal(ticket.approved, true);
+  assert.equal(ticket.owned, false);
+  assert.match(ticket.checked, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(ticket.sources.length > 0);
+  for (const { url } of [...stop.sources, ...ticket.sources]) {
+    const link = new URL(url);
+    assert.equal(link.protocol, 'https:');
+    assert.equal(link.username + link.password, '');
+  }
+  assert.deepEqual(unpaid.externalConflicts, []);
+
+  const { id } = await user('/consultations', {
+    planId: unpaid.id, request: '외부 행사 포함 방문안', sharePlan: true, investment: false,
+  });
+  const { consultation: _status, ...snapshot } = unpaid;
+  assert.deepEqual((await manager('/admin/consultations/' + id)).consultation.plan, snapshot);
+
+  const owned = await saved({ confirmedAccess: [festival], ownedTickets: [festival], externalWindows: [
+    { activityId: festival, start: '13:00', end: '14:00' },
+  ] });
+  assert.equal(owned.externalTickets[0].additional, 0);
+  assert.equal(owned.externalTickets[0].owned, true);
+  assert.equal(owned.externalTickets[0].approved, true);
+  assert.equal(owned.withExternal, null);
+  assert.ok(owned.stops.some((entry) => entry.occurrenceId === festival));
+
+  const conflicting = await saved({ mode: 'manual', targets: [target(afternoon, 'must'), target(festival)] });
+  assert.equal(conflicting.externalTickets[0].approved, false);
+  assert.equal(conflicting.withExternal, null);
+  assert.deepEqual(conflicting.externalConflicts, [{ id: festival, overlaps: [afternoon] }]);
+});
+
 test('같은 시각의 발표를 바꾸면 선택한 패스별로 주목적과 검토 여부를 저장합니다', async (t) => {
   const { user, plan } = await crmFixture(t);
   const topic = (name) => ({ ...plan.request.primary, goal: 'trends', topics: [name] });

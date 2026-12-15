@@ -299,6 +299,41 @@
   font-size: 0.94rem;
   color: var(--muted);
 }
+.shared-record {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.shared-proof p,
+.shared-external-ticket p,
+.shared-external-total p {
+  margin: 0.35rem 0;
+}
+.shared-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+  margin-top: 0.35rem;
+}
+.shared-evidence {
+  margin: 0.35rem 0;
+}
+.shared-proof,
+.shared-external-ticket,
+.shared-external-total {
+  padding: 0.5rem 0;
+}
+.shared-external {
+  margin: 0.85rem 0;
+  border-block: 1px solid var(--line);
+}
+.shared-external h4 {
+  margin: 0.65rem 0 0.25rem;
+}
+.shared-external-ticket + .shared-external-ticket,
+.shared-external-total {
+  border-top: 1px solid var(--line);
+}
 .record-page .ops-form,
 .case-receipt {
   padding: 1rem 0;

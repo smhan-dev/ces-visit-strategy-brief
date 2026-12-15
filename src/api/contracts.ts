@@ -147,6 +147,37 @@ export function reviewRequired(
   );
 }
 
+interface StoredPlanPrice {
+  knownLower: number | null;
+  confirmedUpper: number | null;
+  unknown: string[];
+  conditional: boolean;
+  state: string;
+}
+
+interface StoredPlanSource {
+  label: string;
+  url: string;
+}
+
+interface StoredPlanEvidence {
+  market?: string;
+  source: { text: string; section: string; source?: string; checked?: string };
+}
+
+interface StoredExternalTicket {
+  activityId: string;
+  date: string;
+  start: string;
+  end: string;
+  title: string;
+  additional: number;
+  owned: boolean;
+  approved: boolean;
+  sources?: StoredPlanSource[];
+  checked?: string;
+}
+
 export interface PlanRecord {
   id: string;
   createdAt: string;
@@ -161,15 +192,16 @@ export interface PlanRecord {
   ledger: string;
   rules: string;
   registrationDate: string;
-  price: {
-    knownLower: number | null;
-    confirmedUpper: number | null;
-    unknown: string[];
-    conditional: boolean;
-    state: string;
-  };
+  price: StoredPlanPrice;
+  externalTickets?: StoredExternalTicket[];
+  externalConflicts?: { id: string; overlaps: string[] }[];
+  withExternal?: StoredPlanPrice | null;
   stops: {
     activityId: string;
+    occurrenceId?: string;
+    evidence?: StoredPlanEvidence[];
+    sources?: StoredPlanSource[];
+    checked?: string;
     admission: string;
     timeKind: string;
     date: string;
