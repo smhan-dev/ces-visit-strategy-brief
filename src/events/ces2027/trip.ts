@@ -163,6 +163,7 @@ function singleDay(brief: Brief, legacy: ReturnType<typeof planCesDay>): TripPla
 export interface VisitPolicy {
   shared: ReturnType<typeof createShared>;
   activityPreference?: 'booth' | 'session' | 'balanced';
+  evidenceScore?: ReadonlyMap<string, number>;
   ranks: Map<string, number>;
   groups: string[][];
   reasons: Map<string, string[]>;
@@ -244,7 +245,7 @@ export function scheduleTrip(
         priority: priority ?? 'suggested',
         objectiveRank: policyRules?.ranks.get(a.id) ?? a.planner.objectiveRank,
         score: policyRules
-          ? 1 + Number(a.planner.roles.includes(brief.role))
+          ? 1 + Number(a.planner.roles.includes(brief.role)) + (policyRules.evidenceScore?.get(a.id) ?? 0)
           : rel!.score + (suggestedSessions.has(a.id) ? 3 : 0),
       });
   }

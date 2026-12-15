@@ -50,8 +50,7 @@ export function planCesCourses(request: CesRequest) {
   };
   const plan = coursePreview(original);
   if (plan?.pass) add('direct', original);
-  const kinds: CourseKind[] = original.primaryStatus === 'unmet' &&
-    original.goals.some(g => g.rank === 1 && g.conditional.length)
+  const kinds: CourseKind[] = original.goals.some(g => g.rank === 1 && g.conditional.length)
       ? ['business', 'industry', 'overview'] : ['industry', 'overview'];
   for (const course of kinds) {
     const trip = planCesRequest({...request, course});

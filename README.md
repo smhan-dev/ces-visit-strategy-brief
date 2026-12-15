@@ -25,6 +25,10 @@ npm run preview      # 이미 빌드한 dist/ 만 서빙
 
 ### 기업 추천 자료와 행사 교체
 
+- `directoryOnly`가 표시된 등록은 CES 공식 분야와 공개 전시 구역의 부스 배정을 근거로 관람 후보에만 포함합니다. 기업 원장에서 확인한 제품·거래 역할은 별도로 관리합니다. 홈페이지 검색어, 도메인 일치만으로 제품·유통·조달·공동개발 근거를 만들지 않습니다.
+- 시연 예고, 특정 시각의 시연 회차, 면담 신청 및 수락은 각각 확인합니다. 협력 프로그램에 관한 근거가 있어도 고객이 요청한 계약 범위가 확인되지 않으면 추가 확인 후보로 남깁니다.
+
+
 고객이 요청한 제품·상대 역할·대상 시장의 근거를 확인하고, 등록과 연결된 방문 기회를 시간표에 배정합니다. 추가 확인이 필요한 조건은 추천 근거와 구분합니다.
 
 - `src/engine/companyMatch.ts`는 개최 회차, 자료 버전, 제품 용어와 등록 기업의 근거를 인자로 받습니다. 다른 행사를 연결할 때 그 회차의 등록 ID·자료를 전달합니다. 일반 제품 근거를 재사용할 때도 참가·위치·미팅 경로는 해당 회차의 원문을 사용합니다.
@@ -162,4 +166,5 @@ mkdir -p artifacts/courses
 node scripts/measure-ces-coverage.mjs > artifacts/courses/panel.json
 node scripts/check-ces-courses.mjs artifacts/courses/panel.json > artifacts/courses/courses.json
 node scripts/check-ces-course-dates.mjs artifacts/courses/panel.json > artifacts/courses/dates.json
+node scripts/compare-ces-course-quality.mjs artifacts/courses/panel.json > artifacts/courses/quality.json
 ```

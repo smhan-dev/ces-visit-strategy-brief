@@ -1,0 +1,660 @@
+[
+  {
+    "registration_ids": [
+      "0013A00001UavIiQAJ"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://global.kyocera.com/ces/2027/index.html",
+    "locator": "KYOCERA @ CES 2027 상단 · 공식 전시사 링크 · Technologies의 Physical AI 및 Advanced Technologies for Next-Generation Mobility",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "LVCC West Hall 6401에서 로봇용 스테레오 깊이 카메라·엣지 AI 비전 센서와 차량용 센싱·표시장치를 선보일 예정입니다. 공식 등록으로 연결되는 링크의 ID가 일치합니다.",
+    "limits": "전시 예고의 범위입니다. 원문에 향후 전시 내용이 달라질 수 있다고 명시합니다. 조직 일반 문의는 행사 면담 신청으로 보지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001UavIiQAJ"
+  },
+  {
+    "registration_ids": [
+      "0014V00001gb7DkQAI"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://xmems.com/events/ces-2027/",
+    "locator": "Featured CES Demonstrations · PulseAir · µ Cooling",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Venetian Suite 34-208에서 경량 기기용 MEMS 스피커와 웨어러블·스마트폰용 소형 능동 냉각 기술 시연을 안내합니다. 등록 장소 표기가 일치합니다.",
+    "limits": "스위트 입장 조건과 개별 시연 시각은 별도 확인이 필요합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001gb7DkQAI"
+  },
+  {
+    "registration_ids": [
+      "0014V00001gb7DkQAI"
+    ],
+    "field": "행사 면담 요청 창구 공지",
+    "source_url": "https://xmems.com/events/ces-2027/",
+    "locator": "CES 2027 Las Vegas 본문 상단 · Reserve Your Private Meeting/Product Demo",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "사전 개별 미팅·제품 시연 시간 요청 링크를 행사 페이지에 게시했습니다.",
+    "limits": "신청 링크 공지입니다. 시간대 재고·수락 및 패스 요건은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001gb7DkQAI"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002PdmC9IAJ"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://huichannels.com/",
+    "locator": "Meet HuiChannels at CES 2027 · Event Schedule 바로 아래 · 공식 전시사 링크",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09 매일 11:00~11:30, 행사 현지 시각",
+    "finding": "Venetian Expo 61053에서 도매 제품 탐색·소싱 서비스의 시연을 예고합니다. 회사 페이지에서 HUI USA Inc 공식 등록 ID로 연결됩니다.",
+    "limits": "회사 부스 자체 시간표입니다. CTA 세션 ID와 연결하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002PdmC9IAJ"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002PdmC9IAJ"
+    ],
+    "field": "제품·거래 역할",
+    "source_url": "https://huichannels.com/",
+    "locator": "AI-Powered Product Discovery · Product Discovery Disclaimer",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "도매 구매·소싱 관련 상품 정보와 시장 분석을 제공하는 플랫폼입니다.",
+    "limits": "표시된 품목은 HuiChannels가 직접 판매 또는 구매하거나 판매권을 얻었다는 근거가 아닙니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002PdmC9IAJ"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001S1YwgIAF"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://verbix.ai/events/ces-tech-event-2027",
+    "locator": "Product Categories at CES 2027 · About CES Tech Event 마지막 문단",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Venetian Expo Hall G 61246에서 AI 통화 분석, 상담 품질 자동 점검, 상담원 실시간 지원을 시연할 예정입니다. 원장 부스가 일치합니다.",
+    "limits": "개별 시연 시각과 공식 회차는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001S1YwgIAF"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001S1YwgIAF"
+    ],
+    "field": "행사 면담 요청 창구 공지",
+    "source_url": "https://verbix.ai/events/ces-tech-event-2027",
+    "locator": "Schedule a 1-on-1 Meeting with Verbix Team at CES 2027",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "공식 행사 페이지에 61246 부스 미팅 희망 시간 선택 안내가 있습니다.",
+    "limits": "시간대 가용성과 제3자의 신청 수락은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001S1YwgIAF"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001sQeWuIAK"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://cadian.com/ces2027/",
+    "locator": "Find us at CES 2027 · Live at the Booth 01 TWArch Master",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Wizcore는 LVCC North Hall 13236에서 역사 건축의 손도면을 3D 모델로 전환하는 도구의 현장 시연을 공지했습니다.",
+    "limits": "시연 시간과 상담 접수 방식은 확인이 더 필요합니다. 페이지의 감사 문구는 행사가 이미 열렸다는 근거로 쓰지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001sQeWuIAK"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001G5kv0IAB"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://www.xenra.ai/ces-2027",
+    "locator": "Xenra at CES 2027 · 날짜·EP-60249 · 방문자 라이브 시연 문단",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Eureka Park 60249에서 카메라 없이 참여자의 이동 방향을 추정하는 라이브 시연을 준비한다고 안내합니다.",
+    "limits": "시연 준비 공지입니다. 수행 완료, 정확도 또는 상용 공급을 확인한 자료는 없습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001G5kv0IAB"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001G5kv0IAB"
+    ],
+    "field": "기술 협력 모집",
+    "source_url": "https://www.xenra.ai/partners",
+    "locator": "Investors & partners 문단",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "가정 내 정지 상태 재실 감지 개선을 위해 스마트홈 설계 협력사를 찾는다고 명시합니다.",
+    "limits": "설계 협력 모집입니다. 매입, 판매 계약, CES 현장 미팅과 구분합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001G5kv0IAB"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002Nlf4iIAB"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://zensys.tech/news-insights/zensys-unveils-patented-home-infrastructure-ces-2027",
+    "locator": "행사 소개 제목 및 Eureka Park booth 63748이 나오는 첫 문단",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Eureka Park 63748에서 공조구를 활용한 분산 공조 구역 제어 기술을 소개합니다.",
+    "limits": "기업이 알린 전시 범위입니다. 판매·도입·시연 시간과 면담 창구는 확인하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Nlf4iIAB"
+  },
+  {
+    "registration_ids": [
+      "0013A00001egBACQA2"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://tier4.co.jp/updates/press-release/20261201-tieriv-unveils-agentic-ai-driven-development",
+    "locator": "Co-MLOps 설명 마지막 문단 · CES 2027 개최일 바로 뒤",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "TIER IV는 자율주행 개발용 Co-MLOps의 데이터·학습·평가 기능을 자사 CES 부스에서 소개한다고 발표했습니다.",
+    "limits": "기업 공지의 이 문단에서 부스 번호, 개별 시연 시간 및 면담 요청 창구를 확인하지 못했습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001egBACQA2"
+  },
+  {
+    "registration_ids": [
+      "0013A00001egBACQA2"
+    ],
+    "field": "공동개발 발표",
+    "source_url": "https://www.komatsu.jp/en/newsroom/2026/20261113",
+    "locator": "2026-11-13 공지의 공동개발·현장 도입 대상 문단",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-11-13 발표, 일본·북미 현장 적용 계획",
+    "finding": "코마쓰와 TIER IV가 채석·건설 현장을 목표로 덤프트럭 3종의 자율주행 시스템을 공동개발한다고 발표했습니다.",
+    "limits": "특정 당사자 협력 사례입니다. 새 협력사 모집이나 CES 구매 의향은 확인되지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001egBACQA2"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001NRbM2IAL"
+    ],
+    "field": "제품·거래 역할",
+    "source_url": "https://plynai.com/en/product/cost-optimization/",
+    "locator": "Strategic Procurement Module · Supplier Sourcing & Quotation · 페이지 하단 AIgement 법인명",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "AIgement의 PLYN은 고객사 구매 데이터를 분석하고 공급사 발굴·견적을 돕는 소프트웨어입니다.",
+    "limits": "기능이 확인됐습니다. 업체가 직접 구매를 진행하거나 CES 2027에서 공급사를 모집한다는 근거는 아닙니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001NRbM2IAL"
+  },
+  {
+    "registration_ids": [
+      "0013000000fLtBtAAK"
+    ],
+    "field": "공급사 문의 창구 · 등록 법인 보류",
+    "source_url": "https://unioncameraltd.com/be-our-supplier/",
+    "locator": "Be Our Supplier · Become a partner supplier 첫 두 문단",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Union Camera Hong Kong Ltd.는 브랜드 공급사 문의를 받고 지역·국제 판매망을 운영한다고 안내합니다.",
+    "limits": "Union Group의 CES 등록에 이 도메인이 기재되어 있습니다. 공지의 계약 주체가 해당 CES에서 만나는 법인인지, 미국 판매 대행이 가능한지는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000000fLtBtAAK"
+  },
+  {
+    "registration_ids": [
+      "0014V00002JHpxWQAT"
+    ],
+    "field": "기술 협력 모집",
+    "source_url": "https://senseglove.com/become-a-partner/",
+    "locator": "Become a SenseGlove software partner · 3 benefits · Develop for SenseGlove",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "XR 소프트웨어 조직을 위한 햅틱 장갑 개발 협력 프로그램과 지원 경로를 안내합니다.",
+    "limits": "프로그램 참여 자격 심사와 CES 현장 미팅, 물품 구매는 각각 확인이 필요합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JHpxWQAT"
+  },
+  {
+    "registration_ids": [
+      "001Pp00000HVY0PIAX"
+    ],
+    "field": "판매 채널 파트너 모집",
+    "source_url": "https://www.ostomedica.com/retailer-partnership.html",
+    "locator": "Retailer Partnership · Core Positioning · Ideal Partners",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "OSTO는 EMS·TENS 등 자사 건강기기의 소량 조달을 원하는 판매 채널 파트너를 안내합니다.",
+    "limits": "자사 제품을 판매할 채널 모집입니다. 타사 제품 매입이나 미국 내 타사 제품 유통 대행은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000HVY0PIAX"
+  },
+  {
+    "registration_ids": [
+      "001Pp00000HuTtaIAF"
+    ],
+    "field": "기술 협력 모집 · 등록 법인 보류",
+    "source_url": "https://www.mokosmart.com/partners/",
+    "locator": "Join the MOKO SMART Partner Program · Partner ecosystem · Steps to Become a MOKOSmart Partner",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "MOKO SMART는 비콘·센서·게이트웨이·추적기 등을 통합하는 IoT 협력사를 모집합니다.",
+    "limits": "등록에 기재된 도메인이 일치합니다. 현장 담당의 계약 주체와 CES 접수 창구는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000HuTtaIAF"
+  },
+  {
+    "registration_ids": [
+      "001Pp000003NBDzIAO"
+    ],
+    "field": "제품·거래 역할",
+    "source_url": "https://www.carahsoft.com/partners/resellers-service-providers",
+    "locator": "Carahsoft Reseller Partner Program · Advantages",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점, 미국·캐나다",
+    "finding": "기술 제조사 제품의 판매·유통 프로그램을 관리하고, 리셀러·시스템 통합사 모집 창구를 운영합니다.",
+    "limits": "일반 프로그램의 방향입니다. 요청 기업의 제품을 취급할지, CES 현장 접수나 거래가 가능한지는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000003NBDzIAO"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002UZqZTIA1"
+    ],
+    "field": "제품·적용 분야",
+    "source_url": "https://ir-solutions.co.kr/en/technology_en/maxima-en/",
+    "locator": "IRS’s General-Purpose Humanoid Platform, MAXIMA-w1 · High-Payload Humanoid",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "MAXIMA-w1 범용 휴머노이드에 센서와 이동·조작 모듈이 있으며, 산업 환경의 하중 처리와 사람 참여형 작업 학습을 적용 예로 제시합니다.",
+    "limits": "공개 사양과 적용 제안입니다. 판매 조건, 현장 시연 및 기술 협업 모집은 해당 원문에서 확인하지 못했습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UZqZTIA1"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002Z7aZWIAZ"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://346design.com/news/gtDneJfw",
+    "locator": "東京パビリオンでの出展について · 出展概要",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "도쿄관에서 하드웨어 기획·설계·시제품·양산 지원 사례를 소개한다고 12월 1일 공지했습니다. 공지의 35908/36308 중 원장 ID에는 36308이 연결됩니다.",
+    "limits": "도쿄관 공동 표기 중 추가 부스를 개별 등록에 합치지 않았습니다. 회사 주관 면담과 시연 시각은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Z7aZWIAZ"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002QVaIXIA1"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://www.aipost.social/ces-2027",
+    "locator": "Fast answer · Live demo · What you’ll see in the live demo",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06 11:00~11:30 PT",
+    "finding": "Venetian Expo Hall G 61446에서 회사 웹사이트를 바탕으로 게시물 초안을 만드는 서비스 시연 시간을 공지했습니다.",
+    "limits": "기업 부스의 별도 시연입니다. CTA 공식 세션 ID와 연결하지 않았습니다. 일반 데모 통화 예약을 CES 미팅으로 간주하지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002QVaIXIA1"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001ZnKKIIA3"
+    ],
+    "field": "전시 예고 · 위치 대조 보류",
+    "source_url": "https://all-comfort.com/news/ces-2027",
+    "locator": "올컴이 CES 2027에 참여합니다 · 본문과 한국관 도면 캡션",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "CES 2027",
+    "finding": "올컴이 CES 2027 참가를 공지했고 한국관 내부 번호 85번을 안내합니다.",
+    "limits": "한국관 자체 번호와 등록 부스 62817의 상세 위치 연결은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001ZnKKIIA3"
+  },
+  {
+    "registration_ids": [
+      "0014V00001gasxsQAA"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://ajprotech.com/ajprotech-ces",
+    "locator": "Venue · Why Meet AJProTech at CES?",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "CES 2027",
+    "finding": "Venetian Expo Hall G 60717에서 웨어러블·IoT 등 하드웨어 개발과 제품화 협업을 소개합니다.",
+    "limits": "기술 상담 주제 안내입니다. 공급 계약 또는 현장 면담 확정은 확인하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001gasxsQAA"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002RNpR5IAL"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://anantys.com/en/blog/anantys-at-ces-2027",
+    "locator": "2026-10-05 공지 첫 문단 · Meet us in Las Vegas 직전",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Anantys는 Eureka Park에서 전시하고 Skuggi 상용 출시를 2027년 1분기로 계획한다고 발표했습니다.",
+    "limits": "계획을 판매 개시로 보지 않습니다. 이 공지에 기재된 회차 ID와 부스 상세 번호는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002RNpR5IAL"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002RNpR5IAL"
+    ],
+    "field": "행사 면담 요청 창구 공지",
+    "source_url": "https://anantys.com/en/blog/anantys-at-ces-2027",
+    "locator": "Meet us in Las Vegas 앞 인용문",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "행사 중 만나려면 업체에 미리 연락해 시간을 잡을 수 있다고 안내합니다.",
+    "limits": "신청 권유와 수락은 별개입니다. 구체적인 빈 시간과 방문 가능성은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002RNpR5IAL"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002XPKZ1IAP"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://apto.co.jp/events/4102/",
+    "locator": "제목 아래 참가 문단 · 데이터 수집 사례 소개",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "APTO는 도쿄관에서 피지컬 AI용 로봇 데이터 수집·품질 검증·증강 관련 서비스와 사례를 소개한다고 공지했습니다.",
+    "limits": "공지의 도쿄관 안내와 원장 부스 참조를 구분했습니다. 행사에서 수행하는 실시간 수집 시연은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002XPKZ1IAP"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002XPKZ1IAP"
+    ],
+    "field": "행사 협력 목표",
+    "source_url": "https://apto.co.jp/events/4102/",
+    "locator": "CES 2027 전시 소개 마지막 문단의 해외 AI·로봇 기업 언급",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "미국 등 해외 AI·로봇 기업과 PoC, 데이터 제공, 공동개발 기회를 탐색한다고 발표했습니다.",
+    "limits": "행사에서 찾는 협력 유형입니다. 신규 매입 조건·공식 미팅 신청 및 수락은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002XPKZ1IAP"
+  },
+  {
+    "registration_ids": [
+      "0013A00001VJsajQAD"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://arberobotics.com/ces2027/",
+    "locator": "See our radar live at CES 2027",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "LVCC West Hall 6318에서 고해상도 인식 레이더 데모를 안내합니다.",
+    "limits": "등록 부스가 일치합니다. 개별 시연 시간과 참석 확정은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001VJsajQAD"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001bxbvRIAQ"
+    ],
+    "field": "발표 공지 · 회차 연결 보류",
+    "source_url": "https://arqaios.com/newsroom/ces-2027-pitch-finalist-ieee-panel",
+    "locator": "2026-11-24 본문 첫 두 문단",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "CES 2027",
+    "finding": "돌봄 시설용 비접촉 센싱 제품 ALLIE의 피치 결선 진출 및 회사 대표의 비접촉 건강 기술 IEEE 패널 참여를 발표했습니다.",
+    "limits": "기존 공식 401회 원장에서 해당 대표·기업·표현을 확인하지 못했습니다. 같은 주제의 다른 행사에 연결하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001bxbvRIAQ"
+  },
+  {
+    "registration_ids": [
+      "0013A00001Uad3VQAR"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://www.antenova.com/meet-us-at-ces-2027",
+    "locator": "INVITATION TO CES 2027 · Booth 15935",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "LVCC North Hall 15935에서 제품 설계의 안테나 통합, RF 성능 최적화 상담 주제를 공지했습니다.",
+    "limits": "상담 주제를 확인했습니다. 정해진 시연 시간과 미팅 수락 여부는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001Uad3VQAR"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001P70neIAB"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://asc.com/insights/asc-at-ces-2027-eureka-park",
+    "locator": "We're Going Back · What you’ll see at the booth",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Venetian Expo Hall G 62062에서 돌봄 환경의 출입 또는 움직임을 보조적으로 확인하는 압력 감지 매트 TrampleTek Blue 시연을 예고했습니다.",
+    "limits": "게시글이 확정하지 않은 앱 시연 및 개별 시간은 보류했습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001P70neIAB"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001P70neIAB"
+    ],
+    "field": "행사 면담 요청 창구 공지",
+    "source_url": "https://asc.com/insights/asc-at-ces-2027-eureka-park",
+    "locator": "Book time with us · Book a CES meeting",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "ASC는 행사 전 미팅을 요청하는 링크를 행사 공지에 게시했습니다.",
+    "limits": "요청 창구의 공지 상태를 확인했습니다. 빈 시간·제3자의 수락은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001P70neIAB"
+  },
+  {
+    "registration_ids": [
+      "001Pp000004QGJnIAO"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://asiarf.com/asiarf-to-showcase-wireless-iot-and-wibravo-body-worn-camera-solutions-at-ces-2027/",
+    "locator": "첫 참가 문단 · WiBRAVO 소개 · CES 2027 AsiaRF 공식 전시사 연결",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "AsiaRF는 12836에서 산업 연결·IoT용 무선 통신과 WiBRAVO 4G 카메라를 소개한다고 밝혔습니다. 공지의 공식 전시사 등록 ID가 일치합니다.",
+    "limits": "전시 공지입니다. 운영시간 및 논의·계약 확정은 별도로 확인해야 합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000004QGJnIAO"
+  },
+  {
+    "registration_ids": [
+      "001Pp00000lFKPyIAO"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://www.btc-embedded.com/events/ces-2027",
+    "locator": "CES 2027 본문 · Meet us · North Hall 표기",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "BTC Embedded Systems가 LVCC North Hall 12523에서 참관객을 만난다고 공지했습니다.",
+    "limits": "장소만 일치합니다. 사이트 메뉴의 일반 데모 요청을 행사 면담 창구로 쓰지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000lFKPyIAO"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002MxzHxIAJ"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://brainlumepbm.com/pages/ces-2027",
+    "locator": "New Product Launch · Find Us at CES 2027",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Brainlume은 광자극 기기 차세대 모델 공개를 공지했습니다. 원문에서 LVCC South Hall 2를 확인했습니다.",
+    "limits": "효과·판매 가능 여부 및 참관객별 시연 가능성은 검증하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002MxzHxIAJ"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002MxzHxIAJ"
+    ],
+    "field": "협력 문의 주제",
+    "source_url": "https://brainlumepbm.com/pages/ces-2027",
+    "locator": "Meet the Team · Let's Meet in Las Vegas",
+    "checked_at": "2026-12-15T16:06:24+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "미디어, 소매·유통, 잠재 협력을 행사에서 논의할 주제로 안내합니다.",
+    "limits": "공개 논의 주제입니다. 직접 매입·타사 제품 판매 대행·미팅 확정은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002MxzHxIAJ"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001OwvJZIAZ"
+    ],
+    "field": "공급사 신청 창구",
+    "source_url": "https://www.faulhaber.com/en/supplier/",
+    "locator": "Suppliers 첫 두 문단 · Supplier Questionnaire",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "동력 전달·구동 시스템 업체 FAULHABER가 신규 공급사 신청을 받으며 공급사 선정·평가·개발 절차를 공개합니다.",
+    "limits": "구동 부품 관련 일반 공급사 창구입니다. 구매 품목·지역·주문·CES 상담 참여는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001OwvJZIAZ"
+  },
+  {
+    "registration_ids": [
+      "0013A00001W4XRZQA3"
+    ],
+    "field": "공급사 신청 창구",
+    "source_url": "https://hopt-schuler.com/en/supplier-portal",
+    "locator": "Supplier Portal · Our partnerships follow a clear mission · Supplier Self-Assessment",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "티켓 발권 시스템, 스위치, 접촉·비접촉 카드리더 제조사 ddm hopt+schuler는 회사·제품 소개와 공급사 자체평가서의 제출을 접수합니다.",
+    "limits": "신청 가능 사실입니다. 특정 품목 구매, 현장 상담, 공급사 선정은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001W4XRZQA3"
+  },
+  {
+    "registration_ids": [
+      "00130000008Rps0AAC"
+    ],
+    "field": "그룹 조달 · 등록 법인 보류",
+    "source_url": "https://global.pioneer/en/corp/prc/",
+    "locator": "Procurement · 공급사의 참여 안내와 Requests to Our Suppliers",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Pioneer 그룹은 조달 정책과 공급사 참여 안내를 공개합니다.",
+    "limits": "그룹 정책을 Pioneer Electronics (USA) Inc.가 CES에서 공급사를 선발한다는 근거로 확대하지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=00130000008Rps0AAC"
+  },
+  {
+    "registration_ids": [
+      "0013A00001Q5h4iQAB"
+    ],
+    "field": "조달·위탁 제조 지원",
+    "source_url": "https://www.marsint.com/supply-chain-management/supplier-relationship-management/",
+    "locator": "Supplier Relationship Management Process · 공급망 관리 설명 첫 다섯 문단",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Mars International은 제조 고객에게 해외 제조사 확보, 공급 계획과 조달을 묶은 위탁 제조·공급망 관리 서비스를 제공합니다.",
+    "limits": "고객을 대신한 조달 서비스입니다. 해당 전시사가 고객사의 제품을 매입하는지 또는 현장에서 새 공급사를 받는지는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001Q5h4iQAB"
+  },
+  {
+    "registration_ids": [
+      "0013A00001egpuFQAQ"
+    ],
+    "field": "기술·제조 협력 모집",
+    "source_url": "https://ambientscientific.ai/partners",
+    "locator": "Partner Ecosystem · Find a Partner / Become a Partner · 개발 역할 목록",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Ambient Scientific이 GPX 기반 엣지 AI의 알고리즘·펌웨어·맞춤 하드웨어·제조·시스템 통합 협력 생태계 참여를 안내합니다.",
+    "limits": "공개 협력 범위를 확인했습니다. CES 상시 면담이나 구매 의향은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001egpuFQAQ"
+  },
+  {
+    "registration_ids": [
+      "0014V00003sqC7EQAU"
+    ],
+    "field": "판매 채널 파트너 모집",
+    "source_url": "https://www.aqara.com/en/partner/aqara-space-partner/",
+    "locator": "Aqara Space Global Partner Program · authorized distribution rights · Become an Aqara Space Global Partner",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Aqara는 자사 스마트홈 기기의 유통권과 매장 운영을 포함하는 글로벌 프로그램의 신청을 받습니다.",
+    "limits": "자사 제품 판매 채널 모집입니다. 한국 제품의 미국 판매 대행이나 등록 기업별 승인 조건은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003sqC7EQAU"
+  },
+  {
+    "registration_ids": [
+      "0014V00003NBuaXQAT"
+    ],
+    "field": "기술 협력 모집",
+    "source_url": "https://morsemicro.com/design-partners",
+    "locator": "Design Partner Program · Apply now · Find the right partner to bring your product to market",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Morse Micro는 Wi-Fi HaLow 칩을 쓰는 기기에 대해 설계사·시스템 통합사·개발 조직이 지원할 수 있는 프로그램을 운영합니다.",
+    "limits": "협력 유형 확인입니다. 특정 업체를 선정하거나 CES에서 미팅이 수락된 것은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003NBuaXQAT"
+  },
+  {
+    "registration_ids": [
+      "001Pp000002LDHFIA4"
+    ],
+    "field": "실증·시연 장소 협력 모집",
+    "source_url": "https://www.glidance.io/partnerships",
+    "locator": "Glide Live Demo and Testing · 미국·캐나다·영국의 기관 공간 모집 문단",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Glidance가 미국·캐나다·영국에서 보행 보조기기 Glide를 시연할 재활·교육 기관 등 물리적 공간 파트너를 찾습니다.",
+    "limits": "CES 현장 시연 공지와 별개입니다. 유통업체나 제품 구매처로 분류하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000002LDHFIA4"
+  },
+  {
+    "registration_ids": [
+      "0013A00001eZK4NQAW"
+    ],
+    "field": "기술·제조 협력 모집",
+    "source_url": "https://morphotonics.com/lab-to-fab-partner-network/",
+    "locator": "Global Lab-to-Fab Partner Network · 북미 확장 문단 및 파일럿·양산 역할",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Morphotonics가 대면적 나노임프린트 기술을 파일럿 및 양산에 적용할 네트워크를 운영하고 북미 등에서 신규 협력을 안내합니다.",
+    "limits": "북미는 협력 확장 범위입니다. 미국 유통 대행, 품목 매입, CES 상담은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001eZK4NQAW"
+  },
+  {
+    "registration_ids": [
+      "0014V00001ga8W9QAI"
+    ],
+    "field": "기술 협력 모집",
+    "source_url": "https://3dlook.ai/partners/",
+    "locator": "Become a partner · Our ecosystem of partners",
+    "checked_at": "2026-12-15T16:12:35+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "3DLOOK은 의류 리테일·전자상거래 분야에서 가상 피팅과 3D 맞춤화 관련 기술 협력 프로그램을 안내합니다.",
+    "limits": "기술·솔루션 협력 공지입니다. 의류 구매 또는 유통 계약, CES 현장 일정은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001ga8W9QAI"
+  }
+]

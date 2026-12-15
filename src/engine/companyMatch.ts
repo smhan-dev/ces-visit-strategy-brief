@@ -41,6 +41,7 @@ export interface CompanyRegistration {
   name: string;
   directory: string;
   categories?: readonly string[];
+  directoryOnly?: boolean;
   checked: string;
   product: Evidence;
   business?: Evidence | null;
@@ -129,6 +130,12 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
   const priority: CompanyMatch[] = [];
   const conditional: CompanyMatch[] = [];
   const seen = new Set<string>();
+  const evidenceOrder = (a: CompanyMatch, b: CompanyMatch) =>
+    a.missing.length - b.missing.length ||
+    Number(b.capability.goal === request.goal) - Number(a.capability.goal === request.goal) ||
+    Number(!!a.capability.supportingRole) - Number(!!b.capability.supportingRole) ||
+    [...products].filter(p => b.capability.products.includes(p)).length -
+      [...products].filter(p => a.capability.products.includes(p)).length;
   for (const company of catalog.registrations) {
     if (!company.id || seen.has(company.id))
       throw new Error('행사 내 기업 등록 ID가 비어 있거나 중복됐습니다.');
@@ -176,19 +183,13 @@ export function matchCompanies(catalog: CompanyCatalog, request: CompanyRequest)
       if (request.requiredMarket && !capability.markets?.includes(request.requiredMarket)) {
         missing.push(`${request.requiredMarket} 시장에서 해당 역할을 수행하는지 확인해야 합니다.`);
       }
-      if (
-        !best ||
-        missing.length < best.missing.length ||
-        (missing.length === best.missing.length &&
-          capability.goal === request.goal &&
-          best.capability.goal !== request.goal)
-      )
-        best = { key, company, capability, missing };
+      const candidate = { key, company, capability, missing };
+      if (!best || evidenceOrder(candidate, best) < 0) best = candidate;
     }
     if (best) (best.missing.length ? conditional : priority).push(best);
   }
   const order = (a: CompanyMatch, b: CompanyMatch) =>
-    a.missing.length - b.missing.length ||
+    evidenceOrder(a, b) ||
     a.company.name.localeCompare(b.company.name, 'ko') ||
     a.key.localeCompare(b.key, 'en');
   return {

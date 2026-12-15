@@ -66,6 +66,23 @@ it('산업 코스는 관심 제품 후보를 우선하며 직접 담은 활동·
   assert.deepEqual(get('industry', { ...input, mode: 'manual' }), []);
 });
 
+it('같은 오디오 제품도 미국 유통 조사와 기술 통합 조사에는 각각 해당 역할의 근거를 먼저 적용합니다', () => {
+  const goals = [
+    { goal: 'distribute', products: ['audio'], markets: ['미국'] },
+    { goal: 'integrate', products: ['audio'] },
+  ] satisfies CesRequest['primary'][];
+  const courses = goals.map(primary => {
+    const request = { ...base, primary };
+    const normalized = normalizeRequest(request);
+    const first = courseCandidates(request, normalized, 'industry')[0]!;
+    assert.ok(first.companyId && normalized.goals[0]!.direct.some(match => match.company.id === first.companyId));
+    return first;
+  });
+  assert.notEqual(courses[0]!.companyId, courses[1]!.companyId);
+  assert.match(courses[0]!.question, /판매 지역/);
+  assert.match(courses[1]!.question, /인터페이스/);
+});
+
 it('종합 코스는 선택 시간 내 일반 패스 동향 발표를 포함하며 필수 회차와 겹치는 후보를 비웁니다', () => {
   const input: Partial<CesRequest> = {
     preference: 'session',
@@ -120,4 +137,15 @@ it('종합 코스가 날짜와 선호 일정 밀도를 지키며 공동관을 �
   assert.deepEqual(get('overview', {
     visitDays: [{ ...day, availStart: '04:00', availEnd: '04:20' }],
   }), []);
+});
+
+it('명부의 분야만 확인한 부스는 제품 비교나 협력 대상이 될 수 없습니다', () => {
+  const primary = {goal:'co-develop' as const, products:['smart-home'], categories:['1|191']};
+  const business = get('business', {primary});
+  assert.ok(business.some(s => s.companyId === '001Pp00001G5kv0IAB' && s.basis === 'role'));
+  assert.ok(business.every(s => s.basis === 'role' || s.basis === 'product'));
+  const industry = get('industry',{primary:{goal:'trends',categories:['1|191']},preference:'booth'});
+  assert.ok(industry.some(s => s.basis === 'category'));
+  assert.ok(industry.filter(s => s.basis === 'category').every(s =>
+    s.evidence?.section.includes('Product Categories') && s.reason.includes('공식 명부')));
 });

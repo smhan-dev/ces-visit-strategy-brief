@@ -1,13 +1,13 @@
 {
   "edition": "CES 2027",
-  "checked": "2026-12-15T03:09:41+09:00",
+  "checked": "2026-12-15T16:41:42+09:00",
   "counts": {
     "registrations": 4267,
     "profiles_read": 4259,
     "profiles_unread": 8,
-    "deep_reviewed": 697,
-    "live_demo_announced": 43,
-    "meeting_requests": 32,
+    "deep_reviewed": 742,
+    "live_demo_announced": 49,
+    "meeting_requests": 35,
     "rep_contact_only": 0,
     "roster_entries": 75,
     "roster_linked": 61,
@@ -15,8 +15,8 @@
     "linked_card_conflicts": 3,
     "topic_count": 49,
     "zones": 42,
-    "deep_unreviewed": 3570,
-    "screened_only": 3563
+    "deep_unreviewed": 3525,
+    "screened_only": 3518
   },
   "definitions": {
     "unit": "기업 수는 고유 CES 2027 전시 등록 ID 수. 공동관 75행은 주최자 명단 기준으로 별도 집계.",
@@ -4257,8 +4257,15 @@
         "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 로봇 데이터",
         "checked_at": "2026-12-07T18:01:02+09:00"
       },
-      "ces_2027_activity": null,
-      "activity_status": "제품만 확인",
+      "ces_2027_activity": {
+        "text": "APTO는 도쿄관에서 피지컬 AI용 로봇 데이터 수집·품질 검증·증강 관련 서비스와 사례를 소개한다고 공지했습니다.",
+        "source": "https://apto.co.jp/events/4102/",
+        "section": "제목 아래 참가 문단 · 데이터 수집 사례 소개",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "공지의 도쿄관 안내와 원장 부스 참조를 구분했습니다. 행사에서 수행하는 실시간 수집 시연은 미확인입니다."
+      },
+      "activity_status": "전시·소개 예고",
       "location_refs": [
         "35908"
       ],
@@ -4273,9 +4280,27 @@
       "reviewed_products": [
         "physical-ai"
       ],
-      "reviewed_at": "2026-12-14T17:35:37+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00",
       "profile_description_sha256": "1af24404be573541f8eda985ed6ff342aa9115a3f453091713613d2c61613bd5",
-      "location_checked": "2026-12-14T05:25:12+09:00"
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_capabilities": [
+        {
+          "goal": "co-develop",
+          "products": [
+            "physical-ai"
+          ],
+          "supportingRole": true,
+          "question": "로봇 데이터 공동개발을 검토할 때 필요한 데이터와 실증 조건은 무엇입니까?",
+          "evidence": {
+            "text": "미국 등 해외 AI·로봇 기업과 PoC, 데이터 제공, 공동개발 기회를 탐색한다고 발표했습니다.",
+            "source": "https://apto.co.jp/events/4102/",
+            "section": "CES 2027 전시 소개 마지막 문단의 해외 AI·로봇 기업 언급",
+            "checked_at": "2026-12-15T16:06:24+09:00",
+            "applicable_period": "2027-01-06~09",
+            "limits": "행사에서 찾는 협력 유형입니다. 신규 매입 조건·공식 미팅 신청 및 수락은 미확인입니다."
+          }
+        }
+      ]
     },
     {
       "exhibitor_id": "001Pp00002XZ0FdIAL",
@@ -5760,8 +5785,15 @@
         "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 음료 온도 제어",
         "checked_at": "2026-12-07T18:03:32+09:00"
       },
-      "ces_2027_activity": null,
-      "activity_status": "제품만 확인",
+      "ces_2027_activity": {
+        "text": "올컴이 CES 2027 참가를 공지했고 한국관 내부 번호 85번을 안내합니다.",
+        "source": "https://all-comfort.com/news/ces-2027",
+        "section": "올컴이 CES 2027에 참여합니다 · 본문과 한국관 도면 캡션",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "CES 2027",
+        "limits": "한국관 자체 번호와 등록 부스 62817의 상세 위치 연결은 미확인입니다."
+      },
+      "activity_status": "전시·소개 예고",
       "location_refs": [
         "62817"
       ],
@@ -5781,7 +5813,7 @@
       "reviewed_products": [
         "kitchen"
       ],
-      "reviewed_at": "2026-12-14T17:35:37+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00",
       "profile_description_sha256": "d29034ee69b1282650af88c05b335db3900862769e43c5597de145ab26e45279",
       "location_checked": "2026-12-14T05:25:12+09:00"
     },
@@ -10876,8 +10908,15 @@
         "section": "CES 2027 전시사 소개 · 35~163자 · high-performance antennas & RF solutions since 2001. We provide comprehensive de",
         "checked_at": "2026-12-15T02:03:08+09:00"
       },
-      "ces_2027_activity": null,
-      "activity_status": "제품만 확인",
+      "ces_2027_activity": {
+        "text": "LVCC North Hall 15935에서 제품 설계의 안테나 통합, RF 성능 최적화 상담 주제를 공지했습니다.",
+        "source": "https://www.antenova.com/meet-us-at-ces-2027",
+        "section": "INVITATION TO CES 2027 · Booth 15935",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "상담 주제를 확인했습니다. 정해진 시연 시간과 미팅 수락 여부는 미확인입니다."
+      },
+      "activity_status": "전시·소개 예고",
       "location_refs": [
         "15935"
       ],
@@ -10893,7 +10932,7 @@
       ],
       "location_checked": "2026-12-14T05:25:12+09:00",
       "profile_description_sha256": "2e6394651d3c3928f7b4b56da8cde0673b9796ed3d5dcce18f84f316705d2deb",
-      "reviewed_at": "2026-12-15T03:09:41+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00",
       "reviewed_capabilities": [
         {
           "products": [
@@ -10997,8 +11036,15 @@
         "section": "CES 2027 전시사 소개 · 23~184자 · wireless connectivity and smart security solutions for IoT and industrial applic",
         "checked_at": "2026-12-15T02:03:57+09:00"
       },
-      "ces_2027_activity": null,
-      "activity_status": "제품만 확인",
+      "ces_2027_activity": {
+        "text": "AsiaRF는 12836에서 산업 연결·IoT용 무선 통신과 WiBRAVO 4G 카메라를 소개한다고 밝혔습니다.",
+        "source": "https://asiarf.com/asiarf-to-showcase-wireless-iot-and-wibravo-body-worn-camera-solutions-at-ces-2027/",
+        "section": "첫 참가 문단 · WiBRAVO 소개 · CES 2027 AsiaRF 공식 전시사 연결",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "전시 공지입니다. 운영시간 및 논의·계약 확정은 별도로 확인해야 합니다."
+      },
+      "activity_status": "전시·소개 예고",
       "location_refs": [
         "12836"
       ],
@@ -11014,7 +11060,7 @@
       ],
       "location_checked": "2026-12-14T05:25:12+09:00",
       "profile_description_sha256": "4373e3d334f53a624ac4f367fae01091c4242ac25d0b0b3e2421b17ecaadba7e",
-      "reviewed_at": "2026-12-15T03:09:41+09:00"
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
     },
     {
       "exhibitor_id": "0013000001KaNmLAAV",
@@ -11058,8 +11104,15 @@
         "section": "CES 2027 전시사 소개 · 31~174자 · IoT Product Development studio that builds new Consumer Electronics, AI Hardware",
         "checked_at": "2026-12-15T02:01:43+09:00"
       },
-      "ces_2027_activity": null,
-      "activity_status": "제품만 확인",
+      "ces_2027_activity": {
+        "text": "Venetian Expo Hall G 60717에서 웨어러블·IoT 등 하드웨어 개발과 제품화 협업을 소개합니다.",
+        "source": "https://ajprotech.com/ajprotech-ces",
+        "section": "Venue · Why Meet AJProTech at CES?",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "CES 2027",
+        "limits": "기술 상담 주제 안내입니다. 공급 계약 또는 현장 면담 확정은 확인하지 않았습니다."
+      },
+      "activity_status": "전시·소개 예고",
       "location_refs": [
         "60717"
       ],
@@ -11075,7 +11128,7 @@
       ],
       "location_checked": "2026-12-14T05:25:12+09:00",
       "profile_description_sha256": "ca083265c21856940aaade5c6e8c638930637f21594dffa14be733b72da5ad23",
-      "reviewed_at": "2026-12-15T03:09:41+09:00"
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
     },
     {
       "exhibitor_id": "001Pp00000aU1eiIAC",
@@ -11119,14 +11172,28 @@
         "section": "CES 2027 전시사 소개 · 12~160자 · pressure-sensing smart textiles for eldercare and aging in place. Our discreet u",
         "checked_at": "2026-12-15T02:03:53+09:00"
       },
-      "ces_2027_activity": null,
-      "activity_status": "제품만 확인",
+      "ces_2027_activity": {
+        "text": "Venetian Expo Hall G 62062에서 돌봄 환경의 출입 또는 움직임을 보조적으로 확인하는 압력 감지 매트 TrampleTek Blue 시연을 예고했습니다.",
+        "source": "https://asc.com/insights/asc-at-ces-2027-eureka-park",
+        "section": "We're Going Back · What you’ll see at the booth",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "게시글이 확정하지 않은 앱 시연 및 개별 시간은 보류했습니다."
+      },
+      "activity_status": "시연 예고",
       "location_refs": [
         "62062"
       ],
       "occurrence_refs": [],
-      "meeting_request": null,
-      "channel": "행사 면담 미확인",
+      "meeting_request": {
+        "text": "ASC는 행사 전 미팅을 요청하는 링크를 행사 공지에 게시했습니다.",
+        "source": "https://asc.com/insights/asc-at-ces-2027-eureka-park",
+        "section": "Book time with us · Book a CES meeting",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "요청 창구의 공지 상태를 확인했습니다. 빈 시간·제3자의 수락은 미확인입니다."
+      },
+      "channel": "행사 면담 요청",
       "appointment_confirmed": null,
       "buyer_intent_at_ces": null,
       "added_round": "20261215-wave-1-1",
@@ -11135,7 +11202,7 @@
       ],
       "location_checked": "2026-12-14T05:25:12+09:00",
       "profile_description_sha256": "1c1ab9db54f28619623a27330f982b4873a80b388dce136c88685e2b9e43401d",
-      "reviewed_at": "2026-12-15T03:09:41+09:00"
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
     },
     {
       "exhibitor_id": "001Pp00001cQDODIA4",
@@ -13048,8 +13115,15 @@
         "section": "CES 2027 전시사 소개 · 76~234자 · 4D imaging radar systems to the toughest perception challenges: counter-drone an",
         "checked_at": "2026-12-15T02:03:27+09:00"
       },
-      "ces_2027_activity": null,
-      "activity_status": "제품만 확인",
+      "ces_2027_activity": {
+        "text": "LVCC West Hall 6318에서 고해상도 인식 레이더 데모를 안내합니다.",
+        "source": "https://arberobotics.com/ces2027/",
+        "section": "See our radar live at CES 2027",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "등록 부스가 일치합니다. 개별 시연 시간과 참석 확정은 미확인입니다."
+      },
+      "activity_status": "시연 예고",
       "location_refs": [
         "6318"
       ],
@@ -13064,7 +13138,7 @@
       ],
       "location_checked": "2026-12-14T05:25:12+09:00",
       "profile_description_sha256": "59431eacd4f3061721d62ffe51a16caf2ef976c2c207447531f77046044b78d5",
-      "reviewed_at": "2026-12-15T03:09:41+09:00"
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
     },
     {
       "exhibitor_id": "0014V00003Th3keQAB",
@@ -24534,8 +24608,15 @@
         "section": "CES 2027 전시사 소개 첫 단락",
         "checked_at": "2026-12-15T02:28:59+09:00"
       },
-      "ces_2027_activity": null,
-      "activity_status": "제품만 확인",
+      "ces_2027_activity": {
+        "text": "Venetian Expo 61053에서 도매 제품 탐색·소싱 서비스의 시연을 예고합니다.",
+        "source": "https://huichannels.com/",
+        "section": "Meet HuiChannels at CES 2027 · Event Schedule 바로 아래 · 공식 전시사 링크",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09 매일 11:00~11:30, 행사 현지 시각",
+        "limits": "회사 부스 자체 시간표입니다. CTA 세션 ID와 연결하지 않았습니다."
+      },
+      "activity_status": "시연 예고",
       "location_refs": [
         "61053"
       ],
@@ -24549,7 +24630,1524 @@
         "logistics"
       ],
       "location_checked": "2026-12-14T05:25:12+09:00",
-      "reviewed_at": "2026-12-15T03:09:41+09:00"
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013A00001UavIiQAJ",
+      "name": "Kyocera Corporation",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001UavIiQAJ",
+      "industry": "차량 센싱",
+      "checked_at": "2026-12-15T16:06:24+09:00",
+      "product_or_role": {
+        "text": "차량용 센싱·표시장치와 엣지 AI 비전 센서, 로봇용 깊이 카메라를 소개할 예정입니다.",
+        "source": "https://global.kyocera.com/ces/2027/index.html",
+        "section": "KYOCERA @ CES 2027 상단 · 공식 전시사 링크 · Technologies의 Physical AI 및 Advanced Technologies for Next-Generation Mobility",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "전시 예고의 범위입니다. 원문에 향후 전시 내용이 달라질 수 있다고 명시합니다. 조직 일반 문의는 행사 면담 신청으로 보지 않습니다."
+      },
+      "ces_2027_activity": {
+        "text": "LVCC West Hall 6401에서 로봇용 스테레오 깊이 카메라·엣지 AI 비전 센서와 차량용 센싱·표시장치를 선보일 예정입니다.",
+        "source": "https://global.kyocera.com/ces/2027/index.html",
+        "section": "KYOCERA @ CES 2027 상단 · 공식 전시사 링크 · Technologies의 Physical AI 및 Advanced Technologies for Next-Generation Mobility",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "전시 예고의 범위입니다. 원문에 향후 전시 내용이 달라질 수 있다고 명시합니다. 조직 일반 문의는 행사 면담 신청으로 보지 않습니다."
+      },
+      "activity_status": "전시·소개 예고",
+      "location_refs": [
+        "6401"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "vehicle-sensor",
+        "edge-ai"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00001gb7DkQAI",
+      "name": "xMEMS Labs, Inc.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001gb7DkQAI",
+      "industry": "오디오",
+      "checked_at": "2026-12-15T16:06:24+09:00",
+      "product_or_role": {
+        "text": "경량 기기용 MEMS 스피커의 시연을 예고했습니다.",
+        "source": "https://xmems.com/events/ces-2027/",
+        "section": "Featured CES Demonstrations · PulseAir · µ Cooling",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "스위트 입장 조건과 개별 시연 시각은 별도 확인이 필요합니다."
+      },
+      "ces_2027_activity": {
+        "text": "Venetian Suite 34-208에서 경량 기기용 MEMS 스피커와 웨어러블·스마트폰용 소형 능동 냉각 기술 시연을 안내합니다.",
+        "source": "https://xmems.com/events/ces-2027/",
+        "section": "Featured CES Demonstrations · PulseAir · µ Cooling",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "스위트 입장 조건과 개별 시연 시각은 별도 확인이 필요합니다."
+      },
+      "activity_status": "시연 예고",
+      "location_refs": [
+        "Suite 34-208"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": {
+        "text": "사전 개별 미팅·제품 시연 시간 요청 링크를 행사 페이지에 게시했습니다.",
+        "source": "https://xmems.com/events/ces-2027/",
+        "section": "CES 2027 Las Vegas 본문 상단 · Reserve Your Private Meeting/Product Demo",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "신청 링크 공지입니다. 시간대 재고·수락 및 패스 요건은 미확인입니다."
+      },
+      "channel": "행사 면담 요청",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "audio"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00001S1YwgIAF",
+      "name": "Verbix.ai",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001S1YwgIAF",
+      "industry": "통화 분석",
+      "checked_at": "2026-12-15T16:06:24+09:00",
+      "product_or_role": {
+        "text": "상담 품질 점검과 통화 분석 기술을 소개합니다.",
+        "source": "https://verbix.ai/events/ces-tech-event-2027",
+        "section": "Product Categories at CES 2027 · About CES Tech Event 마지막 문단",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "개별 시연 시각과 공식 회차는 미확인입니다."
+      },
+      "ces_2027_activity": {
+        "text": "Venetian Expo Hall G 61246에서 AI 통화 분석, 상담 품질 자동 점검, 상담원 실시간 지원을 시연할 예정입니다.",
+        "source": "https://verbix.ai/events/ces-tech-event-2027",
+        "section": "Product Categories at CES 2027 · About CES Tech Event 마지막 문단",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "개별 시연 시각과 공식 회차는 미확인입니다."
+      },
+      "activity_status": "시연 예고",
+      "location_refs": [
+        "61246"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": {
+        "text": "공식 행사 페이지에 61246 부스 미팅 희망 시간 선택 안내가 있습니다.",
+        "source": "https://verbix.ai/events/ces-tech-event-2027",
+        "section": "Schedule a 1-on-1 Meeting with Verbix Team at CES 2027",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "시간대 가용성과 제3자의 신청 수락은 미확인입니다."
+      },
+      "channel": "행사 면담 요청",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "intelligence"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00001G5kv0IAB",
+      "name": "Xenra",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001G5kv0IAB",
+      "industry": "스마트홈",
+      "checked_at": "2026-12-15T16:06:24+09:00",
+      "product_or_role": {
+        "text": "스마트홈의 재실 감지 기술을 개선하기 위해 설계 협력사를 모집합니다.",
+        "source": "https://www.xenra.ai/partners",
+        "section": "Investors & partners 문단",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2026-12-15 열람 시점",
+        "limits": "설계 협력 모집입니다. 매입, 판매 계약, CES 현장 미팅과 구분합니다."
+      },
+      "ces_2027_activity": {
+        "text": "Eureka Park 60249에서 카메라 없이 참여자의 이동 방향을 추정하는 라이브 시연을 준비한다고 안내합니다.",
+        "source": "https://www.xenra.ai/ces-2027",
+        "section": "Xenra at CES 2027 · 날짜·EP-60249 · 방문자 라이브 시연 문단",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "시연 준비 공지입니다. 수행 완료, 정확도 또는 상용 공급을 확인한 자료는 없습니다."
+      },
+      "activity_status": "시연 예고",
+      "location_refs": [
+        "60249"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "smart-home"
+      ],
+      "reviewed_capabilities": [
+        {
+          "goal": "co-develop",
+          "products": [
+            "smart-home"
+          ],
+          "supportingRole": true,
+          "question": "재실 감지 설계 파트너에게 어떤 기술과 시험 환경을 요구합니까?",
+          "evidence": {
+            "text": "가정 내 정지 상태 재실 감지 개선을 위해 스마트홈 설계 협력사를 찾는다고 명시합니다.",
+            "source": "https://www.xenra.ai/partners",
+            "section": "Investors & partners 문단",
+            "checked_at": "2026-12-15T16:06:24+09:00",
+            "applicable_period": "2026-12-15 열람 시점",
+            "limits": "설계 협력 모집입니다. 매입, 판매 계약, CES 현장 미팅과 구분합니다."
+          }
+        }
+      ],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00002Nlf4iIAB",
+      "name": "Zensys",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Nlf4iIAB",
+      "industry": "공조 제어",
+      "checked_at": "2026-12-15T16:06:24+09:00",
+      "product_or_role": {
+        "text": "가정의 공조구를 이용한 구역별 공조 제어 기술을 소개합니다.",
+        "source": "https://zensys.tech/news-insights/zensys-unveils-patented-home-infrastructure-ces-2027",
+        "section": "행사 소개 제목 및 Eureka Park booth 63748이 나오는 첫 문단",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "기업이 알린 전시 범위입니다. 판매·도입·시연 시간과 면담 창구는 확인하지 않았습니다."
+      },
+      "ces_2027_activity": {
+        "text": "Eureka Park 63748에서 공조구를 활용한 분산 공조 구역 제어 기술을 소개합니다.",
+        "source": "https://zensys.tech/news-insights/zensys-unveils-patented-home-infrastructure-ces-2027",
+        "section": "행사 소개 제목 및 Eureka Park booth 63748이 나오는 첫 문단",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "기업이 알린 전시 범위입니다. 판매·도입·시연 시간과 면담 창구는 확인하지 않았습니다."
+      },
+      "activity_status": "전시·소개 예고",
+      "location_refs": [
+        "63748"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "smart-home"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013A00001egBACQA2",
+      "name": "TIER IV, Inc.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001egBACQA2",
+      "industry": "자율주행 소프트웨어",
+      "checked_at": "2026-12-15T16:06:24+09:00",
+      "product_or_role": {
+        "text": "자율주행 개발에 필요한 데이터 관리와 학습·평가 기능을 소개합니다.",
+        "source": "https://tier4.co.jp/updates/press-release/20261201-tieriv-unveils-agentic-ai-driven-development",
+        "section": "Co-MLOps 설명 마지막 문단 · CES 2027 개최일 바로 뒤",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "기업 공지의 이 문단에서 부스 번호, 개별 시연 시간 및 면담 요청 창구를 확인하지 못했습니다."
+      },
+      "ces_2027_activity": {
+        "text": "TIER IV는 자율주행 개발용 Co-MLOps의 데이터·학습·평가 기능을 자사 CES 부스에서 소개한다고 발표했습니다.",
+        "source": "https://tier4.co.jp/updates/press-release/20261201-tieriv-unveils-agentic-ai-driven-development",
+        "section": "Co-MLOps 설명 마지막 문단 · CES 2027 개최일 바로 뒤",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "기업 공지의 이 문단에서 부스 번호, 개별 시연 시간 및 면담 요청 창구를 확인하지 못했습니다."
+      },
+      "activity_status": "전시·소개 예고",
+      "location_refs": [
+        "5953"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "vehicle-software"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00002JHpxWQAT",
+      "name": "SenseGlove",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002JHpxWQAT",
+      "industry": "착용형 기기",
+      "checked_at": "2026-12-15T16:06:24+09:00",
+      "product_or_role": {
+        "text": "XR 소프트웨어 기업을 위한 햅틱 장갑 개발 협력 프로그램을 운영합니다.",
+        "source": "https://senseglove.com/become-a-partner/",
+        "section": "Become a SenseGlove software partner · 3 benefits · Develop for SenseGlove",
+        "checked_at": "2026-12-15T16:06:24+09:00",
+        "applicable_period": "2026-12-15 열람 시점",
+        "limits": "프로그램 참여 자격 심사와 CES 현장 미팅, 물품 구매는 각각 확인이 필요합니다."
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "62100"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "wearable"
+      ],
+      "reviewed_capabilities": [
+        {
+          "goal": "co-develop",
+          "products": [
+            "wearable"
+          ],
+          "supportingRole": true,
+          "question": "햅틱 장갑 연동 프로그램에서 XR 소프트웨어 개발사의 참여 조건은 무엇입니까?",
+          "evidence": {
+            "text": "XR 소프트웨어 조직을 위한 햅틱 장갑 개발 협력 프로그램과 지원 경로를 안내합니다.",
+            "source": "https://senseglove.com/become-a-partner/",
+            "section": "Become a SenseGlove software partner · 3 benefits · Develop for SenseGlove",
+            "checked_at": "2026-12-15T16:06:24+09:00",
+            "applicable_period": "2026-12-15 열람 시점",
+            "limits": "프로그램 참여 자격 심사와 CES 현장 미팅, 물품 구매는 각각 확인이 필요합니다."
+          }
+        }
+      ],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013A00001egpuFQAQ",
+      "name": "Ambient Scientific, Inc.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001egpuFQAQ",
+      "industry": "엣지 AI",
+      "checked_at": "2026-12-15T16:12:35+09:00",
+      "product_or_role": {
+        "text": "GPX 기반 엣지 AI의 펌웨어·하드웨어·시스템 통합 협력 분야를 안내합니다.",
+        "source": "https://ambientscientific.ai/partners",
+        "section": "Partner Ecosystem · Find a Partner / Become a Partner · 개발 역할 목록",
+        "checked_at": "2026-12-15T16:12:35+09:00",
+        "applicable_period": "2026-12-15 열람 시점",
+        "limits": "공개 협력 범위를 확인했습니다. CES 상시 면담이나 구매 의향은 미확인입니다."
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "Suite 30-217"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "edge-ai"
+      ],
+      "reviewed_capabilities": [
+        {
+          "goal": "integrate",
+          "products": [
+            "edge-ai"
+          ],
+          "supportingRole": true,
+          "question": "GPX 통합에 참여하는 개발사가 갖춰야 할 인터페이스와 요건은 무엇입니까?",
+          "evidence": {
+            "text": "Ambient Scientific이 GPX 기반 엣지 AI의 알고리즘·펌웨어·맞춤 하드웨어·제조·시스템 통합 협력 생태계 참여를 안내합니다.",
+            "source": "https://ambientscientific.ai/partners",
+            "section": "Partner Ecosystem · Find a Partner / Become a Partner · 개발 역할 목록",
+            "checked_at": "2026-12-15T16:12:35+09:00",
+            "applicable_period": "2026-12-15 열람 시점",
+            "limits": "공개 협력 범위를 확인했습니다. CES 상시 면담이나 구매 의향은 미확인입니다."
+          }
+        }
+      ],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00003NBuaXQAT",
+      "name": "Morse Micro PTY. Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003NBuaXQAT",
+      "industry": "무선 통신",
+      "checked_at": "2026-12-15T16:12:35+09:00",
+      "product_or_role": {
+        "text": "Wi-Fi HaLow 칩을 적용한 기기의 설계 협력 프로그램을 운영합니다.",
+        "source": "https://morsemicro.com/design-partners",
+        "section": "Design Partner Program · Apply now · Find the right partner to bring your product to market",
+        "checked_at": "2026-12-15T16:12:35+09:00",
+        "applicable_period": "2026-12-15 열람 시점",
+        "limits": "협력 유형 확인입니다. 특정 업체를 선정하거나 CES에서 미팅이 수락된 것은 미확인입니다."
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "Lido 3001B"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "connectivity"
+      ],
+      "reviewed_capabilities": [
+        {
+          "goal": "integrate",
+          "products": [
+            "connectivity"
+          ],
+          "supportingRole": true,
+          "question": "Wi-Fi HaLow 기기 설계 프로그램의 개발사 지원 범위와 참여 절차는 무엇입니까?",
+          "evidence": {
+            "text": "Morse Micro는 Wi-Fi HaLow 칩을 쓰는 기기에 대해 설계사·시스템 통합사·개발 조직이 지원할 수 있는 프로그램을 운영합니다.",
+            "source": "https://morsemicro.com/design-partners",
+            "section": "Design Partner Program · Apply now · Find the right partner to bring your product to market",
+            "checked_at": "2026-12-15T16:12:35+09:00",
+            "applicable_period": "2026-12-15 열람 시점",
+            "limits": "협력 유형 확인입니다. 특정 업체를 선정하거나 CES에서 미팅이 수락된 것은 미확인입니다."
+          }
+        }
+      ],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013000001KaM7tAAF",
+      "name": "Advanced Micro Devices, Inc.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaM7tAAF",
+      "industry": "컴퓨팅",
+      "checked_at": "2026-12-15T16:09:55+09:00",
+      "product_or_role": {
+        "text": "AI PC와 AI 인프라, 기기 내 처리 사례를 소개할 예정입니다.",
+        "source": "https://www.amd.com/en/corporate/events/ces.html",
+        "section": "CES 2027 행사 소개 · January 6–9, 2027 · 체험 목록",
+        "checked_at": "2026-12-15T16:09:55+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "회사 안내의 활동과 복수 등록 공간이 각각 어떻게 연결되는지는 별도 확인해야 합니다."
+      },
+      "ces_2027_activity": {
+        "text": "AMD가 AI PC와 AI 인프라·도구·기기 내 처리 사례를 기업 행사 페이지에 공지했습니다.",
+        "source": "https://www.amd.com/en/corporate/events/ces.html",
+        "section": "CES 2027 행사 소개 · January 6–9, 2027 · 체험 목록",
+        "checked_at": "2026-12-15T16:09:55+09:00",
+        "applicable_period": "2027-01-06~09",
+        "limits": "회사 안내의 활동과 복수 등록 공간이 각각 어떻게 연결되는지는 별도 확인해야 합니다."
+      },
+      "activity_status": "전시·소개 예고",
+      "location_refs": [
+        "CP719",
+        "Venetian Palazzo Hospitality Suites",
+        "Venetian Palazzo Hospitality Suites 2",
+        "Venetian Palazzo Hospitality Suites 3",
+        "Venetian Palazzo Hospitality Suites 4",
+        "Venetian Palazzo Hospitality Suites 5"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "computing"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0014V000042FRqgQAG",
+      "name": "KAON Group",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V000042FRqgQAG",
+      "industry": "네트워크 장비",
+      "checked_at": "2026-12-15T16:14:29+09:00",
+      "product_or_role": {
+        "text": "광대역 네트워크 장비와 가정용 라우터를 공급합니다.",
+        "source": "https://www.kaongroup.com/en/",
+        "section": "Business · KAON BROADBAND",
+        "checked_at": "2026-12-15T16:14:29+09:00",
+        "applicable_period": "2026-12-15 열람 시점",
+        "limits": "회사 홈페이지의 사업 범위입니다. 등록된 스위트의 개별 기업·입장·면담 연결은 미확인입니다."
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "Venetian Palazzo Hospitality Suites"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "connectivity"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00001GG4EAIA1",
+      "name": "Sapphire Stream Technology",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001GG4EAIA1",
+      "industry": "차량 소프트웨어",
+      "checked_at": "2026-12-15T16:14:29+09:00",
+      "product_or_role": {
+        "text": "차량 운영체제와 사용자 인터페이스, 하드웨어 통합을 제공합니다.",
+        "source": "https://www.sapphirestreamtech.com/",
+        "section": "Advancing Smart Mobility at The 46th DCEA · 사업 소개",
+        "checked_at": "2026-12-15T16:14:29+09:00",
+        "applicable_period": "2026-12-15 열람 시점",
+        "limits": "다른 행사 시연을 CES 2027 N245에 연결하지 않았습니다."
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "N245"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "vehicle-software"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013000001KYVIKAA5",
+      "name": "Evergreen (CP) USA Inc",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVIKAA5",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T16:17:16+09:00",
+      "product_or_role": {
+        "text": "미주 시장에 건전지와 충전지를 공급하는 제조사입니다.",
+        "source": "https://www.evergreencpusa.com/",
+        "section": "Evergreen (CP) USA Inc · 회사 소개 및 제품 범위",
+        "checked_at": "2026-12-15T16:17:16+09:00",
+        "applicable_period": "2026-12-15 열람 시점",
+        "limits": "타사 배터리의 유통 대행, CES에서 선보일 제품 및 조달 의향은 미확인입니다."
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "31365"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp000013BMRFIA4",
+      "name": "Beijing Innovation Center of Humanoid Robotics Ltd",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000013BMRFIA4",
+      "industry": "로봇·피지컬 AI",
+      "checked_at": "2026-12-15T02:05:23+09:00",
+      "product_or_role": {
+        "text": "피지컬 AI 하드웨어와 소프트웨어를 전문 분야로 소개합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000013BMRFIA4",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:05:23+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "10535"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "physical-ai"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00000r45CIIAY",
+      "name": "Beijing Xingdongjiyuan Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000r45CIIAY",
+      "industry": "로봇·피지컬 AI",
+      "checked_at": "2026-12-15T02:05:39+09:00",
+      "product_or_role": {
+        "text": "범용 휴머노이드 로봇 개발을 목표로 합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000r45CIIAY",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:05:39+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "40720"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "physical-ai"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00002JkmU0IAJ",
+      "name": "DexForce Technology Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002JkmU0IAJ",
+      "industry": "로봇·피지컬 AI",
+      "checked_at": "2026-12-15T02:14:52+09:00",
+      "product_or_role": {
+        "text": "피지컬 AI용 기반 모델과 통합 하드웨어를 개발합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002JkmU0IAJ",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:14:52+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "41138"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "physical-ai"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00000jULebIAG",
+      "name": "Donut Lab",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000jULebIAG",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T02:16:54+09:00",
+      "product_or_role": {
+        "text": "전고체 배터리와 인휠 모터를 포함한 전기차 플랫폼을 개발합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000jULebIAG",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:16:54+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "5241"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery",
+        "electrification"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00000krOrKIAU",
+      "name": "EngineAI Robotics Technology Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000krOrKIAU",
+      "industry": "로봇·피지컬 AI",
+      "checked_at": "2026-12-15T02:19:14+09:00",
+      "product_or_role": {
+        "text": "지능형 로봇과 산업별 적용 솔루션을 다룹니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000krOrKIAU",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:19:14+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "13335"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "physical-ai"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00002VxMknIAF",
+      "name": "Everindus",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002VxMknIAF",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T02:20:04+09:00",
+      "product_or_role": {
+        "text": "고정형 에너지 저장과 데이터센터 예비 전원용 나트륨 이온 소재와 전지를 개발합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002VxMknIAF",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:20:04+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "62939"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00000bwJ1nIAE",
+      "name": "Flint Paper Battery",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000bwJ1nIAE",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T02:21:22+09:00",
+      "product_or_role": {
+        "text": "종이 배터리 기술을 개발합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000bwJ1nIAE",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:21:22+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "14131"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00003Q4w53QAB",
+      "name": "Guangdong Zhaoneng Technology Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003Q4w53QAB",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T02:25:13+09:00",
+      "product_or_role": {
+        "text": "맞춤형 리튬 폴리머 배터리를 연구·제조합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003Q4w53QAB",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:25:13+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "36049"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp000029enALIAY",
+      "name": "Huizhou Yinba Technology Co. Ltd",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000029enALIAY",
+      "industry": "오디오",
+      "checked_at": "2026-12-15T02:29:08+09:00",
+      "product_or_role": {
+        "text": "마이크와 헤드폰을 개발·제조·판매합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000029enALIAY",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:29:08+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "28247"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "audio"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013A00001Qks0CQAR",
+      "name": "iPowerUp",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001Qks0CQAR",
+      "industry": "태양광",
+      "checked_at": "2026-12-15T02:30:48+09:00",
+      "product_or_role": {
+        "text": "태양광 충전 기능이 있는 휴대전화 케이스를 만듭니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001Qks0CQAR",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:30:48+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "35108"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "solar",
+        "charging"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00003NAxroQAD",
+      "name": "Kingta Technology Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003NAxroQAD",
+      "industry": "오디오",
+      "checked_at": "2026-12-15T02:32:56+09:00",
+      "product_or_role": {
+        "text": "방수 스피커와 무선 이어폰을 제조합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003NAxroQAD",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:32:56+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "27928"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "audio"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00001oZyE1IAK",
+      "name": "Korchip",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001oZyE1IAK",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T02:33:20+09:00",
+      "product_or_role": {
+        "text": "슈퍼커패시터와 모듈, 티탄산리튬 배터리를 제조합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001oZyE1IAK",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:33:20+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "15103"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013A00001QEMGqQAP",
+      "name": "LifeSmart",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001QEMGqQAP",
+      "industry": "스마트홈",
+      "checked_at": "2026-12-15T02:34:31+09:00",
+      "product_or_role": {
+        "text": "스마트홈 솔루션을 제공합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001QEMGqQAP",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:34:31+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "51719"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "smart-home"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00002WytCiIAJ",
+      "name": "LTC INNOVATION",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002WytCiIAJ",
+      "industry": "로봇·피지컬 AI",
+      "checked_at": "2026-12-15T02:35:06+09:00",
+      "product_or_role": {
+        "text": "산업·상업·서비스용 휴머노이드와 사족보행 로봇을 개발합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002WytCiIAJ",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:35:06+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "63701"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "physical-ai"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00002LA8CBIA1",
+      "name": "Shenzhen GreaTech Energy Technology Co.,Ltd",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002LA8CBIA1",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T02:48:34+09:00",
+      "product_or_role": {
+        "text": "리튬 이온 배터리를 연구·생산·판매합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002LA8CBIA1",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:48:34+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "35211"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00001zm9boQAA",
+      "name": "Shenzhen Honcell Energy Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001zm9boQAA",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T02:48:46+09:00",
+      "product_or_role": {
+        "text": "리튬 이온 폴리머 배터리와 인산철 배터리를 제조합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001zm9boQAA",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:48:46+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "31353"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013000001KYVK7AAP",
+      "name": "Shenzhen PKCELL Battery Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVK7AAP",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T02:50:01+09:00",
+      "product_or_role": {
+        "text": "알카라인 전지와 버튼형 전지, 니켈수소 및 리튬 전지를 공급합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVK7AAP",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:50:01+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "31360"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp000011yL8XIAU",
+      "name": "Sichuan Yingmu Technology Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000011yL8XIAU",
+      "industry": "착용형 기기",
+      "checked_at": "2026-12-15T02:51:33+09:00",
+      "product_or_role": {
+        "text": "무선 증강현실 안경과 AI 스마트 안경을 연구·개발합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000011yL8XIAU",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:51:33+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "21954"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "wearable"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00001WoOPCIA3",
+      "name": "Smartcam Solutions Limited",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001WoOPCIA3",
+      "industry": "스마트홈",
+      "checked_at": "2026-12-15T02:52:23+09:00",
+      "product_or_role": {
+        "text": "소비자용 스마트홈 제품과 저전력 AI 카메라, 사물인터넷 기술을 소개합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001WoOPCIA3",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:52:23+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "52544"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "smart-home",
+        "iot"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp000004Qbo1IAC",
+      "name": "SolidVue",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000004Qbo1IAC",
+      "industry": "반도체",
+      "checked_at": "2026-12-15T02:52:41+09:00",
+      "product_or_role": {
+        "text": "라이다 센서용 집적회로 시제품을 개발합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000004Qbo1IAC",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T02:52:41+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "5776"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "computing"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00000JhuonIAB",
+      "name": "Zhongshan Olight Manufacturing Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000JhuonIAB",
+      "industry": "충전",
+      "checked_at": "2026-12-15T03:02:24+09:00",
+      "product_or_role": {
+        "text": "휴대용 조명과 스마트 배터리 충전기를 제공합니다.",
+        "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000JhuonIAB",
+        "section": "CES 2027 전시사 소개 · 제품 및 사업 설명 문단",
+        "checked_at": "2026-12-15T03:02:24+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "30414"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "charging"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:38:11+09:00"
+    },
+    {
+      "exhibitor_id": "0013000001KYVAWAA5",
+      "name": "Shenzhen Reflying Electronic Co., Ltd",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVAWAA5",
+      "industry": "충전",
+      "checked_at": "2026-12-15T16:37:14+09:00",
+      "product_or_role": {
+        "text": "무선 충전기와 애플워치 충전기를 소개합니다.",
+        "source": "https://reflying.com/",
+        "section": "기업 홈페이지 제목 · Wireless Charger, Apple Watch Charger, Lightning Cable, Find My",
+        "checked_at": "2026-12-15T16:37:14+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "31132"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "charging"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00001znTMcQAM",
+      "name": "Blues",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001znTMcQAM",
+      "industry": "사물인터넷",
+      "checked_at": "2026-12-15T16:37:22+09:00",
+      "product_or_role": {
+        "text": "사물인터넷 기기에 무선 통신을 연결하는 기술을 소개합니다.",
+        "source": "https://blues.com/",
+        "section": "기업 홈페이지 제목 · Build IoT Wireless Connectivity Into Your Devices Quick and Easy",
+        "checked_at": "2026-12-15T16:37:22+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "Suite 29-327"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "connectivity",
+        "iot"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "0013A00001ax8ESQAY",
+      "name": "Ecobee",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001ax8ESQAY",
+      "industry": "스마트홈",
+      "checked_at": "2026-12-15T16:37:29+09:00",
+      "product_or_role": {
+        "text": "스마트 온도조절기와 스마트홈 기기를 소개합니다.",
+        "source": "https://www.ecobee.com/en-us/",
+        "section": "기업 홈페이지 제목 · Smart Thermostats & Smart Home Devices | ecobee",
+        "checked_at": "2026-12-15T16:37:29+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "Suite 34-210"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "smart-home"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "0013A00001eYgU7QAK",
+      "name": "ETAS",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001eYgU7QAK",
+      "industry": "차량 소프트웨어",
+      "checked_at": "2026-12-15T16:37:33+09:00",
+      "product_or_role": {
+        "text": "자동차 소프트웨어를 사업 분야로 소개합니다.",
+        "source": "https://www.etas.com/en/",
+        "section": "기업 홈페이지 제목 · ETAS | Driving innovation in automotive software",
+        "checked_at": "2026-12-15T16:37:33+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "22307"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "vehicle-software"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp000017KdDzIAK",
+      "name": "Factorial, Inc.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000017KdDzIAK",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T16:37:33+09:00",
+      "product_or_role": {
+        "text": "전고체 배터리 기술을 소개합니다.",
+        "source": "https://factorialenergy.com/",
+        "section": "기업 홈페이지 제목 · High-Performing Solid-State Batteries | Factorial Energy",
+        "checked_at": "2026-12-15T16:37:33+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "Fontainebleau Hospitality Suites"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00001zm9NHQAY",
+      "name": "Howell Energy Co.,Ltd",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001zm9NHQAY",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T16:37:43+09:00",
+      "product_or_role": {
+        "text": "리튬 배터리를 제조·수출합니다.",
+        "source": "https://www.howellenergy.com/",
+        "section": "기업 홈페이지 제목 · Howell Energy I Lithium Battery Manufacturer & Exporter For 20+ Years",
+        "checked_at": "2026-12-15T16:37:43+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "35442"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00002a2Cc4IAE",
+      "name": "Shanghai PYTES Energy Co., LTD",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002a2Cc4IAE",
+      "industry": "배터리",
+      "checked_at": "2026-12-15T16:33:38+09:00",
+      "product_or_role": {
+        "text": "리튬 이온 배터리 시스템을 소개합니다.",
+        "source": "https://www.pytesgroup.com/",
+        "section": "기업 홈페이지 제목 · Pytes-lithium-ion battery systems",
+        "checked_at": "2026-12-15T16:33:38+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "35345"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "battery"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00003OupgFQAR",
+      "name": "Newsight Imaging",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003OupgFQAR",
+      "industry": "광학 센서",
+      "checked_at": "2026-12-15T16:33:33+09:00",
+      "product_or_role": {
+        "text": "3차원 라이다와 분광 센서를 소개합니다.",
+        "source": "https://www.newsight.com/",
+        "section": "기업 홈페이지 제목 · 3D LiDAR & Spectral Sensors | Newsight Imaging Solutions",
+        "checked_at": "2026-12-15T16:33:33+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "61701"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "optics"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "001Pp00002PPRbuIAH",
+      "name": "TechInu Inc.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002PPRbuIAH",
+      "industry": "건강 센서",
+      "checked_at": "2026-12-15T16:33:46+09:00",
+      "product_or_role": {
+        "text": "비침습 방식의 건강 감지 기술을 소개합니다.",
+        "source": "https://tech-inu.com/",
+        "section": "기업 홈페이지 제목 · TechInu NIGM — Non-invasive health sensing, reimagined",
+        "checked_at": "2026-12-15T16:33:46+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "50359"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "health"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "0013000001KaOH2AAN",
+      "name": "ThroughTek Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaOH2AAN",
+      "industry": "사물인터넷",
+      "checked_at": "2026-12-15T16:33:47+09:00",
+      "product_or_role": {
+        "text": "AI와 사물인터넷을 결합한 클라우드 플랫폼 서비스를 제공합니다.",
+        "source": "https://www.throughtek.com/",
+        "section": "기업 홈페이지 제목 · AI-IoT Cloud Platform Service Provider - ThroughTek",
+        "checked_at": "2026-12-15T16:33:47+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "53368"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "iot"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
+    },
+    {
+      "exhibitor_id": "0014V00001zm9nvQAA",
+      "name": "Videostrong Technology Co., Ltd.",
+      "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00001zm9nvQAA",
+      "industry": "로봇",
+      "checked_at": "2026-12-15T16:33:53+09:00",
+      "product_or_role": {
+        "text": "AI 반려 로봇과 스마트 하드웨어를 소개합니다.",
+        "source": "https://www.videostrong.com/",
+        "section": "기업 홈페이지 제목 · AI Companion Robot | Smart Hardware | ODM Service | Videostrong",
+        "checked_at": "2026-12-15T16:33:53+09:00"
+      },
+      "ces_2027_activity": null,
+      "activity_status": "제품만 확인",
+      "location_refs": [
+        "54372"
+      ],
+      "occurrence_refs": [],
+      "meeting_request": null,
+      "channel": "행사 면담 미확인",
+      "appointment_confirmed": null,
+      "buyer_intent_at_ces": null,
+      "added_round": "20261215-source",
+      "reviewed_products": [
+        "physical-ai"
+      ],
+      "reviewed_capabilities": [],
+      "location_checked": "2026-12-14T05:25:12+09:00",
+      "reviewed_at": "2026-12-15T16:41:42+09:00"
     }
   ],
   "profiles": [
@@ -81395,7 +82993,7 @@
       "area": "Fontainebleau, Hospitality Suites",
       "registered": 21,
       "profile_read": 21,
-      "deep_reviewed": 3
+      "deep_reviewed": 4
     },
     {
       "area": "Fontainebleau, Level 2",
@@ -81425,43 +83023,43 @@
       "area": "LVCC, Central Hall",
       "registered": 282,
       "profile_read": 282,
-      "deep_reviewed": 10
+      "deep_reviewed": 14
     },
     {
       "area": "LVCC, Central Plaza & Silver 3",
       "registered": 5,
       "profile_read": 5,
-      "deep_reviewed": 3
+      "deep_reviewed": 4
     },
     {
       "area": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms",
       "registered": 347,
       "profile_read": 347,
-      "deep_reviewed": 97
+      "deep_reviewed": 101
     },
     {
       "area": "LVCC, North Level 2 Meeting Rooms",
       "registered": 13,
       "profile_read": 13,
-      "deep_reviewed": 1
+      "deep_reviewed": 2
     },
     {
       "area": "LVCC, South Hall 3, Upper Level",
       "registered": 151,
       "profile_read": 151,
-      "deep_reviewed": 2
+      "deep_reviewed": 4
     },
     {
       "area": "LVCC, South Halls 1-2, Ground Level",
       "registered": 741,
       "profile_read": 736,
-      "deep_reviewed": 92
+      "deep_reviewed": 102
     },
     {
       "area": "LVCC, West Hall and Diamond Lot",
       "registered": 225,
       "profile_read": 225,
-      "deep_reviewed": 71
+      "deep_reviewed": 75
     },
     {
       "area": "LVCC, West Level 2, Meeting Rooms",
@@ -81485,25 +83083,25 @@
       "area": "Venetian Campus, Venetian Exhibit Suites, Floors 29 & 30",
       "registered": 59,
       "profile_read": 59,
-      "deep_reviewed": 8
+      "deep_reviewed": 9
     },
     {
       "area": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms",
       "registered": 1180,
       "profile_read": 1179,
-      "deep_reviewed": 212
+      "deep_reviewed": 219
     },
     {
       "area": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms",
       "registered": 867,
       "profile_read": 865,
-      "deep_reviewed": 173
+      "deep_reviewed": 178
     },
     {
       "area": "Venetian Campus, Venetian Expo, Level 3 Meeting Rooms",
       "registered": 20,
       "profile_read": 20,
-      "deep_reviewed": 8
+      "deep_reviewed": 9
     },
     {
       "area": "Venetian Campus, Venetian Expo, Level 4",
@@ -81515,7 +83113,7 @@
       "area": "Venetian Campus, Venetian and Palazzo, Hospitality Suites",
       "registered": 107,
       "profile_read": 107,
-      "deep_reviewed": 15
+      "deep_reviewed": 20
     },
     {
       "area": "Westgate, Hospitality Suites",
@@ -81559,139 +83157,139 @@
       "official_topic": "Artificial Intelligence",
       "registered": 1461,
       "profile_read": 1460,
-      "deep_reviewed": 318
+      "deep_reviewed": 337
     },
     {
       "official_topic": "IoT/Sensors",
       "registered": 783,
       "profile_read": 783,
-      "deep_reviewed": 259
+      "deep_reviewed": 275
     },
     {
       "official_topic": "Smart Home & Appliances",
       "registered": 750,
       "profile_read": 750,
-      "deep_reviewed": 179
+      "deep_reviewed": 196
     },
     {
       "official_topic": "Startups",
       "registered": 728,
       "profile_read": 727,
-      "deep_reviewed": 161
+      "deep_reviewed": 169
     },
     {
       "official_topic": "Robotics",
       "registered": 704,
       "profile_read": 703,
-      "deep_reviewed": 174
+      "deep_reviewed": 187
     },
     {
       "official_topic": "Vehicle Tech & Advanced Mobility",
       "registered": 625,
       "profile_read": 624,
-      "deep_reviewed": 176
+      "deep_reviewed": 187
     },
     {
       "official_topic": "Lifestyle",
       "registered": 579,
       "profile_read": 577,
-      "deep_reviewed": 96
+      "deep_reviewed": 99
     },
     {
       "official_topic": "Accessories",
       "registered": 514,
       "profile_read": 511,
-      "deep_reviewed": 96
+      "deep_reviewed": 103
     },
     {
       "official_topic": "Health",
       "registered": 521,
       "profile_read": 519,
-      "deep_reviewed": 149
+      "deep_reviewed": 155
     },
     {
       "official_topic": "Sourcing & Manufacturing",
       "registered": 440,
       "profile_read": 435,
-      "deep_reviewed": 74
+      "deep_reviewed": 81
     },
     {
       "official_topic": "Home Entertainment & Office Hardware",
       "registered": 356,
       "profile_read": 355,
-      "deep_reviewed": 40
+      "deep_reviewed": 46
     },
     {
       "official_topic": "Enterprise",
       "registered": 364,
       "profile_read": 364,
-      "deep_reviewed": 56
+      "deep_reviewed": 58
     },
     {
       "official_topic": "Audio",
       "registered": 323,
       "profile_read": 323,
-      "deep_reviewed": 90
+      "deep_reviewed": 94
     },
     {
       "official_topic": "Sustainability",
       "registered": 310,
       "profile_read": 310,
-      "deep_reviewed": 64
+      "deep_reviewed": 72
     },
     {
       "official_topic": "Video & Display",
       "registered": 297,
       "profile_read": 297,
-      "deep_reviewed": 43
+      "deep_reviewed": 45
     },
     {
       "official_topic": "Retail/E-Commerce",
       "registered": 296,
       "profile_read": 293,
-      "deep_reviewed": 44
+      "deep_reviewed": 45
     },
     {
       "official_topic": "Energy Future",
       "registered": 278,
       "profile_read": 277,
-      "deep_reviewed": 73
+      "deep_reviewed": 87
     },
     {
       "official_topic": "Gaming & Esports",
       "registered": 253,
       "profile_read": 253,
-      "deep_reviewed": 31
+      "deep_reviewed": 32
     },
     {
       "official_topic": "Construction & Industrial Tech",
       "registered": 250,
       "profile_read": 250,
-      "deep_reviewed": 53
+      "deep_reviewed": 54
     },
     {
       "official_topic": "Smart Communities",
       "registered": 234,
       "profile_read": 234,
-      "deep_reviewed": 78
+      "deep_reviewed": 82
     },
     {
       "official_topic": "Computing",
       "registered": 225,
       "profile_read": 224,
-      "deep_reviewed": 41
+      "deep_reviewed": 43
     },
     {
       "official_topic": "Content & Entertainment",
       "registered": 219,
       "profile_read": 219,
-      "deep_reviewed": 23
+      "deep_reviewed": 24
     },
     {
       "official_topic": "XR & Spatial Computing",
       "registered": 208,
       "profile_read": 208,
-      "deep_reviewed": 35
+      "deep_reviewed": 36
     },
     {
       "official_topic": "Fitness",
@@ -81703,13 +83301,13 @@
       "official_topic": "Imaging",
       "registered": 175,
       "profile_read": 175,
-      "deep_reviewed": 37
+      "deep_reviewed": 40
     },
     {
       "official_topic": "Cloud Computing",
       "registered": 174,
       "profile_read": 174,
-      "deep_reviewed": 27
+      "deep_reviewed": 29
     },
     {
       "official_topic": "Marketing & Advertising",
@@ -81721,7 +83319,7 @@
       "official_topic": "Drones",
       "registered": 151,
       "profile_read": 151,
-      "deep_reviewed": 37
+      "deep_reviewed": 39
     },
     {
       "official_topic": "Sports",
@@ -81733,19 +83331,19 @@
       "official_topic": "EdTech",
       "registered": 144,
       "profile_read": 144,
-      "deep_reviewed": 28
+      "deep_reviewed": 30
     },
     {
       "official_topic": "Next G & Wireless",
       "registered": 126,
       "profile_read": 124,
-      "deep_reviewed": 33
+      "deep_reviewed": 35
     },
     {
       "official_topic": "Longevity",
       "registered": 129,
       "profile_read": 129,
-      "deep_reviewed": 44
+      "deep_reviewed": 45
     },
     {
       "official_topic": "Supply & Logistics",
@@ -81763,25 +83361,25 @@
       "official_topic": "Cybersecurity",
       "registered": 129,
       "profile_read": 129,
-      "deep_reviewed": 28
+      "deep_reviewed": 30
     },
     {
       "official_topic": "Streaming",
       "registered": 97,
       "profile_read": 97,
-      "deep_reviewed": 7
+      "deep_reviewed": 9
     },
     {
       "official_topic": "Travel & Tourism",
       "registered": 93,
       "profile_read": 93,
-      "deep_reviewed": 19
+      "deep_reviewed": 21
     },
     {
       "official_topic": "Fashion Tech",
       "registered": 89,
       "profile_read": 89,
-      "deep_reviewed": 22
+      "deep_reviewed": 24
     },
     {
       "official_topic": "Beauty Tech",
@@ -81793,7 +83391,7 @@
       "official_topic": "Biotech",
       "registered": 89,
       "profile_read": 89,
-      "deep_reviewed": 12
+      "deep_reviewed": 13
     },
     {
       "official_topic": "AgTech",
@@ -81805,7 +83403,7 @@
       "official_topic": "Space Tech",
       "registered": 75,
       "profile_read": 75,
-      "deep_reviewed": 14
+      "deep_reviewed": 15
     },
     {
       "official_topic": "Food Tech",
@@ -81817,7 +83415,7 @@
       "official_topic": "Pet & Animal Tech",
       "registered": 66,
       "profile_read": 66,
-      "deep_reviewed": 6
+      "deep_reviewed": 8
     },
     {
       "official_topic": "Additive Manufacturing & 3D Printing",

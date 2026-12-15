@@ -23,6 +23,30 @@ const idsOf = (p: TripPlan) => p.days.flatMap((day) => day.activityIds);
 const risks = (p: TripPlan) =>
   p.days.flatMap((d) => d.stops.filter((s) => s.isMust && s.movement?.status === 'unknown'));
 
+function priorityVisitEvidence(n: Normalized, dataset: ReturnType<typeof accessDataset>) {
+  const score = new Map<string, number>();
+  const byId = new Map(dataset.activities.map(a => [a.id, a]));
+  for (const goal of n.goals) {
+    const eligible = new Set(goal.activityIds);
+    for (const match of goal.direct) {
+      for (const visit of visitChoices(match.company.id)) {
+        if (!visit.activityId || !eligible.has(visit.activityId)) continue;
+        // Prefer publicly documented participation and a dedicated destination.
+        // A company profile can describe products without confirming a demo.
+        const value = 1 + Number(!!match.company.participation) + Number(!visit.shared);
+        score.set(visit.activityId, Math.max(value, score.get(visit.activityId) ?? 0));
+      }
+      for (const id of goal.activityIds) {
+        const row = byId.get(id)?.facts.program;
+        if (row && match.capability.occurrenceIds?.includes(row.id) &&
+            row.registrations.some(r => r.id === match.company.id))
+          score.set(id, 3);
+      }
+    }
+  }
+  return score;
+}
+
 function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof accessDataset>, leads: Set<string>): VisitPolicy {
   const booths = new Set(dataset.activities.filter((a) => a.type === 'booth').map((a) => a.id));
   const zones = new Map(dataset.activities.map(a => [a.id, a.facts.venue.zone]));
@@ -55,6 +79,7 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
   }
   return {
     shared: createShared(),
+    evidenceScore: !q.course && q.mode !== 'manual' ? priorityVisitEvidence(n, dataset) : undefined,
     activityPreference: q.preference,
     groups: n.goals.map((g) => g.activityIds),
     ranks: n.ranks,

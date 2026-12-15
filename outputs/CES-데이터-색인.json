@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-15T03:09:41+09:00",
+  "as_of": "2026-12-15T16:41:42+09:00",
   "purpose": "서비스를 설계할 때 어느 원장과 수집 계획을 참조할지 찾는 내부 색인. 경로는 outputs 기준. 업무 데이터의 원본은 각 원장.",
   "datasets": [
     {
@@ -224,7 +224,7 @@
       "status": "2026-12-15 · 등록별 출처 및 역할 검토",
       "file": "CES2027-갱신-20261214/기업근거.json",
       "collection": "companies",
-      "count": 697,
+      "count": 742,
       "unit": "전시 등록 ID",
       "lookup_by": "exhibitor_id, occurrence_refs[].id",
       "used_by": "회사별 방문 이유와 문의 안내",
@@ -237,7 +237,8 @@
         "데이터 출처.md#review-20261214",
         "데이터 출처.md#evidence-20261214",
         "데이터 출처.md#business-20261214",
-        "데이터 출처.md#company-review-20261215"
+        "데이터 출처.md#company-review-20261215",
+        "데이터 출처.md#source-review-1215"
       ]
     },
     {
@@ -304,6 +305,32 @@
       "used_by": "공개 기업 소개와 도메인 검토 후보",
       "limit": "제품·역할·참가·판매·현장 활동에 대한 개별 검증 전 자료. 상업적 이용 범위 확인 전.",
       "evidence_reference": "데이터 출처.md#profile-survey-20261215"
+    },
+    {
+      "id": "exhibitor_census_progress_20261215",
+      "label": "CES 2027 기업 전수 탐색 진행표",
+      "status": "기존 자료 전수 대조 · 개별 확인 진행",
+      "file": "CES2027-기업전수탐색-20261215/집계.json",
+      "collection": "stage_states",
+      "count": 5,
+      "unit": "검토 항목별 진행 집계",
+      "lookup_by": "등록별-진행표.jsonl의 exhibitor_id",
+      "used_by": "데이터 검토와 재개",
+      "limit": "단서와 확인 여부 기록. 추천 계산에는 미반영.",
+      "evidence_reference": "데이터 출처.md#exhibitor-census-20261215"
+    },
+    {
+      "id": "exhibitor_external_domain_census_20261215",
+      "label": "CES 2027 공식 사이트 탐색과 원문 대조",
+      "status": "등록 기재 도메인 전수 탐색 · 확인 근거와 보류 기록",
+      "file": "CES2027-기업전수탐색-20261215/공식도메인-집계.json",
+      "collection": "registration_statuses",
+      "count": 6,
+      "unit": "등록별 조사 상태",
+      "lookup_by": "도메인별-등록-진행.jsonl의 exhibitor_id 및 공식도메인-조회.jsonl의 domain",
+      "used_by": "데이터 검토와 개별 원문 검증 재개",
+      "limit": "자동 탐색은 추가 검토용입니다. 원문별 제한과 상업적 이용 범위 확인이 필요합니다.",
+      "evidence_reference": "데이터 출처.md#external-domain-census-20261215"
     }
   ],
   "planned": [

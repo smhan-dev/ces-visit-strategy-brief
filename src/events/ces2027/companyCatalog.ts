@@ -340,6 +340,9 @@ export function registrationFor(row: RegistrationRow, reviewed?: readonly string
     business,
     reviewedCapabilities,
   } = row;
+  if (row.directoryOnly && (reviewed?.length || !Array.isArray(reviewedCapabilities) ||
+      reviewedCapabilities.length || meeting || participation || business || !categories?.length))
+    throw new Error('전시 분야만 확인한 기업에 별도 근거가 필요한 정보가 있습니다.');
   const legacy = reviewedCapabilities === undefined;
   const capabilities: Capability[] = legacy ? [] : parseCapabilities(id, reviewedCapabilities);
   const explicit = new Set(
@@ -377,6 +380,7 @@ export function registrationFor(row: RegistrationRow, reviewed?: readonly string
     meeting,
     business,
     capabilities,
+    ...(row.directoryOnly ? { directoryOnly: true } : {}),
   };
 }
 

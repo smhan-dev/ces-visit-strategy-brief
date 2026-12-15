@@ -44,8 +44,13 @@ describe('행사 자료를 사용하는 기업 추천', () => {
     );
     assert.deepEqual(
       technical.conditional.map((m) => m.company.name),
-      ['Hypergram Inc.', 'Tunoptix, Inc.'],
+      ['Tunoptix, Inc.', 'Hypergram Inc.'],
     );
+    // With one unresolved condition each, the demonstrated integration role
+    // ranks ahead of a related project that does not establish the role.
+    assert.ok(!technical.conditional[0]!.capability.supportingRole);
+    assert.ok(technical.conditional[1]!.capability.supportingRole);
+    assert.ok(technical.conditional.every(m => m.missing.length === 1));
     assert.equal(technical.priority[0]!.company.meeting, null);
     assert.deepEqual(sales.priority, []);
     assert.deepEqual(
@@ -71,7 +76,7 @@ describe('행사 자료를 사용하는 기업 추천', () => {
     );
     assert.deepEqual(
       multi.conditional.map((m) => m.company.name),
-      ['e-con Systems', 'eYs3D Microelectronics, Co.', 'Hypergram Inc.', 'Tunoptix, Inc.'],
+      ['e-con Systems', 'eYs3D Microelectronics, Co.', 'Tunoptix, Inc.', 'Hypergram Inc.'],
     );
     const exclude = { ...b, excludedBooths: [other.priority[0]!.key] };
     const restored = validateAll(sanitizeDraft(briefToDraft(exclude))).brief!;
@@ -102,7 +107,12 @@ describe('행사 자료를 사용하는 기업 추천', () => {
     const catalog = CES_COMPANY_CATALOG;
     assert.equal(new Set(catalog.registrations.map((r) => r.id)).size, catalog.registrations.length);
     for (const r of catalog.registrations) {
-      assert.ok(r.directory.startsWith('https://') && r.checked && r.capabilities.length);
+      assert.ok(r.directory.startsWith('https://') && r.checked && (r.directoryOnly ? r.categories?.length : r.capabilities.length));
+      if (r.directoryOnly) {
+        assert.deepEqual(r.capabilities, []);
+        assert.equal(r.product.source, r.directory);
+        assert.ok(!r.meeting && !r.participation && !r.business);
+      }
       for (const c of r.capabilities) {
         assert.ok(c.evidence.section && c.evidence.source.startsWith('https://'));
         assert.ok(
@@ -192,4 +202,21 @@ describe('행사 자료를 사용하는 기업 추천', () => {
 it('배터리 데이터에서 단어가 겹쳐도 더 구체적인 제품을 유지합니다',()=>{
  const t=matchCompanies(CES_COMPANY_CATALOG,{edition:'ces-2027',product:'',description:'배터리 데이터',goal:'integrate'});
  assert.ok(t.priority.some(m=>m.company.name==='Liion Power'));
+});
+
+it('공식 홈페이지에 소개한 배터리와 설계 협력 공고는 구매나 현장 상담의 근거가 아닙니다', () => {
+  const check = (product: string, goal: CompanyRequest['goal']) =>
+    matchCompanies(CES_COMPANY_CATALOG, { edition:'ces-2027', product, description:'', goal });
+  const factorial = '001Pp000017KdDzIAK';
+  const supplier = check('battery', 'explore').priority.find(m => m.company.id === factorial);
+  assert.ok(supplier && supplier.company.product.source.includes('factorialenergy.com'));
+  assert.ok(!supplier.company.participation && !supplier.company.meeting);
+  const xenra = '001Pp00001G5kv0IAB';
+  const design = check('smart-home','co-develop');
+  assert.ok(design.conditional.some(m => m.company.id === xenra && m.missing.length));
+  assert.ok(!design.priority.some(m => m.company.id === xenra));
+  for (const product of ['smart-home', 'battery']) {
+    const buyers = check(product,'buy');
+    assert.ok(![...buyers.priority,...buyers.conditional].some(m => [xenra,factorial].includes(m.company.id)));
+  }
 });

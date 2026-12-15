@@ -1,0 +1,156 @@
+[
+  {
+    "registration_ids": [
+      "0013000001KaLvDAAV"
+    ],
+    "field": "CES 시연·상담 조건",
+    "source_url": "https://www.analog.com/en/lp/001/ces.html",
+    "locator": "Find Us At CES 2027 · Main demo space / OpenGMSL / Private Consumer",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "소비자·로봇·차량·센싱 시연과 OpenGMSL 협력 시연을 안내합니다. Venetian 34-203은 예약 조건을 표기합니다.",
+    "limits": "공식 안내의 각 위치와 명부 위치를 별도로 확인해야 합니다. 예약 수락·반드시 입장 가능 여부는 미확인입니다.",
+    "aside_view": "지정 문구 미확인"
+  },
+  {
+    "registration_ids": [
+      "00130000008RqIoAAK"
+    ],
+    "field": "CES 시연",
+    "source_url": "https://www.nvidia.com/en-us/events/ces/",
+    "locator": "NVIDIA at CES 2027 · Explore NVIDIA at CES 및 CES Foundry",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": "CES 2027",
+    "finding": "Fontainebleau에서 물리 AI 및 파트너 기술을 다루는 체험을 예고합니다.",
+    "limits": "전시 등록의 모든 방이 공개 체험 공간이라는 근거는 없습니다. 활동별 정확한 위치·입장 조건은 별도 확인입니다.",
+    "aside_view": "공개 화면에서 지정 문구 확인"
+  },
+  {
+    "registration_ids": [
+      "0013A00001egyfmQAA"
+    ],
+    "field": "공동 개발·협력 모집",
+    "source_url": "https://www.yanmar.com/global/ces2027/",
+    "locator": "The next step is bigger than any one company 문단",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": "CES 2027",
+    "finding": "자동화·AI·전동화·수소·데이터의 신규 기술 협력사와 공동 개발, 투자 기회를 찾는다고 명시합니다.",
+    "limits": "국가별 유통, 특정 부품의 발주 또는 면담 확정은 미확인입니다.",
+    "aside_view": "지정 문구 미확인"
+  },
+  {
+    "registration_ids": [
+      "0014V00003nlZP6QAM"
+    ],
+    "field": "CES 시연·면담 신청",
+    "source_url": "https://www.e-consystems.com/events/ces-2027.asp",
+    "locator": "Meet e-con Systems at CES 2027 · Live AMR with Cobot Manipulator Demo / Schedule a Meeting",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": "CES 2027",
+    "finding": "공식 행사 페이지에서 13312번 부스의 로봇·깊이 카메라 시연과 사전 상담 신청을 안내합니다.",
+    "limits": "시연의 고정 회차와 면담 수락은 미확인입니다.",
+    "aside_view": "공개 화면에서 지정 문구 확인"
+  },
+  {
+    "registration_ids": [
+      "0013A00001VMyVZQA1"
+    ],
+    "field": "CES 출품 위치",
+    "source_url": "https://www.aeva.com/press/aeva-to-participate-in-upcoming-investor-events-11/",
+    "locator": "Aeva Booth at CES 2027",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "회사는 West Hall 6841번의 1월 6~9일 출품을 명시합니다. 기관 투자자 문의 안내가 있습니다.",
+    "limits": "일반 방문객 기술 상담, 시연 시각과 신청 경로는 미확인입니다.",
+    "aside_view": "지정 문구 미확인"
+  },
+  {
+    "registration_ids": [
+      "0013A00001SOdswQAD"
+    ],
+    "field": "과거 제품 공급·한국 접점 단서",
+    "source_url": "https://www.hesaitech.com/hesai-announces-partnership-with-movin-redefining-the-future-of-3d-motion-capture/",
+    "locator": "2026-01-05 CES 발표 본문 첫 문단",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": "2026-01-05 발표",
+    "finding": "MOVIN의 3D 모션 캡처 솔루션에 LiDAR를 공급하는 협력을 발표했습니다.",
+    "limits": "2026년 발표의 거래 대상입니다. CES 2027 시연, 신규 공급사 매입·협업 의향은 미확인입니다."
+  },
+  {
+    "registration_ids": [
+      "0013A00001TC0jvQAD"
+    ],
+    "field": "잔여 재고 매입 제안",
+    "source_url": "https://www.surplusgiant.com/sell-to-sgi",
+    "locator": "Sell to SGI · Sell your surplus inventory",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": null,
+    "finding": "잉여 재고의 공급 제안을 받으며 유통 채널 제한을 협의한다고 설명합니다.",
+    "limits": "일반 신제품 구매, CES에서의 구매 상담, 가격·수량은 미확인입니다."
+  },
+  {
+    "registration_ids": [
+      "0013000001KaN9SAAV",
+      "001Pp00000qLqgrIAC"
+    ],
+    "field": "동명 등록과 일반 공급사 접수",
+    "source_url": "https://partners.bestbuy.com/become-a-partner",
+    "locator": "Becoming a Best Buy Partner · Product, Goods, or Services Partners",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": null,
+    "finding": "브랜드 차원의 상품·용역 파트너 등록과 심사가 있습니다.",
+    "limits": "동명 CES 등록 2건 중 어떤 팀이 이 창구를 운영하는지 미확인입니다. 양쪽 레코드에 구매 가능성을 부여하지 않습니다.",
+    "aside_view": "공개 화면에서 지정 문구 확인"
+  },
+  {
+    "registration_ids": [
+      "0013000001N9fVTAAZ"
+    ],
+    "field": "스마트홈 앱 통합",
+    "source_url": "https://www.tuya.com/platform/appdev/oemapp",
+    "locator": "OEM App Solution · White-Label Smart Home App",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": null,
+    "finding": "제조사 브랜드용 스마트홈 앱 구성 및 기기 연동을 지원하는 제품을 안내합니다.",
+    "limits": "CES 2027 시연과 면담 신청은 이 제품 페이지로 확인할 수 없습니다.",
+    "aside_view": "공개 화면에서 지정 문구 확인"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaNGeAAN"
+    ],
+    "field": "전지 시험·인증",
+    "source_url": "https://www.intertek.com/batteries/iec-62133/",
+    "locator": "IEC 62133: Safety Testing for Lithium Ion Batteries · 시험 소개",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": null,
+    "finding": "휴대 기기용 이차 리튬 전지에 적용하는 IEC 62133 시험을 안내합니다.",
+    "limits": "범용 배터리 수출 인증이나 현장에서의 시험 계약으로 확대할 수 없습니다."
+  },
+  {
+    "registration_ids": [
+      "001Pp00002UPafVIAT"
+    ],
+    "field": "연결형 스피커용 기술 사용권",
+    "source_url": "https://www.legatoxp.com/our-product",
+    "locator": "Licensing · One agreement, the whole stack / Integration",
+    "checked_at": "2026-12-15T15:47:35+09:00",
+    "applicable_period": null,
+    "finding": "경량 운영체제·백엔드·API의 통합과 사용권 제공을 안내합니다.",
+    "limits": "Legato Audio, Inc.의 별도 전시 등록은 제외합니다. CES 신청·사용권 계약 성립 여부는 미확인입니다.",
+    "aside_view": "공개 화면에서 지정 문구 확인"
+  },
+  {
+    "registration_ids": [
+      "00130000008RqIoAAK"
+    ],
+    "field": "CES 공식 회차·제공사",
+    "source_url": "https://www.ces.tech/schedule/physical-ai-from-concept-to-production-presented-by-nvidia/",
+    "locator": "회차 제목 및 Wednesday, January 6의 시간·장소",
+    "checked_at": "2026-12-15T15:49:49+09:00",
+    "applicable_period": "2027-01-06 11:10–11:40 PST",
+    "finding": "Foundry Stages의 Physical AI From Concept to Production에 NVIDIA가 제공사로 명시됩니다. 공식 페이지의 시간과 장소는 원장 회차와 일치합니다.",
+    "limits": "원장의 제공사 이름에 등록 ID가 비어 있습니다. 전시 등록으로 자동 연결하거나 NVIDIA의 구매 상담으로 확대하지 않습니다.",
+    "occurrence_id": "CES27-a5419dd609a11a71"
+  }
+]

@@ -1,5 +1,5 @@
 import {emitFacts} from './ces-facts-output.mjs';
-import {activeCompanies, registration, readLedger} from './current-ces-directory.mjs';
+import {visitCompanies, publicBoothZone, registration, readLedger} from './current-ces-directory.mjs';
 // Project CES location, event and transport evidence into a client-side catalogue.
 const companies = readLedger('company_evidence_2027');
 const maps = readLedger('mapped_booths');
@@ -16,7 +16,7 @@ for (const a of maps.assignments) {
   if (!destinations.has(key)) destinations.set(key, new Set());
   destinations.get(key).add(a.exhibitor_id);
 }
-const visits = activeCompanies(companies).map((c) => {
+const visits = visitCompanies(companies).map((c) => {
   const places = maps.assignments.filter((a) => a.exhibitor_id === c.exhibitor_id).map((a) => {
     if (a.detail_url !== c.directory_url) throw new Error('서로 다른 전시 등록의 장소입니다.');
     const shared = destinations.get(JSON.stringify([a.map_area, a.map_url, a.location])).size > 1;
@@ -24,16 +24,13 @@ const visits = activeCompanies(companies).map((c) => {
     const floor = map?.searchParams.get('hallID') ?? null;
     const level = map?.searchParams.get('level') ?? null;
     // These maps cover the public exhibition floors. Rooms and suites on mixed-use floors remain unconfirmed.
-    const booths = { NN: 'lvcc-west', M: 'Venetian Expo Hall G', X: 'Venetian Expo Halls A–D' };
-    const zone = /^LVCC, North Hall/.test(a.map_area) ? 'lvcc-north' :
-      /^LVCC, South Halls/.test(a.map_area) ? 'LVCC South Hall' : booths[floor];
-    const booth = Boolean(floor && zone && /^\d+[a-z]?$/i.test(a.location) && a.status === '배정 및 같은 도면에서 동일 번호 확인');
+    const zone = publicBoothZone(a);
     const roster = companies.pavilion_rosters.find((r) => r.exhibitor_id === c.exhibitor_id);
     const pavilion = shared && floor === 'M' && (
       (a.location === '62100' && roster?.origin === 'NL Platform' && '네덜란드 공동관') ||
       (a.location === '60215' && roster?.origin === 'JETRO' && '일본 공동관'));
     return { number: a.location, site: a.map_area, map: a.map_url,
-      floor, level, zone: booth ? zone : null, shared, pavilion: pavilion || null,
+      floor, level, zone, shared, pavilion: pavilion || null,
       pavilionSource: pavilion ? roster.url : null };
   });
   const demo = c.activity_status === '시연 예고';

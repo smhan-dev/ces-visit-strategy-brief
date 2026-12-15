@@ -1,4 +1,4 @@
-import { readLedger } from '../scripts/current-ces-directory.mjs';
+import { readLedger, registration } from '../scripts/current-ces-directory.mjs';
 import { invalid } from './database.mjs';
 import { createHash } from 'node:crypto';
 
@@ -67,9 +67,12 @@ export async function catalog() {
     const id = company.id;
     const product = reviewedProducts[id]?.[0];
     const example = {
-      primary: product ? { goal: 'explore', products: [product] } : { goal: 'trends', topics: ['Robotics'] },
+      primary: product ? { goal: 'explore', products: [product] } :
+        company.directoryOnly ? { goal: 'trends', categories: company.categories.slice(0, 1) } :
+        { goal: 'trends', topics: ['Robotics'] },
     };
-    add(
+    // Directory-only booths have no product row to edit in the evidence ledger.
+    if (!company.directoryOnly) add(
       { kind: 'company', id, field: 'product_or_role' },
       {
         category: '기업',
@@ -181,7 +184,7 @@ export async function catalog() {
     if (target.kind === 'role') {
       const claims = registrations.get(target.id)?.reviewedCapabilities;
       // An omitted collection or a missing registration does not establish withdrawal.
-      if (!proposal.roleScope || !claims) return false;
+      if (!proposal.roleScope || !claims || registrations.get(target.id)?.directoryOnly) return false;
       const matches = claims.filter((c) => roleScope(c) === proposal.roleScope);
       return action === 'withdraw'
         ? matches.length === 0
@@ -190,7 +193,14 @@ export async function catalog() {
     if (target.kind === 'booth') {
       const atPlace = (p) => p.number === target.location && p.map === target.map && p.site === target.area;
       const places = visits.get(target.id)?.places.filter(atPlace) ?? [];
-      if (places.length !== 1 || places[0].zone !== null) return false;
+      // Removing the only verified booth also removes a directory-only candidate.
+      // Require both an active registration and an explicit hold in the map ledger.
+      if (!registration(target.id)) return false;
+      if (visits.has(target.id)) {
+        if (places.length !== 1 || places[0].zone !== null) return false;
+      } else if (readLedger('company_evidence_2027').companies.some(r => r.exhibitor_id === target.id)) {
+        return false;
+      }
       const mapped = readLedger('mapped_booths').assignments.filter(
         (p) => p.exhibitor_id === target.id && atPlace({ number: p.location, map: p.map_url, site: p.map_area }),
       );

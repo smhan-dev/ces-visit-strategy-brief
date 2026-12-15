@@ -31,10 +31,12 @@ interface RankedCandidate {
   openQuestions?: number;
   featured?: boolean;
   relevant?: boolean;
+  purposeFit?: number;
   shared: boolean;
 }
 
 const activities = new Map(CES_DATASET.activities.map(a => [a.id, a]));
+const boothNames = new Map(CES_COMPANY_CATALOG.registrations.map(c => [c.id, c.name]));
 const categories = new Map(Object.entries(cesChoices.exhibitorCategories));
 const sectors = new Map(Object.entries(cesChoices.sectorBrowse));
 const products = new Map(Object.entries(cesChoices.targets));
@@ -53,6 +55,23 @@ const productGroups: [string, string[]][] = [
 const families = new Map(productGroups.flatMap(([family, keys]) => keys.map(k => [k, family] as const)));
 
 const tradeGoals = new Set(['distribute', 'buy', 'supply', 'integrate', 'validate', 'co-develop', 'license', 'contract']);
+const marketGoals = new Set(['distribute', 'buy', 'supply', 'compare']);
+
+function researchQuestion(goal: CesRequest['primary']['goal'], field: string) {
+  if (goal === 'distribute')
+    return field + ' 분야의 타사 제품 취급 여부와 실제 판매 지역은 어디에서 확인할 수 있습니까?';
+  if (goal === 'buy' || goal === 'supply')
+    return field + ' 분야에서 외부 업체의 제품을 검토할 경우 담당 부서와 심사 기준은 무엇입니까?';
+  if (goal === 'validate')
+    return field + ' 분야의 적용 시험 규격과 공개 성능 자료를 확인할 수 있습니까?';
+  if (goal === 'license')
+    return field + ' 기술의 적용 범위와 사용권 제공 조건을 어디에서 확인할 수 있습니까?';
+  if (goal === 'integrate' || goal === 'co-develop' || goal === 'contract')
+    return field + ' 기술을 기존 제품에 적용할 때 공개된 인터페이스나 검증 사례는 무엇입니까?';
+  if (goal === 'compare')
+    return field + ' 제품의 용도, 성능 범위와 지원 환경은 어떻게 다릅니까?';
+  return field + ' 분야에서 현장에서 확인할 수 있는 기능과 적용 환경은 무엇입니까?';
+}
 
 // Coarse links identify industry context for talks. They do not establish
 // that the talk covers the customer's specific product, use or role.
@@ -69,6 +88,7 @@ const topicByProduct = new Map<string, string>([
 
 function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
   const intents = [q.primary, ...(q.additional ?? [])];
+  const primaryProducts = new Set([...q.primary.products ?? [], ...n.goals.filter(g => g.rank === 1).map(g => g.target)]);
   const requested = new Set([...intents.flatMap(intent => intent.products ?? []), ...n.goals.map(goal => goal.target)]);
   const topics = new Set(intents.flatMap(intent => intent.topics ?? []));
   const chosenCategories = new Set(intents.flatMap(intent => intent.categories ?? []));
@@ -91,16 +111,29 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
       }
     }
   }
+  const industryFit = new Map<string, number>();
+  if (kind === 'industry') {
+    for (const goal of n.goals.filter(g => g.rank === 1 && (tradeGoals.has(g.goal) || g.goal === 'compare'))) {
+      for (const match of goal.conditional)
+        if (match.capability.products.includes(goal.target) && !match.capability.supportingRole &&
+            (!goal.market || match.capability.markets?.includes(goal.market)) &&
+            !industryFit.has(match.company.id))
+          industryFit.set(match.company.id, 1);
+      for (const match of goal.direct) industryFit.set(match.company.id, 0);
+    }
+  }
   const excluded = new Set(n.excluded);
   const selected = new Set([...n.selectedCompanies.values()].flatMap(ids => [...ids]));
   const result: RankedCandidate[] = [];
   for (const company of CES_COMPANY_CATALOG.registrations) {
     if (excluded.has(company.id) || selected.has(company.id)) continue;
     const fields = (company.categories ?? []).flatMap(id => categories.get(id)?.official ?? []);
-    const verified = company.capabilities.filter(c =>
+    const verifiedRecords = company.capabilities.filter(c =>
       c.goal === 'explore' && c.evidence.text.trim() && c.evidence.section.trim() && c.evidence.source.startsWith('https://'),
-    ).flatMap(c => c.products).filter(p => products.has(p));
-    const exact = verified.find(key => requested.has(key));
+    );
+    const verified = verifiedRecords.flatMap(c => c.products).filter(p => products.has(p));
+    const primary = verified.find(key => primaryProducts.has(key));
+    const exact = primary ?? verified.find(key => requested.has(key));
     const related = verified.find(key => relatedProducts.has(key));
     const official = company.categories?.find(id => {
       const label = categories.get(id)?.official;
@@ -111,29 +144,48 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
     const product = exact ?? related ?? verified[0];
     const category = official ?? linked ?? sector ?? company.categories?.find(id => categories.has(id));
     const tag = categories.get(category ?? '');
-    const tier = exact ? 0 : official ? 1 : related ? 2 : linked ? 3 : sector ? 4 : 5;
+    const fit = industryFit.get(company.id);
+    const tier = primary || fit === 0 ? 0 : exact ? 1 : official ? 2 : related ? 3 : linked ? 4 : sector ? 5 : 6;
     const role = roleMatches.get(company.id);
-    if (kind === 'business' && !role || kind === 'industry' && tier === 5 ||
+    if (kind === 'business' && !role || kind === 'industry' && tier === 6 ||
         kind === 'overview' && !product && !tag) continue;
 
     let reason: string;
     let question: string;
     let basis: CourseCandidate['basis'];
+    let evidence = company.product;
     if (role) {
       reason = '사업 조건 확인 · ' + role.match.capability.evidence.text + ' ' + role.match.missing.join(' ');
       question = role.match.capability.question || '요청한 제품과 시장에서 해당 역할을 맡는지 확인할 수 있습니까?';
       basis = 'role';
-    } else if (product && (kind === 'overview' || exact || related && !official)) {
+      evidence = role.match.capability.evidence;
+    } else if (product && (kind === 'overview' || exact || related && !official && fit !== 0)) {
       const label = products.get(product)!.label;
-      reason = label + ' · ' + company.product.text;
-      question = label + ' 관련 제품 중 현장에서 확인할 수 있는 기능과 적용 환경은 무엇입니까?';
+      evidence = verifiedRecords.find(record => record.products.includes(product))?.evidence ?? evidence;
+      reason = label + ' · ' + evidence.text;
+      if (kind === 'overview' && primary) reason = '관심 제품과 같은 분야 · ' + reason;
+      question = kind === 'industry' ? researchQuestion(q.primary.goal, label) : researchQuestion('explore', label);
+      basis = 'product';
+    } else if (kind === 'industry' && fit === 0) {
+      // Some verified services have role-specific evidence but no separate product profile.
+      const goal = n.goals.find(g => g.rank === 1 && g.direct.some(m => m.company.id === company.id))!;
+      const match = goal.direct.find(m => m.company.id === company.id)!;
+      const label = products.get(goal.target)?.label ?? goal.target;
+      evidence = match.capability.evidence;
+      reason = label + ' · ' + evidence.text;
+      question = researchQuestion(q.primary.goal, label);
       basis = 'product';
     } else {
       const label = tag?.label ?? '전시 분야';
-      reason = 'CES 공식 명부의 ‘' + label + '’ 분야에 등록되어 있습니다.';
-      question = label + ' 분야에서 이번 행사에 소개하는 제품과 적용 사례는 무엇입니까?';
+      reason = 'CES 공식 명부의 ‘' + label + '’ 분야에 등록되어 있습니다.' +
+        (company.directoryOnly ? ' 구체적인 전시 제품과 상담 가능 여부는 별도 확인이 필요합니다.' : '');
+      evidence = { text: reason, source: company.directory, section: 'CES 전시 등록 · Product Categories', checked: company.checked };
+      question = kind === 'industry' ? researchQuestion(q.primary.goal, label)
+        : label + ' 분야에서 이번 행사에 소개하는 제품과 적용 사례는 무엇입니까?';
       basis = kind === 'overview' ? 'general' : 'category';
     }
+    if (kind === 'industry')
+      reason = (marketGoals.has(q.primary.goal) ? '시장 조사 · ' : '기술 조사 · ') + reason;
     for (const visit of visitChoices(company.id)) {
       const activity = visit.activityId ? activities.get(visit.activityId) : undefined;
       if (!activity || activity.type !== 'booth' || activity.facts.timing.kind !== 'flexible' ||
@@ -141,13 +193,14 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
       result.push({
         entry: {
           activityId: activity.id, companyId: company.id, visitId: visit.id, basis, question,
-          evidence: role?.match.capability.evidence ?? company.product,
+          evidence,
           reason: visit.shared ? reason + ' 공동관의 기업별 위치와 담당자 참석은 현장에서 확인하십시오.' : reason,
         },
         activity, shared: !!visit.shared,
         fields: product ? [families.get(product) ?? product] : fields.slice(0,1),
-        featured: !!company.participation && !!product,
-        relevant: !!exact || !!official,
+        featured: !!company.participation && basis === 'product',
+        relevant: !!primary || !!official || (!primaryProducts.size && !!sector),
+        purposeFit: fit,
         tier: role?.rank ?? (kind === 'overview' ? (product ? 0 : 1) : tier),
         openQuestions: role?.match.missing.length,
       });
@@ -206,7 +259,7 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
     const extras = boothCandidates(q, n, 'industry').result;
     const leads = new Set(result.map(c => c.entry.companyId));
     for (const c of extras) {
-      if (leads.has(c.entry.companyId) || c.tier > 2) continue;
+      if (c.entry.basis !== 'product' || leads.has(c.entry.companyId) || c.tier > 3) continue;
       c.entry.reason = '제품 비교용 방문 · ' + c.entry.reason;
       c.tier += 100;
       result.push(c);
@@ -259,23 +312,43 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
         if (buildingZone(a.facts.venue.zone!) === buildingZone(b.facts.venue.zone!)) return 0;
         return shuttleCampus(a) && shuttleCampus(a) === shuttleCampus(b) ? 1 : 2;
       };
+      const interestVisit = days.some(d => d.picks.some(p => p.relevant && p.activity.type === 'booth'));
+      const proximity = (c: RankedCandidate) =>
+        prior.length ? Math.min(...prior.map(a => nearby(c.activity, a))) : 0;
+      const newField = (c: RankedCandidate) => Number(!c.fields.some(field => !seenFields.has(field)));
+      const importance = (c: RankedCandidate) => kind === 'overview' && !interestVisit && c.activity.type === 'booth'
+        ? Number(!c.relevant) : 0;
+      const explicitType = q.preference === 'session' || q.preference === 'booth';
+      const canAnchorOnInterest = !prior.length && !interestVisit && day.pool.some(c =>
+        c.relevant && c.activity.type === 'booth' && !selected.has(c.activity.id) &&
+        (!c.entry.companyId || !seenCompanies.has(c.entry.companyId)));
       const rank = (c: RankedCandidate) => kind === 'overview' ? [
-        preference(c),
-        Number(!c.fields.some(field => !seenFields.has(field))),
+        explicitType ? preference(c) : 0,
+        Number(canAnchorOnInterest && (!c.relevant || c.activity.type !== 'booth')),
+        proximity(c),
+        importance(c),
+        explicitType ? 0 : preference(c),
+        newField(c),
         Number(!c.featured),
-        prior.length ? Math.min(...prior.map(a => nearby(c.activity, a))) : 0,
-        Number(!c.relevant),
         Number(c.shared), c.tier,
+      ] : kind === 'industry' ? [
+        // An explicitly selected field is as relevant as a talk on that field.
+        // Apply the requested format before breaking ties by evidence.
+        explicitType && (c.entry.basis === 'session' || c.tier <= 2) ? preference(c) : (explicitType ? 2 : 0),
+        c.tier, c.purposeFit ?? 2, preference(c), proximity(c),
+        newField(c), Number(!c.featured), Number(c.shared),
       ] : [
-        c.tier, c.openQuestions ?? 0, preference(c),
-        prior.length ? Math.min(...prior.map(a => nearby(c.activity, a))) : 0,
+        c.tier, c.openQuestions ?? 0, preference(c), proximity(c),
         Number(!c.featured), Number(c.shared),
       ];
+      const tieName = (c: RankedCandidate) => c.entry.companyId
+        ? boothNames.get(c.entry.companyId) ?? c.activity.facts.title : c.activity.facts.title;
       const pick = day.pool
         .filter(c => !selected.has(c.activity.id) && (!c.entry.companyId || !seenCompanies.has(c.entry.companyId)))
         .filter(c => kind !== 'business' || c.entry.basis === 'role' ||
           day.picks.some(p => p.entry.basis === 'role' && nearby(c.activity, p.activity) === 0))
         .sort((a, b) => compareOrder(rank(a), rank(b)) ||
+          tieName(a).localeCompare(tieName(b), 'ko') ||
           a.entry.activityId.localeCompare(b.entry.activityId) ||
           (a.entry.companyId ?? '').localeCompare(b.entry.companyId ?? ''))
         .find(c => {

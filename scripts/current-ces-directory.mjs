@@ -32,3 +32,39 @@ export function activeCompanies(ledger) {
     return {...c, name: byId.get(id).official_name};
   });
 }
+
+// Only public exhibition floors with a verified booth number are destinations.
+export function publicBoothZone(a) {
+  const floor = a.map_url && new URL(a.map_url).searchParams.get('hallID');
+  if (!floor || !/^\d+[a-z]?$/i.test(a.location) || a.status !== '배정 및 같은 도면에서 동일 번호 확인') return null;
+  if (/^LVCC, North Hall/.test(a.map_area)) return 'lvcc-north';
+  if (/^LVCC, South Halls/.test(a.map_area)) return 'LVCC South Hall';
+  const floors = { NN: 'lvcc-west', M: 'Venetian Expo Hall G', X: 'Venetian Expo Halls A–D' };
+  return Object.hasOwn(floors, floor) ? floors[floor] : null;
+}
+
+// Field browsing only. Never derive a product, a role or a session from a category.
+export function visitCompanies(ledger) {
+  const rows = activeCompanies(ledger);
+  const known = new Set(rows.map(r => r.exhibitor_id));
+  const maps = readLedger('mapped_booths');
+  if (maps.event !== directory.event) throw new Error('도면의 행사 회차를 확인하십시오.');
+  for (const a of maps.assignments) {
+    const id = a.exhibitor_id;
+    const reg = registration(id);
+    if (known.has(id) || !reg?.categories?.length || !publicBoothZone(a)) continue;
+    checkRegistrationLink(id, a.detail_url);
+    const checked_at = directory.category_checked;
+    if (!checked_at) throw new Error('분야 확인일이 없습니다.');
+    rows.push({
+      exhibitor_id:id, name:reg.official_name, directory_url:a.detail_url, checked_at, directory_only:true,
+      reviewed_products:[], reviewed_capabilities:[], channel:'행사 면담 미확인',
+      product_or_role:{
+        text:'CES 공식 명부에서 전시 분야와 부스 배정을 확인했습니다. 구체적인 전시 제품과 상담 가능 여부는 별도 확인이 필요합니다.',
+        source:a.detail_url, section:'CES 2027 전시 등록 · Product Categories', checked_at,
+      },
+    });
+    known.add(id);
+  }
+  return rows;
+}

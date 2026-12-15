@@ -541,7 +541,15 @@ test('행사 자료 신청은 공개 근거만 인계하며 승인과 실제 반
   const { companies } = await import('../dist/assets/js/events/ces2027/companyFacts.js');
   const companyIds = rows.filter(r => r.target.kind === 'company').map(r => r.target.id);
   const roleKeys = rows.filter(r => r.target.kind === 'role').map(r => r.target.id + '/' + r.target.index);
-  assert.deepEqual(companyIds.sort(), companies.map(c => c.id).sort());
+  const { readLedger, activeCompanies } = await import('../scripts/current-ces-directory.mjs');
+  const reviewed = activeCompanies(readLedger('company_evidence_2027')).map(c => c.exhibitor_id).sort();
+  assert.deepEqual(companyIds.sort(), reviewed);
+  assert.deepEqual(companies.filter(c => !c.directoryOnly).map(c => c.id).sort(), reviewed);
+  const booths = new Set(rows.filter(r => r.target.kind === 'booth').map(r => r.target.id));
+  for (const c of companies.filter(c => c.directoryOnly)) {
+    assert.ok(booths.has(c.id));
+    assert.deepEqual(c.reviewedCapabilities, []);
+  }
   assert.deepEqual(roleKeys.sort(), companies.flatMap(c =>
     (c.reviewedCapabilities ?? []).map((_, index) => c.id + '/' + index)).sort());
   const tracks = rows.filter((r) => r.target.kind === 'track');
