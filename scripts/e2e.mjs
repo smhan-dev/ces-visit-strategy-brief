@@ -357,7 +357,10 @@ async function applicationFlow(width,height,tag) {
   const email = page.getByLabel('업무 이메일',{exact:true});
   check(tag+' 이메일 예시는 빈 입력칸에 표시',await email.inputValue()==='');
   await email.fill('sensor@example.com');
+  await page.locator('#apply-position').fill('연구실장');
   await page.getByRole('button',{name:'기업 특성 입력'}).click();
+  await page.locator('#description-0').fill('차량용 센서 개발');
+  await page.locator('[name=customerGroups][value=기업]').check();
   await page.locator('#sector-0').selectOption('S04');
   await page.locator('input[value="R03"]').check();
   await page.locator('input[value="P028"]').check();
@@ -372,9 +375,9 @@ async function applicationFlow(width,height,tag) {
   await page.getByRole('link',{name:'운영자 승인 미리보기'}).click();
   await page.getByRole('button',{name:'이용 승인'}).click();
   await page.getByRole('link',{name:'승인된 고객 화면 열기'}).click();
-  await page.getByRole('button',{name:'방문 조건 입력'}).click();
+  await page.getByRole('button',{name:'방문 목적 입력'}).click();
   await page.reload();
-  check(tag+' 승인 후 방문 조건 입력과 회사명 인계',await page.locator('.step-title').count()===1 &&
+  check(tag+' 승인 후 방문 목적 입력과 회사명 인계',await page.locator('.step-title').count()===1 &&
     await page.evaluate(()=>JSON.parse(sessionStorage.getItem('cesbrief.v1.draft.own')).companyName)==='센서 검토팀');
   await ctx.close();
 }

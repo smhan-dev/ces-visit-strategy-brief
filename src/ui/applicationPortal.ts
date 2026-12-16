@@ -80,10 +80,10 @@ export function customerPortal(account: Account): View {
       if (app.status === 'approved') {
         actions.append(
           button(
-            '방문 조건 입력',
+            '방문 목적 입력',
             () => {
-              setStep(2);
-              ctx.navigate('/brief');
+              setStep(1);
+              ctx.navigate('/purpose');
             },
             true,
           ),
@@ -99,7 +99,7 @@ export function customerPortal(account: Account): View {
                 ? '다시 신청'
                 : '신청 정보 수정',
             () =>
-              edit(app.fields.some((f) => !['company', 'person', 'job'].includes(f)) ? 'business' : 'person'),
+              edit(app.fields.some((f) => !['company', 'person', 'job', 'phone', 'position', 'englishName'].includes(f)) ? 'business' : 'person'),
             app.status === 'revise',
           ),
         );
@@ -179,7 +179,7 @@ export function customerPortal(account: Account): View {
         '방문 계획 신청',
         app?.status === 'approved'
           ? '수정한 신청서를 제출하면 다시 승인을 받습니다.'
-          : '로컬 검수용입니다. 제출한 정보는 이 컴퓨터의 신청 서버에 저장됩니다.',
+          : '제출한 기업 정보는 BNP의 이용 신청 검토와 참관 계획 작성에 사용됩니다.',
         ...(app?.customerMessage ? [note(app.customerMessage)] : []),
         profileForm(
           draft.profile,

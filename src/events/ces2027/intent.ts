@@ -40,6 +40,11 @@ export interface Intent {
   rank?: number;
 }
 
+export function generalTour(intent: Intent) {
+  return intent.goal === 'trends' && intent.topics?.length === 1 && intent.topics[0] === 'general' &&
+    !intent.categories?.length && !intent.useSector;
+}
+
 export function checkBusiness(b: Business) {
   const v = profileVocabulary;
   if (!b || !Array.isArray(b.roles)) throw new RangeError('business · 사업 역할을 확인하십시오.');

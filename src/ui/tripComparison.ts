@@ -259,7 +259,7 @@ export function purchaseConclusion(
                 ? '추천 입장권'
                 : '구매 전 확인') + (sample ? ' · 예시' : ''),
           ),
-          comparison.purpose ? h('span', { class: 'wide-copy' }, comparison.purpose) : null,
+          comparison.purpose ? h('span', { class: trip.course && !selected ? 'visit-purpose' : 'wide-copy' }, comparison.purpose) : null,
         )
       : null,
     comparison
@@ -718,6 +718,12 @@ export function multiDayResult(
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.passChoice === p.id)));
     const courseLabel = trip.course ? courseNames[trip.course] : '';
+    const party = survey?.visitContext;
+    const partyCost = party && party.partySize > 1 && p.price.confirmedUpper !== null &&
+      !p.price.conditional && !p.price.unknown.length && p.price.knownLower === p.price.confirmedUpper
+      ? party.partySize + '명 모두 같은 입장 조건일 때 추가 입장비 ' + usd(p.price.confirmedUpper * party.partySize) : '';
+    const timeNotes = (survey?.blockedTimes ?? []).map(t => DATE_SHORT[t.date as keyof typeof DATE_SHORT] +
+      ' · 기존 일정 ' + t.start + '–' + t.end);
     const dateStops = p.days.flatMap((d) => d.stops.map((s) => DATE_SHORT[d.date] + ' · ' + stopSummary(s)));
     const first = p.days.flatMap((d) => d.stops)[0];
     const photo = cesIntroduction.photo;
@@ -773,6 +779,10 @@ export function multiDayResult(
         : firstView
           ? ''
           : (planChanges(p, baseline, info) ?? ''),
+      partyCost ? note(partyCost) : '',
+      party && party.totalBudgetUsd !== undefined && p.price.knownLower !== null &&
+        party.totalBudgetUsd < p.price.knownLower * party.partySize
+        ? note('일행의 입장 조건이 같다면 입장비만으로 전체 출장 예산을 초과합니다. 인원별 보유권과 예산을 확인하십시오.') : '',
       !final && survey ? (datesPanel(trip, ctx) ?? '') : '',
       !firstView && survey?.mode === 'manual' && planPrimaryStatus(p) === 'unmet'
         ? note('직접 지정한 활동으로 구성했습니다. 주목적에 맞는 방문은 확인되지 않았습니다.')
@@ -807,7 +817,8 @@ export function multiDayResult(
       ...[...new Set(p.review)]
         .filter(
           (reason) =>
-            !(firstView && trip.course && reason === trip.nextAction) &&
+            !((firstView || (comparing && !trip.recommendedPlanId && trip.recommendationState !== 'check-price')) &&
+              trip.course && reason === trip.nextAction) &&
             !p.missedMust.some((m) => m.reason === reason) &&
             !(
               (reason === '추가 입장비가 절대 상한을 초과합니다.' &&
@@ -873,6 +884,8 @@ export function multiDayResult(
             ),
             h('small', null, '라스베이거스 현지 시각'),
           ),
+          ...(survey?.blockedTimes ?? []).filter(t=>t.date===d.date).map(t=>
+            h('p',{class:'visit-reserved'},'기존 일정 · '+t.start+'–'+t.end+'　추천에서 제외했습니다.')),
           d.stops.length
             ? itinerary(
                 {
@@ -904,7 +917,7 @@ export function multiDayResult(
               planHeading(trip, p),
               costSummary(trip, p),
               trip.registrationDate,
-              [...(courseLabel ? ['목적별 방문안 · ' + courseLabel] : []), ...outstanding(trip, p)],
+              [...(courseLabel ? ['목적별 방문안 · ' + courseLabel] : []), ...timeNotes, ...(partyCost?[partyCost]:[]), ...outstanding(trip, p)],
             ),
           )
         : '',

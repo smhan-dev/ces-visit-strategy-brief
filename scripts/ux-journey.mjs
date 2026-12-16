@@ -22,7 +22,7 @@ try {
         const el = page.getByText(text, { exact: true }).first();
         return width <= 600 ? el.tap() : el.click();
       };
-    const labels = ['방문 조건', '방문 목적', '추천 방문안', '패스 비교', '최종 방문안'];
+    const labels = ['방문 목적', '방문 조건', '추천 방문안', '패스 비교', '최종 방문안'];
     async function openStep(index) {
       assert.deepEqual(await $('.stepper li').allTextContents(), labels);
       if (width <= 600) await $('.step-toggle').tap();
@@ -48,6 +48,7 @@ try {
       await $('#apply-company').fill('센서 연구소');
       await $('#apply-person').fill('김예시');
       await $('#apply-email').fill('demo@example.com');
+      await $('#apply-position').fill('연구소장');
       await $('#apply-job').selectOption('연구개발·기술');
       assert.equal(await $('#sector-0').count(), 0);
       await click('기업 특성 입력');
@@ -57,6 +58,8 @@ try {
       await $('#sector-0').selectOption('S04');
       await click('부품·소재 공급');
       await click('차량용 센서');
+      await $('#description-0').fill('차량용 센서를 개발합니다.');
+      await $('[name=customerGroups][value=기업]').check();
       await $('#stage').selectOption('고객 실증');
       await check('company');
       await page.reload();
@@ -80,16 +83,18 @@ try {
         await click('이용 승인');
         await click('승인된 고객 화면 열기');
       } else await click('승인 후 화면 체험');
-      await click('방문 조건 입력');
-      await check('conditions');
-      if (process.env.STAGE === 'apply') continue;
-      await page.locator('[name=days][value="2027-01-07"]').check();
-      await page.locator('[name=held][value=none]').check();
-      await click('다음 단계 · 방문 목적');
+      await click('방문 목적 입력');
       await click('시험·검증·인증');
       await check('purpose');
       await page.reload();
       assert((await $('main').innerText()).includes('시험 대상 · 차량용 센서'));
+      await click('다음 단계 · 방문 조건');
+      await check('conditions');
+      if (process.env.STAGE === 'apply') continue;
+      await page.locator('[name=days][value="2027-01-07"]').check();
+      await page.locator('[name=held][value=none]').check();
+      await click('입력 내용 확인');
+      await check('confirmation');
       await click('추천 방문안 보기');
       await check('recommend');
       assert.match(await $('.proposal-verdict h1').innerText(), /dSPACE/);
@@ -102,8 +107,8 @@ try {
       assert.equal(await $('.final-cover').count(), 0);
       await openStep(2);
       await click('이 방문안 선택');
-      await openStep(0);
-      await click('다음 단계 · 방문 목적');
+      await openStep(1);
+      await click('입력 내용 확인');
       await click('방문안 다시 계산');
       await openStep(4);
       assert.match(await $('.final-cover').innerText(), /Standard/);
@@ -120,6 +125,7 @@ try {
       await $('#pick-booth-dspace').selectOption('must');
       await click('방문안 다시 계산');
       assert.match(await $('.pc-stop').first().innerText(), /필수 방문/);
+      labels.splice(0,2,'방문 조건','방문 목적');
       await page.goto(base + '/example');
       await check('compare');
       const priceColumns = await $('.pc-price').evaluateAll((es) =>
@@ -179,16 +185,18 @@ try {
         await file.delete();
       }
       await page.goto(base + '/apply');
-      await click('방문 조건 입력');
+      labels.splice(0,2,'방문 목적','방문 조건');
+      await click('방문 목적 입력');
+      await click('다음 단계 · 방문 조건');
       assert(await $('[name=days][value="2027-01-07"]').isChecked());
       await click('방문일 미정');
-      await click('다음 단계 · 방문 목적');
+      await click('입력 내용 확인');
       await click('방문안 다시 계산');
       await check('suggested');
       assert.doesNotMatch(await $('.proposal-verdict').innerText(), /BNP 추천/);
       await $('.suggested-dates button').first().click();
       assert.equal(await $('.suggested-dates').count(), 0);
-      await openStep(0);
+      await openStep(1);
       await click('입력 지우기');
       await check('clear');
       await click('취소');
@@ -198,6 +206,7 @@ try {
       await page.reload();
       assert.equal(await $('[name=days]:checked').count(), 0);
       assert.match(await $('.planner-heading').innerText(), /센서 연구소/);
+      labels.splice(0,2,'방문 조건','방문 목적');
       await page.goto(base + '/example');
       await openStep(4);
       assert.match(await $('.final-cover').innerText(), /Standard/);

@@ -6,6 +6,7 @@ import type { Activity } from '../../engine/types.js';
 import { compareOrder } from '../../headless/trip.js';
 import { cesChoices } from './choices.js';
 import { CES_COMPANY_CATALOG } from './companyCatalog.js';
+import { generalTour } from './intent.js';
 import { CES_DATASET } from './program.js';
 import { programRows } from './programFacts.js';
 import type { CesRequest, Normalized } from './request.js';
@@ -293,6 +294,9 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
   const seenFields = new Set<string>();
   const shared = createShared();
   const dailyCap = q.density === 'highlights' ? 3 : q.density === 'variety' ? 5 : 4;
+  const generalOverview = kind === 'overview' && generalTour(q.primary);
+  const industryStudy = kind === 'industry' && q.primary.goal === 'trends' &&
+    (!!q.primary.categories?.length || !!q.primary.useSector);
   const windows = (n.fixed ?? n.dates).map(n.brief);
   const required = n.targets.filter(t => t.priority === 'must').flatMap(t => activities.get(t.refId) ?? []);
   const eligible = (a: Activity, day: typeof windows[number]) => evaluateEligibility(a, day, PLAN_CONFIG).eligible;
@@ -358,6 +362,12 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
       const importance = (c: RankedCandidate) => kind === 'overview' && !interestVisit && c.activity.type === 'booth'
         ? Number(!c.relevant) : 0;
       const explicitType = q.preference === 'session' || q.preference === 'booth';
+      const lacksBooth = !prior.some(a => a.type === 'booth');
+      const lacksSession = !prior.some(a => a.type === 'session');
+      const mixedType = lacksBooth ? 'booth' : lacksSession ? 'session' : undefined;
+      const publicOverviewType = generalOverview && !explicitType && !day.beforeExhibits
+        ? mixedType
+        : undefined;
       const canAnchorOnInterest = !prior.length && !interestVisit && day.pool.some(c =>
         c.relevant && c.activity.type === 'booth' && !selected.has(c.activity.id) &&
         (!c.entry.companyId || !seenCompanies.has(c.entry.companyId)));
@@ -368,6 +378,7 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
         -fieldsOf(c).filter(field => !seenFields.has(field)).length,
       ] : kind === 'overview' ? [
         explicitType ? preference(c) : 0,
+        Number(!!publicOverviewType && c.activity.type !== publicOverviewType),
         Number(canAnchorOnInterest && (!c.relevant || c.activity.type !== 'booth')),
         proximity(c),
         importance(c),
@@ -376,6 +387,8 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
         Number(!c.featured),
         Number(c.shared), c.tier,
       ] : kind === 'industry' ? [
+        Number(industryStudy && !explicitType && !!mixedType &&
+          (c.activity.type !== mixedType || c.tier > 2)),
         // An explicitly selected field is as relevant as a talk on that field.
         // Apply the requested format before breaking ties by evidence.
         explicitType && (c.entry.basis === 'session' || c.tier <= 2) ? preference(c) : (explicitType ? 2 : 0),

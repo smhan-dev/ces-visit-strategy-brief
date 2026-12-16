@@ -103,7 +103,10 @@ try {
         await $('#apply-person').fill('한예시');
         await $('#apply-email').fill('test@example.com');
         await $('#apply-job').selectOption('사업개발·영업');
+        await $('#apply-position').fill('사업개발팀 매니저');
         await press('기업 특성 입력');
+        await $('#description-0').fill('기업용 기기와 소프트웨어를 개발합니다.');
+        await pick('customerGroups','기업');
         if (name === 'warehouse') {
           await $('#sector-0').selectOption('S09');
           await pick('roles-0', 'R08');
@@ -114,7 +117,7 @@ try {
           await $('input[name=item-0]').first().check();
         }
         await $('#stage').selectOption('시제품 완성');
-        for (const t of ['신청 내용 확인', '이용 신청 제출', '승인 후 화면 체험', '방문 조건 입력'])
+        for (const t of ['신청 내용 확인', '이용 신청 제출', '승인 후 화면 체험', '방문 목적 입력'])
           await press(t);
       }
       const external = 'CES27-2365a195cf12e640';
@@ -123,25 +126,6 @@ try {
       try {
         await apply();
         const date = name === 'preOpening' ? '05' : ['training', 'ownedTraining'].includes(name) ? '09' : name === 'smart' ? '06' : '07';
-        if (name === 'preOpening') await press('사전 행사 · 미디어 데이');
-        await pick('days', '2027-01-' + date);
-        if (name === 'healthDays') for (const day of ['06', '08', '09']) await pick('days', '2027-01-' + day);
-        if (name === 'lateMust') {
-          await $('#hours-2027-01-07').selectOption('custom');
-          await $('#start-2027-01-07').fill('09:00');
-          await $('#end-2027-01-07').fill('17:00');
-        }
-        await pick('held', name === 'ownedTraining' ? 'standard' : 'none');
-        if (['discount', 'external', 'ticketOnly', 'ownedTraining', 'soft', 'smart'].includes(name)) {
-          await press('등록 예정일 · 대표단 초청 · 별도 티켓');
-          if (['discount', 'soft', 'smart'].includes(name)) {
-            if (name !== 'smart') await $('#delegation').selectOption('secured');
-            await pick('fee', 'amount');
-            await $('#limit').fill(name === 'smart' ? '350' : '349');
-            await $('#policy').selectOption(name === 'soft' ? 'target' : 'limit');
-          } else await pick('tickets', name === 'ownedTraining' ? training : external);
-        }
-        await press('다음 단계 · 방문 목적');
         if (name === 'pitch') {
           await pick('goal-0','fund');
           await $('#sub-0').selectOption('pitch');
@@ -186,6 +170,26 @@ try {
           await $('#sub-0').selectOption('integrate');
           await pick('target-0', 'audio');
         }
+        await press('다음 단계 · 방문 조건');
+        if (name === 'preOpening') await press('사전 행사 · 미디어 데이');
+        await pick('days', '2027-01-' + date);
+        if (name === 'healthDays') for (const day of ['06', '08', '09']) await pick('days', '2027-01-' + day);
+        if (name === 'lateMust') {
+          await $('#hours-2027-01-07').selectOption('custom');
+          await $('#start-2027-01-07').fill('09:00');
+          await $('#end-2027-01-07').fill('17:00');
+        }
+        await pick('held', name === 'ownedTraining' ? 'standard' : 'none');
+        if (['discount', 'external', 'ticketOnly', 'ownedTraining', 'soft', 'smart'].includes(name)) {
+          await press('등록 예정일 · 대표단 초청 · 별도 티켓');
+          if (['discount', 'soft', 'smart'].includes(name)) {
+            if (name !== 'smart') await $('#delegation').selectOption('secured');
+            await pick('fee', 'amount');
+            await $('#limit').fill(name === 'smart' ? '350' : '349');
+            await $('#policy').selectOption(name === 'soft' ? 'target' : 'limit');
+          } else await pick('tickets', name === 'ownedTraining' ? training : external);
+        }
+        await press('입력 내용 확인');
         await press('추천 방문안 보기');
         await shot('recommend');
         if (name === 'preOpening') {
@@ -438,7 +442,7 @@ try {
             assert.equal(await $('.final-cover').count(), 0);
             await press('최신 자료로 방문 조건 확인');
             assert(await $('[name=days]:checked').count());
-            await press('다음 단계 · 방문 목적');
+            await press('입력 내용 확인');
             await press('추천 방문안 보기');
             assert.match(await body(), expected);
           }

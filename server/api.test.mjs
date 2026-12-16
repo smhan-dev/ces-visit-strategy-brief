@@ -18,6 +18,12 @@ const profile = {
   email: applicant,
   company: '검수용 기업',
   person: '김예시',
+  englishName: 'Sample Sensor Works',
+  position: '제품개발팀 책임',
+  phone: '010-0000-1234',
+  technology: '비공개 기술 검수용',
+  regions: '북미 검수용',
+  customerGroups: ['기업', '공공기관'],
   job: '연구개발·기술',
   stage: '고객 실증',
   website: '',
@@ -26,6 +32,7 @@ const profile = {
   businesses: [
     {
       id: randomUUID(),
+      description: '비공개 제품 설명',
       sector: 'S04',
       item: 'P028',
       otherItems: [],
@@ -245,13 +252,72 @@ test('인증 시도 횟수 및 재발급 제한과 승인 전 접근 차단', as
   await c('/access', null, 401);
 });
 
+test('새 신청 필드를 검증하고 승인·재접속 후에는 제출 당시 내용을 반환합니다', async (t) => {
+  const f = await fixture(t);
+  const user = await f.login();
+  const cases = [
+    ['position', { position: undefined }],
+    ['position', { position: '   ' }],
+    ['customerGroups', { customerGroups: undefined }],
+    ['customerGroups', { customerGroups: [] }],
+    ['customerGroups', { customerGroups: ['기업', '기업'] }],
+    ['customerGroups', { customerGroups: ['미지원'] }],
+    ['englishName', { englishName: 'a'.repeat(121) }],
+    ['phone', { phone: '0'.repeat(41) }],
+    ['technology', { technology: 'a'.repeat(401) }],
+    ['regions', { regions: 'a'.repeat(201) }],
+    ['businesses', { businesses: [{ ...profile.businesses[0], description: undefined }] }],
+    ['businesses', { businesses: [{ ...profile.businesses[0], description: 'a'.repeat(501) }] }],
+  ];
+  for (const [field, patch] of cases) {
+    const rejected = await user('/applications', { ...body, profile: { ...profile, ...patch } }, 422);
+    assert.equal(rejected.field, field);
+  }
+  assert.equal((await user('/me')).application, null);
+  const app = await user('/applications', { ...body, profile: { ...profile, position: '  ' + profile.position + '  ' } });
+  const other = await f.login('other@example.org');
+  await other('/access', null, 403);
+  const board = await openReviewer(f);
+  const review = await board('/admin/applications/' + app.id);
+  assert.deepEqual(review.profile, profile);
+  assert.deepEqual(review.versions[0].profile, profile);
+  await board('/admin/applications/' + app.id + '/decisions', approve);
+  f.restart();
+  assert.deepEqual((await (await f.login())('/access')).profile, profile);
+});
+
+test('구판 승인 신청서는 신규 필드를 소급 입력하지 않고 열고 수정할 수 있습니다', async (t) => {
+  const f = await fixture(t);
+  const user = await f.login();
+  const { id } = await user('/applications', body);
+  const legacy = { ...profile, businesses: profile.businesses.map(({ description: _description, ...b }) => b) };
+  for (const field of ['position', 'customerGroups', 'englishName', 'phone', 'technology', 'regions'])
+    delete legacy[field];
+  f.db.prepare('UPDATE submissions SET profile=? WHERE application_id=? AND version=1')
+    .run(JSON.stringify(legacy), id);
+  const board = await openReviewer(f);
+  await board('/admin/applications/' + id + '/decisions', approve);
+  assert.deepEqual((await user('/access')).profile, legacy);
+  const revision = await user('/applications/' + id + '/versions', {
+    ...body,
+    expectedRevision: 2,
+    profile: { ...legacy, person: '구판 변경 신청자' },
+  });
+  assert.equal(revision.version, 2);
+  assert.equal(revision.profile.position, undefined);
+});
+
+async function openReviewer(f) {
+  await changeStaff(f.db, reviewer, password);
+  setRoles(f.db, reviewer, ['review', 'assign']);
+  return f.login(reviewer, true);
+}
+
 async function crmFixture(t) {
   const f = await fixture(t);
   const user = await f.login();
   const app = await user('/applications', body);
-  await changeStaff(f.db, reviewer, password);
-  setRoles(f.db, reviewer, ['review', 'assign']);
-  const manager = await f.login(reviewer, true);
+  const manager = await openReviewer(f);
   await manager('/admin/applications/' + app.id + '/decisions', approve);
   const request = {
     requestId: randomUUID(),
@@ -285,6 +351,65 @@ const progress = {
   date: '2027-01-02',
   note: '비공개 상담 메모',
 };
+
+test('참관 준비사항을 검증하고 고객과 공유한 상담 담당자에게만 반환합니다', async (t) => {
+  const { db, user, manager, employee, plan, restart } = await crmFixture(t);
+  const request = {
+    ...plan.request,
+    requestId: randomUUID(),
+    visitDays: [{ date: '2027-01-07', availStart: '09:00', availEnd: '18:00' }],
+  };
+  assert.equal((await user('/plans')).plans[0].visitContext, undefined);
+  const context = {
+    partySize: 4, attendeeRoles: ['연구개발·기술', '대표·경영'], firstVisit: 'unknown',
+    totalBudgetUsd: 99_999_999.99, lodging: '  비공개 숙소  ', support: '비공개 지원 요청', note: '비공개 참관 메모',
+  };
+  const block = { date: '2027-01-07', start: '17:20', end: '18:00' };
+  for (const [field, invalid] of [
+    ['visitContext', { ...context, partySize: 101 }],
+    ['visitContext', { ...context, attendeeRoles: ['대표·경영', '대표·경영'] }],
+    ['visitContext', { ...context, firstVisit: undefined }],
+    ['visitContext', { ...context, totalBudgetUsd: 100_000_001 }],
+    ['visitContext', { ...context, lodging: 'a'.repeat(121) }],
+    ['visitContext', { ...context, support: 'a'.repeat(301) }],
+    ['visitContext', { ...context, note: 'a'.repeat(601) }],
+    ['blockedTimes', [{ ...block, date: '2027-01-08' }]],
+    ['blockedTimes', [{ ...block, start: '8:00' }]],
+    ['blockedTimes', [{ ...block, start: '08:59' }]],
+    ['blockedTimes', [{ ...block, end: '18:01' }]],
+    ['blockedTimes', [{ ...block, end: block.start }]],
+    ['blockedTimes', Array.from({ length: 13 }, () => block)],
+  ]) {
+    const failure = await user('/plans', { ...plan, request: { ...request, [field]: invalid } }, 422);
+    assert.equal(failure.field, field);
+  }
+  const submitted = { ...plan, request: { ...request, blockedTimes: [block], visitContext: context } };
+  const { id } = await user('/plans', submitted);
+  assert.equal((await user('/plans', submitted)).id, id);
+  const savedRequest = JSON.parse(db.prepare('SELECT request FROM plan_versions WHERE id=?').get(id).request);
+  assert.equal(savedRequest.visitContext, undefined);
+  assert.deepEqual(savedRequest.blockedTimes, [block]);
+  const saved = (await user('/plans')).plans.find((record) => record.id === id);
+  assert.deepEqual(saved.visitContext, { ...context, lodging: '비공개 숙소' });
+  assert.deepEqual(saved.blockedTimes, [block]);
+  assert.equal(saved.price.knownLower, 350);
+  assert.equal((await manager('/admin/consultations')).items.length, 0);
+  const { id: caseId } = await user('/consultations', {
+    planId: id, request: '참관 준비 상담 공유', sharePlan: true, investment: true,
+  });
+  restart();
+  const shared = await manager('/admin/consultations/' + caseId);
+  assert.deepEqual(shared.consultation.plan.visitContext, saved.visitContext);
+  assert.deepEqual(shared.consultation.plan.blockedTimes, [block]);
+  const outsider = await employee('invest-only@example.org', ['invest']);
+  await outsider.client('/admin/consultations/' + caseId, null, 403);
+  const entry = (await outsider.client('/admin/investments')).items[0];
+  const investment = await outsider.client('/admin/investments/' + entry.id);
+  assert.doesNotMatch(
+    JSON.stringify(investment),
+    /visitContext|blockedTimes|비공개 |010-0000-1234|Sample Sensor Works|제품개발팀 책임|북미 검수용/,
+  );
+});
 
 test('지원하지 않는 관람 코스와 수동 일정의 관람 코스를 거절합니다', async (t) => {
   const { user, plan } = await crmFixture(t);

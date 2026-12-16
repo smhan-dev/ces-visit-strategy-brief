@@ -1,3 +1,6 @@
+import { suggestVisit } from '../data/visitSuggestions.js';
+import { contextRows, freshVisit, preparation, travelFields, validatedContext } from './visitContext.js';
+import { mustVisits, destinationLabel } from './visitIntake.js';
 import { useCode, useLabel } from './useLabels.js';
 import { plannerHeading, questionRow } from './plannerForm.js';
 import { planTools, takeFlash } from './shared.js';
@@ -8,7 +11,7 @@ import { parseUsd } from '../engine/validate.js';
 import { visitChoices } from '../events/ces2027/visits.js';
 import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 import { cesChoices as c } from '../events/ces2027/choices.js';
-import { cesVersion, type CesRequest } from '../events/ces2027/request.js';
+import { cesVersion, normalizeRequest, type CesRequest } from '../events/ces2027/request.js';
 import { opportunities, type Intent } from '../events/ces2027/intent.js';
 import { CES_DATASET as ds } from '../events/ces2027/program.js';
 import { exhibitHours } from '../events/ces2027/visitFacts.js';
@@ -28,6 +31,9 @@ const jobs: Record<string, RoleId> = {
   '사업개발·영업': 'bizdev',
 };
 const journeys: Record<string, [string, Partial<Record<Intent['goal'], string>>]> = {
+  general: ['CES 전반 참관', { trends: 'CES 전반 참관' }],
+  trends: ['산업 동향 파악', { trends: '산업 동향 파악' }],
+  innovation: ['신사업·신기술 발굴', { trends: '신사업·신기술 발굴' }],
   source: ['제품·기술 도입', { explore: '도입할 제품 탐색' }],
   partner: [
     '기술 협력·공동 개발',
@@ -49,9 +55,9 @@ const journeys: Record<string, [string, Partial<Record<Intent['goal'], string>>]
     },
   ],
   compare: ['시장·경쟁사 조사', { compare: '유사 제품 비교', trends: '시장 동향' }],
-  trends: ['산업 동향 파악', { trends: '산업 동향 파악' }],
   fund: ['투자 유치', { investor: '투자자 접점', pitch: '피칭 기회', 'funding-trends': '자금조달 동향' }],
   scout: ['투자 대상 발굴', { scout: '투자 대상 발굴' }],
+  custom: ['기타 방문 목적', { trends:'기타 방문 목적' }],
 };
 const purposeScope: Readonly<Partial<Record<string, string>>> = {
   buy: '구매 의향을 확인하기 어려우면 관련 업종의 관람 일정을 제안합니다. 실제 구매 의향은 기업에 확인해야 합니다.',
@@ -120,7 +126,7 @@ function aim(businessId: string, kind = '') {
     role: '',
     goal: options.length === 1 ? options[0]! : '',
     products: [] as string[],
-    topics: [] as string[],
+    topics: (kind==='general'?['general']:[]) as string[],
     categories: [] as string[],
     markets: [] as string[],
     custom: false,
@@ -140,6 +146,7 @@ function windowOf(date: DateId) {
 function initial(p: Profile) {
   const d = getDraft();
   return {
+    travel:freshVisit(),
     windows: d.date ? [windowOf(d.date)] : [],
     unknown: false,
     count: '',
@@ -204,7 +211,8 @@ function automatic(p: Profile, g: Aim) {
 function intent(p: Profile, g: Aim): Intent {
   const b = businessOf(p, g);
   const match = automatic(p, g);
-  const useSector =
+  const broad = ['general','custom','innovation'].includes(g.kind) && !g.topics.length && !g.categories.length;
+  const useSector = !broad &&
     g.goal === 'trends' &&
     !g.topics.length &&
     !g.categories.length &&
@@ -219,7 +227,7 @@ function intent(p: Profile, g: Aim): Intent {
       rolePending: b.roles.length > 1 && b.otherItems.length > 0 && !b.roles.includes(g.role),
     },
     products: match && !g.custom ? [match] : g.products,
-    topics: g.topics,
+    topics: broad ? ['general'] : g.topics,
     categories: g.categories,
     markets: g.markets,
     useSector,
@@ -243,14 +251,15 @@ export function commitDates(days: DateId[]) {
   data.request.requestId = crypto.randomUUID();
   write(key + '.submitted', data);
 }
+function daysFor(a:Answers){
+  return a.unknown ? [] : a.windows.map(w=>{
+    const [availStart,availEnd] = presets[w.range] ?? [w.start,w.end];
+    return {date:w.date,availStart,availEnd};
+  });
+}
 function submit(a: Answers, p: Profile) {
   const intents = a.goals.map((g) => intent(p, g));
-  const visitDays = a.unknown
-    ? undefined
-    : a.windows.map((w) => {
-        const [availStart, availEnd] = presets[w.range] ?? [w.start, w.end];
-        return { date: w.date, availStart, availEnd };
-      });
+  const visitDays=a.unknown ? undefined : daysFor(a);
   const summary = a.goals
     .map((g) =>
       [
@@ -265,6 +274,7 @@ function submit(a: Answers, p: Profile) {
   const q: CesRequest = {
     requestId: crypto.randomUUID(),
     version: cesVersion,
+    ...validatedContext(a.travel,visitDays??[]),
     primary: intents[0]!,
     additional: intents.slice(1),
     visitDays,
@@ -281,6 +291,11 @@ function submit(a: Answers, p: Profile) {
     preference: (a.preference || undefined) as CesRequest['preference'],
     density: (a.density || undefined) as CesRequest['density'],
   };
+  // Validate the same effective targets and constraints that the result screen will read.
+  const d=getDraft();
+  normalizeRequest({...q, targets:d.targets, excludedActivities:d.excludedSessions,
+    excludedCompanies:read<string[]>('excluded.'+cesVersion.editionId)??[],
+    confirmedAccess:d.confirmedAccess,deniedAccess:d.deniedAccess});
   // Reopening the same survey must not invalidate a confirmed plan.
   const previous = read<{ request: CesRequest }>(key + '.submitted')?.request;
   if (previous?.requestId && JSON.stringify({ ...previous, requestId: q.requestId }) === JSON.stringify(q))
@@ -348,7 +363,7 @@ function picker(
   );
 }
 export const surveyView =
-  (purpose: boolean): View =>
+  (purpose: boolean, review=false): View =>
   (ctx) => {
     const p = approvedProfile()!;
     const cached = read<Answers>(key);
@@ -358,9 +373,14 @@ export const surveyView =
       cached.goals.every((g) => p.businesses.some((b) => b.id === g.businessId))
         ? cached
         : initial(p);
+    a.travel = {...freshVisit(), ...a.travel};
+    if (!purpose && !a.goals[0]?.goal) return {title:'방문 목적',node:h('div'),afterMount:()=>ctx.navigate('/purpose')};
+    if (review && (!a.pass || (!a.windows.length && !a.unknown)))
+      return {title:'방문 조건',node:h('div'),afterMount:()=>ctx.navigate('/brief')};
     const error = h('p', { class: 'ux-error', role: 'alert', tabindex: -1 });
     const body = h('div', { class: 'ux-form' });
     const save = () => write(key, a);
+    const ideaRefreshers=new Set<()=>void>();
     function update(partial: Partial<Answers>) {
       Object.assign(a, partial);
       save();
@@ -369,6 +389,13 @@ export const surveyView =
     function fail(msg: string) {
       error.textContent = msg;
       error.focus();
+    }
+    function retainDates(selected:readonly string[]) {
+      const kept=a.travel.blockedTimes.filter(w=>selected.includes(w.date));
+      if (kept.length!==a.travel.blockedTimes.length &&
+          !window.confirm('해제한 날짜에 비워 둔 시간도 삭제됩니다. 계속하시겠습니까?')) {draw();return false;}
+      a.travel.blockedTimes=kept;
+      return true;
     }
     function conditions() {
       const dayGroup = (values: string[]) =>
@@ -387,6 +414,7 @@ export const surveyView =
               return;
             }
             const sorted = dates.filter((d) => values.includes(d));
+            if (!retainDates(sorted)) return;
             update({
               unknown: false,
               windows: sorted.map((d) => a.windows.find((w) => w.date === d) ?? windowOf(d)),
@@ -396,6 +424,7 @@ export const surveyView =
       const receipts = ds.activities.filter(
         (v) => v.facts.access.kind === 'separate-ticket' || v.facts.program?.externalFee != null,
       );
+      const travel=travelFields(a.travel, daysFor(a), save, ()=>{save();draw();});
       return [
         questionRow(
           '방문 날짜',
@@ -405,7 +434,7 @@ export const surveyView =
             'div',
             { class: 'day-other' },
             picks('unknown', { unknown: '방문일 미정' }, a.unknown ? ['unknown'] : [], (v) =>
-              update({ unknown: !!v.length, windows: [] }),
+              retainDates([]) && update({ unknown: !!v.length, windows: [] }),
             ),
             h(
               'details',
@@ -476,6 +505,7 @@ export const surveyView =
             );
           }),
         ),
+        ...travel.slice(0,2),
         questionRow(
           '보유한 입장권',
           '이미 구매한 패스가 있으면 추가 비용만 계산합니다.',
@@ -572,6 +602,8 @@ export const surveyView =
           ),
         ),
         note(a.date + ' 등록 기준'),
+        mustVisits(),
+        ...travel.slice(2),
       ];
     }
     function goal(g: Aim, i: number) {
@@ -593,7 +625,7 @@ export const surveyView =
         .map(([k]) => k);
       const browse = c.sectorBrowse[b.sector as keyof typeof c.sectorBrowse];
       const auto = automatic(p, g);
-      const topics = g.goal === 'trends',
+      const topics = g.goal === 'trends' && g.kind!=='general',
         scout = g.goal === 'scout';
       const needsProduct = [
         'explore',
@@ -631,6 +663,42 @@ export const surveyView =
         ].map((value) => [useCode(value), useLabel(value)]),
       );
 
+      const ideas=h('div',{class:'visit-ideas'});
+      const refreshIdeas=()=>{
+        const suggestions=suggestVisit([a.travel.note,b.description,i===0?p.technology:''].filter(Boolean).join('\n'));
+        const visitMarkets=suggestVisit(a.travel.note).markets;
+        const suggest=(label:string, ids:string[], options:Labels, active:string[], apply:(k:string)=>void)=>{
+          const valid=ids.filter(k=>Object.hasOwn(options,k)).slice(0,5);
+          if(!valid.length)return null;
+          return h('div',null,h('strong',null,label),h('div',{class:'idea-list'},
+            valid.map(k=>h('button',{type:'button','aria-pressed':String(active.includes(k)),
+              title:suggestions.reasons[k],onclick:()=>apply(k)}, options[k]))));
+        };
+        const toggle=(list:string[],key:string)=>list.includes(key)?list.filter(v=>v!==key):[...list,key];
+        const matchedTopic=(id:string)=>c.exhibitorCategories[id as keyof typeof c.exhibitorCategories]?.official;
+        const paired=suggestions.categories.filter(id=>suggestions.topics.includes(matchedTopic(id)) && !Object.hasOwn(c.filters,matchedTopic(id)));
+        const both = paired.filter(id=>g.categories.includes(id) && g.topics.includes(matchedTopic(id)));
+        const others=suggestions.topics.filter(k=>!paired.some(id=>matchedTopic(id)===k));
+        const groups=[
+          topics && suggest('전시와 발표 함께',paired,categories,both,id=>{
+            const remove=both.includes(id);
+            const next=(keys:string[],value:string)=>remove?keys.filter(k=>k!==value):[...new Set([...keys,value])];
+            set({topics:next(g.topics,matchedTopic(id)),categories:next(g.categories,id)});
+          }),
+          needsProduct && suggest('관련 제품',suggestions.products,g.goal==='validate'?testOptions:products,chosen,
+            k=>set({custom:true,products:toggle(chosen,k),undecided:false})),
+          topics && suggest('발표 주제',others,topicLabels,g.topics,k=>set({topics:toggle(g.topics,k)})),
+          (topics||scout) && suggest('전시 분야',suggestions.categories.filter(id=>!topics||!paired.includes(id)),categories,g.categories,k=>set({categories:toggle(g.categories,k)})),
+          sales && suggest('목표 시장',visitMarkets,labels(markets),g.markets,k=>set({marketFree:false,markets:toggle(g.markets,k)})),
+        ].filter((v):v is HTMLDivElement=>!!v);
+        ideas.hidden=groups.length===0;
+        ideas.replaceChildren(h('h3',null,'입력 내용과 관련된 선택지'),note('해당하는 항목을 선택하십시오. 다시 누르면 선택이 해제됩니다.'),...groups);
+      };
+      const narrative=h('textarea',{id:'visit-note',rows:3,maxLength:600,value:a.travel.note,
+        placeholder:'예) 미국 물류센터에서 사용하는 운반 로봇과 휴머노이드의 작업 범위를 비교하고 싶습니다.',
+        oninput:()=>{a.travel.note=narrative.value;save();ideaRefreshers.forEach(refresh=>refresh());}});
+      ideaRefreshers.add(refreshIdeas);
+      refreshIdeas();
       return h(
         'section',
         { class: 'ux-section' },
@@ -681,7 +749,11 @@ export const surveyView =
               set({ ...aim(g.businessId, g.kind), goal: k }),
             )
           : null,
+        !i ? questionRow('현장에서 확인할 내용', '사업 설명과 방문 목표에 맞는 항목을 제안합니다. 직접 선택한 항목을 추천에 반영합니다.',
+          h('label',{class:'ux-field'},'방문 목표 · '+(g.kind==='custom'?'필수':'선택'),narrative)) : null,
         scope ? note(scope) : null,
+        g.kind==='general'?note('주요 전시와 발표를 폭넓게 둘러보는 일정을 제안합니다. 관심 분야가 있다면 방문 목적을 추가할 수 있습니다.'):null,
+        ideas,
         needsProduct && origin.otherItems.length
           ? choice(
               'which-' + i,
@@ -774,7 +846,7 @@ export const surveyView =
             ]
           : null,
         topics
-          ? picker('topic-' + i, '관심 주제', topicLabels, g.topics, (v) => set({ topics: v }), [
+          ? picker('topic-' + i, '발표 주제', topicLabels, g.topics, (v) => set({ topics: v }), [
               ...(browse?.topics ?? []),
             ])
           : null,
@@ -783,19 +855,57 @@ export const surveyView =
               ...(browse?.categoryIds ?? []),
             ])
           : null,
-        topics && !g.topics.length && !g.categories.length && browse
+        topics && !g.topics.length && !g.categories.length && ['custom','innovation'].includes(g.kind)
+          ? note('선택한 주제나 분야가 없으면 산업 전반을 살펴봅니다.')
+          : topics && !g.topics.length && !g.categories.length && browse
           ? note('선택하지 않으면 ' + sectors[b.sector] + ' 분야를 기준으로 추천합니다.')
           : scout
             ? note('선택하지 않으면 분야 제한 없이 스타트업을 찾습니다.')
             : null,
       );
     }
+    function summaryPanel() {
+      const rows=(lines:[string,string][])=>h('dl',{class:'intake-review'},lines.filter(([,value])=>value).map(([label,value])=>[
+        h('dt',null,label),h('dd',null,value)]));
+      const goalLines=a.goals.map((g,index):[string,string]=>{
+        const v=intent(p,g);
+        const fields=v.useSector?c.sectorBrowse[v.business!.sector as keyof typeof c.sectorBrowse]:undefined;
+        return [index?'추가 목적 '+index:'주요 목적',[
+          purposes[g.kind],journeys[g.kind]![1][v.goal]!==purposes[g.kind]?journeys[g.kind]![1][v.goal]:null,
+          p.businesses.length>1?items[businessOf(p,g).item]:null,
+          ...(v.products??[]).map(k=>products[k]), g.undecided?'제품 미정':'',
+          ...(fields?.topics??v.topics??[]).filter(k=>!fields||!Object.hasOwn(c.filters,k)).map(k=>'발표 · '+topicLabels[k]),
+          ...(fields?.categoryIds??v.categories??[]).map(k=>'전시 · '+categories[k]),
+          ...(v.markets??[]),g.marketFree?'지역 제한 없음':'',v.standard,useLabel(v.requiredUse)
+        ].filter(Boolean).join(' · ')];
+      });
+      const days=daysFor(a);
+      const ctxInfo=validatedContext(a.travel,days);
+      const tickets=a.tickets.map(id=>receiptsName(id)).join(' · ');
+      return [
+        questionRow('추천 방향','선택한 목적과 분야를 기준으로 부스와 프로그램을 찾습니다.',
+          rows([['기업',p.company],...goalLines,...contextRows(ctxInfo.visitContext,ctxInfo.blockedTimes)]),
+          button('방문 목적·분야 수정',()=>ctx.navigate('/purpose'))),
+        questionRow('방문 조건','라스베이거스 현지 시각 기준입니다.',rows([
+          ['방문일',a.unknown?'미정 · '+(a.count||'1')+'일 제안':a.windows.map(w=>dateNames[w.date]+' '+({full:'종일',am:'오전',pm:'오후'}[w.range]??w.start+'–'+w.end)).join(' / ')],
+          ['입장권',({standard:'Standard 보유',premium:'Premium 보유',unknown:'보유 여부 확인 필요',none:'미구매'} as Labels)[a.pass]!],
+          ['추가 티켓',tickets],['유료 트랙',a.pass==='standard'?a.tracks.join(' · '):''],
+          ['대표단 초청',({none:'없음',reviewing:'검토 중',secured:'확보'} as Labels)[a.delegation]!],
+          ['1인 입장 예산',a.fee==='amount'?a.amount+' USD · '+(a.policy==='limit'?'절대 상한':'희망액'):a.fee==='basic'?'기본권·보유권 우선':a.fee==='flexible'?'추가 지출 가능':'추천 후 결정'],
+          ['방문 방식',[({booth:'부스 위주',session:'발표 위주',balanced:'균형 있게'} as Labels)[a.preference],({highlights:'주요 방문 위주',variety:'다양한 방문 위주'} as Labels)[a.density]].filter(Boolean).join(' · ')||'추천에 맡기기'],
+          ['직접 선택',getDraft().targets.map(t=>destinationLabel(t)+(t.priority==='must'?' (필수)':'')).join(' / ')],
+        ]),button('일정·예산 수정',()=>ctx.navigate('/brief'))),
+        preparation(a.date,days),
+      ];
+    }
+    function receiptsName(id:string) {return ds.activities.find(t=>t.id===id)?.facts.title??'행사 정보 확인 필요';}
     function draw() {
+      ideaRefreshers.clear();
       body.dataset.questions = purpose ? 'purpose' : 'conditions';
       error.textContent = '';
       restoreFocus(() =>
         body.replaceChildren(
-          ...(purpose
+          ...(review ? summaryPanel() : purpose
             ? [
                 ...a.goals.map(goal),
                 button('방문 목적 추가', () => {
@@ -842,8 +952,12 @@ export const surveyView =
         ),
       );
     }
+    if (review) {
+      try{validatedContext(a.travel,daysFor(a));}
+      catch{return {title:'방문 조건',node:h('div'),afterMount:()=>ctx.navigate('/brief')};}
+    }
     draw();
-    const title = purpose ? '방문 목적' : '방문 조건';
+    const title = review ? '참관 계획 확인' : purpose ? '방문 목적' : '방문 조건';
     const savedAppointments = getDraft().targets;
     const companyTargets = new Map(
       CES_COMPANY_CATALOG.registrations
@@ -871,25 +985,6 @@ export const surveyView =
         )
       : null;
     function proceed() {
-      if (purpose && (!a.pass || (!a.windows.length && !a.unknown))) {
-        ctx.navigate('/brief');
-        return;
-      }
-      if (!a.windows.length && !a.unknown) return fail('방문일이나 방문일 미정을 선택하십시오.');
-      if (!a.pass) return fail('보유한 입장권을 선택하십시오.');
-      if (a.pass === 'standard' && a.tracks.length >= 3)
-        return fail('유료 트랙이 3개 이상이면 Premium 전환 여부를 확인하십시오.');
-      if (a.windows.some((w) => w.date < a.date)) return fail('등록 예정일 이후의 방문일을 선택하십시오.');
-      if (a.windows.some((w) => w.range === 'custom' && w.start >= w.end))
-        return fail('종료 시각은 시작 시각보다 늦어야 합니다.');
-      if (a.fee === 'amount' && parseUsd(a.amount).value === null)
-        return fail('1인 입장 예산을 0 이상의 금액으로 입력하십시오.');
-      if (!purpose) {
-        save();
-        setStep(1);
-        ctx.navigate('/purpose');
-        return;
-      }
       for (const g of a.goals) {
         if (!g.goal) return fail('방문 목적과 세부 목적을 선택하십시오.');
         if (
@@ -911,11 +1006,34 @@ export const surveyView =
           return fail('제품·기술 또는 미정을 선택하십시오.');
         if (g.kind === 'sales' && !g.marketFree && !g.markets.length)
           return fail('목표 시장 또는 지역 제한 없음을 선택하십시오.');
-        if (g.goal === 'trends' && !intent(p, g).useSector && !g.topics.length && !g.categories.length)
+        if (g.goal === 'trends' && !intent(p, g).useSector && !intent(p,g).topics?.length && !g.categories.length)
           return fail('관심 주제나 전시 분야를 선택하십시오.');
       }
-      save();
-      submit(a, p);
+      if (a.goals.some(g=>g.kind==='custom') && !a.travel.note.trim()) return fail('기타 방문 목적을 입력하십시오.');
+      if (purpose) {
+        save();
+        setStep(2);
+        ctx.navigate('/brief');
+        return;
+      }
+      if (a.unknown && !a.count) a.count='1';
+      if (!a.windows.length && !a.unknown) return fail('방문일이나 방문일 미정을 선택하십시오.');
+      if (!a.pass) return fail('보유한 입장권을 선택하십시오.');
+      if (a.pass === 'standard' && a.tracks.length >= 3)
+        return fail('유료 트랙이 3개 이상이면 Premium 전환 여부를 확인하십시오.');
+      if (a.windows.some((w) => w.date < a.date)) return fail('등록 예정일 이후의 방문일을 선택하십시오.');
+      if (a.windows.some((w) => w.range === 'custom' && w.start >= w.end))
+        return fail('종료 시각은 시작 시각보다 늦어야 합니다.');
+      if (a.fee === 'amount' && parseUsd(a.amount).value === null)
+        return fail('1인 입장 예산을 0 이상의 금액으로 입력하십시오.');
+      try {
+        validatedContext(a.travel,daysFor(a));
+        save();
+        if (!review) {ctx.navigate('/review');return;}
+        submit(a,p);
+      } catch (err) {
+        return fail(err instanceof Error ? err.message.replace(/^[A-Za-z]+ · /,'') : '입력 내용을 다시 확인하십시오.');
+      }
       ctx.navigate('/recommend');
     }
     const message = takeFlash();
@@ -930,7 +1048,7 @@ export const surveyView =
           h(
             'p',
             { class: 'step-q' },
-            purpose ? 'CES에서 어떤 성과를 원하십니까?' : '방문일과 입장 예산을 설정합니다.',
+            review ? '추천을 받기 전에 목적과 일정을 확인하십시오.' : purpose ? 'CES에서 어떤 성과를 원하십니까?' : '방문일과 입장 예산을 설정합니다.',
           ),
           h(
             'span',
@@ -944,7 +1062,7 @@ export const surveyView =
           'div',
           { class: 'wrap survey-body' },
           message ? h('p', { role: 'status' }, message) : null,
-          !purpose ? summary : null,
+          !review && !purpose && savedAppointments.some(t=>t.priority!=='must') ? summary : null,
           h(
             'form',
             {
@@ -959,13 +1077,13 @@ export const surveyView =
             h(
               'div',
               { class: 'ux-form-actions' },
-              button(purpose ? '방문 조건 수정' : '신청 내역', () =>
-                ctx.navigate(purpose ? '/brief' : '/apply'),
+              button(review?'이전 단계':purpose ? '신청 내역' : '방문 목적 수정', () =>
+                ctx.navigate(review?'/brief':purpose ? '/apply' : '/purpose'),
               ),
               h(
                 'button',
                 { class: 'btn btn-primary', type: 'submit' },
-                purpose ? (isSubmitted() ? '방문안 다시 계산' : '추천 방문안 보기') : '다음 단계 · 방문 목적',
+                review ? (isSubmitted() ? '방문안 다시 계산' : '추천 방문안 보기') : purpose ? '다음 단계 · 방문 조건' : '입력 내용 확인',
               ),
             ),
           ),

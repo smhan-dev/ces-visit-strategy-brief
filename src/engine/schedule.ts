@@ -2,7 +2,7 @@ import type { PlanConfig } from '../config.js';
 import type { Activity, Brief, LunchSlot, ZoneId } from './types.js';
 import {assessMovement, memoMovement, type ResolveMovement} from './movement.js';
 import { boothWindow } from './eligibility.js';
-import { toMin } from './time.js';
+import { freeTimeWindows, overlappingTime, toMin } from './time.js';
 
 export interface Placed {
   activity: Activity;
@@ -48,9 +48,9 @@ function lunchSlot(placed: Placed[], brief: Brief, cfg: PlanConfig, resolve?: Re
     // 이동 여유를 먼저 쓰고 다음 장소 근처에서 쉰다고 가정한다.
     const gapStart = prev ? prev.end + (next ? transfer(prev,next.activity,next.start,cfg,brief.date,resolve).required : 0) : availS;
     const gapEnd = next ? next.start : availE;
-    const s = Math.max(gapStart, lwS);
-    const e = s + cfg.lunchMin;
-    if (e <= Math.min(gapEnd, lwE)) return { start: s, end: e };
+    const slot = freeTimeWindows(Math.max(gapStart, lwS), Math.min(gapEnd, lwE), brief.blockedTimes)
+      .find(window => window.end - window.start >= cfg.lunchMin);
+    if (slot) return { start: slot.start, end: slot.start + cfg.lunchMin };
   }
   return null;
 }
@@ -58,8 +58,10 @@ function lunchSlot(placed: Placed[], brief: Brief, cfg: PlanConfig, resolve?: Re
 export function lunchRequired(brief: Brief, cfg: PlanConfig): boolean {
   const availS = toMin(brief.availStart);
   const availE = toMin(brief.availEnd);
-  const overlap = Math.min(availE, toMin(cfg.lunchWindow.end)) - Math.max(availS, toMin(cfg.lunchWindow.start));
-  return availE - availS >= cfg.lunchRequiredWhenSpanMin && overlap >= cfg.lunchMin;
+  return availE - availS >= cfg.lunchRequiredWhenSpanMin &&
+    freeTimeWindows(Math.max(availS, toMin(cfg.lunchWindow.start)),
+      Math.min(availE, toMin(cfg.lunchWindow.end)), brief.blockedTimes)
+      .some(window => window.end - window.start >= cfg.lunchMin);
 }
 
 function countMoves(placed: Placed[]): { moves: number; same: number } {
@@ -84,8 +86,12 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     const t = a.facts.timing;
     const zone = a.facts.venue.zone;
     if (!zone) return null;
-    if (t.kind === 'fixed') fixed.push({ activity: a, start: toMin(t.start), end: toMin(t.end), zone, fixed: true });
-    else flex.push(a);
+    if (t.kind === 'fixed') {
+      const start = toMin(t.start);
+      const end = toMin(t.end);
+      if (overlappingTime(brief.blockedTimes, start, end)) return null;
+      fixed.push({ activity: a, start, end, zone, fixed: true });
+    } else flex.push(a);
   }
   for (let i = 0; i < fixed.length; i++) {
     for (let j = i + 1; j < fixed.length; j++) {
@@ -140,23 +146,26 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
       const window = windows.get(a.id);
       const earliest = Math.max(arrival, window?.start ?? 0);
       const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
-      const lunchEnd = lunchStart + cfg.lunchMin;
+      const reservedLunchStart = needLunch && !reservedLunch && !fixedStop
+        ? freeTimeWindows(lunchStart, Math.min(toMin(cfg.lunchWindow.end), toMin(brief.availEnd)), brief.blockedTimes)
+          .find(slot => slot.end - slot.start >= cfg.lunchMin)?.start
+        : undefined;
       // 부스 시작은 5분 단위로 먼저 맞추고, 가용 시간이나 이동 여유가 5분 단위가 아니면 정확한 시각도 함께 검토한다
       // (올림한 시각으로는 뒤 고정 일정·가용 시간 안에 들어가지 않아도 정확한 시각으로는 들어갈 수 있다).
       const tryStart = (initial: number, after: number, lunch: boolean, snap: boolean): boolean => {
         let start = initial;
         let sawOffGridNeed = false;
         if (start < after || (!fixedStop && start + dur > window!.end)) return false;
-        if (previous && resolve) {
-          let move = transfer(previous,a,start,cfg,brief.date,resolve);
-          while (move.gap < move.required) {
-            if (fixedStop) return sawOffGridNeed;
-            const need = previous.end + move.required;
-            if (need % step !== 0) sawOffGridNeed = true;
-            start = snap ? Math.ceil(need / step) * step : need;
-            if (start + dur > window!.end) return sawOffGridNeed;
-            move = transfer(previous,a,start,cfg,brief.date,resolve);
-          }
+        while (true) {
+          const personal = overlappingTime(brief.blockedTimes, start, fixedStop?.end ?? start + dur);
+          const move = previous && resolve ? transfer(previous,a,start,cfg,brief.date,resolve) : null;
+          const needsMovement = !!move && move.gap < move.required;
+          if (!personal && !needsMovement) break;
+          if (fixedStop) return sawOffGridNeed;
+          const need = Math.max(personal?.end ?? 0, needsMovement ? previous!.end + move.required : 0);
+          if (need % step !== 0) sawOffGridNeed = true;
+          start = snap ? Math.ceil(need / step) * step : need;
+          if (start + dur > window!.end) return sawOffGridNeed;
         }
         const stop = fixedStop ?? {activity:a, start, end:start + dur, zone, fixed:false};
         current.push(stop);
@@ -169,15 +178,15 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
         const rounded = Math.ceil(after / step) * step;
         // 직전 유연 부스가 5분 격자에 들어갈 수 있었는데도 비격자 시각을 택한 경로에서는,
         // 이번 부스를 다시 5분 격자로 올리는 배치가 직전 부스부터 격자에 맞춘 배치에 지배되므로 중복 분기(2^k)를 생략한다.
-        const prevVoluntaryOffGrid = !!previous && !previous.fixed && previous.start % step !== 0 &&
+        const prevVoluntaryOffGrid = !brief.blockedTimes?.length && !!previous && !previous.fixed && previous.start % step !== 0 &&
           dur % step === 0 && (after - previous.end) % step === 0 &&
           Math.ceil(previous.start / step) * step + dur <= (windows.get(previous.activity.id)?.end ?? 0);
         const sawOffGridNeed = prevVoluntaryOffGrid ? false : tryStart(rounded, after, lunch, true);
         if (rounded !== after || sawOffGridNeed) tryStart(after, after, lunch, false);
       };
       tryAt(earliest, reservedLunch);
-      if (needLunch && !reservedLunch && !fixedStop && earliest < lunchEnd && lunchEnd <= toMin(cfg.lunchWindow.end))
-        tryAt(lunchEnd, true);
+      if (reservedLunchStart !== undefined && earliest < reservedLunchStart + cfg.lunchMin)
+        tryAt(reservedLunchStart + cfg.lunchMin, true);
     };
     const next = fixed[fixedIndex];
     if (next) insert(next.activity, next, remaining);
@@ -218,7 +227,7 @@ export function sharedScheduler(shared: RecommendShared, brief: Brief, cfg: Plan
   }
   const movement = shared.movement;
   const required = brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId).sort();
-  const prefix = JSON.stringify([brief.date,brief.availStart,brief.availEnd,brief.useExhibitHours,required])+'|';
+  const prefix = JSON.stringify([brief.date,brief.availStart,brief.availEnd,brief.useExhibitHours,required,brief.blockedTimes])+'|';
   const schedule = (acts: readonly Activity[]) => {
     const key = prefix + acts.map((a) => a.id).sort().join('|');
     const cached = shared.schedules.get(key);

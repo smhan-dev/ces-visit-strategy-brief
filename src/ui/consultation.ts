@@ -480,11 +480,11 @@ export const applicationView: View = (ctx) => {
   if (a.status === 'approved') {
     actions.append(
       button(
-        '방문 조건 입력',
+        a.profile ? '방문 목적 입력' : '방문 조건 입력',
         () => {
           setActiveSlot('own');
-          setStep(2);
-          ctx.navigate('/brief');
+          setStep(a.profile ? 1 : 2);
+          ctx.navigate(a.profile ? '/purpose' : '/brief');
         },
         true,
       ),

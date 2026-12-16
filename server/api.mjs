@@ -1,3 +1,4 @@
+import { websiteLookup } from './website.mjs';
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { apiRoot } from '../src/api/contracts.ts';
@@ -46,6 +47,7 @@ export function createApi(directory = dataPath, mail) {
   }
   const auth = authService(db, mail);
   const pool = createPlanPool();
+  const lookupWebsite = websiteLookup();
   function flush() {
     try {
       requireStorage();
@@ -86,6 +88,7 @@ export function createApi(directory = dataPath, mail) {
       requireStorage();
       return authenticate(db, req, admin ? 'operator' : 'customer');
     };
+    if (post && path === '/profile/website') return lookupWebsite(user,body);
     if (path === '/plans')
       return post ? saveVersion(db, user, body, pool.calculate, recheck) : history(db, user);
     if (admin) {

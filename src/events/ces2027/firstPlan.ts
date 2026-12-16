@@ -3,9 +3,9 @@ import { discoverExhibits } from './discovery.js';
 import { toMin } from '../../engine/time.js';
 import { EVENT, PLAN_CONFIG } from '../../config.js';
 import { createShared, transfer, type Placed } from '../../engine/schedule.js';
-import { evaluateEligibility } from '../../engine/eligibility.js';
+import { blockedTimeNotice, evaluateEligibility } from '../../engine/eligibility.js';
 import { compareOrder, objectiveOrder } from '../../headless/trip.js';
-import { supportsOccurrence } from './intent.js';
+import { generalTour, supportsOccurrence } from './intent.js';
 import { accessDataset } from './dayPlan.js';
 import { cesVersion, normalizeRequest, type CesRequest, type Normalized } from './request.js';
 import { decide, scheduleTrip, type TripPlan, type VisitDay, type VisitPolicy } from './trip.js';
@@ -249,6 +249,11 @@ export function planCesRequest(q: CesRequest) {
     }
     for (const goal of n.goals) {
       if (goal.goal === 'activities') continue;
+      if (q.course === 'overview' && generalTour(q.primary) && goal.rank === 1 && goal.target === 'general') {
+        goal.activityIds = [...new Set([...goal.activityIds, ...suggestions.keys()])];
+        goal.note = '공개 전시와 일반 패스 프로그램을 둘러보는 일정입니다.';
+        continue;
+      }
       goal.activityIds = goal.activityIds.filter(id => {
         const occupants = n.selectedCompanies.get(id);
         return !occupants || goal.companyIds.some(company => occupants.has(company));
@@ -602,7 +607,8 @@ export function planCesRequest(q: CesRequest) {
           c.id === t.refId &&
           c.program?.externalFee != null &&
           c.access.kind === 'conditional' &&
-          c.access.confirmed,
+          c.access.confirmed &&
+          !c.reasons.includes(blockedTimeNotice),
       ),
   );
   function nextAction() {

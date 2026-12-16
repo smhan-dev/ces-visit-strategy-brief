@@ -28,12 +28,13 @@ export function plannerSteps(
 ) {
   const structured = !!approvedProfile();
   const submitted = isSubmitted();
+  const steps = structured ? [journey[1],journey[0],...journey.slice(2)] : journey;
   const active = form
     ? [2, 1, 3].indexOf(form.step)
     : path === '/booths' || path === '/routes'
       ? 2
-      : journey.findIndex(([href]) => href === path);
-  return journey.map(([href, stepLabel], i) => {
+      : steps.findIndex(([href]) => href === (path==='/review'?'/brief':path));
+  return steps.map(([href, stepLabel], i) => {
     const label = href === '/plan' && planLabel ? planLabel : stepLabel;
     const current = i === active;
     const section = i === 0 ? 2 : 1;

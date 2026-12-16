@@ -68,6 +68,7 @@ if (root) {
     '/apply': applicationView,
     '/brief': planner((ctx) => (approvedProfile() ? surveyView(false)(ctx) : briefView(ctx))),
     '/purpose': planner((ctx) => (approvedProfile() ? surveyView(true)(ctx) : briefView(ctx))),
+    '/review': planner((ctx) => (approvedProfile() ? surveyView(false,true)(ctx) : briefView(ctx))),
     '/recommend': planner(recommendView),
     '/booths': planner((ctx) => (approvedProfile() ? visitEditor(ctx) : boothsView(ctx))),
     '/routes': planner((ctx) => (approvedProfile() ? recommendView(ctx) : routesView(ctx))),

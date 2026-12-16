@@ -1,6 +1,7 @@
 import { planCesRequest } from './firstPlan.js';
 import type { CesRequest } from './request.js';
 import type { CourseKind } from './courseCandidates.js';
+import { generalTour } from './intent.js';
 
 type Trip = ReturnType<typeof planCesRequest>;
 export type CourseId = CourseKind | 'direct';
@@ -32,6 +33,11 @@ function courseAvailable(trip: Trip) {
   return stops.some(s => s.courseBasis);
 }
 
+function mixesTalksAndExhibits(trip: Trip) {
+  const stops = coursePreview(trip)?.days.flatMap(day => day.stops) ?? [];
+  return stops.some(stop => stop.place.booth) && stops.some(stop => stop.occurrenceId);
+}
+
 // Keep the original request and the event rules on every path. Only the automatic
 // shortlist changes. The server can reproduce one option from { ...request, course }.
 export function planCesCourses(request: CesRequest) {
@@ -48,12 +54,25 @@ export function planCesCourses(request: CesRequest) {
     options.push({id, trip});
     seen.add(key);
   };
+  const overview = generalTour(request.primary) ? planCesRequest({ ...request, course: 'overview' }) : null;
+  const preferOverview = !!overview && courseAvailable(overview) &&
+    !!coursePreview(overview)?.days.some(day => day.stops.some(stop => stop.place.booth));
+  if (preferOverview) add('overview', overview);
+  const industryStudy = request.primary.goal === 'trends' &&
+    (!!request.primary.categories?.length || !!request.primary.useSector);
+  const industry = industryStudy && !mixesTalksAndExhibits(original)
+    ? planCesRequest({ ...request, course: 'industry' }) : null;
+  const preferIndustry = !!industry && courseAvailable(industry) && mixesTalksAndExhibits(industry);
+  if (preferIndustry) add('industry', industry);
   const plan = coursePreview(original);
   if (plan?.pass) add('direct', original);
   const kinds: CourseKind[] = original.goals.some(g => g.rank === 1 && g.conditional.length)
       ? ['business', 'industry', 'overview'] : ['industry', 'overview'];
   for (const course of kinds) {
-    const trip = planCesRequest({...request, course});
+    if (course === 'overview' && preferOverview) continue;
+    if (course === 'industry' && preferIndustry) continue;
+    const known = course === 'overview' ? overview : course === 'industry' ? industry : null;
+    const trip = known ?? planCesRequest({...request, course});
     if (courseAvailable(trip)) add(course, trip);
   }
   // Never replace an explicit selection with an automatic tour. Otherwise start
@@ -62,6 +81,8 @@ export function planCesCourses(request: CesRequest) {
     const score = ({trip, id}: typeof direct) => {
       const p = coursePreview(trip)!;
       if (p.price.state === 'over-limit' || p.price.state === 'unavailable') return 5;
+      if (id === 'overview' && preferOverview) return -1;
+      if (id === 'industry' && preferIndustry) return -1;
       if (id === 'direct' && trip.primaryStatus !== 'unmet') return 0;
       if (id === 'business' && destinations(trip).length >= 2) return 1;
       if (id === 'industry') return 2;

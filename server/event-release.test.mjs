@@ -161,7 +161,8 @@ test('기업 근거를 일괄 반영할 때 승인 항목과 과거 상담본을
     editionId: 'ces-2027', expectedRevision: 0, profile: {
       email: 'review-customer@example.org', company: '가상 고객 기업', person: '가상 담당자', job: '연구개발·기술',
       stage: '고객 실증', website: '', overseas: '', memo: '',
-      businesses: [{ ...business, related: [], otherItems: [], production: '' }],
+      position: '연구개발팀', customerGroups: ['기업'],
+      businesses: [{ ...business, related: [], otherItems: [], production: '', description: '차량용 센서' }],
     },
   });
   const approve = (reason) => ({ decision: 'approved', reason });

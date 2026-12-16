@@ -29,14 +29,33 @@ function codes(items, options, field) {
   return items;
 }
 
-function profileOf(input, email) {
+function profileOf(input, email, previous) {
   only(input, ['email', ...Object.keys(fieldNames)]);
   if (emailOf(input.email) !== email) invalid('email', '본인 인증을 마친 주소로 신청하십시오.');
+  const requireDetails = !previous ||
+    Boolean(previous.position && previous.customerGroups?.length && previous.businesses.every((b) => b.description));
+  const details = {};
+  for (const [field, max] of Object.entries({ englishName: 120, position: 80, phone: 40, technology: 400, regions: 200 })) {
+    const required = requireDetails && field === 'position';
+    if (input[field] !== undefined || required)
+      details[field] = string(input[field], field, max, required);
+  }
+  if (input.customerGroups !== undefined || requireDetails) {
+    const groups = input.customerGroups;
+    if (
+      !Array.isArray(groups) ||
+      (requireDetails && !groups.length) ||
+      new Set(groups).size !== groups.length ||
+      groups.some((group) => !profileChoices.customerGroups.includes(group))
+    )
+      invalid('customerGroups', '주요 고객군을 확인하십시오.');
+    details.customerGroups = groups;
+  }
   if (!Array.isArray(input.businesses) || !input.businesses.length || input.businesses.length > 30)
     invalid('businesses');
   const ids = new Set();
   const businesses = input.businesses.map((b) => {
-    only(b, ['id', 'sector', 'roles', 'item', 'otherItems', 'related', 'production']);
+    only(b, ['id', 'sector', 'roles', 'item', 'otherItems', 'related', 'production', 'description']);
     if (typeof b.id !== 'string' || !uuid.test(b.id) || ids.has(b.id)) invalid('businesses');
     ids.add(b.id);
     codes([b.sector], { ...vocabulary.sectors, ...vocabulary.exceptionOptions.sector }, 'businesses');
@@ -56,12 +75,15 @@ function profileOf(input, email) {
       b.roles.includes('R02') ? menus.detailWhenNeeded.manufactureFor : [''],
       'businesses',
     );
-    return b;
+    return b.description === undefined && !requireDetails
+      ? b
+      : { ...b, description: string(b.description, 'businesses', 500, requireDetails) };
   });
   const website = string(input.website, 'website', 300, false);
   if (website && (!URL.canParse(website) || !['https:', 'http:'].includes(new URL(website).protocol)))
     invalid('website', '홈페이지 주소를 확인하십시오.');
   return {
+    ...details,
     email,
     company: string(input.company, 'company', 60),
     person: string(input.person, 'person', 80),
@@ -186,7 +208,8 @@ export function mutate(db, account, id, action, body, key) {
       only(body, ['editionId', 'expectedRevision', 'profile']);
       if (body.editionId !== edition) invalid('editionId');
       if (old?.status === 'rejected') throw stale();
-      const profile = profileOf(body.profile, account.email);
+      const previousProfile = old ? JSON.parse(old.profile) : null;
+      const profile = profileOf(body.profile, account.email, previousProfile);
       if (!old) {
         const company = randomUUID();
         db.prepare('INSERT INTO companies VALUES(?,?,?)').run(company, account.id, profile.company);
@@ -197,7 +220,7 @@ export function mutate(db, account, id, action, body, key) {
           company,
         );
       } else {
-        const renamed = profile.company !== JSON.parse(old.profile).company;
+        const renamed = profile.company !== previousProfile.company;
         if (
           renamed &&
           db.prepare("SELECT 1 FROM events WHERE application_id=? AND status='approved'").get(id)

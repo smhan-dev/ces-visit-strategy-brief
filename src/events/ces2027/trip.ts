@@ -1,7 +1,7 @@
 import { PLAN_CONFIG as cfg } from '../../config.js';
 import { PRICING } from '../../data/pricing.js';
 import { checkBudget } from '../../engine/costs.js';
-import { toMin } from '../../engine/time.js';
+import { overlappingTime, toMin } from '../../engine/time.js';
 import { budgetPolicy } from '../../engine/admission.js';
 import { evaluateEligibility } from '../../engine/eligibility.js';
 import { priceOfPurchases, type PassPlanPrice } from '../../engine/passPlans.js';
@@ -653,10 +653,13 @@ export function decide(
     const facts = activityById.get(t.refId)?.facts;
     const amount = facts?.program?.externalFee;
     const timing = facts?.timing;
+    // An approved, owned ticket may have a shorter attendance window.
+    const scheduledVisit = scheduled.some(plan => plan.days.some(day => day.activityIds.includes(t.refId)));
     if (
       amount == null ||
       timing?.kind !== 'fixed' ||
-      !briefs.some((b) => b.date === timing.date && timing.start < b.availEnd && b.availStart < timing.end)
+      !briefs.some((b) => b.date === timing.date && timing.start < b.availEnd && b.availStart < timing.end &&
+        (scheduledVisit || !overlappingTime(b.blockedTimes, toMin(timing.start), toMin(timing.end))))
     )
       return [];
     const owned = !!first.ownedTickets?.includes(t.refId);

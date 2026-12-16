@@ -164,3 +164,52 @@
 .result-range {margin:8px 0 12px; scroll-margin-top:20px;}
 .result-pages {display:flex; flex-wrap:wrap; gap:8px; margin-block:14px;}
 .result-pages button:disabled {opacity:.55; cursor:default;}
+
+.application-wrap .ux-field textarea {
+  resize: vertical;
+}
+.application-website .ux-field {
+  margin-block: 8px;
+}
+.application-website-result:not(:empty) {
+  margin-top: 12px;
+}
+.application-suggestions {
+  min-width: 0;
+  padding: 12px 16px;
+  border-left: 2px solid var(--line);
+  background: #f7f7f5;
+}
+.application-suggestions h3 {
+  margin: 0;
+  font-size: var(--fs-m);
+}
+.application-suggestions [role='group'] + [role='group'] {
+  margin-top: 8px;
+}
+.application-suggestions ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.application-suggestions li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.application-suggestions li small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.application-suggestions [aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-color: var(--orange-ui);
+  text-decoration-thickness: 2px;
+}
+.application-wrap .profile-facts dd {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

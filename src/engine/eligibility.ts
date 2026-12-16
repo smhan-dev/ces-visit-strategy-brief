@@ -1,7 +1,7 @@
 import type { PlanConfig } from '../config.js';
 import { DATE_SHORT } from '../data/labels.js';
 import type { Activity, Brief, ExclusionCode } from './types.js';
-import { rangeText, toMin } from './time.js';
+import { freeTimeWindows, overlappingTime, rangeText, toMin } from './time.js';
 
 export interface Eligibility {
   eligible: boolean;
@@ -21,6 +21,13 @@ export function boothWindow(brief: Brief, cfg: PlanConfig, activity?: Activity):
     end: Math.min(toMin(brief.availEnd), toMin(cfg.boothWindow.end), opening ? toMin(opening.end) : 1440),
   };
 }
+
+export function availableBoothWindows(brief: Brief, cfg: PlanConfig, activity: Activity) {
+  const { start, end } = boothWindow(brief, cfg, activity);
+  return freeTimeWindows(start, end, brief.blockedTimes).filter(window => window.end - window.start >= cfg.boothVisitMin);
+}
+
+export const blockedTimeNotice = '이미 잡힌 개인 일정과 겹칩니다.';
 
 /**
  * 날짜·가용 시간·접근 자격·장소 공개 여부를 먼저 거른다.
@@ -70,6 +77,10 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
         codes.push('outside-hours');
         reasons.push(`공식 시각 ${rangeText(s, e)}이 가용 시간 ${rangeText(availS, availE)} 밖에 걸칩니다.`);
       }
+      if (overlappingTime(brief.blockedTimes, s, e)) {
+        codes.push('blocked-time');
+        reasons.push(blockedTimeNotice);
+      }
     }
   } else {
     if (!f.timing.dates.includes(brief.date)) {
@@ -82,6 +93,9 @@ export function evaluateEligibility(a: Activity, brief: Brief, cfg: PlanConfig):
         reasons.push(
           `가용 시간과 부스 방문 제안 범위(${brief.useExhibitHours ? '공식 운영시간 기준' : cfg.boothWindow.start + '–' + cfg.boothWindow.end + ', 공식 운영시간 아님'})가 겹치는 시간이 ${cfg.boothVisitMin}분보다 짧습니다.`,
         );
+      } else if (brief.blockedTimes?.length && !availableBoothWindows(brief, cfg, a).length) {
+        codes.push('blocked-time');
+        reasons.push('개인 일정을 제외하면 부스 방문에 필요한 ' + cfg.boothVisitMin + '분을 확보할 수 없습니다.');
       }
     }
   }

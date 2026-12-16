@@ -64,7 +64,15 @@ function detail(db, user, invest, id) {
     return {
       ...entry,
       history,
-      investment: { businesses, stage, website, overseas, requestedAt: entry.createdAt },
+      investment: {
+        businesses: businesses.map(({ id, sector, roles, item, otherItems, related, production }) => ({
+          id, sector, roles, item, otherItems, related, production,
+        })),
+        stage,
+        website,
+        overseas,
+        requestedAt: entry.createdAt,
+      },
     };
   }
   const row = db

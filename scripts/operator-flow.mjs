@@ -183,7 +183,7 @@ async function checkManualReview(customer, team, company) {
   await customer.goto(address + '/brief');
   await customer.locator('[name=days][value="2027-01-06"]').check();
   await customer.locator('[name=days][value="2027-01-07"]').uncheck();
-  await click(customer, '다음 단계 · 방문 목적');
+  await click(customer, '입력 내용 확인');
   await click(customer, '방문안 다시 계산');
   await customer.getByRole('link', { name: '기업·활동 수정' }).click();
   await customer.getByLabel('방문지 검색').fill('Disposable Car');
@@ -246,7 +246,10 @@ try {
     await customer.locator('#apply-person').fill('김예시');
     assert.ok((await customer.locator('#apply-email').getAttribute('readonly')) !== null);
     await customer.locator('#apply-job').selectOption('연구개발·기술');
+    await customer.locator('#apply-position').fill('기술팀장');
     await click(customer, '기업 특성 입력');
+    await customer.locator('#description-0').fill('차량용 센서 기술을 개발합니다.');
+    await customer.locator('[name=customerGroups][value=기업]').check();
     await customer.locator('#sector-0').selectOption('S04');
     await customer.getByText('부품·소재 공급', { exact: true }).first().click();
     await customer.getByText('차량용 센서', { exact: true }).first().click();
@@ -302,11 +305,17 @@ try {
     }
     const returning = await open(width, '/apply');
     await login(returning, email);
-    await click(returning, '방문 조건 입력');
+    await click(returning, '방문 목적 입력');
+    await returning.locator('[name=goal-0][value=verify]').check();
+    await returning.locator('#visit-note').fill('주행 환경별 시험 방법 비교');
+    await click(returning, '다음 단계 · 방문 조건');
     await returning.locator('[name=days][value="2027-01-07"]').check();
     await returning.locator('[name=held][value=none]').check();
-    await click(returning, '다음 단계 · 방문 목적');
-    await returning.getByText('시험·검증·인증', { exact: true }).first().click();
+    await returning.locator('#party-size').fill('2');
+    await returning.locator('#first-visit').selectOption('yes');
+    await returning.locator('.visit-extra summary').click();
+    await returning.locator('#lodging').fill('숙소 정보 테스트');
+    await click(returning, '입력 내용 확인');
     await click(returning, '추천 방문안 보기');
     await returning.locator('.proposal-verdict h1').waitFor();
     assert.match(await returning.locator('.proposal-verdict h1').innerText(), /dSPACE/);
@@ -324,6 +333,8 @@ try {
     assert.match(await returning.locator('.shared-record h3').innerText(), /최종 방문안/);
     assert.match(await returning.locator('.shared-stops').innerText(), /dSPACE/);
     await checkSharedEvidence(returning.locator('.shared-record'));
+    await returning.locator('.shared-record summary').filter({ hasText:'참관 요청 및 기존 일정' }).click();
+    assert.match(await returning.locator('.shared-record').innerText(),/주행 환경별 시험 방법 비교/);
     await check(returning, 'share');
     await returning.getByLabel('요청 사항', { exact: true }).fill('차량 센서 검증 준비');
     await returning.getByLabel(/상담을 위해/).check();
@@ -341,6 +352,8 @@ try {
     assert.match(await team.locator('.shared-record h3').innerText(), /최종 방문안/);
     assert.match(await team.locator('.shared-stops').innerText(), /dSPACE/);
     await checkSharedEvidence(team.locator('.shared-record'));
+    await team.locator('.shared-record summary').filter({ hasText:'참관 요청 및 기존 일정' }).click();
+    assert.match(await team.locator('.shared-record').innerText(),/숙소 정보 테스트/);
     await team.getByRole('combobox', { name: '담당자', exact: true }).selectOption({ label: staff });
     await team.getByRole('combobox', { name: '진행 단계', exact: true }).selectOption('reviewing');
     await team.getByLabel('상담 내부 메모').fill('검증 준비 내부 기록');
@@ -361,6 +374,7 @@ try {
     await click(team, '처리 내용 저장');
     await team.getByText('처리 이력을 저장했습니다.').waitFor();
     await check(team, 'invest');
+    assert.doesNotMatch(await team.locator('main').innerText(),/숙소 정보 테스트|주행 환경별 시험 방법 비교/);
     await returning.reload();
     await returning.getByText('상담 내역 · 검토 중').waitFor();
     assert.doesNotMatch(

@@ -1,3 +1,4 @@
+import { contextRows } from './visitContext.js';
 import { api, errorText } from '../api/client.js';
 import { caseStages, type PlanRecord, type CustomerHistory } from '../api/contracts.js';
 import { usd } from '../engine/format.js';
@@ -121,6 +122,8 @@ export function planRecord(plan: PlanRecord) {
     { class: 'shared-record' },
     h('h3', null, plan.review ? '검토 방문안' : '최종 방문안', ' · ', plan.label),
     note(plan.company + ' · ' + plan.purpose),
+    plan.visitContext || plan.blockedTimes?.length ? h('details',{class:'ux-expand'},h('summary',null,'참관 요청 및 기존 일정'),
+      contextRows(plan.visitContext,plan.blockedTimes).map(([name,value])=>note(name+' · '+value))) : null,
     plan.courseLabel ? note('목적별 방문안 · ' + plan.courseLabel) : null,
     h('strong', null, '저장 일정의 1인 추가 입장비 · ', storedAmount(plan.price)),
     priceNotes(plan.price),
@@ -207,7 +210,7 @@ export function customerHistory(data: CustomerHistory): View {
           'label',
           { class: 'record-consent' },
           share,
-          '상담을 위해 위 방문안과 신청자 성명, 이메일, 요청 사항을 BNP 상담 담당자와 공유합니다.',
+          '상담을 위해 위 방문안, 참관 요청 및 기존 일정, 신청자 성명, 이메일, 요청 사항을 BNP 상담 담당자와 공유합니다.',
         ),
         hasInvestment
           ? null
