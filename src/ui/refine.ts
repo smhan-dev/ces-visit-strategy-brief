@@ -11,7 +11,7 @@ import { planCesRequest } from '../events/ces2027/firstPlan.js';
 import { cesVersion, snapshotId } from '../events/ces2027/request.js';
 import type { CourseId } from '../events/ces2027/courses.js';
 import type { View, ViewContext } from '../router.js';
-import { getDraft, saveDraft, read, write } from '../store.js';
+import { getActiveSlot, getDraft, saveDraft, read, write } from '../store.js';
 import { h } from './dom.js';
 import { button, choice, note, picks, textInput, type Labels } from './input.js';
 import { companyCards } from './companyCards.js';
@@ -264,7 +264,7 @@ export const visitEditor: View = (ctx) => {
   const draft = getDraft();
   let trip: Trip | undefined;
   try {
-    const current = read<{key:string; id:CourseId}>('ces2027.course.own');
+    const current = read<{key:string; id:CourseId}>('ces2027.course.' + getActiveSlot());
     const course = current?.key === snapshotId([cesVersion, q.requestId]) && current.id !== 'direct' &&
       q.mode !== 'manual' && ['industry','business','overview'].includes(current.id) ? current.id : undefined;
     trip = planCesRequest({...q, course});

@@ -1,15 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
+import { createServer, request as httpRequest } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { matchesRelease } from './event-review.mjs';
+import { startServer } from '../scripts/serve.mjs';
 import { createApi } from './api.mjs';
 import { openDatabase } from './database.mjs';
 import { changeStaff, setRoles } from './auth.mjs';
-import { deliverPending } from './mail.mjs';
+import { deliverPending, resendMailbox } from './mail.mjs';
 
 const reviewer = 'operator@example.org';
 const password = randomUUID();
@@ -211,8 +212,8 @@ test('동시 처리 충돌, 메일 재시도와 보류·거절 종결', async (t
   const rejected = results.find((r) => r.status === 'rejected');
   assert.equal(rejected.reason.actual, 409);
   assert.equal((await user('/me')).application.status, 'hold');
-  deliverPending(db, mail, Date.now() + 60000);
-  deliverPending(db, mail, Date.now() + 180000);
+  await deliverPending(db, mail, Date.now() + 60000);
+  await deliverPending(db, mail, Date.now() + 180000);
   assert.equal((await admin(path)).delivery, 'failed');
   mail.offline = false;
   await admin(path + '/retry', { expectedRevision: 2 });
@@ -875,7 +876,7 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
     }
     assert.equal(restored.prepare('SELECT delivery FROM outbox WHERE revision=1').get().delivery, 'failed');
     const before = mail.messages.size;
-    deliverPending(restored, mail);
+    await deliverPending(restored, mail);
     assert.equal(mail.messages.size, before);
     assert.equal((await user('/plans')).plans.length, 1);
     const recoveredApi = createApi(restore, mail);
@@ -910,4 +911,85 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
   } finally {
     restored.close();
   }
+});
+
+test('신청 안내 발송 중에는 쓰기 잠금을 풀고 중복 처리와 이전 심사의 뒤늦은 갱신을 방지합니다', async (t) => {
+  const { db, login } = await fixture(t);
+  const customer = await login();
+  const entry = await customer('/applications', body);
+  db.prepare("UPDATE outbox SET delivery='pending',due=0,attempts=0 WHERE application_id=?").run(entry.id);
+  const gate = Promise.withResolvers();
+  let count = 0;
+  const mailbox = { send() { count++; return gate.promise; } };
+  const sending = deliverPending(db, mailbox);
+  assert.equal(db.isTransaction, false);
+  await deliverPending(db, mailbox);
+  assert.equal(count, 1);
+  db.prepare("UPDATE outbox SET delivery='superseded' WHERE application_id=?").run(entry.id);
+  gate.resolve();
+  await sending;
+  assert.equal(db.prepare('SELECT delivery FROM outbox WHERE application_id=?').get(entry.id).delivery, 'superseded');
+  db.prepare("UPDATE outbox SET delivery='pending',due=0 WHERE application_id=?").run(entry.id);
+  await deliverPending(db, { async send() { throw new Error('offline'); } });
+  const row = db.prepare('SELECT delivery, attempts FROM outbox WHERE application_id=?').get(entry.id);
+  assert.equal(row.delivery, 'pending');
+  assert.equal(row.attempts, 1);
+});
+
+test('전용 HTTPS 주소에서 허용된 요청과 발신 실패, 인증 쿠키, 주소별 요청 한도를 확인합니다', async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'ces-origin-'));
+  const host = 'visit.example.org';
+  const origin = 'https://' + host;
+  let rejected = true;
+  let code;
+  const mail = resendMailbox('sender@example.org', 'fixture', async (url, options) => {
+    assert.equal(url, 'https://api.resend.com/emails');
+    assert.equal(options.redirect, 'error');
+    assert.ok(options.headers['Idempotency-Key'].startsWith('login-'));
+    code = JSON.parse(options.body).text.match(/\d{8}/)[0];
+    return Response.json(rejected ? {} : { id: 'test' }, {status: rejected ? 503 : 200});
+  });
+  assert.throws(() => createApi(directory, mail, 'http://' + host));
+  assert.throws(() => createApi(directory, mail, origin + '/ces'));
+  assert.throws(() => createApi(directory, undefined, origin));
+  const api = createApi(directory, mail, origin);
+  const server = await startServer(0, '127.0.0.1', api);
+  t.after(async () => {
+    await new Promise(resolve => server.close(resolve));
+    await api.close();
+    rmSync(directory, {recursive:true,force:true});
+  });
+  function post(path, data, extra = {}) {
+    return new Promise((resolve, reject) => {
+      const req = httpRequest({
+        hostname: '127.0.0.1', port: server.address().port, path: '/api/v1/auth/' + path, method: 'POST',
+        headers: { host, origin, 'x-real-ip': '192.0.2.1', 'content-type': 'application/json', ...extra },
+      }, res => {
+        let payload = '';
+        res.on('data', d => { payload += d; });
+        res.on('end', () => resolve({
+          status: res.statusCode, secure: !!res.headers['set-cookie']?.[0].includes('; Secure'),
+          challengeId: payload && JSON.parse(payload).challengeId,
+        }));
+      });
+      req.on('error', reject);
+      req.end(JSON.stringify(data));
+    });
+  }
+  const portal = 'customer';
+  const otp = { portal, email: applicant };
+  assert.equal((await post('otp', otp, {host:'other.example.org'})).status, 403);
+  assert.equal((await post('otp', otp, {origin:'https://other.example.org'})).status, 403);
+  assert.equal((await post('otp', otp, {'x-real-ip':'unknown'})).status, 403);
+  assert.equal((await post('otp', otp)).status, 503);
+  rejected = false;
+  const {challengeId} = await post('otp', otp);
+  const verified = await post('verify', {portal, challengeId, code});
+  assert.equal(verified.status, 200);
+  assert.ok(verified.secure);
+  assert.ok((await post('logout', {portal})).secure);
+  for (let i = 2; i < 50; i++)
+    assert.equal((await post('otp', {portal, email: 'person' + i + '@example.org'})).status, 200);
+  assert.equal((await post('otp', otp)).status, 429);
+  assert.equal((await post('otp', otp, {'x-real-ip':'192.0.2.2'})).status, 200);
 });

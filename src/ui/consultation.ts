@@ -327,6 +327,19 @@ export function accessRequest() {
     ? a
     : null;
 }
+export function plannerProfile(): Profile | null {
+  if (getActiveSlot() !== 'visit-example') return approvedProfile();
+  return {
+    ...blank('한빛로보틱스 (가상)'),
+    job: '사업개발·영업',
+    businesses: [{
+      id: 'visit-example', sector: 'S03', item: 'P041', roles: ['R01'],
+      description: '물류센터에서 사용하는 운반 로봇을 개발합니다.',
+      otherItems: [], related: [], production: '',
+    }],
+  };
+}
+
 export function approvedProfile() {
   if (serverMode) return getActiveSlot()==='own' ? getApprovedProfile() : null;
   const r = accessRequest();
@@ -398,11 +411,12 @@ export function change(a: AccessRequest, status: AccessRequest['status'], reason
   write(accessKey, { ...a, status, reason, history });
 }
 export const applicationView: View = (ctx) => {
+  setActiveSlot('own');
   if (!demo())
     return frame(
       '방문 계획 신청',
       '현재 기업 신청은 운영 준비 중입니다.',
-      link('/example', '방문안 예시 보기'),
+      link('/visit-example', '방문안 예시 보기'),
     );
   const a = accessRequest();
   const reload = () => ctx.rerender({ focusMain: true });
@@ -548,7 +562,7 @@ export const applicationView: View = (ctx) => {
     h(
       'div',
       { class: 'application-demo' },
-      link('/vehicles', '공개 방문안 예시'),
+      link('/visit-example', '공개 방문안 예시'),
       link('/operator', '운영자 승인 미리보기'),
     ),
   );

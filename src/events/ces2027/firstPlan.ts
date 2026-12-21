@@ -141,8 +141,6 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
       if (!coverage(idsOf(p))[0]) reasons.push(q.course
         ? courseReviewNotice(q)
         : '주목적에 해당하는 직접 방문 기회가 없습니다.');
-      if (q.course && !risks(p).length && p.days.some(d => d.stops.some(s => s.movement?.status === 'unknown')))
-        reasons.push('구간별 이동시간을 확인한 뒤 방문 순서를 확정하십시오.');
       if (risks(p).length) reasons.push('필수 방문지까지의 전체 이동시간을 확인해야 합니다.');
       return reasons;
     },

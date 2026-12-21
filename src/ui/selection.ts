@@ -144,7 +144,7 @@ export function withCurrentEdition(view: View): View {
     const marker = 'edition.' + slot;
     const previous = savedPlan();
     const submitted =
-      slot === 'own' ? read<{ request?: { version?: unknown } }>('ces2027.answers.submitted')?.request : null;
+      slot === 'own' || slot === 'visit-example' ? read<{ request?: { version?: unknown } }>('ces2027.answers.submitted')?.request : null;
     const cached = read<string>(marker);
     if (
       (!cached || cached === version) &&
@@ -178,7 +178,7 @@ export function withCurrentEdition(view: View): View {
           write('ces2027.answers', { ...answers, tracks: [], tickets: [], date: registrationToday() });
       }
       write(marker, version);
-      ctx.navigate('/brief');
+      ctx.navigate(slot === 'visit-example' ? '/visit-example' : '/brief');
     };
     return {
       title,

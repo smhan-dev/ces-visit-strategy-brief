@@ -370,7 +370,7 @@ async function applicationFlow(width,height,tag) {
   await page.goto(base+'/brief');
   check(tag+' 검토 대기 단계 보존',await page.locator('h1').innerText()==='신청 내용을 검토 중입니다.');
   await page.getByRole('link',{name:'공개 방문안 예시'}).click();
-  check(tag+' 승인 전 공개 사례 이용',await page.locator('.cand[data-activity="booth-dspace"]').count()===1);
+  check(tag+' 승인 전 공개 사례 이용',await page.locator('.course-picker').count()===1);
   await page.goto(base+'/apply');
   await page.getByRole('link',{name:'운영자 승인 미리보기'}).click();
   await page.getByRole('button',{name:'이용 승인'}).click();
@@ -413,7 +413,7 @@ async function mainFlow(width, height, tag) {
   const introBox = await intro.boundingBox();
   const applyBox = await page.locator('.event-apply').boundingBox();
   check(tag+' 짧은 신청 영역은 행사 소개 아래에 배치',applyBox.y>=introBox.y+introBox.height-1 && applyBox.height<introBox.height);
-  check(tag+' 신청과 공개 예시 분리',await cta.getAttribute('href')==='/apply' && await page.locator('.event-actions a[href="/example"]').count()===1);
+  check(tag+' 신청과 공개 예시 분리',await cta.getAttribute('href')==='/apply' && await page.locator('.event-actions a[href="/visit-example"]').count()===1);
   check(tag+' 홈에 워드마크 한 개',await page.locator('.wordmark').count()===1);
   await noOverflow(page, `${tag} 랜딩`);
   await smallTargets(page, `${tag} 랜딩`);

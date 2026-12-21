@@ -4,7 +4,7 @@ import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { isSubmitted, setStep } from '../store.js';
-import { approvedProfile, isLocalDemo } from './consultation.js';
+import { plannerProfile, isLocalDemo } from './consultation.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
 import { sourceLink } from './links.js';
@@ -26,7 +26,7 @@ export function plannerSteps(
   form?: { step: number; goTo: (n: 1 | 2) => void },
   planLabel?: string,
 ) {
-  const structured = !!approvedProfile();
+  const structured = !!plannerProfile();
   const submitted = isSubmitted();
   const steps = structured ? [journey[1],journey[0],...journey.slice(2)] : journey;
   const active = form
@@ -78,7 +78,7 @@ function footer(path: string) {
       h(
         'div',
         { class: 'footer-row' },
-        h('a', { href: 'https://bnp.ac/', class: 'footer-brand' }, BRAND.operatorName),
+        h('a', { href: 'https://bnpvc.com/', class: 'footer-brand' }, BRAND.operatorName),
         showLinks && path !== '/program'
           ? h('a', { href: appHref('/program'), 'data-link': true }, 'CES 전체 일정 보기')
           : null,
@@ -161,7 +161,7 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
   const compact =
     !intro &&
     !operator &&
-    (navigation || approvedProfile() || ['/booths', '/compare', '/recommend', '/plan'].includes(path));
+    (navigation || plannerProfile() || ['/booths', '/compare', '/recommend', '/plan'].includes(path));
   const closeMenu = compact ? compactNavigation(nav) : undefined;
   return h(
     'div',

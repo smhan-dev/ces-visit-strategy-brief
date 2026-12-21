@@ -354,8 +354,16 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
     );
   }
   const requested = new URLSearchParams(location.search).get('id');
-  if (requested && data.items.some((c) => c.id === requested)) void open(requested, true);
-  else filter();
+  if (requested === null) filter();
+  else if (data.items.some((c) => c.id === requested)) void open(requested, true);
+  else {
+    showList();
+    layout.classList.add('show-detail');
+    panel.replaceChildren(note('요청한 기록을 찾을 수 없습니다.'), button('목록으로', () => {
+      layout.classList.remove('show-detail');
+      filter();
+    }));
+  }
   return h(
     'section',
     { class: 'cases' },

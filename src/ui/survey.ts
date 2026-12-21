@@ -18,7 +18,7 @@ import { exhibitHours } from '../events/ces2027/visitFacts.js';
 import type { View } from '../router.js';
 import { read, write, markSubmitted, getDraft, saveDraft, setStep, isSubmitted } from '../store.js';
 import { h } from './dom.js';
-import { approvedProfile } from './consultation.js';
+import { plannerProfile } from './consultation.js';
 import { items, roles, sectors, type Profile } from './applicant.js';
 import { button, choice, group, labels, note, picks, restoreFocus, textInput, type Labels } from './input.js';
 
@@ -166,7 +166,7 @@ function initial(p: Profile) {
 type Answers = ReturnType<typeof initial>;
 const key = 'ces2027.answers';
 export function surveyRequest() {
-  const profile = approvedProfile(),
+  const profile = plannerProfile(),
     record = read<{ request: CesRequest; summary: string }>(key + '.submitted');
   if (
     !record?.request?.primary?.goal ||
@@ -313,6 +313,18 @@ function submit(a: Answers, p: Profile) {
   });
   markSubmitted();
 }
+export function prepareVisitExample() {
+  if (surveyRequest()) return;
+  const profile = plannerProfile()!;
+  const answers = initial(profile);
+  answers.goals = [{ ...aim(profile.businesses[0]!.id, 'trends'), categories: ['1|215'] }];
+  answers.pass = 'none';
+  // Keep the worked example reproducible outside the sales period.
+  if (answers.date < ds.verifiedAt || answers.date > answers.windows[0]!.date) answers.date = ds.verifiedAt;
+  write(key, answers);
+  submit(answers, profile);
+}
+
 function picker(
   id: string,
   label: string,
@@ -365,7 +377,7 @@ function picker(
 export const surveyView =
   (purpose: boolean, review=false): View =>
   (ctx) => {
-    const p = approvedProfile()!;
+    const p = plannerProfile()!;
     const cached = read<Answers>(key);
     const a =
       cached?.goals?.length &&
@@ -374,6 +386,15 @@ export const surveyView =
         ? cached
         : initial(p);
     a.travel = {...freshVisit(), ...a.travel};
+    // Only roll a draft forward while registration is open. Never rewrite a saved plan.
+    function refreshDate() {
+      const today = registrationToday();
+      if (today > dates.at(-1)! || a.date >= today) return false;
+      a.date = today;
+      write(key, a);
+      return true;
+    }
+    const dateChanged = refreshDate();
     if (!purpose && !a.goals[0]?.goal) return {title:'방문 목적',node:h('div'),afterMount:()=>ctx.navigate('/purpose')};
     if (review && (!a.pass || (!a.windows.length && !a.unknown)))
       return {title:'방문 조건',node:h('div'),afterMount:()=>ctx.navigate('/brief')};
@@ -581,7 +602,7 @@ export const surveyView =
                 a.date = s;
                 save();
               },
-              { type: 'date', min: registrationToday(), max: dates.at(-1) },
+              { type: 'date', min: registrationToday(), max: dates.at(-1), disabled: registrationToday() > dates.at(-1)! },
             ),
             choice(
               'delegation',
@@ -900,6 +921,7 @@ export const surveyView =
     }
     function receiptsName(id:string) {return ds.activities.find(t=>t.id===id)?.facts.title??'행사 정보 확인 필요';}
     function draw() {
+      refreshDate();
       ideaRefreshers.clear();
       body.dataset.questions = purpose ? 'purpose' : 'conditions';
       error.textContent = '';
@@ -985,6 +1007,11 @@ export const surveyView =
         )
       : null;
     function proceed() {
+      if (registrationToday() > dates.at(-1)!) return fail('CES 2027 등록 기간이 종료되었습니다.');
+      if (refreshDate() && review) {
+        draw();
+        return fail('현지 날짜가 바뀌어 등록 예정일을 갱신했습니다. 등록 조건을 다시 확인하십시오.');
+      }
       for (const g of a.goals) {
         if (!g.goal) return fail('방문 목적과 세부 목적을 선택하십시오.');
         if (
@@ -1061,6 +1088,7 @@ export const surveyView =
         h(
           'div',
           { class: 'wrap survey-body' },
+          dateChanged ? h('p', { role: 'status' }, '지난 등록 예정일을 라스베이거스 현지의 오늘 날짜로 변경했습니다.') : null,
           message ? h('p', { role: 'status' }, message) : null,
           !review && !purpose && savedAppointments.some(t=>t.priority!=='must') ? summary : null,
           h(

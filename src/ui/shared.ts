@@ -179,7 +179,7 @@ export function clearControl(ctx: ViewContext): HTMLElement {
         dialog.close();
         resetCurrentPlan(cesVersion.editionId);
         flashMessage = example ? '예시를 초기화했습니다.' : '입력을 지웠습니다.';
-        ctx.navigate('/brief');
+        ctx.navigate(getActiveSlot() === 'visit-example' ? '/visit-example' : '/brief');
       } }, example ? '초기화' : '지우기')),
   );
   return h('div', { class: 'plan-tools no-print' }, trigger, dialog);

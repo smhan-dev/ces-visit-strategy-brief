@@ -41,6 +41,7 @@ export function signOut(portal: Portal) {
 export function login(portal: Portal): View {
   return (ctx) => {
     const staff = portal === 'operator';
+    const local = location.protocol === 'http:';
     const email = h('input', {
       type: 'email',
       autocomplete: 'email',
@@ -96,7 +97,9 @@ export function login(portal: Portal): View {
               back,
               feedback,
             );
-            feedback.textContent = '로컬 메일함의 인증번호를 5분 안에 입력하십시오.';
+            feedback.textContent = local
+              ? '로컬 메일함의 인증번호를 5분 안에 입력하십시오.'
+              : '업무 이메일로 받은 인증번호를 5분 안에 입력하십시오.';
             code.focus();
           } else {
             await api('/auth/verify', {
@@ -134,7 +137,7 @@ export function login(portal: Portal): View {
             : '처음 신청하거나 기존 신청을 확인하려면 업무 이메일을 인증하십시오.',
         ),
         form,
-        note('로컬 검수용입니다. 인증번호는 이 컴퓨터의 전용 메일함에 저장됩니다. 예시 정보로 진행하십시오.'),
+        local ? note('로컬 검수용입니다. 인증번호는 이 컴퓨터의 전용 메일함에 저장됩니다. 예시 정보로 진행하십시오.') : null,
       ),
     };
   };

@@ -47,6 +47,14 @@ it('거래 역할 근거가 없으면 산업 관람을 제시하며 보유 패�
   assert.ok(capped.every(r=>!r.trip.course && !r.trip.recommendedPlanId));
   assert.equal(capped[0]!.trip.discovery?.price.state,'over-limit');
 });
+it('일반 관람안은 이동시간 미확인 안내를 유지하면서 선택할 수 있습니다', () => {
+  const {trip} = options({primary:{goal:'trends',topics:['general']}})[0]!;
+  const plan = coursePreview(trip)!;
+  assert.equal(trip.course, 'overview');
+  assert.ok(stops(trip).some(s => s.movement?.status === 'unknown'));
+  assert.equal(trip.recommendedPlanId, plan.id);
+  assert.equal(reviewRequired(trip, plan), false);
+});
 it('미디어 전용일을 일반 관람으로 판매하지 않고 전시장 개장 전 일반 발표를 찾습니다', () => {
   const closed=options({visitDays:[{date:'2027-01-04'}]});
   assert.equal(closed[0]!.trip.plans.length,0);

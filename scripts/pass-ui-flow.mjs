@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 /** 한 고객이 고른 유료 대안이 지도·최종안·운영자 접수까지 일치하는지 확인한다. */
 export async function passUiFlow(page, base) {
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-  await page.goto(base + '/');
-  await page.locator('main a[href$="/example"]').first().click();
+  await page.goto(base + '/example');
   await page.getByRole('link',{name:'기업·활동 수정'}).click();
   await page.waitForURL('**/booths');
   const booth = page.locator('.cand[data-activity="booth-dspace"]');

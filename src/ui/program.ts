@@ -8,6 +8,20 @@ import { getDraft, saveDraft, setActiveSlot, setStep } from '../store.js';
 import { h } from './dom.js';
 import { sourceLink } from './links.js';
 
+// Only commit the selected public session after the portal has resolved the customer's draft.
+let selection: { id: string; date: typeof EVENT.supportedDates[number] } | undefined;
+export function addSelectedSession() {
+  if (!selection) return;
+  const { id, date } = selection;
+  selection = undefined;
+  const draft = getDraft('own');
+  if (!draft.targets.some(t => t.kind === 'session' && t.refId === id))
+    draft.targets.push({kind: 'session', refId: id, priority: 'nice'});
+  if (!draft.date) draft.date = date;
+  saveDraft(draft, 'own');
+  setStep(2);
+}
+
 export const programView: View = (ctx) => {
   const sessions = CES_DATASET.activities.flatMap((activity) => {
     const { program, timing } = activity.facts;
@@ -43,13 +57,8 @@ export const programView: View = (ctx) => {
               sourceLink('회차 원문', activity.facts.sources[0]!.url),
               activity.facts.sources.slice(1).map(s => sourceLink(s.label, s.url)))),
           h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => {
-            const draft = getDraft('own');
-            if (!draft.targets.some((t) => t.kind === 'session' && t.refId === activity.id))
-              draft.targets.push({kind: 'session', refId: activity.id, priority: 'nice'});
-            if (!draft.date) draft.date = timing.date;
+            selection = { id: activity.id, date: timing.date };
             setActiveSlot('own');
-            saveDraft(draft);
-            setStep(2);
             ctx.navigate('/brief');
           }}, '방문 계획에 담기'))
       ));

@@ -27,13 +27,15 @@ export function createRouter(
   wrap: (path: string, node: Node, navigation?: HTMLElement) => Node,
   before?: (path: string, view: View) => Promise<View | undefined>,
 ) {
-  let lastPath = '';
+  const currentPath = () => normalizePath(toAppPath(window.location.pathname));
+  const currentRoute = () => currentPath() + window.location.search;
+  let lastRoute = '';
   let generation = 0;
   const render = async (opts: { focusMain?: boolean } = {}) => {
-    const path = normalizePath(toAppPath(window.location.pathname));
+    const path = currentPath();
     const current = ++generation;
     if (before) {
-      lastPath = path;
+      lastRoute = currentRoute();
       const loading = document.createElement('p');
       loading.className = 'sr-only';
       loading.setAttribute('role', 'status');
@@ -45,8 +47,8 @@ export function createRouter(
     const view = override ?? routes[path] ?? notFound;
     const out = view(ctx);
     document.title = out.title;
-    lastPath = normalizePath(toAppPath(window.location.pathname));
-    root.replaceChildren(wrap(lastPath, out.node, out.navigation));
+    lastRoute = currentRoute();
+    root.replaceChildren(wrap(currentPath(), out.node, out.navigation));
     const handled = out.afterMount?.() === true;
     if (opts.focusMain && !handled) {
       const h1 = root.querySelector<HTMLElement>('main h1');
@@ -58,7 +60,8 @@ export function createRouter(
     }
   };
   const navigate = (path: string) => {
-    if (normalizePath(path) !== normalizePath(toAppPath(window.location.pathname))) {
+    const target = new URL(appHref(path), window.location.origin);
+    if (normalizePath(toAppPath(target.pathname)) + target.search !== currentRoute()) {
       window.history.pushState({}, '', appHref(path));
     }
     render({ focusMain: true });
@@ -67,8 +70,7 @@ export function createRouter(
 
   // 같은 화면 안의 위치 이동(#)은 다시 그리지 않는다. 화면 경로가 바뀐 경우만 새로 그린다.
   window.addEventListener('popstate', () => {
-    const now = normalizePath(toAppPath(window.location.pathname));
-    if (now === lastPath) return;
+    if (currentRoute() === lastRoute) return;
     render({ focusMain: true });
   });
   document.addEventListener('click', (e) => {
@@ -76,7 +78,7 @@ export function createRouter(
     const a = (e.target as Element | null)?.closest?.('a[data-link]') as HTMLAnchorElement | null;
     if (!a || a.origin !== window.location.origin) return;
     e.preventDefault();
-    navigate(toAppPath(a.pathname));
+    navigate(toAppPath(a.pathname) + a.search);
   });
   return { render, navigate };
 }

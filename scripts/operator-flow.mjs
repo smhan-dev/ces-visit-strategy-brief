@@ -309,6 +309,15 @@ try {
     await returning.locator('[name=goal-0][value=verify]').check();
     await returning.locator('#visit-note').fill('주행 환경별 시험 방법 비교');
     await click(returning, '다음 단계 · 방문 조건');
+    await returning.goto(address + '/program');
+    await returning.reload();
+    await returning.locator('#program-date').selectOption('2027-01-07');
+    const session = returning.locator('.program-results article').first();
+    const title = await session.locator('h3').innerText();
+    await session.locator('button').click();
+    await returning.getByText('직접 선택한 활동 1건').click();
+    await returning.getByText(title, { exact: true }).waitFor();
+    await click(returning, '직접 선택 해제');
     await returning.locator('[name=days][value="2027-01-07"]').check();
     await returning.locator('[name=held][value=none]').check();
     await returning.locator('#party-size').fill('2');
@@ -362,7 +371,19 @@ try {
     await check(team, 'consultation');
     await team.getByRole('link', { name: '기업 이력' }).click();
     await team.locator('.company-ledger summary').filter({ hasText: company }).click();
-    await team.locator('.company-ledger details[open] a').waitFor();
+    const caseLink = team.locator('.company-ledger details[open] a').first();
+    const target = await caseLink.getAttribute('href');
+    await caseLink.click();
+    await team.getByText('접수 당시 공유한 방문안').click();
+    assert.equal(new URL(team.url()).search, new URL(target, address).search);
+    await team.locator('.shared-record summary').filter({ hasText:'참관 요청 및 기존 일정' }).click();
+    assert.match(await team.locator('.shared-record').innerText(), /숙소 정보 테스트/);
+    if (width !== 1440) {
+      await team.getByRole('link', { name: '기업 이력' }).click();
+      await team.locator('.company-ledger summary').filter({ hasText: '검증기업 1440' }).click();
+      await team.locator('.company-ledger details[open] a').last().click();
+      await team.locator('.queue-detail h2').filter({hasText:'검증기업 1440'}).waitFor();
+    }
     await team.getByRole('link', { name: '투자 검토' }).click();
     await team.locator('.queue-list button').filter({ hasText: company }).click();
     await team.getByRole('combobox', { name: '담당자', exact: true }).selectOption({ label: staff });
@@ -440,6 +461,10 @@ try {
     assert.equal(await editor.getByText('변경안 승인').count(), 0);
     await login(reviewer, approver, true);
     await click(reviewer, '검토 대기 1건');
+    await reviewer.waitForURL('**/operator/events?tab=pending');
+    await reviewer.goBack();
+    await reviewer.getByRole('button', {name:'현재 자료', pressed:true}).waitFor();
+    await reviewer.goForward();
     await reviewer.locator('.queue-list button').filter({ hasText: price }).first().click();
     await reviewer.getByLabel('처리 사유').fill('별도 계정으로 검수');
     await click(reviewer, '변경안 승인');

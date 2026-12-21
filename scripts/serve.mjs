@@ -35,7 +35,7 @@ export function startServer(
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('X-Frame-Options', 'DENY');
       res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-      if (api && req.headers.host !== '127.0.0.1:' + req.socket.localPort) {
+      if (api && !api.acceptsHost(req)) {
         res.writeHead(403).end();
         return;
       }

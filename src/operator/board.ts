@@ -16,7 +16,7 @@ import { failure, signOut } from '../ui/session.js';
 
 const deliveries = {
   pending: '발송 대기',
-  sent: '로컬 메일함 전달',
+  sent: '발송 접수 완료',
   failed: '발송 실패',
   superseded: '이전 안내 취소',
 };

@@ -21,6 +21,15 @@ try {
     await page.screenshot({path:out+'/'+width+'-'+stage+'.png',fullPage:true});
   };
   try {
+   await page.goto(address+'/');
+   assert.equal(await $('.footer-brand').getAttribute('href'), 'https://bnpvc.com/');
+   await click('방문안 예시 보기');
+   await $('.course-picker').waitFor();
+   await click('조건 수정');
+   await $('#registration').waitFor({state:'attached'});
+   await click('방문 목적 수정');
+   assert.ok(await $('[name=goal-0][value=trends]').isChecked());
+   assert.equal(await page.evaluate(()=>sessionStorage.getItem('cesbrief.v1.ces2027.answers')),null);
    await page.goto(address+'/apply');
    await $('#apply-company').fill('마루물류연구소');
    await $('#apply-english-name').fill('Maru Logistics Lab');
@@ -70,6 +79,14 @@ try {
    await $('#support').fill('통역 문의');
    await $('#must-search').fill('dSPACE');
    await $('.must-options button').first().click();
+   await page.evaluate(()=>{
+     const key='cesbrief.v1.ces2027.answers';
+     const draft=JSON.parse(sessionStorage.getItem(key));
+     draft.date='2026-12-01';
+     sessionStorage.setItem(key,JSON.stringify(draft));
+   });
+   await page.reload();
+   assert.ok(await $('#registration').evaluate(el=>el.value===el.min && el.validity.valid));
    await check('conditions');
    await click('입력 내용 확인');
    await page.reload();
@@ -117,6 +134,9 @@ try {
    assert.ok(await $('.pc-stop').count()>=2);
    assert.doesNotMatch(await $('.proposal-verdict').innerText(),/주목적 미충족|거래 의향/);
    await check('general');
+   await click('이 방문안 선택');
+   assert.equal(await $('h1').innerText(),'최종 방문안');
+   assert.match(await $('main').innerText(),/이동시간 확인 필요|도착 시각 미확인/);
    assert.deepEqual(errors,[]);
    console.log('PASS',width,times.length);
   }catch(err) {
