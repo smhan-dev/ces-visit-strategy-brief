@@ -99,14 +99,17 @@ export function createApi(directory = dataPath, mail, publicOrigin = '', privacy
     if (!post && req.method !== 'GET') throw new Problem(405, 'method', '지원하지 않는 요청입니다.');
     const body = post ? await readBody(req) : null;
     requireStorage();
+    let address;
+    if ((!post && path === '/health') || (post && path === '/auth/otp')) {
+      address = publicHost ? req.headers['x-real-ip'] : req.socket.remoteAddress;
+      if (typeof address !== 'string' || !isIP(address) || (publicHost && req.socket.remoteAddress !== '127.0.0.1'))
+        throw new Problem(403, 'proxy', '접속 경로 설정을 확인할 수 없습니다.');
+    }
     if (!post && path === '/health') {
       db.prepare('SELECT id FROM applications LIMIT 1').get();
       return { ready: true };
     }
     if (post && path === '/auth/otp') {
-      const address = publicHost ? req.headers['x-real-ip'] : req.socket.remoteAddress;
-      if (!address || !isIP(address) || (publicHost && req.socket.remoteAddress !== '127.0.0.1'))
-        throw new Problem(403, 'proxy', '요청 주소를 확인할 수 없습니다.');
       return auth.issue(body, address);
     }
     if (post && path === '/auth/verify') return auth.verify(req, res, body);

@@ -6,7 +6,7 @@ import { mergeTargets } from '../../engine/scoring.js';
 import type { Brief, DateId, Target } from '../../engine/types.js';
 import { profileVocabulary } from '../../headless/profile.js';
 import { opportunities, type Business, type Intent } from './intent.js';
-import { CES_DATASET, trackId } from './program.js';
+import { CES_DATASET, previousSummit, receiptTrackId } from './program.js';
 import { CES_COMPANY_CATALOG } from './companyCatalog.js';
 import { visitChoices } from './visits.js';
 import { programRows } from './programFacts.js';
@@ -249,10 +249,10 @@ export function normalizeRequest(q: CesRequest) {
     throw new RangeError('activities · 현재 회차의 활동을 다시 확인하십시오.');
   const pending: { id: string; reason: string; required: boolean }[] = [];
   const review: string[] = [];
-  const ownedTracks = [...new Set((q.ownedTracks ?? []).map(trackId))].filter((id) => {
+  const ownedTracks = [...new Set((q.ownedTracks ?? []).map(receiptTrackId))].filter((id) => {
     if (CES_DATASET.tracks.some((t) => t.id === id)) return true;
     // The previous product has no verified successor. Keep its warning off unrelated visits.
-    if (id === 'CONNECTIONS Summit: Business of Smart Home') {
+    if (id === previousSummit) {
       pending.push({
         id: 'track/legacy-smart-home',
         reason: '기존 CONNECTIONS Summit 보유권이 Smart Home 발표에 적용되는지 주최 측에 확인하십시오. 입장료 계산에서는 제외했습니다.',

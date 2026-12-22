@@ -265,7 +265,7 @@ export const visitEditor: View = (ctx) => {
   let trip: Trip | undefined;
   try {
     const current = read<{key:string; id:CourseId}>('ces2027.course.' + getActiveSlot());
-    const course = current?.key === snapshotId([cesVersion, q.requestId]) && current.id !== 'direct' &&
+    const course = current?.key === snapshotId([cesVersion, q]) && current.id !== 'direct' &&
       q.mode !== 'manual' && ['industry','business','overview'].includes(current.id) ? current.id : undefined;
     trip = planCesRequest({...q, course});
   } catch (e) {

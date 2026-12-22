@@ -116,13 +116,13 @@ test('기업 근거를 일괄 반영할 때 승인 항목과 과거 상담본을
   const origin = 'http://127.0.0.1:' + server.address().port;
   t.after(async () => {
     await new Promise((resolve) => server.close(resolve));
-    api.close();
+    await api.close();
     db.close();
     rmSync(temp, { recursive: true, force: true });
   });
   async function activate(release) {
     const { createApi: next, reviewedIds, fixtures } = await release;
-    api.close();
+    await api.close();
     api = next(directory, mail);
     return { reviewedIds, fixtures };
   }
@@ -138,7 +138,8 @@ test('기업 근거를 일괄 반영할 때 승인 항목과 과거 상담본을
     const request = async (path, body, status = 200) => {
       const response = await fetch(origin + '/api/v1' + path, {
         method: body ? 'POST' : 'GET',
-        headers: { origin, cookie, 'content-type': 'application/json', 'idempotency-key': randomUUID() },
+        // Fixture releases run synchronous generation between HTTP requests. Avoid stale idle sockets.
+        headers: { origin, cookie, connection: 'close', 'content-type': 'application/json', 'idempotency-key': randomUUID() },
         body: body ? JSON.stringify(body) : undefined,
         signal: AbortSignal.timeout(15000),
       });

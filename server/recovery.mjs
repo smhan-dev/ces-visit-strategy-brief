@@ -195,6 +195,8 @@ export async function restoreBackup(input, keyFile, destination) {
       try {
         // Delivery or withdrawal after the backup cannot be inferred from the copy.
         db.exec("UPDATE outbox SET delivery='failed' WHERE delivery='pending'");
+        if (db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='inbox_notices'").get())
+          db.exec("UPDATE inbox_notices SET state='cancelled' WHERE state='pending'");
       } finally {
         db.close();
       }

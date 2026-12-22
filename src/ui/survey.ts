@@ -13,7 +13,7 @@ import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 import { cesChoices as c } from '../events/ces2027/choices.js';
 import { cesVersion, normalizeRequest, type CesRequest } from '../events/ces2027/request.js';
 import { opportunities, type Intent } from '../events/ces2027/intent.js';
-import { CES_DATASET as ds } from '../events/ces2027/program.js';
+import { CES_DATASET as ds, previousSummit, receiptTracks } from '../events/ces2027/program.js';
 import { exhibitHours } from '../events/ces2027/visitFacts.js';
 import type { View } from '../router.js';
 import { getActiveSlot, read, write, markSubmitted, getDraft, saveDraft, setStep, isSubmitted } from '../store.js';
@@ -400,10 +400,12 @@ export const surveyView =
         ? cached
         : initial(p);
     a.travel = {...freshVisit(), ...a.travel};
+    a.tracks = receiptTracks(a.tracks);
     // Only roll a draft forward while registration is open. Never rewrite a saved plan.
+    const passPurchased = () => a.pass === 'standard' || a.pass === 'premium';
     function refreshDate() {
       const today = registrationToday();
-      if (today > dates.at(-1)! || a.date >= today) return false;
+      if (passPurchased() || today > dates.at(-1)! || a.date >= today) return false;
       a.date = today;
       write(key, a);
       return true;
@@ -556,7 +558,11 @@ export const surveyView =
                 'details',
                 { class: 'ux-expand', open: !!a.tracks.length },
                 h('summary', null, '보유한 유료 트랙'),
-                picks('tracks', Object.fromEntries(ds.tracks.map((t) => [t.id, t.name])), a.tracks, (v) => {
+                note('영수증의 상품명과 같은 항목을 선택하십시오. CONNECTIONS Summit은 이전 등록명으로 따로 표시됩니다.'),
+                picks('tracks', {
+                  ...Object.fromEntries(ds.tracks.map(t => [t.id, t.name])),
+                  [previousSummit]: previousSummit + ' (이전 등록명 · 적용 여부 확인 필요)',
+                }, a.tracks, (v) => {
                   a.tracks = v;
                   save();
                 }),
@@ -605,19 +611,19 @@ export const surveyView =
             class: 'ux-expand',
             open: !!a.tickets.length || a.delegation !== 'none' || a.date !== registrationToday(),
           },
-          h('summary', null, '등록 예정일 · 대표단 초청 · 별도 티켓'),
+          h('summary', null, (passPurchased() ? '등록일' : '등록 예정일') + ' · 대표단 초청 · 별도 티켓'),
           h(
             'div',
             { class: 'ux-pair' },
             textInput(
               'registration',
-              '등록 예정일',
+              passPurchased() ? '입장권 등록일' : '등록 예정일',
               a.date,
               (s) => {
                 a.date = s;
                 save();
               },
-              { type: 'date', min: registrationToday(), max: dates.at(-1), disabled: registrationToday() > dates.at(-1)! },
+              { type: 'date', min: passPurchased() ? undefined : registrationToday(), max: dates.at(-1), disabled: registrationToday() > dates.at(-1)! },
             ),
             choice(
               'delegation',
@@ -1050,7 +1056,7 @@ export const surveyView =
       if (!a.pass) return fail('보유한 입장권을 선택하십시오.');
       if (a.pass === 'standard' && ds.tracks.filter(t => a.tracks.includes(t.id)).length >= 3)
         return fail('유료 트랙이 3개 이상이면 Premium 전환 여부를 확인하십시오.');
-      if (a.windows.some((w) => w.date < a.date)) return fail('등록 예정일 이후의 방문일을 선택하십시오.');
+      if (a.windows.some((w) => w.date < a.date)) return fail('입장권 등록일과 방문일의 순서를 확인하십시오.');
       if (a.windows.some((w) => w.range === 'custom' && w.start >= w.end))
         return fail('종료 시각은 시작 시각보다 늦어야 합니다.');
       if (a.fee === 'amount' && parseUsd(a.amount).value === null)

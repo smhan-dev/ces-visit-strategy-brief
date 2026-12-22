@@ -41,7 +41,7 @@ export function websiteSuggestion(url: () => string, onSummary: (summary: string
       onSummary('');
       status.textContent = '불러온 내용을 확인하고 필요한 부분을 수정한 뒤 분야를 찾을 수 있습니다.';
     } catch {
-      status.textContent = '소개 문구를 불러오지 못했습니다. 홈페이지 주소를 확인하거나 문구를 직접 붙여 넣으십시오.';
+      status.textContent = '소개 문구를 불러오지 못했습니다. 브라우저에서 열린 최종 홈페이지 주소를 입력하거나, 회사 소개 페이지의 문구를 아래에 붙여 넣으십시오.';
     } finally {
       read.disabled = false;
     }
@@ -50,7 +50,7 @@ export function websiteSuggestion(url: () => string, onSummary: (summary: string
     'details',
     { class: 'ux-expand website-helper' },
     h('summary', null, serverMode ? '홈페이지 조회 또는 회사 소개 문구 붙여넣기' : '회사 소개 문구 붙여넣기'),
-    serverMode ? note('공개 홈페이지의 첫 화면에서 문구를 가져옵니다. 소개서는 본문을 복사해 아래에 붙여 넣으십시오.') : null,
+    serverMode ? note('공개 홈페이지의 첫 화면이나 회사 소개 페이지에서 문구를 가져옵니다. 소개서는 본문을 복사해 아래에 붙여 넣으십시오.') : null,
     serverMode ? read : null,
     h('label', { class: 'ux-field' }, '회사 소개 문구', text),
     apply,

@@ -1,5 +1,5 @@
 import { appHref } from '../base.js';
-import { api, errorText } from '../api/client.js';
+import { api, errorText, RequestError } from '../api/client.js';
 import {
   caseStages,
   dealStages,
@@ -155,7 +155,8 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
     data.staff.filter((s) => s.id !== session.id).map((s) => h('option', { value: s.id }, s.email)),
   );
   const due = h('input', { type: 'checkbox', onchange: filter });
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+  const koreanDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' });
+  let today = koreanDate.format(new Date());
   const dueNow = (c: CaseFile) => c.date && c.date <= today && !['hold', 'closed', 'done'].includes(c.stage);
   let selected = '',
     generation = 0;
@@ -212,6 +213,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
   }
   async function open(id: string, focus: boolean) {
     selected = id;
+    updated.textContent = '';
     const ticket = ++generation;
     if (focus) layout.classList.add('show-detail');
     showList();
@@ -280,9 +282,11 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
               action: action.value,
               note: memo.value,
             });
+            if (ticket !== generation || !panel.isConnected) return;
+            generation++;
             data.items[data.items.findIndex((row) => row.id === c.id)] = result;
             showList();
-            if (ticket === generation) render(result, true);
+            render(result, true);
           } catch (err) {
             failure(ctx, feedback, errorText(err));
             save.disabled = false;
@@ -370,21 +374,67 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
       form,
     );
   }
+  const updated = h('p', { class: 'small', role: 'status' });
+  function unavailable(message: string) {
+    generation++;
+    selected = '';
+    const back = button('목록으로', () => {
+      layout.classList.remove('show-detail');
+      filter();
+    });
+    panel.replaceChildren(note(message), back);
+  }
+  let refreshing = false;
+  async function refreshQueue() {
+    if (refreshing || !layout.isConnected) return;
+    refreshing = true;
+    const before = generation;
+    try {
+      const next = await api<Queue>(path);
+      if (!layout.isConnected || before !== generation) return;
+      const current = next.items.find(item => item.id === selected);
+      const previous = data.items.find(item => item.id === selected);
+      if (data.canAssign !== next.canAssign) return ctx.rerender();
+      data = next;
+      today = koreanDate.format(new Date());
+      if (selected && !current) {
+        unavailable('이 기록의 조회 권한이나 접수 상태가 변경되었습니다.');
+      } else if (current && previous && current.revision !== previous.revision) {
+        updated.textContent = '선택한 기록이 변경되었습니다. 다시 열어 최신 처리 내용을 확인하십시오.';
+      } else if (!selected && !requested) {
+        filter();
+      }
+      showList();
+    } catch (err) {
+      if (!layout.isConnected) return;
+      if (err instanceof RequestError && [401, 403].includes(err.status)) {
+        void ctx.rerender();
+      } else updated.textContent = errorText(err);
+    } finally {
+      refreshing = false;
+    }
+  }
+  function refreshVisible() {
+    if (!layout.isConnected) {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refreshVisible);
+    } else if (!document.hidden) void refreshQueue();
+  }
+  const timer = setInterval(refreshVisible, 60000);
+  document.addEventListener('visibilitychange', refreshVisible);
   const requested = new URLSearchParams(location.search).get('id');
   if (requested === null) filter();
   else if (data.items.some((c) => c.id === requested)) void open(requested, true);
   else {
     showList();
     layout.classList.add('show-detail');
-    panel.replaceChildren(note('요청한 기록을 찾을 수 없습니다.'), button('목록으로', () => {
-      layout.classList.remove('show-detail');
-      filter();
-    }));
+    unavailable('요청한 기록을 찾을 수 없습니다.');
   }
   return h(
     'section',
     { class: 'cases' },
     counts,
+    updated,
     h(
       'div',
       { class: 'ops-form case-filters' },

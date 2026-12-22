@@ -116,6 +116,19 @@ it('구형 보유권은 재확인을 안내하고 Standard 포함 발표와 다�
   assert.throws(() => run({ ...change, ownedTracks: ['Unknown Track'] }));
 });
 
+it('실제 영수증의 구 상품과 현행 Smart Home 보유권에 서로 다른 트랙 수를 적용합니다', () => {
+  const request = {visitDays: [{date:'2027-01-07' as const}], heldPass: 'standard' as const, targets: [session('CES27-94c4d97ea55dd0bd')]};
+  const legacy = run({...request, ownedTracks: ['Health','CONNECTIONS Summit: Business of Smart Home']});
+  const current = run({...request, ownedTracks: ['Health','Smart Home']});
+  assert.ok(legacy.plans.some(p => p.id === 'tracks' && p.pass));
+  assert.ok(legacy.pendingChecks.some(c => c.id === 'track/legacy-smart-home'));
+  const shortName = run({...request, ownedTracks: ['Health','CONNECTIONS Summit']});
+  assert.deepEqual(shortName.pendingChecks, legacy.pendingChecks);
+  assert.deepEqual(shortName.plans, legacy.plans);
+  assert.ok(!current.plans.some(p => p.id === 'tracks' && p.pass));
+  assert.ok(!current.pendingChecks.some(c => c.id === 'track/legacy-smart-home'));
+});
+
 it('공식 일정명과 판매 상품이 연결되지 않은 회차는 보유권이나 세 번째 트랙으로 계산하지 않습니다', () => {
   const unknown = programRows.filter((r) => r.track === 'Smart Home');
   assert.equal(unknown.length, 4);

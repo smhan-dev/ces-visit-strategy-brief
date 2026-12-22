@@ -36,7 +36,12 @@ export function localMailbox(directory) {
 
 // Opt-in delivery. Do not fall back to the development mailbox on a public host.
 export function resendMailbox(from, key, sendRequest = fetch) {
-  if (!from || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(from) || !key || /\s/.test(key))
+  const sender = typeof from === 'string' && from.length <= 254 &&
+    !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(from) &&
+    /^(?:[\p{L}\p{M}\p{N} .&()'_-]+ <([^<>]+)>|([^<>]+))$/u.exec(from);
+  const address = sender && (sender[1] ?? sender[2]);
+  if (!address || !/^[^\s@<>,;":]+@[^\s@<>,;":]+\.[^\s@<>,;":]+$/.test(address) ||
+      !key || /\s/.test(key))
     throw new Error('발신 주소와 메일 인증 설정을 확인하십시오.');
   return {
     async send({ id, to, subject, body }) {
@@ -64,6 +69,64 @@ const guidance = {
   rejected: '이번 이용 신청에 대한 검토가 끝났습니다. 신청 내역에서 거절 사유를 확인할 수 있습니다.',
   withdrawn: '이용 신청을 철회했습니다. 다시 이용하려면 신청 내역에서 재신청할 수 있습니다.',
 };
+
+const noticeTypes = {
+  review: ['이용 신청 접수', '새로 검토할 이용 신청이 있습니다.', '/operator'],
+  assign: ['방문 상담 접수', '새로 배정할 방문 상담이 있습니다.', '/operator/consultations'],
+  invest: ['투자 검토 요청', '새로운 투자 검토 요청이 있습니다.', '/operator/investments'],
+  receipt: ['방문 상담 접수 확인', '요청하신 방문 상담을 접수했습니다. 로그인하여 처리 상태를 확인할 수 있습니다.', '/consult'],
+};
+
+function noticeStillNeeded(db, row) {
+  if (row.kind === 'review') {
+    const separator = row.event_key.lastIndexOf('-');
+    return db.prepare("SELECT 1 FROM current_applications WHERE id=? AND revision=? AND status='pending'")
+      .get(row.event_key.slice(0, separator), Number(row.event_key.slice(separator + 1)));
+  }
+  if (row.kind === 'invest')
+    return db.prepare('SELECT 1 FROM investment_requests WHERE id=? AND withdrawn_at IS NULL').get(row.event_key);
+  if (row.kind === 'assign')
+    return !db.prepare('SELECT 1 FROM case_events WHERE consultation_id=?').get(row.event_key);
+  return true;
+}
+
+async function deliverInboxNotices(db, mailbox, now, publicOrigin) {
+  const jobs = db.prepare("SELECT rowid AS id FROM inbox_notices WHERE state='pending' AND due<=? ORDER BY due,rowid LIMIT 50").all(now);
+  for (const { id } of jobs) {
+    const lease = Math.max(now, Date.now()) + 60000;
+    const job = transaction(db, () => {
+      const row = db.prepare(`SELECT n.*,u.email FROM inbox_notices n JOIN users u ON u.id=n.recipient
+        WHERE n.rowid=? AND n.state='pending' AND n.due<=?`).get(id, now);
+      if (!row) return;
+      const allowed = row.kind === 'receipt' || db.prepare(
+        'SELECT 1 FROM staff_roles WHERE user_id=? AND role=?',
+      ).get(row.recipient, row.kind);
+      if (!allowed || !noticeStillNeeded(db, row)) {
+        db.prepare("UPDATE inbox_notices SET state='cancelled' WHERE rowid=?").run(id);
+        return;
+      }
+      db.prepare('UPDATE inbox_notices SET due=? WHERE rowid=?').run(lease, id);
+      return row;
+    });
+    if (!job) continue;
+    const [subject, message, path] = noticeTypes[job.kind];
+    let state = 'sent';
+    const attempts = job.attempts + 1;
+    try {
+      await mailbox.send({
+        id: ['notice', job.kind, job.event_key, job.recipient].join('-'),
+        to: job.email,
+        subject: '[BLT & Partners] CES 2027 · ' + subject,
+        body: [message, publicOrigin ? publicOrigin + path : 'BNP CES 방문 계획 ' + path].join('\n\n'),
+      });
+    } catch {
+      state = attempts >= 3 ? 'failed' : 'pending';
+      if (state === 'failed') console.error('CES 접수 알림 발송 실패', job.kind);
+    }
+    db.prepare(`UPDATE inbox_notices SET state=?,attempts=?,due=?
+      WHERE rowid=? AND state='pending' AND due=?`).run(state, attempts, Math.max(now, Date.now()) + attempts * 30000, id, lease);
+  }
+}
 
 export async function deliverPending(db, mailbox, now = Date.now(), publicOrigin = '') {
   const pending = db.prepare(
@@ -112,4 +175,5 @@ export async function deliverPending(db, mailbox, now = Date.now(), publicOrigin
     ).run(attempt, delivery, finished + 30000 * attempt,
       delivery === 'sent' ? new Date(finished).toISOString() : null, id, revision, lease);
   }
+  await deliverInboxNotices(db, mailbox, now, publicOrigin);
 }

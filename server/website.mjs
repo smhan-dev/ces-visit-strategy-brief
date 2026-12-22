@@ -1,5 +1,4 @@
-// Single public home page, no credentials, redirects or arbitrary files. Resolve once and
-// pin the verified public IPv4 address while retaining HTTPS hostname verification.
+// Read a public company page. Pin each HTTPS connection to its validated IPv4 address.
 import {resolve4} from 'node:dns/promises';
 import {request} from 'node:https';
 import {isIPv4} from 'node:net';
@@ -11,7 +10,7 @@ export function homepage(value) {
   const u=new URL(value);
   if (u.protocol!=='https:' || u.port || u.username || u.password || u.search || u.hash ||
       !/^(?:[a-z0-9-]+\.)+[a-z]{2,63}$/.test(u.hostname) ||
-      !/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/?)?$/i.test(u.pathname)) throw unavailable();
+      !/^\/(?:(?:[a-z]{2}(?:-[a-z]{2})?)(?:\/(?:about|company))?\/?|(?:about|company)\/?)?$/i.test(u.pathname)) throw unavailable();
   return u;
 }
 export function isPublicIPv4(ip) {
@@ -38,6 +37,11 @@ function readPage(u,address,signal) {
   return new Promise((resolve,reject)=>{
     const req=request(u,{agent:false,signal,family:4,lookup:(_host,_options,done)=>done(null,address,4),
       headers:{Accept:'text/html','Accept-Encoding':'identity','User-Agent':'BNP-Profile-Preview/1.0'}},res=>{
+      if ([301,302,303,307,308].includes(res.statusCode) && res.headers.location) {
+        resolve({ location: res.headers.location });
+        res.destroy();
+        return;
+      }
       if(res.statusCode!==200 || !/^text\/html\b/i.test(res.headers['content-type']??'')){
         res.destroy();reject(unavailable());return;
       }
@@ -57,21 +61,32 @@ function readPage(u,address,signal) {
     req.on('error',reject);req.end();
   });
 }
-export function websiteLookup(){
+export function websiteLookup(resolveAddresses = resolve4, read = readPage){
   const recent=new Map();
   return async (user,body)=>{
     only(body,['url']);
-    const u=homepage(body.url);
+    const original = homepage(body.url);
     const now=Date.now();
     for (const [id,at] of recent) if(now-at>6000)recent.delete(id);
     if(recent.has(user.id)||recent.size>=12)throw unavailable();
     recent.set(user.id,now);
     const signal=AbortSignal.timeout(6500);
     try{
-      const addresses=await Promise.race([resolve4(u.hostname),new Promise((_,reject)=>
-        signal.addEventListener('abort',()=>reject(unavailable()),{once:true}))]);
-      if (!addresses.length||!addresses.every(isPublicIPv4))throw unavailable();
-      return {summary:publicSummary(await readPage(u,addresses[0],signal))};
+      let current = original;
+      const timeout = new Promise((_,reject) =>
+        signal.addEventListener('abort', () => reject(unavailable()), {once:true}));
+      for (let hop = 0; hop <= 1; hop++) {
+        const addresses = await Promise.race([resolveAddresses(current.hostname), timeout]);
+        if (!addresses.length || !addresses.every(isPublicIPv4)) throw unavailable();
+        const page = await read(current, addresses[0], signal);
+        if (typeof page === 'string') return {summary:publicSummary(page)};
+        if (hop || !page.location) throw unavailable();
+        const next = homepage(new URL(page.location, current).href);
+        if (next.hostname.replace(/^www\./, '') !== original.hostname.replace(/^www\./, ''))
+          throw unavailable();
+        current = next;
+      }
+      throw unavailable();
     }catch{throw unavailable();}
   };
 }

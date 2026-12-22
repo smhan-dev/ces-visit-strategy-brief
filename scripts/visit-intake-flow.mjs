@@ -154,6 +154,38 @@ try {
    await click('이 방문안 선택');
    assert.equal(await $('h1').innerText(),'최종 방문안');
    assert.match(await $('main').innerText(),/이동시간 확인 필요|도착 시각 미확인/);
+   // Preserve and display receipt names when updating a CES draft during the event.
+   await page.goto(address+'/brief');
+   await $('[name=held][value=standard]').check();
+   await page.locator('details:has(input[name=tracks]) > summary').click();
+   const legacy = 'CONNECTIONS Summit: Business of Smart Home';
+   const oldTrack = page.getByRole('checkbox',{name:legacy,exact:false});
+   await oldTrack.check();
+   await $('[name=tracks][value=Health]').check();
+   await $('[name=days][value="2027-01-06"]').check();
+   await $('[name=days][value="2027-01-08"]').check();
+   await page.clock.setFixedTime(new Date('2027-01-07T19:00:00Z'));
+   await page.evaluate(() => {
+     const k = 'cesbrief.v1.edition.own';
+     const marker = JSON.parse(JSON.parse(sessionStorage.getItem(k)));
+     sessionStorage.setItem(k,JSON.stringify(JSON.stringify({...marker,ledger:'prior'})));
+   });
+   await page.reload();
+   await click('최신 자료로 방문 조건 확인');
+   assert.ok(await oldTrack.isChecked());
+   assert.ok(await $('[name=tracks][value=Health]').isChecked());
+   assert.ok(!await $('[name=tracks][value="Smart Home"]').isChecked());
+   assert.ok((await $('#registration').inputValue())<'2027-01-06');
+   await oldTrack.uncheck();
+   assert.ok(!await oldTrack.isChecked());
+   await oldTrack.check();
+   await click('입력 내용 확인');
+   await click('추천 방문안 보기');
+   await $('.pc-stop').first().waitFor();
+   assert.match(await $('main').textContent(),/CONNECTIONS Summit/);
+   const migrated=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('cesbrief.v1.ces2027.answers.submitted')).request);
+   assert.deepEqual(migrated.visitDays.map(d=>d.date),['2027-01-06','2027-01-07','2027-01-08']);
+   assert.ok(migrated.ownedTracks.includes(legacy));
    assert.deepEqual(errors,[]);
    console.log('PASS',width,times.length);
   }catch(err) {

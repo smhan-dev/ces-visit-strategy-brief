@@ -873,6 +873,7 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
   await createKey(key);
   await createKey(key + '.other');
   db.exec("UPDATE outbox SET delivery='pending',due=9999999999999 WHERE revision=1");
+  db.exec("UPDATE inbox_notices SET state='pending',due=9999999999999");
   const counts = await createBackup(directory, copy, key);
   assert.equal(counts.case_events, 2);
   const bytes = readFileSync(copy);
@@ -889,6 +890,8 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
   try {
     assert.equal(restored.prepare('SELECT count(*) n FROM staff').get().n, 0);
     assert.equal(restored.prepare('SELECT count(*) n FROM sessions').get().n, 0);
+    assert.ok(restored.prepare("SELECT count(*) n FROM inbox_notices WHERE state='cancelled'").get().n > 0);
+    assert.equal(restored.prepare("SELECT count(*) n FROM inbox_notices WHERE state='pending'").get().n, 0);
     assert.equal(restored.prepare('SELECT count(*) n FROM staff_roles').get().n, 0);
     assert.equal(restored.prepare("SELECT count(*) n FROM outbox WHERE delivery='pending'").get().n, 0);
     for (const table of [
@@ -1009,7 +1012,12 @@ test('전용 HTTPS 주소에서 허용된 요청과 발신 실패, 인증 쿠키
   const origin = 'https://' + host;
   let rejected = true;
   let code;
-  const mail = resendMailbox('sender@example.org', 'fixture', async (url, options) => {
+  for (const from of ['First <a@example.org>, Other <b@example.org>', 'BNP\r\nBcc: b@example.org', 'a@example.org; b@example.org', 'BNP\u2028Other <a@example.org>'])
+    assert.throws(() => resendMailbox(from, 'fixture'));
+  assert.doesNotThrow(() => resendMailbox('sender@example.org', 'fixture'));
+  const sender = 'BLT & Partners <sender@example.org>';
+  const mail = resendMailbox(sender, 'fixture', async (url, options) => {
+    assert.equal(JSON.parse(options.body).from, sender);
     assert.equal(url, 'https://api.resend.com/emails');
     assert.equal(options.redirect, 'error');
     assert.ok(options.headers['Idempotency-Key'].startsWith('login-'));
@@ -1047,6 +1055,17 @@ test('전용 HTTPS 주소에서 허용된 요청과 발신 실패, 인증 쿠키
   }
   const portal = 'customer';
   const otp = { portal, email: applicant };
+  for (const [forwarded, expected] of [[undefined,403], ['192.0.2.1, 192.0.2.2',403], ['192.0.2.1',200]]) {
+    const status = await new Promise((resolve, reject) => {
+      const check = httpRequest({
+        hostname:'127.0.0.1', port:server.address().port, path:'/api/v1/health',
+        headers: forwarded ? {host, 'x-real-ip':forwarded} : {host},
+      }, res => {res.resume(); resolve(res.statusCode);});
+      check.on('error',reject);
+      check.end();
+    });
+    assert.equal(status, expected);
+  }
   assert.equal((await post('otp', otp, {host:'other.example.org'})).status, 403);
   assert.equal((await post('otp', otp, {origin:'https://other.example.org'})).status, 403);
   assert.equal((await post('otp', otp, {'x-real-ip':'unknown'})).status, 403);
@@ -1061,4 +1080,52 @@ test('전용 HTTPS 주소에서 허용된 요청과 발신 실패, 인증 쿠키
     assert.equal((await post('otp', {portal, email: 'person' + i + '@example.org'})).status, 200);
   assert.equal((await post('otp', otp)).status, 429);
   assert.equal((await post('otp', otp, {'x-real-ip':'192.0.2.2'})).status, 200);
+});
+
+test('신규 신청과 상담 및 투자 알림은 권한별로 전달하고 중복·철회·권한 회수를 반영합니다', async t => {
+  const { db, mail, login, user, manager, share, employee } = await crmFixture(t);
+  const investment = 'invest-review@example.org';
+  const removed = 'former-review@example.org';
+  await employee(investment, ['invest']);
+  await employee(removed, ['assign']);
+  const secondEmail = 'second-notice@example.org';
+  const second = await login(secondEmail);
+  await second('/applications', { ...body, profile: { ...profile, email: secondEmail } });
+  const notices = () => [...mail.messages.values()].filter(m => m.id.startsWith('notice-'));
+  assert.ok(notices().some(m => m.to === reviewer && m.id.startsWith('notice-review-')));
+  const reviewNotices = db.prepare("SELECT COUNT(*) AS n FROM inbox_notices WHERE kind='review' AND state='sent'");
+  assert.equal(reviewNotices.get().n, 1);
+  mail.offline = true;
+  const withdrawn = await second('/applications/' + (await second('/me')).application.id + '/versions', {
+    ...body, expectedRevision: 1, profile: { ...profile, email: secondEmail },
+  });
+  await second('/applications/' + withdrawn.id + '/withdraw', { expectedRevision: 2 });
+  mail.offline = false;
+  await deliverPending(db, mail, Date.now() + 61000);
+  assert.equal(reviewNotices.get().n, 1);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM inbox_notices WHERE kind='review' AND state='cancelled'").get().n, 1);
+  const {id} = await user('/consultations', share);
+  await user('/consultations', share);
+  setRoles(db, removed, ['review']);
+  const unavailable = { async send() { throw Error('offline'); } };
+  await deliverPending(db, unavailable);
+  assert.ok(db.prepare("SELECT COUNT(*) n FROM inbox_notices WHERE state='pending' AND attempts=1").get().n > 0);
+  await deliverPending(db, mail, Date.now() + 61000);
+  const matching = prefix => notices().filter(m => m.id.startsWith(prefix));
+  assert.equal(matching('notice-assign-' + id).length, 1);
+  assert.equal(matching('notice-assign-' + id)[0].to, reviewer);
+  assert.equal(matching('notice-receipt-' + id)[0].to, applicant);
+  assert.equal(matching('notice-invest-').length, 0);
+  await user('/consultations/' + id + '/request-investment', { investment:true });
+  await deliverPending(db, mail);
+  assert.equal(matching('notice-invest-')[0].to, investment);
+  await user('/consultations/' + id + '/withdraw-investment', {});
+  assert.ok((await manager('/admin/consultations')).items.some(row => row.id === id));
+  for (const m of notices()) {
+    assert.ok(!m.body.includes(applicant) && !m.body.includes(profile.company) && !m.body.includes(share.request));
+  }
+  // Simulate a pending retry after consent has been withdrawn.
+  db.exec("UPDATE inbox_notices SET state='pending',due=0 WHERE kind='invest'");
+  await deliverPending(db, mail);
+  assert.equal(db.prepare("SELECT state FROM inbox_notices WHERE kind='invest'").get().state, 'cancelled');
 });

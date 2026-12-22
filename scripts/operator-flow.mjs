@@ -188,6 +188,9 @@ async function checkSharedExternal(customer, team) {
 // A direct choice can be priced even when it does not meet the customer's primary goal.
 async function checkManualReview(customer, team, company) {
   await customer.goto(address + '/brief');
+  // Start the presentation-only scenario without the booth deliberately added in the previous one.
+  await customer.getByText('직접 선택한 활동 1건').click();
+  await click(customer, '직접 선택 해제');
   await customer.locator('[name=days][value="2027-01-06"]').check();
   await customer.locator('[name=days][value="2027-01-07"]').uncheck();
   await click(customer, '입력 내용 확인');
@@ -354,6 +357,11 @@ try {
     await returning.locator('.proposal-verdict h1').waitFor();
     assert.match(await returning.locator('.proposal-verdict h1').innerText(), /산업·기술 탐색|dSPACE/);
     assert.equal(await returning.locator('.pc-stop[data-activity-id="booth-dspace"]').count(), 1);
+    assert.equal(await returning.locator('[data-course="industry"]').getAttribute('aria-pressed'), 'true');
+    await returning.goto(address + '/booths');
+    await returning.locator('#pick-booth-dspace').selectOption('nice');
+    await click(returning, '방문안 다시 계산');
+    assert.equal(await returning.locator('[data-course="direct"]').getAttribute('aria-pressed'), 'true');
     await returning.context().setOffline(true);
     await click(returning, '이 방문안 선택');
     await returning.getByText(/서버 응답을 확인하지 못했습니다/).waitFor();
@@ -388,6 +396,7 @@ try {
     await returning.getByText('투자 검토 요청 접수', { exact: true }).waitFor();
     await check(returning, 'consult-received');
     await click(team, '새로고침');
+    await team.clock.install();
     await team.getByRole('link', { name: /새 상담 [0-9]+건 확인/ }).click();
     await team.locator('.queue-list button').filter({ hasText: company }).click();
     await team.getByText('접수 당시 공유한 방문안').click();
@@ -402,6 +411,10 @@ try {
     await team.getByLabel('후속 업무', { exact: true }).fill('방문 기업 관련 후속 메일 준비');
     await team.getByLabel('예정일 · 한국 시각').fill('2026-12-01');
     await team.getByLabel('상담 내부 메모').fill('검증 준비 내부 기록');
+    const refreshed = team.waitForResponse(response => response.url().endsWith('/api/v1/admin/consultations'));
+    await team.clock.fastForward(61000);
+    assert.equal((await refreshed).status(), 200);
+    assert.equal(await team.getByLabel('상담 내부 메모').inputValue(), '검증 준비 내부 기록');
     await click(team, '처리 내용 저장');
     await team.getByText('처리 이력을 저장했습니다.').waitFor();
     await check(team, 'consultation');
@@ -459,9 +472,12 @@ try {
     );
     await click(returning, '투자 검토 요청 철회');
     await returning.getByText('상담 내역 · 검토 중').waitFor();
-    await team.reload();
-    await team.locator('.work-nav').waitFor();
-    assert.equal(await team.locator('.queue-list button').filter({ hasText: company }).count(), 0);
+    await returning.getByText('투자 검토 요청을 철회했습니다.').waitFor();
+    const removed = team.waitForResponse(response => response.url().endsWith('/api/v1/admin/investments'));
+    await team.clock.fastForward(61000);
+    assert.equal((await removed).status(), 200);
+    await team.locator('.queue-list button').filter({ hasText: company }).waitFor({ state:'detached' });
+    assert.equal(await team.locator('.queue-detail h2').count(), 0);
     await checkManualReview(returning, team, company);
     await returning.goto(address + '/operator');
     await returning.getByRole('heading', { name: '운영자 로그인', exact: true }).waitFor();

@@ -145,7 +145,7 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   const originalKey = JSON.stringify([cesVersion, submitted ?? draft]);
   const storeKey = 'ces2027.course.' + getActiveSlot();
   const chosen = read<{key:string; id:CourseId}>(storeKey);
-  const courseKey = snapshotId([cesVersion, submitted?.requestId ?? draft]);
+  const courseKey = snapshotId([cesVersion, submitted ?? draft]);
   const { days, errors } = submitted ? { days: [], errors: [] } : validateCesTripDraft(draft);
   if (!submitted && errors.length) return empty(errors[0]!.message);
   const request = submitted ?? requestForDays(days, getActiveSlot());
