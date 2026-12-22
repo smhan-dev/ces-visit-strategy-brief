@@ -60,5 +60,5 @@ export function mustVisits() {
   }
   draw();
   box.append(h('label',{class:'ux-field'},'기업명·부스 번호·공식 행사명 검색',input),status,results,picked);
-  return questionRow('필수 방문지 · 선택','선택한 활동을 우선 배정합니다. 입장과 미팅 예약은 별도 확인이 필요합니다.',box);
+  return questionRow('꼭 방문할 곳','원하는 부스나 행사가 있으면 우선 배정합니다. 입장과 미팅 예약은 별도 확인이 필요합니다.',box);
 }

@@ -121,7 +121,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .course-option:only-child {
+  .course-option:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 
@@ -136,8 +136,10 @@
 
   .course-stats {
     gap: 1px 6px;
+    padding-left: 0;
   }
 
+  .course-option:last-child:nth-child(odd) .course-stats { padding-left: 18px; }
   .course-detail {
     display: none;
   }

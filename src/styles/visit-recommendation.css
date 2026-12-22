@@ -109,3 +109,11 @@
 @media(max-width:600px){.scope-rows>div{font-size:15px;gap:4px 10px}}
 .editor-screen .edit-row .ux-expand .ux-picks{grid-template-columns:1fr;max-height:300px;overflow-y:auto}
 .editor-screen .edit-row .ux-expand .ux-picks label{padding:10px;min-height:44px}
+
+.omitted-list { margin: 0; padding: 0; list-style: none; }
+.omitted-list li { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+.omitted-list li p { margin: 4px 0 0; color: var(--muted); line-height: 1.55; }
+.omitted-search input[type=search] { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; }
+.omitted-search .result-pages { flex-wrap: wrap; }
+.pc-final .consult-intro { margin: 24px 0 8px; line-height: 1.6; font-size: 16px; }
+.pc-final .consult-intro + .portal-feedback:empty { display: none; }

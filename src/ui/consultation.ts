@@ -195,7 +195,7 @@ export const consultView: View = (ctx) => {
   if (!demo())
     return frame(
       '상담 안내',
-      '상담 접수는 로컬 미리보기에서 체험할 수 있습니다.',
+      '현재 온라인 상담 신청을 받을 수 없습니다.',
       link('/plan', '최종 방문안'),
     );
   const chosen = read('selection');
@@ -311,11 +311,9 @@ export interface AccessRequest {
   history?: string[];
 }
 const accessKey = 'ces2027-access';
-export function isSharedPreview() {
-  return window.location.origin === 'https://bnp-ces-2027-visit-preview.smhan225.chatgpt.site';
-}
+// Only the local browser tests opt into simulated applications and consultations.
 export function demo() {
-  return !serverMode && (isLocalDemo() || isSharedPreview());
+  return !serverMode && isLocalDemo() && Reflect.get(window, '__CES_TEST_FORMS__') === true;
 }
 export function accessRequest() {
   const a = read(accessKey) as AccessRequest | null;
@@ -415,7 +413,7 @@ export const applicationView: View = (ctx) => {
   if (!demo())
     return frame(
       '방문 계획 신청',
-      '현재 기업 신청은 운영 준비 중입니다.',
+      '현재 온라인 신청을 받을 수 없습니다. 방문안 예시에서 일정과 패스별 입장비를 확인할 수 있습니다.',
       link('/visit-example', '방문안 예시 보기'),
     );
   const a = accessRequest();

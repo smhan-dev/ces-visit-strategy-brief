@@ -34,6 +34,7 @@ import { sourceLink } from './links.js';
 import type { ViewContext } from '../router.js';
 import { getPassChoice, setPassChoice, openPlanDetail } from '../store.js';
 import { h } from './dom.js';
+import { listPages } from './listPages.js';
 import { activityTitle, itinerary, stopPlace, stopSummary } from './visitItinerary.js';
 import { demo, setConsultPlan } from './consultation.js';
 import { moneyNode } from './shared.js';
@@ -231,7 +232,7 @@ export function purchaseConclusion(
     alternatives.length &&
     new Set(alternatives).size === 1 &&
     alternatives[0] !== shortVisit(slot.stop)
-      ? '다른 안의 ' + toHHMM(slot.stop.start) + ' 회차 · ' + alternatives[0]
+      ? '다른 패스에서 선택할 수 있는 발표 · ' + toHHMM(slot.stop.start) + ' ' + alternatives[0]
       : null;
   const sample = getActiveSlot() !== 'own';
   const ordinary =
@@ -671,16 +672,30 @@ export function multiDayResult(
       setStep(2);
       ctx.navigate('/brief');
     };
-    const omissionLines = () =>
-      p.omitted.map((o) =>
-        h(
-          'p',
-          null,
-          sessionTopics[o.id] ? concise(activityTitle(o.id), sessionTopics[o.id]!) : activityTitle(o.id),
-          ' · ',
-          o.reasons.join(' '),
+    function omissionLines() {
+      const list = h('ul', { class: 'omitted-list' });
+      const pages = listPages(list, 12, (entry: Plan['omitted'][number]) =>
+        h('li', null,
+          h('strong', null, activityTitle(entry.id)),
+          h('p', null, entry.reasons.join(' ')),
         ),
       );
+      pages.show(p.omitted, '');
+      if (p.omitted.length <= 12) return list;
+      const search = h('input', {
+        type: 'search',
+        placeholder: '기업명 또는 행사명 검색',
+        'aria-label': '일정에서 빠진 활동 검색',
+        oninput: () => {
+          const query = search.value.trim().toLowerCase();
+          const filtered = p.omitted.filter(({ id }) =>
+            [activityTitle(id), sessionTopics[id]].join(' ').toLowerCase().includes(query),
+          );
+          pages.show(filtered, '검색 조건에 맞는 활동이 없습니다.');
+        },
+      });
+      return h('div', { class: 'omitted-search' }, search, pages.status, list, pages.controls);
+    }
 
     const feedback = h('p', { role: 'alert', class: 'portal-feedback' });
     const choose = async (event: Event) => {
@@ -982,12 +997,16 @@ export function multiDayResult(
               h(
                 'summary',
                 null,
-                firstView ? '제외된 일정 ' + p.omitted.length + '건' : '일정에서 빠진 활동과 사유',
+                '다른 방문 후보와 제외 사유',
               ),
               omissionLines(),
             ),
           ]
         : []),
+      final && serverMode && survey && getActiveSlot() === 'own'
+        ? h('p', { class: 'consult-intro no-print' },
+            '방문할 기업이나 미팅 준비에 관해 BLT & Partners에 상담을 요청할 수 있습니다.')
+        : '',
       serverMode && survey && getActiveSlot() === 'own' ? feedback : '',
       final
         ? h(
@@ -1064,7 +1083,7 @@ export function multiDayResult(
                   ctx.navigate(survey ? '/purpose' : '/brief');
                 })
               : null,
-            comparing && getActiveSlot() !== 'own'
+            comparing && getActiveSlot() !== 'own' && (serverMode || demo())
               ? h(
                   'a',
                   { class: 'phone-only try-own', href: appHref('/apply'), 'data-link': true },
@@ -1108,12 +1127,12 @@ export function multiDayResult(
                 firstView && current.pass && !survey
                   ? null
                   : note(
-                      '가상 의뢰 · ' +
+                      '방문안 예시 · ' +
                         trip.registrationDate +
                         ' 등록 기준 · 행사 자료 ' +
                         CES_DATASET.verifiedAt,
                     ),
-                nav('/apply', '내 방문 계획 신청'),
+                serverMode || demo() ? nav('/apply', '내 방문 계획 신청') : null,
               )
             : null,
         ),
@@ -1143,13 +1162,13 @@ export function multiDayResult(
           ? h(
               'div',
               { class: 'ux-sample no-print' },
-              h('a', { href: appHref('/apply'), 'data-link': true }, '내 방문 계획 신청'),
+              serverMode || demo() ? h('a', { href: appHref('/apply'), 'data-link': true }, '내 방문 계획 신청') : null,
               h(
                 'details',
                 null,
                 h('summary', null, '예시 조건'),
                 note(
-                  '가상 의뢰 · ' +
+                  '방문안 예시 · ' +
                     trip.registrationDate +
                     ' 등록 기준 · 행사 자료 ' +
                     CES_DATASET.verifiedAt,

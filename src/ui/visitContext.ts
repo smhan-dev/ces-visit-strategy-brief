@@ -5,7 +5,7 @@ import type { DateId } from '../engine/types.js';
 import { passFacts } from '../events/ces2027/passFacts.js';
 import { exhibitHours } from '../events/ces2027/visitFacts.js';
 import { h } from './dom.js';
-import { button, choice, group, labels, note, picks, textInput } from './input.js';
+import { button, choice, fieldLabel, labels, note, picks, textInput } from './input.js';
 import { questionRow } from './plannerForm.js';
 import { sourceLink } from './links.js';
 
@@ -42,15 +42,28 @@ export function validatedContext(a:Input, days:Window[]) {
 }
 
 export function travelFields(a:Input, days:Window[], save:()=>void, refresh:()=>void) {
-  const roles = group('참가자 담당 업무 · 복수 선택',
-    picks('attendee-role',labels(profileChoices.jobs),a.attendeeRoles,v=>{a.attendeeRoles=v;refresh();}));
+  const roles = h('details', {
+    class: 'ux-expand attendee-roles',
+    open: Number(a.party) > 1 || a.attendeeRoles.length > 0,
+  },
+    h('summary', null, fieldLabel('참관자 담당 업무', '선택', '복수 선택')),
+    note('신청자와 실제 참관자가 다르거나 여러 부서가 동행하는 경우 선택하십시오.'),
+    picks('attendee-role', labels(profileChoices.jobs), a.attendeeRoles, (values) => {
+      a.attendeeRoles = values;
+      save();
+    }),
+  );
   return [
     questionRow('참관 인원','함께 움직이는 일행을 기준으로 작성합니다.',
       h('div',{class:'ux-pair'},
-        textInput('party-size','본인 포함 인원',a.party,v=>{a.party=v;save();},{type:'number',min:1,max:100,step:1}),
+        textInput('party-size', '전체 인원(명)', a.party, (value) => {
+          a.party = value;
+          if (Number(value) > 1) roles.open = true;
+          save();
+        }, { type: 'number', min: 1, max: 100, step: 1 }),
         choice('first-visit','CES 참관 경험',experience,a.firstVisit,v=>{a.firstVisit=v as VisitContext['firstVisit'];save();})),
       roles),
-    questionRow('이미 잡힌 일정','확정된 미팅이나 이동에 필요한 시간도 포함해 비워 두십시오.',
+    questionRow('기존 일정','미팅이나 이동 등으로 방문할 수 없는 시간을 지정할 수 있습니다.',
       !days.length?note('방문 날짜를 정하면 제외할 시간을 등록할 수 있습니다.'):null,
       a.blockedTimes.map((w,i)=>h('div',{class:'visit-window'},
         choice('hold-date-'+i,'방문일',Object.fromEntries(days.map(d=>[d.date,DATE_SHORT[d.date]])),w.date,v=>{w.date=v;save();}),
@@ -63,7 +76,7 @@ export function travelFields(a:Input, days:Window[], save:()=>void, refresh:()=>
         document.getElementById('hold-start-'+(a.blockedTimes.length-1))?.focus();
       }):null),
     h('details',{class:'ux-expand visit-extra',open:!!(a.total||a.support||a.lodging)},
-      h('summary',null,'전체 출장 예산 · 숙소 · 통역 등 추가 요청'),
+      h('summary',null,fieldLabel('출장 예산과 추가 요청', '선택')),
       note('상담에 참고할 선택 정보입니다. 추천 금액은 1인 추가 입장비를 기준으로 하며, 숙소 경로와 별도 서비스는 자동으로 배정되지 않습니다.'),
       h('div',{class:'ux-pair'},
         textInput('trip-budget','일행 전체 출장 예산 (USD)',a.total,v=>{a.total=v;save();},{inputmode:'decimal',required:false,placeholder:'미정이면 비워 두십시오.'}),
@@ -73,7 +86,11 @@ export function travelFields(a:Input, days:Window[], save:()=>void, refresh:()=>
 }
 export function contextRows(v?:VisitContext, blocked:BlockedTime[]=[]):[string,string][] {
   const rows:[string,string][]=[];
-  if(v)rows.push(['참관 인원',[v.partySize+'명',...v.attendeeRoles,experience[v.firstVisit]].join(' · ')]);
+  if (v) {
+    rows.push(['참관 인원', v.partySize + '명']);
+    if (v.attendeeRoles.length) rows.push(['참관자 업무', v.attendeeRoles.join(' · ')]);
+    if (v.firstVisit !== 'unknown') rows.push(['참관 경험', experience[v.firstVisit]]);
+  }
   if(blocked.length)rows.push(['제외 시간',blocked.map(t=>DATE_SHORT[t.date as DateId]+' '+t.start+'–'+t.end).join(' / ')]);
   if(!v)return rows;
   if(v.totalBudgetUsd!==undefined)rows.push(['전체 출장 예산','$'+v.totalBudgetUsd.toLocaleString('en-US')+' · 일행 전체']);

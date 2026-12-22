@@ -46,6 +46,7 @@ try {
         isMobile: width <= 600,
         hasTouch: width <= 600,
       });
+      await page.addInitScript(() => { window.__CES_TEST_FORMS__ = true; });
       page.setDefaultTimeout(5500);
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.name));

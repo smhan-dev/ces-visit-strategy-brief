@@ -58,8 +58,6 @@
  .customer-shell .pick-list label{padding-inline:1px;gap:12px;border-radius:0}
  .customer-shell .pick-list label:has(:checked){border-color:var(--orange)}
  .customer-shell .ux-picks[data-field=fee] label{font-size:15px}
- .goal-change{border:0;background:transparent;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:#454545;padding:4px 0;cursor:pointer}
- .goal-change[aria-expanded=false]{position:absolute;bottom:2px;right:12px}
  .customer-shell .ux-time{margin:10px 0 0;padding:5px 10px}
  .customer-shell .ux-time>p{padding:3px 0 6px}
  .customer-shell .ux-expand>summary{min-height:46px}
@@ -150,6 +148,12 @@
  .pc-field-stop>a.src-link{display:none}
  .customer-shell .pc-field-stop{padding-block:0 6px;border-bottom:none}
  .customer-shell .pc-field-stop .pc-caption{font-size:14px;color:#585858}
+ .pc-field-stop .field-when { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin:6px 0; }
+ .pc-field-stop .field-when strong { font-variant-numeric:tabular-nums; }
+ .pc-field-stop .field-when span { font-size:14px; color:var(--muted); }
+ .pc-field-stop .field-when .field-location { flex-basis:100%; color:var(--ink); font-size:16px; }
+ .pc-final .route-day > .ux-hint { margin:8px 0 16px; font-size:14px; }
+
  .customer-shell .pc-field-stop h2{font-size:22px;line-height:1.32;letter-spacing:-.032em;margin:9px 0}
  .customer-shell .pc-field-stop p{font-size:16px;line-height:1.55}
  .customer-shell .pc-field-stop .pc-leg{font-size:15px;color:#853608;line-height:1.55;margin:10px 0}

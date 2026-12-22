@@ -165,51 +165,154 @@
 .result-pages {display:flex; flex-wrap:wrap; gap:8px; margin-block:14px;}
 .result-pages button:disabled {opacity:.55; cursor:default;}
 
-.application-wrap .ux-field textarea {
-  resize: vertical;
+
+/* Keep field names and secondary guidance visually distinct in every form. */
+.field-caption {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  line-height: 1.45;
+  letter-spacing: -.02em;
 }
-.application-website .ux-field {
-  margin-block: 8px;
+.field-caption .field-note {
+  color: var(--muted);
+  font: 450 13px/1.45 var(--font-sans);
+  letter-spacing: 0;
 }
-.application-website-result:not(:empty) {
-  margin-top: 12px;
+.field-caption .field-note + .field-note {
+  border-left: 1px solid var(--line);
+  padding-left: 9px;
 }
+.application-form-fields .ux-field textarea { resize: vertical; }
+.application-form-fields .personal-section .applicant-contact {
+  margin: 12px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.application-form-fields .ux-field input[readonly] {
+  background: #f6f6f5;
+  color: #4a4a4a;
+}
+.application-form-fields :is(.ux-section, .ux-field, .ux-group, .ux-pair, .ux-businesses) { min-width: 0; }
+.application-form-fields .personal-section .ux-field:has(#apply-phone) { grid-column: 1 / -1; }
+.application-form-fields .ux-field:has(#apply-phone) input { max-width: 100%; }
+.application-form-fields .ux-pair .ux-field { align-content: start; }
+.application-form-fields .application-website .website-helper { margin: 6px 0 0; border: 0; }
+.application-form-fields .application-website .website-helper > summary {
+  justify-content: flex-start;
+  gap: 9px;
+  min-height: 44px;
+  padding-block: 8px;
+}
+.website-helper > summary::after { order: -1; }
+.application-website > .ux-hint:empty, .website-helper .ux-hint:empty { display: none; }
+.application-website .website-helper .ux-field { margin-block: 8px; }
+.application-website .website-helper .text-action, .application-website-result .text-action {
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.application-form-fields > details[open] .ux-field { margin-top: 16px; }
+.application-form-fields .ux-section .ux-group legend { font-size: 17px; }
+.application-form-fields .ux-picks label {
+  padding: 11px 12px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  min-height: 50px;
+  font-weight: 500;
+}
+.application-form-fields .ux-picks label:has(:checked) {
+  background: #fff5ee;
+  border-color: var(--orange-ui);
+  box-shadow: inset 3px 0 var(--orange);
+  font-weight: 500;
+}
+.application-form-fields .ux-picks { gap: 0 16px; }
+.application-form-fields .ux-picks[data-field='customerGroups'] {
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 0 8px;
+}
+.application-form-fields .ux-error { scroll-margin-block: 100px; }
+.application-form-fields .ux-error:not(:empty) { grid-column: 1 / -1; }
 .application-suggestions {
+  padding: 18px 20px 8px;
+  background: #f6f6f5;
   min-width: 0;
-  padding: 12px 16px;
-  border-left: 2px solid var(--line);
-  background: #f7f7f5;
 }
-.application-suggestions h3 {
-  margin: 0;
-  font-size: var(--fs-m);
+.application-suggestions h3 { font-size: 17px; margin: 0 0 4px; }
+.application-suggestions [role='group'] {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 12px 0 0;
 }
-.application-suggestions [role='group'] + [role='group'] {
-  margin-top: 8px;
+.application-suggestions [role='group'] > strong {
+  font-size: 15px;
+  letter-spacing: -.02em;
 }
 .application-suggestions ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 20px;
-  margin: 0;
+  gap: 6px;
+  min-width: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
-.application-suggestions li {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.application-suggestions .ux-expand { grid-column: 2; }
+.application-suggestions li { margin: 0; min-width: 0; }
+.application-suggestions li button.text-action {
+  min-height: 44px;
+  border: 1px solid #ccc;
+  text-decoration: none;
+  background: var(--white);
+  color: var(--ink);
+  padding: 8px 12px;
+  font: 500 15px/1.4 var(--font-sans);
+  cursor: pointer;
+  text-align: left;
 }
-.application-suggestions li small {
-  display: block;
+.application-suggestions li button.text-action[aria-pressed='true'] {
+  border-color: var(--orange-ui);
+  background: var(--orange-tint);
+  color: #98340f;
+  box-shadow: inset 3px 0 var(--orange-ui);
+}
+.suggestion-reasons { margin-top: 12px; }
+.suggestion-reasons summary {
+  font-size: 14px;
   color: var(--muted);
-  font-size: var(--fs-xs);
+  cursor: pointer;
+  padding-block: 10px;
+  min-height: 44px;
 }
-.application-suggestions [aria-pressed='true'] {
-  text-decoration: underline;
-  text-decoration-color: var(--orange-ui);
-  text-decoration-thickness: 2px;
+.suggestion-reasons p { font-size: 14px; margin-block: 8px; }
+.application-wrap .profile-facts dd { white-space: pre-line; overflow-wrap: anywhere; }
+.application-wrap .profile-facts dd:has(button) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
 }
-.application-wrap .profile-facts dd {
-  white-space: pre-line;
-  overflow-wrap: anywhere;
+.application-wrap .profile-facts dd .text-action {
+  min-width: 44px;
+  margin-block: -9px;
+  text-underline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .application-form-fields .ux-picks[data-field='customerGroups'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .application-suggestions { padding: 15px 14px 6px; }
+  .application-suggestions [role='group'] { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .application-suggestions .ux-expand { grid-column: 1; }
+  .application-wrap .profile-facts dd:has(button) { display: block; }
+  .application-wrap .profile-facts dd .text-action { margin: 0; }
+}
+@media (forced-colors: active) {
+  .application-suggestions li button[aria-pressed='true'] { outline: 2px solid Highlight; }
 }

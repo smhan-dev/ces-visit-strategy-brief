@@ -16,11 +16,11 @@ import { opportunities, type Intent } from '../events/ces2027/intent.js';
 import { CES_DATASET as ds } from '../events/ces2027/program.js';
 import { exhibitHours } from '../events/ces2027/visitFacts.js';
 import type { View } from '../router.js';
-import { read, write, markSubmitted, getDraft, saveDraft, setStep, isSubmitted } from '../store.js';
+import { getActiveSlot, read, write, markSubmitted, getDraft, saveDraft, setStep, isSubmitted } from '../store.js';
 import { h } from './dom.js';
 import { plannerProfile } from './consultation.js';
 import { items, roles, sectors, type Profile } from './applicant.js';
-import { button, choice, group, labels, note, picks, restoreFocus, textInput, type Labels } from './input.js';
+import { button, choice, fieldLabel, group, labels, note, picks, restoreFocus, textInput, type Labels } from './input.js';
 
 const dates = EVENT.supportedDates;
 const publicDays = exhibitHours.map((e) => e.date);
@@ -336,11 +336,20 @@ function picker(
   const values = Object.keys(options);
   const ordered = [...new Set([...front.filter((k) => options[k]), ...values])];
   const subset = (ids: string[]) => Object.fromEntries(ids.map((k) => [k, options[k]!]));
-  const shown = [...new Set([...selected, ...ordered.slice(0, 5)])].slice(0, Math.max(selected.length, 5));
+  // Checked items keep their place while the full list is open, including after a search.
+  const previous = document.getElementById(id + '-search') as HTMLInputElement | null;
+  const expanded = !!previous?.closest('details')?.open;
+  const visibleInputs = previous?.closest('fieldset')?.querySelectorAll<HTMLInputElement>(':scope > .ux-picks input');
+  const visible = expanded && visibleInputs
+    ? Array.from(visibleInputs, (input) => input.value).filter((value) => options[value])
+    : selected;
+  const shown = [...new Set([...ordered.slice(0, 5), ...visible])];
+  const moreSelected = selected.filter((id) => !shown.includes(id)).map((id) => options[id]);
   const box = h('div', { class: 'ux-results' });
   const search = h('input', {
     type: 'search',
-    placeholder: '검색',
+    placeholder: label + ' 검색',
+    value: expanded ? previous?.value : '',
     id: id + '-search',
     'aria-label': label + ' 검색',
     oninput: render,
@@ -360,18 +369,21 @@ function picker(
     'details',
     {
       class: 'ux-expand',
+      open: expanded,
       ontoggle: () => {
-        if (all.open) render();
+        if (all.open && !box.hasChildNodes()) render();
       },
     },
     h('summary', null, label + ' 전체 보기 · 검색'),
     search,
     box,
   );
+  if (expanded) render();
   return group(
-    label + ' · 복수 선택',
+    fieldLabel(label, '복수 선택'),
     picks(id, subset(shown), selected, change),
     ordered.length > shown.length ? all : null,
+    moreSelected.length ? note('추가 선택 · ' + moreSelected.join(', ')) : null,
   );
 }
 export const surveyView =
@@ -449,7 +461,7 @@ export const surveyView =
       return [
         questionRow(
           '방문 날짜',
-          '라스베이거스 현지 기준 · 복수 선택 가능',
+          '여러 날짜를 선택할 수 있습니다. 시간은 라스베이거스 현지 기준입니다.',
           h('div', { class: 'ux-days' }, dayGroup(publicDays)),
           h(
             'div',
@@ -542,9 +554,10 @@ export const surveyView =
                 'details',
                 { class: 'ux-expand', open: !!a.tracks.length },
                 h('summary', null, '보유한 유료 트랙'),
-                picks('tracks', Object.fromEntries(ds.tracks.map((t) => [t.id, t.name])), a.tracks, (v) =>
-                  update({ tracks: v }),
-                ),
+                picks('tracks', Object.fromEntries(ds.tracks.map((t) => [t.id, t.name])), a.tracks, (v) => {
+                  a.tracks = v;
+                  save();
+                }),
               )
             : null,
         ),
@@ -617,9 +630,10 @@ export const surveyView =
           ),
           group(
             '구매한 별도 티켓',
-            picks('tickets', Object.fromEntries(receipts.map((t) => [t.id, t.facts.title])), a.tickets, (v) =>
-              update({ tickets: v }),
-            ),
+            picks('tickets', Object.fromEntries(receipts.map((t) => [t.id, t.facts.title])), a.tickets, (v) => {
+              a.tickets = v;
+              save();
+            }),
           ),
         ),
         note(a.date + ' 등록 기준'),
@@ -692,7 +706,7 @@ export const surveyView =
           const valid=ids.filter(k=>Object.hasOwn(options,k)).slice(0,5);
           if(!valid.length)return null;
           return h('div',null,h('strong',null,label),h('div',{class:'idea-list'},
-            valid.map(k=>h('button',{type:'button','aria-pressed':String(active.includes(k)),
+            valid.map(k=>h('button',{type:'button',id:'idea-'+i+'-'+label.replaceAll(' ', '-')+'-'+k,'aria-pressed':String(active.includes(k)),
               title:suggestions.reasons[k],onclick:()=>apply(k)}, options[k]))));
         };
         const toggle=(list:string[],key:string)=>list.includes(key)?list.filter(v=>v!==key):[...list,key];
@@ -713,9 +727,9 @@ export const surveyView =
           sales && suggest('목표 시장',visitMarkets,labels(markets),g.markets,k=>set({marketFree:false,markets:toggle(g.markets,k)})),
         ].filter((v):v is HTMLDivElement=>!!v);
         ideas.hidden=groups.length===0;
-        ideas.replaceChildren(h('h3',null,'입력 내용과 관련된 선택지'),note('해당하는 항목을 선택하십시오. 다시 누르면 선택이 해제됩니다.'),...groups);
+        ideas.replaceChildren(h('h3',null,'추천 분야'),note('선택한 항목을 방문안에 반영합니다.'),...groups);
       };
-      const narrative=h('textarea',{id:'visit-note',rows:3,maxLength:600,value:a.travel.note,
+      const narrative=h('textarea',{id:'visit-note',rows:3,maxLength:600,value:a.travel.note,required:a.goals.some((goal) => goal.kind === 'custom'),
         placeholder:'예) 미국 물류센터에서 사용하는 운반 로봇과 휴머노이드의 작업 범위를 비교하고 싶습니다.',
         oninput:()=>{a.travel.note=narrative.value;save();ideaRefreshers.forEach(refresh=>refresh());}});
       ideaRefreshers.add(refreshIdeas);
@@ -745,33 +759,16 @@ export const surveyView =
           : null,
         questionRow(
           i ? '목적 선택' : '주요 목적',
-          i ? '' : '다른 목적은 아래에서 추가할 수 있습니다.',
+          i ? '' : '가장 중요한 목적을 먼저 선택하십시오. 다른 목적은 아래에서 추가할 수 있습니다.',
           picks('goal-' + i, purposes, [g.kind], (v) => set(aim(g.businessId, v[0])), true),
-          g.kind
-            ? h(
-                'button',
-                {
-                  type: 'button',
-                  class: 'phone-only goal-change',
-                  'aria-expanded': 'false',
-                  onclick: (ev: Event) => {
-                    const control = ev.currentTarget as HTMLButtonElement;
-                    const expanded = control.getAttribute('aria-expanded') !== 'true';
-                    control.setAttribute('aria-expanded', String(expanded));
-                    control.textContent = expanded ? '선택지 접기' : '목적 변경';
-                  },
-                },
-                '목적 변경',
-              )
-            : null,
         ),
         family && Object.keys(family[1]).length > 1
           ? choice('sub-' + i, sales ? '만나고 싶은 상대' : '세부 목적', family[1] as Labels, g.goal, (k) =>
               set({ ...aim(g.businessId, g.kind), goal: k }),
             )
           : null,
-        !i ? questionRow('현장에서 확인할 내용', '사업 설명과 방문 목표에 맞는 항목을 제안합니다. 직접 선택한 항목을 추천에 반영합니다.',
-          h('label',{class:'ux-field'},'방문 목표 · '+(g.kind==='custom'?'필수':'선택'),narrative)) : null,
+        !i ? questionRow('방문 목표', '기업 정보와 작성하신 내용을 바탕으로 관련 분야를 제안합니다.',
+          h('label', { class: 'ux-field' }, fieldLabel('현장에서 확인할 내용', a.goals.some((goal) => goal.kind === 'custom') ? '필수' : '선택'), narrative)) : null,
         scope ? note(scope) : null,
         g.kind==='general'?note('주요 전시와 발표를 폭넓게 둘러보는 일정을 제안합니다. 관심 분야가 있다면 방문 목적을 추가할 수 있습니다.'):null,
         ideas,
@@ -837,7 +834,7 @@ export const surveyView =
         standards.length
           ? choice(
               'standard-' + i,
-              '필수 기술 규격',
+              fieldLabel('기술 규격 제한', '선택'),
               labels(standards),
               g.standard,
               (v) => set({ standard: v }),
@@ -848,7 +845,7 @@ export const surveyView =
         canSpecifyUse
           ? choice(
               'use-' + i,
-              '필수 적용 환경',
+              fieldLabel('제품 사용 환경', '선택'),
               environments,
               useCode(g.requiredUse ?? ''),
               (v) => set({ requiredUse: v }),
@@ -902,13 +899,15 @@ export const surveyView =
       });
       const days=daysFor(a);
       const ctxInfo=validatedContext(a.travel,days);
+      const travelSummary = contextRows(ctxInfo.visitContext,ctxInfo.blockedTimes);
       const tickets=a.tickets.map(id=>receiptsName(id)).join(' · ');
       return [
         questionRow('추천 방향','선택한 목적과 분야를 기준으로 부스와 프로그램을 찾습니다.',
-          rows([['기업',p.company],...goalLines,...contextRows(ctxInfo.visitContext,ctxInfo.blockedTimes)]),
+          rows([['기업',p.company],...goalLines,...travelSummary.filter(([label])=>label==='방문 목표')]),
           button('방문 목적·분야 수정',()=>ctx.navigate('/purpose'))),
         questionRow('방문 조건','라스베이거스 현지 시각 기준입니다.',rows([
           ['방문일',a.unknown?'미정 · '+(a.count||'1')+'일 제안':a.windows.map(w=>dateNames[w.date]+' '+({full:'종일',am:'오전',pm:'오후'}[w.range]??w.start+'–'+w.end)).join(' / ')],
+          ...travelSummary.filter(([label])=>label!=='방문 목표'),
           ['입장권',({standard:'Standard 보유',premium:'Premium 보유',unknown:'보유 여부 확인 필요',none:'미구매'} as Labels)[a.pass]!],
           ['추가 티켓',tickets],['유료 트랙',a.pass==='standard'?a.tracks.join(' · '):''],
           ['대표단 초청',({none:'없음',reviewing:'검토 중',secured:'확보'} as Labels)[a.delegation]!],
@@ -980,6 +979,7 @@ export const surveyView =
     }
     draw();
     const title = review ? '참관 계획 확인' : purpose ? '방문 목적' : '방문 조건';
+    const example = getActiveSlot() !== 'own';
     const savedAppointments = getDraft().targets;
     const companyTargets = new Map(
       CES_COMPANY_CATALOG.registrations
@@ -1105,8 +1105,8 @@ export const surveyView =
             h(
               'div',
               { class: 'ux-form-actions' },
-              button(review?'이전 단계':purpose ? '신청 내역' : '방문 목적 수정', () =>
-                ctx.navigate(review?'/brief':purpose ? '/apply' : '/purpose'),
+              button(review ? '이전 단계' : purpose ? (example ? '행사 소개' : '신청 내역') : '방문 목적 수정', () =>
+                ctx.navigate(review ? '/brief' : purpose ? (example ? '/' : '/apply') : '/purpose'),
               ),
               h(
                 'button',

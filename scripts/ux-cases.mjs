@@ -16,6 +16,7 @@ try {
         hasTouch: width === 390,
         deviceScaleFactor: width === 390 ? 1 : 0.75,
       });
+      await page.addInitScript(() => { window.__CES_TEST_FORMS__ = true; });
       page.setDefaultTimeout(process.env.UX_BASE ? 15000 : 5500);
       page.on('pageerror', (e) => errors.push(e.name));
       const $ = (s) => page.locator(s),
@@ -139,7 +140,7 @@ try {
           assert.doesNotMatch(recommendation, /구매를 권합니다|BNP 추천/);
           if (scenario === 'unpriced') {
             assert.match(recommendation, /가격 확인/);
-            assert.match(await $('.shared-visits').innerText(),width<=600?/모든 패스에서 같은 일정/:/모든 안에 포함/);
+            assert.match(await $('.shared-visits').innerText(),width<=600?/모든 패스에서 같은 일정/:/패스를 바꿔도 같은 일정/);
             assert.equal(await $('.pass-row').count(), 2);
             await $('[data-pass-choice=premium]').click();
             assert.match(await $('.pc-selected').innerText(), /차액 확인 필요/);

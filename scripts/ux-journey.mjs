@@ -15,6 +15,7 @@ try {
       deviceScaleFactor: width > 1000 ? 0.72 : 1,
       forcedColors: width === 768 ? 'active' : 'none',
     });
+    await page.addInitScript(() => { window.__CES_TEST_FORMS__ = true; });
     page.setDefaultTimeout(process.env.UX_BASE ? 12000 : 4500);
     page.on('pageerror', (e) => errors.push(e.message.slice(0, 80)));
     const $ = (s) => page.locator(s),

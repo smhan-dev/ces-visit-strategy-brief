@@ -7,9 +7,16 @@ export function button(text: string, fn: () => void, primary = false) {
     text,
   );
 }
+export function fieldLabel(title: string, ...notes: string[]) {
+  return h('span', { class: 'field-caption' },
+    h('span', null, title),
+    notes.map((text) => h('small', { class: 'field-note' }, text)),
+  );
+}
+
 export function textInput(
   id: string,
-  label: string,
+  label: Child,
   value: string,
   update: (v: string) => void,
   attrs: Record<string, unknown> = {},
@@ -28,7 +35,7 @@ export function textInput(
 export const labels = (values: string[]) => Object.fromEntries(values.map((v) => [v, v]));
 export function choice(
   id: string,
-  label: string,
+  label: Child,
   items: Labels,
   current: string,
   change: (v: string) => void,
@@ -50,6 +57,7 @@ export function picks(
   change: (v: string[]) => void,
   single = false,
 ) {
+  let current = selected;
   return h(
     'div',
     { class: 'ux-picks' + (Object.keys(items).length > 4 ? ' pick-list' : ''), 'data-field': name },
@@ -59,8 +67,11 @@ export function picks(
         name,
         value: id,
         checked: selected.includes(id),
-        onchange: () =>
-          change(single ? [id] : input.checked ? [...selected, id] : selected.filter((x) => x !== id)),
+        onchange: () => {
+          current = single ? [id] : input.checked ? [...current, id] : current.filter((x) => x !== id);
+          input.focus({ preventScroll: true });
+          change(current);
+        },
       });
       const date = name === 'days' ? label.match(/^(\d+\/\d+)\((.)\)$/) : null;
       return h(
@@ -75,15 +86,31 @@ export function picks(
 export function group(label: Child, ...children: Child[]) {
   return h('fieldset', { class: 'ux-group' }, h('legend', null, label), children);
 }
+// A dependent question may change height above the control that was just used.
 export function restoreFocus(action: () => void) {
-  const el = document.activeElement as HTMLInputElement | null;
+  const previous = document.activeElement;
+  if (!(previous instanceof HTMLElement) || previous === document.body) {
+    action();
+    return;
+  }
+  const top = previous.getBoundingClientRect().top;
+  const results = previous.closest('.ux-results');
+  const offset = results?.scrollTop;
   action();
-  if (!el) return;
-  if (el.id) document.getElementById(el.id)?.focus({ preventScroll: true });
-  else if (el.name)
-    Array.from(document.getElementsByName(el.name))
-      .find((e) => (e as HTMLInputElement).value === el.value)
-      ?.focus({ preventScroll: true });
+  if (previous.isConnected) return;
+  const next = previous.id
+    ? document.getElementById(previous.id)
+    : previous instanceof HTMLInputElement && previous.name
+      ? Array.from(document.getElementsByName(previous.name)).find(
+          (node) => node instanceof HTMLInputElement && node.value === previous.value,
+        )
+      : null;
+  if (!next || !next.getClientRects().length) return;
+  const list = next.closest('.ux-results');
+  if (list && offset !== undefined) list.scrollTop = offset;
+  next.focus({ preventScroll: true });
+  const delta = next.getBoundingClientRect().top - top;
+  if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
 }
 export function note(text: string) {
   return h('p', { class: 'ux-hint' }, text);

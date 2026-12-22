@@ -1,3 +1,5 @@
+import { serverMode } from '../api/client.js';
+import { demo } from './consultation.js';
 import { directorySearch } from './directory.js';
 import { EVENT } from '../config.js';
 import { DATE_LABELS } from '../data/labels.js';
@@ -56,11 +58,11 @@ export const programView: View = (ctx) => {
               h('summary', null, '일정·입장 근거'),
               sourceLink('회차 원문', activity.facts.sources[0]!.url),
               activity.facts.sources.slice(1).map(s => sourceLink(s.label, s.url)))),
-          h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => {
+          serverMode || demo() ? h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => {
             selection = { id: activity.id, date: timing.date };
             setActiveSlot('own');
             ctx.navigate('/brief');
-          }}, '방문 계획에 담기'))
+          }}, '방문 계획에 담기') : null)
       ));
     }
     if (!matches.length) result.append(h('p', null, '조건에 맞는 회차가 없습니다. 날짜나 검색어를 변경할 수 있습니다.'));

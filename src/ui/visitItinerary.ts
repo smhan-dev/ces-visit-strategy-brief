@@ -188,16 +188,14 @@ export function itinerary(
       const a = activities.get(st.activityId)!;
       const status = h('span', { role: 'status' });
       fieldStop.replaceChildren(
-        h('span', { class: 'pc-caption' }, '현장 방문 순서 · ' + st.number + ' / ' + option.stops.length),
+        h('span', { class: 'pc-caption' }, '방문 순서 ' + st.number + ' / ' + option.stops.length),
         h('h2', null, displayTitle(st)),
         h(
           'p',
-          null,
-          rangeText(st.start, st.end),
-          ' · ',
-          stopTimeLabel(st.timeKind),
-          ' · ',
-          venueText(a),
+          { class: 'field-when' },
+          h('strong', null, rangeText(st.start, st.end)),
+          h('span', null, stopTimeLabel(st.timeKind)),
+          h('span', { class: 'field-location' }, venueText(a)),
         ),
         h(
           'div',

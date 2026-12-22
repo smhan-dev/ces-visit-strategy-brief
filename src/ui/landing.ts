@@ -1,5 +1,6 @@
 import { sourceLink } from './links.js';
-import { concise } from './phone.js';
+import { serverMode } from '../api/client.js';
+import { demo } from './consultation.js';
 import { BRAND } from '../config.js';
 import { appHref } from '../base.js';
 import type { View } from '../router.js';
@@ -29,6 +30,7 @@ export interface EventIntroduction {
 
 export function eventLanding(event: EventIntroduction): View {
   return () => {
+    const available = serverMode || demo();
     const photo = event.photo;
     const past = event.pastEdition;
     const year = event.name.match(/ \d{4}$/)?.[0] ?? '';
@@ -116,30 +118,21 @@ export function eventLanding(event: EventIntroduction): View {
             h(
               'div',
               null,
-              h('h2', { id: 'apply-title' }, '맞춤 방문 계획'),
+              h('h2', { id: 'apply-title' }, '기업 맞춤 참관 계획'),
               h(
                 'p',
                 null,
-                concise(
-                  '방문 목적에 맞는 전시와 발표를 확인하고, 일정과 패스별 입장비를 비교하십시오.',
-                  '관심 분야에 맞는 전시와 발표, 동선과 입장비를 안내합니다.',
-                ),
+                'BLT & Partners는 기업의 해외 시장 조사를 지원합니다. 방문 목적에 맞는 전시와 발표를 찾아 일정과 패스별 입장비를 안내합니다.',
               ),
             ),
             h(
               'div',
               { class: 'event-actions' },
-              h(
-                'a',
-                {
-                  class: 'btn btn-primary',
-                  href: appHref('/apply'),
-                  'aria-label': '방문 계획 신청',
-                  'data-link': true,
-                },
-                '방문 계획 신청',
-              ),
-              h('a', { href: appHref(event.example.path), 'data-link': true }, event.example.label),
+              available
+                ? h('a', { class: 'btn btn-primary', href: appHref('/apply'), 'data-link': true, 'aria-label': '방문 계획 신청' }, '방문 계획 신청')
+                : null,
+              h('a', { class: available ? undefined : 'btn btn-primary', 'aria-label': event.example.label, href: appHref(event.example.path), 'data-link': true }, event.example.label),
+              available ? null : h('span', { class: 'ux-hint' }, '현재 온라인 신청을 받을 수 없습니다.'),
             ),
           ),
         ),

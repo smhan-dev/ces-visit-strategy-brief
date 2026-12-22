@@ -61,6 +61,7 @@ function clipboardStub(mode) {
 async function newPage(width, height, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, locale: 'ko-KR', deviceScaleFactor: opts.scale || 1, reducedMotion: opts.reducedMotion || 'no-preference' });
   if (!process.env.E2E_NO_PROXY_FONT && !opts.noProxyFont) await useHangulProxy(ctx);
+  await ctx.addInitScript(() => { window.__CES_TEST_FORMS__ = true; });
   await ctx.addInitScript(clipboardStub, opts.clipboard || 'ok');
   // Existing planner regressions start with an approved customer. The admission journey below starts empty.
   if (!opts.newApplicant) await ctx.addInitScript(prefix => {

@@ -4,7 +4,7 @@ import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { isSubmitted, setStep } from '../store.js';
-import { plannerProfile, isLocalDemo } from './consultation.js';
+import { plannerProfile } from './consultation.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
 import { sourceLink } from './links.js';
@@ -35,7 +35,8 @@ export function plannerSteps(
       ? 2
       : steps.findIndex(([href]) => href === (path==='/review'?'/brief':path));
   return steps.map(([href, stepLabel], i) => {
-    const label = href === '/plan' && planLabel ? planLabel : stepLabel;
+    const label = path === '/review' && href === '/brief' ? '입력 확인'
+      : href === '/plan' && planLabel ? planLabel : stepLabel;
     const current = i === active;
     const section = i === 0 ? 2 : 1;
     const locked = !submitted && (i >= 2 || (i === 1 && active === 0));
@@ -120,21 +121,6 @@ function footer(path: string) {
                   { class: 'foot-links' },
                   h('a', { href: appHref('/tour'), 'data-link': true }, '부스·발표 동선 예시'),
                   serverMode ? h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역') : null,
-                  isLocalDemo()
-                    ? h('a', { href: appHref('/operator'), 'data-link': true }, serverMode ? '운영자 로그인' : '운영자 미리보기')
-                    : null,
-                  isLocalDemo() && path === '/'
-                    ? h(
-                        'button',
-                        {
-                          type: 'button',
-                          class: 'mobile-preview',
-                          onclick: () =>
-                            window.open(appHref('/'), '_blank', 'popup,width=390,height=844,noopener'),
-                        },
-                        '모바일 크기로 처음부터 보기',
-                      )
-                    : null,
                 )
               : null,
           ),
@@ -145,7 +131,7 @@ function footer(path: string) {
 }
 
 export function layout(path: string, content: Node, navigation?: HTMLElement): Node {
-  const intro = path === '/' || path === '/apply';
+  const intro = path === '/' || path === '/apply' || path === '/consult' || path === '/program';
   const operator = path === '/operator' || path.startsWith('/operator/');
   const nav = operator
     ? h(
@@ -174,7 +160,7 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
     h('a', { class: 'skip-link', href: '#main' }, '본문 바로가기'),
     h(
       'header',
-      { class: 'site-header' + (intro ? ' intro-header on-ink' : operator ? ' on-ink' : '') },
+      { class: 'site-header' + (intro ? ' intro-header' : operator ? ' on-ink' : '') },
       h(
         'div',
         { class: 'wrap header-inner' },
@@ -188,10 +174,18 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
           },
           h('span', { class: 'wordmark' }, BRAND.operatorName),
           intro
-            ? null
+            ? h('span', { class: 'product' }, 'CES 2027')
             : h('span', { class: 'product' }, operator ? (serverMode ? 'CES 운영 관리' : 'CES 운영자 미리보기') : BRAND.productName),
         ),
-        intro ? null : nav,
+        intro
+          ? h('nav', { class: 'intro-links', 'aria-label': '참관 안내' },
+              path === '/program' ? h('a', { href: appHref('/'), 'data-link': true }, '행사 소개')
+                : h('a', { href: appHref('/program'), 'data-link': true }, '전체 일정'),
+              path !== '/apply' && serverMode
+                ? h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역')
+                : null,
+            )
+          : nav,
       ),
     ),
     h('main', { id: 'main' }, content),

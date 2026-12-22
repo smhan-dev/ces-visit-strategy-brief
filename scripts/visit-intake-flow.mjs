@@ -21,6 +21,14 @@ try {
     await page.screenshot({path:out+'/'+width+'-'+stage+'.png',fullPage:true});
   };
   try {
+   // Customer-facing static pages must never simulate approval, even on localhost.
+   await page.goto(address+'/');
+   assert.equal(await $('.event-actions a[href="/apply"]').count(), 0);
+   await page.goto(address+'/apply');
+   assert.equal(await $('#apply-company').count(), 0);
+   assert.match(await $('main').innerText(), /현재 온라인 신청을 받을 수 없습니다/);
+   assert.doesNotMatch(await $('body').textContent(), /체험|검수용|운영자 미리보기|접수 완료/);
+   await page.addInitScript(() => { window.__CES_TEST_FORMS__ = true; });
    await page.goto(address+'/');
    assert.equal(await $('.footer-brand').getAttribute('href'), 'https://bnpvc.com/');
    await click('방문안 예시 보기');
@@ -46,6 +54,15 @@ try {
    await $('#website-extract').fill('물류 로봇을 개발합니다.');
    await click('설명으로 분야 찾기');
    for(const code of ['S03','R01','P041']) await $('#suggest-0-'+code).click();
+   // Dependent item lists must not push the active role away from the user's pointer.
+   const role = $('[name=roles-0][value=R03]');
+   await role.evaluate(input => input.scrollIntoView({block:'center'}));
+   const roleTop = (await role.boundingBox()).y;
+   for (const checked of [true, false]) {
+     await role.setChecked(checked);
+     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+     assert.ok(Math.abs((await role.boundingBox()).y - roleTop) <= 2, '사업 역할의 선택 위치 유지');
+   }
    await $('#stage').selectOption('고객 실증');
    await $('[name=customerGroups][value=기업]').check();
    await check('profile');

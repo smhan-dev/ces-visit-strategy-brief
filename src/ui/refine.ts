@@ -13,7 +13,7 @@ import type { CourseId } from '../events/ces2027/courses.js';
 import type { View, ViewContext } from '../router.js';
 import { getActiveSlot, getDraft, saveDraft, read, write } from '../store.js';
 import { h } from './dom.js';
-import { button, choice, note, picks, textInput, type Labels } from './input.js';
+import { button, choice, note, picks, restoreFocus, textInput, type Labels } from './input.js';
 import { companyCards } from './companyCards.js';
 import { commitDates, surveyRequest, surveySummary } from './survey.js';
 import { activityTitle } from './visitItinerary.js';
@@ -391,8 +391,7 @@ export const visitEditor: View = (ctx) => {
               names.forEach((n) => exclusions.delete(n.id));
           }
           update();
-          draw();
-          document.getElementById('pick-' + a.id)?.focus({ preventScroll: true });
+          restoreFocus(draw);
         }
         const admission = a.facts.access;
         const time = a.facts.timing;
@@ -477,7 +476,8 @@ export const visitEditor: View = (ctx) => {
             names.length > 1 && target
               ? h(
                   'details',
-                  { class: 'ux-expand', open: target.refId !== a.id },
+                  { class: 'ux-expand', open: target.refId !== a.id ||
+                    document.activeElement?.getAttribute('name') === 'occupant-' + a.id },
                   h(
                     'summary',
                     null,
@@ -510,7 +510,7 @@ export const visitEditor: View = (ctx) => {
                     if (v === 'yes') draft.confirmedAccess.push(a.id);
                     if (v === 'no') draft.deniedAccess.push(a.id);
                     update();
-                    if (external != null) draw();
+                    if (external != null) restoreFocus(draw);
                   },
                   '미확인',
                   false,

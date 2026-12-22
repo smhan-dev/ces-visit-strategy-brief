@@ -114,7 +114,7 @@ function summary({id, trip}: Results[number]): CourseChoice {
   return {
     id, label: courseNames[id], description: id === 'direct'
       ? '방문 목적과 직접 지정한 활동을 우선합니다.'
-      : courseDescription(id, stops),
+      : id === 'business' ? '현장에서 거래 조건을 확인할 기업을 살펴봅니다.' : courseDescription(id, stops),
     stops: stops.map(s => {
       const purpose = id !== 'business' ? '' : s.courseBasis === 'role' ? '거래 조건 문의 · '
         : s.courseBasis === 'product' ? '제품 비교 · ' : '';
