@@ -42,6 +42,26 @@ async function open(width, path) {
   return page;
 }
 
+async function checkEmailChange(page, width, admin) {
+  const email = page.getByLabel('업무 이메일');
+  const code = page.getByLabel('인증번호 8자리');
+  await email.fill('before-' + width + '@example.org');
+  await click(page, '인증번호 받기');
+  await code.fill('123');
+  if (admin) await page.getByLabel('운영자 비밀번호').fill('fixture');
+  assert.ok(await email.isEditable());
+  await email.fill('after-' + width + '@example.org');
+  assert.equal(await code.count(), 0);
+  assert.ok(await email.evaluate(input => input === document.activeElement));
+  await click(page, '인증번호 받기');
+  assert.equal(await code.inputValue(), '');
+  if (admin) assert.equal(await page.getByLabel('운영자 비밀번호').inputValue(), '');
+  await code.fill('123');
+  await click(page, '인증번호 다시 받기');
+  assert.equal(await code.inputValue(), '');
+  await email.clear();
+}
+
 async function login(page, email, admin = false) {
   await page.getByLabel('업무 이메일').fill(email);
   await click(page, '인증번호 받기');
@@ -254,6 +274,8 @@ try {
     const team = await open(width, '/operator');
     await customer.getByLabel('업무 이메일').waitFor();
     await check(customer, 'login');
+    await checkEmailChange(customer, width, false);
+    await checkEmailChange(team, width, true);
     assert.equal(await customer.getByRole('link', { name: '개인정보 처리방침' }).getAttribute('href'), 'https://example.org/privacy');
     await login(customer, email);
     await customer.locator('#apply-company').fill(company);

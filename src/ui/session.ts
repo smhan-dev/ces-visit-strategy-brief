@@ -71,47 +71,54 @@ export function login(portal: Portal): View {
     });
     const send = h('button', { type: 'submit', class: 'btn btn-primary' }, '인증번호 받기');
     const feedback = h('p', { role: 'status', class: 'ux-hint' });
-    let challengeId = '';
+    let challenge: { id: string; email: string } | undefined;
     const field = (label: string, input: HTMLInputElement) => h('label', { class: 'ux-field' }, label, input);
-    const enterEmail = () => {
-      challengeId = '';
-      email.readOnly = false;
+    const codeField = field('인증번호 8자리', code);
+    const passwordField = field('운영자 비밀번호', password);
+    const resend = button('인증번호 다시 받기', () => {
+      if (send.disabled) return;
+      resetChallenge();
+      form.requestSubmit();
+    });
+    function resetChallenge() {
+      challenge = undefined;
       code.value = password.value = '';
+      codeField.remove();
+      passwordField.remove();
+      resend.remove();
       send.textContent = '인증번호 받기';
-      feedback.textContent = '';
-      form.replaceChildren(field('업무 이메일', email), send, feedback);
-      if (form.isConnected) email.focus();
-    };
+    }
+    function emailChanged() {
+      if (!challenge || email.value === challenge.email) return;
+      resetChallenge();
+      feedback.textContent = '변경한 이메일로 인증번호를 다시 받으십시오.';
+    }
+    email.addEventListener('input', emailChanged);
+    email.addEventListener('change', emailChanged);
     const form = h('form', {
       class: 'ux-form',
       onsubmit: async (e: Event) => {
         e.preventDefault();
         if (send.disabled) return;
+        emailChanged();
         send.disabled = true;
+        email.readOnly = true;
         try {
-          if (!challengeId) {
-            email.readOnly = true;
+          if (!challenge) {
+            const address = email.value;
             feedback.textContent = '인증번호를 발송하고 있습니다.';
-            const result = await api<{ challengeId: string }>('/auth/otp', { portal, email: email.value });
-            challengeId = result.challengeId;
+            const result = await api<{ challengeId: string }>('/auth/otp', { portal, email: address });
+            challenge = { id: result.challengeId, email: address };
             send.textContent = staff ? '운영자 로그인' : '신청 내역 확인';
-            const back = button('주소 변경 또는 번호 다시 받기', () => {
-              if (!send.disabled) enterEmail();
-            });
-            form.replaceChildren(
-              field('업무 이메일', email),
-              field('인증번호 8자리', code),
-              ...(staff ? [field('운영자 비밀번호', password)] : []),
-              send,
-              back,
-              feedback,
-            );
+            send.before(codeField);
+            if (staff) send.before(passwordField);
+            send.after(resend);
             feedback.textContent = '업무 이메일로 받은 최신 인증번호를 5분 안에 입력하십시오. 메일이 보이지 않으면 스팸함을 확인하십시오.';
             code.focus();
           } else {
             await api('/auth/verify', {
               portal,
-              challengeId,
+              challengeId: challenge.id,
               code: code.value,
               ...(staff ? { password: password.value } : {}),
             });
@@ -120,15 +127,15 @@ export function login(portal: Portal): View {
             if (form.isConnected) ctx.rerender({ focusMain: true });
           }
         } catch (err) {
-          if (!challengeId) email.readOnly = false;
           feedback.textContent = errorText(err);
-          if (staff && challengeId) feedback.textContent += ' 새 번호를 요청한 뒤 다시 시도하십시오.';
+          if (staff && challenge) feedback.textContent += ' 새 번호를 요청한 뒤 다시 시도하십시오.';
         } finally {
+          email.readOnly = false;
           send.disabled = false;
         }
       },
     });
-    enterEmail();
+    form.append(field('업무 이메일', email), send, feedback);
     const title = staff ? '운영자 로그인' : '방문 계획 신청 및 조회';
     return {
       title,
