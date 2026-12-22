@@ -329,7 +329,7 @@ export function plannerProfile(): Profile | null {
   if (getActiveSlot() !== 'visit-example') return approvedProfile();
   return {
     ...blank('한빛로보틱스 (가상)'),
-    job: '사업개발·영업',
+    job: '사업개발',
     businesses: [{
       id: 'visit-example', sector: 'S03', item: 'P041', roles: ['R01'],
       description: '물류센터에서 사용하는 운반 로봇을 개발합니다.',

@@ -1,4 +1,4 @@
-import { profileChoices, type BlockedTime, type VisitContext } from '../api/contracts.js';
+import { jobOptions, type BlockedTime, type VisitContext } from '../api/contracts.js';
 import { DATE_SHORT } from '../data/labels.js';
 import type { DateId } from '../engine/types.js';
 
@@ -48,7 +48,7 @@ export function travelFields(a:Input, days:Window[], save:()=>void, refresh:()=>
   },
     h('summary', null, fieldLabel('참관자 담당 업무', '선택', '복수 선택')),
     note('신청자와 실제 참관자가 다르거나 여러 부서가 동행하는 경우 선택하십시오.'),
-    picks('attendee-role', labels(profileChoices.jobs), a.attendeeRoles, (values) => {
+    picks('attendee-role', labels(jobOptions(a.attendeeRoles)), a.attendeeRoles, (values) => {
       a.attendeeRoles = values;
       save();
     }),

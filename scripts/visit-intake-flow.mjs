@@ -43,7 +43,7 @@ try {
    await $('#apply-english-name').fill('Maru Logistics Lab');
    await $('#apply-person').fill('김예시');
    await $('#apply-email').fill('visit@example.org');
-   await $('#apply-job').selectOption('사업개발·영업');
+   await $('#apply-job').selectOption('사업개발');
    await click('기업 특성 입력');
    assert.ok(await $('#apply-position').evaluate(el=>el.validity.valueMissing));
    await $('#apply-position').fill('사업개발팀 팀장');

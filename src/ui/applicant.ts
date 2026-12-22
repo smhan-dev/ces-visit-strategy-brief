@@ -1,5 +1,5 @@
 import { serverMode } from '../api/client.js';
-import { profileChoices, type Profile } from '../api/contracts.js';
+import { jobOptions, profileChoices, type Profile } from '../api/contracts.js';
 import { suggestVisit } from '../data/visitSuggestions.js';
 import { menus } from '../data/profileMenus.js';
 import { profileVocabulary as v } from '../headless/profile.js';
@@ -546,7 +546,7 @@ export function profileForm(
             choice(
               'apply-job',
               fieldLabel('담당 업무', '필수'),
-              labels(profileChoices.jobs),
+              labels(jobOptions([p.job])),
               p.job,
               (k) => {
                 p.job = k;

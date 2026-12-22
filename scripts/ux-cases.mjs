@@ -78,7 +78,7 @@ try {
         await $('#apply-company').fill('예시 기업');
         await $('#apply-person').fill('한예시');
         await $('#apply-email').fill('company@example.com');
-        await $('#apply-job').selectOption('사업개발·영업');
+        await $('#apply-job').selectOption('사업개발');
         await $('#apply-position').fill('사업개발팀장');
         await click('기업 특성 입력');
         await $('#description-0').fill('제품 개발과 설계');

@@ -103,7 +103,7 @@ try {
         await $('#apply-company').fill('기업 연구소');
         await $('#apply-person').fill('한예시');
         await $('#apply-email').fill('test@example.com');
-        await $('#apply-job').selectOption('사업개발·영업');
+        await $('#apply-job').selectOption('사업개발');
         await $('#apply-position').fill('사업개발팀 매니저');
         await press('기업 특성 입력');
         await $('#description-0').fill('기업용 기기와 소프트웨어를 개발합니다.');
