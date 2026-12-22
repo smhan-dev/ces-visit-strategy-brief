@@ -105,8 +105,92 @@
 .booths .admission-selection small {color:var(--muted); line-height:1.5; margin:4px 0;}
 .booths .admission-selection select {font-size:.95rem; padding:8px;}
 .booths .purchase-review > details {border-top:1px solid var(--line);}
-.program-page .inline-fields {margin-block:12px; display:grid; grid-template-columns:auto minmax(0,1fr);}
-.program-page .inline-fields input {max-width:none;}
+.program-page .page-title { margin-bottom: 24px; font-size: clamp(28px, 3vw, 40px); }
+.program-switch {
+  display: flex;
+  gap: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.program-switch button {
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 12px 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 17px/1.5 var(--font-sans);
+  letter-spacing: -.025em;
+  cursor: pointer;
+}
+.program-switch button[aria-pressed=true] { color: var(--ink); border-color: var(--orange-ui); }
+.program-switch button:hover { color: var(--ink); }
+.program-filters {
+  padding: 24px;
+  background: #f6f6f5;
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+.schedule-filters { grid-template-columns: 210px minmax(0, 1fr); }
+.program-field { display: grid; gap: 10px; min-width: 0; }
+.program-field label { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.program-field :is(input[type=search], select) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  height: 48px;
+  border: 1px solid #bdbdbd;
+  border-radius: 2px;
+  padding-inline: 14px;
+  background-color: white;
+  font: 400 16px/1.5 var(--font-sans);
+  color: var(--ink);
+}
+.program-field :is(input, select):focus { outline: 2px solid var(--ink); outline-offset: -2px; }
+.program-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 18px 0;
+}
+.program-status :is(.program-count, .result-range) { margin: 0; font-size: 16px; font-weight: 600; }
+.program-status .result-range:empty { display: none; }
+.program-meta { font-size: 14px; color: var(--muted); }
+.directory-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+.directory-list li { margin: 0; border-bottom: 1px solid var(--line); }
+.directory-list .src-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.directory-list .src-link::after { content: '↗'; color: var(--muted); }
+.directory-list .src-link:hover { text-decoration: underline; }
+.program-results .program-admission { margin: 5px 0 0; font-size: 15px; font-weight: 600; }
+@media(max-width: 760px) {
+  .program-switch { gap: 22px; }
+  .program-switch button { font-size: 16px; }
+  .program-filters { padding: 16px; margin-top: 16px; gap: 14px; }
+  .schedule-filters, .directory-list { grid-template-columns: minmax(0, 1fr); }
+  .program-field { gap: 8px; }
+  .program-status { margin: 14px 0; }
+  .program-meta { font-size: 13px; }
+}
+@media(forced-colors: active) {
+  .program-switch button[aria-pressed=true] { border-color: Highlight; }
+}
 .program-page .program-evidence {margin:0; font-size:.93rem;}
 .program-evidence > summary {justify-content:start; font-size:.88rem; color:var(--muted);}
 .program-evidence a {margin-inline-end:16px;}
@@ -129,7 +213,7 @@
   .brief :is(#f-delegation,#f-heldPass) .choice-row {display:grid; grid-template-columns:repeat(3,minmax(0,1fr));}
   .brief .form-nav .btn-primary {width:100%;}
   .brief .step-body > .field {margin-bottom:22px;}
-  .candidate-layout,.secondary-objective,.program-page .inline-fields {grid-template-columns:minmax(0,1fr);}
+  .candidate-layout,.secondary-objective {grid-template-columns:minmax(0,1fr);}
   .candidate-aside {padding:18px;}
   .program-results .pick-row {grid-template-columns:minmax(0,1fr) auto; padding-block:16px 8px;}
   .program-results .pick-main {grid-column:1/-1;}

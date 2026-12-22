@@ -1408,14 +1408,24 @@ async function candidateBrowsing(width, height, tag) {
   const {ctx, page, log} = await newPage(width, height);
   try {
     await page.goto(base + '/program');
-    const directory = page.locator('.program-evidence').filter({has:page.locator('#directory-query')});
-    await directory.getByText('전시사 명부 검색',{exact:true}).click();
+    const directory = page.locator('#exhibitors');
+    await page.getByRole('button', { name: '전시사 명부 검색' }).click();
+    check(tag+' 전시사와 발표 검색 구분', await directory.isVisible() && !await page.locator('#sessions').isVisible());
+    await directory.locator('input').focus();
+    const label = await directory.locator('label').boundingBox();
+    const input = await directory.locator('input').boundingBox();
+    check(tag+' 전시사 라벨과 입력란 간격', input.y - label.y - label.height >= 8 && input.x + input.width <= width);
+    await directory.locator('li').first().waitFor();
+    check(tag+' 검색 전 명부 첫 페이지 표시', await directory.locator('li').count() === 40);
     await directory.locator('input').fill('inc');
     await directory.locator('.result-range').filter({hasText:/1–40건 표시/}).waitFor();
     await directory.getByRole('button',{name:'다음 결과'}).click();
     check(tag+' 실제 명부 첫 40건 이후 탐색', /41–80건 표시/.test(await directory.locator('.result-range').innerText()));
     await directory.locator('input').fill('없는 전시사 EXAMPLE-900000');
     check(tag+' 명부 검색 결과가 비면 재검색 안내', (await directory.locator('.result-range').innerText()).includes('일치하는 전시사가 없습니다'));
+
+    await page.getByRole('button', { name: '발표·행사 일정' }).click();
+    check(tag+' 일정 복귀', !await directory.isVisible() && await page.locator('#program-date').isVisible());
 
     // Simulate the planned data volume without inserting test rows into the ledger.
     await page.evaluate(async () => {

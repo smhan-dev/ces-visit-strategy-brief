@@ -35,6 +35,7 @@
   min-height: 76px;
   padding: 6px var(--gutter);
 }
+.customer-shell:has(.program-page) .intro-header .header-inner { max-width: var(--maxw); }
 .customer-shell .intro-header .brand { display: flex; flex-direction: row; align-items: center; }
 .customer-shell .intro-header .wordmark { color: var(--ink); font-size: 21px; }
 .customer-shell:has(.pc-final, .plan-pending, .editor-screen) .site-header .wordmark { color: var(--ink); }
@@ -402,7 +403,6 @@
  .ops-tabs button{font-size:14px}
 }
 .booths .cand-actions .btn.act{min-height:46px}
-.program-page .inline-fields :is(input,select){min-height:48px;border:1px solid #bdbdbd;border-radius:2px;font-size:16px}
 .program-page .program-results h2{letter-spacing:-.03em}
 .program-page .program-time{font-variant-numeric:tabular-nums}
 .program-page .program-results .pick-title{line-height:1.48}
