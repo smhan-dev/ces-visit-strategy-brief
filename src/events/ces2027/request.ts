@@ -1,5 +1,5 @@
 import type { CourseKind } from './courseCandidates.js';
-import { profileChoices } from '../../api/contracts.js';
+import { acceptedJobs } from '../../api/contracts.js';
 import { EVENT, registrationToday } from '../../config.js';
 import { isIsoDate, isValidHHMM, toMin } from '../../engine/time.js';
 import { mergeTargets } from '../../engine/scoring.js';
@@ -121,7 +121,7 @@ function validateVisitContext(context: CesRequest['visitContext']) {
   if (!context || typeof context !== 'object' || Array.isArray(context) ||
       !Number.isInteger(context.partySize) || context.partySize < 1 || context.partySize > 100 ||
       !Array.isArray(context.attendeeRoles) ||
-      context.attendeeRoles.some(role => !profileChoices.jobs.includes(role)) ||
+      context.attendeeRoles.some(role => !acceptedJobs.includes(role)) ||
       new Set(context.attendeeRoles).size !== context.attendeeRoles.length ||
       !['yes', 'no', 'unknown'].includes(context.firstVisit))
     throw new RangeError('visitContext · 방문 인원, 참가자 역할, 첫 방문 여부를 확인하십시오.');

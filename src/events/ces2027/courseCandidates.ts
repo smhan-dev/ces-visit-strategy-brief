@@ -35,6 +35,7 @@ interface RankedCandidate {
   featured?: boolean;
   relevant?: boolean;
   purposeFit?: number;
+  categoryCount?: number;
   shared: boolean;
 }
 
@@ -83,8 +84,11 @@ const topicByProduct = new Map<string, string>([
   ['food-analysis', 'Food Tech'], ['kitchen', 'Food Tech'], ['fermentation', 'Food Tech'],
   ['vehicle-sensor', 'Vehicle Tech & Advanced Mobility'],
   ['vehicle-software', 'Vehicle Tech & Advanced Mobility'],
+  ['automotive-testing', 'Vehicle Tech & Advanced Mobility'], ['fleet', 'Vehicle Tech & Advanced Mobility'],
   ['physical-ai', 'Robotics'], ['health', 'Health'], ['wearable', 'Wearables'],
   ['charging', 'Energy Future'], ['power', 'Energy Future'], ['battery', 'Energy Future'],
+  ['battery-data', 'Energy Future'], ['solar', 'Energy Future'],
+  ['content', 'Content & Entertainment'], ['edge-ai', 'Artificial Intelligence'],
   ['smart-home', 'Smart Home & Appliances'], ['connectivity', 'Next G & Wireless'],
   ['iot', 'IoT/Sensors'], ['audio', 'Audio'], ['quantum', 'Quantum'],
   ['computing', 'Computing'], ['accessibility', 'Accessibility'],
@@ -95,8 +99,23 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
   const primaryProducts = new Set([...q.primary.products ?? [], ...n.goals.filter(g => g.rank === 1).map(g => g.target)]);
   const requested = new Set([...intents.flatMap(intent => intent.products ?? []), ...n.goals.map(goal => goal.target)]);
   const topics = new Set(intents.flatMap(intent => intent.topics ?? []));
-  const chosenCategories = new Set(intents.flatMap(intent => intent.categories ?? []));
-  const businesses = intents.map(intent => intent.business ?? q.business).filter(business => !!business);
+  const chosenCategories = new Set([
+    ...intents.flatMap(intent => intent.categories ?? []),
+    ...n.goals.filter(goal => goal.categoryLabel).map(goal => goal.target),
+  ]);
+  // A visitor can be researching an industry outside their current business.
+  // Use the company profile only when the visitor left the subject open or
+  // when its sector actually covers the requested product family.
+  const businesses = intents.flatMap(intent => {
+    const business = intent.business ?? q.business;
+    if (!business || intent.categories?.length || (intent.topics?.length && !generalTour(intent))) return [];
+    if (!intent.products?.length) return [business];
+    const sectorTopics: readonly string[] = sectors.get(business.sector)?.topics ?? [];
+    return intent.products.some(key => {
+      const topic = topicByProduct.get(key);
+      return topic && sectorTopics.includes(topic);
+    }) ? [business] : [];
+  });
   const sectorCategories = new Set<string>(businesses.flatMap(business => sectors.get(business.sector)?.categoryIds ?? []));
   const relatedProducts = new Set([...products].filter(([, product]) =>
     businesses.some(business => (product.relatedProfileItems as readonly string[]).includes(business.item)),
@@ -150,9 +169,10 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
     });
     const linked = company.categories?.find(id => linkedTopics.has(categories.get(id)?.official ?? ''));
     const sector = company.categories?.find(id => sectorCategories.has(id));
-    const product = exact ?? related ?? verified[0];
     const category = official ?? linked ?? sector ?? company.categories?.find(id => categories.has(id));
     const tag = categories.get(category ?? '');
+    const productInField = verified.find(key => tag && topicByProduct.get(key) === tag.official);
+    const product = exact ?? productInField ?? related ?? verified[0];
     const fit = industryFit.get(company.id);
     const tier = primary || fit === 0 ? 0 : exact ? 1 : official ? 2 : related ? 3 : linked ? 4 : sector ? 5 : 6;
     const role = roleMatches.get(company.id);
@@ -168,7 +188,7 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
       question = role.match.capability.question || '요청한 제품과 시장에서 해당 역할을 맡는지 확인할 수 있습니까?';
       basis = 'role';
       evidence = role.match.capability.evidence;
-    } else if (product && (kind === 'overview' || exact || related && !official && fit !== 0)) {
+    } else if (product && (kind === 'overview' || exact || (related && !official && fit !== 0))) {
       const label = products.get(product)!.label;
       evidence = verifiedRecords.find(record => record.products.includes(product))?.evidence ?? evidence;
       reason = label + ' · ' + evidence.text;
@@ -209,7 +229,8 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
         fields: product ? [families.get(product) ?? product] : fields.slice(0,1),
         featured: !!company.participation && basis === 'product',
         relevant: !!primary || !!official || (!primaryProducts.size && !!sector),
-        purposeFit: fit,
+        purposeFit: fit ?? (official && productInField ? 1 : undefined),
+        categoryCount: official ? fields.length : undefined,
         tier: role?.rank ?? (kind === 'overview' ? (product ? 0 : 1) : tier),
         openQuestions: role?.questions.length,
       });
@@ -240,8 +261,8 @@ function addSessions(pool: RankedCandidate[], kind: CourseKind, n: Normalized, t
     const label = topic && topicLabels.get(topic);
     const broad = row.generalTrends?.summary;
     if (!label && !related.has(activity.id) && !((kind === 'overview' || topics.has('general')) && broad)) continue;
-    const reason = (kind === 'overview' && broad ? broad : label ? '공식 프로그램에서 ‘' + label + '’ 분야를 다루는 발표입니다.' :
-      broad ?? '관심 분야와 연결된 CES 공식 발표입니다.') +
+    const reason = (kind === 'overview' && broad ? broad : label ? 'CES 공식 프로그램에서 ‘' + label + '’ 분야를 다룹니다.' :
+      broad ?? '관심 분야와 연결된 CES 공식 프로그램입니다.') +
       (activity.facts.seating === 'first-come' ? ' 좌석은 선착순입니다.' : '');
     const publishedTopics = row.topics.filter(key => topicLabels.has(key));
     const specificTopics = publishedTopics.filter(key => !broadSessionTopics.has(key));
@@ -285,6 +306,7 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
     for (const c of extras) {
       if (c.entry.basis !== 'product' || leads.has(c.entry.companyId) || c.tier > 3) continue;
       c.entry.reason = '제품 비교용 방문 · ' + c.entry.reason;
+      c.entry.question = '이 제품의 주요 용도와 성능, 적용 사례는 어디에서 확인할 수 있습니까?';
       c.tier += 100;
       result.push(c);
     }
@@ -364,7 +386,8 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
       const explicitType = q.preference === 'session' || q.preference === 'booth';
       const lacksBooth = !prior.some(a => a.type === 'booth');
       const lacksSession = !prior.some(a => a.type === 'session');
-      const mixedType = lacksBooth ? 'booth' : lacksSession ? 'session' : undefined;
+      const mixedType = lacksBooth ? 'booth' : lacksSession ? 'session' :
+        sessions * 2 >= prior.length ? 'booth' : 'session';
       const publicOverviewType = generalOverview && !explicitType && !day.beforeExhibits
         ? mixedType
         : undefined;
@@ -387,12 +410,14 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
         Number(!c.featured),
         Number(c.shared), c.tier,
       ] : kind === 'industry' ? [
-        Number(industryStudy && !explicitType && !!mixedType &&
+        // Even with a preference for talks, a named exhibition field needs
+        // a matching booth. The remaining time follows the visitor's preference.
+        Number(industryStudy && (!explicitType || (lacksBooth && !!q.primary.categories?.length)) &&
           (c.activity.type !== mixedType || c.tier > 2)),
         // An explicitly selected field is as relevant as a talk on that field.
         // Apply the requested format before breaking ties by evidence.
         explicitType && (c.entry.basis === 'session' || c.tier <= 2) ? preference(c) : (explicitType ? 2 : 0),
-        c.tier, c.purposeFit ?? 2, preference(c), proximity(c),
+        c.tier, c.purposeFit ?? 2, preference(c), proximity(c), c.categoryCount ?? 0,
         newField(c), Number(!c.featured), Number(c.shared),
       ] : [
         c.tier, c.openQuestions ?? 0, preference(c), proximity(c),

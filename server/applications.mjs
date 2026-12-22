@@ -1,5 +1,5 @@
 import { randomUUID, createHash } from 'node:crypto';
-import { fieldNames, profileChoices } from '../src/api/contracts.ts';
+import { acceptedJobs, fieldNames, profileChoices } from '../src/api/contracts.ts';
 import { profileVocabulary as vocabulary } from '../src/headless/profile.ts';
 import { menus } from '../src/data/profileMenus.ts';
 import { invalid, only, Problem, transaction } from './database.mjs';
@@ -87,7 +87,7 @@ function profileOf(input, email, previous) {
     email,
     company: string(input.company, 'company', 60),
     person: string(input.person, 'person', 80),
-    job: choice(input.job, profileChoices.jobs, 'job'),
+    job: choice(input.job, acceptedJobs, 'job'),
     stage: choice(input.stage, profileChoices.stages, 'stage'),
     overseas: choice(input.overseas, ['', ...profileChoices.overseas], 'overseas'),
     businesses,

@@ -244,8 +244,9 @@ export function scheduleTrip(
         dayIndexes,
         priority: priority ?? 'suggested',
         objectiveRank: policyRules?.ranks.get(a.id) ?? a.planner.objectiveRank,
+        // Job tags exist only on the original ten examples. Use them for question wording only.
         score: policyRules
-          ? 1 + Number(a.planner.roles.includes(brief.role)) + (policyRules.evidenceScore?.get(a.id) ?? 0)
+          ? 1 + (policyRules.evidenceScore?.get(a.id) ?? 0)
           : rel!.score + (suggestedSessions.has(a.id) ? 3 : 0),
       });
   }

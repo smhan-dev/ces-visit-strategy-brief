@@ -25,9 +25,11 @@ import { button, choice, fieldLabel, group, labels, note, picks, restoreFocus, t
 const dates = EVENT.supportedDates;
 const publicDays = exhibitHours.map((e) => e.date);
 const dateNames = Object.fromEntries(dates.map((d) => [d, DATE_SHORT[d]]));
-const jobs: Record<string, RoleId> = {
+// Only the perspectives with a dedicated on-site question have a planner role.
+const questionRoles: Partial<Record<string, RoleId>> = {
   '대표·경영': 'exec',
   '연구개발·기술': 'tech',
+  '사업개발': 'bizdev',
   '사업개발·영업': 'bizdev',
 };
 const journeys: Record<string, [string, Partial<Record<Intent['goal'], string>>]> = {
@@ -284,7 +286,7 @@ function submit(a: Answers, p: Profile) {
     ownedTracks: a.pass === 'standard' ? a.tracks : [],
     ownedTickets: a.tickets,
     delegation: a.delegation as CesRequest['delegation'],
-    role: jobs[p.job] ?? 'unspecified',
+    role: questionRoles[p.job] ?? 'unspecified',
     budgetUsd: amount,
     budgetPolicy: amount === null ? undefined : (a.policy as CesRequest['budgetPolicy']),
     budgetPreference: a.fee === 'amount' ? 'undecided' : (a.fee as CesRequest['budgetPreference']),

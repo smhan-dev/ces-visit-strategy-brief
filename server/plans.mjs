@@ -1,6 +1,6 @@
 import { randomUUID, createHash } from 'node:crypto';
 import { current } from './applications.mjs';
-import { courseLabels, profileChoices } from '../src/api/contracts.ts';
+import { acceptedJobs, courseLabels } from '../src/api/contracts.ts';
 import { isValidHHMM } from '../src/engine/time.ts';
 import { Problem, only, invalid, transaction } from './database.mjs';
 
@@ -58,7 +58,7 @@ function validateVisitContext(input) {
   if (
     !Number.isInteger(partySize) || partySize < 1 || partySize > 100 ||
     !Array.isArray(attendeeRoles) || new Set(attendeeRoles).size !== attendeeRoles.length ||
-    attendeeRoles.some((role) => !profileChoices.jobs.includes(role)) ||
+    attendeeRoles.some((role) => !acceptedJobs.includes(role)) ||
     !['yes', 'no', 'unknown'].includes(firstVisit)
   )
     invalid('visitContext', '참관 인원, 참가자 역할 및 첫 방문 여부를 확인하십시오.');
