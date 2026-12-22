@@ -171,21 +171,36 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   const active = options.find(o => chosen?.key === courseKey && o.id === chosen.id) ?? options[0]!;
   const { trip } = active;
   if (!final && first) write(storeKey, { key: courseKey, id: active.id });
-  const signature = trip.course ? JSON.stringify([originalKey, trip.course]) : originalKey;
+  const signatureFor = (result: Results[number]) =>
+    result.trip.course ? JSON.stringify([originalKey, result.trip.course]) : originalKey;
+  const signature = signatureFor(active);
   if (final && previous?.signature !== signature) {
     const choice = getPassChoice();
     if (choice?.confirmedFor !== signature && choice?.previewFor !== signature) return pendingPlan();
   }
   if (!trip.plans.length && (submitted || trip.discovery)) return missing(trip, ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
-  const picker = first && options.length > 1
-    ? coursePicker(options.map(summary), active.id, id => {
-        if (id === active.id) return;
-        write(storeKey, {key: courseKey, id});
-        ctx.rerender({focusMain: true});
-      })
-    : undefined;
-  return multiDayResult(trip, signature, ctx, final, first, picker);
+  if (!first || options.length < 2) return multiDayResult(trip, signature, ctx, final, first);
+
+  // Switching between results for the same request should not restart the page at the heading.
+  const choices = options.map(summary);
+  function showCourse(selected: Results[number]) {
+    const picker = coursePicker(choices, selected.id, (id) => {
+      const next = options.find((option) => option.id === id);
+      if (!next || next === selected) return;
+      const selector = '[data-course="' + id + '"]';
+      const top = picker.querySelector(selector)!.getBoundingClientRect().top;
+      const replacement = showCourse(next);
+      write(storeKey, { key: courseKey, id });
+      result.node.replaceWith(replacement.node);
+      const button = replacement.node.querySelector<HTMLElement>(selector)!;
+      button.focus({ preventScroll: true });
+      window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+    });
+    const result = multiDayResult(selected.trip, signatureFor(selected), ctx, false, true, picker);
+    return result;
+  }
+  return showCourse(active);
 }
 
 export const compareView: View = (ctx) => display(ctx, false);
