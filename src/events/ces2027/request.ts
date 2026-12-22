@@ -31,9 +31,9 @@ export function snapshotId(facts: unknown): string {
 
 export const cesVersion = {
   editionId: 'ces-2027',
-  ledger: '40cd4c8fa0c575b81cde288da110865c7aa8ad9f',
+  ledger: '57b5f4301f7e321b32dc65b189ece13be97d6dd2',
   vocabulary: profileVocabulary.version,
-  rules: '2026-12-21.1',
+  rules: '2026-12-22.1',
   snapshot: snapshotId([
     CES_COMPANY_CATALOG,
     CES_DATASET,
@@ -247,9 +247,19 @@ export function normalizeRequest(q: CesRequest) {
     throw new RangeError('confirmedAccess · 승인과 거절이 상충합니다.');
   if ([...approved, ...denied, ...blocked].some((id) => !activities.has(id)))
     throw new RangeError('activities · 현재 회차의 활동을 다시 확인하십시오.');
+  const pending: { id: string; reason: string; required: boolean }[] = [];
   const review: string[] = [];
   const ownedTracks = [...new Set((q.ownedTracks ?? []).map(trackId))].filter((id) => {
     if (CES_DATASET.tracks.some((t) => t.id === id)) return true;
+    // The previous product has no verified successor. Keep its warning off unrelated visits.
+    if (id === 'CONNECTIONS Summit: Business of Smart Home') {
+      pending.push({
+        id: 'track/legacy-smart-home',
+        reason: '기존 CONNECTIONS Summit 보유권이 Smart Home 발표에 적용되는지 주최 측에 확인하십시오. 입장료 계산에서는 제외했습니다.',
+        required: false,
+      });
+      return false;
+    }
     if (
       CES_DATASET.activities.some(
         (a) =>
@@ -275,7 +285,6 @@ export function normalizeRequest(q: CesRequest) {
     })
   )
     throw new RangeError('ownedTickets · 구매한 회차를 확인하십시오.');
-  const pending: { id: string; reason: string; required: boolean }[] = [];
   const selectedCompanies = new Map<string, Set<string>>();
   const targets = mergeTargets(
     (q.targets ?? []).flatMap((t) => {

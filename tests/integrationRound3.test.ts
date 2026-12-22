@@ -135,7 +135,7 @@ describe('I-02 다중 유료 회차 교체안 및 트랙 구매안 제목 일관
         assert.ok(tracks.activityIds.includes(HEALTH_15));
       }
     }
-    assert.equal(pairs, 56);
+    assert.equal(pairs, 70);
   });
 });
 

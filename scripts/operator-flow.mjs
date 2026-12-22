@@ -352,7 +352,8 @@ try {
     await click(returning, '입력 내용 확인');
     await click(returning, '추천 방문안 보기');
     await returning.locator('.proposal-verdict h1').waitFor();
-    assert.match(await returning.locator('.proposal-verdict h1').innerText(), /dSPACE/);
+    assert.match(await returning.locator('.proposal-verdict h1').innerText(), /산업·기술 탐색|dSPACE/);
+    assert.equal(await returning.locator('.pc-stop[data-activity-id="booth-dspace"]').count(), 1);
     await returning.context().setOffline(true);
     await click(returning, '이 방문안 선택');
     await returning.getByText(/서버 응답을 확인하지 못했습니다/).waitFor();

@@ -98,6 +98,9 @@ try {
       await check('confirmation');
       await click('추천 방문안 보기');
       await check('recommend');
+      assert.equal(await $('.pc-stop[data-activity-id="booth-dspace"]').count(), 1);
+      // Check the single-stop option separately from the expanded industry itinerary.
+      await $('.course-option[data-course=direct]').click();
       assert.match(await $('.proposal-verdict h1').innerText(), /dSPACE/);
       assert.match(await $('.visit-question').innerText(), /센서/);
       assert.equal(await $('.route-day .pc-stop').count(), 1);

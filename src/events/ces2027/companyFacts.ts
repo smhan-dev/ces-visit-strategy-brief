@@ -1,5 +1,5 @@
 // 기업·전시사 원장에서 생성합니다. 조사 시점과 원문 위치를 유지합니다.
-export const checkedVersion = "2026-12-15T18:12:22+09:00 / 명부 2026-12-14";
+export const checkedVersion = "2026-12-22T14:08:35+09:00 / 명부 2026-12-14";
 export const reviewedProducts: Readonly<Record<string, string[]>> = {
   "0014V00003F0chPQAR": [
     "vehicle-software"
@@ -5013,7 +5013,6 @@ export const reviewedProducts: Readonly<Record<string, string[]>> = {
   "001Pp00002ZhGxBIAV": [],
   "001Pp00002RizLpIAJ": [],
   "001Pp00002TBPmAIAX": [],
-  "0013A00001QBqVrQAL": [],
   "001Pp00001Jqx0aIAB": [],
   "001Pp00002a11PwIAI": [],
   "001Pp00002c86nmIAA": [],
@@ -5734,7 +5733,6 @@ export const reviewedProducts: Readonly<Record<string, string[]>> = {
   "001Pp00002XXV36IAH": [],
   "001Pp000012olrkIAA": [],
   "001Pp00002QfHWfIAN": [],
-  "001Pp00002c9f1qIAA": [],
   "001Pp00002dX1PFIA0": [],
   "001Pp00002TVLKjIAP": [],
   "001Pp00000p4ES6IAM": [],
@@ -6927,9 +6925,10 @@ companies.push(...([
       "Venetian Expo, Halls A-D · 54123a"
     ],
     "product": {
-      "text": "CES Health Hub의 공식 제시 기업(presented by Abbott)입니다.",
+      "text": "Venetian의 CES Health Hub를 후원합니다. 개별 발표의 입장 조건과 장소는 회차별로 확인해야 합니다.",
       "source": "https://www.ces.tech/explore-ces/ces-health-hub/",
-      "section": "CES Health Hub Presented by Abbott"
+      "section": "CES Health Hub · presented by Abbott",
+      "checked": "2026-12-22"
     },
     "participation": {
       "text": "의료기기 설계와 건강 데이터를 다루는 두 세션에 presented by로 명시됩니다.",
@@ -8651,7 +8650,12 @@ companies.push(...([
       "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 차량용 라이다",
       "checked": "2026-12-07"
     },
-    "participation": null,
+    "participation": {
+      "text": "West Hall 6540번에서 재고 조사 로봇에 적용한 라이다 시연과 차량용 센서 전시를 예고했습니다.",
+      "source": "https://seyond.com/seyond-and-dane-technologies-unveil-lidar-collaboration-for-autonomous-inventory-robots-ahead-of-ces-2027/",
+      "section": "2026-12-17 발표 · CES 2027 · West Hall 6540",
+      "checked": "2026-12-22"
+    },
     "meeting": null,
     "business": null,
     "reviewedCapabilities": [
@@ -8663,9 +8667,9 @@ companies.push(...([
         "question": "당사 차량 인지 시스템에 Robin E1X를 연결할 때 사용할 수 있는 ROS 2 버전과 점군 데이터 형식은 무엇입니까?",
         "evidence": {
           "text": "Robin E1X C-sample 자료에 Client SDK와 ROS·ROS 2 드라이버가 기재돼 있습니다. 사용하려는 센서 버전의 호환 범위를 확인해야 합니다.",
-          "source": "https://www.seyond.com/wp-content/uploads/2025/01/Robin-E1X-LiDAR-C-sample_Datasheet_EN_Public_V3.0.0-1.pdf#page=2",
+          "source": "https://seyond.com/wp-content/uploads/2025/01/Robin-E1X-LiDAR-C-sample_Datasheet_EN_Public_V3.0.0-1.pdf#page=2",
           "section": "2쪽 · SOFTWARE · Available Drivers",
-          "checked": "2026-12-15"
+          "checked": "2026-12-22"
         }
       }
     ]
@@ -8805,10 +8809,10 @@ companies.push(...([
       "checked": "2026-12-07"
     },
     "participation": {
-      "text": "3869번 부스에서 AI 관련 체험 프로그램 세 가지를 소개합니다.",
-      "source": "https://www.keysight.com/us/en/learn/events.html?area=Americas",
-      "section": "Events · CES 2027, Making AI Real 및 부스 번호",
-      "checked": "2026-12-14"
+      "text": "West Hall 3869번 부스에서 기기와 통신, 모빌리티 관련 기술을 소개합니다.",
+      "source": "https://www.keysight.com/us/en/cmp/2027/ces-2027.html",
+      "section": "Making AI Real · West Hall",
+      "checked": "2026-12-22"
     },
     "meeting": null,
     "business": {
@@ -10137,7 +10141,12 @@ companies.push(...([
       "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 양자 기술·로봇",
       "checked": "2026-12-07"
     },
-    "participation": null,
+    "participation": {
+      "text": "12102번 부스에서 골격 인식 AI와 디지털 트윈 기술을 소개합니다.",
+      "source": "https://global.fujitsu/en-global/events/ces-2027",
+      "section": "Fujitsu at CES 2027 · Visit us at Booth #12102",
+      "checked": "2026-12-22"
+    },
     "meeting": null,
     "business": null,
     "reviewedCapabilities": [
@@ -10267,10 +10276,10 @@ companies.push(...([
       "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms · 51971"
     ],
     "product": {
-      "text": "커피 원두 분석과 로스팅, 추출 측정, 자동 추출을 CoffeeOS로 연결합니다.",
-      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000T1VCPIA3",
-      "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 커피 분석·추출",
-      "checked": "2026-12-07"
+      "text": "CoffeeOS는 원두를 관리하고 로스팅 색상과 분쇄도를 분석하며 추출 과정을 기록하는 앱입니다.",
+      "source": "https://digitizefluid.com/pages/coffeeos",
+      "section": "CoffeeOS · 커피 원두 관리, 로스팅 색상 및 분쇄도 분석 도구",
+      "checked": "2026-12-22"
     },
     "participation": null,
     "meeting": null,
@@ -10943,10 +10952,10 @@ companies.push(...([
       "LVCC, South Halls 1-2, Ground Level · 31945"
     ],
     "product": {
-      "text": "소형 고전압 전고체 배터리 기술을 개발합니다.",
-      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp000029QoJCIA0",
-      "section": "CES 2027 전시사 프로필 · 회사 소개 문단 · 전고체 배터리",
-      "checked": "2026-12-07"
+      "text": "소형 고전압 전고체 배터리를 개발합니다.",
+      "source": "https://www.lasagna.one/",
+      "section": "We Are a Battery Company · 소형 고전압 전고체 전지 소개",
+      "checked": "2026-12-22"
     },
     "participation": {
       "text": "부스에서 소형 배터리를 볼 수 있다고 안내합니다.",
@@ -13511,14 +13520,7 @@ companies.push(...([
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=00130000008Rq1wAAC",
     "checked": "2026-12-15",
     "locations": [
-      "LVCC, West Hall and Diamond Lot · 4901",
-      "Wynn, Upper Level, Meeting Space · Chambertin 1",
-      "Wynn, Upper Level, Meeting Space · Chambertin 2",
-      "Wynn/Encore Hospitality Suites · Wynn Encore Hospitality Suites",
-      "Wynn/Encore Hospitality Suites · Wynn Encore Hospitality Suites 2",
-      "Wynn/Encore Hospitality Suites · Wynn Encore Hospitality Suites 3",
-      "Wynn/Encore Hospitality Suites · Wynn Encore Hospitality Suites 4",
-      "Wynn/Encore Hospitality Suites · Wynn Encore Hospitality Suites 5"
+      "LVCC, West Hall and Diamond Lot · 4901"
     ],
     "product": {
       "text": "AI Hub에서 기기용 AI 모델을 최적화하고 검증해 배포할 수 있습니다.",
@@ -13885,7 +13887,7 @@ companies.push(...([
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000000WdG5DAAV",
     "checked": "2026-12-15",
     "locations": [
-      "LVCC, Central Hall · 27344"
+      "LVCC, Central Hall · 23841"
     ],
     "product": {
       "text": "안드로이드 기반 스마트 안경에 기존 애플리케이션을 적용하거나 새로 개발할 수 있는 환경을 안내합니다.",
@@ -13894,16 +13896,16 @@ companies.push(...([
       "checked": "2026-12-15"
     },
     "participation": {
-      "text": "LVCC Central Hall 27344번에서 스마트안경을 이용한 설비 정비 체험과 LX1 기반 창고 물류 라이브 데모를 예고합니다.",
+      "text": "LVCC Central Hall 23841번에서 스마트안경을 이용한 설비 정비 체험과 LX1 기반 창고 물류 라이브 데모를 예고합니다.",
       "source": "https://www.vuzix.com/pages/ces-2027",
       "section": "Enterprise CES DEMOS",
-      "checked": "2026-12-15"
+      "checked": "2026-12-21"
     },
     "meeting": {
-      "text": "공식 CES 2027 페이지에서 27344번 부스의 Vuzix 팀 면담을 요청할 수 있습니다.",
+      "text": "공식 CES 2027 페이지에서 23841번 부스의 Vuzix 팀 면담을 요청할 수 있습니다.",
       "source": "https://www.vuzix.com/pages/ces-2027",
       "section": "Schedule A Meeting",
-      "checked": "2026-12-15"
+      "checked": "2026-12-21"
     },
     "business": null,
     "reviewedCapabilities": [
@@ -13934,10 +13936,10 @@ companies.push(...([
       "LVCC, West Hall and Diamond Lot · 6569"
     ],
     "product": {
-      "text": "Anritsu는 Wi-Fi 7을 포함한 IEEE 802.11 기기의 송수신 성능을 평가하는 MT8862A 시험 장비를 제공합니다.",
-      "source": "https://www.anritsu.com/en-us/test-measurement/products/mt8862a",
-      "section": "Description · Wi-Fi 7 RF Evaluation Capability with Network Mode",
-      "checked": "2026-12-15"
+      "text": "Wi-Fi 7을 포함한 무선랜 기기의 송수신 성능을 평가하는 MT8862A 시험 장비를 제공합니다.",
+      "source": "https://www.anritsu.com/en-US/test-measurement/products/mt8862a",
+      "section": "MT8862A 제품 소개 · WLAN IEEE 802.11 시험 범위",
+      "checked": "2026-12-22"
     },
     "participation": {
       "text": "Anritsu는 CES 2027 West Hall 6569에서 NG-eCall, 5G NR NTN, Wi-Fi 8 관련 시험 기술을 선보일 예정입니다.",
@@ -15652,7 +15654,12 @@ companies.push(...([
       "section": "CES 2027 전시사 소개 · 6~117자 · offers a software platform for connected products that delivers future-proof, ha",
       "checked": "2026-12-15"
     },
-    "participation": null,
+    "participation": {
+      "text": "North Hall 14731번 부스에서 산업별 사물인터넷 활용을 소개할 예정입니다.",
+      "source": "https://www.1nce.com/en-us/ces-and-1nce",
+      "section": "1NCE at CES 2027 · North Hall 14731",
+      "checked": "2026-12-22"
+    },
     "meeting": null,
     "business": null
   },
@@ -15718,9 +15725,7 @@ companies.push(...([
     ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003Q1WcFQAV",
     "checked": "2026-12-15",
-    "locations": [
-      "LVCC, South Halls 1-2, Ground Level · 35057"
-    ],
+    "locations": [],
     "product": {
       "text": "일상용 스마트 안경에 들어가는 광도파로를 설계하고 제조합니다.",
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00003Q1WcFQAV",
@@ -16015,10 +16020,10 @@ companies.push(...([
       "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms · 60265"
     ],
     "product": {
-      "text": "Agelox는 디지털 방식과 물리 열쇠의 출입을 각각 제어할 수 있는 이중 구조 스마트 잠금장치입니다.",
-      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002TYOEIIA5",
-      "section": "CES 2027 전시사 소개 · 19~112자 · Agelox, a Dual-Gate smart lock that lets homeowners control digital and mechanic",
-      "checked": "2026-12-15"
+      "text": "물리 열쇠와 디지털 인증을 함께 사용하는 Agelox 스마트 잠금장치를 개발합니다.",
+      "source": "https://www.agelox.com/",
+      "section": "Dual-Gate Identity Lock · 디지털 및 물리 열쇠의 출입 제어",
+      "checked": "2026-12-22"
     },
     "participation": null,
     "meeting": null,
@@ -16299,10 +16304,10 @@ companies.push(...([
       "LVCC, West Hall and Diamond Lot · 7233"
     ],
     "product": {
-      "text": "차량을 연결하고 제어하는 API 플랫폼을 제공합니다. 차량 제조사별 데이터 인터페이스를 통합합니다.",
-      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001bilGmIAI",
-      "section": "CES 2027 전시사 소개 · 31~131자 · providing an API platform to connect and control vehicles. We unify OEM vehicle ",
-      "checked": "2026-12-15"
+      "text": "차량 제조사 및 텔레매틱스 데이터를 통합하고 차량을 제어하는 Adapter API를 제공합니다.",
+      "source": "https://2hire.io/technology/adapter/",
+      "section": "Adapter · The Go-To API Platform for vehicle connectivity",
+      "checked": "2026-12-22"
     },
     "participation": null,
     "meeting": null,
@@ -17421,7 +17426,12 @@ companies.push(...([
       "section": "CES 2027 전시사 소개 · 92~240자 · security software and PKI for in-vehicle systems, V2X communication, and Plug&Ch",
       "checked": "2026-12-15"
     },
-    "participation": null,
+    "participation": {
+      "text": "CES 2027 행사 안내에서 West Hall 5469번 부스를 안내합니다.",
+      "source": "https://autocrypt.io/ces-2027/",
+      "section": "Locate us at LVCC West Hall, Booth 5469",
+      "checked": "2026-12-22"
+    },
     "meeting": null,
     "business": null,
     "reviewedCapabilities": [
@@ -20741,10 +20751,10 @@ companies.push(...([
       "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms · 10004"
     ],
     "product": {
-      "text": "착용형 동작 추적 기술로 사람의 움직임을 로봇 제어 및 학습 데이터로 변환합니다.",
-      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001hDs7xQAC",
-      "section": "CES 2027 전시사 소개 · 129~257자 · wearable motion-capture and Motion Intelligence solutions that turn human moveme",
-      "checked": "2026-12-15"
+      "text": "착용형 동작 추적 장치로 로봇을 원격 조작하고 동작 데이터를 수집하는 AgileMaster를 제공합니다.",
+      "source": "https://jmex.com.tw/j-mex-agilemaster-showcases-cross-platform-robot-teleoperation-at-ciif-2026/",
+      "section": "CIIF 2026 · AgileMaster 제품 소개 · 웨어러블 모션 캡처 및 로봇 원격 조작",
+      "checked": "2026-12-22"
     },
     "participation": null,
     "meeting": null,
@@ -28137,9 +28147,7 @@ companies.push(...([
     "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYV4ZAAX",
     "checked": "2026-12-15",
-    "locations": [
-      "LVCC, Central Hall · 28603"
-    ],
+    "locations": [],
     "product": {
       "text": "CES 등록 자료에 명시된 사업 분야는 ‘오디오·영상 인프라’입니다.",
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYV4ZAAX",
@@ -31378,9 +31386,7 @@ companies.push(...([
     ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001a1WrSQAU",
     "checked": "2026-12-15",
-    "locations": [
-      "LVCC, Central Hall · 24108"
-    ],
+    "locations": [],
     "product": {
       "text": "CES 등록 자료에 명시된 사업 분야는 ‘스마트홈 가전 연구·개발’입니다.",
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001a1WrSQAU",
@@ -31506,9 +31512,7 @@ companies.push(...([
     ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001axOPiQAM",
     "checked": "2026-12-07",
-    "locations": [
-      "LVCC, Central Hall · 26015"
-    ],
+    "locations": [],
     "product": {
       "text": "CES 등록 자료에 명시된 사업 분야는 ‘로봇 청소기’입니다.",
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001axOPiQAM",
@@ -36833,9 +36837,7 @@ companies.push(...([
     ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001TxEWLIA3",
     "checked": "2026-12-15",
-    "locations": [
-      "LVCC, South Hall 3, Upper Level · 41371"
-    ],
+    "locations": [],
     "product": {
       "text": "기업 홈페이지에서 ‘AI 잡음 억제와 저지연 오디오 기술’ 관련 내용을 소개합니다.",
       "source": "https://www.agora.io/en/",
@@ -36881,9 +36883,7 @@ companies.push(...([
     ],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001UkBczIAF",
     "checked": "2026-12-07",
-    "locations": [
-      "LVCC, Central Hall · 28601"
-    ],
+    "locations": [],
     "product": {
       "text": "CES 등록 자료에 명시된 사업 분야는 ‘오디오 기술’입니다.",
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001UkBczIAF",
@@ -37765,7 +37765,8 @@ companies.push(...([
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001cf5qAIAQ",
     "checked": "2026-12-15",
     "locations": [
-      "Fontainebleau, Hospitality Suites · Fontainebleau Hospitality Suites"
+      "Fontainebleau, Hospitality Suites · Fontainebleau Hospitality Suites",
+      "Fontainebleau, CES Foundry, Level 4 · FT-04"
     ],
     "product": {
       "text": "CES 등록 자료에 명시된 사업 분야는 ‘양자 기술’입니다.",
@@ -44505,9 +44506,7 @@ companies.push(...([
     "categories": [],
     "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002edmzBIAQ",
     "checked": "2026-12-15",
-    "locations": [
-      "LVCC, South Hall 3, Upper Level · 41808"
-    ],
+    "locations": [],
     "product": {
       "text": "로봇 모델 학습에 쓸 데이터를 가상 환경에서 생성하는 시뮬레이션 엔진을 개발합니다.",
       "source": "https://luckyrobots.com/",
@@ -52040,33 +52039,6 @@ companies.push(...([
     "reviewedCapabilities": []
   },
   {
-    "id": "0013A00001QBqVrQAL",
-    "name": "Contixo Inc.",
-    "directoryOnly": true,
-    "categories": [
-      "1|199",
-      "1|200",
-      "1|207",
-      "1|208",
-      "1|225"
-    ],
-    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001QBqVrQAL",
-    "checked": "2026-12-14",
-    "locations": [
-      "LVCC, South Halls 1-2, Ground Level · 35059"
-    ],
-    "product": {
-      "text": "CES 공식 명부에서 전시 분야와 부스 배정을 확인했습니다. 구체적인 전시 제품과 상담 가능 여부는 별도 확인이 필요합니다.",
-      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001QBqVrQAL",
-      "section": "CES 2027 전시 등록 · Product Categories",
-      "checked": "2026-12-14"
-    },
-    "participation": null,
-    "meeting": null,
-    "business": null,
-    "reviewedCapabilities": []
-  },
-  {
     "id": "001Pp00001Jqx0aIAB",
     "name": "CoolFly (Zhejiang) Aircraft Technology Co., Ltd.",
     "directoryOnly": true,
@@ -53632,9 +53604,7 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  }
-] satisfies DirectoryRow[]));
-companies.push(...([
+  },
   {
     "id": "001Pp00002RkVZjIAN",
     "name": "Dino Innovation Limited",
@@ -53660,7 +53630,9 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  },
+  }
+] satisfies DirectoryRow[]));
+companies.push(...([
   {
     "id": "0014V000046Qg8PQAS",
     "name": "Direction9",
@@ -58854,9 +58826,7 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  }
-] satisfies DirectoryRow[]));
-companies.push(...([
+  },
   {
     "id": "001Pp00001ZT3PGIA1",
     "name": "Harmoni Solutions, Inc.",
@@ -58883,7 +58853,9 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  },
+  }
+] satisfies DirectoryRow[]));
+companies.push(...([
   {
     "id": "001Pp00001VSWNaIAP",
     "name": "Harmony Industrial Inc",
@@ -64133,9 +64105,7 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  }
-] satisfies DirectoryRow[]));
-companies.push(...([
+  },
   {
     "id": "001Pp00001r3xSkIAI",
     "name": "Linkerbot",
@@ -64159,7 +64129,9 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  },
+  }
+] satisfies DirectoryRow[]));
+companies.push(...([
   {
     "id": "001Pp00002UwMvWIAV",
     "name": "Littlefin",
@@ -69418,9 +69390,7 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  }
-] satisfies DirectoryRow[]));
-companies.push(...([
+  },
   {
     "id": "001Pp00002VdHfgIAF",
     "name": "PARALAND LTD.",
@@ -69447,7 +69417,9 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  },
+  }
+] satisfies DirectoryRow[]));
+companies.push(...([
   {
     "id": "0013A00001efr15QAA",
     "name": "Paru Electronics Co., Ltd.",
@@ -71009,33 +70981,6 @@ companies.push(...([
     "product": {
       "text": "CES 공식 명부에서 전시 분야와 부스 배정을 확인했습니다. 구체적인 전시 제품과 상담 가능 여부는 별도 확인이 필요합니다.",
       "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002QfHWfIAN",
-      "section": "CES 2027 전시 등록 · Product Categories",
-      "checked": "2026-12-14"
-    },
-    "participation": null,
-    "meeting": null,
-    "business": null,
-    "reviewedCapabilities": []
-  },
-  {
-    "id": "001Pp00002c9f1qIAA",
-    "name": "R.S Hughes",
-    "directoryOnly": true,
-    "categories": [
-      "1|215",
-      "1|218",
-      "1|224",
-      "1|248",
-      "1|253"
-    ],
-    "directory": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002c9f1qIAA",
-    "checked": "2026-12-14",
-    "locations": [
-      "LVCC, South Halls 1-2, Ground Level · 35972"
-    ],
-    "product": {
-      "text": "CES 공식 명부에서 전시 분야와 부스 배정을 확인했습니다. 구체적인 전시 제품과 상담 가능 여부는 별도 확인이 필요합니다.",
-      "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002c9f1qIAA",
       "section": "CES 2027 전시 등록 · Product Categories",
       "checked": "2026-12-14"
     },
@@ -74695,9 +74640,7 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  }
-] satisfies DirectoryRow[]));
-companies.push(...([
+  },
   {
     "id": "0013A00001TNDtMQAX",
     "name": "Shenzhen Leqi Intelligent Technology Co., Ltd.",
@@ -74751,7 +74694,9 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  },
+  }
+] satisfies DirectoryRow[]));
+companies.push(...([
   {
     "id": "001Pp00002OqqLTIAZ",
     "name": "Shenzhen Lingju Innovation Technology Co., Ltd.",
@@ -79922,9 +79867,7 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  }
-] satisfies DirectoryRow[]));
-companies.push(...([
+  },
   {
     "id": "001Pp00001bJDYPIA4",
     "name": "TORAH",
@@ -79974,7 +79917,9 @@ companies.push(...([
     "meeting": null,
     "business": null,
     "reviewedCapabilities": []
-  },
+  }
+] satisfies DirectoryRow[]));
+companies.push(...([
   {
     "id": "001Pp000004RJXMIA4",
     "name": "TOTAL SOFT BANK LTD.",

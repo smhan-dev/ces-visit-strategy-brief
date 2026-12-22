@@ -1450,7 +1450,7 @@ export const visitFacts = [
         "pavilionSource": null
       }
     ],
-    "demo": false,
+    "demo": true,
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
     "meetingUrl": null
@@ -5162,83 +5162,6 @@ export const visitFacts = [
         "shared": false,
         "pavilion": null,
         "pavilionSource": null
-      },
-      {
-        "number": "Chambertin 1",
-        "site": "Wynn, Upper Level, Meeting Space",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=QQ&level=2",
-        "floor": "QQ",
-        "level": "2",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Chambertin 2",
-        "site": "Wynn, Upper Level, Meeting Space",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=QQ&level=2",
-        "floor": "QQ",
-        "level": "2",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Wynn Encore Hospitality Suites",
-        "site": "Wynn/Encore Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
-        "floor": "P",
-        "level": null,
-        "zone": null,
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Wynn Encore Hospitality Suites 2",
-        "site": "Wynn/Encore Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
-        "floor": "P",
-        "level": null,
-        "zone": null,
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Wynn Encore Hospitality Suites 3",
-        "site": "Wynn/Encore Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
-        "floor": "P",
-        "level": null,
-        "zone": null,
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Wynn Encore Hospitality Suites 4",
-        "site": "Wynn/Encore Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
-        "floor": "P",
-        "level": null,
-        "zone": null,
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      },
-      {
-        "number": "Wynn Encore Hospitality Suites 5",
-        "site": "Wynn/Encore Hospitality Suites",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=P",
-        "floor": "P",
-        "level": null,
-        "zone": null,
-        "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
       }
     ],
     "demo": false,
@@ -5617,7 +5540,7 @@ export const visitFacts = [
     "id": "0013000000WdG5DAAV",
     "places": [
       {
-        "number": "27344",
+        "number": "23841",
         "site": "LVCC, Central Hall",
         "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
         "floor": "B",
@@ -6820,19 +6743,7 @@ export const visitFacts = [
   },
   {
     "id": "0014V00003Q1WcFQAV",
-    "places": [
-      {
-        "number": "35057",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
+    "places": [],
     "demo": false,
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
@@ -16678,19 +16589,7 @@ export const visitFacts = [
   },
   {
     "id": "0013000001KYV4ZAAX",
-    "places": [
-      {
-        "number": "28603",
-        "site": "LVCC, Central Hall",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
-        "floor": "B",
-        "level": "1",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
+    "places": [],
     "demo": false,
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
@@ -19445,19 +19344,7 @@ export const visitFacts = [
   },
   {
     "id": "0013A00001a1WrSQAU",
-    "places": [
-      {
-        "number": "24108",
-        "site": "LVCC, Central Hall",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
-        "floor": "B",
-        "level": "1",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
+    "places": [],
     "demo": false,
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
@@ -19545,19 +19432,7 @@ export const visitFacts = [
   },
   {
     "id": "0013A00001axOPiQAM",
-    "places": [
-      {
-        "number": "26015",
-        "site": "LVCC, Central Hall",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
-        "floor": "B",
-        "level": "1",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
+    "places": [],
     "demo": false,
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
@@ -23851,19 +23726,7 @@ export const visitFacts = [
   },
   {
     "id": "001Pp00001TxEWLIA3",
-    "places": [
-      {
-        "number": "41371",
-        "site": "LVCC, South Hall 3, Upper Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
-        "floor": "C",
-        "level": "2",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
+    "places": [],
     "demo": false,
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
@@ -23891,19 +23754,7 @@ export const visitFacts = [
   },
   {
     "id": "001Pp00001UkBczIAF",
-    "places": [
-      {
-        "number": "28601",
-        "site": "LVCC, Central Hall",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1",
-        "floor": "B",
-        "level": "1",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
+    "places": [],
     "demo": false,
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
@@ -24611,6 +24462,17 @@ export const visitFacts = [
         "level": null,
         "zone": null,
         "shared": true,
+        "pavilion": null,
+        "pavilionSource": null
+      },
+      {
+        "number": "FT-04",
+        "site": "Fontainebleau, CES Foundry, Level 4",
+        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=AAA&level=4",
+        "floor": "AAA",
+        "level": "4",
+        "zone": null,
+        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -30378,19 +30240,7 @@ export const visitFacts = [
   },
   {
     "id": "001Pp00002edmzBIAQ",
-    "places": [
-      {
-        "number": "41808",
-        "site": "LVCC, South Hall 3, Upper Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2",
-        "floor": "C",
-        "level": "2",
-        "zone": null,
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
+    "places": [],
     "demo": false,
     "demoOccurrences": [],
     "meetingChannel": "행사 면담 미확인",
@@ -36611,26 +36461,6 @@ export const visitFacts = [
         "level": "2",
         "zone": "Venetian Expo Halls A–D",
         "shared": true,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "0013A00001QBqVrQAL",
-    "places": [
-      {
-        "number": "35059",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
-        "shared": false,
         "pavilion": null,
         "pavilionSource": null
       }
@@ -52328,26 +52158,6 @@ export const visitFacts = [
         "floor": "A",
         "level": "1",
         "zone": "lvcc-north",
-        "shared": false,
-        "pavilion": null,
-        "pavilionSource": null
-      }
-    ],
-    "demo": false,
-    "demoOccurrences": [],
-    "meetingChannel": "행사 면담 미확인",
-    "meetingUrl": null
-  },
-  {
-    "id": "001Pp00002c9f1qIAA",
-    "places": [
-      {
-        "number": "35972",
-        "site": "LVCC, South Halls 1-2, Ground Level",
-        "map": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1",
-        "floor": "D",
-        "level": "1",
-        "zone": "LVCC South Hall",
         "shared": false,
         "pavilion": null,
         "pavilionSource": null

@@ -70,7 +70,7 @@ const rows = visitCompanies(ledger).map((row) => {
     categories: registration(id)?.categories ?? [],
     directory: row.directory_url,
     checked: row.checked_at.slice(0, 10),
-    locations: (reg?.locations ?? []).map((location) =>
+    locations: (reg?.locations ?? []).filter(location => !location.hold_location).map((location) =>
       [location.site, location.booth_or_room].filter(Boolean).join(' · '),
     ),
     product: evidence(row.product_or_role),

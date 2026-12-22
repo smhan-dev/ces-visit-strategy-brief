@@ -9,15 +9,16 @@ if (![companies.edition, maps.event, transport.event].every((e) => e === 'CES 20
     hours.timezone !== 'America/Los_Angeles') throw new Error('행사 회차와 시간대를 확인하십시오.');
 const exhibitHours = hours.dates_and_hours.filter((r) => r.program === 'EXHIBITS' && r.start && r.end)
   .map(({date, start, end, source}) => ({date, start, end, source}));
+const published = maps.assignments.filter(a => !a.hold_location);
 const destinations = new Map();
-for (const a of maps.assignments) {
+for (const a of published) {
   if (!registration(a.exhibitor_id)) continue;
   const key = JSON.stringify([a.map_area, a.map_url, a.location]);
   if (!destinations.has(key)) destinations.set(key, new Set());
   destinations.get(key).add(a.exhibitor_id);
 }
 const visits = visitCompanies(companies).map((c) => {
-  const places = maps.assignments.filter((a) => a.exhibitor_id === c.exhibitor_id).map((a) => {
+  const places = published.filter((a) => a.exhibitor_id === c.exhibitor_id).map((a) => {
     if (a.detail_url !== c.directory_url) throw new Error('서로 다른 전시 등록의 장소입니다.');
     const shared = destinations.get(JSON.stringify([a.map_area, a.map_url, a.location])).size > 1;
     const map = a.map_url ? new URL(a.map_url) : null;

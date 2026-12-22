@@ -1492,9 +1492,9 @@ async function programFlow(width, height, tag) {
   await page.goto(base + '/');
   await page.getByRole('link', {name: 'CES 전체 일정 보기'}).click();
   const rows = page.locator('.program-results article');
-  check(tag+' 전체 401회 열람', await rows.count() === 401);
+  check(tag+' 전체 465회 열람', await rows.count() === 465);
   await page.locator('#program-date').selectOption('2027-01-07');
-  check(tag+' 1월 7일 140회', await rows.count() === 140);
+  check(tag+' 1월 7일 168회', await rows.count() === 168);
   await page.locator('#program-query').fill('The Invisible Health System');
   const selected = rows.first();
   const id = await selected.getAttribute('data-id');

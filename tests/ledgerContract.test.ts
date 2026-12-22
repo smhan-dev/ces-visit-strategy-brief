@@ -106,6 +106,16 @@ it('역할 철회 후 이전 하드코딩으로 복귀하지 않고 불완전한
   assert.throws(() => run({ version: { ...cesVersion, snapshot: 'stale' } }));
 });
 
+it('구형 보유권은 재확인을 안내하고 Standard 포함 발표와 다른 보유 트랙을 유지합니다', () => {
+  const ownedTracks = ['CONNECTIONS Summit: Business of Smart Home', 'Health', 'Robotics'];
+  const change = { heldPass: 'standard' as const, targets: [session('session-ey-disposable-car')] };
+  const trip = run({ ...change, ownedTracks });
+  assert.equal(trip.recommendedPlanId, 'standard');
+  assert.equal(trip.plans.find(p => p.id === 'standard')!.price.confirmedUpper, 0);
+  assert.ok(trip.pendingChecks.some(p => p.reason.includes('CONNECTIONS Summit')));
+  assert.throws(() => run({ ...change, ownedTracks: ['Unknown Track'] }));
+});
+
 it('공식 일정명과 판매 상품이 연결되지 않은 회차는 보유권이나 세 번째 트랙으로 계산하지 않습니다', () => {
   const unknown = programRows.filter((r) => r.track === 'Smart Home');
   assert.equal(unknown.length, 4);
@@ -114,7 +124,8 @@ it('공식 일정명과 판매 상품이 연결되지 않은 회차는 보유권
       .length,
     103,
   );
-  assert.ok(!CES_DATASET.tracks.some((t) => t.id === 'Smart Home'));
+  assert.ok(CES_DATASET.tracks.some((t) => t.id === 'Smart Home'));
+  assert.ok(unknown.every(row => row.trackProduct === null));
   const summit = 'CONNECTIONS Summit: Business of Smart Home';
   for (const r of unknown) {
     const targets = [session(r.id)];

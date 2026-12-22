@@ -22,12 +22,12 @@ const HEALTH_TALK = 'CES27-8e2bc83576d41861'; // 1/7 15:00–15:40 Venetian, Hea
 
 describe('보유 트랙과 사유·추가 가능 목록', () => {
   it('이미 산 트랙의 회차를 트랙 구매가 필요하다고 안내하지 않습니다', () => {
-    const owned = planCesVisit(base({ heldPass: 'standard', ownedTracks: ['vehicle-tech'], targets: [S('CES27-717294bd8421df44')], availEnd: '17:00' })).rec.options[0]!;
+    const owned = planCesVisit(base({ heldPass: 'standard', ownedTracks: ['vehicle-tech'], targets: [S('CES27-600c29224112f97d')], availEnd: '17:00' })).rec.options[0]!;
     const vehicle = owned.extras.filter((e) => trackOf(e.activityId) === 'vehicle-tech');
     assert.ok(vehicle.length > 0);
     assert.ok(vehicle.every((e) => e.status !== 'needs-track'));
     // 보유하지 않으면 시간상 넣을 수 있는 회차만 트랙 필요로 표시하고, 시간이 맞지 않는 회차는 충돌로 표시합니다.
-    const notOwned = planCesVisit(base({ heldPass: 'standard', targets: [S('CES27-717294bd8421df44')], availEnd: '17:00' })).rec.options[0]!;
+    const notOwned = planCesVisit(base({ heldPass: 'standard', targets: [S('CES27-600c29224112f97d')], availEnd: '17:00' })).rec.options[0]!;
     const vehicleExtras = notOwned.extras.filter((e) => trackOf(e.activityId) === 'vehicle-tech');
     assert.ok(vehicleExtras.some((e) => e.status === 'needs-track'));
     assert.ok(vehicleExtras.every((e) => e.status === 'needs-track' || e.status === 'conflict'));
@@ -94,7 +94,7 @@ describe('탐색 상한과 설명', () => {
   });
 
   it('조합 탐색에 넣지 못한 지정 활동은 검토하지 않았다고 밝힙니다', () => {
-    const overlapping = ['CES27-f250de347e7f39b9', 'CES27-d5b713497899edd4', 'CES27-717294bd8421df44', 'CES27-0607d7fc7aabb997', 'CES27-611b9ac283c9abac', 'CES27-358160228e4f2e42',
+    const overlapping = ['CES27-f250de347e7f39b9', 'CES27-d5b713497899edd4', 'CES27-600c29224112f97d', 'CES27-0607d7fc7aabb997', 'CES27-611b9ac283c9abac', 'CES27-358160228e4f2e42',
       'CES27-e5efdf6b81359dc8', STANDARD_TALK, 'CES27-94c4d97ea55dd0bd', 'CES27-fd03229c584de945', 'CES27-3595ab282e425818', 'CES27-0fb7254414b69233'];
     const afternoon = 'CES27-fee0e5caee7e18c7';
     const o = planCesVisit(base({ targets: [...overlapping, afternoon].map((id) => S(id, 'nice')) })).rec.options[0]!;

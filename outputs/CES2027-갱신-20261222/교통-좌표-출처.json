@@ -1,0 +1,1433 @@
+{
+  "event": "CES 2027",
+  "checked_kst": "2026-12-07T16:44:16+09:00",
+  "timezone": "America/Los_Angeles",
+  "sources": [
+    {
+      "id": "naver",
+      "url": "https://m.blog.naver.com/americatour_kr/224446806822",
+      "evidence": "사용자 지정 교통 글의 모바일 본문과 셔틀 이미지 확인. 구판의 요일 모순 및 Loop 1~2분 소개는 비교 단서."
+    },
+    {
+      "id": "transport",
+      "url": "https://www.ces.tech/attendee-guides/transportation/",
+      "evidence": "CES 공식 9번 양쪽 승차 위치, Vegas Loop 안내."
+    },
+    {
+      "id": "flyer",
+      "url": "https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf",
+      "evidence": "CES가 현재 연결한 1022 교통 PDF 1쪽의 본문·그림·배차표 확인."
+    },
+    {
+      "id": "operator",
+      "url": "https://www.rhodeplanning.com/ces/2027/transportation-hub",
+      "evidence": "현재 CES PDF QR의 최종 공개 페이지. 내용 준비 중이며 플라이어만 게시."
+    },
+    {
+      "id": "operator_old",
+      "url": "https://www.rhodeplanning.com/s/CES-2027-Transportation-Flyer-9-3-26.pdf",
+      "evidence": "2027 허브 연결 PDF의 설명은 월~금, 표는 화~토. GPS 미기재."
+    },
+    {
+      "id": "media",
+      "url": "https://www.ces.tech/media/geijuksi/ces-media-days-shuttle-flyer-2027-updated-v2.pdf",
+      "evidence": "미디어 셔틀 1월 5일 정오~18:30, 15분 간격. Tech Express 별도 각주 확인.",
+      "checked": "2026-12-22T13:52:25+09:00"
+    },
+    {
+      "id": "media_guide",
+      "url": "https://www.ces.tech/media-guides/media-days/",
+      "evidence": "별도 Media Days 셔틀의 등록 미디어 및 Media 배지 조건."
+    },
+    {
+      "id": "maps",
+      "url": "https://www.ces.tech/explore-ces/maps-and-locations/",
+      "evidence": "CTA 공식 캠퍼스 PDF 및 인터랙티브 평면도 안내."
+    },
+    {
+      "id": "lvcc_pdf",
+      "url": "https://www.ces.tech/media/1kqatmqa/lvcc-map-ces-2027.pdf",
+      "evidence": "LVCC 셔틀·Loop 도면. 축척 없음."
+    },
+    {
+      "id": "venetian_pdf",
+      "url": "https://www.ces.tech/media/nc4b3iqn/venetian-map-ces2027.pdf",
+      "evidence": "Sands Ave. TE 핀과 일반 셔틀 표기가 별개. 축척·GPS 없음."
+    },
+    {
+      "id": "cspace_pdf",
+      "url": "https://www.ces.tech/media/brxhbspe/c-space-map-ces2027.pdf",
+      "evidence": "CTA 공개 캠퍼스 도면. 공개 상업 라이선스 미확인."
+    },
+    {
+      "id": "hours",
+      "url": "https://vegasloop.com/hours",
+      "evidence": "공개 운영사 달력의 2027년 1월 날짜별 그룹 운영시간."
+    },
+    {
+      "id": "loop_faq",
+      "url": "https://vegasloop.com/faq",
+      "evidence": "컨벤션 배지 소지자의 일반적인 내부 무료 정책."
+    },
+    {
+      "id": "lvcva",
+      "url": "https://www.lvcva.com/lvcc-loop/",
+      "evidence": "일반 시설 역 수, 내부 무료, 교외 유효 티켓 안내."
+    },
+    {
+      "id": "boring",
+      "url": "https://www.boringcompany.com/projects/las-vegas-convention-center-loop",
+      "evidence": "상시 시설 5역·일반 이동 근삿값 안내."
+    },
+    {
+      "id": "osm",
+      "url": "https://www.openstreetmap.org/",
+      "evidence": "두 캠퍼스 주변 OSM 공개 객체의 이름과 교통 태그 대조."
+    },
+    {
+      "id": "cta_terms",
+      "url": "https://www.ces.tech/about-ces/terms-of-use/#IntellectualPropertyRightsCTAOwnership",
+      "evidence": "콘텐츠 이용의 권리자 허가·법률 예외 조건."
+    },
+    {
+      "id": "cta_marks",
+      "url": "https://www.ces.tech/about-ces/trademark-usage-guidelines/",
+      "evidence": "CTA/CES 상표·로고의 별도 사용 조건."
+    },
+    {
+      "id": "interactive",
+      "url": "https://exhibitors.ces.tech/8_0/floorplan/index.cfm",
+      "evidence": "MYS 기술을 사용한 공식 평면도. URL 공유 기능을 iframe 허가와 구분."
+    },
+    {
+      "id": "mys_terms",
+      "url": "https://www.mapyourshow.com/map-your-show-terms-and-conditions",
+      "evidence": "MYS 약관 §1·6·9·17 및 적용 범위."
+    },
+    {
+      "id": "swapcard",
+      "url": "https://www.swapcard.com/platform/integrations/map-your-show",
+      "evidence": "주최자 계정과 이벤트를 연결하는 MYS 임베드 통합 안내."
+    },
+    {
+      "id": "swap_help",
+      "url": "https://help.swapcard.com/en/articles/8906938-onsite-adding-a-floor-plan-to-your-event",
+      "evidence": "주최자용 대체 평면도의 Embedded iframe 문서."
+    },
+    {
+      "id": "osm_license",
+      "url": "https://www.openstreetmap.org/copyright",
+      "evidence": "OSM 데이터 ODbL 출처 표기·해당 시 동일 라이선스, 타일 정책은 별도."
+    }
+  ],
+  "shuttle": {
+    "as_of": "2026-12-22",
+    "event": "CES 2027",
+    "route_number": 9,
+    "name": "Tech Express",
+    "direction": "LVCC ↔ Venetian Expo",
+    "timezone": "America/Los_Angeles (PST, UTC−08:00)",
+    "fare_usd": 0,
+    "badge": "CES 2027 공식 배지 필요.",
+    "ends": [
+      {
+        "venue": "LVCC",
+        "official_boarding": "Central Plaza, Monorail 역 보행 연결로 근처",
+        "alighting": "양방향 노선의 LVCC 거점. 하차 전용 위치·베이·차로는 별도 미공개.",
+        "source_ids": [
+          "transport",
+          "flyer",
+          "lvcc_pdf"
+        ]
+      },
+      {
+        "venue": "Venetian Expo",
+        "official_boarding": "Venetian Expo 앞 Sands Avenue 도로변",
+        "alighting": "양방향 노선의 Venetian 거점. 하차 전용 위치·베이·차로는 별도 미공개.",
+        "source_ids": [
+          "transport",
+          "flyer",
+          "venetian_pdf"
+        ]
+      }
+    ],
+    "regular_hours": [
+      {
+        "dates": [
+          "2027-01-05"
+        ],
+        "start": "08:00",
+        "end": "18:00"
+      },
+      {
+        "dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "start": "07:30",
+        "end": "18:30"
+      },
+      {
+        "dates": [
+          "2027-01-09"
+        ],
+        "start": "07:30",
+        "end": "16:30"
+      }
+    ],
+    "headway_minutes": 10,
+    "headway_note": "공개 예정 배차 간격이며 실제 대기·주행시간이 아니다.",
+    "ride_duration_minutes": null,
+    "media_days_note": {
+      "date": "2027-01-05",
+      "direction": "LVCC Central Plaza → Venetian",
+      "published_until": "18:30",
+      "scope": "Media Days 플라이어 각주에만 보이는 별도 표기. 일반 표의 18:00와 다르며 역방향·일반 배지 추가 탑승 여부 미확인.",
+      "source_ids": [
+        "media",
+        "media_guide",
+        "flyer"
+      ]
+    },
+    "version_note": "정규 표 Tech Express 9번은 1월 5일 18:00까지입니다. 미디어용 18:30 각주를 정규 노선에 적용하지 않습니다.",
+    "not_this_route": "LVCC South Hall·West Hall 구역은 1–8번용이다. Venetian 지하 구역은 3–8번 호텔 셔틀과 공항 셔틀용으로, Sands Ave. 9번과 다르다.",
+    "source_ids": [
+      "naver",
+      "transport",
+      "flyer",
+      "operator_old"
+    ]
+  },
+  "loop": {
+    "timezone": "America/Los_Angeles (PST, UTC−08:00)",
+    "operator_group": "Convention Center & Encore",
+    "hours": [
+      {
+        "dates": [
+          "2027-01-04",
+          "2027-01-05"
+        ],
+        "start": "07:00",
+        "end": "18:00"
+      },
+      {
+        "dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "start": "07:00",
+        "end": "19:00"
+      },
+      {
+        "dates": [
+          "2027-01-09"
+        ],
+        "start": "07:00",
+        "end": "17:00"
+      }
+    ],
+    "other_groups": "운영사 달력의 All Other Stations 및 Airport (limited availability)는 해당 날짜 07:00–21:00 별도 표기. Encore는 호텔역이지만 LVCC 그룹이다. 개별역 운영시간은 미표기.",
+    "fare_within_lvcc_usd": 0,
+    "conditions": "CES는 내부 무료와 외부 호텔 연결 유료를 구분한다. FAQ는 컨벤션 배지 소지자의 일반 무료 정책을 안내한다. CES 2027 무배지 탑승·검사 방식 및 외부 구간별 운임 미확인.",
+    "station_scope": "CES 셔틀 플라이어는 LVCC 4개역으로 안내하지만 LVCVA·Boring 일반 시설은 West·Central·South·Central Plaza·Riviera 5개역을 표기한다. 2027 행사 중 각 역의 개별 운영 여부는 단정하지 않는다.",
+    "verified_specific_ride_time_minutes": null,
+    "duration_note": "LVCVA/Boring 일반 이동 근삿값 및 네이버 1~2분을 특정 CES 2027 주행·대기시간으로 쓰지 않았다.",
+    "source_ids": [
+      "hours",
+      "loop_faq",
+      "lvcva",
+      "boring",
+      "transport",
+      "flyer",
+      "naver"
+    ]
+  },
+  "gps": {
+    "verified_exact_count": 0,
+    "points": [
+      {
+        "name": "LVCC West Hall 1",
+        "status": "미확인 / Route 9 승차지 아님",
+        "latitude": null,
+        "longitude": null,
+        "osm_element_id": null,
+        "note": "West Hall은 별도 호텔 셔틀 구역. 현장 숫자 표기 1과 직결되는 공식 좌표나 OSM 객체 미확인. 인근 Loop West Station을 대용하지 않음.",
+        "source_ids": [
+          "flyer",
+          "operator",
+          "lvcc_pdf",
+          "osm"
+        ]
+      },
+      {
+        "name": "LVCC Central Plaza Route 9",
+        "status": "공식 승차 위치 확인 / GPS 미확인",
+        "latitude": null,
+        "longitude": null,
+        "osm_element_id": null,
+        "note": "Monorail 연결로 근처 안내만 있으며 인접 모노레일·Loop 역 좌표는 대용하지 않음.",
+        "source_ids": [
+          "transport",
+          "flyer",
+          "operator",
+          "osm"
+        ]
+      },
+      {
+        "name": "Venetian Expo Sands Ave. Route 9",
+        "status": "공식 승차 위치 및 도면 TE 확인 / GPS 미확인",
+        "latitude": null,
+        "longitude": null,
+        "osm_element_id": null,
+        "note": "공식 도면은 축척이 없다. RTC Sands 정류장, 행사장 중심, 지하 일반 셔틀 구역의 좌표를 대용하지 않음.",
+        "source_ids": [
+          "transport",
+          "flyer",
+          "venetian_pdf",
+          "operator",
+          "osm"
+        ]
+      }
+    ],
+    "search_scope": "두 캠퍼스 인근의 OSM 공개 노드·웨이·관계 이름, 대체 이름, 운송사와 교통 태그 및 CES 최신 PDF·운송사 2027 허브 대조. 노선·연도·승차점이 직접 연결되는 객체만 인정."
+  },
+  "reuse": {
+    "cta": {
+      "conditions": "공개 PDF 다운로드가 상업 재게시나 iframe 허가는 아니다. CTA 약관은 권리자 허가 또는 법령상 허용을 전제로 하고, 별도 표시가 없으면 서면허가가 원칙이다. Business Uses는 기업의 약관 책임이지 상업 라이선스가 아니다. 로고·상표도 일반 제3자에게는 별도 사전 서면허가 조건이 있다.",
+      "source_ids": [
+        "cta_terms",
+        "cta_marks",
+        "maps",
+        "lvcc_pdf",
+        "venetian_pdf",
+        "cspace_pdf"
+      ]
+    },
+    "mapyourshow": {
+      "conditions": "§1은 해당 약관을 게시·링크하는 서비스에 적용된다. 확인한 CES 평면도 공개 페이지에 MYS 일반 약관 링크를 발견하지 못해 직접 적용은 미확인. 적용되는 서비스에서는 §6 개인·비상업, §9 자동 접근 및 사전 서면동의 없는 수동 복제·모니터링 제한, §17 제공된 특정 공유·제한 표시 기능에 한정된다.",
+      "link_vs_embed": "CES 평면도의 위치 공유는 URL 공유/복사다. Swapcard의 MYS 연동·iframe은 계정과 이벤트를 연결하는 주최자용 기능이며 외부 사이트의 CES 지도 사용 허가가 아니다. 실제 iframe 동작은 시험하지 않았다.",
+      "source_ids": [
+        "interactive",
+        "mys_terms",
+        "swapcard",
+        "swap_help"
+      ]
+    },
+    "recommended": "공식 페이지로 가는 일반 텍스트 링크와 독립적인 사실 요약을 우선하고, 지도 PDF·이미지·UI의 재게시나 화면 안 임베드는 권리자 허용범위를 먼저 확인한다.",
+    "osm_alternative": {
+      "conditions": "OSM 데이터는 ODbL의 출처 표기와 적용되는 동일 라이선스 의무를 준수한다. 타일은 별도 사용정책이며 OSM 지도 사용이 CES 지도나 미확인 GPS를 대체하지 않는다.",
+      "source_ids": [
+        "osm_license"
+      ]
+    }
+  },
+  "gaps": [
+    "별도 하차 베이, 셔틀 주행거리·주행·대기시간, 실내 동선 길이는 미확인이고 추정하지 않았다.",
+    "1월 5일 18:00~18:30 일반 배지 탑승·역방향 연장 여부 미확인.",
+    "요청한 정류장의 직접 공개 GPS 및 동일 OSM ID를 찾지 못했다. 실제 LVCC 9번 Central Plaza에도 추정 좌표를 붙이지 않았다.",
+    "Loop 역별 행사 시간·무배지 탑승·교외 운임 및 특정 구간 실측시간 미확인.",
+    "제3자 상업 지도 재게시·공개 iframe의 개별 승인 및 기술 동작 미확인. 문의, 외부 발신, 계정·설정 변경 없음."
+  ],
+  "osm_points": [
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1326113,
+      "longitude": -115.1544722,
+      "source": "https://www.openstreetmap.org/node/306537523",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": null,
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.133602,
+      "longitude": -115.1521535,
+      "source": "https://www.openstreetmap.org/node/5450833406",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": "21",
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1336017,
+      "longitude": -115.1517056,
+      "source": "https://www.openstreetmap.org/node/5450833407",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": "20",
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1336015,
+      "longitude": -115.1515192,
+      "source": "https://www.openstreetmap.org/node/5450833408",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": "19",
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1303047,
+      "longitude": -115.1525387,
+      "source": "https://www.openstreetmap.org/node/13203314848",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": null,
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1305499,
+      "longitude": -115.1525342,
+      "source": "https://www.openstreetmap.org/node/13203314840",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": null,
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1311471,
+      "longitude": -115.1523794,
+      "source": "https://www.openstreetmap.org/node/8779974833",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": null,
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1314448,
+      "longitude": -115.1523795,
+      "source": "https://www.openstreetmap.org/node/13203314853",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": null,
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1317033,
+      "longitude": -115.1523797,
+      "source": "https://www.openstreetmap.org/node/13203314854",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": null,
+      "route9_stop": false
+    },
+    {
+      "place": "Las Vegas Convention Center",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1319452,
+      "longitude": -115.1523041,
+      "source": "https://www.openstreetmap.org/node/13203314858",
+      "boundary_source": "https://www.openstreetmap.org/way/27925846",
+      "ref": null,
+      "route9_stop": false
+    },
+    {
+      "place": "Venetian Expo",
+      "type": "건물 외곽 출입구 · CES 방문객 통행 여부 미확인",
+      "latitude": 36.1224283,
+      "longitude": -115.1657652,
+      "source": "https://www.openstreetmap.org/node/13113267769",
+      "boundary_source": "https://www.openstreetmap.org/way/111367819",
+      "ref": null,
+      "route9_stop": false
+    },
+    {
+      "place": "LVCC West Hall Expansion",
+      "type": "건물 출입구 · 공식 W1 등 번호 미대조",
+      "latitude": 36.1355339,
+      "longitude": -115.1588466,
+      "source": "https://www.openstreetmap.org/node/14090553200",
+      "boundary_source": "https://www.openstreetmap.org/relation/19515850",
+      "route9_stop": false
+    },
+    {
+      "place": "LVCC Loop West Station",
+      "type": "OSM West Station 탑승 시설 지점 · CES 승차 베이 미대조",
+      "latitude": 36.1332064,
+      "longitude": -115.1599936,
+      "source": "https://www.openstreetmap.org/node/7041812979",
+      "boundary_source": "https://www.openstreetmap.org/relation/19092809",
+      "route9_stop": false
+    }
+  ],
+  "osm_point_source": "© OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "hotel_routes": [
+    {
+      "route": 1,
+      "hotels": [
+        {
+          "hotel": "Encore at Wynn",
+          "boarding": "Wynn South Gate Bus Area"
+        },
+        {
+          "hotel": "Wynn",
+          "boarding": "South Gate Bus Area"
+        }
+      ],
+      "at_lvcc": "West Hall / South Hall bus areas",
+      "at_venetian": null,
+      "source": "flyer"
+    },
+    {
+      "route": 2,
+      "hotels": [
+        {
+          "hotel": "Treasure Island",
+          "boarding": "Tour Bus Area"
+        }
+      ],
+      "at_lvcc": "West Hall / South Hall bus areas",
+      "at_venetian": null,
+      "source": "flyer"
+    },
+    {
+      "route": 3,
+      "hotels": [
+        {
+          "hotel": "MGM Grand",
+          "boarding": "Grand Garden Entrance"
+        },
+        {
+          "hotel": "New York New York",
+          "boarding": "Valet Entrance"
+        },
+        {
+          "hotel": "Signature at MGM",
+          "boarding": "MGM Grand, Grand Garden Entrance"
+        }
+      ],
+      "at_lvcc": "West Hall / South Hall bus areas",
+      "at_venetian": "Underground shuttle area",
+      "source": "flyer"
+    },
+    {
+      "route": 4,
+      "hotels": [
+        {
+          "hotel": "Mandalay Bay",
+          "boarding": "Shark Reef Entrance"
+        },
+        {
+          "hotel": "W Las Vegas",
+          "boarding": "Mandalay Bay, Shark Reef Entrance"
+        }
+      ],
+      "at_lvcc": "West Hall / South Hall bus areas",
+      "at_venetian": "Underground shuttle area",
+      "source": "flyer"
+    },
+    {
+      "route": 5,
+      "hotels": [
+        {
+          "hotel": "Circa",
+          "boarding": "Golden Nugget, Carson Tower Entrance"
+        },
+        {
+          "hotel": "The Fremont Hotel",
+          "boarding": "Golden Nugget, Carson Tower Entrance"
+        },
+        {
+          "hotel": "The Golden Nugget",
+          "boarding": "Golden Nugget, Carson Tower Entrance"
+        },
+        {
+          "hotel": "The Plaza",
+          "boarding": "Golden Nugget, Carson Tower Entrance"
+        }
+      ],
+      "at_lvcc": "West Hall / South Hall bus areas",
+      "at_venetian": "Underground shuttle area",
+      "source": "flyer"
+    },
+    {
+      "route": 6,
+      "hotels": [
+        {
+          "hotel": "Bellagio",
+          "boarding": "Tour Bus Area"
+        },
+        {
+          "hotel": "Cosmopolitan",
+          "boarding": "Tiffany Lot; midday via ARIA Route 7"
+        }
+      ],
+      "at_lvcc": "West Hall / South Hall bus areas",
+      "at_venetian": "Underground shuttle area",
+      "source": "flyer"
+    },
+    {
+      "route": 7,
+      "hotels": [
+        {
+          "hotel": "ARIA",
+          "boarding": "Tour Bus Area"
+        },
+        {
+          "hotel": "Park MGM",
+          "boarding": "ARIA, Tour Bus Area"
+        },
+        {
+          "hotel": "Vdara at City Center",
+          "boarding": "ARIA, Tour Bus Area"
+        }
+      ],
+      "at_lvcc": "West Hall / South Hall bus areas",
+      "at_venetian": "Underground shuttle area",
+      "source": "flyer"
+    },
+    {
+      "route": 8,
+      "hotels": [
+        {
+          "hotel": "Excalibur",
+          "boarding": "Tour Bus Area/Rotunda Entrance"
+        },
+        {
+          "hotel": "Luxor",
+          "boarding": "Excalibur, Tour Bus Area/Rotunda Entrance"
+        }
+      ],
+      "at_lvcc": "West Hall / South Hall bus areas",
+      "at_venetian": "Underground shuttle area",
+      "source": "flyer"
+    }
+  ],
+  "hotel_service_windows": [
+    {
+      "date": "2027-01-05",
+      "route": 1,
+      "start": "08:00",
+      "end": "18:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-05",
+      "route": 2,
+      "start": "08:00",
+      "end": "18:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-05",
+      "route": 3,
+      "start": "08:00",
+      "end": "18:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-05",
+      "route": 4,
+      "start": "08:00",
+      "end": "18:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-05",
+      "route": 5,
+      "start": "08:00",
+      "end": "18:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-05",
+      "route": 6,
+      "start": "08:00",
+      "end": "18:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-05",
+      "route": 7,
+      "start": "08:00",
+      "end": "18:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-05",
+      "route": 8,
+      "start": "08:00",
+      "end": "18:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 1,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 1,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 2,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 2,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 3,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 3,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 4,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 4,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 5,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 5,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 6,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 6,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 7,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 7,
+      "start": "10:30",
+      "end": "16:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 7,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 8,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-06",
+      "route": 8,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 1,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 1,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 2,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 2,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 3,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 3,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 4,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 4,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 5,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 5,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 6,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 6,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 7,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 7,
+      "start": "10:30",
+      "end": "16:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 7,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 8,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-07",
+      "route": 8,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 1,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 1,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 2,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 2,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 3,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 3,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 4,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 4,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 5,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 5,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 6,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 6,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 7,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 7,
+      "start": "10:30",
+      "end": "16:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 7,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 8,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-08",
+      "route": 8,
+      "start": "16:00",
+      "end": "18:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 1,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 1,
+      "start": "14:00",
+      "end": "16:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 2,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 2,
+      "start": "14:00",
+      "end": "16:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 3,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 3,
+      "start": "14:00",
+      "end": "16:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 4,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 4,
+      "start": "14:00",
+      "end": "16:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 5,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 5,
+      "start": "14:00",
+      "end": "16:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 6,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 6,
+      "start": "14:00",
+      "end": "16:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 7,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 7,
+      "start": "10:30",
+      "end": "14:00",
+      "service": "midday",
+      "headway_min": 30,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 7,
+      "start": "14:00",
+      "end": "16:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 8,
+      "start": "07:30",
+      "end": "10:30",
+      "service": "inbound",
+      "headway_min": 20,
+      "source": "flyer"
+    },
+    {
+      "date": "2027-01-09",
+      "route": 8,
+      "start": "14:00",
+      "end": "16:30",
+      "service": "outbound",
+      "headway_min": 20,
+      "source": "flyer"
+    }
+  ],
+  "monorail": {
+    "hours_local": {
+      "Mon": "07:00–다음날 00:00",
+      "Tue–Thu": "07:00–다음날 02:00",
+      "Fri–Sun": "07:00–다음날 03:00"
+    },
+    "stops_at_venetian": false,
+    "purchase": "CES 등록 대시보드 On-site Experiences. 구매한 경우 배지로 개찰.",
+    "source": "transport"
+  },
+  "airport": {
+    "from_points": [
+      "LVCC South shuttle area",
+      "Venetian underground shuttle area"
+    ],
+    "to": "Harry Reid International Airport",
+    "direction": "공항행 편도",
+    "dates": {
+      "2027-01-07~08": "12:00–19:00",
+      "2027-01-09": "12:00–17:00"
+    },
+    "headway_min": 30,
+    "fare_usd": 10,
+    "source": "flyer"
+  },
+  "freight_reuse": "Freeman 도면에 사전 동의 없는 제3자 공개 제한이 표기됨. 내부 사실 대조용. BLT 서비스에 원본이나 복제 도형을 게시하는 권한은 확인되지 않음.",
+  "facility_documents": [
+    {
+      "url": "https://www.ces.tech/media/1kqatmqa/lvcc-map-ces-2027.pdf",
+      "label": "Download PDF"
+    },
+    {
+      "url": "https://www.ces.tech/media/nc4b3iqn/venetian-map-ces2027.pdf",
+      "label": "Download PDF"
+    },
+    {
+      "url": "https://www.ces.tech/media/brxhbspe/c-space-map-ces2027.pdf",
+      "label": "Download PDF"
+    },
+    {
+      "url": "https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf",
+      "label": "Learn More"
+    },
+    {
+      "url": "https://www.ces.tech/media/geijuksi/ces-media-days-shuttle-flyer-2027-updated-v2.pdf",
+      "label": "Learn More"
+    },
+    {
+      "label": "Venetian 시설 층별 도면",
+      "url": "https://www.venetianlasvegas.com/meetings/planning/spaces/expo-halls/expo-map-floor-plan.html"
+    }
+  ],
+  "media_shuttle": {
+    "badge_required": "CES Media",
+    "times_local": [
+      {
+        "date": "2027-01-04",
+        "from": "select hotels",
+        "to": "Mandalay Bay",
+        "start": "13:00",
+        "end": "15:00",
+        "headway_min": 30
+      },
+      {
+        "date": "2027-01-04",
+        "from": "LVCC / Venetian Expo",
+        "to": "Mandalay Bay",
+        "start": "15:00",
+        "end": "19:30",
+        "headway_min": 30
+      },
+      {
+        "date": "2027-01-05",
+        "from": "select hotels",
+        "to": "Mandalay Bay",
+        "start": "06:30",
+        "end": "10:30",
+        "headway_min": 30
+      },
+      {
+        "date": "2027-01-05",
+        "between": [
+          "Mandalay Bay",
+          "LVCC / Venetian"
+        ],
+        "start": "12:00",
+        "end": "18:30",
+        "headway_min": 15
+      }
+    ],
+    "boarding_locations": [
+      "Mandalay Bay CC Shark Reef Bus Area",
+      "LVCC Central Hall 5 / Door 9 Entrance",
+      "Venetian Underground Bus Area"
+    ],
+    "sources": [
+      "media",
+      "media_guide"
+    ]
+  },
+  "service_review": {
+    "checked_at": "2026-12-22T13:50:42+09:00",
+    "scope": "일반·미디어 셔틀 및 캠퍼스 지도 3종",
+    "documents": [
+      {
+        "name": "transport",
+        "url": "https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf",
+        "checked": "2026-12-22T13:52:23+09:00",
+        "sha256": "d351650a42306e8296715f01c95c43114ca8e7f9559edd9243b3a817d5d1ba1f",
+        "same": true
+      },
+      {
+        "name": "media",
+        "url": "https://www.ces.tech/media/geijuksi/ces-media-days-shuttle-flyer-2027-updated-v2.pdf",
+        "checked": "2026-12-22T13:52:25+09:00",
+        "sha256": "0da6001a6480c26df59ca8f9fdc17842cd5c5701dafabdc94f331cfd035ec5b7",
+        "same": false
+      },
+      {
+        "name": "lvcc",
+        "url": "https://www.ces.tech/media/1kqatmqa/lvcc-map-ces-2027.pdf",
+        "checked": "2026-12-22T13:52:26+09:00",
+        "sha256": "3e2422bc6a9fa940bd6c256f6f1c0bae01cacd667d576a22c15fd159ab5a6dd0",
+        "same": true
+      },
+      {
+        "name": "venetian",
+        "url": "https://www.ces.tech/media/nc4b3iqn/venetian-map-ces2027.pdf",
+        "checked": "2026-12-22T13:52:27+09:00",
+        "sha256": "80cbb597f3c7b5b3db19840298cff45af19ff014995dfce6890a303da7bf29fc",
+        "same": true
+      },
+      {
+        "name": "cspace",
+        "url": "https://www.ces.tech/media/brxhbspe/c-space-map-ces2027.pdf",
+        "checked": "2026-12-22T13:52:29+09:00",
+        "sha256": "ef1f4b796e03edc913a14893b82deaa0ef0f65b43d723d0c636c64e86e035270",
+        "same": true
+      }
+    ]
+  }
+}

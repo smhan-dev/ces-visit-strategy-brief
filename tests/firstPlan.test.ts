@@ -400,7 +400,7 @@ it('날짜와 보유권 미정, 입력 충돌, 명시적 제외, 의뢰 복사',
   assert.notEqual(run().goals[0]!.direct[0]!.company.name, 'modified');
 });
 
-it('일반 회차 401개를 원장 ID로 직접 선택해 입장·가격·이동을 대조합니다', async () => {
+it('전체 회차 465개를 원장 ID로 직접 선택해 입장·가격·이동을 대조합니다', async () => {
   const { programRows } = await import('../src/events/ces2027/programFacts.js');
   let placed = 0;
   for (const row of programRows) {
@@ -418,7 +418,7 @@ it('일반 회차 401개를 원장 ID로 직접 선택해 입장·가격·이동
     assert.equal(p.price.confirmedUpper, row.premiumExtra);
     placed++;
   }
-  assert.equal(placed, 341);
+  assert.equal(placed, 393);
 });
 
 it('인수 검토 · 미확인 추가금과 정확한 초과액을 구별합니다', () => {
@@ -464,7 +464,7 @@ it('인수 검토 · 동시간의 상대 회차와 선호 미반영 사유', () 
 });
 
 it('설문 지출 선호와 목적별 사업·사용 환경을 독립적으로 반영합니다', () => {
-  const primary = topic('Investment & Venture Capital');
+  const primary = topic('Computing');
   assert.equal(run({ primary, budgetPreference: 'basic' }).recommendedPlanId, 'standard');
   assert.equal(run({ primary, budgetPreference: 'flexible' }).recommendationState, 'check-price');
   const business = { sector: 'S03', roles: ['R01'], item: 'P039' };

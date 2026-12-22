@@ -1048,7 +1048,7 @@ export const surveyView =
       if (a.unknown && !a.count) a.count='1';
       if (!a.windows.length && !a.unknown) return fail('방문일이나 방문일 미정을 선택하십시오.');
       if (!a.pass) return fail('보유한 입장권을 선택하십시오.');
-      if (a.pass === 'standard' && a.tracks.length >= 3)
+      if (a.pass === 'standard' && ds.tracks.filter(t => a.tracks.includes(t.id)).length >= 3)
         return fail('유료 트랙이 3개 이상이면 Premium 전환 여부를 확인하십시오.');
       if (a.windows.some((w) => w.date < a.date)) return fail('등록 예정일 이후의 방문일을 선택하십시오.');
       if (a.windows.some((w) => w.range === 'custom' && w.start >= w.end))

@@ -36,7 +36,7 @@ export function activeCompanies(ledger) {
 // Only public exhibition floors with a verified booth number are destinations.
 export function publicBoothZone(a) {
   const floor = a.map_url && new URL(a.map_url).searchParams.get('hallID');
-  if (!floor || !/^\d+[a-z]?$/i.test(a.location) || a.status !== '배정 및 같은 도면에서 동일 번호 확인') return null;
+  if (a.hold_location || !floor || !/^\d+[a-z]?$/i.test(a.location) || a.status !== '배정 및 같은 도면에서 동일 번호 확인') return null;
   if (/^LVCC, North Hall/.test(a.map_area)) return 'lvcc-north';
   if (/^LVCC, South Halls/.test(a.map_area)) return 'LVCC South Hall';
   const floors = { NN: 'lvcc-west', M: 'Venetian Expo Hall G', X: 'Venetian Expo Halls A–D' };

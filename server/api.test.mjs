@@ -549,8 +549,23 @@ test('같은 시각의 발표를 바꾸면 선택한 패스별로 주목적과 �
   }
 });
 
+test('이전 보유권 경고를 상담 내역까지 전달하고 무관한 기본 패스 방문은 유지합니다', async t => {
+  const { user, manager, plan, db, share } = await crmFixture(t);
+  const ownedTracks = ['CONNECTIONS Summit: Business of Smart Home'];
+  const request = { ...plan.request, heldPass: 'standard', ownedTracks };
+  const { id } = await user('/plans', { ...plan, request });
+  const result = (await user('/plans')).plans.find(p => p.id === id);
+  assert.equal(result.review, false);
+  assert.equal(result.price.confirmedUpper, 0);
+  assert.ok(result.warnings.some(w => w.includes('CONNECTIONS Summit')));
+  const shared = await user('/consultations', { ...share, planId: id });
+  const detail = await manager('/admin/consultations/' + shared.id);
+  assert.deepEqual(detail.consultation.plan.warnings, result.warnings);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM investment_requests').get().n, 0);
+});
+
 test('저장안 소유권·가격 검증과 실제 상담 버전 고정, 검토안 구분 및 중복 접수 방지', async (t) => {
-  const { user, manager, share, plan, login, restart } = await crmFixture(t);
+  const { user, manager, share, plan, login, restart, db } = await crmFixture(t);
   assert.equal((await user('/plans', plan)).id, share.planId);
   await user('/plans', { ...plan, price: 0 }, 422);
   await user('/plans', { ...plan, optionId: 'unlisted' }, 409);
@@ -559,7 +574,10 @@ test('저장안 소유권·가격 검증과 실제 상담 버전 고정, 검토�
   const other = await login('other@example.org');
   assert.equal((await other('/plans')).plans.length, 0);
   await other('/consultations', share, 403);
-  await user('/consultations', { ...share, sharePlan: false }, 422);
+  await user('/consultations', { ...share, sharePlan: false, investment: true }, 422);
+  for (const table of ['consultations', 'investment_requests', 'case_events'])
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM ' + table).get().n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM plan_versions').get().n, 1);
   const { id } = await user('/consultations', share);
   assert.equal((await user('/consultations', share)).id, id);
   await user('/consultations', { ...share, request: '다른 요청' }, 409);
@@ -709,7 +727,8 @@ test('행사 자료 신청은 공개 근거만 인계하며 승인과 실제 반
   await editor(path + '/preview', { ...request, source: 'https://example.org/?token=example' }, 422);
   await editor(path + '/preview', { ...request, after: '350' }, 422);
   const pendingTrack = tracks.find((r) => r.before === '연결 미확인');
-  const assign = { ...request, key: pendingTrack.key, after: 'CONNECTIONS Summit: Business of Smart Home' };
+  const assign = { ...request, key: pendingTrack.key, after: 'Smart Home' };
+  await editor(path + '/preview', { ...assign, after: 'CONNECTIONS Summit: Business of Smart Home' }, 422);
   await editor(path + '/preview', { ...assign, after: '없는 상품' }, 422);
   const trackPreview = await editor(path + '/preview', assign);
   assert.ok(trackPreview.comparison.before.saleHold);
@@ -766,6 +785,8 @@ test('자기 신청 승인 차단, 권한 변경 전 인증번호 폐기, 역할
   const app = await user('/applications', body);
   const staff = await login(applicant, true);
   await staff('/admin/applications/' + app.id + '/decisions', approve, 403);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM events').get().n, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM outbox').get().n, 1);
   await user('/access', null, 403);
   const next = client();
   const proof = await otp(next, applicant, 'operator');

@@ -57,7 +57,7 @@ describe('X1 동시간대 발표: 견적은 추천 일정이 고른 발표를 �
           disagreements.push(`${included.id}/${paid.id}: 일정 ${stops.join(',')} · 견적 ${quotedIds(g).join(',')} · 트랙 ${g.pass?.trackIds.join(',')}`);
       }
     }
-    assert.equal(tested, 95);
+    assert.equal(tested, 115);
     assert.deepEqual(disagreements, []);
   });
 

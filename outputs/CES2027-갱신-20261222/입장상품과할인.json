@@ -1,0 +1,703 @@
+{
+  "currency": "USD",
+  "unit": "1인",
+  "as_of": "2026-12-22T13:50:49+09:00",
+  "seller": "CES 공식 등록 대행 Maritz",
+  "purchase_url": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+  "eligibility": "만 18세 이상 소비자기술 업계 종사자. 일반 산업 참가자는 기업의 업계 연관성과 본인 재직을 각각 증빙. 미디어·전시인력은 별도 자격 심사.",
+  "public_prices": [
+    {
+      "through": "2026-11-30",
+      "standard": 149,
+      "premium": 1450,
+      "source": "https://www.ces.tech/attendee-guides/registration-information/",
+      "checked": "2026-12-22T13:50:49+09:00"
+    },
+    {
+      "start": "2026-12-01",
+      "through": "2027-01-09",
+      "standard": 350,
+      "premium": 1750,
+      "source": "https://www.ces.tech/attendee-guides/registration-information/",
+      "checked": "2026-12-22T13:50:49+09:00",
+      "section": "Standard Pass / Premium Pass > PRICING · Dec. 1 - Jan. 9",
+      "crosscheck": "https://www.ces.tech/attend/conference-program/"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Artificial Intelligence",
+      "scope": "Half day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Artificial+Intelligence"
+      ],
+      "matched_session_count": 5,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Energy Future",
+      "scope": "Half day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Energy+Future"
+      ],
+      "matched_session_count": 3,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Enterprise Innovation",
+      "scope": "Full day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Enterprise+Innovation"
+      ],
+      "matched_session_count": 7,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Health",
+      "scope": "1.5 days | Venetian Expo",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Health"
+      ],
+      "matched_session_count": 11,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Home Entertainment and Streaming",
+      "scope": "Half day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Home+Entertainment+and+Streaming"
+      ],
+      "matched_session_count": 4,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Manufacturing",
+      "scope": "Half day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Manufacturing"
+      ],
+      "matched_session_count": 7,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Resilient Communities",
+      "scope": "Full day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Resilient+Communities"
+      ],
+      "matched_session_count": 7,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Retail",
+      "scope": "Half day | Venetian Expo",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Retail"
+      ],
+      "matched_session_count": 4,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Robotics",
+      "scope": "Full day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Robotics"
+      ],
+      "matched_session_count": 7,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Vehicle Tech and Advanced Mobility",
+      "scope": "Full day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Vehicle+Tech+and+Advanced+Mobility"
+      ],
+      "matched_session_count": 7,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Wearables",
+      "scope": "Half day | Venetian Expo",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Wearables"
+      ],
+      "matched_session_count": 3,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "XR and Spatial Computing",
+      "scope": "Half day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=XR+and+Spatial+Computing"
+      ],
+      "matched_session_count": 3,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "The Spoon: AgTech Summit",
+      "scope": "Half day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=The+Spoon%3A+AgTech+Summit",
+        "https://thespoon.tech/ces/",
+        "https://www.ces.tech/topics/food-tech/"
+      ],
+      "matched_session_count": 4,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "The Spoon: Food Tech Summit",
+      "scope": "Full day | Venetian Expo",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=The+Spoon%3A+Food+Tech+Summit",
+        "https://thespoon.tech/ces/",
+        "https://www.ces.tech/topics/food-tech/"
+      ],
+      "matched_session_count": 7,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Novaspace: Exploring Tomorrow's Space Technologies",
+      "scope": "Half day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Novaspace%3A+Exploring+Tomorrow%27s+Space+Technologies",
+        "https://nova.space/services/content-partners/"
+      ],
+      "matched_session_count": 3,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Smart Home",
+      "scope": "Half day | Venetian Expo",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/"
+      ],
+      "matched_session_count": 0,
+      "catalog_evidence": {
+        "source": "https://www.ces.tech/attend/conference-program/",
+        "section": "Conference Program · Smart Home 카드 · Half day | Venetian Expo",
+        "checked_at": "2026-12-22T13:50:45+09:00"
+      },
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Quantum Means Business: A Quantum World Congress Program",
+      "scope": "Half day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Quantum+Means+Business%3A+A+Quantum+World+Congress+Program",
+        "https://www.quantumworldcongress.com/qmb-ces"
+      ],
+      "matched_session_count": 4,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Digital Hollywood: AI & Super Creativity",
+      "scope": "Full day | ARIA",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Digital+Hollywood%3A+AI+%26+Super+Creativity",
+        "https://www.digitalhollywood.com/ces-2027",
+        "https://www.digitalhollywood.com/ces-2024-registration"
+      ],
+      "matched_session_count": 11,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    },
+    {
+      "name": "Connect2Car: Connected Vehicle Intelligence",
+      "scope": "Full day | LVCC",
+      "addon_usd": null,
+      "premium_addon_usd": 0,
+      "source": "https://www.ces.tech/attend/conference-program/",
+      "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+      "official_price_sources": [
+        "https://www.ces.tech/attend/conference-program/",
+        "https://www.ces.tech/schedule/?track=Connect2Car%3A+Connected+Vehicle+Intelligence",
+        "https://www.connect2car.tech/"
+      ],
+      "matched_session_count": 6,
+      "catalog_checked": "2026-12-22T13:50:45+09:00"
+    }
+  ],
+  "premium_from_distinct_tracks": 3,
+  "track_rule": "1~2개 트랙은 개별 추가. 3개 이상 선택하면 Premium으로 전환. 기존 지불액의 공제·소급 할인은 결제 전 확인.",
+  "track_source": "https://www.ces.tech/attend/conference-program/",
+  "refund": {
+    "written_by": "2026-12-09",
+    "processing_usd": 50,
+    "after": "유료 등록 환불 불가",
+    "source": "https://www.ces.tech/attendee-guides/registration-information/"
+  },
+  "routes": [
+    {
+      "name": "전시사 Customer Invitation",
+      "condition": "전시사가 발급한 유효한 고객 코드로 등록. 적용 상품·중복 및 소급은 등록처 확인.",
+      "amount_off_usd": 149,
+      "example_standard_usd": 201,
+      "example_basis": "350−149. 초청 할인 전액 적용을 가정한 산술 예시. 코드 적용 여부는 확인 필요.",
+      "valid_through": "2026-12-31",
+      "sources": [
+        "https://www.ces.tech/attendee-guides/registration-information/",
+        "https://www.ces.tech/media/ogngf3ey/revised-928-ces-2027-westgate-hosp-suites-exhibitor-guide.pdf"
+      ]
+    },
+    {
+      "name": "국제대표단",
+      "condition": "승인된 대표단의 리더가 보내는 전용 초청 링크로 등록. 신규 리더 신청 종료. 한국 참가자는 주한미국대사관 상무부 전용 초청을 기다려 등록. 모집 마감일·잔여 좌석 미확인.",
+      "standard_usd": 0,
+      "premium_percent_off": 25,
+      "example_premium_usd": 1312.5,
+      "source": "https://www.ces.tech/attendee-guides/international-delegation-program/",
+      "sources": [
+        "https://www.ces.tech/attendee-guides/international-delegation-program/",
+        "https://kr.usembassy.gov/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show/",
+        "https://kr.usembassy.gov/ko/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show-ko/"
+      ]
+    },
+    {
+      "name": "CTA 회원",
+      "condition": "CTA 공지상 직원 무료 등록은 10월 8일 종료. Premium 회원 25% 할인은 별도 혜택.",
+      "premium_percent_off": 25,
+      "example_premium_usd": 1312.5,
+      "source": "https://www.ces.tech/attend/cta-member-benefits-at-ces/",
+      "free_standard_offer_ended": "2026-10-08",
+      "sources": [
+        "https://www.ces.tech/attend/cta-member-benefits-at-ces/",
+        "https://x.com/CES/status/2103518619678220745",
+        "https://x.com/CTATech/status/2107162934317039776"
+      ]
+    },
+    {
+      "name": "CES Investor Program",
+      "condition": "CTA가 심사한 투자자 대상. 회원사당 승인 2명까지 프로그램 무료, 비회원 1인 $2,000. 승인 혜택으로 무료 Standard 또는 Premium 25% 할인 중 하나와 단일 세션권 3장을 안내합니다.",
+      "nonmember_per_person_usd": 2000,
+      "member_first_two_per_person_usd": 0,
+      "application_deadline": "2026-12-23",
+      "source": "https://www.ces.tech/attendee-guides/investor-program/",
+      "deadline_section": "Investor applications close",
+      "deadline_checked": "2026-12-22T13:50:47+09:00",
+      "registration_benefits": {
+        "choice": [
+          "complimentary_standard",
+          "premium_discount"
+        ],
+        "premium_discount_percent": 25,
+        "single_session_passes": 3,
+        "actual_checkout_usd": null,
+        "upgrade_settlement_usd": null
+      },
+      "benefit_evidence": {
+        "source": "https://www.ces.tech/attendee-guides/investor-program/",
+        "section": "Additional VIP Benefits for Investors · Investor Eligibility and Pricing · Investor Application",
+        "checked_at": "2026-12-22T13:50:47+09:00"
+      },
+      "application_url": "https://www.ces.tech/attendee-guides/investor-program/",
+      "application_section": "Investor Application · Apply Today"
+    },
+    {
+      "name": "CESCYBER",
+      "condition": "Standard 50% 한시 할인. 만료.",
+      "valid_from": "2026-12-01",
+      "valid_through": "2026-12-04",
+      "source": "https://www.ces.tech/?trk=public_post_reshare-text"
+    }
+  ],
+  "caveat": "표시 금액은 공개 입장 상품 정가 또는 조건부 산술 예시. 결제 승인을 받은 최종 청구액, 세금·수수료, 항공·숙박·교통·식사 및 회사 서비스료는 별도. 할인 중복 미검증.",
+  "unmatched_track_labels": [
+    {
+      "schedule_label": "Smart Home",
+      "paid_sessions": 4,
+      "catalog_label_pending": "Smart Home",
+      "note": "현행 판매 안내에 같은 이름이 표시됩니다. 판매 안내가 회차를 지정하지 않아 기존 회차 4건의 판매 상품 연결은 보류합니다."
+    }
+  ],
+  "purchase_routes": [
+    {
+      "name": "일반 패스 및 컨퍼런스 트랙",
+      "date": {
+        "start": null,
+        "end": null
+      },
+      "conditions": [
+        "CTA의 CES Registration Information에서 Register Today → 공식 Maritz CES 2027. 신규 시작 화면에서 업무 이메일을 요구하고 기존 등록자는 별도 로그인 버튼이 보인다. 해당 공개 화면에는 개별 트랙 가격이 없다.",
+        "CES는 18세 이상 소비자 기술 업계 종사자 대상 자격 확인 행사다. Standard에 1~2개 유료 트랙, 3개 이상 선택 시 Premium 전환. 결제·영수증·세금·기존 패스 차액은 확인하지 않았다."
+      ],
+      "sources": [
+        "https://www.ces.tech/attendee-guides/registration-information/",
+        "https://www.ces.tech/attend/conference-program/",
+        "https://registration.experientevent.com/showCES271/Wizard/Landing"
+      ]
+    },
+    {
+      "name": "IEEE 별도 구매",
+      "date": {
+        "start": null,
+        "end": null,
+        "event_date": "2027-01-08"
+      },
+      "conditions": [
+        "IEEE 및 CES가 공식 Maritz CES 등록 → On-Site Experiences → 해당 Summit → Explore Options를 안내한다. 이 경로의 공개 시작 화면만 확인했으며 다음 단계는 진행하지 않았다."
+      ],
+      "sources": [
+        "https://www.ces.tech/schedule/ieee-world-technology-summit-las-vegas-2027-on-smart-healthcare-devices-at-ces/",
+        "https://wts.ieee.org/lasvegas2027/lv-register/",
+        "https://registration.experientevent.com/showCES271/Wizard/Landing"
+      ]
+    },
+    {
+      "name": "Foundry 관람과 기업 데모 후원",
+      "date": {
+        "start": null,
+        "end": null,
+        "event_start": "2027-01-06",
+        "event_end": "2027-01-08"
+      },
+      "conditions": [
+        "관람은 공개 CES 등록과 개별 일정 안내를 참조한다. 기업 후원은 제품 데모·견적 상담 공개 페이지이며 일반 관람 티켓 구매와 다르다. 접수·문의는 하지 않았다."
+      ],
+      "sources": [
+        "https://www.ces.tech/explore-ces/ces-foundry/",
+        "https://www.ces.tech/exhibitor-guides/sponsorship-opportunities/#SecureYourSponsorshipToday",
+        "https://registration.experientevent.com/showCES271/Wizard/Landing"
+      ]
+    },
+    {
+      "name": "전시사 초청·CTA 회원·국제 대표단 등록 안내",
+      "date": {
+        "start": null,
+        "end": null
+      },
+      "conditions": [
+        "전시사 초청은 공식 전시사 발급 안내, 회원은 CTA 회원 혜택, 국제 대표단은 각 리더 또는 한국 상무부가 보내는 전용 초청 안내를 따른다. 초청 링크나 개인 코드는 저장하지 않았다."
+      ],
+      "sources": [
+        "https://www.ces.tech/exhibitor-guides/exhibitor-dashboard-quick-3-step-guide/",
+        "https://www.ces.tech/attend/cta-member-benefits-at-ces/",
+        "https://www.ces.tech/attendee-guides/international-delegation-program/",
+        "https://kr.usembassy.gov/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show/",
+        "https://kr.usembassy.gov/ko/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show-ko/"
+      ]
+    }
+  ],
+  "discount_evidence": [
+    {
+      "name": "CTA 회원사 직원 무료 등록",
+      "amount": {
+        "value": 0,
+        "currency": "USD",
+        "type": "published_registration_fee"
+      },
+      "date": {
+        "start": null,
+        "end": "2026-10-08"
+      },
+      "conditions": [
+        "회원사 직원 전원 대상 공지. 종료일은 10월 8일이며, 세부 시각·시간대는 미기재. Premium까지 무료라는 뜻은 아니다."
+      ],
+      "sources": [
+        "https://www.ces.tech/attend/cta-member-benefits-at-ces/",
+        "https://x.com/CES/status/2103518619678220745",
+        "https://x.com/CTATech/status/2107162934317039776"
+      ]
+    },
+    {
+      "name": "CTA 회원 Premium Pass 할인",
+      "amount": {
+        "value": 25,
+        "unit": "percent",
+        "type": "published_discount"
+      },
+      "date": {
+        "start": null,
+        "end": null
+      },
+      "conditions": [
+        "CTA 멤버 전용. 공개 혜택 페이지에서 해당 25%의 별도 시작·종료일이나 실결제가 미확인. 10월 8일은 무료 등록 공지에만 해당한다."
+      ],
+      "sources": [
+        "https://www.ces.tech/attend/cta-member-benefits-at-ces/"
+      ]
+    },
+    {
+      "name": "CTA 회원 Trends Report 할인",
+      "amount": {
+        "value": 25,
+        "unit": "percent",
+        "type": "published_discount"
+      },
+      "date": {
+        "start": null,
+        "end": null
+      },
+      "conditions": [
+        "CTA 멤버 전용. 개인 적용가·해당 항목의 만료일 미확인. Premium 할인과 별개 항목."
+      ],
+      "sources": [
+        "https://www.ces.tech/attend/cta-member-benefits-at-ces/"
+      ]
+    },
+    {
+      "name": "전시사 Customer Invitation 초청 할인",
+      "amount": {
+        "value": 149,
+        "currency": "USD",
+        "type": "published_discount"
+      },
+      "date": {
+        "start": null,
+        "end": "2026-12-31"
+      },
+      "conditions": [
+        "전시사가 발급한 고객 초청 코드. Venetian/Palazzo Hospitality Suites, Vdara 및 Cosmopolitan 공개 매뉴얼의 적용 범위로 정리했다. 일반 공개 할인, Top Ten 혜택, 전시사 직원 등록과 별개이며 다른 모든 코드의 만료일로 일반화하지 않았다. 정확한 마감 시각 및 적용 패스·중복 할인 미확인."
+      ],
+      "sources": [
+        "https://www.ces.tech/exhibitor-guides/exhibitor-dashboard-quick-3-step-guide/",
+        "https://www.ces.tech/media/a1fpe3go/ces-2027-venetian_palazzo-hosp-suites-exhibitor-guide_final.pdf",
+        "https://www.ces.tech/media/bv0lykaf/ces-2027-vdara-hospitality-suites-exhibitor-guide-revised-final.pdf",
+        "https://www.ces.tech/media/utpitnum/ces-2027-cosmo-hospitality-suite-exhibitor-guide-final.pdf"
+      ]
+    },
+    {
+      "name": "전시사 Top Ten 및 직원 등록 초청",
+      "amount": null,
+      "date": {
+        "start": null,
+        "end": null
+      },
+      "conditions": [
+        "CES 대시보드는 고객·핵심 잠재고객 무료/할인 초청과 등록 담당자 발송 전시사 직원 초청을 구분한다. 개별 Top Ten 코드의 할인액·수량·종료일과 직원의 최종 부담액은 확정하지 않았다."
+      ],
+      "sources": [
+        "https://www.ces.tech/exhibitor-guides/exhibitor-dashboard-quick-3-step-guide/",
+        "https://www.ces.tech/media/a1fpe3go/ces-2027-venetian_palazzo-hosp-suites-exhibitor-guide_final.pdf"
+      ]
+    },
+    {
+      "name": "국제 대표단 Standard Pass",
+      "amount": {
+        "value": 0,
+        "currency": "USD",
+        "type": "published_registration_fee"
+      },
+      "date": {
+        "start": null,
+        "end": null,
+        "korea_invites_from": "2026년 9월 하순",
+        "korea_notice": "2026-09-14"
+      },
+      "conditions": [
+        "CES 승인 대표단 대상. 한국 공지는 주한미국대사관 상무부의 대표단 전용 초청을 기다리고 일반 링크로 먼저 등록하지 말라고 명시. 자동 자격 아님. 한국 공지에 모집 마감 또는 혜택 종료일 미기재.",
+        "CES 사이트의 대표단장 신청 종료 표기는 한국 참가자 접수 종료의 증거가 아니다."
+      ],
+      "sources": [
+        "https://www.ces.tech/attendee-guides/international-delegation-program/",
+        "https://kr.usembassy.gov/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show/",
+        "https://kr.usembassy.gov/ko/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show-ko/"
+      ]
+    },
+    {
+      "name": "국제 대표단 Premium Pass 할인",
+      "amount": {
+        "value": 25,
+        "unit": "percent",
+        "type": "published_discount"
+      },
+      "date": {
+        "start": null,
+        "end": null,
+        "korea_invites_from": "2026년 9월 하순"
+      },
+      "conditions": [
+        "대표단 전용 등록 초청을 받은 적격 참가자. 확정 실결제가·마감·다른 할인과 중복 적용 여부 미확인."
+      ],
+      "sources": [
+        "https://www.ces.tech/attendee-guides/international-delegation-program/",
+        "https://kr.usembassy.gov/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show/",
+        "https://kr.usembassy.gov/ko/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show-ko/"
+      ]
+    },
+    {
+      "name": "국제 대표단 지정 StoryTech 투어 할인",
+      "amount": {
+        "value": 10,
+        "unit": "percent",
+        "type": "published_discount"
+      },
+      "date": {
+        "start": null,
+        "end": null
+      },
+      "conditions": [
+        "일부 지정 쇼플로어 투어만 적용. 한국 대표단 공지는 첫 유료 투어 예약 시 통역자 1인 무료 조건을 별도로 안내."
+      ],
+      "sources": [
+        "https://www.ces.tech/attendee-guides/international-delegation-program/",
+        "https://kr.usembassy.gov/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show/",
+        "https://kr.usembassy.gov/ko/091426-ces-2027-delegation-recruitment-notice-las-vegas-ict-consumer-electronics-show-ko/"
+      ]
+    },
+    {
+      "name": "CESCYBER Cyber Week Standard 할인",
+      "amount": {
+        "value": 175,
+        "currency": "USD",
+        "type": "advertised_savings_not_final_price"
+      },
+      "date": {
+        "start": "2026-12-01",
+        "end": "2026-12-04",
+        "start_basis": "공식 CES 배너 검색 색인, 현재 라이브 배너는 사라짐",
+        "end_basis": "CES 공식 12월 3일 공개 공지"
+      },
+      "conditions": [
+        "Standard Pass 전용. 공식 12월 3일 공지의 $175는 결제가가 아니라 할인액. 공식 배너는 50%라고 표기했다. 12월 7일 적용기간 경과; 종료 시각·시간대와 연장 또는 실제 적용은 미확인. 코드는 입력하지 않았다."
+      ],
+      "sources": [
+        "https://x.com/CES/status/2128576797734293628",
+        "https://www.ces.tech/attend/conference-program/"
+      ]
+    },
+    {
+      "name": "승인 투자자 Premium Pass 할인",
+      "amount": {
+        "value": 25,
+        "unit": "percent",
+        "type": "published_discount"
+      },
+      "date": {
+        "start": null,
+        "end": null
+      },
+      "conditions": [
+        "CES Investor Program 신청 후 CTA의 자격 승인 필요. 무료 Standard와 Premium 25% 할인 중 하나를 선택합니다.",
+        "신청 마감은 2026-12-23입니다. 실제 결제액·기존 패스 정산액·할인 개시일은 미확인입니다."
+      ],
+      "sources": [
+        "https://www.ces.tech/attendee-guides/investor-program/"
+      ],
+      "checked_at": "2026-12-22T13:50:47+09:00",
+      "section": "Additional VIP Benefits for Investors · Investor Eligibility and Pricing · Investor Application"
+    }
+  ],
+  "price_basis": "2026-12-01~2027-01-09 신규 1인 공시액. Standard $350, Premium $1,750. 차액 $1,400은 정가 비교용이며 실제 업그레이드 정산은 미확인.",
+  "previous_review": "2026-12-21T11:31:40+09:00",
+  "review_scope": "신규 등록, 트랙 판매 표기 19개, 대표단·CTA 회원·투자자·초청 코드의 공개 조건 재검토. 실제 등록 승인·세금·정산·재고는 미확인입니다.",
+  "track_catalog_observations": [
+    {
+      "status": "기준판 판매 목록 기재 · 현행 목록 미노출",
+      "observed_at": "2026-12-14T05:21:24+09:00",
+      "product": {
+        "name": "CONNECTIONS Summit: Business of Smart Home",
+        "scope": "Full day | Venetian Expo",
+        "addon_usd": null,
+        "premium_addon_usd": 0,
+        "source": "https://www.ces.tech/attend/conference-program/",
+        "purchase": "https://registration.experientevent.com/showCES271/Wizard/Landing",
+        "official_price_sources": [
+          "https://www.ces.tech/attend/conference-program/",
+          "https://www.ces.tech/schedule/?track=CONNECTIONS+Summit%3A+Business+of+Smart+Home",
+          "https://www.parksassociates.com/event/connections-summit",
+          "https://www.parksassociates.com/event/connections-summit/virtual-event-registration"
+        ],
+        "matched_session_count": 0
+      }
+    },
+    {
+      "status": "현행 판매 안내 기재 · 개명 및 회차 연결 미확인",
+      "observed_at": "2026-12-21T11:31:40+09:00",
+      "product_name": "Smart Home",
+      "scope": "Half day | Venetian Expo",
+      "evidence": {
+        "source": "https://www.ces.tech/attend/conference-program/",
+        "section": "Conference Program · Smart Home 카드 · Half day | Venetian Expo",
+        "checked_at": "2026-12-21T11:31:40+09:00"
+      }
+    }
+  ]
+}
