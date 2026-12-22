@@ -12,7 +12,7 @@ function storageFailure() {
   throw new Error('신청 저장소를 열 수 없습니다. 원본을 보존하고 복구 절차를 확인하십시오.');
 }
 
-function verifyLocation(directory) {
+function verifyLocation(directory, create) {
   const dist = fileURLToPath(new URL('../dist/', import.meta.url));
   const base = resolve(directory);
   if ((base + sep).startsWith(dist)) storageFailure();
@@ -21,7 +21,7 @@ function verifyLocation(directory) {
   if (existsSync(base) && (lstatSync(base).isSymbolicLink() || (realpathSync(base) + sep).startsWith(dist)))
     storageFailure();
   if (!existsSync(dbFile)) {
-    if (existsSync(initialized) || (directory === dataPath && process.env.BNP_OPERATOR_DATA_DIR))
+    if (existsSync(initialized) || (!create && directory === dataPath && process.env.BNP_OPERATOR_DATA_DIR))
       storageFailure();
   } else {
     const entry = lstatSync(dbFile);
@@ -30,8 +30,21 @@ function verifyLocation(directory) {
   return { dbFile, initialized };
 }
 
+// Initial setup is explicit. A normal production restart must never create a blank database.
+export function initializeDatabase(directory) {
+  const parent = realpathSync(join(directory, '..'));
+  const project = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
+  if (parent === project || parent.startsWith(project + sep)) storageFailure();
+  mkdirSync(directory, { mode: 0o700 });
+  openDatabaseFile(directory, true).close();
+}
+
 export function openDatabase(directory = dataPath) {
-  const { dbFile, initialized } = verifyLocation(directory);
+  return openDatabaseFile(directory, false);
+}
+
+function openDatabaseFile(directory, create) {
+  const { dbFile, initialized } = verifyLocation(directory, create);
   mkdirSync(directory, { recursive: true, mode: 0o700 });
   const existing = existsSync(dbFile);
   const db = new DatabaseSync(dbFile);

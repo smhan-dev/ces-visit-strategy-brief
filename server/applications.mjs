@@ -80,8 +80,11 @@ function profileOf(input, email, previous) {
       : { ...b, description: string(b.description, 'businesses', 500, requireDetails) };
   });
   const website = string(input.website, 'website', 300, false);
-  if (website && (!URL.canParse(website) || !['https:', 'http:'].includes(new URL(website).protocol)))
-    invalid('website', '홈페이지 주소를 확인하십시오.');
+  if (website) {
+    const url = URL.parse(website);
+    if (!url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password)
+      invalid('website', '로그인 정보가 없는 홈페이지 또는 소개서 주소를 입력하십시오.');
+  }
   return {
     ...details,
     email,
@@ -149,9 +152,13 @@ export function application(db, account, id, admin = false) {
 export function listApplications(db) {
   return db
     .prepare(
-      `SELECT id,revision,status,created_at AS createdAt,
-      json_extract(profile,'$.company') AS company,json_extract(profile,'$.person') AS person
-      FROM current_applications WHERE edition=? ORDER BY created_at DESC,id`,
+      `SELECT a.id,a.revision,a.version,a.status,a.created_at AS createdAt,o.delivery,
+      json_extract(a.profile,'$.company') AS company,json_extract(a.profile,'$.person') AS person,
+      json_extract(a.profile,'$.email') AS email
+      FROM current_applications a JOIN outbox o ON o.application_id=a.id AND o.revision=a.revision
+      WHERE a.edition=?
+      ORDER BY CASE a.status WHEN 'pending' THEN 0 WHEN 'hold' THEN 1 ELSE 2 END,
+        CASE WHEN a.status IN ('pending','hold') THEN a.created_at END, a.created_at DESC,a.id`,
     )
     .all(edition);
 }

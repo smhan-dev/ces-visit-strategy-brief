@@ -265,6 +265,7 @@ test('새 신청 필드를 검증하고 승인·재접속 후에는 제출 당�
     ['customerGroups', { customerGroups: ['미지원'] }],
     ['englishName', { englishName: 'a'.repeat(121) }],
     ['phone', { phone: '0'.repeat(41) }],
+    ['website', { website: 'https://user@example.org/' }],
     ['technology', { technology: 'a'.repeat(401) }],
     ['regions', { regions: 'a'.repeat(201) }],
     ['businesses', { businesses: [{ ...profile.businesses[0], description: undefined }] }],
@@ -585,11 +586,14 @@ test('저장안 소유권·가격 검증과 실제 상담 버전 고정, 검토�
 });
 
 test('상담 담당자 요청 범위, 재배정, 이력, 동시 변경 및 고객용 응답 분리', async (t) => {
-  const { user, manager, share, employee } = await crmFixture(t);
+  const { db, user, manager, share, employee } = await crmFixture(t);
   const one = await employee('staff1@example.org', ['consult']);
   const two = await employee('staff2@example.org', ['consult']);
   const { id } = await user('/consultations', share);
   const path = '/admin/consultations/' + id;
+  assert.equal((await manager('/admin/applications')).newConsultations, 1);
+  const { client: reviewerOnly } = await employee('review-only@example.org', ['review']);
+  assert.equal((await reviewerOnly('/admin/applications')).newConsultations, undefined);
   await one.client(path, null, 404);
   await one.client('/admin/applications', null, 403);
   await manager(path, { ...progress, ownerId: one.id });
@@ -604,6 +608,14 @@ test('상담 담당자 요청 범위, 재배정, 이력, 동시 변경 및 고�
   assert.equal(record.history.length, 3);
   assert.equal(record.history[1].stage, 'waiting');
   assert.equal(record.history[1].actor, 'staff1@example.org');
+  assert.equal((await manager('/admin/applications')).newConsultations, 0);
+  assert.equal((await two.client('/admin/consultations')).items[0].email, applicant);
+  setRoles(db, 'staff2@example.org', ['review']);
+  await two.client(path, null, 401);
+  assert.equal((await manager(path)).ownerId, null);
+  const assigned = await manager(path, { ...progress, ownerId: one.id, expectedRevision: 3 });
+  assert.equal(assigned.ownerId, one.id);
+  assert.equal(assigned.history[1].ownerId, two.id);
   const receipt = await user('/plans');
   assert.equal(receipt.plans[0].consultation.stage, 'reviewing');
   assert.doesNotMatch(JSON.stringify(receipt), /비공개 상담 메모|staff1@|staff2@|다음 연락/);
@@ -623,6 +635,7 @@ test('투자 요청의 선택·철회, 투자 메모와 담당자 권한 격리'
   const newPlan = await user('/plans', { ...plan, request: { ...plan.request, heldPass: 'standard' } });
   const { id } = await user('/consultations', { ...share, planId: newPlan.id, investment: true });
   const deal = (await investor.client('/admin/investments')).items[0];
+  assert.ok(!('person' in deal) && !('email' in deal));
   const path = '/admin/investments/' + deal.id;
   await investor.client('/admin/consultations/' + id, null, 403);
   await investor.client('/admin/companies', null, 403);
@@ -913,6 +926,39 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
   }
 });
 
+test('동명 기업의 검토 대기와 메일 실패를 구별하고 운영 안내에는 신청 조회 주소만 담습니다', async (t) => {
+  const f = await fixture(t);
+  const manager = await openReviewer(f);
+  const customer = await f.login();
+  const first = await customer('/applications', body);
+  const address = 'second@example.org';
+  const another = await f.login(address);
+  const other = await another('/applications', { ...body, profile: { ...profile, email: address } });
+  const submit = '/admin/applications/' + first.id + '/decisions';
+  await manager(submit, {
+    ...approve, decision: 'revise', fields: ['position'], customerMessage: '직책을 확인하십시오.',
+  });
+  await customer('/applications/' + first.id + '/versions', { ...body, expectedRevision: 2 });
+  const waiting = (await manager('/admin/applications')).items;
+  assert.deepEqual(waiting.map((item) => [item.email, item.version]), [[address, 1], [applicant, 2]]);
+  f.mail.offline = true;
+  await manager(submit, { ...approve, expectedRevision: 3 });
+  await deliverPending(f.db, f.mail, Date.now() + 60000);
+  await deliverPending(f.db, f.mail, Date.now() + 180000);
+  const queue = (await manager('/admin/applications')).items;
+  assert.equal(queue[0].id, other.id);
+  assert.equal(queue[1].delivery, 'failed');
+  assert.equal(queue[1].status, 'approved');
+  await another('/access', null, 403);
+  await customer('/access');
+  f.mail.offline = false;
+  f.db.prepare("UPDATE outbox SET delivery='pending',due=0 WHERE delivery='failed'").run();
+  await deliverPending(f.db, f.mail, Date.now(), 'https://visit.example.org');
+  const notice = f.mail.messages.get('decision-' + first.id + '-4');
+  assert.ok(notice.body.includes('https://visit.example.org/apply'));
+  assert.ok(!notice.body.includes(profile.person) && !notice.body.includes(profile.email));
+});
+
 test('신청 안내 발송 중에는 쓰기 잠금을 풀고 중복 처리와 이전 심사의 뒤늦은 갱신을 방지합니다', async (t) => {
   const { db, login } = await fixture(t);
   const customer = await login();
@@ -952,6 +998,8 @@ test('전용 HTTPS 주소에서 허용된 요청과 발신 실패, 인증 쿠키
   assert.throws(() => createApi(directory, mail, 'http://' + host));
   assert.throws(() => createApi(directory, mail, origin + '/ces'));
   assert.throws(() => createApi(directory, undefined, origin));
+  assert.throws(() => createApi(directory, mail, origin, 'http://example.org/privacy'));
+  assert.throws(() => createApi(directory, mail, origin, 'https://user@example.org/privacy'));
   const api = createApi(directory, mail, origin);
   const server = await startServer(0, '127.0.0.1', api);
   t.after(async () => {

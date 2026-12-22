@@ -132,7 +132,7 @@ try {
   }
   cpSync(original, code, { recursive: true });
   const generate = () =>
-    execFileSync(process.execPath, ['scripts/refresh-ces.mjs'], { cwd: draft, stdio: 'pipe', timeout: 5000 });
+    execFileSync(process.execPath, ['scripts/refresh-ces.mjs'], { cwd: draft, stdio: 'pipe', timeout: 12000 });
   // A stale generator or an incomplete upstream refresh must not be attributed to the proposed edit.
   generate();
   for (const category of ['pass', 'program', 'visit', 'company', 'movement']) {
@@ -154,6 +154,9 @@ try {
   const after = await run(code);
   if (before.snapshot === after.snapshot) throw new Error('unchanged');
   process.stdout.write(JSON.stringify({ before, after }));
+} catch (error) {
+  // Communicate only a temporary failure or a validation failure to the parent.
+  process.exitCode = error.code === 'ETIMEDOUT' ? 75 : 1;
 } finally {
   rmSync(draft, { recursive: true, force: true });
 }

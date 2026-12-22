@@ -18,11 +18,14 @@ const staff = 'reviewer@example.org',
 const db = openDatabase(directory);
 await changeStaff(db, staff, password);
 setRoles(db, staff, ['review', 'consult', 'assign', 'invest', 'data']);
+const consultant = 'consultant@example.org';
+await changeStaff(db, consultant, password);
+setRoles(db, consultant, ['consult']);
 const approver = 'approver@example.org';
 await changeStaff(db, approver, password);
 setRoles(db, approver, ['data']);
 db.close();
-const api = createApi(directory);
+const api = createApi(directory, undefined, '', 'https://example.org/privacy');
 const server = await startServer(0, '127.0.0.1', api);
 const address = 'http://127.0.0.1:' + server.address().port;
 const inbox = join(directory, 'mail');
@@ -56,6 +59,7 @@ async function login(page, email, admin = false) {
 
 async function check(page, step) {
   await page.evaluate(() => document.fonts.ready);
+  assert.doesNotMatch(await page.locator('main').innerText(), /로컬 검수|가상 승인|승인 후 화면 체험|승인 미리보기|예시 상담 접수/);
   const width = page.viewportSize().width;
   assert.ok(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
@@ -117,6 +121,7 @@ async function checkSharedExternal(customer, team) {
     assert.match(await costs.locator('.shared-external-total').innerText(), /\$450/);
     assert.ok((await costs.locator('a').count()) > 0);
   };
+  await customer.getByText('BNP와 공유할 방문안 확인', { exact: true }).first().click();
   await verifyCost(customerRecord);
   await check(customer, 'external-ticket');
 
@@ -161,6 +166,7 @@ async function checkSharedExternal(customer, team) {
     externalWindows: [{ activityId: festival, start: '13:00', end: '14:00' }],
   });
   await customer.goto(address + '/consult?plan=' + ownedId);
+  await customer.locator('.history-entry[open] .shared-preview > summary').click();
   await customerRecord.getByText('기구매 · 추가 입장비 $0', { exact: true }).waitFor();
   await customerRecord.getByText('저장 일정에 포함', { exact: true }).waitFor();
   assert.equal(await customerRecord.locator('.shared-external-total').count(), 0);
@@ -173,6 +179,7 @@ async function checkSharedExternal(customer, team) {
     ],
   });
   await customer.goto(address + '/consult?plan=' + conflictId);
+  await customer.locator('.history-entry[open] .shared-preview > summary').click();
   await customerRecord.getByText('주최자 승인 확인 필요', { exact: true }).waitFor();
   await customerRecord.getByText(/일정 충돌로 합산 제외/).waitFor();
   assert.equal(await customerRecord.locator('.shared-external-total').count(), 0);
@@ -207,12 +214,15 @@ async function checkManualReview(customer, team, company) {
     assert.match(await root.locator('.shared-stops').innerText(), /Disposable Car/);
     assert.equal(await root.locator('.shared-stops li').count(), 1);
   };
+  await submission.locator('.shared-preview > summary').click();
   await verifyRecord(submission);
+  assert.equal(await submission.getByLabel(/투자팀에/).isChecked(), false);
   await submission.getByLabel('요청 사항', { exact: true }).fill('검증 파트너 방문 추가 문의');
   await submission.getByLabel(/상담을 위해/).check();
   await submission.getByRole('button', { name: '상담 신청 제출' }).click();
   await submission.locator('.case-receipt').waitFor();
   await customer.reload();
+  await submission.locator('.shared-preview > summary').click();
   await verifyRecord(submission);
   const earlier = customer.locator('.history-entry:not([open])');
   assert.match(await earlier.locator('.shared-record h3').textContent(), /최종 방문안/);
@@ -241,6 +251,7 @@ try {
     const team = await open(width, '/operator');
     await customer.getByLabel('업무 이메일').waitFor();
     await check(customer, 'login');
+    assert.equal(await customer.getByRole('link', { name: '개인정보 처리방침' }).getAttribute('href'), 'https://example.org/privacy');
     await login(customer, email);
     await customer.locator('#apply-company').fill(company);
     await customer.locator('#apply-person').fill('김예시');
@@ -251,8 +262,8 @@ try {
     await customer.locator('#description-0').fill('차량용 센서 기술을 개발합니다.');
     await customer.locator('[name=customerGroups][value=기업]').check();
     await customer.locator('#sector-0').selectOption('S04');
-    await customer.getByText('부품·소재 공급', { exact: true }).first().click();
-    await customer.getByText('차량용 센서', { exact: true }).first().click();
+    await customer.locator('[name=roles-0][value=R03]').check();
+    await customer.locator('[name=item-0][value=P028]').check();
     await customer.locator('#stage').selectOption('고객 실증');
     await click(customer, '신청 내용 확인');
     await customer.reload();
@@ -269,11 +280,18 @@ try {
     await customer.goto(address + '/brief');
     await customer.getByRole('heading', { name: '검토 중', exact: true }).waitFor();
     await check(customer, 'pending');
+    assert.equal((await customer.request.get(address + '/api/v1/access')).status(), 403);
+    assert.equal((await customer.request.get(address + '/api/v1/admin/applications')).status(), 401);
+    await customer.goto(address + '/visit-example');
+    await customer.locator('.proposal-verdict').waitFor();
+    await customer.goto(address + '/purpose');
+    await customer.getByRole('heading', { name: '검토 중', exact: true }).waitFor();
     await login(team, staff, true);
     await team.locator('.queue-list').waitFor();
     await team.getByLabel('신청 검색').fill(company);
     await check(team, 'list');
     await team.locator('.queue-list button').filter({ hasText: company }).click();
+    await team.getByText('신규 신청', { exact: true }).last().waitFor();
     await team.getByLabel('처리 상태').selectOption('revise');
     await team.getByLabel('신청자', { exact: true }).check();
     await team.getByLabel('고객 안내').fill('이름을 다시 확인하십시오.');
@@ -281,6 +299,8 @@ try {
     await click(team, '처리 결과 저장');
     await team.getByText('고객이 보완 내용을 다시 제출하면 검토할 수 있습니다.').waitFor();
     await customer.reload();
+    await customer.getByRole('button', { name: '보완하기', exact: true }).waitFor();
+    await check(customer, 'revise');
     await click(customer, '보완하기');
     await customer.locator('#apply-person').fill('박예시');
     await click(customer, '기업 특성 입력');
@@ -289,12 +309,15 @@ try {
     await customer.getByRole('heading', { name: '검토 중', exact: true }).waitFor();
     await team.reload();
     await team.locator('.queue-list button').filter({ hasText: company }).click();
+    await team.getByText('지난 보완 요청 · 신청자').waitFor();
     await team.getByText('이전 신청서 · 1차').click();
     await team.getByText('김예시', { exact: true }).waitFor();
     await team.getByLabel('처리 상태').selectOption('approved');
     await click(team, '처리 결과 저장');
     await team.getByText('처리가 완료되었습니다.').waitFor();
     await check(team, 'approved');
+    await click(customer, '신청 상태 새로고침');
+    await customer.getByRole('button', { name: '방문 목적 입력', exact: true }).waitFor();
     if (width < 500) {
       await click(team, '목록으로');
       assert.equal(await team.getByLabel('신청 검색').inputValue(), '');
@@ -305,6 +328,8 @@ try {
     }
     const returning = await open(width, '/apply');
     await login(returning, email);
+    await returning.getByRole('button', { name: '방문 목적 입력', exact: true }).waitFor();
+    await check(returning, 'customer-approved');
     await click(returning, '방문 목적 입력');
     await returning.locator('[name=goal-0][value=verify]').check();
     await returning.locator('#visit-note').fill('주행 환경별 시험 방법 비교');
@@ -338,6 +363,8 @@ try {
     assert.equal(await returning.locator('.stepper [aria-current]').textContent(), '최종 방문안');
     assert.match(await returning.locator('.final-cover').innerText(), /\$350/);
     await click(returning, '상담 신청');
+    await check(returning, 'consult-form');
+    await returning.getByText('BNP와 공유할 방문안 확인', { exact: true }).click();
     await returning.locator('.shared-stops').waitFor();
     assert.match(await returning.locator('.shared-record h3').innerText(), /최종 방문안/);
     assert.match(await returning.locator('.shared-stops').innerText(), /dSPACE/);
@@ -345,6 +372,8 @@ try {
     await returning.locator('.shared-record summary').filter({ hasText:'참관 요청 및 기존 일정' }).click();
     assert.match(await returning.locator('.shared-record').innerText(),/주행 환경별 시험 방법 비교/);
     await check(returning, 'share');
+    await returning.getByLabel('미팅 준비', { exact: true }).check();
+    assert.equal(await returning.getByLabel(/투자팀에/).isChecked(), false);
     await returning.getByLabel('요청 사항', { exact: true }).fill('차량 센서 검증 준비');
     await returning.getByLabel(/상담을 위해/).check();
     await returning.getByLabel(/투자팀에/).check();
@@ -355,7 +384,10 @@ try {
     await returning.context().setOffline(false);
     await click(returning, '상담 신청 제출');
     await returning.locator('.case-receipt').waitFor();
-    await team.getByRole('link', { name: '상담 접수함' }).click();
+    await returning.getByText('투자 검토 요청 접수', { exact: true }).waitFor();
+    await check(returning, 'consult-received');
+    await click(team, '새로고침');
+    await team.getByRole('link', { name: /새 상담 [0-9]+건 확인/ }).click();
     await team.locator('.queue-list button').filter({ hasText: company }).click();
     await team.getByText('접수 당시 공유한 방문안').click();
     assert.match(await team.locator('.shared-record h3').innerText(), /최종 방문안/);
@@ -363,12 +395,34 @@ try {
     await checkSharedEvidence(team.locator('.shared-record'));
     await team.locator('.shared-record summary').filter({ hasText:'참관 요청 및 기존 일정' }).click();
     assert.match(await team.locator('.shared-record').innerText(),/숙소 정보 테스트/);
-    await team.getByRole('combobox', { name: '담당자', exact: true }).selectOption({ label: staff });
+    await team.getByRole('combobox', { name: '담당자', exact: true }).selectOption({ label: consultant });
     await team.getByRole('combobox', { name: '진행 단계', exact: true }).selectOption('reviewing');
+    await team.locator('.queue-detail .ops-verbatim').filter({ hasText: '미팅 준비' }).first().waitFor();
+    await team.getByLabel('후속 업무', { exact: true }).fill('방문 기업 관련 후속 메일 준비');
+    await team.getByLabel('예정일 · 한국 시각').fill('2026-12-01');
     await team.getByLabel('상담 내부 메모').fill('검증 준비 내부 기록');
     await click(team, '처리 내용 저장');
     await team.getByText('처리 이력을 저장했습니다.').waitFor();
     await check(team, 'consultation');
+    const assigned = await open(width, '/operator/consultations');
+    await login(assigned, consultant, true);
+    const assignedRow = assigned.locator('.queue-list button').filter({ hasText: company });
+    await assignedRow.click();
+    await assigned.locator('.queue-detail a[href^="mailto:"]').filter({ hasText: email }).waitFor();
+    assert.equal(await assigned.getByRole('link', { name: '투자 검토' }).count(), 0);
+    assert.equal(await assigned.getByRole('link', { name: '이용 신청', exact: true }).count(), 0);
+    await assigned.getByLabel('오늘까지 후속 업무').waitFor({ state: 'attached' });
+    assert.equal(await assigned.getByLabel('예정일 · 한국 시각').inputValue(), '2026-12-01');
+    await assigned.getByLabel('상담 내부 메모').fill('신청자가 공유한 방문안을 검토했습니다.');
+    await click(assigned, '처리 내용 저장');
+    await assigned.getByText('처리 이력을 저장했습니다.').waitFor();
+    await check(assigned, 'assigned-contact');
+    await assigned.context().close();
+    await team.reload();
+    await team.locator('.queue-list button').filter({ hasText: company }).filter({ hasText: '방문 기업 관련 후속 메일 준비' }).click();
+    assert.equal(await team.getByLabel('후속 업무', { exact: true }).inputValue(), '방문 기업 관련 후속 메일 준비');
+    assert.equal(await team.getByLabel('예정일 · 한국 시각').inputValue(), '2026-12-01');
+    assert.equal(await team.getByRole('combobox', { name: '진행 단계', exact: true }).inputValue(), 'reviewing');
     await team.getByRole('link', { name: '기업 이력' }).click();
     await team.locator('.company-ledger summary').filter({ hasText: company }).click();
     const caseLink = team.locator('.company-ledger details[open] a').first();
@@ -451,10 +505,10 @@ try {
     await editor.getByLabel('확인일').fill('2026-12-14');
     await editor.getByLabel('변경 사유').fill('가격 비교 검수');
     await click(editor, '변경 전후 비교');
-    await editor.locator('.event-impact').waitFor();
+    await editor.locator('.event-impact').waitFor({ timeout: 40000 });
     await check(editor, 'event-change');
     await click(editor, '검토 요청 제출');
-    await editor.waitForURL('**/operator/events?tab=pending');
+    await editor.waitForURL('**/operator/events?tab=pending', { timeout: 40000 });
     await editor.getByText('다른 자료 담당자가 승인할 수 있습니다.').waitFor({ state: 'attached' });
     const pending = editor.locator('.queue-list button').filter({ hasText: price });
     await pending.first().click();

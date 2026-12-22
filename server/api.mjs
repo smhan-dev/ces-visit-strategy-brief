@@ -30,7 +30,14 @@ async function readBody(req) {
 }
 
 // HTTPS terminates at a same-host proxy. It must preserve Host and replace X-Real-IP.
-export function createApi(directory = dataPath, mail, publicOrigin = '') {
+export function createApi(directory = dataPath, mail, publicOrigin = '', privacyUrl = '') {
+  let privacy;
+  if (privacyUrl) {
+    const url = URL.parse(privacyUrl);
+    if (!url || url.protocol !== 'https:' || url.username || url.password || url.href.length > 500)
+      throw new Error('공개 개인정보 처리방침의 HTTPS 주소를 확인하십시오.');
+    privacy = url.href;
+  }
   let publicHost;
   if (publicOrigin) {
     if (!mail || !/^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(publicOrigin) ||
@@ -66,7 +73,7 @@ export function createApi(directory = dataPath, mail, publicOrigin = '') {
     if (sending) return sending;
     sending = Promise.resolve().then(() => {
       requireStorage();
-      return deliverPending(db, mail);
+      return deliverPending(db, mail, Date.now(), publicOrigin);
     }).catch(() => {
       console.error('메일 처리 보류 · 저장소 상태를 확인하십시오.');
     }).finally(() => {
@@ -148,7 +155,18 @@ export function createApi(directory = dataPath, mail, publicOrigin = '') {
         throw new Problem(403, 'approval_required', '신청 상태를 확인하십시오.');
       return { applicationId: app.id, version: app.version, profile: JSON.parse(app.profile) };
     }
-    if (!post && path === '/admin/applications') return { email: user.email, items: listApplications(db) };
+    if (!post && path === '/admin/applications') {
+      const result = { email: user.email, items: listApplications(db) };
+      if (user.roles.includes('assign') || user.roles.includes('consult')) {
+        result.newConsultations = db.prepare(
+          `SELECT COUNT(*) AS n FROM consultations c
+           LEFT JOIN case_events e ON e.rowid=(SELECT rowid FROM case_events
+             WHERE consultation_id=c.id ORDER BY revision DESC LIMIT 1)
+           WHERE (e.stage IS NULL OR e.stage='new') AND (? OR e.owner_id=?)`,
+        ).get(Number(user.roles.includes('assign')), user.id).n;
+      }
+      return result;
+    }
     const key = req.headers['idempotency-key'];
     const customer = path.match(/^\/applications\/([a-f0-9-]{36})\/(versions|withdraw)$/);
     const review = path.match(/^\/admin\/applications\/([a-f0-9-]{36})(?:\/(decisions|retry))?$/);
@@ -199,6 +217,7 @@ export function createApi(directory = dataPath, mail, publicOrigin = '') {
   return {
     handle,
     acceptsHost,
+    privacy,
     async close() {
       clearInterval(timer);
       pool.close();

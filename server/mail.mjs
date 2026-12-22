@@ -56,7 +56,16 @@ export function resendMailbox(from, key, sendRequest = fetch) {
   };
 }
 
-export async function deliverPending(db, mailbox, now = Date.now()) {
+const guidance = {
+  pending: '신청서를 접수했습니다. BNP 담당자가 검토한 뒤 이 이메일로 결과를 안내합니다.',
+  revise: '신청서에 보완할 내용이 있습니다. 요청 항목과 안내를 확인한 뒤 수정한 신청서를 제출하십시오.',
+  hold: '신청서를 추가로 검토하고 있습니다. 현재 안내를 신청 내역에서 확인할 수 있습니다.',
+  approved: '이용 신청이 승인되었습니다. 신청 내역에서 방문 목적을 입력하고 CES 방문 계획을 작성할 수 있습니다.',
+  rejected: '이번 이용 신청에 대한 검토가 끝났습니다. 신청 내역에서 거절 사유를 확인할 수 있습니다.',
+  withdrawn: '이용 신청을 철회했습니다. 다시 이용하려면 신청 내역에서 재신청할 수 있습니다.',
+};
+
+export async function deliverPending(db, mailbox, now = Date.now(), publicOrigin = '') {
   const pending = db.prepare(
     "SELECT application_id,revision FROM outbox WHERE delivery='pending' AND due<=? ORDER BY due LIMIT 50",
   ).all(now);
@@ -86,10 +95,11 @@ export async function deliverPending(db, mailbox, now = Date.now()) {
         id: 'decision-' + id + '-' + revision,
         to: row.email,
         subject: '[BLT & Partners] CES 2027 · ' + statusNames[row.status],
-        body:
-          '이용 신청 상태가 변경되었습니다.\n' +
-          (row.status === 'approved' ? '방문 계획을 작성할 수 있습니다.\n' : '') +
-          '신청한 업무 이메일로 다시 로그인하여 내용을 확인하십시오.\nBNP CES 방문 계획 → 이용 신청',
+        body: [
+          guidance[row.status],
+          '신청한 업무 이메일로 로그인하면 최신 상태를 확인할 수 있습니다.',
+          publicOrigin ? publicOrigin + '/apply' : 'BNP CES 방문 계획 → 이용 신청',
+        ].join('\n\n'),
       });
     } catch {
       delivery = attempt >= 3 ? 'failed' : 'pending';

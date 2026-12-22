@@ -139,7 +139,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
   const list = h('div', { class: 'queue-list' });
   const panel = h('section', { class: 'queue-detail', 'aria-label': '처리 내역' });
   const layout = h('div', { class: 'queue-layout' }, list, panel);
-  const search = h('input', { type: 'search', placeholder: '기업명 검색', oninput: filter });
+  const search = h('input', { type: 'search', placeholder: invest ? '기업명 검색' : '기업명, 신청자 또는 이메일', oninput: filter });
   const stage = h(
     'select',
     { onchange: filter },
@@ -159,16 +159,29 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
   const dueNow = (c: CaseFile) => c.date && c.date <= today && !['hold', 'closed', 'done'].includes(c.stage);
   let selected = '',
     generation = 0;
+  const nextWork = (entry: CaseFile) => {
+    if (dueNow(entry)) return 0;
+    if (!entry.ownerId && !['done', 'closed'].includes(entry.stage)) return 1;
+    return ['new', 'lead'].includes(entry.stage) ? 2 : 3;
+  };
+  const counts = h('div', { class: 'case-summary' });
   const rows = () =>
     data.items.filter(
       (c) =>
-        c.company.toLowerCase().includes(search.value.trim().toLowerCase()) &&
+        [c.company, c.person, c.email].some((value) => value?.toLowerCase().includes(search.value.trim().toLowerCase())) &&
         (!stage.value || stage.value === c.stage) &&
         (!due.checked || dueNow(c)) &&
         (!owner.value || (owner.value === 'mine' ? session.id : owner.value) === (c.ownerId ?? 'unassigned')),
-    );
+    ).sort((a, b) => nextWork(a) - nextWork(b) ||
+      (dueNow(a) && dueNow(b) ? a.date.localeCompare(b.date) : 0));
   function showList() {
     const matches = rows();
+    const newCount = data.items.filter((entry) => ['new', 'lead'].includes(entry.stage)).length;
+    counts.replaceChildren(
+      h('span', null, '신규 ', h('strong', null, newCount + '건')),
+      h('span', null, '미배정 ', h('strong', null, data.items.filter((entry) => !entry.ownerId).length + '건')),
+      h('span', null, '오늘까지 후속 업무 ', h('strong', null, data.items.filter(dueNow).length + '건')),
+    );
     list.replaceChildren(
       h('p', { class: 'queue-total' }, '검색 결과 ' + matches.length + '건'),
       ...matches.map((c) =>
@@ -177,6 +190,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
           { type: 'button', 'aria-pressed': String(c.id === selected), onclick: () => open(c.id, true) },
           h('span', { class: 'queue-line' }, h('strong', null, c.company), h('small', null, labels[c.stage])),
           h('span', null, localTime(c.createdAt), ' · ', c.owner ?? '미배정'),
+          !invest && c.person ? h('span', null, c.person, ' · ', c.email) : null,
           invest ? h('small', null, '관심도 · ', interestLevels[c.interest]) : null,
           c.date ? h('span', { class: dueNow(c) ? 'due-now' : '' }, c.date, ' · ', c.action) : null,
         ),
@@ -276,6 +290,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
         },
       },
       h('h3', null, invest ? '투자팀 전용 기록' : '상담 처리'),
+      invest ? null : note('업무 이메일로 직접 연락한 뒤 진행 단계와 후속 업무를 기록하십시오. 고객에게는 진행 단계가 표시됩니다.'),
       h(
         'div',
         { class: 'ux-pair' },
@@ -297,7 +312,9 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
             h(
               'div',
               null,
-              h('p', null, c.consultation.person, ' · ', c.consultation.email),
+              h('p', null, c.consultation.person, ' · ',
+                h('a', { href: 'mailto:' + encodeURIComponent(c.consultation.email).replace('%40', '@') },
+                  c.consultation.email)),
               h('h3', null, '고객 요청'),
               h('p', { class: 'ops-verbatim' }, c.consultation.request),
               h(
@@ -367,6 +384,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
   return h(
     'section',
     { class: 'cases' },
+    counts,
     h(
       'div',
       { class: 'ops-form case-filters' },

@@ -7,7 +7,7 @@ import { applicationScreen, localTime } from './consultation.js';
 import { blank, facts, profileForm, type Profile } from './applicant.js';
 import { button, note } from './input.js';
 import { h } from './dom.js';
-import { failure, signOut } from './session.js';
+import { failure, privacyNotice, signOut } from './session.js';
 
 type Step = 'person' | 'business' | 'review';
 interface Draft {
@@ -77,6 +77,14 @@ export function customerPortal(account: Account): View {
     function status() {
       if (!app) return;
       const actions = h('div', { class: 'apply-actions' });
+      const latestSubmission = app.history.find((event) => event.version === app.version);
+      const firstField = app.fields[0];
+      const personal = ['company', 'person', 'job', 'phone', 'position', 'englishName'];
+      const focusFields: Partial<Record<keyof typeof fieldNames, string>> = {
+        company: 'apply-company', person: 'apply-person', job: 'apply-job', phone: 'apply-phone',
+        position: 'apply-position', englishName: 'apply-english-name', businesses: 'description-0',
+        customerGroups: 'customer-groups',
+      };
       if (app.status === 'approved') {
         actions.append(
           button(
@@ -98,8 +106,10 @@ export function customerPortal(account: Account): View {
               : app.status === 'withdrawn'
                 ? '다시 신청'
                 : '신청 정보 수정',
-            () =>
-              edit(app.fields.some((f) => !['company', 'person', 'job', 'phone', 'position', 'englishName'].includes(f)) ? 'business' : 'person'),
+            () => edit(
+              firstField && !personal.includes(firstField) ? 'business' : 'person',
+              firstField ? focusFields[firstField] ?? firstField : '',
+            ),
             app.status === 'revise',
           ),
         );
@@ -110,12 +120,12 @@ export function customerPortal(account: Account): View {
           }),
         );
       const help = {
-        pending: '제출한 신청서를 담당자가 검토합니다.',
-        revise: '요청받은 항목을 수정해 다시 제출하십시오.',
-        approved: '승인된 기업 정보로 방문 계획을 작성할 수 있습니다.',
+        pending: '신청서가 접수되었습니다. BNP 담당자가 검토한 뒤 신청하신 이메일로 결과를 안내합니다.',
+        revise: '아래 보완 요청을 확인하고 신청서를 수정해 다시 제출하십시오. 담당자가 보완한 내용을 검토합니다.',
+        approved: '승인된 기업 정보를 바탕으로 방문 목적과 일정을 입력하면 맞춤 방문안을 확인할 수 있습니다.',
         withdrawn: '신청을 철회했습니다.',
         rejected: '검토 결과 이번 신청이 거절되었습니다.',
-        hold: '추가 검토가 필요한 신청입니다.',
+        hold: '담당자가 추가로 확인하고 있습니다. 검토가 끝나면 이메일로 결과를 안내합니다.',
       };
       show(
         app.status === 'approved' ? 4 : 3,
@@ -125,7 +135,11 @@ export function customerPortal(account: Account): View {
           'section',
           { class: 'portal-status' },
           h('h2', null, app.profile.company),
-          note('제출 ' + app.version + '회 · ' + localTime(app.createdAt) + ' 기준'),
+          note(app.profile.person + ' · ' + account.email),
+          note(app.version + '차 제출 · ' + localTime(latestSubmission?.createdAt ?? app.createdAt)),
+          app.status === 'pending'
+            ? note('나중에 같은 업무 이메일로 로그인하거나 신청 상태를 새로고침해 결과를 확인할 수 있습니다.')
+            : null,
           app.fields.length
             ? h('strong', null, '보완 항목 · ' + app.fields.map((f) => fieldNames[f]).join(', '))
             : null,
@@ -142,8 +156,11 @@ export function customerPortal(account: Account): View {
             h('p', null, localTime(e.createdAt), ' · ', statusNames[e.status], ' ', e.customerMessage),
           ),
         ),
-        button('방문안 및 상담 내역', () => ctx.navigate('/consult')),
-        button('신청 상태 새로고침', refresh),
+        h('div', { class: 'account-actions' },
+          app.history.some((entry) => entry.status === 'approved')
+            ? button('방문안 및 상담 내역', () => ctx.navigate('/consult')) : null,
+          button('신청 상태 새로고침', refresh),
+        ),
         signOut('customer'),
       );
     }
@@ -162,6 +179,13 @@ export function customerPortal(account: Account): View {
           '신청 내용 확인',
           '제출할 기업 정보와 인증된 이메일을 확인하십시오.',
           facts(draft.profile, (id) => edit(id.startsWith('apply-') ? 'person' : 'business', id)),
+          h('div', { class: 'portal-policy' },
+            note('BLT & Partners는 제출한 기업·신청자 정보를 이용 심사와 결과 안내, 승인 후 방문 계획 작성에 사용합니다.'),
+            app?.status === 'approved'
+              ? note('수정본을 제출하면 재승인이 완료될 때까지 새 방문안 작성이 중단됩니다.')
+              : null,
+            privacyNotice(),
+          ),
           h(
             'div',
             { class: 'apply-actions' },
@@ -170,6 +194,7 @@ export function customerPortal(account: Account): View {
           ),
           feedback,
           ...(app ? [cancel] : []),
+          signOut('customer'),
         );
         return;
       }
@@ -180,7 +205,11 @@ export function customerPortal(account: Account): View {
         app?.status === 'approved'
           ? '수정한 신청서를 제출하면 다시 승인을 받습니다.'
           : '제출한 기업 정보는 BNP의 이용 신청 검토와 참관 계획 작성에 사용됩니다.',
-        ...(app?.customerMessage ? [note(app.customerMessage)] : []),
+        ...(app?.status === 'revise'
+          ? [h('aside', { class: 'review-reminder' },
+              h('strong', null, '보완 항목 · ' + app.fields.map((field) => fieldNames[field]).join(', ')),
+              h('p', { class: 'ops-verbatim' }, app.customerMessage),
+            )] : []),
         profileForm(
           draft.profile,
           businessStep,

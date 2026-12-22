@@ -42,7 +42,7 @@ const staffHash = (password, salt) =>
 
 export function emailOf(value) {
   const email = typeof value === 'string' ? value.trim().toLowerCase() : '';
-  if (email.length > 180 || /[\x00-\x1f\x7f]/.test(email) || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email))
+  if (email.length > 180 || /[\x00-\x1f\x7f]/.test(email) || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email))
     invalid('email', '업무 이메일 주소를 확인하십시오.');
   return email;
 }
@@ -169,8 +169,8 @@ export function authService(db, mailbox, secure = false) {
         await mailbox.send({
           id: 'login-' + challengeId,
           to: email,
-          subject: 'CES 2027 ' + (staff ? '운영자' : '고객') + ' 인증',
-          body: '인증번호 ' + code + '\n5분 이내에 한 번 사용할 수 있습니다.',
+          subject: '[BLT & Partners] CES 2027 ' + (staff ? '운영자' : '고객') + ' 로그인 인증',
+          body: '인증번호 ' + code + '\n5분 이내에 한 번 사용할 수 있습니다.\n본인이 요청한 경우에만 로그인 화면에 입력하십시오.',
         });
         challenge.accepted = true;
       } catch {

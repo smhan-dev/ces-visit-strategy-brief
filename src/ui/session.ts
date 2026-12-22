@@ -4,6 +4,7 @@ import { forgetCustomer } from '../store.js';
 import type { View, ViewContext } from '../router.js';
 import { button, note } from './input.js';
 import { h } from './dom.js';
+import { sourceLink } from './links.js';
 
 const sessionEvents =
   serverMode && typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bnp-session') : null;
@@ -38,16 +39,22 @@ export function signOut(portal: Portal) {
   return h('div', { class: 'account-actions' }, action, feedback);
 }
 
+export function privacyNotice() {
+  const url = document.querySelector<HTMLMetaElement>('meta[name="bnp-privacy"]')?.content;
+  return url ? sourceLink('개인정보 처리방침', url) : null;
+}
+
 export function login(portal: Portal): View {
   return (ctx) => {
     const staff = portal === 'operator';
-    const local = location.protocol === 'http:';
     const email = h('input', {
       type: 'email',
       autocomplete: 'email',
       required: true,
       maxLength: 180,
       placeholder: 'name@company.com',
+      autocapitalize: 'none',
+      spellcheck: 'false',
     });
     const code = h('input', {
       inputmode: 'numeric',
@@ -73,6 +80,7 @@ export function login(portal: Portal): View {
       send.textContent = '인증번호 받기';
       feedback.textContent = '';
       form.replaceChildren(field('업무 이메일', email), send, feedback);
+      if (form.isConnected) email.focus();
     };
     const form = h('form', {
       class: 'ux-form',
@@ -82,9 +90,10 @@ export function login(portal: Portal): View {
         send.disabled = true;
         try {
           if (!challengeId) {
+            email.readOnly = true;
+            feedback.textContent = '인증번호를 발송하고 있습니다.';
             const result = await api<{ challengeId: string }>('/auth/otp', { portal, email: email.value });
             challengeId = result.challengeId;
-            email.readOnly = true;
             send.textContent = staff ? '운영자 로그인' : '신청 내역 확인';
             const back = button('주소 변경 또는 번호 다시 받기', () => {
               if (!send.disabled) enterEmail();
@@ -97,9 +106,7 @@ export function login(portal: Portal): View {
               back,
               feedback,
             );
-            feedback.textContent = local
-              ? '로컬 메일함의 인증번호를 5분 안에 입력하십시오.'
-              : '업무 이메일로 받은 인증번호를 5분 안에 입력하십시오.';
+            feedback.textContent = '업무 이메일로 받은 최신 인증번호를 5분 안에 입력하십시오. 메일이 보이지 않으면 스팸함을 확인하십시오.';
             code.focus();
           } else {
             await api('/auth/verify', {
@@ -113,6 +120,7 @@ export function login(portal: Portal): View {
             if (form.isConnected) ctx.rerender({ focusMain: true });
           }
         } catch (err) {
+          if (!challengeId) email.readOnly = false;
           feedback.textContent = errorText(err);
           if (staff && challengeId) feedback.textContent += ' 새 번호를 요청한 뒤 다시 시도하십시오.';
         } finally {
@@ -133,11 +141,14 @@ export function login(portal: Portal): View {
           'p',
           { class: 'lead-sm' },
           staff
-            ? '등록된 담당자의 이메일과 비밀번호로 로그인합니다.'
-            : '처음 신청하거나 기존 신청을 확인하려면 업무 이메일을 인증하십시오.',
+            ? '등록된 담당자의 업무 이메일로 인증번호를 받은 뒤 비밀번호와 함께 입력하십시오.'
+            : '업무 이메일로 본인을 확인합니다. 처음 신청하시면 기업 정보를 입력하고, 신청하신 분은 같은 이메일로 검토 결과와 저장한 방문안을 확인할 수 있습니다.',
         ),
         form,
-        local ? note('로컬 검수용입니다. 인증번호는 이 컴퓨터의 전용 메일함에 저장됩니다. 예시 정보로 진행하십시오.') : null,
+        staff ? null : h('div', { class: 'portal-policy' },
+          note('BLT & Partners는 이메일을 본인 확인과 신청 결과 안내에 사용합니다.'),
+          privacyNotice(),
+        ),
       ),
     };
   };

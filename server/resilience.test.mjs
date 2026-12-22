@@ -16,6 +16,20 @@ function temp(t) {
   return path;
 }
 
+test('운영 저장소는 지정한 새 폴더에 한 번만 초기화합니다', (t) => {
+  const directory = join(temp(t), 'new-store');
+  const run = (args) =>
+    spawnSync(process.execPath, args, {
+      env: { BNP_OPERATOR_DATA_DIR: directory }, stdio: 'ignore',
+    }).status;
+  const check = ['--input-type=module', '-e', "import { openDatabase } from './server/database.mjs'; openDatabase().close()"];
+  assert.notEqual(run(check), 0);
+  assert.equal(run(['server/recovery-cli.mjs', 'init']), 0);
+  assert.equal(run(check), 0);
+  assert.notEqual(run(['server/recovery-cli.mjs', 'init']), 0);
+  assert.equal(run(check), 0);
+});
+
 test('중간 종료 시 마지막 커밋을 살리고 미완료 쓰기를 복구에서 제외합니다', (t) => {
   const dir = temp(t);
   const crash = spawnSync(

@@ -21,7 +21,7 @@ async function preview(change) {
   running = true;
   try {
     const task = promisify(execFile)(process.execPath, [previewPath], {
-      timeout: 11000,
+      timeout: 30000,
       env: {},
       maxBuffer: 1024 * 1024,
     });
@@ -29,7 +29,9 @@ async function preview(change) {
     task.child.stdin.end(JSON.stringify(change));
     const { stdout } = await task;
     return JSON.parse(stdout);
-  } catch {
+  } catch (error) {
+    if (error.killed || error.code === 75)
+      throw new Problem(503, 'preview_timeout', '행사 자료 대조가 지연되고 있습니다. 잠시 후 다시 시도하십시오.');
     throw new Problem(
       422,
       'inconsistent',

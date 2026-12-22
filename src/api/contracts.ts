@@ -101,6 +101,9 @@ export interface Account {
   application: Application | null;
 }
 export interface ApplicationRow {
+  version: number;
+  email: string;
+  delivery: ReviewFile['history'][number]['delivery'];
   id: string;
   company: string;
   person: string;
@@ -289,6 +292,8 @@ export interface FollowUp {
   interest: keyof typeof interestLevels;
 }
 export interface CaseFile {
+  person?: string;
+  email?: string;
   id: string;
   companyId: string;
   company: string;
