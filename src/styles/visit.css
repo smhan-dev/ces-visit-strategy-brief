@@ -452,3 +452,67 @@
  .event-intro .event-figure img{object-position:60% 50%}
  .event-copy .event-scale{font-size:14px;gap:4px 10px}
 }
+
+/* Single-value selectors share an inset chevron and reserved text space. */
+.customer-shell select:not([multiple]):not([size]) {
+  appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23444' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+@media (forced-colors: active) {
+  .customer-shell select:not([multiple]):not([size]) {
+    appearance: auto;
+    background-image: none;
+    padding-right: 12px;
+  }
+}
+.customer-shell .ux-sample summary,
+.customer-shell .booths .context-line a,
+.customer-shell .pc-proposal .visit-focus {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.customer-shell .pc-proposal .visit-focus { padding-block: 8px; margin-block: -8px; }
+.editor-screen .edit-companies {
+  max-height: 248px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-bottom: 8px;
+}
+.edit-company {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.edit-company .text-action { text-decoration: underline; text-underline-offset: 4px; }
+.edit-company.is-excluded span { color: var(--muted); text-decoration: line-through; }
+.editor-screen .edit-row summary { min-height: 44px; margin-right: 0; }
+.editor-screen .edit-row > div { min-width: 0; }
+.customer-shell :is(.edit-evidence, .program-results .program-evidence, .stop-sources) .src-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 9px;
+  margin: 0;
+  min-height: 44px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  line-height: 1.45;
+}
+:is(.edit-evidence, .program-results .program-evidence, .stop-sources) .src-link::after { content: '↗'; }
+.customer-shell :is(.edit-evidence, .program-results .program-evidence, .stop-sources) .src-link:hover { text-decoration: underline; }
+.stop-sources small { display: block; margin-top: 8px; color: var(--muted); }
+@media (max-width: 760px) {
+  .editor-screen .edit-row .ux-field { display: grid; grid-template-columns: 5.8em minmax(0,1fr); align-items: center; gap: 10px; }
+  .editor-screen .edit-row .ux-field select { width: 100%; }
+  .editor-screen .edit-row .ux-picks label { font-size: 15px; }
+}

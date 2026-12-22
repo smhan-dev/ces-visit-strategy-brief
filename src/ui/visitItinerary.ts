@@ -421,10 +421,9 @@ export function itinerary(
             ),
             h(
               'p',
-              null,
+              { class: 'stop-sources' },
               st.sources.map((s) => sourceLink(s.label, s.url)),
-              ' · 확인일 ',
-              a.facts.verifiedAt,
+              h('small', null, '확인일 ', a.facts.verifiedAt),
             ),
           ),
         ),

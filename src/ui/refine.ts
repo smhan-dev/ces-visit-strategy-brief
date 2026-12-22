@@ -393,6 +393,29 @@ export const visitEditor: View = (ctx) => {
           update();
           restoreFocus(draw);
         }
+        const companies = names.map((n) => {
+          const excluded = exclusions.has(n.id);
+          const action = excluded ? '제외 취소' : '기업 제외';
+          function toggleExclusion() {
+            if (excluded) exclusions.delete(n.id);
+            else exclusions.add(n.id);
+            if (!excluded && targets.some((t) => t.refId === n.ref)) {
+              const remaining = targets.filter((t) => t.refId !== n.ref);
+              choose(remaining.length ? status : '', remaining.map((t) => t.refId));
+            } else if (names.every((n) => exclusions.has(n.id))) choose('');
+            else {
+              update();
+              restoreFocus(draw);
+            }
+          }
+          return h('div', { class: 'edit-company' + (excluded ? ' is-excluded' : '') },
+            h('span', null, n.name),
+            h('button', {
+              class: 'text-action', type: 'button', id: 'exclude-' + n.ref,
+              'aria-label': n.name + ' ' + action, onclick: toggleExclusion,
+            }, action),
+          );
+        });
         const admission = a.facts.access;
         const time = a.facts.timing;
         const external = a.facts.program?.externalFee;
@@ -422,40 +445,27 @@ export const visitEditor: View = (ctx) => {
             names.length > 1
               ? note('여러 기업이 함께 쓰는 부스입니다. 방문 우선순위를 정한 뒤 기업을 지정할 수 있습니다.')
               : null,
-            names.map((n) =>
-              h(
-                'div',
-                null,
-                n.name,
-                ' · ',
-                button(exclusions.has(n.id) ? '제외 취소' : '기업 제외', () => {
-                  if (exclusions.has(n.id)) exclusions.delete(n.id);
-                  else exclusions.add(n.id);
-                  if (targets.some((t) => t.refId === n.ref) && exclusions.has(n.id)) {
-                    const remaining = targets.filter((t) => t.refId !== n.ref);
-                    choose(
-                      remaining.length ? status : '',
-                      remaining.map((t) => t.refId),
-                    );
-                  } else if (names.every((n) => exclusions.has(n.id))) choose('');
-                  else {
-                    update();
-                    draw();
-                  }
-                }),
-              ),
-            ),
+            names.length > 1
+              ? h('details', {
+                  class: 'ux-expand',
+                  open: document.getElementById('companies-' + a.id)?.hasAttribute('open') ||
+                    (!!term && names.some((n) => n.name.toLowerCase().includes(term))) || filter === 'out',
+                  id: 'companies-' + a.id,
+                },
+                h('summary', null, '참가 기업 ' + names.length + '곳'),
+                h('div', { class: 'edit-companies' }, companies))
+              : companies,
             h(
               'details',
-              null,
-              h('summary', null, '입장·장소 근거'),
+              { class: 'edit-evidence' },
+              h('summary', null, '입장 조건과 장소 확인'),
               a.facts.program ? note(a.facts.program.admission) : null,
               a.facts.sources.map((s) => sourceLink(s.label, s.url)),
               [
                 ...new Map(
                   names
                     .flatMap((n) => visitsById.get(n.ref)?.sources ?? [])
-                    .filter((s) => s.label.includes('도면'))
+                    .filter((s) => s.label.includes('도면') && !a.facts.sources.some((source) => source.url === s.url))
                     .map((s) => [s.url, s]),
                 ).values(),
               ].map((s) => sourceLink(s.label, s.url)),

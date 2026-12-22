@@ -94,7 +94,7 @@ export function restoreFocus(action: () => void) {
     return;
   }
   const top = previous.getBoundingClientRect().top;
-  const results = previous.closest('.ux-results');
+  const results = previous.closest('.ux-results, .edit-companies');
   const offset = results?.scrollTop;
   action();
   if (previous.isConnected) return;
@@ -106,7 +106,7 @@ export function restoreFocus(action: () => void) {
         )
       : null;
   if (!next || !next.getClientRects().length) return;
-  const list = next.closest('.ux-results');
+  const list = next.closest('.ux-results, .edit-companies');
   if (list && offset !== undefined) list.scrollTop = offset;
   next.focus({ preventScroll: true });
   const delta = next.getBoundingClientRect().top - top;
