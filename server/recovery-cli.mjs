@@ -1,9 +1,12 @@
 import { createKey, createBackup, restoreBackup, dailyBackup } from './recovery.mjs';
-import { dataPath } from './database.mjs';
+import { dataPath, initializeDatabase } from './database.mjs';
 process.umask(0o077);
 const [command, key, file, target, ...extra] = process.argv.slice(2);
 try {
-  if (command === 'daily' && key && file && !target) {
+  if (command === 'init' && process.env.BNP_OPERATOR_DATA_DIR && !key) {
+    initializeDatabase(dataPath);
+    console.log('전용 데이터 폴더와 신청 저장소를 만들었습니다.');
+  } else if (command === 'daily' && key && file && !target) {
     await dailyBackup(dataPath, file, key);
     console.log('일일 백업을 확인했습니다.');
   } else if (command === 'key' && key && !file) {
@@ -17,7 +20,7 @@ try {
     console.log('새 폴더에서 복구를 검증했습니다. 권한과 철회·미발송 이력을 대조한 뒤 전환하십시오.');
   } else {
     console.error(
-      'key <새 키 경로> | backup <키 경로> <새 백업 경로> | restore <키 경로> <백업 경로> <새 폴더>',
+      'init (BNP_OPERATOR_DATA_DIR 필요) | key <새 키 경로> | backup <키 경로> <새 백업 경로> | restore <키 경로> <백업 경로> <새 폴더>',
     );
     process.exitCode = 2;
   }

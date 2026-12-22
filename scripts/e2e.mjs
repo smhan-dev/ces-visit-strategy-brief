@@ -61,6 +61,7 @@ function clipboardStub(mode) {
 async function newPage(width, height, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, locale: 'ko-KR', deviceScaleFactor: opts.scale || 1, reducedMotion: opts.reducedMotion || 'no-preference' });
   if (!process.env.E2E_NO_PROXY_FONT && !opts.noProxyFont) await useHangulProxy(ctx);
+  await ctx.addInitScript(() => { window.__CES_TEST_FORMS__ = true; });
   await ctx.addInitScript(clipboardStub, opts.clipboard || 'ok');
   // Existing planner regressions start with an approved customer. The admission journey below starts empty.
   if (!opts.newApplicant) await ctx.addInitScript(prefix => {
@@ -357,7 +358,10 @@ async function applicationFlow(width,height,tag) {
   const email = page.getByLabel('업무 이메일',{exact:true});
   check(tag+' 이메일 예시는 빈 입력칸에 표시',await email.inputValue()==='');
   await email.fill('sensor@example.com');
+  await page.locator('#apply-position').fill('연구실장');
   await page.getByRole('button',{name:'기업 특성 입력'}).click();
+  await page.locator('#description-0').fill('차량용 센서 개발');
+  await page.locator('[name=customerGroups][value=기업]').check();
   await page.locator('#sector-0').selectOption('S04');
   await page.locator('input[value="R03"]').check();
   await page.locator('input[value="P028"]').check();
@@ -367,14 +371,14 @@ async function applicationFlow(width,height,tag) {
   await page.goto(base+'/brief');
   check(tag+' 검토 대기 단계 보존',await page.locator('h1').innerText()==='신청 내용을 검토 중입니다.');
   await page.getByRole('link',{name:'공개 방문안 예시'}).click();
-  check(tag+' 승인 전 공개 사례 이용',await page.locator('.cand[data-activity="booth-dspace"]').count()===1);
+  check(tag+' 승인 전 공개 사례 이용',await page.locator('.course-picker').count()===1);
   await page.goto(base+'/apply');
   await page.getByRole('link',{name:'운영자 승인 미리보기'}).click();
   await page.getByRole('button',{name:'이용 승인'}).click();
   await page.getByRole('link',{name:'승인된 고객 화면 열기'}).click();
-  await page.getByRole('button',{name:'방문 조건 입력'}).click();
+  await page.getByRole('button',{name:'방문 목적 입력'}).click();
   await page.reload();
-  check(tag+' 승인 후 방문 조건 입력과 회사명 인계',await page.locator('.step-title').count()===1 &&
+  check(tag+' 승인 후 방문 목적 입력과 회사명 인계',await page.locator('.step-title').count()===1 &&
     await page.evaluate(()=>JSON.parse(sessionStorage.getItem('cesbrief.v1.draft.own')).companyName)==='센서 검토팀');
   await ctx.close();
 }
@@ -410,7 +414,7 @@ async function mainFlow(width, height, tag) {
   const introBox = await intro.boundingBox();
   const applyBox = await page.locator('.event-apply').boundingBox();
   check(tag+' 짧은 신청 영역은 행사 소개 아래에 배치',applyBox.y>=introBox.y+introBox.height-1 && applyBox.height<introBox.height);
-  check(tag+' 신청과 공개 예시 분리',await cta.getAttribute('href')==='/apply' && await page.locator('.event-actions a[href="/example"]').count()===1);
+  check(tag+' 신청과 공개 예시 분리',await cta.getAttribute('href')==='/apply' && await page.locator('.event-actions a[href="/visit-example"]').count()===1);
   check(tag+' 홈에 워드마크 한 개',await page.locator('.wordmark').count()===1);
   await noOverflow(page, `${tag} 랜딩`);
   await smallTargets(page, `${tag} 랜딩`);
@@ -1404,14 +1408,24 @@ async function candidateBrowsing(width, height, tag) {
   const {ctx, page, log} = await newPage(width, height);
   try {
     await page.goto(base + '/program');
-    const directory = page.locator('.program-evidence').filter({has:page.locator('#directory-query')});
-    await directory.getByText('전시사 명부 검색',{exact:true}).click();
+    const directory = page.locator('#exhibitors');
+    await page.getByRole('button', { name: '전시사 명부 검색' }).click();
+    check(tag+' 전시사와 발표 검색 구분', await directory.isVisible() && !await page.locator('#sessions').isVisible());
+    await directory.locator('input').focus();
+    const label = await directory.locator('label').boundingBox();
+    const input = await directory.locator('input').boundingBox();
+    check(tag+' 전시사 라벨과 입력란 간격', input.y - label.y - label.height >= 8 && input.x + input.width <= width);
+    await directory.locator('li').first().waitFor();
+    check(tag+' 검색 전 명부 첫 페이지 표시', await directory.locator('li').count() === 40);
     await directory.locator('input').fill('inc');
     await directory.locator('.result-range').filter({hasText:/1–40건 표시/}).waitFor();
     await directory.getByRole('button',{name:'다음 결과'}).click();
     check(tag+' 실제 명부 첫 40건 이후 탐색', /41–80건 표시/.test(await directory.locator('.result-range').innerText()));
     await directory.locator('input').fill('없는 전시사 EXAMPLE-900000');
     check(tag+' 명부 검색 결과가 비면 재검색 안내', (await directory.locator('.result-range').innerText()).includes('일치하는 전시사가 없습니다'));
+
+    await page.getByRole('button', { name: '발표·행사 일정' }).click();
+    check(tag+' 일정 복귀', !await directory.isVisible() && await page.locator('#program-date').isVisible());
 
     // Simulate the planned data volume without inserting test rows into the ledger.
     await page.evaluate(async () => {
@@ -1488,9 +1502,9 @@ async function programFlow(width, height, tag) {
   await page.goto(base + '/');
   await page.getByRole('link', {name: 'CES 전체 일정 보기'}).click();
   const rows = page.locator('.program-results article');
-  check(tag+' 전체 401회 열람', await rows.count() === 401);
+  check(tag+' 전체 465회 열람', await rows.count() === 465);
   await page.locator('#program-date').selectOption('2027-01-07');
-  check(tag+' 1월 7일 140회', await rows.count() === 140);
+  check(tag+' 1월 7일 168회', await rows.count() === 168);
   await page.locator('#program-query').fill('The Invisible Health System');
   const selected = rows.first();
   const id = await selected.getAttribute('data-id');

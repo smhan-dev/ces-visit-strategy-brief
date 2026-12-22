@@ -4,18 +4,18 @@ import { demoOperatorView } from './operator/demo.js';
 import { createRouter, type View } from './router.js';
 import { cesIntroduction } from './events/ces2027/introduction.js';
 import { eventLanding } from './ui/landing.js';
-import { programView } from './ui/program.js';
+import { addSelectedSession, programView } from './ui/program.js';
 import { briefView } from './ui/brief.js';
 import { boothsView } from './ui/booths.js';
 import { routesView } from './ui/routes.js';
 import { layout, productTitle } from './ui/layout.js';
 import { h } from './ui/dom.js';
 import { visitEditor } from './ui/refine.js';
-import { surveyView } from './ui/survey.js';
-import { approvedProfile } from './ui/consultation.js';
+import { prepareVisitExample, surveyView } from './ui/survey.js';
+import { plannerProfile } from './ui/consultation.js';
 import { compareView, finalView, recommendView } from './ui/passComparison.js';
 import { applicationView, withApprovedRequest, consultView, demo } from './ui/consultation.js';
-import { loadExample, type ExampleSlot } from './store.js';
+import { getActiveSlot, loadExample, type ExampleSlot } from './store.js';
 import { withCurrentEdition } from './ui/selection.js';
 import { appHref } from './base.js';
 
@@ -66,13 +66,25 @@ if (root) {
     '/': eventLanding(cesIntroduction),
     '/program': programView,
     '/apply': applicationView,
-    '/brief': planner((ctx) => (approvedProfile() ? surveyView(false)(ctx) : briefView(ctx))),
-    '/purpose': planner((ctx) => (approvedProfile() ? surveyView(true)(ctx) : briefView(ctx))),
+    '/brief': planner((ctx) => {
+      if (getActiveSlot() === 'own') addSelectedSession();
+      return plannerProfile() ? surveyView(false)(ctx) : briefView(ctx);
+    }),
+    '/purpose': planner((ctx) => (plannerProfile() ? surveyView(true)(ctx) : briefView(ctx))),
+    '/review': planner((ctx) => (plannerProfile() ? surveyView(false,true)(ctx) : briefView(ctx))),
     '/recommend': planner(recommendView),
-    '/booths': planner((ctx) => (approvedProfile() ? visitEditor(ctx) : boothsView(ctx))),
-    '/routes': planner((ctx) => (approvedProfile() ? recommendView(ctx) : routesView(ctx))),
+    '/booths': planner((ctx) => (plannerProfile() ? visitEditor(ctx) : boothsView(ctx))),
+    '/routes': planner((ctx) => (plannerProfile() ? recommendView(ctx) : routesView(ctx))),
     '/compare': planner(compareView),
     '/plan': planner(finalView),
+    '/visit-example': (ctx) => {
+      loadExample('visit-example');
+      window.history.replaceState({}, '', appHref('/recommend'));
+      return withCurrentEdition((context) => {
+        prepareVisitExample();
+        return recommendView(context);
+      })(ctx);
+    },
     '/example': exampleView('sensor-example'),
     '/recommend-example': exampleView('sensor-example', '/recommend'),
     '/vehicles': exampleView('sensor-example', '/booths'),

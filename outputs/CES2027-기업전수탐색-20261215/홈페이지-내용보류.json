@@ -1,0 +1,789 @@
+{
+  "basis": "공식도메인-조회.jsonl",
+  "scope": "첫 페이지 제목 및 표제의 최소 요건을 충족하지 못한 기록. 제품·업체 동일성 판단과 분리합니다.",
+  "rows": [
+    {
+      "domain": "aitop.co",
+      "ids": [
+        "001Pp00001Yc0ZwIAJ"
+      ],
+      "checked_at": "2026-12-15T16:00:19+09:00",
+      "url": "https://aitop.co/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "ethanglobalai.net",
+      "ids": [
+        "001Pp00002NQiITIA1"
+      ],
+      "checked_at": "2026-12-15T16:00:19+09:00",
+      "url": "https://ethanglobalai.net/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "aieev.com",
+      "ids": [
+        "001Pp00001NjpdPIAR"
+      ],
+      "checked_at": "2026-12-15T16:00:41+09:00",
+      "url": "https://www.aieev.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "dresio.io",
+      "ids": [
+        "001Pp00001WeYCxIAN"
+      ],
+      "checked_at": "2026-12-15T16:00:46+09:00",
+      "url": "https://www.dresio.io/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "khadas.com",
+      "ids": [
+        "001Pp00001887FUIAY"
+      ],
+      "checked_at": "2026-12-15T16:00:56+09:00",
+      "url": "https://www.khadas.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "onebeauty.com",
+      "ids": [
+        "001Pp00002SPb3FIAT"
+      ],
+      "checked_at": "2026-12-15T16:01:04+09:00",
+      "url": "https://onebeauty.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "zsbspcb.en.alibaba.com",
+      "ids": [
+        "0013A00001Tr9xTQAR"
+      ],
+      "checked_at": "2026-12-15T16:01:19+09:00",
+      "url": "https://zsbspcb.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "a3ai.net",
+      "ids": [
+        "001Pp00002YgbD3IAJ"
+      ],
+      "checked_at": "2026-12-15T16:01:25+09:00",
+      "url": "https://a3ai.net/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "aision.co.kr",
+      "ids": [
+        "001Pp00002VUKbAIAX"
+      ],
+      "checked_at": "2026-12-15T16:01:46+09:00",
+      "url": "https://www.aision.co.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "all4land.com",
+      "ids": [
+        "001Pp000021ctWXIAY"
+      ],
+      "checked_at": "2026-12-15T16:01:52+09:00",
+      "url": "https://all4land.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "akerf.com",
+      "ids": [
+        "001Pp00002VROcWIAX"
+      ],
+      "checked_at": "2026-12-15T16:01:49+09:00",
+      "url": "https://www.akerf.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "autonomaaitech.com",
+      "ids": [
+        "001Pp00002LjJqzIAF"
+      ],
+      "checked_at": "2026-12-15T16:02:23+09:00",
+      "url": "https://autonomaaitech.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "chinaairpurifier.com",
+      "ids": [
+        "0014V00001zm9EoQAI"
+      ],
+      "checked_at": "2026-12-15T16:03:17+09:00",
+      "url": "https://www.chinaairpurifier.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "circana.com",
+      "ids": [
+        "0013000001MefuhAAB"
+      ],
+      "checked_at": "2026-12-15T16:03:21+09:00",
+      "url": "https://www.circana.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "cnstpete.com",
+      "ids": [
+        "001Pp00002Y2vljIAB"
+      ],
+      "checked_at": "2026-12-15T16:03:27+09:00",
+      "url": "https://www.cnstpete.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "curabeammed.com",
+      "ids": [
+        "001Pp00002cLXgWIAW"
+      ],
+      "checked_at": "2026-12-15T16:04:03+09:00",
+      "url": "https://curabeammed.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "databricks.com",
+      "ids": [
+        "001Pp00001htm9FIAQ"
+      ],
+      "checked_at": "2026-12-15T16:04:16+09:00",
+      "url": "https://www.databricks.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "dhu.ac.kr",
+      "ids": [
+        "001Pp00002e015hIAA"
+      ],
+      "checked_at": "2026-12-15T16:04:31+09:00",
+      "url": "https://dhu.ac.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "digitalarena.hr",
+      "ids": [
+        "001Pp00001UnHNnIAN"
+      ],
+      "checked_at": "2026-12-15T16:04:33+09:00",
+      "url": "https://digitalarena.hr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "doublewintech.en.alibaba.com",
+      "ids": [
+        "001Pp00001InJmiIAF"
+      ],
+      "checked_at": "2026-12-15T16:04:49+09:00",
+      "url": "https://doublewintech.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "dropv.com",
+      "ids": [
+        "001Pp00002T9tDLIAZ"
+      ],
+      "checked_at": "2026-12-15T16:04:51+09:00",
+      "url": "https://dropv.com/",
+      "hold": "개설 준비·공사 중"
+    },
+    {
+      "domain": "duva.com",
+      "ids": [
+        "001Pp00002HS7qlIAD"
+      ],
+      "checked_at": "2026-12-15T16:04:55+09:00",
+      "url": "https://duva.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "ebriefcommunity.com",
+      "ids": [
+        "001Pp00002Mn3v7IAB"
+      ],
+      "checked_at": "2026-12-15T16:05:01+09:00",
+      "url": "https://www.ebriefcommunity.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "eiot.com",
+      "ids": [
+        "001Pp000018XkqIIAS"
+      ],
+      "checked_at": "2026-12-15T16:05:16+09:00",
+      "url": "https://eiot.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "embac.nus.edu.sg",
+      "ids": [
+        "0013A00001ehyCVQAY"
+      ],
+      "checked_at": "2026-12-15T16:05:26+09:00",
+      "url": "https://embac.nus.edu.sg/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "encord.com",
+      "ids": [
+        "001Pp00001bJFX5IAO"
+      ],
+      "checked_at": "2026-12-15T16:05:45+09:00",
+      "url": "https://encord.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "fenghecctv.en.alibaba.com",
+      "ids": [
+        "001Pp00002a3o8zIAA"
+      ],
+      "checked_at": "2026-12-15T16:06:16+09:00",
+      "url": "https://fenghecctv.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "fermentinc.co.kr",
+      "ids": [
+        "001Pp00002Wi1jyIAB"
+      ],
+      "checked_at": "2026-12-15T16:06:17+09:00",
+      "url": "https://fermentinc.co.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "freshsens.ai",
+      "ids": [
+        "001Pp00002WtCTLIA3"
+      ],
+      "checked_at": "2026-12-15T16:06:33+09:00",
+      "url": "https://freshsens.ai/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "galaxea-ai.com",
+      "ids": [
+        "001Pp00001Soe02IAB"
+      ],
+      "checked_at": "2026-12-15T16:06:37+09:00",
+      "url": "https://galaxea-ai.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "gyrosoft.co.kr",
+      "ids": [
+        "001Pp00002QGiPnIAL"
+      ],
+      "checked_at": "2026-12-15T16:07:00+09:00",
+      "url": "https://gyrosoft.co.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "hanhoecosti.com",
+      "ids": [
+        "001Pp00002dD0PQIA0"
+      ],
+      "checked_at": "2026-12-15T16:07:03+09:00",
+      "url": "https://hanhoecosti.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "gzxlscan.cn",
+      "ids": [
+        "001Pp000021qAOJIA2"
+      ],
+      "checked_at": "2026-12-15T16:07:00+09:00",
+      "url": "https://www.gzxlscan.cn/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "haloequine.com",
+      "ids": [
+        "001Pp00001azjbfIAA"
+      ],
+      "checked_at": "2026-12-15T16:07:01+09:00",
+      "url": "https://haloequine.com/",
+      "hold": "개설 준비·공사 중"
+    },
+    {
+      "domain": "hlmando.com",
+      "ids": [
+        "0013A00001a1xpVQAQ"
+      ],
+      "checked_at": "2026-12-15T16:07:16+09:00",
+      "url": "https://hlmando.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "hk-richtek.com",
+      "ids": [
+        "001Pp00000lS6sEIAS"
+      ],
+      "checked_at": "2026-12-15T16:07:15+09:00",
+      "url": "https://hk-richtek.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "i-car.com",
+      "ids": [
+        "001Pp00000j8QxuIAE"
+      ],
+      "checked_at": "2026-12-15T16:07:30+09:00",
+      "url": "https://www.i-car.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "ialucard.com",
+      "ids": [
+        "0013000001KYVDHAA5"
+      ],
+      "checked_at": "2026-12-15T16:07:30+09:00",
+      "url": "https://www.ialucard.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "iceplosion.divanex.in",
+      "ids": [
+        "001Pp00001YX1inIAD"
+      ],
+      "checked_at": "2026-12-15T16:07:33+09:00",
+      "url": "https://iceplosion.divanex.in/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "innoviz.tech",
+      "ids": [
+        "0013A00001Ub2f5QAB"
+      ],
+      "checked_at": "2026-12-15T16:07:45+09:00",
+      "url": "https://innoviz.tech/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "inthetech.co.kr",
+      "ids": [
+        "0014V00001gatsaQAA"
+      ],
+      "checked_at": "2026-12-15T16:07:48+09:00",
+      "url": "https://inthetech.co.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "ionmedical.co.kr",
+      "ids": [
+        "0014V00002JIYB7QAP"
+      ],
+      "checked_at": "2026-12-15T16:07:51+09:00",
+      "url": "https://ionmedical.co.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "iot.vodafone.com",
+      "ids": [
+        "0014V00003sqJ4AQAU"
+      ],
+      "checked_at": "2026-12-15T16:07:52+09:00",
+      "url": "https://iot.vodafone.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "issi.com",
+      "ids": [
+        "001Pp00000MtmozIAB"
+      ],
+      "checked_at": "2026-12-15T16:08:00+09:00",
+      "url": "https://issi.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "keti.re.kr",
+      "ids": [
+        "0013000001P8EI2AAN"
+      ],
+      "checked_at": "2026-12-15T16:08:20+09:00",
+      "url": "https://keti.re.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "kalorikelec.com",
+      "ids": [
+        "001Pp00002XrDKvIAN"
+      ],
+      "checked_at": "2026-12-15T16:08:15+09:00",
+      "url": "https://www.kalorikelec.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "knowles.com",
+      "ids": [
+        "0013000001KYVMRAA5"
+      ],
+      "checked_at": "2026-12-15T16:08:26+09:00",
+      "url": "https://www.knowles.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "koreaict.kr",
+      "ids": [
+        "0013000001Kbip3AAB"
+      ],
+      "checked_at": "2026-12-15T16:08:29+09:00",
+      "url": "https://koreaict.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "koomax.com",
+      "ids": [
+        "0014V00003pQanFQAS"
+      ],
+      "checked_at": "2026-12-15T16:08:28+09:00",
+      "url": "https://www.koomax.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "kumoshi.en.alibaba.com",
+      "ids": [
+        "001Pp00002VuB9DIAV"
+      ],
+      "checked_at": "2026-12-15T16:08:32+09:00",
+      "url": "https://kumoshi.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "laniakea.en.alibaba.com",
+      "ids": [
+        "001Pp00002bBpH1IAK"
+      ],
+      "checked_at": "2026-12-15T16:08:36+09:00",
+      "url": "https://laniakea.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "limxdynamics.com",
+      "ids": [
+        "001Pp00001F8BekIAF"
+      ],
+      "checked_at": "2026-12-15T16:08:50+09:00",
+      "url": "https://www.limxdynamics.com/zh",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "lutron.com",
+      "ids": [
+        "00130000008RpxsAAC"
+      ],
+      "checked_at": "2026-12-15T16:09:03+09:00",
+      "url": "https://www.lutron.com/uk/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "maum.ai",
+      "ids": [
+        "0014V00002JIhyTQAT"
+      ],
+      "checked_at": "2026-12-15T16:09:14+09:00",
+      "url": "https://maum.ai/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "meetion.com",
+      "ids": [
+        "0013000001LW6ghAAD"
+      ],
+      "checked_at": "2026-12-15T16:09:20+09:00",
+      "url": "https://meetion.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "meridiwell.com",
+      "ids": [
+        "001Pp00002dPMERIA4"
+      ],
+      "checked_at": "2026-12-15T16:09:24+09:00",
+      "url": "https://meridiwell.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "mv-w.com",
+      "ids": [
+        "0014V00003TfZlYQAV"
+      ],
+      "checked_at": "2026-12-15T16:09:52+09:00",
+      "url": "https://mv-w.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "nanoage.en.alibaba.com",
+      "ids": [
+        "001Pp00002VcoOKIAZ"
+      ],
+      "checked_at": "2026-12-15T16:10:01+09:00",
+      "url": "https://nanoage.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "narma.co.kr",
+      "ids": [
+        "0014V00002JI8vmQAD"
+      ],
+      "checked_at": "2026-12-15T16:10:04+09:00",
+      "url": "https://www.narma.co.kr/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "p2jsports.com",
+      "ids": [
+        "001Pp00000oteo3IAA"
+      ],
+      "checked_at": "2026-12-15T16:10:44+09:00",
+      "url": "https://www.p2jsports.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "pancakexr.com",
+      "ids": [
+        "001Pp00000ys1iAIAQ"
+      ],
+      "checked_at": "2026-12-15T16:10:47+09:00",
+      "url": "https://pancakexr.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "pariahlighting.com",
+      "ids": [
+        "001Pp00002HK9UBIA1"
+      ],
+      "checked_at": "2026-12-15T16:10:48+09:00",
+      "url": "https://www.pariahlighting.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "pecron.cn",
+      "ids": [
+        "0013A00001WJw3MQAT"
+      ],
+      "checked_at": "2026-12-15T16:10:53+09:00",
+      "url": "https://pecron.cn/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "pregnasense.com",
+      "ids": [
+        "001Pp00002UZow4IAD"
+      ],
+      "checked_at": "2026-12-15T16:11:11+09:00",
+      "url": "https://pregnasense.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "qclkj.m.en.alibaba.com",
+      "ids": [
+        "001Pp00002Wf71tIAB"
+      ],
+      "checked_at": "2026-12-15T16:11:22+09:00",
+      "url": "https://qclkj.m.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "probotic.com.cn",
+      "ids": [
+        "001Pp00002JmbniIAB"
+      ],
+      "checked_at": "2026-12-15T16:11:13+09:00",
+      "url": "https://www.probotic.com.cn/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "reltydynamic.com",
+      "ids": [
+        "001Pp00002deWUoIAM"
+      ],
+      "checked_at": "2026-12-15T16:11:36+09:00",
+      "url": "https://reltydynamic.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "revimo.care",
+      "ids": [
+        "001Pp00001XpprNIAR"
+      ],
+      "checked_at": "2026-12-15T16:11:39+09:00",
+      "url": "https://www.revimo.care/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "sabre.com",
+      "ids": [
+        "0013A00001egA58QAE"
+      ],
+      "checked_at": "2026-12-15T16:11:52+09:00",
+      "url": "https://www.sabre.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "siliheartai.com",
+      "ids": [
+        "001Pp00002XMmgJIAT"
+      ],
+      "checked_at": "2026-12-15T16:12:17+09:00",
+      "url": "https://siliheartai.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "steadywin.cn",
+      "ids": [
+        "001Pp00002a05x5IAA"
+      ],
+      "checked_at": "2026-12-15T16:12:45+09:00",
+      "url": "https://steadywin.cn/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "szwanling.en.alibaba.com",
+      "ids": [
+        "0014V00003guSriQAE"
+      ],
+      "checked_at": "2026-12-15T16:13:07+09:00",
+      "url": "https://szwanling.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "themoanano.com",
+      "ids": [
+        "001Pp00002b2T1EIAU"
+      ],
+      "checked_at": "2026-12-15T16:13:25+09:00",
+      "url": "https://themoanano.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "thalesgroup.com",
+      "ids": [
+        "0014V00003pRZRAQA4"
+      ],
+      "checked_at": "2026-12-15T16:13:22+09:00",
+      "url": "https://www.thalesgroup.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "tiktok.com",
+      "ids": [
+        "0013A00001UaqpaQAB"
+      ],
+      "checked_at": "2026-12-15T16:13:29+09:00",
+      "url": "https://www.tiktok.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "timermatic.com",
+      "ids": [
+        "001Pp00002a2M9zIAE"
+      ],
+      "checked_at": "2026-12-15T16:13:30+09:00",
+      "url": "https://www.timermatic.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "tzxmanufacturing.com",
+      "ids": [
+        "001Pp00002X47i4IAB"
+      ],
+      "checked_at": "2026-12-15T16:13:48+09:00",
+      "url": "https://tzxmanufacturing.com/",
+      "hold": "개설 준비·공사 중"
+    },
+    {
+      "domain": "vanyui.com",
+      "ids": [
+        "001Pp00001K71bHIAR"
+      ],
+      "checked_at": "2026-12-15T16:14:05+09:00",
+      "url": "https://vanyui.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "weltem.com",
+      "ids": [
+        "001Pp00000zZY5LIAW"
+      ],
+      "checked_at": "2026-12-15T16:14:31+09:00",
+      "url": "https://weltem.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "winbond.com",
+      "ids": [
+        "001Pp00002TngixIAB"
+      ],
+      "checked_at": "2026-12-15T16:14:37+09:00",
+      "url": "https://winbond.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "wooriro.com",
+      "ids": [
+        "001Pp00002a15ntIAA"
+      ],
+      "checked_at": "2026-12-15T16:14:46+09:00",
+      "url": "https://wooriro.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "x-brain.io",
+      "ids": [
+        "001Pp00002JXIv7IAH"
+      ],
+      "checked_at": "2026-12-15T16:14:49+09:00",
+      "url": "https://x-brain.io/",
+      "hold": "개설 준비·공사 중"
+    },
+    {
+      "domain": "yimu.ai",
+      "ids": [
+        "001Pp00001z96DyIAI"
+      ],
+      "checked_at": "2026-12-15T16:14:59+09:00",
+      "url": "https://www.yimu.ai/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "yokaiexpress.com",
+      "ids": [
+        "0013A00001SOT9CQAX"
+      ],
+      "checked_at": "2026-12-15T16:15:00+09:00",
+      "url": "https://www.yokaiexpress.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "yuilrobotics.com",
+      "ids": [
+        "001Pp00002KmATlIAN"
+      ],
+      "checked_at": "2026-12-15T16:15:05+09:00",
+      "url": "https://yuilrobotics.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "yystech.en.alibaba.com",
+      "ids": [
+        "001Pp00002Y1r90IAB"
+      ],
+      "checked_at": "2026-12-15T16:15:06+09:00",
+      "url": "https://yystech.en.alibaba.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    },
+    {
+      "domain": "zerne-battery.com",
+      "ids": [
+        "0014V00003Q4w53QAB"
+      ],
+      "checked_at": "2026-12-15T16:15:09+09:00",
+      "url": "https://www.zerne-battery.com/",
+      "hold": "첫 페이지 제목과 표제 미확보"
+    }
+  ]
+}

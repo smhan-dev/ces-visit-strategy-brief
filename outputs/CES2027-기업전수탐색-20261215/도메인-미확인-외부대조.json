@@ -1,0 +1,664 @@
+[
+  {
+    "registration_ids": [
+      "00130000008RshUAAS"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://www.nordicsemi.com/Events/2027/CES-2027",
+    "locator": "CES 2027 · Venetian Expo 안내 첫 문단 및 부스 시연 항목",
+    "checked_at": "2026-12-14T17:35:37+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "www.nordicsemi.com",
+    "limits": "기존 공식 행사 공지의 주최사와 52039 부스 대조",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=00130000008RshUAAS"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaMLDAA3"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://xperi.com/ces-2027/",
+    "locator": "XPERI AT CES · Booth 4140 · Schedule A Meeting",
+    "checked_at": "2026-12-15T02:22:14+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "xperi.com",
+    "limits": "기존 기업 행사 자료의 사이트 후보입니다. 기존 원장의 연도 상충 주의가 적용됩니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMLDAA3"
+  },
+  {
+    "registration_ids": [
+      "0013A00001VMyVZQA1"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://www.aeva.com/press/aeva-to-participate-in-upcoming-investor-events-11/",
+    "locator": "2026년 11월 9일 공지 · Aeva Booth at CES 2027",
+    "checked_at": "2026-12-14T17:35:37+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "www.aeva.com",
+    "limits": "기존 기업 공지의 행사 날짜·6841 부스가 일치합니다. 기관 대상 문구는 일반 면담과 별개입니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001VMyVZQA1"
+  },
+  {
+    "registration_ids": [
+      "0013A00001ZWmiIQAT"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://www.keysight.com/us/en/learn/events.html?area=Americas",
+    "locator": "Events · CES 2027, Making AI Real 및 부스 번호",
+    "checked_at": "2026-12-14T17:35:37+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "www.keysight.com",
+    "limits": "기존 기업 공식 행사 목록의 회사·3869 부스가 일치합니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001ZWmiIQAT"
+  },
+  {
+    "registration_ids": [
+      "001Pp00000JA6z5IAD"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://www.investors.oshkoshcorp.com/news/oshkosh-corporation-earns-two-ces-innovation-awardsr-2027-honoree-distinctions-for-advancements-in-autonomy-and/8c38f272-c788-406f-a107-e309a23e9c54",
+    "locator": "2026 발표 · GateBots / JLG Canvas RO2330 / live demonstrations",
+    "checked_at": "2026-12-15T02:20:49+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "www.investors.oshkoshcorp.com",
+    "limits": "기존 기업 공식 행사 공지의 회사·4641 부스가 일치합니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000JA6z5IAD"
+  },
+  {
+    "registration_ids": [
+      "0013000000FTWxJAAX"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://www.nxp.com/company/about-nxp/events/ces:NXP-CES",
+    "locator": "Robotics in Action 및 Brighter Section별 Demo 표",
+    "checked_at": "2026-12-15T02:30:34+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "www.nxp.com",
+    "limits": "기존 기업 공식 행사 페이지의 주최사·CP136이 일치합니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000000FTWxJAAX"
+  },
+  {
+    "registration_ids": [
+      "0013000000WdG5DAAV"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://www.vuzix.com/pages/ces-2027",
+    "locator": "Enterprise CES DEMOS",
+    "checked_at": "2026-12-15T02:30:34+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "www.vuzix.com",
+    "limits": "기존 기업 공식 행사 페이지의 주최사·27344가 일치합니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000000WdG5DAAV"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaNVBAA3"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://www.bluetooth.com/develop-with-bluetooth/qualify/qualification-test-facilities/",
+    "locator": "Qualification test facilities · Current Bluetooth recognized test facilities",
+    "checked_at": "2026-12-15T02:08:16+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "www.bluetooth.com",
+    "limits": "기존에 대조한 Bluetooth SIG 시험기관 안내 공식 사이트입니다. 해당 페이지는 CES 현장 근거와 별도입니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaNVBAA3"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaMR2AAN"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://www.mobileye.com/products/super-vision/",
+    "locator": "Mobileye SuperVision · Driver-assist features",
+    "checked_at": "2026-12-15T02:08:16+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "www.mobileye.com",
+    "limits": "기존에 대조한 Mobileye 제품 페이지입니다. 여기서 CES 2027 부스나 미팅은 확인되지 않습니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMR2AAN"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001vrlvSIAQ"
+    ],
+    "field": "사이트 근거 · 기존 대조 재사용",
+    "source_url": "https://docs.pointonenav.com/docs/fusion-engine-client/",
+    "locator": "Fusion Engine Client API Reference · Navigation Solution Message Definitions",
+    "checked_at": "2026-12-15T02:31:05+09:00",
+    "reused_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "원문 확인 시점 및 공지에 명시된 회차",
+    "finding": "docs.pointonenav.com",
+    "limits": "Point One Navigation 공식 기술 문서로 연결됩니다. 현장 접근은 별도 확인이 필요합니다.",
+    "verification": "기존 근거 재사용",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001vrlvSIAQ"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaM7tAAF"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://www.amd.com/en/corporate/events/ces.html",
+    "locator": "CES 2027 행사 소개 · January 6–9, 2027 · 체험 목록",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "AMD가 AI PC와 AI 인프라·도구·기기 내 처리 사례를 기업 행사 페이지에 공지했습니다.",
+    "limits": "회사 안내의 활동과 복수 등록 공간이 각각 어떻게 연결되는지는 별도 확인해야 합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaM7tAAF"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaMlrAAF"
+    ],
+    "field": "시연 예고 및 제한 안내",
+    "source_url": "https://press.asus.com/media/media-kit/2027-ces-asus-event-media-kit/",
+    "locator": "CES 2027: ASUS Media Kit · Media Showroom 운영 문단",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-05 10:00~17:30, 01-06~08 09:00~17:30 PST",
+    "finding": "Venetian Expo Level 3 San Polo 3405·3505·3506에서 ASUS·ROG 제품 체험을 안내합니다. 세 장소가 원장 등록과 일치합니다.",
+    "limits": "미디어 및 초대 대상 안내입니다. 일반 CES 패스만으로 무조건 입장할 수 있는 근거가 아닙니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMlrAAF"
+  },
+  {
+    "registration_ids": [
+      "0013A00001VLa46QAD"
+    ],
+    "field": "입장 제한",
+    "source_url": "https://www.aptiv.com/en/events/ces-2027-registration",
+    "locator": "Aptiv at CES 2027 · 하단 Aptiv pavilion 안내",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Aptiv Pavilion은 초대받은 사람 대상의 비공개 공간이라고 명시합니다.",
+    "limits": "CTA의 패스와 회사 초대는 별도 요건입니다. 미팅이나 초대가 확보되지 않았으면 방문 가능 시간으로 쓰지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001VLa46QAD"
+  },
+  {
+    "registration_ids": [
+      "0013A00001VLa46QAD"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://www.aptiv.com/en/newsroom/article/aptiv-expands-in-cabin-sensing-solutions-with-data-and-validation-services-suite",
+    "locator": "In-Cabin Sensing 공지의 CES 2027 showcase 문단",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "차량 실내 감지 데이터·검증 서비스의 CES 공개를 예고합니다.",
+    "limits": "공개 예정입니다. 초대 요건과 시연 시간이 별도입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001VLa46QAD"
+  },
+  {
+    "registration_ids": [
+      "0013000001KYVOgAAP"
+    ],
+    "field": "시연 예고 및 제한 안내",
+    "source_url": "https://www.biwintech.com/news/biwin-3dmark-official-benchmark-sponsor/",
+    "locator": "Exclusive Preview at CES 2027 · 날짜·장소 및 마지막 연락 안내",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Biwin은 Venetian Expo San Polo 3404에서 차세대 3DMark 미리보기 및 DDR5·SSD 등 제품 소개를 안내합니다.",
+    "limits": "미리보기나 비공개 설명을 원하는 언론·업계 파트너는 별도 문의합니다. 참석 수락과 적용 패스는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVOgAAP"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaMMIAA3"
+    ],
+    "field": "시연 예고 및 위치",
+    "source_url": "https://www.infineon.com/event/2027/ces-2027",
+    "locator": "Discover what's next at CES 2027 · two locations 문단",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Infineon은 Venetian 29층 Suite 139의 AI·IoT·로봇 기술과 LVCC West Hall 2층의 모빌리티·로봇 시연을 예고합니다.",
+    "limits": "West Hall 2층의 개별 활동을 W208 또는 W209로 지정하지 않았습니다. 공개 입장과 기업 초대 여부는 별도 확인이 필요합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMMIAA3"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaMMIAA3"
+    ],
+    "field": "공식 발표 참여",
+    "source_url": "https://www.ces.tech/speakers/stephan-zizala/",
+    "locator": "직함·소속 · Sessions의 Reframing Your Cyber Priorities",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06 10:00~10:40 PST",
+    "finding": "Infineon Technologies Americas Corp. 소속 연사와 공식 회차의 제목·시각·장소가 기업 행사 페이지와 일치합니다.",
+    "limits": "North Hall N257입니다. 기존 Enterprise Innovation 트랙 또는 Premium 입장 요건과 선착순 조건을 적용합니다. 회차 참여와 별도 면담은 구분합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMMIAA3",
+    "occurrence_id": "CES27-535dcc29e8c73ae2",
+    "occurrence_source": "https://www.ces.tech/schedule/reframing-your-cyber-priorities/"
+  },
+  {
+    "registration_ids": [
+      "0013000000FTWxJAAX"
+    ],
+    "field": "공식 발표 참여",
+    "source_url": "https://www.ces.tech/speakers/joppe-bos/",
+    "locator": "직함·소속 · Sessions의 Reframing Your Cyber Priorities",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06 10:00~10:40 PST",
+    "finding": "CES 연사 프로필에서 NXP Semiconductors 소속과 North Hall N257 회차를 확인했습니다.",
+    "limits": "공식 회차 입장 조건은 Enterprise Innovation 트랙 또는 Premium 및 선착순입니다. NXP 전시 장소나 미팅으로 연결하지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000000FTWxJAAX",
+    "occurrence_id": "CES27-535dcc29e8c73ae2",
+    "occurrence_source": "https://www.ces.tech/schedule/reframing-your-cyber-priorities/"
+  },
+  {
+    "registration_ids": [
+      "0013000001JxrGHAAZ"
+    ],
+    "field": "자체 행사 예고",
+    "source_url": "https://event.adweek.com/awh-ces-2027",
+    "locator": "ADWEEK House: CES 2027 · 행사 소개 및 자체 프로그램",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "CES 2027 개최 주간",
+    "finding": "ADWEEK는 미디어·광고·커머스 프로그램을 자체 행사에서 운영한다고 안내합니다.",
+    "limits": "CTA 프로그램과 입장권을 합치지 않습니다. 공식 세션 ID와 로컬 등록 장소에 대한 개별 연결은 보류합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001JxrGHAAZ"
+  },
+  {
+    "registration_ids": [
+      "0013000001NvGwOAAV"
+    ],
+    "field": "행사 면담 요청 창구 공지",
+    "source_url": "https://ghs.com/events/CES_2027_mtg_req.php",
+    "locator": "Request a Meeting at CES 2027 · Meeting Details",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Green Hills Software가 CES 2027 미팅 요청용 양식을 제공합니다.",
+    "limits": "기존 원장에 있던 채널을 현행 화면에서 다시 확인했습니다. 등록과 제출 또는 수락 여부는 별개입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001NvGwOAAV"
+  },
+  {
+    "registration_ids": [
+      "0013000001NvGwOAAV"
+    ],
+    "field": "행사 할인 공지 · 결제 적용 보류",
+    "source_url": "https://ghs.com/events/CES_2027.html",
+    "locator": "Register for Show 다음 본문 · Apply Discount 안내 문단",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027년 CES 등록, 제공 수량이 남은 경우",
+    "finding": "Green Hills Software는 CTA 등록 화면에서 적용하는 149달러 할인액을 안내합니다.",
+    "limits": "149달러는 할인가가 아닙니다. 적용 패스와 대상 자격·잔여 수량·유효 기간이 명시되지 않아 기존 견적과 결합하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001NvGwOAAV"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002UwcNaIAJ"
+    ],
+    "field": "자체 행사 예고 · 장소 연결 보류",
+    "source_url": "https://www.mastercard.com/us/en/business/consumer-acquisition-and-engagement/mastercard-commerce-media/ces.html",
+    "locator": "The Mastercard Commerce Media Suite · 일정 January 5–8",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-05~08",
+    "finding": "Mastercard는 ARIA Commerce Media Suite에서 리더 네트워킹과 자체 회차를 운영한다고 안내합니다.",
+    "limits": "이 안내의 Sky Suite와 기존 Primrose Lobby 등록을 합치지 않았습니다. 회차별 초대 조건을 확인해야 합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002UwcNaIAJ"
+  },
+  {
+    "registration_ids": [
+      "0013000001N9rRrAAJ"
+    ],
+    "field": "공동관 운영기관",
+    "source_url": "https://event.businessfrance.fr/ces-en/",
+    "locator": "The French Pavilion · Eureka Park 위치 안내",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Business France가 Venetian Expo Eureka Park의 프랑스관을 운영하고 60개 이상의 기업 참가를 안내합니다.",
+    "limits": "공동관 운영 근거입니다. 개별 참가 등록, 출품, 상담은 해당 기업별로 확인합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001N9rRrAAJ"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaN9SAAV"
+    ],
+    "field": "등록 법인 동일성 보조",
+    "source_url": "https://partners.bestbuy.com/-/credit-app-data-and-trade",
+    "locator": "Credit Application Data and Trade References · Best Buy Purchasing LLC 소개",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "문서의 FY2022 기준 · 2026-12-15 열람",
+    "finding": "Best Buy 공식 파트너 포털의 자료에서 등록과 동일한 법인 명칭과 자회사 관계를 확인했습니다.",
+    "limits": "이 자료는 CES 2027에서 회사가 구매 담당자를 배치한다는 근거가 아닙니다. 최신 직접 매입 의향과 상담 창구는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaN9SAAV"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaMXYAA3"
+    ],
+    "field": "브랜드 일정 · 등록 연결 보류",
+    "source_url": "https://news.samsung.com/global/invitation-samsung-electronics-to-unveil-wide-range-of-new-products-for-2027-at-the-first-look",
+    "locator": "The First Look · press conference 날짜·장소 안내",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2027-01-04 19:00 PST",
+    "finding": "삼성전자는 CES 개막 전 Wynn and Encore에서 DX 신제품 언론 발표를 공지했습니다.",
+    "limits": "동일 브랜드의 CES 통합 등록 및 C-Lab과 이 개별 행사의 입장·장소를 연결하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMXYAA3"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaMOAAA3"
+    ],
+    "field": "공동관 운영기관",
+    "source_url": "https://www.kotra.or.kr/upload/2026/06/09/BM202606090000098732_0.pdf#page=3",
+    "locator": "PDF 3쪽 참가자격·신청방법, CES 2027 한국관 모집 문서",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2026년 모집 공고 · CES 2027",
+    "finding": "KOTRA 한국관의 참가 모집 공고와 국가관 운영 역할을 확인했습니다.",
+    "limits": "공고는 당시 모집 기준입니다. 최종 출전 기업 목록 및 공동관 내부 부스 번호는 여기서 확정하지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMOAAA3"
+  },
+  {
+    "registration_ids": [
+      "0013A00001SOdswQAD"
+    ],
+    "field": "과거 전시 자료 · 올해 미발견",
+    "source_url": "https://www.hesaitech.com/hesai-to-exhibit-at-ces-2026-with-cutting-edge-adas-and-robotics-lidar-solutions/",
+    "locator": "CES 2026 참가 문단",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2026-01-06~09",
+    "finding": "Hesai 공식 도메인에서 2026년 라이다 전시 공지를 확인했습니다.",
+    "limits": "2027년의 40032 등록을 과거 부스 정보 또는 현장 미팅과 연결하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001SOdswQAD"
+  },
+  {
+    "registration_ids": [
+      "0013A00001SOhE8QAL"
+    ],
+    "field": "과거 전시 자료 · 올해 미발견",
+    "source_url": "https://www.robosense.ai/en/news-show-1764",
+    "locator": "CES 2024 공지 제목·발표 본문",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2024 CES",
+    "finding": "RoboSense 회사 공지에서 과거 CES 전시만 확인했습니다.",
+    "limits": "이 자료는 2027년 N233의 출품·시연 계획을 입증하지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001SOhE8QAL"
+  },
+  {
+    "registration_ids": [
+      "0014V00002mBFeqQAG"
+    ],
+    "field": "과거 전시 자료 · 올해 미발견",
+    "source_url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001102",
+    "locator": "ZER01NE Showcase 본문 첫 문단 및 CES 날짜",
+    "checked_at": "2026-12-15T16:09:55+09:00",
+    "applicable_period": "2026-01-06~09",
+    "finding": "현대차그룹이 CES 2026에서 ZER01NE 스타트업 전시를 공지했습니다.",
+    "limits": "2027년 현대차·기아 ZER01NE-CRADLE 등록의 참여사와 회차 연결은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V00002mBFeqQAG"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001GXPsMIAX"
+    ],
+    "field": "공식 발표 참여 · 제조·모빌리티",
+    "source_url": "https://www.jobsohio.com/why-ohio/team-ohio-at-ces",
+    "locator": "Built for Speed · 1월 7일 Mobility Stage 행사 문단",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2027-01-07 16:05~16:35 PST",
+    "finding": "JobsOhio가 발표 주최 기관으로 명시되고 해당 기관 대표가 사회를 맡습니다.",
+    "limits": "공식 시간표의 CES 패스 포함·좌석 선착순 조건이 적용됩니다. 별도의 Ohio 공동관과 위치·접수 조건을 섞지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001GXPsMIAX",
+    "occurrence_id": "CES27-721a4e03bee8ecb6",
+    "occurrence_source": "https://www.ces.tech/schedule/built-for-speed-bringing-innovation-to-market-at-scale-presented-by-jobsohio/"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001GXPsMIAX"
+    ],
+    "field": "공식 발표 참여 · 피지컬 AI",
+    "source_url": "https://www.jobsohio.com/why-ohio/team-ohio-at-ces",
+    "locator": "Beyond the Code · 1월 8일 Fontainebleau 행사 문단",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2027-01-08 11:40~12:10 PST",
+    "finding": "JobsOhio 자체 일정과 공식 CES 회차의 제목, 날짜, 시각, Azure Ballroom이 일치합니다.",
+    "limits": "공식 시간표의 CES 패스 포함·좌석 선착순 조건을 따릅니다. 2M 안내 부스는 이 발표 장소와 다릅니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001GXPsMIAX",
+    "occurrence_id": "CES27-99078df6d5f2562a",
+    "occurrence_source": "https://www.ces.tech/schedule/beyond-the-code-what-it-takes-to-build-ai-in-the-physical-world-presented-by-jobsohio/"
+  },
+  {
+    "registration_ids": [
+      "0013000001MfHQ8AAN"
+    ],
+    "field": "자체 행사 예고",
+    "source_url": "https://nuance.xumo.com/events/ces",
+    "locator": "Xumo at CES 2027 · 일시·장소 및 Activate Xumo’s unique assets with the power of partnership",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2027-01-06~07",
+    "finding": "Xumo는 Bellagio에서 스트리밍 배포, 기기 플랫폼 및 광고 관련 협력을 행사 주제로 안내합니다.",
+    "limits": "Bellagio의 특정 스위트·행사 접근권이나 미팅 수락은 확인하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001MfHQ8AAN"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001OSym5IAD"
+    ],
+    "field": "자체 투어 입장 · 일정 보류",
+    "source_url": "https://events.thefemalequotient.com/walkthefloortour27/landing_page",
+    "locator": "Annual Women Walk the Floor Tour · CES badge required FAQ",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2027 회차 링크 · 실제 시간 보류",
+    "finding": "주최자 페이지에 LVCC에서 진행하는 자체 투어에 CES 배지가 필요하다고 안내합니다.",
+    "limits": "같은 페이지에 예전 날짜 템플릿이 남아 있습니다. 2027년 상세 일시와 무료 혜택 적용 자격은 보류합니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001OSym5IAD"
+  },
+  {
+    "registration_ids": [
+      "0014V000042FRqgQAG"
+    ],
+    "field": "제품·사업 범위",
+    "source_url": "https://www.kaongroup.com/en/",
+    "locator": "Business · KAON BROADBAND",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "KAON GROUP은 광대역 네트워크 장비와 가정용 AP 라우터 등 고객 구내 장비를 공급한다고 안내합니다.",
+    "limits": "회사 홈페이지의 사업 범위입니다. 등록된 스위트의 개별 기업·입장·면담 연결은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0014V000042FRqgQAG"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001GG4EAIA1"
+    ],
+    "field": "제품·적용 분야",
+    "source_url": "https://www.sapphirestreamtech.com/",
+    "locator": "Advancing Smart Mobility at The 46th DCEA · 사업 소개",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "Sapphire Stream Technology가 차량 OS, HMI 및 차량용 하드웨어 통합을 제공하는 사업 근거를 발표했습니다.",
+    "limits": "다른 행사 시연을 CES 2027 N245에 연결하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001GG4EAIA1"
+  },
+  {
+    "registration_ids": [
+      "0013000001KaMXeAAN"
+    ],
+    "field": "법인·제품 근거",
+    "source_url": "https://www.sandisk.com/sandisk-separation-faqs",
+    "locator": "Corporate Separation FAQ · WD-branded flash products 하단 제조 주체 표기",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "공식 FAQ가 Sandisk Technologies Inc. 또는 계열사를 WD 브랜드 플래시 제품 제조 주체로 명시합니다.",
+    "limits": "원장에 표시된 CES 스위트 접근이나 2027년 시연이 이 자료로 확인되지는 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KaMXeAAN"
+  },
+  {
+    "registration_ids": [
+      "0013000001KYVIeAAP"
+    ],
+    "field": "법인·제품 근거 · 과거 행사",
+    "source_url": "https://www.tp-link.com/us/exhibition/ces/",
+    "locator": "CES 2025 행사 페이지 · 하단 TP-Link Systems Inc. 제품 표기",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2025 CES",
+    "finding": "TP-Link Systems Inc. 또는 계열사 제품임이 표시된 과거 스마트홈·네트워크 제품 전시를 확인했습니다.",
+    "limits": "2027년 26029 부스의 출품·시연·상담에는 이 자료를 쓰지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVIeAAP"
+  },
+  {
+    "registration_ids": [
+      "0013A00001RMzGbQAL"
+    ],
+    "field": "제품·거래 역할",
+    "source_url": "https://www.freewheel.com/about/",
+    "locator": "About Us · 광고 구매 플랫폼 및 Comcast 계열사 설명",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "FreeWheel은 광고주, 미디어 공급처, 바이어를 위한 광고 매매 플랫폼을 제공한다고 설명합니다.",
+    "limits": "플랫폼 역할입니다. FreeWheel이 구매 당사자로 CES에서 개별 상품을 매입한다는 근거는 아닙니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001RMzGbQAL"
+  },
+  {
+    "registration_ids": [
+      "001Pp00001M0nBfIAJ"
+    ],
+    "field": "과거 전시 자료 · 올해 미발견",
+    "source_url": "https://6pcolor.com/innovation-in-the-color-space-a-future-in-full-color/",
+    "locator": "Join Us at CES 2026",
+    "checked_at": "2026-12-15T16:14:29+09:00",
+    "applicable_period": "2026 CES",
+    "finding": "6P Color가 2026년에 색역 확대 기술을 시연한다고 공지했습니다.",
+    "limits": "년도와 장소를 CES 2027 N219에 복사하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001M0nBfIAJ"
+  },
+  {
+    "registration_ids": [
+      "0013A00001Q1MbOQAV"
+    ],
+    "field": "시연 예고",
+    "source_url": "https://usa.tianma.com/news/tianma-invites-you-to-join-us-at-ces-2027/",
+    "locator": "첫 본문 문단 · West Hall Meeting Room W323",
+    "checked_at": "2026-12-15T16:17:16+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Tianma는 LVCC West Hall W323에서 약 50개 디스플레이 시제품과 제품의 시연을 예고합니다. 기존 등록 장소와 일치합니다.",
+    "limits": "출입 조건, 개별 시연 시간과 면담 수락을 확인하지 못했습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001Q1MbOQAV"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002PSqh2IAD"
+    ],
+    "field": "전시 예고",
+    "source_url": "https://allfo.ai/index.html?lang=en",
+    "locator": "A company built for partners · Where has allfo exhibited?",
+    "checked_at": "2026-12-15T16:17:16+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "Shenzhen Allfo Technology가 Venetian Expo Hall G 61245에서 데스크톱 AI 기기를 선보인다고 공지합니다. 회사명과 부스가 기존 등록과 일치합니다.",
+    "limits": "개별 시연 회차·시간과 CES 현장 면담 창구는 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002PSqh2IAD"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002PSqh2IAD"
+    ],
+    "field": "판매 채널 파트너 모집",
+    "source_url": "https://allfo.ai/index.html?lang=en",
+    "locator": "A clear distributor program · How do I become a distributor?",
+    "checked_at": "2026-12-15T16:17:16+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "allfo는 자사 데스크톱 AI 기기의 수입·유통·소매 파트너를 모집하며 가격과 최소 주문량은 신청 후 지역별 견적이라고 안내합니다.",
+    "limits": "자사 제품을 팔 판매사 모집입니다. 다른 회사 제품 매입이나 CES 현장 상담은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002PSqh2IAD"
+  },
+  {
+    "registration_ids": [
+      "0013000001KYVIKAA5"
+    ],
+    "field": "제품·사업 지역",
+    "source_url": "https://www.evergreencpusa.com/",
+    "locator": "Evergreen (CP) USA Inc · 회사 소개 및 제품 범위",
+    "checked_at": "2026-12-15T16:17:16+09:00",
+    "applicable_period": "2026-12-15 열람 시점",
+    "finding": "등록명과 같은 Evergreen (CP) USA Inc가 북·중·남미 시장에 건전지·충전지를 공급하는 제조사라고 설명합니다.",
+    "limits": "타사 배터리의 유통 대행, CES에서 선보일 제품 및 조달 의향은 미확인입니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013000001KYVIKAA5"
+  },
+  {
+    "registration_ids": [
+      "001Pp00002Y25yJIAR"
+    ],
+    "field": "공동관 참가 발표",
+    "source_url": "https://www.hkstp.org/en/park-life/news-and-events/news/all-news/ces-2027-hk",
+    "locator": "2026-12-04 보도자료 · 대표단 명단 39행",
+    "checked_at": "2026-12-15T16:17:16+09:00",
+    "applicable_period": "2027-01-06~09",
+    "finding": "HKSTP·HKTDC 공동 발표에서 Petaife Limited를 Global Pavilion의 생활·건강 기술 분야 참가사로 명시합니다.",
+    "limits": "대표단 소속 확인입니다. 개별 출품품, 시연, 부스 위치와 미팅 창구를 이 목록에서 확정하지 않습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00002Y25yJIAR"
+  },
+  {
+    "registration_ids": [
+      "001Pp00000U1JlhIAF"
+    ],
+    "field": "시 정부 참가 안건 · 승인 보류",
+    "source_url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/9-9-26%20Formal%20Agenda%20-%20FINAL.pdf#page=128",
+    "locator": "시의회 공식 안건 PDF 128~129쪽 Item 55",
+    "checked_at": "2026-12-15T16:17:16+09:00",
+    "applicable_period": "2026-09-09 회의 안건 · 대상 행사는 2027-01-06~09",
+    "finding": "피닉스 시 정부가 CES 2027 참가를 위해 시장실의 조치를 승인해 달라는 안건을 제출했습니다.",
+    "limits": "안건은 의결 확정이나 참가 스타트업 명단, 시연·방문 창구 근거가 아닙니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000U1JlhIAF"
+  },
+  {
+    "registration_ids": [
+      "0013A00001ZWYZFQA5"
+    ],
+    "field": "과거 공식 기업 자료 · 올해 활동 보류",
+    "source_url": "https://www.caterpillar.com/en/ces.html",
+    "locator": "Caterpillar at CES 2026 · Highlights From CES 2026",
+    "checked_at": "2026-12-15T16:17:16+09:00",
+    "applicable_period": "2026 CES",
+    "finding": "회사 공식 CES 주소가 열람 시점에 2026년의 건설·산업 AI 활동과 협력 하이라이트를 안내합니다.",
+    "limits": "2027년 West Hall 4600 등록의 구체적인 출품·시연·세션으로 재사용하지 않았습니다.",
+    "verification": "범위 내 근거 확인 · 명시된 한계 보류",
+    "directory_url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001ZWYZFQA5"
+  }
+]

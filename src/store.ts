@@ -1,3 +1,5 @@
+import { passFacts } from './events/ces2027/passFacts.js';
+import { registrationToday } from './config.js';
 import { TOPIC_LABELS } from './data/labels.js';
 import { EXAMPLE_HANBIT, EXAMPLE_PASS_COMPARE, EXAMPLE_VENUE_VISITS } from './data/examples.js';
 import { briefToDraft, emptyDraft, type BriefDraft } from './engine/validate.js';
@@ -8,7 +10,12 @@ import type { Target, UnlistedTarget } from './engine/types.js';
  * sessionStorage를 쓸 수 없는 환경에서는 메모리에만 둔다(새로고침 시 사라짐).
  */
 
-const examples = {example:EXAMPLE_HANBIT, 'sensor-example':EXAMPLE_PASS_COMPARE, 'tour-example':EXAMPLE_VENUE_VISITS};
+const examples = {
+  'visit-example': null,
+  example: EXAMPLE_HANBIT,
+  'sensor-example': EXAMPLE_PASS_COMPARE,
+  'tour-example': EXAMPLE_VENUE_VISITS,
+};
 export type ExampleSlot = keyof typeof examples;
 export type Slot = 'own' | ExampleSlot;
 
@@ -24,7 +31,10 @@ export function scopeDraft(applicationId: string, version: number) {
 }
 
 function storageKey(key: string) {
-  const shared = key === 'active' || /\.(example|sensor-example|tour-example)(\.|$)/.test(key);
+  // Survey and editor keys predate the editable public example. Keep customer keys intact.
+  if (/^(ces2027\.(answers|manual|externalWindows)|excluded\.)/.test(key) && getActiveSlot() === 'visit-example')
+    return PREFIX + 'visit-example.' + key;
+  const shared = key === 'active' || /\.(example|sensor-example|tour-example|visit-example)(\.|$)/.test(key);
   return PREFIX + (shared ? '' : scope) + key;
 }
 
@@ -135,10 +145,25 @@ export function setActiveSlot(slot: Slot): void {
   write('active', slot);
 }
 
+function refreshExamplePrice(slot: Slot, draft: BriefDraft) {
+  if (slot === 'example' && draft.registrationDate === EXAMPLE_HANBIT.registrationDate &&
+      registrationToday() > passFacts.tiers[0]!.until)
+    draft.registrationDate = passFacts.checked;
+  return draft;
+}
+
+function exampleDraft(slot: ExampleSlot): BriefDraft {
+  const example = examples[slot];
+  if (!example) return {
+    ...emptyDraft(), companyName: '한빛로보틱스 (가상)', date: '2027-01-07', registrationDate: registrationToday(),
+  };
+  return refreshExamplePrice(slot, briefToDraft(example));
+}
+
 export function getDraft(slot: Slot = getActiveSlot()): BriefDraft {
   const raw = read<unknown>(`draft.${slot}`);
-  if (raw === null) return slot === 'own' ? emptyDraft() : briefToDraft(examples[slot]);
-  return sanitizeDraft(raw);
+  if (raw === null) return slot === 'own' ? emptyDraft() : exampleDraft(slot);
+  return refreshExamplePrice(slot, sanitizeDraft(raw));
 }
 
 export function saveDraft(draft: BriefDraft, slot: Slot = getActiveSlot()): void {
@@ -200,7 +225,7 @@ export function loadExample(slot: ExampleSlot = 'example'): void {
 export function resetExample(): void {
   const active = getActiveSlot();
   const slot = active === 'own' ? 'example' : active;
-  saveDraft(briefToDraft(examples[slot]), slot);
+  saveDraft(exampleDraft(slot), slot);
   write(`step.${slot}`, 2);
   st.removeItem(PREFIX + 'passChoice.' + slot);
   st.removeItem(PREFIX + 'ces2027.course.' + slot);
@@ -229,7 +254,8 @@ export function resetCurrentPlan(editionId: string): void {
   const slot = getActiveSlot();
   const keys = ['draft', 'submitted', 'step', 'ui', 'passChoice', 'itinerary'].map(k => k + '.' + slot);
   keys.push('ces2027.course.' + slot, 'focus', 'edition.'+slot, 'itinerary.' + slot + '.position', 'itinerary.' + slot + '.previous', 'itinerary.' + slot + '.review');
-  if (slot === 'own') keys.push('lastPlan', 'ces2027.answers', 'ces2027.answers.submitted', 'ces2027.externalWindows', 'ces2027.manual', 'excluded.' + editionId);
+  if (slot === 'own') keys.push('lastPlan');
+  if (slot === 'own' || slot === 'visit-example') keys.push('ces2027.answers', 'ces2027.answers.submitted', 'ces2027.externalWindows', 'ces2027.manual', 'excluded.' + editionId);
   for (const key of keys) st.removeItem(storageKey(key));
   if (slot !== 'own') resetExample();
 }

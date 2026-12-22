@@ -4,6 +4,8 @@ import { registrationToday } from '../config.js';
 import { h } from './dom.js';
 import { appHref } from '../base.js';
 import { sourceLink } from './links.js';
+import { receiptTracks } from '../events/ces2027/program.js';
+import { isIsoDate } from '../engine/time.js';
 import { cesVersion } from '../events/ces2027/request.js';
 import type { Trip } from './refine.js';
 import { DATE_SHORT } from '../data/labels.js';
@@ -79,7 +81,7 @@ export function savePlan(
         id: s.activityId,
         when: DATE_SHORT[d.date],
         summary:
-          stopSummary(s) + (s.courseReason ? ' · ' + s.courseReason : '') + (s.movement?.minutes == null && s.number > 1 ? ' · 이동시간 확인 필요' : ''),
+          stopSummary(s) + (s.movement?.minutes == null && s.number > 1 ? ' · 이동시간 확인 필요' : ''),
         url: s.sources[0]?.url ?? '',
         evidence: s.evidence.map((e) => ({ companyId: e.companyId, market: e.market, ...e.source })),
       })),
@@ -144,7 +146,7 @@ export function withCurrentEdition(view: View): View {
     const marker = 'edition.' + slot;
     const previous = savedPlan();
     const submitted =
-      slot === 'own' ? read<{ request?: { version?: unknown } }>('ces2027.answers.submitted')?.request : null;
+      slot === 'own' || slot === 'visit-example' ? read<{ request?: { version?: unknown } }>('ces2027.answers.submitted')?.request : null;
     const cached = read<string>(marker);
     if (
       (!cached || cached === version) &&
@@ -158,6 +160,16 @@ export function withCurrentEdition(view: View): View {
     const restart = () => {
       const draft = getDraft();
       const answers = read<Record<string, unknown>>('ces2027.answers');
+      const sameEdition = [cached, previous?.version, submitted?.version].every(marker => {
+        if (!marker) return true;
+        try {
+          const value = typeof marker === 'string' ? JSON.parse(marker) : marker;
+          return value?.editionId === cesVersion.editionId;
+        } catch { return false; }
+      });
+      const registrationDate = (pass: unknown, date: unknown) =>
+        sameEdition && (pass === 'standard' || pass === 'premium') && typeof date === 'string' && isIsoDate(date)
+          ? date : registrationToday();
       resetCurrentPlan(cesVersion.editionId);
       if (previous) write(key() + '.previous', previous);
       if (slot === 'own') {
@@ -168,17 +180,24 @@ export function withCurrentEdition(view: View): View {
           optionalCompanyVisits: [],
           excludedSessions: [],
           excludedBooths: [],
-          ownedTracks: [],
+          heldPass: sameEdition ? draft.heldPass : 'none',
+          ownedTracks: sameEdition ? receiptTracks(draft.ownedTracks) : [],
           ownedTickets: [],
           confirmedAccess: [],
           deniedAccess: [],
-          registrationDate: registrationToday(),
+          registrationDate: registrationDate(draft.heldPass, draft.registrationDate),
         });
         if (answers)
-          write('ces2027.answers', { ...answers, tracks: [], tickets: [], date: registrationToday() });
+          write('ces2027.answers', {
+            ...answers,
+            pass: sameEdition ? answers.pass : '',
+            tracks: sameEdition ? receiptTracks(answers.tracks) : [],
+            tickets: [],
+            date: registrationDate(answers.pass, answers.date),
+          });
       }
       write(marker, version);
-      ctx.navigate('/brief');
+      ctx.navigate(slot === 'visit-example' ? '/visit-example' : '/brief');
     };
     return {
       title,
@@ -190,7 +209,7 @@ export function withCurrentEdition(view: View): View {
           'p',
           null,
           slot === 'own'
-            ? '이전 일정과 금액은 저장 당시 기준입니다. 방문 조건과 목적은 유지하며 활동, 추가 티켓과 승인 내역은 다시 선택해야 합니다.'
+            ? '이전 일정과 금액은 저장 당시 기준입니다. 방문 조건과 확인 가능한 보유 트랙을 유지합니다. 활동, 별도 티켓과 승인 내역을 다시 확인하십시오.'
             : '이전 예시의 일정과 가격은 저장 당시 기준입니다. 새 자료로 예시를 다시 시작할 수 있습니다.',
         ),
         historyPanel(true),

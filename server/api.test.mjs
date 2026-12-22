@@ -1,15 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
+import { createServer, request as httpRequest } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { matchesRelease } from './event-review.mjs';
+import { startServer } from '../scripts/serve.mjs';
 import { createApi } from './api.mjs';
 import { openDatabase } from './database.mjs';
 import { changeStaff, setRoles } from './auth.mjs';
-import { deliverPending } from './mail.mjs';
+import { deliverPending, resendMailbox } from './mail.mjs';
 
 const reviewer = 'operator@example.org';
 const password = randomUUID();
@@ -18,6 +19,12 @@ const profile = {
   email: applicant,
   company: '검수용 기업',
   person: '김예시',
+  englishName: 'Sample Sensor Works',
+  position: '제품개발팀 책임',
+  phone: '010-0000-1234',
+  technology: '비공개 기술 검수용',
+  regions: '북미 검수용',
+  customerGroups: ['기업', '공공기관'],
   job: '연구개발·기술',
   stage: '고객 실증',
   website: '',
@@ -26,6 +33,7 @@ const profile = {
   businesses: [
     {
       id: randomUUID(),
+      description: '비공개 제품 설명',
       sector: 'S04',
       item: 'P028',
       otherItems: [],
@@ -204,8 +212,8 @@ test('동시 처리 충돌, 메일 재시도와 보류·거절 종결', async (t
   const rejected = results.find((r) => r.status === 'rejected');
   assert.equal(rejected.reason.actual, 409);
   assert.equal((await user('/me')).application.status, 'hold');
-  deliverPending(db, mail, Date.now() + 60000);
-  deliverPending(db, mail, Date.now() + 180000);
+  await deliverPending(db, mail, Date.now() + 60000);
+  await deliverPending(db, mail, Date.now() + 180000);
   assert.equal((await admin(path)).delivery, 'failed');
   mail.offline = false;
   await admin(path + '/retry', { expectedRevision: 2 });
@@ -245,13 +253,73 @@ test('인증 시도 횟수 및 재발급 제한과 승인 전 접근 차단', as
   await c('/access', null, 401);
 });
 
+test('새 신청 필드를 검증하고 승인·재접속 후에는 제출 당시 내용을 반환합니다', async (t) => {
+  const f = await fixture(t);
+  const user = await f.login();
+  const cases = [
+    ['position', { position: undefined }],
+    ['position', { position: '   ' }],
+    ['customerGroups', { customerGroups: undefined }],
+    ['customerGroups', { customerGroups: [] }],
+    ['customerGroups', { customerGroups: ['기업', '기업'] }],
+    ['customerGroups', { customerGroups: ['미지원'] }],
+    ['englishName', { englishName: 'a'.repeat(121) }],
+    ['phone', { phone: '0'.repeat(41) }],
+    ['website', { website: 'https://user@example.org/' }],
+    ['technology', { technology: 'a'.repeat(401) }],
+    ['regions', { regions: 'a'.repeat(201) }],
+    ['businesses', { businesses: [{ ...profile.businesses[0], description: undefined }] }],
+    ['businesses', { businesses: [{ ...profile.businesses[0], description: 'a'.repeat(501) }] }],
+  ];
+  for (const [field, patch] of cases) {
+    const rejected = await user('/applications', { ...body, profile: { ...profile, ...patch } }, 422);
+    assert.equal(rejected.field, field);
+  }
+  assert.equal((await user('/me')).application, null);
+  const app = await user('/applications', { ...body, profile: { ...profile, position: '  ' + profile.position + '  ' } });
+  const other = await f.login('other@example.org');
+  await other('/access', null, 403);
+  const board = await openReviewer(f);
+  const review = await board('/admin/applications/' + app.id);
+  assert.deepEqual(review.profile, profile);
+  assert.deepEqual(review.versions[0].profile, profile);
+  await board('/admin/applications/' + app.id + '/decisions', approve);
+  f.restart();
+  assert.deepEqual((await (await f.login())('/access')).profile, profile);
+});
+
+test('구판 승인 신청서는 신규 필드를 소급 입력하지 않고 열고 수정할 수 있습니다', async (t) => {
+  const f = await fixture(t);
+  const user = await f.login();
+  const { id } = await user('/applications', body);
+  const legacy = { ...profile, businesses: profile.businesses.map(({ description: _description, ...b }) => b) };
+  for (const field of ['position', 'customerGroups', 'englishName', 'phone', 'technology', 'regions'])
+    delete legacy[field];
+  f.db.prepare('UPDATE submissions SET profile=? WHERE application_id=? AND version=1')
+    .run(JSON.stringify(legacy), id);
+  const board = await openReviewer(f);
+  await board('/admin/applications/' + id + '/decisions', approve);
+  assert.deepEqual((await user('/access')).profile, legacy);
+  const revision = await user('/applications/' + id + '/versions', {
+    ...body,
+    expectedRevision: 2,
+    profile: { ...legacy, person: '구판 변경 신청자' },
+  });
+  assert.equal(revision.version, 2);
+  assert.equal(revision.profile.position, undefined);
+});
+
+async function openReviewer(f) {
+  await changeStaff(f.db, reviewer, password);
+  setRoles(f.db, reviewer, ['review', 'assign']);
+  return f.login(reviewer, true);
+}
+
 async function crmFixture(t) {
   const f = await fixture(t);
   const user = await f.login();
   const app = await user('/applications', body);
-  await changeStaff(f.db, reviewer, password);
-  setRoles(f.db, reviewer, ['review', 'assign']);
-  const manager = await f.login(reviewer, true);
+  const manager = await openReviewer(f);
   await manager('/admin/applications/' + app.id + '/decisions', approve);
   const request = {
     requestId: randomUUID(),
@@ -285,6 +353,65 @@ const progress = {
   date: '2027-01-02',
   note: '비공개 상담 메모',
 };
+
+test('참관 준비사항을 검증하고 고객과 공유한 상담 담당자에게만 반환합니다', async (t) => {
+  const { db, user, manager, employee, plan, restart } = await crmFixture(t);
+  const request = {
+    ...plan.request,
+    requestId: randomUUID(),
+    visitDays: [{ date: '2027-01-07', availStart: '09:00', availEnd: '18:00' }],
+  };
+  assert.equal((await user('/plans')).plans[0].visitContext, undefined);
+  const context = {
+    partySize: 4, attendeeRoles: ['연구개발·기술', '대표·경영'], firstVisit: 'unknown',
+    totalBudgetUsd: 99_999_999.99, lodging: '  비공개 숙소  ', support: '비공개 지원 요청', note: '비공개 참관 메모',
+  };
+  const block = { date: '2027-01-07', start: '17:20', end: '18:00' };
+  for (const [field, invalid] of [
+    ['visitContext', { ...context, partySize: 101 }],
+    ['visitContext', { ...context, attendeeRoles: ['대표·경영', '대표·경영'] }],
+    ['visitContext', { ...context, firstVisit: undefined }],
+    ['visitContext', { ...context, totalBudgetUsd: 100_000_001 }],
+    ['visitContext', { ...context, lodging: 'a'.repeat(121) }],
+    ['visitContext', { ...context, support: 'a'.repeat(301) }],
+    ['visitContext', { ...context, note: 'a'.repeat(601) }],
+    ['blockedTimes', [{ ...block, date: '2027-01-08' }]],
+    ['blockedTimes', [{ ...block, start: '8:00' }]],
+    ['blockedTimes', [{ ...block, start: '08:59' }]],
+    ['blockedTimes', [{ ...block, end: '18:01' }]],
+    ['blockedTimes', [{ ...block, end: block.start }]],
+    ['blockedTimes', Array.from({ length: 13 }, () => block)],
+  ]) {
+    const failure = await user('/plans', { ...plan, request: { ...request, [field]: invalid } }, 422);
+    assert.equal(failure.field, field);
+  }
+  const submitted = { ...plan, request: { ...request, blockedTimes: [block], visitContext: context } };
+  const { id } = await user('/plans', submitted);
+  assert.equal((await user('/plans', submitted)).id, id);
+  const savedRequest = JSON.parse(db.prepare('SELECT request FROM plan_versions WHERE id=?').get(id).request);
+  assert.equal(savedRequest.visitContext, undefined);
+  assert.deepEqual(savedRequest.blockedTimes, [block]);
+  const saved = (await user('/plans')).plans.find((record) => record.id === id);
+  assert.deepEqual(saved.visitContext, { ...context, lodging: '비공개 숙소' });
+  assert.deepEqual(saved.blockedTimes, [block]);
+  assert.equal(saved.price.knownLower, 350);
+  assert.equal((await manager('/admin/consultations')).items.length, 0);
+  const { id: caseId } = await user('/consultations', {
+    planId: id, request: '참관 준비 상담 공유', sharePlan: true, investment: true,
+  });
+  restart();
+  const shared = await manager('/admin/consultations/' + caseId);
+  assert.deepEqual(shared.consultation.plan.visitContext, saved.visitContext);
+  assert.deepEqual(shared.consultation.plan.blockedTimes, [block]);
+  const outsider = await employee('invest-only@example.org', ['invest']);
+  await outsider.client('/admin/consultations/' + caseId, null, 403);
+  const entry = (await outsider.client('/admin/investments')).items[0];
+  const investment = await outsider.client('/admin/investments/' + entry.id);
+  assert.doesNotMatch(
+    JSON.stringify(investment),
+    /visitContext|blockedTimes|비공개 |010-0000-1234|Sample Sensor Works|제품개발팀 책임|북미 검수용/,
+  );
+});
 
 test('지원하지 않는 관람 코스와 수동 일정의 관람 코스를 거절합니다', async (t) => {
   const { user, plan } = await crmFixture(t);
@@ -422,8 +549,23 @@ test('같은 시각의 발표를 바꾸면 선택한 패스별로 주목적과 �
   }
 });
 
+test('이전 보유권 경고를 상담 내역까지 전달하고 무관한 기본 패스 방문은 유지합니다', async t => {
+  const { user, manager, plan, db, share } = await crmFixture(t);
+  const ownedTracks = ['CONNECTIONS Summit: Business of Smart Home'];
+  const request = { ...plan.request, heldPass: 'standard', ownedTracks };
+  const { id } = await user('/plans', { ...plan, request });
+  const result = (await user('/plans')).plans.find(p => p.id === id);
+  assert.equal(result.review, false);
+  assert.equal(result.price.confirmedUpper, 0);
+  assert.ok(result.warnings.some(w => w.includes('CONNECTIONS Summit')));
+  const shared = await user('/consultations', { ...share, planId: id });
+  const detail = await manager('/admin/consultations/' + shared.id);
+  assert.deepEqual(detail.consultation.plan.warnings, result.warnings);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM investment_requests').get().n, 0);
+});
+
 test('저장안 소유권·가격 검증과 실제 상담 버전 고정, 검토안 구분 및 중복 접수 방지', async (t) => {
-  const { user, manager, share, plan, login, restart } = await crmFixture(t);
+  const { user, manager, share, plan, login, restart, db } = await crmFixture(t);
   assert.equal((await user('/plans', plan)).id, share.planId);
   await user('/plans', { ...plan, price: 0 }, 422);
   await user('/plans', { ...plan, optionId: 'unlisted' }, 409);
@@ -432,7 +574,10 @@ test('저장안 소유권·가격 검증과 실제 상담 버전 고정, 검토�
   const other = await login('other@example.org');
   assert.equal((await other('/plans')).plans.length, 0);
   await other('/consultations', share, 403);
-  await user('/consultations', { ...share, sharePlan: false }, 422);
+  await user('/consultations', { ...share, sharePlan: false, investment: true }, 422);
+  for (const table of ['consultations', 'investment_requests', 'case_events'])
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM ' + table).get().n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM plan_versions').get().n, 1);
   const { id } = await user('/consultations', share);
   assert.equal((await user('/consultations', share)).id, id);
   await user('/consultations', { ...share, request: '다른 요청' }, 409);
@@ -459,11 +604,14 @@ test('저장안 소유권·가격 검증과 실제 상담 버전 고정, 검토�
 });
 
 test('상담 담당자 요청 범위, 재배정, 이력, 동시 변경 및 고객용 응답 분리', async (t) => {
-  const { user, manager, share, employee } = await crmFixture(t);
+  const { db, user, manager, share, employee } = await crmFixture(t);
   const one = await employee('staff1@example.org', ['consult']);
   const two = await employee('staff2@example.org', ['consult']);
   const { id } = await user('/consultations', share);
   const path = '/admin/consultations/' + id;
+  assert.equal((await manager('/admin/applications')).newConsultations, 1);
+  const { client: reviewerOnly } = await employee('review-only@example.org', ['review']);
+  assert.equal((await reviewerOnly('/admin/applications')).newConsultations, undefined);
   await one.client(path, null, 404);
   await one.client('/admin/applications', null, 403);
   await manager(path, { ...progress, ownerId: one.id });
@@ -478,6 +626,14 @@ test('상담 담당자 요청 범위, 재배정, 이력, 동시 변경 및 고�
   assert.equal(record.history.length, 3);
   assert.equal(record.history[1].stage, 'waiting');
   assert.equal(record.history[1].actor, 'staff1@example.org');
+  assert.equal((await manager('/admin/applications')).newConsultations, 0);
+  assert.equal((await two.client('/admin/consultations')).items[0].email, applicant);
+  setRoles(db, 'staff2@example.org', ['review']);
+  await two.client(path, null, 401);
+  assert.equal((await manager(path)).ownerId, null);
+  const assigned = await manager(path, { ...progress, ownerId: one.id, expectedRevision: 3 });
+  assert.equal(assigned.ownerId, one.id);
+  assert.equal(assigned.history[1].ownerId, two.id);
   const receipt = await user('/plans');
   assert.equal(receipt.plans[0].consultation.stage, 'reviewing');
   assert.doesNotMatch(JSON.stringify(receipt), /비공개 상담 메모|staff1@|staff2@|다음 연락/);
@@ -497,6 +653,7 @@ test('투자 요청의 선택·철회, 투자 메모와 담당자 권한 격리'
   const newPlan = await user('/plans', { ...plan, request: { ...plan.request, heldPass: 'standard' } });
   const { id } = await user('/consultations', { ...share, planId: newPlan.id, investment: true });
   const deal = (await investor.client('/admin/investments')).items[0];
+  assert.ok(!('person' in deal) && !('email' in deal));
   const path = '/admin/investments/' + deal.id;
   await investor.client('/admin/consultations/' + id, null, 403);
   await investor.client('/admin/companies', null, 403);
@@ -541,7 +698,15 @@ test('행사 자료 신청은 공개 근거만 인계하며 승인과 실제 반
   const { companies } = await import('../dist/assets/js/events/ces2027/companyFacts.js');
   const companyIds = rows.filter(r => r.target.kind === 'company').map(r => r.target.id);
   const roleKeys = rows.filter(r => r.target.kind === 'role').map(r => r.target.id + '/' + r.target.index);
-  assert.deepEqual(companyIds.sort(), companies.map(c => c.id).sort());
+  const { readLedger, activeCompanies } = await import('../scripts/current-ces-directory.mjs');
+  const reviewed = activeCompanies(readLedger('company_evidence_2027')).map(c => c.exhibitor_id).sort();
+  assert.deepEqual(companyIds.sort(), reviewed);
+  assert.deepEqual(companies.filter(c => !c.directoryOnly).map(c => c.id).sort(), reviewed);
+  const booths = new Set(rows.filter(r => r.target.kind === 'booth').map(r => r.target.id));
+  for (const c of companies.filter(c => c.directoryOnly)) {
+    assert.ok(booths.has(c.id));
+    assert.deepEqual(c.reviewedCapabilities, []);
+  }
   assert.deepEqual(roleKeys.sort(), companies.flatMap(c =>
     (c.reviewedCapabilities ?? []).map((_, index) => c.id + '/' + index)).sort());
   const tracks = rows.filter((r) => r.target.kind === 'track');
@@ -562,7 +727,8 @@ test('행사 자료 신청은 공개 근거만 인계하며 승인과 실제 반
   await editor(path + '/preview', { ...request, source: 'https://example.org/?token=example' }, 422);
   await editor(path + '/preview', { ...request, after: '350' }, 422);
   const pendingTrack = tracks.find((r) => r.before === '연결 미확인');
-  const assign = { ...request, key: pendingTrack.key, after: 'CONNECTIONS Summit: Business of Smart Home' };
+  const assign = { ...request, key: pendingTrack.key, after: 'Smart Home' };
+  await editor(path + '/preview', { ...assign, after: 'CONNECTIONS Summit: Business of Smart Home' }, 422);
   await editor(path + '/preview', { ...assign, after: '없는 상품' }, 422);
   const trackPreview = await editor(path + '/preview', assign);
   assert.ok(trackPreview.comparison.before.saleHold);
@@ -619,6 +785,8 @@ test('자기 신청 승인 차단, 권한 변경 전 인증번호 폐기, 역할
   const app = await user('/applications', body);
   const staff = await login(applicant, true);
   await staff('/admin/applications/' + app.id + '/decisions', approve, 403);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM events').get().n, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM outbox').get().n, 1);
   await user('/access', null, 403);
   const next = client();
   const proof = await otp(next, applicant, 'operator');
@@ -705,6 +873,7 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
   await createKey(key);
   await createKey(key + '.other');
   db.exec("UPDATE outbox SET delivery='pending',due=9999999999999 WHERE revision=1");
+  db.exec("UPDATE inbox_notices SET state='pending',due=9999999999999");
   const counts = await createBackup(directory, copy, key);
   assert.equal(counts.case_events, 2);
   const bytes = readFileSync(copy);
@@ -721,6 +890,8 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
   try {
     assert.equal(restored.prepare('SELECT count(*) n FROM staff').get().n, 0);
     assert.equal(restored.prepare('SELECT count(*) n FROM sessions').get().n, 0);
+    assert.ok(restored.prepare("SELECT count(*) n FROM inbox_notices WHERE state='cancelled'").get().n > 0);
+    assert.equal(restored.prepare("SELECT count(*) n FROM inbox_notices WHERE state='pending'").get().n, 0);
     assert.equal(restored.prepare('SELECT count(*) n FROM staff_roles').get().n, 0);
     assert.equal(restored.prepare("SELECT count(*) n FROM outbox WHERE delivery='pending'").get().n, 0);
     for (const table of [
@@ -742,7 +913,7 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
     }
     assert.equal(restored.prepare('SELECT delivery FROM outbox WHERE revision=1').get().delivery, 'failed');
     const before = mail.messages.size;
-    deliverPending(restored, mail);
+    await deliverPending(restored, mail);
     assert.equal(mail.messages.size, before);
     assert.equal((await user('/plans')).plans.length, 1);
     const recoveredApi = createApi(restore, mail);
@@ -777,4 +948,184 @@ test('영업 기록이 있는 실행 중 DB를 암호화하여 별도 복구한 
   } finally {
     restored.close();
   }
+});
+
+test('동명 기업의 검토 대기와 메일 실패를 구별하고 운영 안내에는 신청 조회 주소만 담습니다', async (t) => {
+  const f = await fixture(t);
+  const manager = await openReviewer(f);
+  const customer = await f.login();
+  const first = await customer('/applications', body);
+  const address = 'second@example.org';
+  const another = await f.login(address);
+  const other = await another('/applications', { ...body, profile: { ...profile, email: address } });
+  const submit = '/admin/applications/' + first.id + '/decisions';
+  await manager(submit, {
+    ...approve, decision: 'revise', fields: ['position'], customerMessage: '직책을 확인하십시오.',
+  });
+  await customer('/applications/' + first.id + '/versions', { ...body, expectedRevision: 2 });
+  const waiting = (await manager('/admin/applications')).items;
+  assert.deepEqual(waiting.map((item) => [item.email, item.version]), [[address, 1], [applicant, 2]]);
+  f.mail.offline = true;
+  await manager(submit, { ...approve, expectedRevision: 3 });
+  await deliverPending(f.db, f.mail, Date.now() + 60000);
+  await deliverPending(f.db, f.mail, Date.now() + 180000);
+  const queue = (await manager('/admin/applications')).items;
+  assert.equal(queue[0].id, other.id);
+  assert.equal(queue[1].delivery, 'failed');
+  assert.equal(queue[1].status, 'approved');
+  await another('/access', null, 403);
+  await customer('/access');
+  f.mail.offline = false;
+  f.db.prepare("UPDATE outbox SET delivery='pending',due=0 WHERE delivery='failed'").run();
+  await deliverPending(f.db, f.mail, Date.now(), 'https://visit.example.org');
+  const notice = f.mail.messages.get('decision-' + first.id + '-4');
+  assert.ok(notice.body.includes('https://visit.example.org/apply'));
+  assert.ok(!notice.body.includes(profile.person) && !notice.body.includes(profile.email));
+});
+
+test('신청 안내 발송 중에는 쓰기 잠금을 풀고 중복 처리와 이전 심사의 뒤늦은 갱신을 방지합니다', async (t) => {
+  const { db, login } = await fixture(t);
+  const customer = await login();
+  const entry = await customer('/applications', body);
+  db.prepare("UPDATE outbox SET delivery='pending',due=0,attempts=0 WHERE application_id=?").run(entry.id);
+  const gate = Promise.withResolvers();
+  let count = 0;
+  const mailbox = { send() { count++; return gate.promise; } };
+  const sending = deliverPending(db, mailbox);
+  assert.equal(db.isTransaction, false);
+  await deliverPending(db, mailbox);
+  assert.equal(count, 1);
+  db.prepare("UPDATE outbox SET delivery='superseded' WHERE application_id=?").run(entry.id);
+  gate.resolve();
+  await sending;
+  assert.equal(db.prepare('SELECT delivery FROM outbox WHERE application_id=?').get(entry.id).delivery, 'superseded');
+  db.prepare("UPDATE outbox SET delivery='pending',due=0 WHERE application_id=?").run(entry.id);
+  await deliverPending(db, { async send() { throw new Error('offline'); } });
+  const row = db.prepare('SELECT delivery, attempts FROM outbox WHERE application_id=?').get(entry.id);
+  assert.equal(row.delivery, 'pending');
+  assert.equal(row.attempts, 1);
+});
+
+test('전용 HTTPS 주소에서 허용된 요청과 발신 실패, 인증 쿠키, 주소별 요청 한도를 확인합니다', async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'ces-origin-'));
+  const host = 'visit.example.org';
+  const origin = 'https://' + host;
+  let rejected = true;
+  let code;
+  for (const from of ['First <a@example.org>, Other <b@example.org>', 'BNP\r\nBcc: b@example.org', 'a@example.org; b@example.org', 'BNP\u2028Other <a@example.org>'])
+    assert.throws(() => resendMailbox(from, 'fixture'));
+  assert.doesNotThrow(() => resendMailbox('sender@example.org', 'fixture'));
+  const sender = 'BLT & Partners <sender@example.org>';
+  const mail = resendMailbox(sender, 'fixture', async (url, options) => {
+    assert.equal(JSON.parse(options.body).from, sender);
+    assert.equal(url, 'https://api.resend.com/emails');
+    assert.equal(options.redirect, 'error');
+    assert.ok(options.headers['Idempotency-Key'].startsWith('login-'));
+    code = JSON.parse(options.body).text.match(/\d{8}/)[0];
+    return Response.json(rejected ? {} : { id: 'test' }, {status: rejected ? 503 : 200});
+  });
+  assert.throws(() => createApi(directory, mail, 'http://' + host));
+  assert.throws(() => createApi(directory, mail, origin + '/ces'));
+  assert.throws(() => createApi(directory, undefined, origin));
+  assert.throws(() => createApi(directory, mail, origin, 'http://example.org/privacy'));
+  assert.throws(() => createApi(directory, mail, origin, 'https://user@example.org/privacy'));
+  const api = createApi(directory, mail, origin);
+  const server = await startServer(0, '127.0.0.1', api);
+  t.after(async () => {
+    await new Promise(resolve => server.close(resolve));
+    await api.close();
+    rmSync(directory, {recursive:true,force:true});
+  });
+  function post(path, data, extra = {}) {
+    return new Promise((resolve, reject) => {
+      const req = httpRequest({
+        hostname: '127.0.0.1', port: server.address().port, path: '/api/v1/auth/' + path, method: 'POST',
+        headers: { host, origin, 'x-real-ip': '192.0.2.1', 'content-type': 'application/json', ...extra },
+      }, res => {
+        let payload = '';
+        res.on('data', d => { payload += d; });
+        res.on('end', () => resolve({
+          status: res.statusCode, secure: !!res.headers['set-cookie']?.[0].includes('; Secure'),
+          challengeId: payload && JSON.parse(payload).challengeId,
+        }));
+      });
+      req.on('error', reject);
+      req.end(JSON.stringify(data));
+    });
+  }
+  const portal = 'customer';
+  const otp = { portal, email: applicant };
+  for (const [forwarded, expected] of [[undefined,403], ['192.0.2.1, 192.0.2.2',403], ['192.0.2.1',200]]) {
+    const status = await new Promise((resolve, reject) => {
+      const check = httpRequest({
+        hostname:'127.0.0.1', port:server.address().port, path:'/api/v1/health',
+        headers: forwarded ? {host, 'x-real-ip':forwarded} : {host},
+      }, res => {res.resume(); resolve(res.statusCode);});
+      check.on('error',reject);
+      check.end();
+    });
+    assert.equal(status, expected);
+  }
+  assert.equal((await post('otp', otp, {host:'other.example.org'})).status, 403);
+  assert.equal((await post('otp', otp, {origin:'https://other.example.org'})).status, 403);
+  assert.equal((await post('otp', otp, {'x-real-ip':'unknown'})).status, 403);
+  assert.equal((await post('otp', otp)).status, 503);
+  rejected = false;
+  const {challengeId} = await post('otp', otp);
+  const verified = await post('verify', {portal, challengeId, code});
+  assert.equal(verified.status, 200);
+  assert.ok(verified.secure);
+  assert.ok((await post('logout', {portal})).secure);
+  for (let i = 2; i < 50; i++)
+    assert.equal((await post('otp', {portal, email: 'person' + i + '@example.org'})).status, 200);
+  assert.equal((await post('otp', otp)).status, 429);
+  assert.equal((await post('otp', otp, {'x-real-ip':'192.0.2.2'})).status, 200);
+});
+
+test('신규 신청과 상담 및 투자 알림은 권한별로 전달하고 중복·철회·권한 회수를 반영합니다', async t => {
+  const { db, mail, login, user, manager, share, employee } = await crmFixture(t);
+  const investment = 'invest-review@example.org';
+  const removed = 'former-review@example.org';
+  await employee(investment, ['invest']);
+  await employee(removed, ['assign']);
+  const secondEmail = 'second-notice@example.org';
+  const second = await login(secondEmail);
+  await second('/applications', { ...body, profile: { ...profile, email: secondEmail } });
+  const notices = () => [...mail.messages.values()].filter(m => m.id.startsWith('notice-'));
+  assert.ok(notices().some(m => m.to === reviewer && m.id.startsWith('notice-review-')));
+  const reviewNotices = db.prepare("SELECT COUNT(*) AS n FROM inbox_notices WHERE kind='review' AND state='sent'");
+  assert.equal(reviewNotices.get().n, 1);
+  mail.offline = true;
+  const withdrawn = await second('/applications/' + (await second('/me')).application.id + '/versions', {
+    ...body, expectedRevision: 1, profile: { ...profile, email: secondEmail },
+  });
+  await second('/applications/' + withdrawn.id + '/withdraw', { expectedRevision: 2 });
+  mail.offline = false;
+  await deliverPending(db, mail, Date.now() + 61000);
+  assert.equal(reviewNotices.get().n, 1);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM inbox_notices WHERE kind='review' AND state='cancelled'").get().n, 1);
+  const {id} = await user('/consultations', share);
+  await user('/consultations', share);
+  setRoles(db, removed, ['review']);
+  const unavailable = { async send() { throw Error('offline'); } };
+  await deliverPending(db, unavailable);
+  assert.ok(db.prepare("SELECT COUNT(*) n FROM inbox_notices WHERE state='pending' AND attempts=1").get().n > 0);
+  await deliverPending(db, mail, Date.now() + 61000);
+  const matching = prefix => notices().filter(m => m.id.startsWith(prefix));
+  assert.equal(matching('notice-assign-' + id).length, 1);
+  assert.equal(matching('notice-assign-' + id)[0].to, reviewer);
+  assert.equal(matching('notice-receipt-' + id)[0].to, applicant);
+  assert.equal(matching('notice-invest-').length, 0);
+  await user('/consultations/' + id + '/request-investment', { investment:true });
+  await deliverPending(db, mail);
+  assert.equal(matching('notice-invest-')[0].to, investment);
+  await user('/consultations/' + id + '/withdraw-investment', {});
+  assert.ok((await manager('/admin/consultations')).items.some(row => row.id === id));
+  for (const m of notices()) {
+    assert.ok(!m.body.includes(applicant) && !m.body.includes(profile.company) && !m.body.includes(share.request));
+  }
+  // Simulate a pending retry after consent has been withdrawn.
+  db.exec("UPDATE inbox_notices SET state='pending',due=0 WHERE kind='invest'");
+  await deliverPending(db, mail);
+  assert.equal(db.prepare("SELECT state FROM inbox_notices WHERE kind='invest'").get().state, 'cancelled');
 });

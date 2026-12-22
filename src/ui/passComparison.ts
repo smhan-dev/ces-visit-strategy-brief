@@ -6,6 +6,7 @@ import { marketsOf } from '../events/ces2027/objectives.js';
 import { courseNames, coursePreview, planCesCourses, type CourseId } from '../events/ces2027/courses.js';
 import { coursePicker, type CourseChoice } from './coursePicker.js';
 import { visitName } from './visitItinerary.js';
+import { courseDescription } from './recommendation.js';
 import { cesVersion, snapshotId, type CesRequest } from '../events/ces2027/request.js';
 import { cesChoices } from '../events/ces2027/choices.js';
 import { validateCesTripDraft } from '../events/ces2027/trip.js';
@@ -107,21 +108,18 @@ function empty(message: string) {
 // Only reuse the last computation in this tab. Never reuse a saved choice or a rendered screen.
 type Results = ReturnType<typeof planCesCourses>;
 let lastResult: { key: string; options: Results } | undefined;
-const descriptions = {
-  direct: '방문 목적과 직접 지정한 활동을 우선합니다.',
-  business: '관련 사업을 하는 기업에 거래 조건을 확인합니다.',
-  industry: '관심 분야의 제품과 기술을 비교합니다.',
-  overview: '여러 분야의 전시와 기술 동향을 살펴봅니다.',
-};
 function summary({id, trip}: Results[number]): CourseChoice {
   const plan = coursePreview(trip)!;
   const stops = plan.days.flatMap(d => d.stops);
   return {
-    id, label: courseNames[id], description: id === 'business'
-      ? '사업 조건 확인 ' + stops.filter(s => s.courseBasis === 'role').length + '곳' +
-        (stops.some(s => s.courseBasis && s.courseBasis !== 'role') ? ' · 같은 전시장의 관련 제품 비교' : '')
-      : descriptions[id],
-    stops: stops.map(s => visitName(s).split(' · 전시 부스')[0]!),
+    id, label: courseNames[id], description: id === 'direct'
+      ? '방문 목적과 직접 지정한 활동을 우선합니다.'
+      : id === 'business' ? '현장에서 거래 조건을 확인할 기업을 살펴봅니다.' : courseDescription(id, stops),
+    stops: stops.map(s => {
+      const purpose = id !== 'business' ? '' : s.courseBasis === 'role' ? '거래 조건 문의 · '
+        : s.courseBasis === 'product' ? '제품 비교 · ' : '';
+      return purpose + visitName(s).split(' · 전시 부스')[0]!;
+    }),
     cost: priceText(plan.price) + (plan.price.state === 'over-limit' ? ' · 상한 초과' : ''),
     days: plan.days.filter(d => d.stops.length).length, review: reviewOnly(trip, plan),
   };
@@ -147,7 +145,7 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   const originalKey = JSON.stringify([cesVersion, submitted ?? draft]);
   const storeKey = 'ces2027.course.' + getActiveSlot();
   const chosen = read<{key:string; id:CourseId}>(storeKey);
-  const courseKey = snapshotId([cesVersion, submitted?.requestId ?? draft]);
+  const courseKey = snapshotId([cesVersion, submitted ?? draft]);
   const { days, errors } = submitted ? { days: [], errors: [] } : validateCesTripDraft(draft);
   if (!submitted && errors.length) return empty(errors[0]!.message);
   const request = submitted ?? requestForDays(days, getActiveSlot());
@@ -173,21 +171,36 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   const active = options.find(o => chosen?.key === courseKey && o.id === chosen.id) ?? options[0]!;
   const { trip } = active;
   if (!final && first) write(storeKey, { key: courseKey, id: active.id });
-  const signature = trip.course ? JSON.stringify([originalKey, trip.course]) : originalKey;
+  const signatureFor = (result: Results[number]) =>
+    result.trip.course ? JSON.stringify([originalKey, result.trip.course]) : originalKey;
+  const signature = signatureFor(active);
   if (final && previous?.signature !== signature) {
     const choice = getPassChoice();
     if (choice?.confirmedFor !== signature && choice?.previewFor !== signature) return pendingPlan();
   }
   if (!trip.plans.length && (submitted || trip.discovery)) return missing(trip, ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
-  const picker = first && options.length > 1
-    ? coursePicker(options.map(summary), active.id, id => {
-        if (id === active.id) return;
-        write(storeKey, {key: courseKey, id});
-        ctx.rerender({focusMain: true});
-      })
-    : undefined;
-  return multiDayResult(trip, signature, ctx, final, first, picker);
+  if (!first || options.length < 2) return multiDayResult(trip, signature, ctx, final, first);
+
+  // Switching between results for the same request should not restart the page at the heading.
+  const choices = options.map(summary);
+  function showCourse(selected: Results[number]) {
+    const picker = coursePicker(choices, selected.id, (id) => {
+      const next = options.find((option) => option.id === id);
+      if (!next || next === selected) return;
+      const selector = '[data-course="' + id + '"]';
+      const top = picker.querySelector(selector)!.getBoundingClientRect().top;
+      const replacement = showCourse(next);
+      write(storeKey, { key: courseKey, id });
+      result.node.replaceWith(replacement.node);
+      const button = replacement.node.querySelector<HTMLElement>(selector)!;
+      button.focus({ preventScroll: true });
+      window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+    });
+    const result = multiDayResult(selected.trip, signatureFor(selected), ctx, false, true, picker);
+    return result;
+  }
+  return showCourse(active);
 }
 
 export const compareView: View = (ctx) => display(ctx, false);

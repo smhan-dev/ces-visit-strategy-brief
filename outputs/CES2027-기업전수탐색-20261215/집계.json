@@ -1,0 +1,66 @@
+{
+  "basis": "cd178da",
+  "checked_at": "2026-12-15T15:50:17+09:00",
+  "totals": {
+    "기업·기관 등록": 4257,
+    "소개문 보유": 3260,
+    "도메인 보유": 4142,
+    "상세 원장": 697,
+    "소개문 단서 1개 이상": 548,
+    "별도 공식 출처 이번 확인": 12
+  },
+  "existing_profiles": 4267,
+  "screen_rules": {
+    "파트너 모집": "\\b(?:become|seeking|looking for|join|apply as|recruiting)\\b.{0,45}\\b(?:partners?|resellers?|distributors?|vendors?|suppliers?)\\b|파트너\\s*모집",
+    "조달·매입": "\\b(?:procurement|sourcing|supplier portal|purchase order|surplus inventory|vendor registration|RFQ|RFP)\\b|조달|매입",
+    "유통": "\\b(?:distribut(?:or|ion|es)|wholesal(?:e|er)|resell(?:er|ing))\\b|유통|도매",
+    "기술 협력·사용권": "\\b(?:co.develop\\w*|joint development|strategic partnership|licen[sc]\\w*|SDK|API|OEM|ODM)\\b|공동\\s*개발|라이선스",
+    "한국 접점": "\\b(?:South Korea|Republic of Korea|Korean|Korea|Seoul)\\b|한국|서울",
+    "행사 상담": "\\b(?:book|schedule|request|register for|arrange)\\b.{0,35}\\b(?:meeting|demo|consultation|appointment)\\b|현장\\s*상담",
+    "CES 2027 표기": "\\bCES\\s*®?\\s*2027\\b",
+    "전시·시연 표기": "\\b(?:live demo|demonstrat\\w*|showcas\\w*|exhibiting|booth)\\b|시연|출품"
+  },
+  "signal_counts": {
+    "기술 협력·사용권": 178,
+    "파트너 모집": 14,
+    "전시·시연 표기": 130,
+    "CES 2027 표기": 68,
+    "한국 접점": 157,
+    "조달·매입": 17,
+    "유통": 51,
+    "행사 상담": 5
+  },
+  "stage_states": {
+    "기본정보": {
+      "공식 등록 확인": 4257
+    },
+    "홈페이지 동일성": {
+      "프로필 기재 도메인 · 개별 동일성 미조사": 4142,
+      "도메인 미확인": 115
+    },
+    "제품·산업·용도": {
+      "소개문 미확보": 981,
+      "기존 상세 검토": 697,
+      "공식 소개문 확보 · 개별 검토 대기": 2579
+    },
+    "거래·협력": {
+      "미조사": 993,
+      "소개문에서 검색 단서 미발견": 2773,
+      "기존 역할 근거 있음": 111,
+      "단서 확인 · 심층 검증 대기": 380
+    },
+    "CES 현장": {
+      "미조사": 990,
+      "소개문에서 검색 단서 미발견": 3019,
+      "소개문에 현장 단서 · 개별 검증 대기": 167,
+      "기존 현장 근거 있음": 81
+    }
+  },
+  "extra_lookup_statuses": {
+    "출력 필터 보류": 3,
+    "등록명 불일치": 5,
+    "소개 메타데이터 미발견": 25,
+    "소개문 확보": 2,
+    "프로필 확인 실패 · TimeoutError": 1
+  }
+}

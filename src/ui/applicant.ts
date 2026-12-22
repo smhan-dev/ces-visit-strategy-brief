@@ -1,9 +1,12 @@
-import { profileChoices, type Profile } from '../api/contracts.js';
+import { serverMode } from '../api/client.js';
+import { jobOptions, profileChoices, type Profile } from '../api/contracts.js';
+import { suggestVisit } from '../data/visitSuggestions.js';
 import { menus } from '../data/profileMenus.js';
 import { profileVocabulary as v } from '../headless/profile.js';
 import { read, write } from '../store.js';
-import { button, choice, group, labels, note, picks, restoreFocus, textInput, type Labels } from './input.js';
-import { h } from './dom.js';
+import { button, choice, fieldLabel, group, labels, note, picks, restoreFocus, textInput, type Labels } from './input.js';
+import { h, type Child } from './dom.js';
+import { websiteSuggestion } from './websiteSuggestion.js';
 export const items: Labels = { ...v.items, ...v.exceptionOptions.item },
   sectors: Labels = { ...v.sectors, ...v.exceptionOptions.sector },
   roles: Labels = v.roles;
@@ -84,19 +87,23 @@ export function draftProfile() {
 export function facts(p: Profile, edit?: (id: string) => void) {
   const row = (key: string, value: string, id: string) => [
     h('dt', null, key),
-    h('dd', null, value, edit ? button('수정', () => edit(id)) : null),
+    h('dd', null, value, edit && !(serverMode && id === 'apply-email') ? h('button', { type: 'button', class: 'text-action', 'aria-label': key + ' 수정', onclick: () => edit(id) }, '수정') : null),
   ];
   return h(
     'dl',
     { class: 'application-receipt profile-facts' },
     row('기업명', p.company, 'apply-company'),
+    p.englishName ? row('영문 기업명', p.englishName, 'apply-english-name') : null,
     row('신청자', p.person, 'apply-person'),
     row('업무 이메일', p.email, 'apply-email'),
     row('담당 업무', p.job, 'apply-job'),
+    p.position ? row('소속 부서·직책', p.position, 'apply-position') : null,
+    p.phone ? row('연락처', p.phone, 'apply-phone') : null,
     p.businesses.map((b, i) =>
       row(
         i ? '추가 사업 ' + i : '주력 사업',
         [
+          b.description,
           [b.sector, ...b.related].map((k) => sectors[k]).join(' · '),
           b.roles.map((r) => roles[r]).join(' · '),
           [b.item, ...b.otherItems].map((k) => items[k]).join(' · '),
@@ -104,15 +111,34 @@ export function facts(p: Profile, edit?: (id: string) => void) {
         ]
           .filter(Boolean)
           .join('\n'),
-        'sector-' + i,
+        'description-' + i,
       ),
     ),
     row('사업화 단계', p.stage, 'stage'),
-    [p.website, p.overseas, p.memo].some(Boolean)
-      ? row('추가 자료', [p.website, p.overseas, p.memo].filter(Boolean).join('\n'), 'website')
-      : null,
+    p.customerGroups?.length ? row('주요 고객군', p.customerGroups.join(' · '), 'customer-groups') : null,
+    p.website ? row('홈페이지 또는 소개서 링크', p.website, 'website') : null,
+    p.technology ? row('핵심 기술과 경쟁력', p.technology, 'technology') : null,
+    p.regions ? row('주요 사업 지역', p.regions, 'regions') : null,
+    p.overseas ? row('해외 진출 현황', p.overseas, 'overseas') : null,
+    p.memo ? row('기타 참고 사항', p.memo, 'memo') : null,
   );
 }
+function descriptionField(
+  id: string,
+  label: Child,
+  value: string | undefined,
+  update: (value: string) => void,
+  maxLength: number,
+  required: boolean,
+) {
+  const field = h('textarea', {
+    id, value: value ?? '', rows: 3, maxLength, required,
+    placeholder: required ? '어떤 고객에게 어떤 제품이나 서비스를 제공하는지 간략히 작성하십시오.' : undefined,
+    oninput: () => update(field.value),
+  });
+  return h('label', { class: 'ux-field' }, label, field);
+}
+
 export function profileForm(
   p: Profile,
   companyStep: boolean,
@@ -121,9 +147,53 @@ export function profileForm(
   focus?: string,
   verifiedSave?: () => void,
 ) {
-  const save = verifiedSave ?? (()=>write(profileKey,p));
+  const save = verifiedSave ?? (() => write(profileKey, p));
   const businesses = h('div', { class: 'ux-businesses' });
   const error = h('p', { role: 'alert', class: 'ux-error', tabindex: -1 });
+  let websiteText = '';
+  let refreshMainSuggestions = () => {};
+  const websiteResult = h('div', { class: 'application-website-result' });
+  const websiteHelp = h('p', { class: 'ux-hint', role: 'status' });
+  const websitePanel = companyStep ? h(
+    'div',
+    { class: 'application-website' },
+    textInput('website', fieldLabel('홈페이지 또는 소개서 링크', '선택'), p.website, (value) => {
+      p.website = value;
+      websiteText = '';
+      websiteResult.replaceChildren();
+      websiteHelp.textContent = '';
+      save();
+      refreshMainSuggestions();
+    }, { type: 'url', autocomplete: 'url', maxLength: 300, required: false, placeholder: 'https://example.com', pattern: 'https?://.+' }),
+    websiteSuggestion(() => p.website, (summary) => {
+      websiteText = summary.trim();
+      refreshMainSuggestions();
+      if (!websiteText) {
+        websiteHelp.textContent = '';
+        websiteResult.replaceChildren();
+        return;
+      }
+      websiteHelp.textContent = '회사 소개 문구를 분류 제안에 반영했습니다.';
+      websiteResult.replaceChildren(button('주력 사업 설명에 추가', () => {
+        const main = p.businesses[0]!;
+        const current = main.description?.trim();
+        const text = current?.endsWith(websiteText)
+          ? current
+          : [current, websiteText].filter(Boolean).join('\n\n');
+        if (text.length > 500) {
+          websiteHelp.textContent = '사업 설명은 500자까지 입력할 수 있습니다. 필요한 부분을 직접 옮겨 적을 수 있습니다.';
+          return;
+        }
+        main.description = text;
+        draw();
+        document.getElementById('description-0')?.focus();
+      }));
+    }),
+    websiteResult,
+    websiteHelp,
+  ) : null;
+
+  const expandedRoles = new Map<string, boolean>();
   function draw() {
     save();
     restoreFocus(() =>
@@ -135,11 +205,71 @@ export function profileForm(
           };
           const first = suggestions(b.sector, b.roles);
           const visible = suggestions(b.sector, b.roles, '', true);
+          if (Object.hasOwn(v.items, b.item) && !visible.includes(b.item)) visible.push(b.item);
           const coreRoles = ['R01', 'R02', 'R03', 'R04', 'R06', 'R08'];
-          const initialRoles = [...new Set([...coreRoles, ...b.roles])];
+          const otherRoles = roleList.filter((id) => !coreRoles.includes(id));
           const roleOptions = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, roles[id]!]));
           const onRoles = (x: string[]) =>
             set({ roles: x, production: x.includes('R02') ? b.production : '' });
+          const onSector = (sector: string) => set({ sector, related: b.related.filter((id) => id !== sector) });
+          const onItem = (item: string) => set({
+            item,
+            otherItems: Object.hasOwn(v.items, item) ? b.otherItems.filter((id) => id !== item) : [],
+          });
+          const suggestionPanel = h('section', { class: 'application-suggestions', id: 'suggestions-' + i, tabindex: -1 });
+          function refreshSuggestions() {
+            const context = [i === 0 ? websiteText : '', b.description].filter(Boolean).join('\n').trim();
+            suggestionPanel.hidden = !context;
+            if (!context) { suggestionPanel.replaceChildren(); return; }
+            const suggested = suggestVisit(context);
+            const options = (
+              label: string,
+              ids: string[],
+              vocabulary: Labels,
+              selected: string[],
+              select: (id: string) => void,
+            ) => {
+              const matches = [...new Set(ids)].filter((id) => Object.hasOwn(vocabulary, id));
+              if (!matches.length) return null;
+              const list = (codes: string[]) => h('ul', null, codes.map((id) => h('li', null,
+                  h('button', {
+                    id: `suggest-${i}-${id}`,
+                    type: 'button', class: 'text-action',
+                    'aria-pressed': String(selected.includes(id)), onclick: () => select(id),
+                    title: suggested.reasons[id],
+                  }, vocabulary[id]),
+              )));
+              return h('div', { role: 'group', 'aria-label': label },
+                h('strong', null, label),
+                list(matches.slice(0, 3)),
+                matches.length > 3 ? h('details', {
+                  class: 'ux-expand', open: matches.slice(3).some((id) => selected.includes(id)),
+                }, h('summary', null, '제안 더 보기 · ' + label), list(matches.slice(3))) : null,
+              );
+            };
+            const groups = [
+              options('사업 분야', suggested.sectors, sectors, [b.sector], onSector),
+              options('사업 역할', suggested.roles, roles, b.roles, (id) => onRoles(
+                b.roles.includes(id) ? b.roles.filter((role) => role !== id) : [...b.roles, id],
+              )),
+              options('대표 품목', suggested.items, items, [b.item], onItem),
+            ].filter((group): group is HTMLDivElement => group !== null);
+            suggestionPanel.replaceChildren(
+              h('h3', null, '입력하신 설명에 맞는 분류'),
+              note(groups.length
+                ? '맞는 항목을 선택하거나 아래에서 직접 분류할 수 있습니다.'
+                : '제안할 분류를 찾지 못했습니다. 아래에서 직접 선택하십시오.'),
+              ...groups,
+              ...(groups.length ? [h('details', { class: 'suggestion-reasons', open: suggestionPanel.querySelector('details.suggestion-reasons')?.hasAttribute('open') },
+                h('summary', null, '제안 근거'),
+                [...suggested.sectors, ...suggested.roles, ...suggested.items]
+                  .filter((id) => suggested.reasons[id])
+                  .map((id) => h('p', null, h('strong', null, sectors[id] ?? roles[id] ?? items[id]), ' ', suggested.reasons[id])),
+              )] : []),
+            );
+          }
+          if (i === 0) refreshMainSuggestions = refreshSuggestions;
+          refreshSuggestions();
           const detail = refine[b.item] ?? [];
           const list = h('div', { class: 'ux-results' });
           const search = h('input', {
@@ -154,7 +284,7 @@ export function profileForm(
             list.replaceChildren(
               ...ids.map((k) =>
                 button(items[k]!, () => {
-                  set({ item: k, otherItems: b.otherItems.filter((id) => id !== k) });
+                  onItem(k);
                   document.getElementById('offering-' + i)?.focus();
                 }),
               ),
@@ -179,21 +309,16 @@ export function profileForm(
             'section',
             { id: 'offering-' + i, tabindex: -1 },
             group(
-              !multi && questions[single]
-                ? questions[single]!.question
-                : '대표 제품이나 서비스는 무엇입니까?',
+              fieldLabel('대표 품목', '필수'),
+              !multi && questions[single] ? note(questions[single]!.question) : null,
               picks(
                 'item-' + i,
                 {
-                  ...mapItems(
-                    [
-                      ...new Set([...(b.item && Object.hasOwn(v.items, b.item) ? [b.item] : []), ...visible]),
-                    ].slice(0, menus.maxInitial),
-                  ),
+                  ...mapItems(visible),
                   ...v.exceptionOptions.item,
                 },
                 [b.item],
-                ([id]) => set({ item: id!, otherItems: [] }),
+                ([id]) => onItem(id!),
                 true,
               ),
               extra,
@@ -203,7 +328,7 @@ export function profileForm(
                     '세부 품목',
                     mapItems(detail),
                     '',
-                    (id) => id && set({ item: id }),
+                    (id) => id && onItem(id),
                     '선택 사항',
                     false,
                   )
@@ -223,7 +348,7 @@ export function profileForm(
                           x,
                           (k) => {
                             b.otherItems[j] = k;
-                            save();
+                            draw();
                           },
                         ),
                         button('삭제', () => set({ otherItems: b.otherItems.filter((_, idx) => idx !== j) })),
@@ -248,9 +373,14 @@ export function profileForm(
                   })
                 : null,
             ),
-            choice('sector-' + i, '주력 사업 분야', sectors, b.sector, (k) =>
-              set({ sector: k, item: '', otherItems: [], related: b.related.filter((s) => s !== k) }),
-            ),
+            descriptionField('description-' + i, fieldLabel('주요 제품·서비스', '필수'), b.description, (value) => {
+              b.description = value;
+              save();
+              refreshSuggestions();
+            }, 500, true),
+            i === 0 ? websitePanel : null,
+            suggestionPanel,
+            choice('sector-' + i, fieldLabel(i ? '사업 분야' : '주력 사업 분야', '필수'), sectors, b.sector, onSector),
             b.sector
               ? h(
                   'details',
@@ -260,20 +390,27 @@ export function profileForm(
                     'related-' + i,
                     Object.fromEntries(Object.entries(v.sectors).filter(([s]) => s !== b.sector)),
                     b.related,
-                    (x) => set({ related: x }),
+                    (x) => { b.related = x; save(); },
                   ),
                 )
               : null,
             group(
-              '사업 역할 · 복수 선택',
-              picks('roles-' + i, roleOptions(initialRoles), b.roles, onRoles),
+              fieldLabel('사업 역할', '필수', '복수 선택'),
+              picks('roles-' + i, roleOptions(coreRoles), b.roles, onRoles),
               h(
                 'details',
-                { class: 'ux-expand' },
-                h('summary', null, '그 밖의 역할 · 유통, 투자, 연구 등'),
+                {
+                  class: 'ux-expand',
+                  open: expandedRoles.get(b.id) ?? otherRoles.some((id) => b.roles.includes(id)),
+                  ontoggle: (event: Event) => {
+                    const panel = event.currentTarget as HTMLDetailsElement;
+                    if (panel.isConnected) expandedRoles.set(b.id, panel.open);
+                  },
+                },
+                h('summary', null, '유통·투자·연구 등 다른 역할 보기'),
                 picks(
                   'roles-' + i,
-                  roleOptions(roleList.filter((k) => !initialRoles.includes(k))),
+                  roleOptions(otherRoles),
                   b.roles,
                   onRoles,
                 ),
@@ -282,7 +419,7 @@ export function profileForm(
             b.roles.includes('R02')
               ? choice(
                   'production-' + i,
-                  '생산 대상',
+                  fieldLabel('생산 대상', '필수'),
                   labels(menus.detailWhenNeeded.manufactureFor),
                   b.production,
                   (k) => {
@@ -300,34 +437,67 @@ export function profileForm(
     );
   }
   if (companyStep) draw();
+  const customerOptions = picks('customerGroups', labels(profileChoices.customerGroups), p.customerGroups ?? [], (values) => {
+    p.customerGroups = values;
+    save();
+  });
+  const customerGroups = h('fieldset', { id: 'customer-groups', class: 'ux-group', tabindex: -1 },
+    h('legend', null, fieldLabel('주요 고객군', '필수', '복수 선택')), customerOptions,
+  );
+  function report(message: string, target: HTMLElement | null | undefined) {
+    if (target) {
+      const field = target.closest('.ux-field, fieldset') ?? target;
+      field.after(error);
+      target.focus({ preventScroll: true });
+      field.scrollIntoView({ block: 'center' });
+    }
+    error.textContent = message;
+  }
   const form = h(
     'form',
     {
-      class: 'ux-form',
+      class: 'ux-form application-form-fields',
+      oninput: () => { error.textContent = ''; },
       onsubmit: (e: SubmitEvent) => {
         e.preventDefault();
         p.company = p.company.trim();
         p.person = p.person.trim();
         if (!p.company || !p.person) {
-          error.textContent = '기업명과 신청자 성명을 입력하십시오.';
-          document.getElementById(p.company ? 'apply-person' : 'apply-company')?.focus();
+          report('기업명과 신청자 성명을 입력하십시오.', document.getElementById(p.company ? 'apply-person' : 'apply-company'));
           return;
         }
+        if (!p.position?.trim()) {
+          if (companyStep) changeStep(false);
+          else {
+            report('소속 부서·직책을 입력하십시오.', document.getElementById('apply-position'));
+          }
+          return;
+        }
+        p.position = p.position.trim();
         if (!companyStep) {
           save();
           changeStep(true);
           return;
         }
-        const bad = p.businesses.findIndex((b) => !b.roles.length || !b.item);
-        if (bad >= 0) {
-          error.textContent = '사업별로 역할과 대표 품목을 선택하십시오.';
-          businesses.children[bad]
-            ?.querySelector<HTMLInputElement>(
-              p.businesses[bad]!.roles.length ? '[name^=item-]' : '[name^=roles-]',
-            )
-            ?.focus();
+        const missingDescription = p.businesses.findIndex((business) => !business.description?.trim());
+        if (missingDescription >= 0) {
+          report('주요 제품·서비스를 입력하십시오.', document.getElementById('description-' + missingDescription));
           return;
         }
+        const bad = p.businesses.findIndex((b) => !b.roles.length || !b.item);
+        if (bad >= 0) {
+          const needsRole = !p.businesses[bad]!.roles.length;
+          report(
+            needsRole ? '사업 역할을 하나 이상 선택하십시오.' : '대표 품목을 선택하십시오.',
+            businesses.children[bad]?.querySelector<HTMLInputElement>(needsRole ? '[name^=roles-]' : '[name^=item-]'),
+          );
+          return;
+        }
+        if (!p.customerGroups?.some((group) => profileChoices.customerGroups.includes(group))) {
+          report('주요 고객군을 하나 이상 선택하십시오.', customerGroups.querySelector('input'));
+          return;
+        }
+        for (const business of p.businesses) business.description = business.description!.trim();
         save();
         review();
       },
@@ -336,57 +506,73 @@ export function profileForm(
       ? h(
           'section',
           { class: 'ux-section personal-section' },
-          h('h2', null, '기업 및 신청자'),
+          h('h2', null, '기업 정보'),
           h(
             'div',
             { class: 'ux-pair' },
             textInput(
               'apply-company',
-              '기업명',
+              fieldLabel('기업명', '필수'),
               p.company,
               (s) => {
                 p.company = s;
                 save();
               },
-              { maxLength: 60 },
+              { maxLength: 60, autocomplete: 'organization', 'aria-label': '기업명' },
             ),
-            textInput('apply-person', '신청자 성명', p.person, (s) => {
+            textInput('apply-english-name', fieldLabel('영문 기업명', '선택'), p.englishName ?? '', (value) => {
+              p.englishName = value;
+              save();
+            }, { maxLength: 120, required: false }),
+          ),
+          h('h2', { class: 'applicant-contact' }, '신청자 정보'),
+          h(
+            'div',
+            { class: 'ux-pair' },
+            textInput('apply-person', fieldLabel('신청자 성명', '필수'), p.person, (s) => {
               p.person = s;
               save();
-            }),
+            }, { autocomplete: 'name' }),
             textInput(
               'apply-email',
-              '업무 이메일',
+              fieldLabel('업무 이메일', verifiedSave ? '인증 완료' : '필수'),
               p.email,
               (s) => {
                 p.email = s;
                 save();
               },
-              { type: 'email', readOnly: !!verifiedSave, maxLength: 180, placeholder: 'name@example.com' },
+              { type: 'email', autocomplete: 'email', 'aria-label': '업무 이메일', readOnly: !!verifiedSave, maxLength: 180, placeholder: 'name@example.com' },
             ),
             choice(
               'apply-job',
-              '담당 업무',
-              labels(profileChoices.jobs),
+              fieldLabel('담당 업무', '필수'),
+              labels(jobOptions([p.job])),
               p.job,
               (k) => {
                 p.job = k;
                 save();
               },
             ),
+            textInput('apply-position', fieldLabel('소속 부서·직책', '필수'), p.position ?? '', (value) => {
+              p.position = value;
+              save();
+            }, { maxLength: 80, autocomplete: 'organization-title', placeholder: '예) 사업개발팀 매니저' }),
+            textInput('apply-phone', fieldLabel('연락처', '선택'), p.phone ?? '', (value) => {
+              p.phone = value;
+              save();
+            }, { type: 'tel', autocomplete: 'tel', maxLength: 40, required: false }),
           ),
         )
       : [
           businesses,
           button('다른 사업 추가', () => {
-            const b = p.businesses[0]!;
-            p.businesses.push(business(b.sector, [...b.roles]));
+            p.businesses.push(business());
             draw();
-            document.getElementById('sector-' + (p.businesses.length - 1))?.focus();
+            document.getElementById('description-' + (p.businesses.length - 1))?.focus();
           }),
           choice(
             'stage',
-            '주력 사업의 사업화 단계',
+            fieldLabel('주력 사업의 사업화 단계', '필수'),
             labels(profileChoices.stages),
             p.stage,
             (k) => {
@@ -394,20 +580,19 @@ export function profileForm(
               save();
             },
           ),
+          customerGroups,
           h(
             'details',
-            { class: 'ux-expand', open: focus === 'website' || !!(p.website || p.overseas || p.memo) },
-            h('summary', null, '추가 자료 · 선택'),
-            textInput(
-              'website',
-              '홈페이지 또는 소개서 주소',
-              p.website,
-              (k) => {
-                p.website = k;
-                save();
-              },
-              { type: 'url', maxLength: 300, required: false },
-            ),
+            { class: 'ux-expand', open: ['technology', 'regions', 'overseas', 'memo'].includes(focus ?? '') || !!(p.technology || p.regions || p.overseas || p.memo) },
+            h('summary', null, fieldLabel('추가 설명', '선택')),
+            descriptionField('technology', '핵심 기술과 경쟁력', p.technology, (value) => {
+              p.technology = value;
+              save();
+            }, 400, false),
+            textInput('regions', '주요 사업 지역', p.regions ?? '', (value) => {
+              p.regions = value;
+              save();
+            }, { maxLength: 200, required: false }),
             choice(
               'overseas',
               '해외 진출 현황',
@@ -422,7 +607,7 @@ export function profileForm(
             ),
             textInput(
               'memo',
-              '기타 설명',
+              '기타 참고 사항',
               p.memo,
               (k) => {
                 p.memo = k;

@@ -9,7 +9,7 @@ import { cesChoices } from '../events/ces2027/choices.js';
 import type { Trip } from './refine.js';
 import { h } from './dom.js';
 import { shortPass, shortVisit, type ComparisonPlan as Plan } from './passDifferences.js';
-import { stopPlace, visitName } from './visitItinerary.js';
+import { stopPlace, stopTimeLabel, visitName } from './visitItinerary.js';
 
 type Visit = Plan['days'][number]['stops'][number];
 const companies = new Map(CES_COMPANY_CATALOG.registrations.map((c) => [c.id, c.name]));
@@ -32,6 +32,19 @@ function companyTitle(stop: Visit, companyId?: string) {
     ? names.slice(0, 2).join(' · ') + (names.length > 2 ? ' 외 ' + (names.length - 2) + '곳' : '')
     : visitName(stop);
 }
+export function courseDescription(kind: NonNullable<Trip['course']>, stops: Visit[]) {
+  const leads = stops.filter((stop) => stop.courseBasis === 'role');
+  if (kind === 'business' && leads.length) {
+    const names = leads.slice(0, 2).map(stop => companyTitle(stop)).join(' · ');
+    return '거래 조건 문의 후보 · ' + names + (leads.length > 2 ? ' 외 ' + (leads.length - 2) + '곳' : '');
+  }
+  const hasBooth = stops.some((stop) => stop.place.booth);
+  const hasSession = stops.some((stop) => !stop.place.booth);
+  if (hasSession && !hasBooth) return '발표 일정으로 구성했습니다.';
+  if (hasBooth && !hasSession) return '전시 부스 방문으로 구성했습니다.';
+  return '전시 부스 방문과 발표로 구성했습니다.';
+}
+
 export function proposalSummary(trip: Trip, p: Plan) {
   const { lead } = leadVisit(p);
 
@@ -43,12 +56,16 @@ export function proposalSummary(trip: Trip, p: Plan) {
     };
   if (trip.course) {
     const stops = p.days.flatMap(d => d.stops);
-    const first = stops[0]!;
+    const firstDay = p.days.find((day) => day.stops.length)!;
+    const first = firstDay.stops[0]!;
+    const when = DATE_SHORT[firstDay.date] + ' ' + toHHMM(first.start);
     return {
       title: courseNames[trip.course] + ' · 방문 ' + stops.length + '건',
-      description: trip.nextAction ?? first.courseReason ?? '현장 방문 순서와 입장 조건을 확인하십시오.',
-      location: '첫 방문지 · ' + shortVisit(first) + ' · ' + stopPlace(first),
-      status: '관람 제안',
+      description: courseDescription(trip.course, stops),
+      followUp: trip.nextAction ?? undefined,
+      location: [trip.course === 'business' && first.courseBasis === 'product'
+        ? '첫 방문지(제품 비교)' : '첫 방문지', when + ' ' + stopTimeLabel(first.timeKind), shortVisit(first), stopPlace(first)].join(' · '),
+      status: trip.course === 'business' ? '사업 조건 확인' : '일정 제안',
     };
   }
   if (planPrimaryStatus(p) === 'unmet') {
@@ -112,7 +129,7 @@ export function proposalHeader(
   p: Plan,
   options: { purpose: string; recommended: boolean; amount: string; extra: string; compare: boolean },
 ) {
-  const { title, description, location, status } = proposalSummary(trip, p);
+  const { title, description, followUp, location, status } = proposalSummary(trip, p);
   const { budgetUsd, limit } = trip.decision;
   const held = p.pass?.options.some((o) => ['held-standard', 'held-premium'].includes(o.id));
   const label =
@@ -146,6 +163,7 @@ export function proposalHeader(
         ),
         h('h1', null, title),
         h('p', null, description),
+        followUp && followUp !== description ? h('p', null, followUp) : null,
         location ? h('p', { class: 'proposal-place' }, location) : null,
       ),
       p.pass

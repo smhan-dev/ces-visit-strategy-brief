@@ -12,7 +12,7 @@ function storageFailure() {
   throw new Error('신청 저장소를 열 수 없습니다. 원본을 보존하고 복구 절차를 확인하십시오.');
 }
 
-function verifyLocation(directory) {
+function verifyLocation(directory, create) {
   const dist = fileURLToPath(new URL('../dist/', import.meta.url));
   const base = resolve(directory);
   if ((base + sep).startsWith(dist)) storageFailure();
@@ -21,7 +21,7 @@ function verifyLocation(directory) {
   if (existsSync(base) && (lstatSync(base).isSymbolicLink() || (realpathSync(base) + sep).startsWith(dist)))
     storageFailure();
   if (!existsSync(dbFile)) {
-    if (existsSync(initialized) || (directory === dataPath && process.env.BNP_OPERATOR_DATA_DIR))
+    if (existsSync(initialized) || (!create && directory === dataPath && process.env.BNP_OPERATOR_DATA_DIR))
       storageFailure();
   } else {
     const entry = lstatSync(dbFile);
@@ -30,8 +30,21 @@ function verifyLocation(directory) {
   return { dbFile, initialized };
 }
 
+// Initial setup is explicit. A normal production restart must never create a blank database.
+export function initializeDatabase(directory) {
+  const parent = realpathSync(join(directory, '..'));
+  const project = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
+  if (parent === project || parent.startsWith(project + sep)) storageFailure();
+  mkdirSync(directory, { mode: 0o700 });
+  openDatabaseFile(directory, true).close();
+}
+
 export function openDatabase(directory = dataPath) {
-  const { dbFile, initialized } = verifyLocation(directory);
+  return openDatabaseFile(directory, false);
+}
+
+function openDatabaseFile(directory, create) {
+  const { dbFile, initialized } = verifyLocation(directory, create);
   mkdirSync(directory, { recursive: true, mode: 0o700 });
   const existing = existsSync(dbFile);
   const db = new DatabaseSync(dbFile);
@@ -151,6 +164,34 @@ export function openDatabase(directory = dataPath) {
       FOREIGN KEY(application_id,revision) REFERENCES events(application_id,revision)
     );
     CREATE INDEX IF NOT EXISTS mail_queue ON outbox(delivery,due);
+
+    CREATE TABLE IF NOT EXISTS inbox_notices (
+      kind TEXT NOT NULL CHECK(kind IN ('review','assign','invest','receipt')),
+      event_key TEXT NOT NULL, recipient TEXT NOT NULL REFERENCES users,
+      state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','sent','failed','cancelled')),
+      attempts INTEGER NOT NULL DEFAULT 0, due INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY(kind,event_key,recipient)
+    );
+    CREATE INDEX IF NOT EXISTS inbox_notices_due ON inbox_notices(state,due);
+    CREATE TRIGGER IF NOT EXISTS notify_review_queue AFTER INSERT ON events WHEN NEW.status='pending'
+    BEGIN
+      INSERT INTO inbox_notices(kind,event_key,recipient)
+        SELECT 'review',NEW.application_id||'-'||NEW.revision,user_id FROM staff_roles
+        WHERE role='review' AND user_id<>NEW.actor_id;
+    END;
+    CREATE TRIGGER IF NOT EXISTS notify_consultation AFTER INSERT ON consultations
+    BEGIN
+      INSERT INTO inbox_notices(kind,event_key,recipient)
+        SELECT 'assign', NEW.id, user_id FROM staff_roles WHERE role='assign';
+      INSERT INTO inbox_notices(kind,event_key,recipient)
+        SELECT 'receipt', NEW.id, a.owner_id FROM applications a JOIN plan_versions p
+          ON a.id=p.application_id WHERE p.id=NEW.plan_id;
+    END;
+    CREATE TRIGGER IF NOT EXISTS notify_investment AFTER INSERT ON investment_requests
+    BEGIN
+      INSERT INTO inbox_notices(kind,event_key,recipient)
+        SELECT 'invest', NEW.id, user_id FROM staff_roles WHERE role='invest';
+    END;
     CREATE VIEW IF NOT EXISTS current_applications AS
       SELECT a.id,a.owner_id,a.edition,a.company_id,a.revision,e.version,e.status,e.created_at,s.profile
       FROM applications a JOIN events e ON e.application_id=a.id AND a.revision=e.revision

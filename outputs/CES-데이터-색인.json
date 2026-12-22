@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-15T03:09:41+09:00",
+  "as_of": "2026-12-22T14:08:35+09:00",
   "purpose": "서비스를 설계할 때 어느 원장과 수집 계획을 참조할지 찾는 내부 색인. 경로는 outputs 기준. 업무 데이터의 원본은 각 원장.",
   "datasets": [
     {
@@ -19,22 +19,26 @@
       "id": "assignments",
       "label": "부스·회의실 배정",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/전시사명부.json",
+      "file": "CES2027-갱신-20261222/전시사명부.json",
       "collection": "exhibitors[].locations[]",
-      "count": 4824,
+      "count": 4825,
       "unit": "등록 ID와 장소의 배정 한 건",
       "lookup_by": "연도 + 등록 ID + 지도 영역 + 부스·회의실 원문",
       "used_by": "부스 위치·지역별 방문 묶음",
-      "limit": "부스 출입면·통로 연결·보행시간은 별도 근거 필요.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "limit": "배정 원문 이력 포함. hold_location이 참인 34건은 서비스용 위치에서 제외합니다. 통로와 실제 이동시간은 미확인입니다.",
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "occurrences",
       "label": "방문 활동",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/방문활동.json",
+      "file": "CES2027-갱신-20261222/방문활동.json",
       "collection": "activities",
-      "count": 401,
+      "count": 465,
       "unit": "시간이 정해진 활동 한 회차",
       "lookup_by": "회차 ID",
       "used_by": "당일 후보·일정·비용·방문 이유",
@@ -42,27 +46,32 @@
       "evidence_reference": "데이터 출처.md#review-20261214",
       "evidence_references": [
         "데이터 출처.md#review-20261214",
-        "데이터 출처.md#track-link-20261214"
+        "데이터 출처.md#track-link-20261214",
+        "데이터 출처.md#ces-final-20261222"
       ]
     },
     {
       "id": "pass_prices",
       "label": "패스 정가",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/입장상품과할인.json",
+      "file": "CES2027-갱신-20261222/입장상품과할인.json",
       "collection": "public_prices",
       "count": 2,
       "unit": "가격 적용 기간",
       "lookup_by": "상품 + 구매일",
       "used_by": "비용 비교",
       "limit": "정가는 결제 영수증과 구별.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "tracks",
       "label": "유료 트랙",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/입장상품과할인.json",
+      "file": "CES2027-갱신-20261222/입장상품과할인.json",
       "collection": "tracks",
       "count": 19,
       "unit": "유료 트랙 상품 한 개",
@@ -72,47 +81,60 @@
       "evidence_reference": "데이터 출처.md#review-20261214",
       "evidence_references": [
         "데이터 출처.md#review-20261214",
-        "데이터 출처.md#track-link-20261214"
+        "데이터 출처.md#track-link-20261214",
+        "데이터 출처.md#ces-final-20261222"
       ]
     },
     {
       "id": "offers",
       "label": "할인·구매 경로 요약",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/입장상품과할인.json",
+      "file": "CES2027-갱신-20261222/입장상품과할인.json",
       "collection": "routes",
       "count": 5,
       "unit": "등록 경로 한 개",
       "lookup_by": "경로명 + 적용 조건",
       "used_by": "예산 비교",
       "limit": "할인 근거는 같은 파일의 discount_evidence. 좌석·할인 중복 미확인.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "hours",
       "label": "행사 운영시간",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/운영시간과배지.json",
+      "file": "CES2027-갱신-20261222/운영시간과배지.json",
       "collection": "dates_and_hours",
       "count": 30,
       "unit": "날짜 × 프로그램",
       "lookup_by": "날짜 + 프로그램",
       "used_by": "부스 방문 가능 시간의 상한 검토",
       "limit": "개별 기업의 상주·미팅 가능 여부는 미확인.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "badge",
       "label": "배지·지원 창구",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/운영시간과배지.json",
+      "file": "CES2027-갱신-20261222/운영시간과배지.json",
       "collection": "badges",
       "count": 280,
       "unit": "서비스 × 지점 × 날짜",
       "lookup_by": "서비스 + 건물 + 세부 장소 + 날짜",
       "used_by": "첫 방문 전 준비·경로",
       "limit": "웹·전단의 충돌 및 지점에만 있는 표기로 구분.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "movement",
@@ -131,120 +153,152 @@
       "id": "mapped_booths",
       "label": "전시사 배정과 도면 대조",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/목적지-대조.json",
+      "file": "CES2027-갱신-20261222/목적지-대조.json",
       "collection": "assignments",
-      "count": 4824,
+      "count": 4825,
       "unit": "위치 배정 한 건",
       "lookup_by": "전시 등록 ID + 지도 영역 + 위치 원문",
       "used_by": "도면상 목적지 찾기",
-      "limit": "위치 미기재 ID는 같은 파일의 unassigned_exhibitor_ids.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "limit": "배정 원문 이력 포함. hold_location이 참인 34건은 서비스용 위치에서 제외합니다. 통로와 실제 이동시간은 미확인입니다.",
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "mapped_activities",
       "label": "회차별 목적지 대조",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/목적지-대조.json",
+      "file": "CES2027-갱신-20261222/목적지-대조.json",
       "collection": "activities",
-      "count": 401,
+      "count": 465,
       "unit": "회차 한 건",
       "lookup_by": "방문 활동 원장의 회차 ID",
       "used_by": "세션의 층·장소 확인",
       "limit": "층 상충이나 위치 미공개는 hold_location 참조.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "tech_express",
       "label": "9번 셔틀 일반 운행",
       "status": "수집됨",
-      "file": "CES2027-동선-20261207/교통-좌표-출처.json",
+      "file": "CES2027-갱신-20261222/교통-좌표-출처.json",
       "collection": "shuttle.regular_hours",
       "count": 3,
       "unit": "같은 운행시간이 적용되는 날짜 묶음",
       "lookup_by": "탑승일이 dates에 포함되는 행. 양쪽 승차 위치는 shuttle.ends",
       "used_by": "권역 간 이동",
       "limit": "배차는 shuttle.headway_minutes, 주행은 shuttle.ride_duration_minutes.",
-      "evidence_reference": "데이터 출처.md#lookup-transit"
+      "evidence_reference": "데이터 출처.md#lookup-transit",
+      "evidence_references": [
+        "데이터 출처.md#lookup-transit",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "hotel_windows",
       "label": "호텔 셔틀 운행",
       "status": "수집됨",
-      "file": "CES2027-동선-20261207/교통-좌표-출처.json",
+      "file": "CES2027-갱신-20261222/교통-좌표-출처.json",
       "collection": "hotel_service_windows",
       "count": 76,
       "unit": "노선·일자·방향별 운행 구간",
       "lookup_by": "route + date + service. 같은 route의 hotel_routes에서 승차 지점 확인",
       "used_by": "호텔 출발·복귀",
       "limit": "PDF의 일반 운행표. 미디어 셔틀 시간은 media_shuttle로 별도 조회.",
-      "evidence_reference": "데이터 출처.md#lookup-transit"
+      "evidence_reference": "데이터 출처.md#lookup-transit",
+      "evidence_references": [
+        "데이터 출처.md#lookup-transit",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "loop_hours",
       "label": "Loop 운행",
       "status": "수집됨",
-      "file": "CES2027-동선-20261207/교통-좌표-출처.json",
+      "file": "CES2027-갱신-20261222/교통-좌표-출처.json",
       "collection": "loop.hours",
       "count": 3,
       "unit": "운영사 노선 그룹의 날짜 묶음",
       "lookup_by": "탑승일이 dates에 포함되는 행. loop.operator_group 확인",
       "used_by": "홀 간 이동",
       "limit": "해당 그룹 시간이며 특정 역 운영·대기시간은 미확인.",
-      "evidence_reference": "데이터 출처.md#lookup-transit"
+      "evidence_reference": "데이터 출처.md#lookup-transit",
+      "evidence_references": [
+        "데이터 출처.md#lookup-transit",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "public_map_points",
       "label": "공개 지도 좌표",
       "status": "수집됨",
-      "file": "CES2027-동선-20261207/교통-좌표-출처.json",
+      "file": "CES2027-갱신-20261222/교통-좌표-출처.json",
       "collection": "osm_points",
       "count": 13,
       "unit": "지도 객체 한 개",
       "lookup_by": "source의 OpenStreetMap 객체 유형·ID와 대상 시설",
       "used_by": "출입구·교통시설 위치 확인",
       "limit": "9번 셔틀 승차점이나 현장 개방 여부를 대신하지 않음.",
-      "evidence_reference": "데이터 출처.md#lookup-route"
+      "evidence_reference": "데이터 출처.md#lookup-route",
+      "evidence_references": [
+        "데이터 출처.md#lookup-route",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "discount_evidence",
       "label": "할인별 적용 근거",
       "status": "수집됨",
-      "file": "CES2027-갱신-20261214/입장상품과할인.json",
+      "file": "CES2027-갱신-20261222/입장상품과할인.json",
       "collection": "discount_evidence",
-      "count": 9,
+      "count": 10,
       "unit": "혜택별 근거 한 건",
       "lookup_by": "상품·혜택별 조건과 적용 날짜, 행별 sources",
       "used_by": "할인·마감 재확인",
       "limit": "유효 기간과 보유 자격 확인.",
-      "evidence_reference": "데이터 출처.md#review-20261214"
+      "evidence_reference": "데이터 출처.md#review-20261214",
+      "evidence_references": [
+        "데이터 출처.md#review-20261214",
+        "데이터 출처.md#ces-final-20261222"
+      ]
     },
     {
       "id": "company_evidence_2027",
       "label": "기업별 제품·현장 활동·미팅 근거",
-      "status": "2026-12-15 · 등록별 출처 및 역할 검토",
-      "file": "CES2027-갱신-20261214/기업근거.json",
+      "status": "2026-12-22 · 기존 상세 원장 및 주요 추천 기업의 현장·제품 근거 표본 대조",
+      "file": "CES2027-갱신-20261222/기업근거.json",
       "collection": "companies",
-      "count": 697,
+      "count": 1545,
       "unit": "전시 등록 ID",
       "lookup_by": "exhibitor_id, occurrence_refs[].id",
       "used_by": "회사별 방문 이유와 문의 안내",
       "limit": "사전 발표·공개 요청 경로만 검토. 실제 시연·예약 이행은 미확인.",
       "evidence_reference": "데이터 출처.md#company-review-20261215",
       "evidence_references": [
+        "데이터 출처.md#company-review-20261215",
         "데이터 출처.md#companies-05",
         "데이터 출처.md#companies-06",
         "데이터 출처.md#company-review-20261212",
         "데이터 출처.md#review-20261214",
         "데이터 출처.md#evidence-20261214",
         "데이터 출처.md#business-20261214",
-        "데이터 출처.md#company-review-20261215"
+        "데이터 출처.md#source-review-1215",
+        "데이터 출처.md#trade-application-1215",
+        "데이터 출처.md#profile-sweep-1215",
+        "데이터 출처.md#ces-final-20261222"
       ]
     },
     {
       "id": "company_profiles_2027",
       "label": "전시사 프로필 1차 조사 범위",
       "status": "2026-12-15 · 등록별 출처 및 역할 검토",
-      "file": "CES2027-갱신-20261214/기업근거.json",
+      "file": "CES2027-갱신-20261222/기업근거.json",
       "collection": "profiles",
       "count": 4259,
       "unit": "전시 등록 ID",
@@ -253,20 +307,21 @@
       "limit": "자기기재 주제의 표본. 기업 공급 역할·현장 시연을 확정하지 않음.",
       "evidence_reference": "데이터 출처.md#company-review-20261215",
       "evidence_references": [
+        "데이터 출처.md#company-review-20261215",
         "데이터 출처.md#companies-05",
         "데이터 출처.md#companies-06",
         "데이터 출처.md#company-review-20261212",
         "데이터 출처.md#review-20261214",
         "데이터 출처.md#evidence-20261214",
         "데이터 출처.md#business-20261214",
-        "데이터 출처.md#company-review-20261215"
+        "데이터 출처.md#ces-final-20261222"
       ]
     },
     {
       "id": "pavilion_lists_2027",
       "label": "일본·네덜란드 공동관 명단",
       "status": "1·2차 수집",
-      "file": "CES2027-갱신-20261214/기업근거.json",
+      "file": "CES2027-갱신-20261222/기업근거.json",
       "collection": "pavilion_rosters",
       "count": 75,
       "unit": "주최자 명단 행",
@@ -275,8 +330,10 @@
       "limit": "ID가 비어 있으면 명부 연결 미확인. 공동관 명단만으로도 제품 시연을 입증할 수 없음.",
       "evidence_reference": "데이터 출처.md#review-20261214",
       "evidence_references": [
+        "데이터 출처.md#review-20261214",
         "데이터 출처.md#companies-05",
-        "데이터 출처.md#companies-06"
+        "데이터 출처.md#companies-06",
+        "데이터 출처.md#ces-final-20261222"
       ]
     },
     {
@@ -304,6 +361,32 @@
       "used_by": "공개 기업 소개와 도메인 검토 후보",
       "limit": "제품·역할·참가·판매·현장 활동에 대한 개별 검증 전 자료. 상업적 이용 범위 확인 전.",
       "evidence_reference": "데이터 출처.md#profile-survey-20261215"
+    },
+    {
+      "id": "exhibitor_census_progress_20261215",
+      "label": "CES 2027 기업 전수 탐색 진행표",
+      "status": "기존 자료 전수 대조 · 개별 확인 진행",
+      "file": "CES2027-기업전수탐색-20261215/집계.json",
+      "collection": "stage_states",
+      "count": 5,
+      "unit": "검토 항목별 진행 집계",
+      "lookup_by": "등록별-진행표.jsonl의 exhibitor_id",
+      "used_by": "데이터 검토와 재개",
+      "limit": "단서와 확인 여부 기록. 추천 계산에는 미반영.",
+      "evidence_reference": "데이터 출처.md#exhibitor-census-20261215"
+    },
+    {
+      "id": "exhibitor_external_domain_census_20261215",
+      "label": "CES 2027 공식 사이트 탐색과 원문 대조",
+      "status": "등록 기재 도메인 전수 탐색 · 확인 근거와 보류 기록",
+      "file": "CES2027-기업전수탐색-20261215/공식도메인-집계.json",
+      "collection": "registration_statuses",
+      "count": 6,
+      "unit": "등록별 조사 상태",
+      "lookup_by": "도메인별-등록-진행.jsonl의 exhibitor_id 및 공식도메인-조회.jsonl의 domain",
+      "used_by": "데이터 검토와 개별 원문 검증 재개",
+      "limit": "자동 탐색은 추가 검토용입니다. 원문별 제한과 상업적 이용 범위 확인이 필요합니다.",
+      "evidence_reference": "데이터 출처.md#external-domain-census-20261215"
     }
   ],
   "planned": [

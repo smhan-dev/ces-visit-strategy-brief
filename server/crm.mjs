@@ -25,8 +25,9 @@ function queue(db, user, invest, id = null) {
     .prepare(
       `SELECT ${key} AS id,a.company_id AS companyId,
       json_extract(s.profile,'$.company') AS company,
+      ${invest ? '' : "json_extract(s.profile,'$.person') AS person,json_extract(s.profile,'$.email') AS email,"}
       ${invest ? 'i.requested_at' : 'c.created_at'} AS createdAt,
-      COALESCE(e.stage,?) AS stage,e.owner_id AS ownerId,u.email AS owner,
+      COALESCE(e.stage,?) AS stage,active.user_id AS ownerId,u.email AS owner,
       COALESCE(e.next_date,'') AS date,COALESCE(e.action,'') AS action,
       COALESCE(e.revision,0) AS revision,COALESCE(e.interest,'unset') AS interest
     FROM consultations c JOIN plan_versions p ON p.id=c.plan_id
@@ -34,11 +35,12 @@ function queue(db, user, invest, id = null) {
     JOIN submissions s ON s.application_id=p.application_id AND s.version=p.version
     ${invest ? 'JOIN investment_requests i ON i.consultation_id=c.id AND i.withdrawn_at IS NULL' : ''}
     LEFT JOIN case_events e ON e.rowid=(SELECT rowid FROM case_events WHERE ${column}=${key} ORDER BY revision DESC LIMIT 1)
-    LEFT JOIN users u ON u.id=e.owner_id
-    WHERE (? OR e.owner_id=?) AND (? IS NULL OR ${key}=?)
+    LEFT JOIN staff_roles active ON active.user_id=e.owner_id AND active.role=?
+    LEFT JOIN users u ON u.id=active.user_id
+    WHERE (? OR active.user_id=?) AND (? IS NULL OR ${key}=?)
     ORDER BY createdAt DESC,${key}`,
     )
-    .all(invest ? 'lead' : 'new', Number(all), user.id, id, id);
+    .all(invest ? 'lead' : 'new', invest ? 'invest' : 'consult', Number(all), user.id, id, id);
 }
 
 function detail(db, user, invest, id) {
@@ -64,7 +66,15 @@ function detail(db, user, invest, id) {
     return {
       ...entry,
       history,
-      investment: { businesses, stage, website, overseas, requestedAt: entry.createdAt },
+      investment: {
+        businesses: businesses.map(({ id, sector, roles, item, otherItems, related, production }) => ({
+          id, sector, roles, item, otherItems, related, production,
+        })),
+        stage,
+        website,
+        overseas,
+        requestedAt: entry.createdAt,
+      },
     };
   }
   const row = db

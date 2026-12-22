@@ -1,6 +1,7 @@
 import { randomUUID, createHash } from 'node:crypto';
 import { current } from './applications.mjs';
-import { courseLabels } from '../src/api/contracts.ts';
+import { acceptedJobs, courseLabels } from '../src/api/contracts.ts';
+import { isValidHHMM } from '../src/engine/time.ts';
 import { Problem, only, invalid, transaction } from './database.mjs';
 
 export const goals = {
@@ -33,6 +34,49 @@ function list(value, max) {
   if (value !== undefined && (!Array.isArray(value) || value.length > max)) invalid('request');
   return value ?? [];
 }
+function validateBlockedTimes(blockedTimes, days) {
+  if (!Array.isArray(blockedTimes) || blockedTimes.length > 12)
+    invalid('blockedTimes', '방문이 어려운 시간은 12개까지 입력할 수 있습니다.');
+  for (const window of blockedTimes) {
+    only(window, ['date', 'start', 'end']);
+    const day = days.find(({ date }) => date === window.date);
+    if (
+      !day ||
+      typeof window.start !== 'string' || !isValidHHMM(window.start) ||
+      typeof window.end !== 'string' || !isValidHHMM(window.end) ||
+      window.start >= window.end ||
+      window.start < (day.availStart ?? '00:00') ||
+      window.end > (day.availEnd ?? '23:59')
+    )
+      invalid('blockedTimes', '고정 방문일의 방문 가능 시간 안에서 시작·종료 시각을 확인하십시오.');
+  }
+}
+
+function validateVisitContext(input) {
+  only(input, ['partySize', 'attendeeRoles', 'firstVisit', 'totalBudgetUsd', 'lodging', 'support', 'note']);
+  const { partySize, attendeeRoles, firstVisit, totalBudgetUsd } = input;
+  if (
+    !Number.isInteger(partySize) || partySize < 1 || partySize > 100 ||
+    !Array.isArray(attendeeRoles) || new Set(attendeeRoles).size !== attendeeRoles.length ||
+    attendeeRoles.some((role) => !acceptedJobs.includes(role)) ||
+    !['yes', 'no', 'unknown'].includes(firstVisit)
+  )
+    invalid('visitContext', '참관 인원, 참가자 역할 및 첫 방문 여부를 확인하십시오.');
+  if (totalBudgetUsd !== undefined &&
+      (!Number.isFinite(totalBudgetUsd) || totalBudgetUsd < 0 || totalBudgetUsd > 100_000_000))
+    invalid('visitContext', '출장 전체 예산은 0달러부터 1억 달러까지 입력할 수 있습니다.');
+  const context = { partySize, attendeeRoles, firstVisit };
+  if (totalBudgetUsd !== undefined) context.totalBudgetUsd = totalBudgetUsd;
+  for (const [field, max] of Object.entries({ lodging: 120, support: 300, note: 600 })) {
+    const value = input[field];
+    if (value === undefined) continue;
+    if (typeof value !== 'string' || value.length > max)
+      invalid('visitContext', '숙소, 동행 지원 및 추가 요청의 입력 길이를 확인하십시오.');
+    context[field] = value.trim();
+  }
+  return context;
+}
+
 function validate(q, profile) {
   only(q, [
     'requestId',
@@ -40,6 +84,8 @@ function validate(q, profile) {
     'primary',
     'additional',
     'visitDays',
+    'blockedTimes',
+    'visitContext',
     'desiredDays',
     'registrationDate',
     'heldPass',
@@ -110,7 +156,9 @@ function validate(q, profile) {
     }
   }
   for (const window of list(q.externalWindows, 8)) only(window, ['activityId', 'start', 'end']);
-  for (const day of list(q.visitDays, 6)) only(day, ['date', 'availStart', 'availEnd']);
+  const days = list(q.visitDays, 6);
+  for (const day of days) only(day, ['date', 'availStart', 'availEnd']);
+  if (q.blockedTimes !== undefined) validateBlockedTimes(q.blockedTimes, days);
   for (const t of list(q.targets, 60)) {
     only(t, ['kind', 'priority', 'refId']);
     if (typeof t.refId !== 'string' || t.refId.length > 240) invalid('targets');
@@ -125,6 +173,7 @@ function validate(q, profile) {
   ]) {
     if (list(q[field], 500).some((v) => typeof v !== 'string' || v.length > 240)) invalid(field);
   }
+  return q.visitContext === undefined ? undefined : validateVisitContext(q.visitContext);
 }
 
 // Materialize the selected itinerary once from the same compiled engine as the customer.
@@ -135,13 +184,15 @@ export async function saveVersion(db, user, body, calculate, recheck) {
   if (app.id !== body.applicationId || app.version !== body.version) stale();
   const profile = JSON.parse(app.profile);
   const q = body.request;
-  validate(q, profile);
+  const visitContext = validate(q, profile);
   const hash = createHash('sha256').update(JSON.stringify(body)).digest('hex');
   const existing = db
     .prepare('SELECT id FROM plan_versions WHERE application_id=? AND version=? AND fingerprint=?')
     .get(app.id, app.version, hash);
   if (existing) return { id: existing.id };
-  const result = await calculate({ request: q, optionId: body.optionId });
+  // Keep consultation information, including the total travel budget, outside the itinerary engine.
+  const { visitContext: _visitContext, ...planningRequest } = q;
+  const result = await calculate({ request: planningRequest, optionId: body.optionId });
   const id = randomUUID();
   const createdAt = new Date().toISOString();
   const snapshot = {
@@ -151,6 +202,8 @@ export async function saveVersion(db, user, body, calculate, recheck) {
     version: app.version,
     company: profile.company,
     ...result,
+    ...(visitContext === undefined ? {} : { visitContext }),
+    ...(q.blockedTimes === undefined ? {} : { blockedTimes: q.blockedTimes }),
   };
   return transaction(db, () => {
     recheck();
@@ -165,7 +218,7 @@ export async function saveVersion(db, user, body, calculate, recheck) {
       app.id,
       app.version,
       hash,
-      JSON.stringify(q),
+      JSON.stringify(planningRequest),
       JSON.stringify(snapshot),
       createdAt,
     );

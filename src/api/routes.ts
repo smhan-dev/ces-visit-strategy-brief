@@ -1,5 +1,5 @@
 import type { View } from '../router.js';
-import { getActiveSlot, scopeDraft } from '../store.js';
+import { getActiveSlot, scopeDraft, setActiveSlot } from '../store.js';
 import { api, RequestError, setApprovedProfile, errorText } from './client.js';
 import type { Account, CustomerHistory, Application } from './contracts.js';
 import { workspace } from '../operator/workspace.js';
@@ -8,10 +8,12 @@ import { customerPortal } from '../ui/applicationPortal.js';
 import { failure, login } from '../ui/session.js';
 import { h } from '../ui/dom.js';
 
-const privatePaths = ['/brief', '/purpose', '/recommend', '/booths', '/routes', '/compare', '/plan'];
+const privatePaths = ['/brief', '/purpose', '/review', '/recommend', '/booths', '/routes', '/compare', '/plan'];
 export async function beforePortalView(path: string, view: View): Promise<View | undefined> {
   setApprovedProfile(null);
   const operator = path === '/operator' || path.startsWith('/operator/');
+  // A public example can be viewed, but starting or editing a customer's plan requires approval.
+  if (['/purpose', '/brief', '/review', '/booths'].includes(path)) setActiveSlot('own');
   if (
     !operator &&
     path !== '/consult' &&

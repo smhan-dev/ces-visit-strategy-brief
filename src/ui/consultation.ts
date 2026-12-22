@@ -195,7 +195,7 @@ export const consultView: View = (ctx) => {
   if (!demo())
     return frame(
       '상담 안내',
-      '상담 접수는 로컬 미리보기에서 체험할 수 있습니다.',
+      '현재 온라인 상담 신청을 받을 수 없습니다.',
       link('/plan', '최종 방문안'),
     );
   const chosen = read('selection');
@@ -311,11 +311,9 @@ export interface AccessRequest {
   history?: string[];
 }
 const accessKey = 'ces2027-access';
-export function isSharedPreview() {
-  return window.location.origin === 'https://bnp-ces-2027-visit-preview.smhan225.chatgpt.site';
-}
+// Only the local browser tests opt into simulated applications and consultations.
 export function demo() {
-  return !serverMode && (isLocalDemo() || isSharedPreview());
+  return !serverMode && isLocalDemo() && Reflect.get(window, '__CES_TEST_FORMS__') === true;
 }
 export function accessRequest() {
   const a = read(accessKey) as AccessRequest | null;
@@ -327,6 +325,19 @@ export function accessRequest() {
     ? a
     : null;
 }
+export function plannerProfile(): Profile | null {
+  if (getActiveSlot() !== 'visit-example') return approvedProfile();
+  return {
+    ...blank('한빛로보틱스 (가상)'),
+    job: '사업개발',
+    businesses: [{
+      id: 'visit-example', sector: 'S03', item: 'P041', roles: ['R01'],
+      description: '물류센터에서 사용하는 운반 로봇을 개발합니다.',
+      otherItems: [], related: [], production: '',
+    }],
+  };
+}
+
 export function approvedProfile() {
   if (serverMode) return getActiveSlot()==='own' ? getApprovedProfile() : null;
   const r = accessRequest();
@@ -398,11 +409,12 @@ export function change(a: AccessRequest, status: AccessRequest['status'], reason
   write(accessKey, { ...a, status, reason, history });
 }
 export const applicationView: View = (ctx) => {
+  setActiveSlot('own');
   if (!demo())
     return frame(
       '방문 계획 신청',
-      '현재 기업 신청은 운영 준비 중입니다.',
-      link('/example', '방문안 예시 보기'),
+      '현재 온라인 신청을 받을 수 없습니다. 방문안 예시에서 일정과 패스별 입장비를 확인할 수 있습니다.',
+      link('/visit-example', '방문안 예시 보기'),
     );
   const a = accessRequest();
   const reload = () => ctx.rerender({ focusMain: true });
@@ -480,11 +492,11 @@ export const applicationView: View = (ctx) => {
   if (a.status === 'approved') {
     actions.append(
       button(
-        '방문 조건 입력',
+        a.profile ? '방문 목적 입력' : '방문 조건 입력',
         () => {
           setActiveSlot('own');
-          setStep(2);
-          ctx.navigate('/brief');
+          setStep(a.profile ? 1 : 2);
+          ctx.navigate(a.profile ? '/purpose' : '/brief');
         },
         true,
       ),
@@ -548,7 +560,7 @@ export const applicationView: View = (ctx) => {
     h(
       'div',
       { class: 'application-demo' },
-      link('/vehicles', '공개 방문안 예시'),
+      link('/visit-example', '공개 방문안 예시'),
       link('/operator', '운영자 승인 미리보기'),
     ),
   );

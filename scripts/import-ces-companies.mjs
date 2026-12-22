@@ -1,7 +1,7 @@
 import {emitFacts} from './ces-facts-output.mjs';
 // Usage: node scripts/import-ces-companies.mjs <기업근거.json> <전시사명부.json>
 import fs from 'node:fs';
-import {activeCompanies, ledgerPath, registration, directory as current} from './current-ces-directory.mjs';
+import {visitCompanies, ledgerPath, registration, directory as current} from './current-ces-directory.mjs';
 const [factsPath = ledgerPath('company_evidence_2027'), directoryPath = ledgerPath('assignments')] = process.argv.slice(2);
 const ledger = JSON.parse(fs.readFileSync(factsPath, 'utf8'));
 const directory = JSON.parse(fs.readFileSync(directoryPath, 'utf8'));
@@ -51,7 +51,7 @@ function roleFields(row) {
   });
   return {reviewedCapabilities};
 }
-const rows = activeCompanies(ledger).map((row) => {
+const rows = visitCompanies(ledger).map((row) => {
   const id = row.exhibitor_id;
   const reg = byId.get(id);
   // Registration and assignment snapshots have independent refresh dates.
@@ -66,10 +66,11 @@ const rows = activeCompanies(ledger).map((row) => {
   return {
     id,
     name: row.name,
+    ...(row.directory_only ? {directoryOnly:true} : {}),
     categories: registration(id)?.categories ?? [],
     directory: row.directory_url,
     checked: row.checked_at.slice(0, 10),
-    locations: (reg?.locations ?? []).map((location) =>
+    locations: (reg?.locations ?? []).filter(location => !location.hold_location).map((location) =>
       [location.site, location.booth_or_room].filter(Boolean).join(' · '),
     ),
     product: evidence(row.product_or_role),
@@ -85,7 +86,17 @@ const text =
   JSON.stringify(ledger.checked + ' / 명부 ' + current.checked.slice(0, 10)) +
   ';\nexport const reviewedProducts: Readonly<Record<string, string[]>> = ' +
   JSON.stringify(reviewedProducts, null, 2) +
-  ';\nexport const companies = ' +
-  JSON.stringify(rows, null, 2) +
+  `;
+type DirectoryRow = Omit<import('../../engine/companyMatch.js').CompanyRegistration, 'capabilities'> & {
+  categories: string[];
+  directoryOnly?: boolean;
+  business: import('../../engine/companyMatch.js').Evidence | null;
+  reviewedCapabilities?: unknown[];
+};
+export const companies: DirectoryRow[] = [];` +
+  // Bound TypeScript's inferred union size as the exhibition directory grows.
+  Array.from({length: Math.ceil(rows.length / 200)}, (_, i) =>
+    '\ncompanies.push(...(' + JSON.stringify(rows.slice(i*200, i*200+200), null, 2) + ' satisfies DirectoryRow[]))'
+  ).join(';') +
   ';\n';
 emitFacts('companyFacts.ts', text);

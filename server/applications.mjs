@@ -1,5 +1,5 @@
 import { randomUUID, createHash } from 'node:crypto';
-import { fieldNames, profileChoices } from '../src/api/contracts.ts';
+import { acceptedJobs, fieldNames, profileChoices } from '../src/api/contracts.ts';
 import { profileVocabulary as vocabulary } from '../src/headless/profile.ts';
 import { menus } from '../src/data/profileMenus.ts';
 import { invalid, only, Problem, transaction } from './database.mjs';
@@ -29,14 +29,33 @@ function codes(items, options, field) {
   return items;
 }
 
-function profileOf(input, email) {
+function profileOf(input, email, previous) {
   only(input, ['email', ...Object.keys(fieldNames)]);
   if (emailOf(input.email) !== email) invalid('email', '본인 인증을 마친 주소로 신청하십시오.');
+  const requireDetails = !previous ||
+    Boolean(previous.position && previous.customerGroups?.length && previous.businesses.every((b) => b.description));
+  const details = {};
+  for (const [field, max] of Object.entries({ englishName: 120, position: 80, phone: 40, technology: 400, regions: 200 })) {
+    const required = requireDetails && field === 'position';
+    if (input[field] !== undefined || required)
+      details[field] = string(input[field], field, max, required);
+  }
+  if (input.customerGroups !== undefined || requireDetails) {
+    const groups = input.customerGroups;
+    if (
+      !Array.isArray(groups) ||
+      (requireDetails && !groups.length) ||
+      new Set(groups).size !== groups.length ||
+      groups.some((group) => !profileChoices.customerGroups.includes(group))
+    )
+      invalid('customerGroups', '주요 고객군을 확인하십시오.');
+    details.customerGroups = groups;
+  }
   if (!Array.isArray(input.businesses) || !input.businesses.length || input.businesses.length > 30)
     invalid('businesses');
   const ids = new Set();
   const businesses = input.businesses.map((b) => {
-    only(b, ['id', 'sector', 'roles', 'item', 'otherItems', 'related', 'production']);
+    only(b, ['id', 'sector', 'roles', 'item', 'otherItems', 'related', 'production', 'description']);
     if (typeof b.id !== 'string' || !uuid.test(b.id) || ids.has(b.id)) invalid('businesses');
     ids.add(b.id);
     codes([b.sector], { ...vocabulary.sectors, ...vocabulary.exceptionOptions.sector }, 'businesses');
@@ -56,16 +75,22 @@ function profileOf(input, email) {
       b.roles.includes('R02') ? menus.detailWhenNeeded.manufactureFor : [''],
       'businesses',
     );
-    return b;
+    return b.description === undefined && !requireDetails
+      ? b
+      : { ...b, description: string(b.description, 'businesses', 500, requireDetails) };
   });
   const website = string(input.website, 'website', 300, false);
-  if (website && (!URL.canParse(website) || !['https:', 'http:'].includes(new URL(website).protocol)))
-    invalid('website', '홈페이지 주소를 확인하십시오.');
+  if (website) {
+    const url = URL.parse(website);
+    if (!url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password)
+      invalid('website', '로그인 정보가 없는 홈페이지 또는 소개서 주소를 입력하십시오.');
+  }
   return {
+    ...details,
     email,
     company: string(input.company, 'company', 60),
     person: string(input.person, 'person', 80),
-    job: choice(input.job, profileChoices.jobs, 'job'),
+    job: choice(input.job, acceptedJobs, 'job'),
     stage: choice(input.stage, profileChoices.stages, 'stage'),
     overseas: choice(input.overseas, ['', ...profileChoices.overseas], 'overseas'),
     businesses,
@@ -127,9 +152,13 @@ export function application(db, account, id, admin = false) {
 export function listApplications(db) {
   return db
     .prepare(
-      `SELECT id,revision,status,created_at AS createdAt,
-      json_extract(profile,'$.company') AS company,json_extract(profile,'$.person') AS person
-      FROM current_applications WHERE edition=? ORDER BY created_at DESC,id`,
+      `SELECT a.id,a.revision,a.version,a.status,a.created_at AS createdAt,o.delivery,
+      json_extract(a.profile,'$.company') AS company,json_extract(a.profile,'$.person') AS person,
+      json_extract(a.profile,'$.email') AS email
+      FROM current_applications a JOIN outbox o ON o.application_id=a.id AND o.revision=a.revision
+      WHERE a.edition=?
+      ORDER BY CASE a.status WHEN 'pending' THEN 0 WHEN 'hold' THEN 1 ELSE 2 END,
+        CASE WHEN a.status IN ('pending','hold') THEN a.created_at END, a.created_at DESC,a.id`,
     )
     .all(edition);
 }
@@ -186,7 +215,8 @@ export function mutate(db, account, id, action, body, key) {
       only(body, ['editionId', 'expectedRevision', 'profile']);
       if (body.editionId !== edition) invalid('editionId');
       if (old?.status === 'rejected') throw stale();
-      const profile = profileOf(body.profile, account.email);
+      const previousProfile = old ? JSON.parse(old.profile) : null;
+      const profile = profileOf(body.profile, account.email, previousProfile);
       if (!old) {
         const company = randomUUID();
         db.prepare('INSERT INTO companies VALUES(?,?,?)').run(company, account.id, profile.company);
@@ -197,7 +227,7 @@ export function mutate(db, account, id, action, body, key) {
           company,
         );
       } else {
-        const renamed = profile.company !== JSON.parse(old.profile).company;
+        const renamed = profile.company !== previousProfile.company;
         if (
           renamed &&
           db.prepare("SELECT 1 FROM events WHERE application_id=? AND status='approved'").get(id)

@@ -21,6 +21,26 @@ export function rangeText(start: number, end: number): string {
   return `${toHHMM(start)}–${toHHMM(end)}`;
 }
 
+type TimeWindow = { start: number; end: number };
+
+/** Subtract ordered reservations from one calendar window. */
+export function freeTimeWindows(start: number, end: number, blocked: readonly TimeWindow[] = []): TimeWindow[] {
+  const windows: TimeWindow[] = [];
+  let cursor = start;
+  for (const time of blocked) {
+    if (time.end <= cursor) continue;
+    if (time.start >= end) break;
+    if (cursor < time.start) windows.push({ start: cursor, end: time.start });
+    cursor = time.end;
+  }
+  if (cursor < end) windows.push({ start: cursor, end });
+  return windows;
+}
+
+export function overlappingTime(blocked: readonly TimeWindow[] | undefined, start: number, end: number) {
+  return blocked?.find(time => start < time.end && time.start < end);
+}
+
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function isIsoDate(s: string): boolean {

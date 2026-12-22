@@ -106,6 +106,29 @@ it('역할 철회 후 이전 하드코딩으로 복귀하지 않고 불완전한
   assert.throws(() => run({ version: { ...cesVersion, snapshot: 'stale' } }));
 });
 
+it('구형 보유권은 재확인을 안내하고 Standard 포함 발표와 다른 보유 트랙을 유지합니다', () => {
+  const ownedTracks = ['CONNECTIONS Summit: Business of Smart Home', 'Health', 'Robotics'];
+  const change = { heldPass: 'standard' as const, targets: [session('session-ey-disposable-car')] };
+  const trip = run({ ...change, ownedTracks });
+  assert.equal(trip.recommendedPlanId, 'standard');
+  assert.equal(trip.plans.find(p => p.id === 'standard')!.price.confirmedUpper, 0);
+  assert.ok(trip.pendingChecks.some(p => p.reason.includes('CONNECTIONS Summit')));
+  assert.throws(() => run({ ...change, ownedTracks: ['Unknown Track'] }));
+});
+
+it('실제 영수증의 구 상품과 현행 Smart Home 보유권에 서로 다른 트랙 수를 적용합니다', () => {
+  const request = {visitDays: [{date:'2027-01-07' as const}], heldPass: 'standard' as const, targets: [session('CES27-94c4d97ea55dd0bd')]};
+  const legacy = run({...request, ownedTracks: ['Health','CONNECTIONS Summit: Business of Smart Home']});
+  const current = run({...request, ownedTracks: ['Health','Smart Home']});
+  assert.ok(legacy.plans.some(p => p.id === 'tracks' && p.pass));
+  assert.ok(legacy.pendingChecks.some(c => c.id === 'track/legacy-smart-home'));
+  const shortName = run({...request, ownedTracks: ['Health','CONNECTIONS Summit']});
+  assert.deepEqual(shortName.pendingChecks, legacy.pendingChecks);
+  assert.deepEqual(shortName.plans, legacy.plans);
+  assert.ok(!current.plans.some(p => p.id === 'tracks' && p.pass));
+  assert.ok(!current.pendingChecks.some(c => c.id === 'track/legacy-smart-home'));
+});
+
 it('공식 일정명과 판매 상품이 연결되지 않은 회차는 보유권이나 세 번째 트랙으로 계산하지 않습니다', () => {
   const unknown = programRows.filter((r) => r.track === 'Smart Home');
   assert.equal(unknown.length, 4);
@@ -114,7 +137,8 @@ it('공식 일정명과 판매 상품이 연결되지 않은 회차는 보유권
       .length,
     103,
   );
-  assert.ok(!CES_DATASET.tracks.some((t) => t.id === 'Smart Home'));
+  assert.ok(CES_DATASET.tracks.some((t) => t.id === 'Smart Home'));
+  assert.ok(unknown.every(row => row.trackProduct === null));
   const summit = 'CONNECTIONS Summit: Business of Smart Home';
   for (const r of unknown) {
     const targets = [session(r.id)];
@@ -299,4 +323,22 @@ it('구형 복수 목적 의뢰의 순위와 직접 선택한 회차 설명에�
   const stop = result.plans.flatMap(p => p.days[0]!.stops).find(s => s.occurrenceId === id);
   assert.ok(stop?.mismatch && stop.companyIds.length);
   assert.ok(stop.evidence.every(e => e.goal === 'activities'));
+});
+
+it('한 기업의 여러 유통 근거 중 요청 지역에 맞는 근거를 남기고 거래 확정은 보류합니다', () => {
+  const markets = [
+    {...claim, markets:['독일']},
+    {...claim, markets:['미국'], supportingRole:true},
+    {...claim, markets:[], supportingRole:true},
+  ];
+  for (const ordered of [markets, [...markets].reverse()]) {
+    const row = registrationFor({...company, reviewedCapabilities:ordered}, ['audio']);
+    const find = (requiredMarket: string) => matchCompanies({...CES_COMPANY_CATALOG,registrations:[row]}, {
+      edition:'ces-2027', product:'audio', goal:'distribute', description:'오디오', requiredMarket,
+    });
+    assert.equal(find('독일').priority.length,1);
+    assert.equal(find('미국').priority.length,0);
+    assert.deepEqual(find('미국').conditional[0]?.capability.markets,['미국']);
+    assert.deepEqual(find('일본').conditional[0]?.capability.markets,[]);
+  }
 });

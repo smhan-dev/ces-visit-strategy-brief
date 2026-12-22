@@ -1,5 +1,6 @@
 // 고객 화면과 운영자 화면이 공유하는 HTTP 계약입니다. 프로필은 신청 양식과 같은 자료형입니다.
 export interface BusinessProfile {
+  description?: string;
   id: string;
   sector: string;
   roles: string[];
@@ -9,6 +10,12 @@ export interface BusinessProfile {
   related: string[];
 }
 export interface Profile {
+  englishName?: string;
+  position?: string;
+  phone?: string;
+  technology?: string;
+  regions?: string;
+  customerGroups?: string[];
   company: string;
   person: string;
   email: string;
@@ -21,10 +28,18 @@ export interface Profile {
 }
 
 export const profileChoices = {
-  jobs: ['대표·경영', '사업개발·영업', '연구개발·기술', '전략·기획', '구매·조달', '투자', '기타'],
+  customerGroups: ['기업','소비자','공공기관','기타'],
+  jobs: ['대표·경영', '사업개발', '영업', '마케팅', '연구개발·기술', '전략·기획', '구매·조달', '투자', '기타'],
   stages: ['연구개발', '시제품 완성', '고객 실증', '출시·매출 발생', '사업 확장', '해당 없음'],
   overseas: ['국내 중심', '해외 진출 준비', '해외 실증·협의', '해외 매출', '해외 거점 운영 중'],
 };
+// An earlier answer does not tell us which of the two jobs the person performs.
+const legacyJob = '사업개발·영업';
+export const acceptedJobs = [...profileChoices.jobs, legacyJob];
+export function jobOptions(selected: readonly string[] = []) {
+  return selected.includes(legacyJob) ? acceptedJobs : profileChoices.jobs;
+}
+
 export const apiRoot = '/api/v1';
 export type Portal = 'customer' | 'operator';
 export const statusNames = {
@@ -38,6 +53,12 @@ export const statusNames = {
 export type Status = keyof typeof statusNames;
 export type Decision = 'approved' | 'revise' | 'hold' | 'rejected';
 export const fieldNames = {
+  englishName: '영문 기업명',
+  position: '소속 부서·직책',
+  phone: '연락처',
+  technology: '핵심 기술과 경쟁력',
+  regions: '주요 사업 지역',
+  customerGroups: '주요 고객군',
   company: '기업명',
   person: '신청자',
   job: '담당 업무',
@@ -80,6 +101,9 @@ export interface Account {
   application: Application | null;
 }
 export interface ApplicationRow {
+  version: number;
+  email: string;
+  delivery: ReviewFile['history'][number]['delivery'];
   id: string;
   company: string;
   person: string;
@@ -185,7 +209,21 @@ interface StoredExternalTicket {
   checked?: string;
 }
 
+export interface VisitContext {
+  partySize: number;
+  attendeeRoles: string[];
+  firstVisit: 'yes' | 'no' | 'unknown';
+  totalBudgetUsd?: number;
+  lodging?: string;
+  support?: string;
+  note?: string;
+}
+
+export interface BlockedTime { date: string; start: string; end: string }
+
 export interface PlanRecord {
+  visitContext?: VisitContext;
+  blockedTimes?: BlockedTime[];
   id: string;
   createdAt: string;
   applicationId: string;
@@ -254,6 +292,8 @@ export interface FollowUp {
   interest: keyof typeof interestLevels;
 }
 export interface CaseFile {
+  person?: string;
+  email?: string;
   id: string;
   companyId: string;
   company: string;

@@ -1,5 +1,5 @@
 import { appHref } from '../base.js';
-import { api, errorText } from '../api/client.js';
+import { api, errorText, RequestError } from '../api/client.js';
 import {
   caseStages,
   dealStages,
@@ -139,7 +139,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
   const list = h('div', { class: 'queue-list' });
   const panel = h('section', { class: 'queue-detail', 'aria-label': '처리 내역' });
   const layout = h('div', { class: 'queue-layout' }, list, panel);
-  const search = h('input', { type: 'search', placeholder: '기업명 검색', oninput: filter });
+  const search = h('input', { type: 'search', placeholder: invest ? '기업명 검색' : '기업명, 신청자 또는 이메일', oninput: filter });
   const stage = h(
     'select',
     { onchange: filter },
@@ -155,20 +155,34 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
     data.staff.filter((s) => s.id !== session.id).map((s) => h('option', { value: s.id }, s.email)),
   );
   const due = h('input', { type: 'checkbox', onchange: filter });
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+  const koreanDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' });
+  let today = koreanDate.format(new Date());
   const dueNow = (c: CaseFile) => c.date && c.date <= today && !['hold', 'closed', 'done'].includes(c.stage);
   let selected = '',
     generation = 0;
+  const nextWork = (entry: CaseFile) => {
+    if (dueNow(entry)) return 0;
+    if (!entry.ownerId && !['done', 'closed'].includes(entry.stage)) return 1;
+    return ['new', 'lead'].includes(entry.stage) ? 2 : 3;
+  };
+  const counts = h('div', { class: 'case-summary' });
   const rows = () =>
     data.items.filter(
       (c) =>
-        c.company.toLowerCase().includes(search.value.trim().toLowerCase()) &&
+        [c.company, c.person, c.email].some((value) => value?.toLowerCase().includes(search.value.trim().toLowerCase())) &&
         (!stage.value || stage.value === c.stage) &&
         (!due.checked || dueNow(c)) &&
         (!owner.value || (owner.value === 'mine' ? session.id : owner.value) === (c.ownerId ?? 'unassigned')),
-    );
+    ).sort((a, b) => nextWork(a) - nextWork(b) ||
+      (dueNow(a) && dueNow(b) ? a.date.localeCompare(b.date) : 0));
   function showList() {
     const matches = rows();
+    const newCount = data.items.filter((entry) => ['new', 'lead'].includes(entry.stage)).length;
+    counts.replaceChildren(
+      h('span', null, '신규 ', h('strong', null, newCount + '건')),
+      h('span', null, '미배정 ', h('strong', null, data.items.filter((entry) => !entry.ownerId).length + '건')),
+      h('span', null, '오늘까지 후속 업무 ', h('strong', null, data.items.filter(dueNow).length + '건')),
+    );
     list.replaceChildren(
       h('p', { class: 'queue-total' }, '검색 결과 ' + matches.length + '건'),
       ...matches.map((c) =>
@@ -177,6 +191,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
           { type: 'button', 'aria-pressed': String(c.id === selected), onclick: () => open(c.id, true) },
           h('span', { class: 'queue-line' }, h('strong', null, c.company), h('small', null, labels[c.stage])),
           h('span', null, localTime(c.createdAt), ' · ', c.owner ?? '미배정'),
+          !invest && c.person ? h('span', null, c.person, ' · ', c.email) : null,
           invest ? h('small', null, '관심도 · ', interestLevels[c.interest]) : null,
           c.date ? h('span', { class: dueNow(c) ? 'due-now' : '' }, c.date, ' · ', c.action) : null,
         ),
@@ -198,6 +213,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
   }
   async function open(id: string, focus: boolean) {
     selected = id;
+    updated.textContent = '';
     const ticket = ++generation;
     if (focus) layout.classList.add('show-detail');
     showList();
@@ -266,9 +282,11 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
               action: action.value,
               note: memo.value,
             });
+            if (ticket !== generation || !panel.isConnected) return;
+            generation++;
             data.items[data.items.findIndex((row) => row.id === c.id)] = result;
             showList();
-            if (ticket === generation) render(result, true);
+            render(result, true);
           } catch (err) {
             failure(ctx, feedback, errorText(err));
             save.disabled = false;
@@ -276,6 +294,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
         },
       },
       h('h3', null, invest ? '투자팀 전용 기록' : '상담 처리'),
+      invest ? null : note('업무 이메일로 직접 연락한 뒤 진행 단계와 후속 업무를 기록하십시오. 고객에게는 진행 단계가 표시됩니다.'),
       h(
         'div',
         { class: 'ux-pair' },
@@ -297,7 +316,9 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
             h(
               'div',
               null,
-              h('p', null, c.consultation.person, ' · ', c.consultation.email),
+              h('p', null, c.consultation.person, ' · ',
+                h('a', { href: 'mailto:' + encodeURIComponent(c.consultation.email).replace('%40', '@') },
+                  c.consultation.email)),
               h('h3', null, '고객 요청'),
               h('p', { class: 'ops-verbatim' }, c.consultation.request),
               h(
@@ -353,12 +374,67 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
       form,
     );
   }
+  const updated = h('p', { class: 'small', role: 'status' });
+  function unavailable(message: string) {
+    generation++;
+    selected = '';
+    const back = button('목록으로', () => {
+      layout.classList.remove('show-detail');
+      filter();
+    });
+    panel.replaceChildren(note(message), back);
+  }
+  let refreshing = false;
+  async function refreshQueue() {
+    if (refreshing || !layout.isConnected) return;
+    refreshing = true;
+    const before = generation;
+    try {
+      const next = await api<Queue>(path);
+      if (!layout.isConnected || before !== generation) return;
+      const current = next.items.find(item => item.id === selected);
+      const previous = data.items.find(item => item.id === selected);
+      if (data.canAssign !== next.canAssign) return ctx.rerender();
+      data = next;
+      today = koreanDate.format(new Date());
+      if (selected && !current) {
+        unavailable('이 기록의 조회 권한이나 접수 상태가 변경되었습니다.');
+      } else if (current && previous && current.revision !== previous.revision) {
+        updated.textContent = '선택한 기록이 변경되었습니다. 다시 열어 최신 처리 내용을 확인하십시오.';
+      } else if (!selected && !requested) {
+        filter();
+      }
+      showList();
+    } catch (err) {
+      if (!layout.isConnected) return;
+      if (err instanceof RequestError && [401, 403].includes(err.status)) {
+        void ctx.rerender();
+      } else updated.textContent = errorText(err);
+    } finally {
+      refreshing = false;
+    }
+  }
+  function refreshVisible() {
+    if (!layout.isConnected) {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refreshVisible);
+    } else if (!document.hidden) void refreshQueue();
+  }
+  const timer = setInterval(refreshVisible, 60000);
+  document.addEventListener('visibilitychange', refreshVisible);
   const requested = new URLSearchParams(location.search).get('id');
-  if (requested && data.items.some((c) => c.id === requested)) void open(requested, true);
-  else filter();
+  if (requested === null) filter();
+  else if (data.items.some((c) => c.id === requested)) void open(requested, true);
+  else {
+    showList();
+    layout.classList.add('show-detail');
+    unavailable('요청한 기록을 찾을 수 없습니다.');
+  }
   return h(
     'section',
     { class: 'cases' },
+    counts,
+    updated,
     h(
       'div',
       { class: 'ops-form case-filters' },

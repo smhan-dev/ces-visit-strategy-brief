@@ -1,6 +1,6 @@
 import { EVENT, PLAN_CONFIG } from '../../config.js';
 import { PRICING } from '../../data/pricing.js';
-import { evaluateEligibility, boothWindow } from '../../engine/eligibility.js';
+import { availableBoothWindows, evaluateEligibility } from '../../engine/eligibility.js';
 import { priceOfPurchases } from '../../engine/passPlans.js';
 import { toHHMM } from '../../engine/time.js';
 import { cesChoices } from './choices.js';
@@ -56,8 +56,8 @@ export function discoverExhibits(q: CesRequest, n: Normalized, scheduled: string
           booth.facts.timing.kind !== 'flexible') return [];
       const windows = (dates: typeof days) => dates.flatMap(day => {
         if (!evaluateEligibility(booth, day, PLAN_CONFIG).eligible) return [];
-        const window = boothWindow(day, PLAN_CONFIG, booth);
-        return [{ date: day.date, start: toHHMM(window.start), end: toHHMM(window.end) }];
+        return availableBoothWindows(day, PLAN_CONFIG, booth)
+          .map(window => ({ date: day.date, start: toHHMM(window.start), end: toHHMM(window.end) }));
       });
       const available = windows(days);
       const slots = available.length ? available : windows(alternateDays);

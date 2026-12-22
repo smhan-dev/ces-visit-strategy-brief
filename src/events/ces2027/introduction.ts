@@ -24,7 +24,7 @@ export const cesIntroduction: EventIntroduction = {
     caption:'LVCC West Hall · CES 2025', credit:'Xuthoria',
     source:'https://commons.wikimedia.org/wiki/File:CES_2025_-_LVCC_01.jpg',
     license:'CC BY-SA 4.0', licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-  example: {label:'방문안 예시 보기', path:'/example'},
+  example: {label:'방문안 예시 보기', path:'/visit-example'},
 };
 
 // Korean display labels for verified CES 2027 sessions. The itinerary retains the complete source title.

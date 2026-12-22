@@ -1,0 +1,4305 @@
+{
+  "basis_commit": "40cd4c8",
+  "checked_at": "2026-12-21T11:31:40+09:00",
+  "event_timezone": "America/Los_Angeles",
+  "csv": {
+    "attachment_path": "/Users/smhan/Downloads/CES2027-공식도면-원장대조.csv",
+    "aside_path": "/Users/smhan/.aside/u/0/sessions/2026-12-21_9MHk2haUhs8bYIeI/artifacts/CES2027-공식도면-원장대조.csv",
+    "sha256": "876d2de1f2f1395af247df6d145783cbcf54bfb70808b53f2a595ad957a9a5eb",
+    "observations": 243,
+    "floorplan_display_cap": 5000
+  },
+  "before": {
+    "registrations": 4267,
+    "assignments": 4824,
+    "occurrences": 401
+  },
+  "after": {
+    "registrations": 4267,
+    "assignments": 4825,
+    "occurrences": 401
+  },
+  "status_counts": {
+    "보류": 239,
+    "반영": 7,
+    "불일치": 1
+  },
+  "scope": "CSV 243행의 기준값과 등록 ID 대조. 접근 가능한 별도 공식 근거로 확인된 개별 항목만 반영.",
+  "limits": [
+    "갤러리와 401개 회차의 전체 대조는 진행 중인 범위입니다.",
+    "미노출 기록은 취소 판정에 쓰지 않습니다. 전체 도면 본문과 거기에서 추출된 모든 신규 ID를 독립 재확인하지 못했습니다.",
+    "회차 두 건의 새 상세 주소·장소, Smart Home 개별 상품 연결과 가격, 실제 패스 전환 정산액은 미확인입니다.",
+    "1월 7일·9일 해당 회차의 날짜·시각·초청 조건만 확인했습니다. 전체 일정의 변경점 수를 집계하지 않았습니다."
+  ],
+  "unchanged_checks": [
+    {
+      "id": "일반 신규 등록 정가",
+      "old": "$350 / $1750",
+      "new": "$350 / $1750",
+      "applies": "2026-12-01~2027-01-09",
+      "source": "https://www.ces.tech/attendee-guides/registration-information/",
+      "section": "Standard Pass / Premium Pass > PRICING · Dec. 1 - Jan. 9",
+      "checked_at": "2026-12-21T11:31:40+09:00"
+    },
+    {
+      "id": "CES Investor Program 신청 마감",
+      "old": "2026-12-23",
+      "new": "2026-12-23",
+      "source": "https://www.ces.tech/attendee-guides/investor-program/",
+      "section": "Investor applications close",
+      "checked_at": "2026-12-21T11:31:40+09:00"
+    }
+  ],
+  "records": [
+    {
+      "csv_line": 2,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fOcQBIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "3E INNOVATION | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60814",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 3,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002eUdWvIAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Accelerat | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61001",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 4,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002Z4cr8IAB",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Acheel | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60400",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 5,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gBnCgIAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Addverb Technologies | LVCC, South Halls 1-2, Ground Level: 36172",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 6,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fA4meIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "aerog | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61725",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 7,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPCmyIAG",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "AEROSPY | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61721",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 8,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gZXcfIAG",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Agile Infoways | LVCC, South Halls 1-2, Ground Level: 36169",
+      "status": "보류",
+      "reason": "기업 공식 안내는 인도 공동관 자체 번호 22를 표시합니다. 도면 번호 36169 및 등록 ID 연결의 독립 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": [
+        {
+          "source": "https://www.agileinfoways.com/events/ces-2027",
+          "section": "Agile Infoways 공식 행사 안내 · India Pavilion · Booth 22",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ]
+    },
+    {
+      "csv_line": 9,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gdWYKIA2",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "AIdMD Technologies | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 56629",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 10,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013A00001W4VTQQA3",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Alien Pro Audio Inc. | Resorts World: Resorts World Hospitality Suites",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 11,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002ettyrIAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Altitude Lab | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62917",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 12,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f6aRZIAY",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Anyverse Dynamics (Beijing) Co., Ltd | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 13,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fOGfjIAG",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Appliscale | LVCC, South Halls 1-2, Ground Level: 35911",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 14,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000pBZTMIA4",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "AROBS Transilvania Software | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 15,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001cWTbcIAG",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "AUDIODIMENSION | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60801",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 16,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gno0xIAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Axle AI, Inc. | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 12009",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 17,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f6edFIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing 51WORLD Digital Twin Technology Co., Ltd. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 18,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f8N8UIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing Aerial Vision Technology Co., Ltd. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 19,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f7zuUIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing Dipeak Technology Co., Ltd | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 20,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f7jwDIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing LivSyn Robotics Co. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 21,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f6VA9IAM",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing Memblaze Technology Co., Ltd. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 22,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f72CXIAY",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing Moke Robot Technology Co., Ltd. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 23,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f66k4IAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing Qingzhouzhihang Intelligent Technology Co. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 24,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fBaVtIAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing Qiwu Technology Co., Ltd. | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63330",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 25,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f6aHMIAY",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Beijing Wisform Technology Co., Ltd. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 26,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f6U7dIAE",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "BeingBeyond Co, Ltd. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 27,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gaXsJIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "BITA SOLUTIONS SRL | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 28,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gBIgmIAG",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Bukyong National University | LVCC, South Halls 1-2, Ground Level: 36305",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 29,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013000001KYVGFAA5",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Carimatec Co., Ltd., | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60317",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 30,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f1X4kIAE",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "ChargeBot | LVCC, South Hall 3, Upper Level: 41809",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 31,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001ZVttBIAT",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Chimera Tech | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61201",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 32,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002ZqhbaIAB",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Circuitsutra Technologies Pvt Ltd | LVCC, South Halls 1-2, Ground Level: 36173",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 33,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0014V00003TjDLAQA3",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Co Print 3D | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60111",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 34,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f7oBsIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "CogLeap AI | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 35,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000RUI4rIAH",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Concetto Labs Software Services Private Limited | LVCC, South Halls 1-2, Ground Level: 36067",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 36,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002ehODWIA2",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "COOLSHOP S.R.L. | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61001",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 37,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fP1wNIAS",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "CROSSJECT | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60814",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 38,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gCCXFIA4",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Cyber Event | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 39,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001ZVgr8IAD",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "D-Air Lab SRL | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61001",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 40,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002extoTIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Deloitte LLP | LVCC, West Hall and Diamond Lot: 3901",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 41,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fyibqIAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Dhruv Compusoft Consultancy pvt ltd | LVCC, South Halls 1-2, Ground Level: 36166",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 42,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013A00001TOaTZQA1",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Discord Inc. | C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 43,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gbPO2IAM",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "DOTLUMEN S.R.L. | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 44,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000pbtxyIAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "DreamzTech US Inc | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 11907",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 45,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002ZtpuLIAR",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "DUSQ | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63718",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 46,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0014V000046QstNQAS",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Eldohm | Venetian Campus, Venetian and Palazzo, Hospitality Suites: Venetian Palazzo Hospitality Suites",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 47,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gQXYeIAO",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Eltek | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 13731",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 48,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fy4XzIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Eoxys Systems India Pvt Ltd | LVCC, South Halls 1-2, Ground Level: 36067",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 49,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gXuxHIAS",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "EurekaMind LLC | LVCC, South Halls 1-2, Ground Level: 36933",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 50,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gBdb9IAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "FA3D Technology Co., Limited | LVCC, South Halls 1-2, Ground Level: 30211",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 51,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000k0wuQIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "FieldRo Co. Ltd. | LVCC, South Halls 1-2, Ground Level: 36505",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 52,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fwXW8IAM",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Firewires OneIoT Pvt Ltd | LVCC, South Halls 1-2, Ground Level: 36066",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 53,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gdmwQIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "FLOWVENUE SRL | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61201",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 54,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fyhFxIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Freestream Technologies Private Limited | LVCC, South Halls 1-2, Ground Level: 36073",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 55,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fMmofIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Future Design Sp. z o.o. | LVCC, South Halls 1-2, Ground Level: 35911",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 56,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002ftqYbIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "FUTURESOFT INDIA PVT LTD | LVCC, South Halls 1-2, Ground Level: 36318",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 57,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp000006hp8fIAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Futurizta Tech Pty. Ltd. | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60111",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 58,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fL6r1IAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Gillidanda Tech Pvt Ltd | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63718",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 59,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001ZVqyYIAT",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "GO-OZ srl | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62000",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 60,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp000004rW4KIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Golden Feather New Energy | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 61,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gPrL2IAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "HabileLabs Private Limited | LVCC, South Halls 1-2, Ground Level: 36069",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 62,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fvObFIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "HANBOOST LLC | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60111",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 63,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gbS8zIAE",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "HEAVEN SOLUTIONS 2005 | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 64,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gBuKIIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Hiyd Incorporated | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60101",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 65,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0014V00001zm9NKQAY",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Huijia Health Life Technology Co., Ltd. | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50031",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 66,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPWaPIAW",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "hydro-nox | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61928",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 67,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0014V00002JGvysQAD",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "ICLO | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50765",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 68,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gYw9lIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "IDEABUS TECHNOLOGY LIMITED LIABILITY | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50031",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 69,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fL4s8IAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "idoona | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63718",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 70,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gQbIwIAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Iljin Electronics (India) Ltd | LVCC, South Halls 1-2, Ground Level: 35875",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 71,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001asttVIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Ingenuity Design Group, LLC | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 15220",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 72,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001eQoLRIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "InnovatorSpark SRL | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 73,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002ejZXrIAM",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Inovat | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61314",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 74,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001coQYqIAM",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Intellectuality | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60814",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 75,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gaWL7IAM",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Irisphera SRL | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 76,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002TTwadIAD",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "ITALIA FOODTECH S.R.L. | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61201",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 77,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fBmFYIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Jiligugu Creative (Hangzhou) Technology Co., Ltd. | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63330",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 78,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fP30ZIAS",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "JUDO | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61932",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 79,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002g9WCOIA2",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Katina Skills Private Limited | LVCC, South Halls 1-2, Ground Level: 36066",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 80,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013000001N9IipAAF",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Kearney | Venetian Campus, Venetian Expo, Level 3 Meeting Rooms: San Polo 3403",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 81,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013000001MgeBIAAZ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Kerlink | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 13731",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 82,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fLCZRIA4",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Kheelona Robotics Pvt Ltd | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63718",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 83,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002dgAMvIAM",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Korea Institute of Marine Science & Technology | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50260",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 84,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gC3ycIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Korea Maritime & Ocean University | LVCC, South Halls 1-2, Ground Level: 36305",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 85,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002Mt1AmIAJ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Kubo Care iNC | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63718",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 86,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fBXHnIAO",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "LAVIA | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61922",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 87,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPhp7IAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Leadway | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61727",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 88,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013A00001VLdBzQAL",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Linky Innovation Srl | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61201",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 89,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002aPe9PIAS",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Locai Labs Ltd | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 15221",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 90,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gOFWFIA4",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Logicize IP LLP | LVCC, South Halls 1-2, Ground Level: 36170",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 91,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPINjIAO",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "LUMION | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61918",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 92,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013000001MeqMvAAJ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Lyft, Inc | LVCC, West Hall and Diamond Lot: DL-600",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 93,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002dFfD5IAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Magic AI | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 54368",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 94,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013000001MecGmAAJ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Marriott International | C Space Campus, Vdara, Hospitality Suites: Vdara Hospitality Suites",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 95,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002WCSYEIA5",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Mayo Clinic | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50031",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 96,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fBrGaIAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "MediaRadar | C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 97,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002dCRjLIAW",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Meet and Taste App Ltd | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50332",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 98,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002Z5ak1IAB",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Microshepherd | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60400",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 99,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001ZVkwPIAT",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "MLR srl | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62000",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 100,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPgLCIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Modéneair | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61729",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 101,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0014V00003waATLQA2",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Motorbunny | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 54163",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 102,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002cH3inIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "National Innovation Agency | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62938 ; Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62940 ; Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62942 ; Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62944 ; Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62946",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 103,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fC0OgIAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Naturotechnica | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63330",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 104,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002etd94IAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Nemira Technology srl | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62000",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 105,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fP3IIIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "NEOFORM | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61728",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 106,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fLOqRIAW",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "NeoSapien | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63718",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 107,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002Zl0FYIAZ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "NET Revenue | C Space Campus, Vdara, Hospitality Suites: Vdara Hospitality Suites",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 108,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPIVmIAO",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "NEXFORM | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61731",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 109,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002ghmZgIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Ningbo MBV Kangmei Technology Co., Ltd | LVCC, South Halls 1-2, Ground Level: 35966",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 110,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gbVgLIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "NLIGHT SERVICES | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 111,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gBzmwIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Nopia & Friends LLC | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60101",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 112,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002ge4LSIAY",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "NOVA Digital Solutions | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60814",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 113,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002g9bTlIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "NutriForm Labs | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61722",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 114,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f6Ty1IAE",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "NUVERSE | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 115,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gBXqhIAG",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "OCTAWARE TECHNOLOGY SRL | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 116,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002g7bhbIAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Odyssey Systems | LVCC, North Level 2 Meeting Rooms: N226",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 117,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f6abRIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "OFFICE CARE | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60814",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 118,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fF8ppIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Omelet Inc. | Fontainebleau, CES Foundry, Level 4: FL-15",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 119,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPhltIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "ON:1 | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61920",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 120,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f64zhIAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "OneToken Intelligent Technology Co., Ltd. | LVCC, South Halls 1-2, Ground Level: 36705",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 121,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPhcDIAS",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "OREV | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61723",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 122,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fBm5aIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "PETMOON Inc. | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 51455",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 123,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002g7S3EIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Photonic Muscle LLC | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 14403",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 124,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000p8tGUIAY",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Play Lab. | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61719",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 125,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp000004LtopIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Quobly | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60822",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 126,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001af3XoIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "RAKwireless | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 13731",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 127,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fvrJwIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "RAVEN CNC | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60111",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 128,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002TV9sSIAT",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Realynx | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62000",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 129,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002g7g3DIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "RISE ELECTRONICS PVT. LTD. | LVCC, South Halls 1-2, Ground Level: 36520",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 130,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002eSIbXIAW",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "ROAI | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60310",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 131,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fvTvwIAE",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "RoamEnergy Technologies Inc | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60111",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 132,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002f9XiVIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Robert Bosch GmbH | LVCC, West Hall and Diamond Lot: 3901",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 133,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0014V00003Tj6tzQAB",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Romania IT | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 134,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002esuBlIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "SATENLIGHT | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62000",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 135,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002geS4PIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Sense4Med S.r.l. | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62000",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 136,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fOp8qIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Sensory-Explorer | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61730",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 137,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fyPhJIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Sharpbuy Global Solutions Private Limited | LVCC, South Halls 1-2, Ground Level: 36167",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 138,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013A00001efwDVQAY",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Shenzhen Euroway Technology Co., Ltd. | LVCC, Central Hall: 21927",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 139,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002XO8LRIA1",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Shenzhen Maker Technology Co., Ltd. | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 53665",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 140,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fv2VxIAI",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Shenzhen Qiwu Quyou Technology Co., Ltd | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60111",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 141,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gdlnWIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "SINTERMAT | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60814",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 142,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002g97kJIAQ",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "SKYFLIGHT | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61733",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 143,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fvBxUIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "SoftBank Corp. GX Promotion Division | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 15117",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 144,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002grFCcIAM",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "SOFTTEHNICA SRL | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 145,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gZw2eIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Somnics Health, Inc. | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50031",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 146,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPcZKIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "SONGIL WORKS | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61924",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 147,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fLAhLIAW",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Sonic Lamb Inc | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63718",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 148,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPEIUIA4",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Su-pyung | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61720",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 149,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0014V00003Q1T01QAF",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Sunfox Technologies Pvt Ltd | LVCC, South Halls 1-2, Ground Level: 36173",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 150,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gBjFBIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "SUZHOU SNOWX TECHNOLOGY CO., LTD | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60101",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 151,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPEaGIAW",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Target Enterprise, Inc. | Venetian Campus, Venetian and Palazzo, Hospitality Suites: Venetian Palazzo Hospitality Suites",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 152,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fvA8eIAE",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Task Tracker Private Limited | LVCC, South Halls 1-2, Ground Level: 36318",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 153,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000pU9V7IAK",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Tech Up for Women | LVCC, Central Hall: 26840",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 154,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "0013A00001YUz8KQAT",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Tektelic | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 13731",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 155,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000gF1KHIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Tewke | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 60111",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 156,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gQWCkIAO",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "TextSpeak | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 13731",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 157,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fBOXwIAO",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "THSD | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61734",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 158,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000oaofpIAA",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "TOSSO ENGINEERING TEKNOLOJI TIC. LTD. STI | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50352",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 159,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fLdaPIAS",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "upliance.ai | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 63718",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 160,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPi6rIAC",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Urbanova | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61732",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 161,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gC2TAIA0",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Ver.iD | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 62100",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 162,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002gQDgLIAW",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "VMax e-Solutions India Pvt Ltd | LVCC, South Halls 1-2, Ground Level: 36070",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 163,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002JZNFYIA5",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "VZ COMPLIANCE SRL | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61001",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 164,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fB1jLIAS",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Warm Thread Labs | LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 10933",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 165,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002d0cXGIAY",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Wellnesys Technologies Private Limited | LVCC, South Halls 1-2, Ground Level: 36072",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 166,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000pBS6uIAG",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Xmartware Consulting SRL | Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 50871",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 167,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001ZRCDKIA5",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Xunwu Zhongjiadongsheng Technology Co.,Ltd | LVCC, South Halls 1-2, Ground Level: 30210",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 168,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00002fPHLCIA4",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "ZARAM | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61930",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 169,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00001coOlVIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "Zen Harmonia | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61926",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 170,
+      "kind": "기준 ID 없음 → 공식 도면 표시",
+      "id": "001Pp00000mmB7KIAU",
+      "old": "원장에 해당 등록 ID 없음",
+      "new": "èlevit | Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: 61001",
+      "status": "보류",
+      "reason": "기준 등록 ID에는 없습니다. 공식 갤러리 또는 상세 등록의 ID·표시명을 추가 대조해야 합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 171,
+      "kind": "도면 표시명 차이",
+      "id": "0013A00001Tq8O6QAJ",
+      "old": "AAC Acoustic Technologies (Shanghai) Co., Ltd.",
+      "new": "AAC Technologies Pte. Ltd.",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 172,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002ZrZDpIAN",
+      "old": "Epic stageworks ltd",
+      "new": "Acoustica Pro Systems",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 173,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00000lAJskIAG",
+      "old": "CADDi Co Ltd.",
+      "new": "CADDi Co., Ltd.",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 174,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002ViIEYIA3",
+      "old": "Cineverse a Matchpoint Company",
+      "new": "Cineverse",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 175,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00001h4dG5IAI",
+      "old": "Commercialization Promotion Agency for R&D Outcome",
+      "new": "COMPA",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 176,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00000FQ3zpIAD",
+      "old": "Comsol",
+      "new": "COMSOL",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 177,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002dtgYdIAI",
+      "old": "Guangdong pocket ai technoloy Ltd.",
+      "new": "Doubuddy",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 178,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002T9tDLIAZ",
+      "old": "Ahln LLC",
+      "new": "Drop V Inc.",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 179,
+      "kind": "도면 표시명 차이",
+      "id": "0013000001LZ3UbAAL",
+      "old": "Equativ SAS",
+      "new": "Equativ",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 180,
+      "kind": "도면 표시명 차이",
+      "id": "0013000001JxrGqAAJ",
+      "old": "FAA Office of Security & Hazardous Material Safety",
+      "new": "FAA Office of Hazardous Materials Safety",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 181,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp000027oQcSIAU",
+      "old": "Psync Labs, Inc",
+      "new": "Fusor Labs, Inc",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 182,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002escggIAA",
+      "old": "GGG S.R.L. S.B.",
+      "new": "gCube",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 183,
+      "kind": "도면 표시명 차이",
+      "id": "0014V00001zm9N1QAI",
+      "old": "HERE North America LLC",
+      "new": "HERE Technologies",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 184,
+      "kind": "도면 표시명 차이",
+      "id": "0013000001JxrH1AAJ",
+      "old": "HTC America, Inc.",
+      "new": "HTC VIVE",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 185,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002dPMERIA4",
+      "old": "Jiangxi Maiwei Xinchuang Health Technology Co., Lt",
+      "new": "Jiangxi Meridiwell Health Technology Co., Ltd.",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 186,
+      "kind": "도면 표시명 차이",
+      "id": "0014V000046Q2qJQAS",
+      "old": "Kami Vision Inc.",
+      "new": "Kami AI Corporation",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 187,
+      "kind": "도면 표시명 차이",
+      "id": "0014V000046OJUeQAO",
+      "old": "Livery Video B.V.",
+      "new": "Livery",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 188,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002IQnwFIAT",
+      "old": "Luma AI",
+      "new": "Luma",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 189,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002M3EX9IAN",
+      "old": "CENIA",
+      "new": "Ministry of Science, Tech & Innovation of Chile",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 190,
+      "kind": "도면 표시명 차이",
+      "id": "0014V000042FCZvQAO",
+      "old": "Prospect Events Productions Inc",
+      "new": "Moloco Inc",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 191,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp000021tyy3IAA",
+      "old": "Olympus",
+      "new": "Olympus Auto",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 192,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002GhlMTIAZ",
+      "old": "Milli-Centi Intelligence Technology (Jiangsu) Co.,",
+      "new": "PHAIN",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 193,
+      "kind": "도면 표시명 차이",
+      "id": "0013000001KaMWIAA3",
+      "old": "BlackBerry Corporation",
+      "new": "QNX",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 194,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp000023KAJvIAO",
+      "old": "Samsung Hospitality America",
+      "new": "Samsung Semiconductor, Inc",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 195,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00001rLGnaIAG",
+      "old": "Shanghai TARS Robotics Co.Ltd.",
+      "new": "Shanghai TARS Robotics Co., Ltd.",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 196,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002exUoQIAU",
+      "old": "Shanzy Ltd.",
+      "new": "Shanzy Inc.",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 197,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002IY3UkIAL",
+      "old": "Shriners Hospital for Children",
+      "new": "Shriners Children's",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 198,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002cIGp2IAG",
+      "old": "smart sensing technology",
+      "new": "Smart Sensing Technology, Inc",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 199,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002YgJg1IAF",
+      "old": "SMC2 Construction",
+      "new": "SMC2",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 200,
+      "kind": "도면 표시명 차이",
+      "id": "00130000008RqiZAAS",
+      "old": "Sony Group Corporation",
+      "new": "Sony Semiconductor Solutions Corporation",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 201,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp000015QY60IAG",
+      "old": "Suzhou Leanstar Electronics Technology Co., Ltd.",
+      "new": "Suzhou Leanstar Electronic Technology Co., Ltd.",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 202,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00002Qvi1DIAR",
+      "old": "Singer Sourcing Limited LLC (dba SVP Worldwide)",
+      "new": "SVP Worldwide",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 203,
+      "kind": "도면 표시명 차이",
+      "id": "0013A00001eYtNpQAK",
+      "old": "YuShu Technology Co., Ltd.",
+      "new": "Unitree Robotics YuShu Technology Co., Ltd.",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 204,
+      "kind": "도면 표시명 차이",
+      "id": "001Pp00000Lsk6fIAB",
+      "old": "VITURE Inc.",
+      "new": "VITURE",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 205,
+      "kind": "도면 표시명 차이",
+      "id": "0013000001LUyo4AAD",
+      "old": "Western Digital Technologies, Inc.",
+      "new": "WD",
+      "status": "보류",
+      "reason": "기준 표시명과 차이는 확인했습니다. 공식 갤러리·상세 등록의 동일 ID에서 새 이름을 확인할 근거가 부족합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=OO&level=1&st=exhibitor",
+        "section": "전시사 목록, 해당 ID 행",
+        "checked_at": "2026-12-21T11:15:41+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 206,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00000V4sROIAZ",
+      "old": "C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 2 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 3 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 4 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 5 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 6 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 8",
+      "new": "C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 10 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 12 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 2 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 3 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 4 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 5",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1&st=exhibitor&sv=3C+Ventures%2C+LLC",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:36+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 207,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KYVIDAA5",
+      "old": "LVCC, South Halls 1-2, Ground Level: 35039 ; LVCC, South Halls 1-2, Ground Level: 35330",
+      "new": "LVCC, South Halls 1-2, Ground Level: 35039 ; LVCC, South Halls 1-2, Ground Level: 35563 ; LVCC, South Halls 1-2, Ground Level: 35566 ; LVCC, South Halls 1-2, Ground Level: 35663 ; LVCC, South Halls 1-2, Ground Level: 35666 ; LVCC, South Halls 1-2, Ground Level: 35866",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1&st=exhibitor&sv=ACE+Marketing+Inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:38+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 208,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00001TxEWLIA3",
+      "old": "LVCC, South Hall 3, Upper Level: 41371",
+      "new": "Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: 53765",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=X&level=2&st=exhibitor&sv=Agora",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:39+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 209,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00002eTx4yIAC",
+      "old": "LVCC, Central Hall: 26740",
+      "new": "LVCC, Central Hall: 27344",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=AWALL",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:40+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 210,
+      "kind": "도면 위치 표시 차이",
+      "id": "0014V00001vEFOUQA4",
+      "old": "LVCC, West Hall and Diamond Lot: 5941",
+      "new": "LVCC, West Hall and Diamond Lot: 5941 ; Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: Galileo 1006 ; Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: Galileo 1007",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=BOE+Varitronix",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:42+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 211,
+      "kind": "도면 위치 표시 차이",
+      "id": "0014V00003Q1WcFQAV",
+      "old": "LVCC, South Halls 1-2, Ground Level: 35057",
+      "new": "LVCC, South Halls 1-2, Ground Level: 30308",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1&st=exhibitor&sv=Cellid%2C+Inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:43+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 212,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013A00001QBqVrQAL",
+      "old": "LVCC, South Halls 1-2, Ground Level: 35059",
+      "new": "LVCC, South Halls 1-2, Ground Level: 35869",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1&st=exhibitor&sv=Contixo+Inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:44+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 213,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00001RbdC1IAJ",
+      "old": "LVCC, Central Hall: 28604",
+      "new": "LVCC, Central Hall: 26719",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Creek+Advanced+Technologies",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:45+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 214,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KYV4ZAAX",
+      "old": "LVCC, Central Hall: 28603",
+      "new": "LVCC, Central Hall: 26718",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Evertz+Microsystems+Ltd.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:47+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 215,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00001xceMzIAI",
+      "old": "LVCC, Central Hall: 25031",
+      "new": "LVCC, Central Hall: 24117",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Fitueyes+Inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:48+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 216,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00002AE6q0IAD",
+      "old": "LVCC, Central Hall: 28000",
+      "new": "LVCC, Central Hall: 26315",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Glimboo+Inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:49+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 217,
+      "kind": "도면 위치 표시 차이",
+      "id": "0014V00001zm92oQAA",
+      "old": "위치 미기재",
+      "new": "C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 2",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Google+LLC",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:50+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 218,
+      "kind": "도면 위치 표시 차이",
+      "id": "0014V00001zm9N1QAI",
+      "old": "LVCC, West Hall and Diamond Lot: 3526",
+      "new": "LVCC, West Hall and Diamond Lot: 3526 ; Fontainebleau, CES Foundry, Level 4: FL-08",
+      "status": "보류",
+      "reason": "HERE 공식 안내는 West Hall 3526과 Foundry 참여를 확인합니다. FL-08은 기존 원장에서 같은 표시명의 별도 등록에 연결되어 있습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=HERE+Technologies",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:51+09:00"
+      },
+      "corroboration": [
+        {
+          "source": "https://www.here.com/learn/events/ces-2027",
+          "section": "HERE at CES Foundry 및 West Hall Booth #3526",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ]
+    },
+    {
+      "csv_line": 219,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00001cf5qAIAQ",
+      "old": "Fontainebleau, Hospitality Suites: Fontainebleau Hospitality Suites",
+      "new": "Fontainebleau, Hospitality Suites: Fontainebleau Hospitality Suites ; Fontainebleau, CES Foundry, Level 4: FT-04",
+      "status": "반영",
+      "reason": "동일 등록의 Aside 도면 행과 기업 자체 공지의 장소가 일치합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=IonQ+Inc",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:52+09:00"
+      },
+      "corroboration": [
+        {
+          "source": "https://ca.linkedin.com/company/ionq-co",
+          "section": "IonQ 회사 계정의 CES 2027 공지 공개 색인 · Fontainebleau Foundry Booth FT-04",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        },
+        {
+          "source": "https://www.ces.tech/press-releases/qualcomm-president-and-ceo-cristiano-amon-to-headline-first-ces-foundry-keynote-as-program-expands-to-three-days",
+          "section": "CTA CES Foundry 보도자료 · Live Demos · Participating exhibitors의 IonQ Inc.",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ],
+      "time_basis": "공식 배정 변경일 미공개. 이번 확인 시각에 표시된 배정입니다."
+    },
+    {
+      "csv_line": 220,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00002edmzBIAQ",
+      "old": "LVCC, South Hall 3, Upper Level: 41808",
+      "new": "LVCC, South Hall 3, Upper Level: 40767",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2&st=exhibitor&sv=Lucky+Robots",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:54+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 221,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KZemeAAD",
+      "old": "Wynn, Upper Level, Meeting Space: La Tache ; Wynn, Upper Level, Meeting Space: Lafleur ; Wynn, Upper Level, Meeting Space: Margaux ; Wynn, Upper Level, Meeting Space: Montrachet",
+      "new": "Cosmopolitan, Hospitality Suites: Cosmopolitan Hospitality Suites ; Wynn, Upper Level, Meeting Space: La Tache ; Wynn, Upper Level, Meeting Space: Lafleur ; Wynn, Upper Level, Meeting Space: Margaux ; Wynn, Upper Level, Meeting Space: Montrachet",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=C&level=2&st=exhibitor&sv=Meta",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:55+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 222,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00000pDeTjIAK",
+      "old": "LVCC, Central Hall: 28404",
+      "new": "LVCC, Central Hall: 26519",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Metavista3D+Inc",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:56+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 223,
+      "kind": "도면 위치 표시 차이",
+      "id": "0014V00001gaAArQAM",
+      "old": "LVCC, Central Hall: 28600",
+      "new": "LVCC, Central Hall: 26715",
+      "status": "반영",
+      "reason": "동일 등록의 Aside 도면 행과 기업 자체 공지의 장소가 일치합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Mudita+Sp.+z+o.o.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:58+09:00"
+      },
+      "corroboration": [
+        {
+          "source": "https://az.linkedin.com/company/wearemudita",
+          "section": "Mudita 회사 계정의 CES 2027 공지 · Central Hall · Booth #26715",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ],
+      "time_basis": "공식 배정 변경일 미공개. 이번 확인 시각에 표시된 배정입니다."
+    },
+    {
+      "csv_line": 224,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00001Wmod9IAB",
+      "old": "LVCC, Central Hall: 27732",
+      "new": "LVCC, Central Hall: 27532",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Nanlite",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:17:59+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 225,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000000FTWxJAAX",
+      "old": "LVCC, Central Plaza & Silver 3: CP136",
+      "new": "LVCC, Central Plaza & Silver 3: CP-1035a ; LVCC, Central Plaza & Silver 3: CP136",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=L&level=1&st=exhibitor&sv=NXP+Semiconductors",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:00+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 226,
+      "kind": "도면 위치 표시 차이",
+      "id": "00130000008Rq1wAAC",
+      "old": "LVCC, West Hall and Diamond Lot: 4901 ; Wynn, Upper Level, Meeting Space: Chambertin 1 ; Wynn, Upper Level, Meeting Space: Chambertin 2 ; Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites ; Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites 2 ; Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites 3 ; Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites 4 ; Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites 5",
+      "new": "LVCC, West Hall and Diamond Lot: 4901",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=NN&level=1&st=exhibitor&sv=Qualcomm",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:01+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 227,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00002c9f1qIAA",
+      "old": "LVCC, South Halls 1-2, Ground Level: 35972",
+      "new": "LVCC, South Halls 1-2, Ground Level: 35164",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1&st=exhibitor&sv=R.S+Hughes",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:03+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 228,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013A00001axOPiQAM",
+      "old": "LVCC, Central Hall: 26015",
+      "new": "LVCC, Central Hall: 24108",
+      "status": "불일치",
+      "reason": "보존된 공식 프로필은 26015를 표시하며 Aside 도면은 24108을 표시합니다. 기존 24108에는 다른 등록이 남아 있어 배정을 확정하지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Roborock+%28HK%29+Limited",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:04+09:00"
+      },
+      "corroboration": [
+        {
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001axOPiQAM",
+          "section": "공개 검색 사본 · Roborock (HK) Limited · LVCC Central Hall 26015",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        },
+        {
+          "source": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=0013A00001a1WrSQAU",
+          "section": "공개 검색 사본 · Dreame · LVCC Central Hall 24108",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ]
+    },
+    {
+      "csv_line": 229,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KYVJ3AAP",
+      "old": "위치 미기재",
+      "new": "Venetian Campus, Venetian Expo, Level 1, Hall G and Meeting Rooms: Room 307",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1&st=exhibitor&sv=Rockchip+Electronics+Co.%2C+Ltd.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:05+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 230,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KaMXYAA3",
+      "old": "LVCC, Central Hall: 24141 ; Wynn, Upper Level, Meeting Space: Alsace ; Wynn, Lower Level, Meeting Space: Bandol 2 ; Wynn, Lower Level, Meeting Space: Castillon ; Wynn, Lower Level, Meeting Space: Fleurie ; Wynn, Lower Level, Meeting Space: Hermitage ; Wynn, Upper Level, Meeting Space: Lafite ; Wynn, Upper Level, Meeting Space: Latour ; Wynn, Lower Level, Meeting Space: Meursault 1 ; Wynn, Lower Level, Meeting Space: Meursault 2 ; Wynn, Upper Level, Meeting Space: Mouton 1 ; Wynn, Upper Level, Meeting Space: Mouton 2 ; Wynn, Lower Level, Meeting Space: Musigny ; Wynn, Upper Level, Meeting Space: Petrus ; Wynn, Upper Level, Meeting Space: Sunset Pool ; Wynn, Upper Level, Meeting Space: Sunset Terrace",
+      "new": "LVCC, Central Hall: 24141 ; Wynn, Upper Level, Meeting Space: Alsace ; Wynn, Lower Level, Meeting Space: Bandol 2 ; Wynn, Lower Level, Meeting Space: Castillon ; Wynn, Lower Level, Meeting Space: Fleurie ; LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: GL-1 ; Wynn, Lower Level, Meeting Space: Hermitage ; Wynn, Upper Level, Meeting Space: Lafite ; Wynn, Upper Level, Meeting Space: Latour ; Wynn, Lower Level, Meeting Space: Meursault 1 ; Wynn, Lower Level, Meeting Space: Meursault 2 ; Wynn, Upper Level, Meeting Space: Mouton 1 ; Wynn, Upper Level, Meeting Space: Mouton 2 ; Wynn, Lower Level, Meeting Space: Musigny ; Wynn, Upper Level, Meeting Space: Petrus ; Wynn, Upper Level, Meeting Space: Sunset Pool ; Wynn, Upper Level, Meeting Space: Sunset Terrace",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1&st=exhibitor&sv=Samsung+Electronics%2C+Inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:07+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 231,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KaMXeAAN",
+      "old": "Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites ; Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites 2",
+      "new": "LVCC, Central Hall: 23629o ; Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites ; Wynn/Encore Hospitality Suites: Wynn Encore Hospitality Suites 2",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1&st=exhibitor&sv=Sandisk+Technologies%2C+Inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:08+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 232,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KYVF6AAP",
+      "old": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 14307",
+      "new": "LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: 14307 ; Venetian Campus, Venetian and Palazzo, Hospitality Suites: Venetian Palazzo Hospitality Suites",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=M&level=1&st=exhibitor&sv=Schneider+Electric",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:09+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 233,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00002QbKJCIA3",
+      "old": "LVCC, Central Hall: 28400",
+      "new": "LVCC, Central Hall: 26515",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Shenzhen+Fujia+Technology+Co.%2CLtd",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:10+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 234,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KaNOFAA3",
+      "old": "LVCC, South Halls 1-2, Ground Level: 35966",
+      "new": "LVCC, South Halls 1-2, Ground Level: 35163 ; LVCC, South Halls 1-2, Ground Level: 35363",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1&st=exhibitor&sv=Shenzhen+Premier+Exhibition+Services+Co.%2C+Ltd.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:12+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 235,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001MewQpAAJ",
+      "old": "LVCC, Central Hall: 28200 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 2",
+      "new": "LVCC, Central Hall: 26015 ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites ; C Space Campus, ARIA, Hospitality Suites: Aria Hospitality Suites 2",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1&st=exhibitor&sv=Stingray+Music+USA+inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:13+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 236,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00001UkBczIAF",
+      "old": "LVCC, Central Hall: 28601",
+      "new": "LVCC, Central Hall: 26716",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=swiplan+AG",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:14+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 237,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00002alOAyIAM",
+      "old": "LVCC, South Halls 1-2, Ground Level: 35075",
+      "new": "LVCC, South Halls 1-2, Ground Level: 35364",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=D&level=1&st=exhibitor&sv=Tech+Solutions+International+Limited",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:16+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 238,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00001TDkgaIAD",
+      "old": "LVCC, Central Hall: 28200",
+      "new": "LVCC, Central Hall: 26015",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=The+Singing+Machine+Co.%2C+Inc.",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:17+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 239,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00000HWuJpIAL",
+      "old": "LVCC, Central Hall: 28401",
+      "new": "LVCC, Central Hall: 26516",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Tinyphoton+%28Wuhan%29+Technology+Co.%2C+Ltd",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:18+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 240,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001P93XwAAJ",
+      "old": "LVCC, Central Hall: 28003",
+      "new": "LVCC, Central Hall: 26318",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=TOTO+USA",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:19+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 241,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000000WdG5DAAV",
+      "old": "LVCC, Central Hall: 27344",
+      "new": "LVCC, Central Hall: 23841",
+      "status": "반영",
+      "reason": "동일 등록의 Aside 도면 행과 기업 자체 공지의 장소가 일치합니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Vuzix+Corporation",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:20+09:00"
+      },
+      "corroboration": [
+        {
+          "source": "https://www.vuzix.com/pages/ces-2027",
+          "section": "CES 2027 상단 Booth #23841 · LVCC Central Hall 및 Schedule A Meeting",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ],
+      "time_basis": "공식 배정 변경일 미공개. 이번 확인 시각에 표시된 배정입니다."
+    },
+    {
+      "csv_line": 242,
+      "kind": "도면 위치 표시 차이",
+      "id": "0014V00003Q3mHXQAZ",
+      "old": "LVCC, Central Hall: 25037",
+      "new": "LVCC, Central Hall: 24124",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Weprotalk+Technology+%28Hong+Kong%29+Co.%2C+Limited",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:22+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 243,
+      "kind": "도면 위치 표시 차이",
+      "id": "0013000001KZjGFAA1",
+      "old": "C Space Campus, ARIA - West Level 2: Copperleaf 4 ; C Space Campus ARIA - East Level 2: Cypress Lounge",
+      "new": "C Space Campus, ARIA - West Level 2: Copperleaf 4 ; C Space Campus ARIA - East Level 2: Cypress Lounge ; LVCC, North Hall, Grand Lobby and Level 1 Meeting Rooms: NL-3 ; Venetian Campus, Venetian Expo, Level 2, Halls A-D, Venetian Ballroom and Meeting Rooms: SUL-6",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=WPP",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:51+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "csv_line": 244,
+      "kind": "도면 위치 표시 차이",
+      "id": "001Pp00001Y4upAIAR",
+      "old": "LVCC, Central Hall: 28403",
+      "new": "LVCC, Central Hall: 26518",
+      "status": "보류",
+      "reason": "기준 배정과 차이는 확인했습니다. 공식 도면의 해당 행을 이번 독립 조회에서 재현하지 못했고 별도 공식 근거가 확보되지 않았습니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "aside": {
+        "source": "https://exhibitors.ces.tech/8_0/floorplan/?hallID=B&level=1&st=exhibitor&sv=Zhongshan+Volto+Technology+Co.%2CLtd",
+        "section": "해당 전시사 위치 목록",
+        "checked_at": "2026-12-21T11:18:30+09:00"
+      },
+      "corroboration": []
+    },
+    {
+      "kind": "회차 제목",
+      "id": "CES27-0b587282af76aea6",
+      "old": "Innovation For All Curated Conversations",
+      "new": "Innovation For All Curated Conversations, January 7",
+      "status": "반영",
+      "reason": "동일 날짜·시각 및 초청 조건을 확인했습니다. 정확한 장소와 새 상세 URL은 미확인입니다.",
+      "applied_at": "2027-01-07",
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "corroboration": [
+        {
+          "source": "https://www.ces.tech/schedule/?date=2027-01-07",
+          "section": "1월 7일 10:00~12:00 공개 목록 카드 · 표제 및 초청 조건",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ]
+    },
+    {
+      "kind": "회차 제목",
+      "id": "CES27-3b761b8861b66531",
+      "old": "Innovation For All Curated Conversations",
+      "new": "Innovation For All Curated Conversations, January 9",
+      "status": "반영",
+      "reason": "동일 날짜·시각 및 초청 조건을 확인했습니다. 정확한 장소와 새 상세 URL은 미확인입니다.",
+      "applied_at": "2027-01-09",
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "corroboration": [
+        {
+          "source": "https://www.ces.tech/schedule/?date=2027-01-09",
+          "section": "1월 9일 10:00~12:00 공개 목록 카드 · 표제 및 초청 조건",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ]
+    },
+    {
+      "kind": "원장 미기재 혜택",
+      "id": "CES Investor Program",
+      "old": "CTA가 투자자 자격을 개인별 심사. 회원사당 승인 2명까지 무료, 그 외 표준 프로그램 요금. Standard 및 단일 세션권 3장 등 포함.",
+      "new": "CTA가 심사한 투자자 대상. 회원사당 승인 2명까지 프로그램 무료, 비회원 1인 $2,000. 승인 혜택으로 무료 Standard 또는 Premium 25% 할인 중 하나와 단일 세션권 3장을 안내합니다.",
+      "status": "반영",
+      "reason": "공식 지원 혜택의 기존 누락분을 보완했습니다. 신청 마감은 2026-12-23이며 할인 시작일은 미확인입니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "corroboration": [
+        {
+          "source": "https://www.ces.tech/attendee-guides/investor-program/",
+          "section": "Additional VIP Benefits for Investors · Investor Eligibility and Pricing · Investor Application",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ],
+      "time_basis": "혜택 개시일 미공개. 프로그램 신청 마감은 2026-12-23입니다."
+    },
+    {
+      "kind": "판매 안내 관측",
+      "id": "Smart Home",
+      "old": "CONNECTIONS Summit: Business of Smart Home · Full day | Venetian Expo",
+      "new": "Smart Home · Half day | Venetian Expo",
+      "status": "반영",
+      "reason": "기존 상품은 과거 관측으로 보존했습니다. 개명·승계 및 회차 연결은 미확인입니다.",
+      "applied_at": null,
+      "checked_at": "2026-12-21T11:31:40+09:00",
+      "corroboration": [
+        {
+          "source": "https://www.ces.tech/attend/conference-program/",
+          "section": "Conference Program · Smart Home 카드 · Half day | Venetian Expo",
+          "checked_at": "2026-12-21T11:31:40+09:00"
+        }
+      ],
+      "time_basis": "판매 상품 추가·기존 항목 미노출 시점 미공개. 확인 시점의 공개 판매 안내입니다."
+    }
+  ]
+}

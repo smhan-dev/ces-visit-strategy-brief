@@ -40,14 +40,23 @@ export interface Intent {
   rank?: number;
 }
 
+export function generalTour(intent: Intent) {
+  return intent.goal === 'trends' && intent.topics?.length === 1 && intent.topics[0] === 'general' &&
+    !intent.categories?.length && !intent.useSector;
+}
+
 export function checkBusiness(b: Business) {
   const v = profileVocabulary;
-  if (!b || !Array.isArray(b.roles)) throw new RangeError('business · 사업 역할을 확인하십시오.');
-  if (!Object.hasOwn(v.sectors, b.sector) && !Object.hasOwn(v.exceptionOptions.sector, b.sector))
+  if (!b || !Array.isArray(b.roles) || (b.rolePending !== undefined && typeof b.rolePending !== 'boolean'))
+    throw new RangeError('business · 사업 역할을 확인하십시오.');
+  if (typeof b.sector !== 'string' ||
+      (!Object.hasOwn(v.sectors, b.sector) && !Object.hasOwn(v.exceptionOptions.sector, b.sector)))
     throw new RangeError('business.sector · 사업 분야를 확인하십시오.');
-  if (!Object.hasOwn(v.items, b.item) && !Object.hasOwn(v.exceptionOptions.item, b.item))
+  if (typeof b.item !== 'string' ||
+      (!Object.hasOwn(v.items, b.item) && !Object.hasOwn(v.exceptionOptions.item, b.item)))
     throw new RangeError('business.item · 대표 품목을 확인하십시오.');
-  if (!b.roles.length || b.roles.some((id) => !Object.hasOwn(v.roles, id)))
+  if (!b.roles.length || new Set(b.roles).size !== b.roles.length ||
+      b.roles.some((id) => typeof id !== 'string' || !Object.hasOwn(v.roles, id)))
     throw new RangeError('business.roles · 이 품목에 해당하는 역할을 확인하십시오.');
 }
 
@@ -93,7 +102,9 @@ export function opportunities(
 ) {
   const result: Opportunity[] = [];
   for (const [index, intent] of [primary, ...extra].entries()) {
-    if (!intent || typeof intent.goal !== 'string') throw new RangeError('goal · 방문 목적을 확인하십시오.');
+    if (!intent || typeof intent.goal !== 'string' ||
+        (intent.useSector !== undefined && typeof intent.useSector !== 'boolean'))
+      throw new RangeError('goal · 방문 목적을 확인하십시오.');
     for (const field of ['products', 'markets', 'topics', 'categories'] as const) {
       const values = intent[field];
       if (
@@ -166,7 +177,7 @@ export function opportunities(
           topic,
           topic === 'general'
             ? '공식 초록에서 산업 전반의 동향을 다룹니다.'
-            : '선택한 공식 주제의 회차입니다.',
+            : 'CES 공식 프로그램에서 ‘' + cesChoices.topics[topic as keyof typeof cesChoices.topics] + '’ 주제를 다룹니다.',
           { activityIds: ids },
         );
       }
@@ -290,7 +301,9 @@ export function opportunities(
           hold ||
           (companyIds.length
             ? activityIds.length
-              ? '제품과 역할의 근거를 확인했습니다.'
+              ? goal === 'explore'
+                ? '관련 제품이나 사업 분야를 공개 자료에서 확인했습니다. 현장 전시 품목은 별도로 확인해야 합니다.'
+                : '제품과 역할의 근거를 확인했습니다.'
               : '방문 장소 또는 입장 조건을 확인해야 합니다.'
             : conditional.length
               ? (conditional[0]?.missing[0] ?? '거래 역할 또는 적용 범위를 확인해야 합니다.')

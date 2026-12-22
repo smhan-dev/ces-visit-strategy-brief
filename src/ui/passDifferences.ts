@@ -100,7 +100,7 @@ function commonVisits(info: Differences) {
   return h(
     'div',
     { class: 'shared-visits' },
-    h('strong', { class: 'wide-copy' }, '모든 안에 포함'),
+    h('strong', { class: 'wide-copy' }, '패스를 바꿔도 같은 일정'),
     rest.length
       ? h(
           'details',

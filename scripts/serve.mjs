@@ -28,6 +28,9 @@ export function startServer(
     throw new Error('dist/index.html이 없습니다. 먼저 npm run build를 실행하세요.');
   }
   const assetRoot = realpathSync(root) + sep;
+  const privacy = api?.privacy
+    ? '<meta name="bnp-privacy" content="' + api.privacy.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '">'
+    : '';
   const server = createServer(
     { requestTimeout: 15000, headersTimeout: 10000, keepAliveTimeout: 5000 },
     (req, res) => {
@@ -35,7 +38,7 @@ export function startServer(
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('X-Frame-Options', 'DENY');
       res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-      if (api && req.headers.host !== '127.0.0.1:' + req.socket.localPort) {
+      if (api && !api.acceptsHost(req)) {
         res.writeHead(403).end();
         return;
       }
@@ -82,7 +85,7 @@ export function startServer(
           req.method === 'HEAD'
             ? null
             : api && extname(file) === '.html'
-              ? readFileSync(actual, 'utf8').replace('<head>', '<head><meta name="bnp-api" content="v1">')
+              ? readFileSync(actual, 'utf8').replace('<head>', () => '<head><meta name="bnp-api" content="v1">' + privacy)
               : readFileSync(actual);
         res.writeHead(200, {
           'content-type': TYPES[extname(file)] || 'application/octet-stream',

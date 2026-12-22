@@ -18,6 +18,15 @@ export const trackId = (name: string) =>
     : name === 'Vehicle Tech and Advanced Mobility'
       ? 'vehicle-tech'
       : name;
+export const previousSummit = 'CONNECTIONS Summit: Business of Smart Home';
+export function receiptTrackId(name: string) {
+  return name === 'CONNECTIONS Summit' ? previousSummit : trackId(name);
+}
+export function receiptTracks(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const ids = value.filter((item): item is string => typeof item === 'string').map(receiptTrackId);
+  return [...new Set(ids)].filter(id => tracks.has(id) || id === previousSummit);
+}
 const tracks = new Map(productNames.map((name) => [trackId(name), name]));
 
 export function productFor(row: ProgramRow) {

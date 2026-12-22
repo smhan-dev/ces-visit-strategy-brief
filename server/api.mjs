@@ -1,3 +1,5 @@
+import { websiteLookup } from './website.mjs';
+import { isIP } from 'node:net';
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { apiRoot } from '../src/api/contracts.ts';
@@ -27,7 +29,26 @@ async function readBody(req) {
   throw new Problem(400, 'bad_json', '요청 내용을 확인하십시오.');
 }
 
-export function createApi(directory = dataPath, mail) {
+// HTTPS terminates at a same-host proxy. It must preserve Host and replace X-Real-IP.
+export function createApi(directory = dataPath, mail, publicOrigin = '', privacyUrl = '') {
+  let privacy;
+  if (privacyUrl) {
+    const url = URL.parse(privacyUrl);
+    if (!url || url.protocol !== 'https:' || url.username || url.password || url.href.length > 500)
+      throw new Error('공개 개인정보 처리방침의 HTTPS 주소를 확인하십시오.');
+    privacy = url.href;
+  }
+  let publicHost;
+  if (publicOrigin) {
+    if (!mail || !/^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(publicOrigin) ||
+        new URL(publicOrigin).origin !== publicOrigin)
+      throw new Error('운영 주소와 메일 설정을 확인하십시오.');
+    publicHost = new URL(publicOrigin).host;
+  }
+  function acceptsHost(req) {
+    return req.headers.host === (publicHost ?? '127.0.0.1:' + req.socket.localPort);
+  }
+
   const db = openDatabase(directory);
   try {
     mail ??= localMailbox(directory);
@@ -44,15 +65,21 @@ export function createApi(directory = dataPath, mail) {
     } catch {}
     throw new Problem(503, 'storage_unavailable', '저장소를 확인하고 있습니다. 잠시 후 다시 시도하십시오.');
   }
-  const auth = authService(db, mail);
+  const auth = authService(db, mail, !!publicHost);
   const pool = createPlanPool();
+  const lookupWebsite = websiteLookup();
+  let sending;
   function flush() {
-    try {
+    if (sending) return sending;
+    sending = Promise.resolve().then(() => {
       requireStorage();
-      deliverPending(db, mail);
-    } catch {
+      return deliverPending(db, mail, Date.now(), publicOrigin);
+    }).catch(() => {
       console.error('메일 처리 보류 · 저장소 상태를 확인하십시오.');
-    }
+    }).finally(() => {
+      sending = undefined;
+    });
+    return sending;
   }
   const timer = setInterval(() => {
     flush();
@@ -67,16 +94,24 @@ export function createApi(directory = dataPath, mail) {
     if (!req.url.startsWith(apiRoot + '/')) throw new Problem(404, 'unknown', '요청 경로를 확인하십시오.');
     const path = req.url.split('?')[0].slice(apiRoot.length);
     const post = req.method === 'POST';
-    if (post && req.headers.origin !== 'http://' + req.headers.host)
+    if (post && req.headers.origin !== (publicOrigin || 'http://' + req.headers.host))
       throw new Problem(403, 'origin', '현재 사이트에서 다시 요청하십시오.');
     if (!post && req.method !== 'GET') throw new Problem(405, 'method', '지원하지 않는 요청입니다.');
     const body = post ? await readBody(req) : null;
     requireStorage();
+    let address;
+    if ((!post && path === '/health') || (post && path === '/auth/otp')) {
+      address = publicHost ? req.headers['x-real-ip'] : req.socket.remoteAddress;
+      if (typeof address !== 'string' || !isIP(address) || (publicHost && req.socket.remoteAddress !== '127.0.0.1'))
+        throw new Problem(403, 'proxy', '접속 경로 설정을 확인할 수 없습니다.');
+    }
     if (!post && path === '/health') {
       db.prepare('SELECT id FROM applications LIMIT 1').get();
       return { ready: true };
     }
-    if (post && path === '/auth/otp') return auth.issue(body);
+    if (post && path === '/auth/otp') {
+      return auth.issue(body, address);
+    }
     if (post && path === '/auth/verify') return auth.verify(req, res, body);
     if (post && path === '/auth/logout') return auth.logout(req, res, body);
 
@@ -86,6 +121,7 @@ export function createApi(directory = dataPath, mail) {
       requireStorage();
       return authenticate(db, req, admin ? 'operator' : 'customer');
     };
+    if (post && path === '/profile/website') return lookupWebsite(user,body);
     if (path === '/plans')
       return post ? saveVersion(db, user, body, pool.calculate, recheck) : history(db, user);
     if (admin) {
@@ -122,7 +158,18 @@ export function createApi(directory = dataPath, mail) {
         throw new Problem(403, 'approval_required', '신청 상태를 확인하십시오.');
       return { applicationId: app.id, version: app.version, profile: JSON.parse(app.profile) };
     }
-    if (!post && path === '/admin/applications') return { email: user.email, items: listApplications(db) };
+    if (!post && path === '/admin/applications') {
+      const result = { email: user.email, items: listApplications(db) };
+      if (user.roles.includes('assign') || user.roles.includes('consult')) {
+        result.newConsultations = db.prepare(
+          `SELECT COUNT(*) AS n FROM consultations c
+           LEFT JOIN case_events e ON e.rowid=(SELECT rowid FROM case_events
+             WHERE consultation_id=c.id ORDER BY revision DESC LIMIT 1)
+           WHERE (e.stage IS NULL OR e.stage='new') AND (? OR e.owner_id=?)`,
+        ).get(Number(user.roles.includes('assign')), user.id).n;
+      }
+      return result;
+    }
     const key = req.headers['idempotency-key'];
     const customer = path.match(/^\/applications\/([a-f0-9-]{36})\/(versions|withdraw)$/);
     const review = path.match(/^\/admin\/applications\/([a-f0-9-]{36})(?:\/(decisions|retry))?$/);
@@ -142,7 +189,8 @@ export function createApi(directory = dataPath, mail) {
           key,
         );
       }
-      flush();
+      if (publicHost) void flush();
+      else await flush();
       return application(db, user, id, admin);
     }
     throw new Problem(404, 'unknown', '요청 경로를 확인하십시오.');
@@ -153,8 +201,7 @@ export function createApi(directory = dataPath, mail) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     try {
-      if (req.headers.host !== '127.0.0.1:' + req.socket.localPort)
-        throw new Problem(403, 'host', '로컬 주소를 확인하십시오.');
+      if (!acceptsHost(req)) throw new Problem(403, 'host', '접속 주소를 확인하십시오.');
       const payload = await route(req, res);
       res.end(JSON.stringify(payload));
     } catch (err) {
@@ -172,9 +219,12 @@ export function createApi(directory = dataPath, mail) {
   }
   return {
     handle,
-    close() {
+    acceptsHost,
+    privacy,
+    async close() {
       clearInterval(timer);
       pool.close();
+      if (sending) await sending;
       try {
         auth.close();
       } finally {

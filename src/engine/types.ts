@@ -184,6 +184,8 @@ export interface Brief {
   date: DateId;
   availStart: string;
   availEnd: string;
+  /** Local minutes unavailable on this brief's day, ordered by start. */
+  blockedTimes?: readonly { start: number; end: number }[];
   registrationDate: string;
   /** null = 예산 미정 */
   budgetUsd: number | null;
@@ -210,6 +212,7 @@ export type ExclusionCode =
   | 'invite-only'
   | 'undisclosed-venue'
   | 'outside-hours'
+  | 'blocked-time'
   | 'booth-no-slot';
 
 export interface Exclusion {

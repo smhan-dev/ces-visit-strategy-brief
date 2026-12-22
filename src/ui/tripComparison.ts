@@ -1,3 +1,4 @@
+import { CES_DATASET } from '../events/ces2027/program.js';
 import { courseNames } from '../events/ces2027/courses.js';
 import { discoveryPanel } from './discovery.js';
 import { api, errorText, getAccess, serverMode } from '../api/client.js';
@@ -18,7 +19,7 @@ import {
 import { datesPanel, objectiveDetails, scopeRows, educationOptions } from './refine.js';
 import { surveyRequest, surveySummary } from './survey.js';
 import { fieldPosition, historyPanel, savePlan, savePosition, savedPlan } from './selection.js';
-import { courseReviewNotice, compareVisits } from '../events/ces2027/firstPlan.js';
+import { compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
 import { getActiveSlot, getDraft, read, setStep, write } from '../store.js';
 import { appHref } from '../base.js';
@@ -33,6 +34,7 @@ import { sourceLink } from './links.js';
 import type { ViewContext } from '../router.js';
 import { getPassChoice, setPassChoice, openPlanDetail } from '../store.js';
 import { h } from './dom.js';
+import { listPages } from './listPages.js';
 import { activityTitle, itinerary, stopPlace, stopSummary } from './visitItinerary.js';
 import { demo, setConsultPlan } from './consultation.js';
 import { moneyNode } from './shared.js';
@@ -230,7 +232,7 @@ export function purchaseConclusion(
     alternatives.length &&
     new Set(alternatives).size === 1 &&
     alternatives[0] !== shortVisit(slot.stop)
-      ? '다른 안의 ' + toHHMM(slot.stop.start) + ' 회차 · ' + alternatives[0]
+      ? '다른 패스에서 선택할 수 있는 발표 · ' + toHHMM(slot.stop.start) + ' ' + alternatives[0]
       : null;
   const sample = getActiveSlot() !== 'own';
   const ordinary =
@@ -259,7 +261,7 @@ export function purchaseConclusion(
                 ? '추천 입장권'
                 : '구매 전 확인') + (sample ? ' · 예시' : ''),
           ),
-          comparison.purpose ? h('span', { class: 'wide-copy' }, comparison.purpose) : null,
+          comparison.purpose ? h('span', { class: trip.course && !selected ? 'visit-purpose' : 'wide-copy' }, comparison.purpose) : null,
         )
       : null,
     comparison
@@ -670,16 +672,30 @@ export function multiDayResult(
       setStep(2);
       ctx.navigate('/brief');
     };
-    const omissionLines = () =>
-      p.omitted.map((o) =>
-        h(
-          'p',
-          null,
-          sessionTopics[o.id] ? concise(activityTitle(o.id), sessionTopics[o.id]!) : activityTitle(o.id),
-          ' · ',
-          o.reasons.join(' '),
+    function omissionLines() {
+      const list = h('ul', { class: 'omitted-list' });
+      const pages = listPages(list, 12, (entry: Plan['omitted'][number]) =>
+        h('li', null,
+          h('strong', null, activityTitle(entry.id)),
+          h('p', null, entry.reasons.join(' ')),
         ),
       );
+      pages.show(p.omitted, '');
+      if (p.omitted.length <= 12) return list;
+      const search = h('input', {
+        type: 'search',
+        placeholder: '기업명 또는 행사명 검색',
+        'aria-label': '일정에서 빠진 활동 검색',
+        oninput: () => {
+          const query = search.value.trim().toLowerCase();
+          const filtered = p.omitted.filter(({ id }) =>
+            [activityTitle(id), sessionTopics[id]].join(' ').toLowerCase().includes(query),
+          );
+          pages.show(filtered, '검색 조건에 맞는 활동이 없습니다.');
+        },
+      });
+      return h('div', { class: 'omitted-search' }, search, pages.status, list, pages.controls);
+    }
 
     const feedback = h('p', { role: 'alert', class: 'portal-feedback' });
     const choose = async (event: Event) => {
@@ -717,6 +733,13 @@ export function multiDayResult(
     table?.controls
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.passChoice === p.id)));
+    const courseLabel = trip.course ? courseNames[trip.course] : '';
+    const party = survey?.visitContext;
+    const partyCost = party && party.partySize > 1 && p.price.confirmedUpper !== null &&
+      !p.price.conditional && !p.price.unknown.length && p.price.knownLower === p.price.confirmedUpper
+      ? party.partySize + '명 모두 같은 입장 조건일 때 추가 입장비 ' + usd(p.price.confirmedUpper * party.partySize) : '';
+    const timeNotes = (survey?.blockedTimes ?? []).map(t => DATE_SHORT[t.date as keyof typeof DATE_SHORT] +
+      ' · 기존 일정 ' + t.start + '–' + t.end);
     const dateStops = p.days.flatMap((d) => d.stops.map((s) => DATE_SHORT[d.date] + ' · ' + stopSummary(s)));
     const first = p.days.flatMap((d) => d.stops)[0];
     const photo = cesIntroduction.photo;
@@ -772,6 +795,10 @@ export function multiDayResult(
         : firstView
           ? ''
           : (planChanges(p, baseline, info) ?? ''),
+      partyCost ? note(partyCost) : '',
+      party && party.totalBudgetUsd !== undefined && p.price.knownLower !== null &&
+        party.totalBudgetUsd < p.price.knownLower * party.partySize
+        ? note('일행의 입장 조건이 같다면 입장비만으로 전체 출장 예산을 초과합니다. 인원별 보유권과 예산을 확인하십시오.') : '',
       !final && survey ? (datesPanel(trip, ctx) ?? '') : '',
       !firstView && survey?.mode === 'manual' && planPrimaryStatus(p) === 'unmet'
         ? note('직접 지정한 활동으로 구성했습니다. 주목적에 맞는 방문은 확인되지 않았습니다.')
@@ -806,7 +833,8 @@ export function multiDayResult(
       ...[...new Set(p.review)]
         .filter(
           (reason) =>
-            !(firstView && trip.course && reason === courseReviewNotice) &&
+            !((firstView || (comparing && !trip.recommendedPlanId && trip.recommendationState !== 'check-price')) &&
+              trip.course && reason === trip.nextAction) &&
             !p.missedMust.some((m) => m.reason === reason) &&
             !(
               (reason === '추가 입장비가 절대 상한을 초과합니다.' &&
@@ -872,6 +900,11 @@ export function multiDayResult(
             ),
             h('small', null, '라스베이거스 현지 시각'),
           ),
+          final && d.stops.some(stop => stop.movement?.status === 'unknown')
+            ? note('이동시간 확인 필요 · 일정에 반영한 이동 여유는 실제 소요시간과 다를 수 있습니다.')
+            : null,
+          ...(survey?.blockedTimes ?? []).filter(t=>t.date===d.date).map(t=>
+            h('p',{class:'visit-reserved'},'기존 일정 · '+t.start+'–'+t.end+'　추천에서 제외했습니다.')),
           d.stops.length
             ? itinerary(
                 {
@@ -903,7 +936,7 @@ export function multiDayResult(
               planHeading(trip, p),
               costSummary(trip, p),
               trip.registrationDate,
-              [...(trip.course ? [courseNames[trip.course]] : []), ...outstanding(trip, p)],
+              [...(courseLabel ? ['목적별 방문안 · ' + courseLabel] : []), ...timeNotes, ...(partyCost?[partyCost]:[]), ...outstanding(trip, p)],
             ),
           )
         : '',
@@ -923,7 +956,7 @@ export function multiDayResult(
                     : '구매 항목과 금액',
               ),
               p.purchaseLabel ? h('p', null, p.purchaseLabel) : null,
-              firstView ? note('행사 자료 확인일 ' + trip.version.rules.slice(0, 10)) : null,
+              firstView ? note('행사 자료 확인일 ' + CES_DATASET.verifiedAt) : null,
               p.purchasePlanId === 'held-external'
                 ? note('외부 행사 입장권입니다. CES 패스는 포함되지 않습니다.')
                 : h(
@@ -948,7 +981,7 @@ export function multiDayResult(
                           usd(trip.decision.budgetUsd),
                         )
                       : null,
-                    h('p', null, '행사 자료 확인일 ', trip.version.rules.slice(0, 10)),
+                    h('p', null, '행사 자료 확인일 ', CES_DATASET.verifiedAt),
                     p.omitted.length ? [h('strong', null, '일정에서 빠진 이유'), omissionLines()] : null,
                   )
                 : null,
@@ -964,18 +997,22 @@ export function multiDayResult(
               h(
                 'summary',
                 null,
-                firstView ? '제외된 일정 ' + p.omitted.length + '건' : '일정에서 빠진 활동과 사유',
+                '다른 방문 후보와 제외 사유',
               ),
               omissionLines(),
             ),
           ]
         : []),
-      serverMode && survey ? feedback : '',
+      final && serverMode && survey && getActiveSlot() === 'own'
+        ? h('p', { class: 'consult-intro no-print' },
+            '방문할 기업이나 미팅 준비에 관해 BLT & Partners에 상담을 요청할 수 있습니다.')
+        : '',
+      serverMode && survey && getActiveSlot() === 'own' ? feedback : '',
       final
         ? h(
             'div',
             { class: 'pc-actions no-print' },
-            serverMode && survey
+            serverMode && survey && getActiveSlot() === 'own'
               ? button('상담 신청', () => {
                   const saved = read<{ id: string; signature: string; key: string }>('lastPlan');
                   const matches = saved?.signature === signature && saved.key === p.id;
@@ -990,7 +1027,7 @@ export function multiDayResult(
                     class: 'btn btn-primary',
                     onclick: () => {
                       setConsultPlan({
-                        title: planHeading(trip, p),
+                        title: [planHeading(trip, p), courseLabel].filter(Boolean).join(' · '),
                         purchase: p.label,
                         cost: costSummary(trip, p),
                         stops: dateStops,
@@ -1046,7 +1083,7 @@ export function multiDayResult(
                   ctx.navigate(survey ? '/purpose' : '/brief');
                 })
               : null,
-            comparing && getActiveSlot() !== 'own'
+            comparing && getActiveSlot() !== 'own' && (serverMode || demo())
               ? h(
                   'a',
                   { class: 'phone-only try-own', href: appHref('/apply'), 'data-link': true },
@@ -1087,15 +1124,15 @@ export function multiDayResult(
             ? h(
                 'div',
                 { class: 'example-foot no-print' + (comparing ? ' wide-copy' : '') },
-                firstView && current.pass
+                firstView && current.pass && !survey
                   ? null
                   : note(
-                      '가상 의뢰 · ' +
+                      '방문안 예시 · ' +
                         trip.registrationDate +
                         ' 등록 기준 · 행사 자료 ' +
-                        trip.version.rules.slice(0, 10),
+                        CES_DATASET.verifiedAt,
                     ),
-                nav('/apply', '내 방문 계획 신청'),
+                serverMode || demo() ? nav('/apply', '내 방문 계획 신청') : null,
               )
             : null,
         ),
@@ -1125,16 +1162,16 @@ export function multiDayResult(
           ? h(
               'div',
               { class: 'ux-sample no-print' },
-              h('a', { href: appHref('/apply'), 'data-link': true }, '내 방문 계획 신청'),
+              serverMode || demo() ? h('a', { href: appHref('/apply'), 'data-link': true }, '내 방문 계획 신청') : null,
               h(
                 'details',
                 null,
                 h('summary', null, '예시 조건'),
                 note(
-                  '가상 의뢰 · ' +
+                  '방문안 예시 · ' +
                     trip.registrationDate +
                     ' 등록 기준 · 행사 자료 ' +
-                    trip.version.rules.slice(0, 10),
+                    CES_DATASET.verifiedAt,
                 ),
               ),
             )

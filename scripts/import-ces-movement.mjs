@@ -19,6 +19,7 @@ function endpoint(point) {
   checkRegistrationLink(point.exhibitor_id, point.detail_url);
   const matches = places.assignments.filter((a) => a.exhibitor_id === point.exhibitor_id && a.location === point.location &&
     a.map_url === point.map_url && a.detail_url === point.detail_url);
+  if (matches.length === 1 && matches[0].hold_location) return null;
   if (matches.length !== 1 || matches[0].status !== '배정 및 같은 도면에서 동일 번호 확인')
     throw new Error('부스의 등록·위치·도면을 확인하십시오.');
   const map = new URL(point.map_url);

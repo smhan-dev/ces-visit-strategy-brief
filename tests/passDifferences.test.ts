@@ -46,7 +46,7 @@ it('출입 가능한 일정이 같아도 가격이 미정이면 절감액을 단
   assert.equal(difference(food[0]!, food[1]!), null);
 });
 it('두 개 이상의 회차가 바뀌는 조합을 단일 시간대로 요약하지 않습니다', () => {
-  for (const topic of ['Computing', 'Vehicle Tech & Advanced Mobility']) {
+  for (const topic of ['Computing', 'Energy Future']) {
     const info = compareSchedules(
       planCesRequest({ ...sample, primary: { goal: 'trends', topics: [topic] } }).plans,
     );

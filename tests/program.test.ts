@@ -21,10 +21,10 @@ function briefFor(activity: Activity, heldPass: HeldPass): Brief {
 }
 
 describe('CES 공개 일정에서 고객 방문안까지', () => {
-  it('401회가 날짜별로 한 번씩 연결되고 기존 선택 8개가 유지됩니다', () => {
-    assert.equal(new Set(sessions.map((a) => a.id)).size, 401);
+  it('465회가 날짜별로 한 번씩 연결되고 기존 선택 8개가 유지됩니다', () => {
+    assert.equal(new Set(sessions.map((a) => a.id)).size, 465);
     assert.deepEqual(EVENT.supportedDates.map((day) => sessions.filter((a) => a.facts.timing.kind === 'fixed' && a.facts.timing.date === day).length),
-      [3, 49, 122, 140, 84, 3]);
+      [4, 50, 140, 168, 99, 4]);
     for (const old of SESSIONS) assert.ok(sessions.some((a) => a.id === old.id && old.facts.sources.some((source) => source.url === a.facts.sources[0]?.url)));
     for (const row of programRows) {
       const found = sessions.find((a) => a.facts.program?.id === row.id)!;
@@ -34,10 +34,10 @@ describe('CES 공개 일정에서 고객 방문안까지', () => {
         assert.equal(evaluateEligibility(found, briefFor(found, 'premium'), PLAN_CONFIG).eligible, false, row.id);
       }
     }
-    assert.equal(sessions.filter((a) => a.facts.program?.locationHold).length, 24);
+    assert.equal(sessions.filter((a) => a.facts.program?.locationHold).length, 29);
   });
 
-  it('Premium 보유자가 각 회차를 하나씩 지정하면 341회가 방문안에 들어가고 60회는 근거와 함께 보류됩니다', () => {
+  it('Premium 보유자가 각 회차를 하나씩 지정하면 393회가 방문안에 들어가고 72회는 근거와 함께 보류됩니다', () => {
     let placed = 0;
     for (const activity of sessions) {
       const brief = briefFor(activity, 'premium');
@@ -49,8 +49,8 @@ describe('CES 공개 일정에서 고객 방문안까지', () => {
       if (included) placed++;
       else assert.ok(result.exclusions.some((e) => e.activityId === activity.id && e.isTarget && e.reasons.length));
     }
-    assert.equal(placed, 341);
-    assert.equal(sessions.length - placed, 60);
+    assert.equal(placed, 393);
+    assert.equal(sessions.length - placed, 72);
   });
 
   it('검토한 기업 13곳과 회차 20개를 원장의 등록 번호로 연결합니다', () => {

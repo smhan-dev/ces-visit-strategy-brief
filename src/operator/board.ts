@@ -1,89 +1,159 @@
 import type { View } from '../router.js';
+import { appHref } from '../base.js';
 import { api, errorText, RequestError } from '../api/client.js';
 import {
   statusNames,
   fieldNames,
   type Field,
+  type Profile,
   type ReviewFile,
   type Review,
   type ApplicationRow,
 } from '../api/contracts.js';
-import { facts } from '../ui/applicant.js';
+import { facts, items as products, roles, sectors } from '../ui/applicant.js';
 import { button, note } from '../ui/input.js';
 import { h } from '../ui/dom.js';
 import { localTime } from '../ui/consultation.js';
 import { failure, signOut } from '../ui/session.js';
+import { sourceLink } from '../ui/links.js';
 
 const deliveries = {
   pending: '발송 대기',
-  sent: '로컬 메일함 전달',
+  sent: '발송 접수 완료',
   failed: '발송 실패',
   superseded: '이전 안내 취소',
 };
 const actions: Review['decision'][] = ['approved', 'revise', 'hold', 'rejected'];
+const filters = {
+  pending: '검토 대기',
+  hold: '추가 검토',
+  revise: '보완 요청',
+  approved: '승인',
+  failed: '메일 실패',
+};
+const statusLabel = (row: Pick<ApplicationRow, 'status' | 'version'>) =>
+  row.status === 'pending' ? (row.version === 1 ? '신규 신청' : '재제출') : statusNames[row.status];
+const matchesStatus = (row: ApplicationRow, value: string) =>
+  !value || (value === 'failed' ? row.delivery === 'failed' : row.status === value);
 
-export function board({ email, items }: { email: string; items: ApplicationRow[] }): View {
+function companyProfile(profile: Profile) {
+  const row = (label: string, value?: string | HTMLElement) =>
+    value ? [h('dt', null, label), h('dd', null, value)] : [];
+  const website = profile.website;
+  return h(
+    'div',
+    { class: 'review-profile' },
+    h('h3', null, '사업 정보'),
+    profile.businesses.map((business, index) =>
+      h('div', { class: 'review-business' },
+        h('strong', null, index ? '추가 사업 ' + index : '주력 사업'),
+        business.description ? h('p', { class: 'ops-verbatim' }, business.description) : null,
+        note([business.sector, ...business.related].map((id) => sectors[id]).join(' · ')),
+        note([business.item, ...business.otherItems].map((id) => products[id]).join(' · ')),
+        note([...business.roles.map((id) => roles[id]), business.production].filter(Boolean).join(' · ')),
+      ),
+    ),
+    h('dl', { class: 'application-receipt profile-facts' },
+      row('사업화 단계', profile.stage),
+      row('주요 고객군', profile.customerGroups?.join(' · ')),
+      row('핵심 기술과 경쟁력', profile.technology),
+      row('주요 사업 지역', profile.regions),
+      row('해외 진출 현황', profile.overseas),
+      row('홈페이지·소개서', website.startsWith('https://') ? sourceLink(website, website) : website),
+      row('추가 설명', profile.memo),
+    ),
+    h('h3', null, '신청자 정보'),
+    h('dl', { class: 'application-receipt profile-facts' },
+      row('신청자', profile.person),
+      row('부서·직책', profile.position),
+      row('담당 업무', profile.job),
+      row('업무 이메일', profile.email),
+      row('연락처', profile.phone),
+    ),
+  );
+}
+
+type Inbox = { email: string; items: ApplicationRow[]; newConsultations?: number };
+
+export function board(inbox: Inbox): View {
   return (ctx) => {
-    const list = h('div', { class: 'queue-list' });
+    let items = inbox.items;
+    const list = h('div', { class: 'queue-list', 'aria-label': '신청 목록' });
     const panel = h('section', { class: 'queue-detail', 'aria-label': '신청 상세' });
     const container = h('div', { class: 'queue-layout' }, list, panel);
-    const search = h('input', { type: 'search', placeholder: '기업명 또는 신청자', oninput: () => filter() });
+    const search = h('input', { type: 'search', placeholder: '기업명, 신청자 또는 이메일', oninput: () => filter() });
     const select = h(
       'select',
       { onchange: () => filter() },
       h('option', { value: '' }, '전체 상태'),
-      Object.entries(statusNames).map(([k, v]) => h('option', { value: k }, v)),
+      Object.entries(statusNames).map(([k, v]) => h('option', { value: k }, k === 'pending' ? '검토 대기' : v)),
+      h('option', { value: 'failed' }, '메일 발송 실패'),
     );
     const counts = h('div', { class: 'queue-counts' });
-    const warning = h('div', { role: 'status' });
+    const warning = h('div', { role: 'status', class: 'board-result' });
+    const refreshed = h('span');
+    const consultationLink = h('a', {
+      href: appHref('/operator/consultations'), 'data-link': true, class: 'new-consultations',
+    });
+    function updateConsultations(count = 0) {
+      consultationLink.hidden = !count;
+      consultationLink.textContent = '새 상담 ' + count + '건 확인';
+    }
     let selected = '';
     let busy = false;
     let generation = 0;
-    const matches = () =>
-      items.filter(
-        (i) =>
-          (!select.value || select.value === i.status) &&
-          (i.company + ' ' + i.person).toLowerCase().includes(search.value.trim().toLowerCase()),
+    let refreshVersion = 0;
+    const waiting = () => items.filter((row) => row.status === 'pending' && row.id !== selected);
+    const matches = () => {
+      const text = search.value.trim().toLowerCase();
+      return items.filter((i) =>
+        matchesStatus(i, select.value) && [i.company, i.person, i.email].some((value) => value.toLowerCase().includes(text)),
       );
+    };
     function showList() {
       const rows = matches();
+      const newCount = items.filter((r) => r.status === 'pending' && r.version === 1).length;
       counts.replaceChildren(
-        ...(['pending', 'revise', 'hold', 'approved'] as const).map((s) =>
-          h(
+        ...Object.entries(filters)
+          .filter(([value]) => value !== 'failed' || select.value === value || items.some((row) => row.delivery === 'failed'))
+          .map(([value, label]) => {
+          const count = items.filter((i) => matchesStatus(i, value)).length;
+          return h(
             'button',
             {
               type: 'button',
-              'aria-pressed': String(select.value === s),
+              'aria-pressed': String(select.value === value),
+              class: value === 'failed' && count ? 'delivery-failed' : '',
               onclick: () => {
                 if (busy) return;
-                select.value = select.value === s ? '' : s;
+                select.value = select.value === value ? '' : value;
+                search.value = '';
                 filter();
               },
             },
-            statusNames[s],
-            h('strong', null, items.filter((i) => i.status === s).length),
-          ),
-        ),
+            label,
+            h('strong', null, count),
+            value === 'pending' ? h('small', null, '신규 ' + newCount + ' · 재제출 ' + (count - newCount)) : null,
+          );
+        }),
       );
       list.replaceChildren(
         h('p', { class: 'queue-total' }, '신청 ' + rows.length + '건'),
         ...rows.map((row) =>
-          h(
-            'button',
-            {
-              type: 'button',
-              'aria-pressed': String(row.id === selected),
-              onclick: () => {
-                if (!busy) void open(row.id, true);
-              },
+          h('button', {
+            type: 'button',
+            'aria-pressed': String(row.id === selected),
+            onclick: () => {
+              if (!busy) void open(row.id, true);
             },
-            h(
-              'span',
-              { class: 'queue-line' },
-              h('strong', null, row.company),
-              h('small', null, statusNames[row.status]),
-            ),
-            h('span', null, row.person + ' · ' + localTime(row.createdAt)),
+          },
+          h('span', { class: 'queue-line' },
+            h('strong', null, row.company),
+            h('small', { class: 'state-' + row.status }, statusLabel(row)),
+          ),
+          h('span', null, row.person, ' · ', row.email),
+          h('span', null, localTime(row.createdAt),
+            row.delivery === 'failed' ? h('b', { class: 'delivery-failed' }, ' · 메일 발송 실패') : null),
           ),
         ),
       );
@@ -94,7 +164,7 @@ export function board({ email, items }: { email: string; items: ApplicationRow[]
       if (!rows.some((r) => r.id === selected)) {
         selected = '';
         generation++;
-        panel.replaceChildren(note('조건에 맞는 신청이 없습니다.'));
+        panel.replaceChildren(note(items.length ? '조건에 맞는 신청이 없습니다.' : '아직 접수된 신청이 없습니다.'));
         container.classList.remove('show-detail');
         if (rows[0]) void open(rows[0].id, false);
       }
@@ -102,6 +172,7 @@ export function board({ email, items }: { email: string; items: ApplicationRow[]
     }
     async function open(id: string, focus: boolean) {
       const token = ++generation;
+      refreshVersion++;
       selected = id;
       showList();
       panel.replaceChildren(note('신청서를 불러오고 있습니다.'));
@@ -109,10 +180,54 @@ export function board({ email, items }: { email: string; items: ApplicationRow[]
       try {
         const detail = await api<ReviewFile>('/admin/applications/' + id);
         if (token !== generation) return;
+        syncDetail(detail);
         render(detail);
-        if (focus) panel.querySelector('h2')?.focus({ preventScroll: true });
+        if (focus) panel.querySelector('h2')?.focus();
       } catch (err) {
         if (token === generation) failure(ctx, panel, errorText(err));
+      }
+    }
+    function syncDetail(detail: ReviewFile) {
+      const row = items.find((item) => item.id === detail.id);
+      if (row) Object.assign(row, {
+        company: detail.profile.company, person: detail.profile.person, email: detail.profile.email,
+        version: detail.version, revision: detail.revision, status: detail.status, createdAt: detail.createdAt,
+        delivery: detail.history.at(-1)!.delivery,
+      });
+      showList();
+    }
+    function markUpdated() {
+      refreshed.textContent = '최근 조회 ' + localTime(new Date().toISOString()) + ' (한국 시각)';
+    }
+    async function refresh() {
+      if (busy || !container.isConnected) return;
+      const ticket = ++refreshVersion;
+      try {
+        const next = await api<Inbox>('/admin/applications');
+        if (ticket !== refreshVersion || !container.isConnected || busy) return;
+        if (next.email !== inbox.email) return ctx.rerender();
+        const before = items.find((row) => row.id === selected);
+        const current = next.items.find((row) => row.id === selected);
+        if (before && current && current.revision < before.revision) return;
+        items = next.items;
+        updateConsultations(next.newConsultations);
+        markUpdated();
+        if (current && before && current.revision !== before.revision) {
+          warning.textContent = current.company + '의 신청이 변경되어 최신 제출본을 불러왔습니다.';
+          await open(current.id, false);
+        } else if (current && before && current.delivery !== before.delivery) {
+          // Preserve any review in progress while the mail queue completes.
+          const delivery = panel.querySelector<HTMLElement>('.mail-state');
+          if (delivery) delivery.textContent = deliveries[current.delivery];
+          const retry = panel.querySelector<HTMLButtonElement>('.retry-mail');
+          if (retry) retry.hidden = current.delivery !== 'failed';
+          showList();
+        } else if (current && before) showList();
+        else filter();
+      } catch (err) {
+        if (!container.isConnected || ticket !== refreshVersion) return;
+        if (err instanceof RequestError && [401, 403].includes(err.status)) return ctx.rerender();
+        warning.textContent = '목록을 갱신하지 못했습니다. ' + errorText(err);
       }
     }
     function render(detail: ReviewFile) {
@@ -125,35 +240,31 @@ export function board({ email, items }: { email: string; items: ApplicationRow[]
           h('label', null, h('input', { type: 'checkbox', value: key }), label),
         ),
       );
-      const message = h('textarea', {
-        rows: 3,
-        maxLength: 500,
-        placeholder: '고객에게 전달할 사유를 입력하십시오.',
-      });
+      const message = h('textarea', { rows: 3, maxLength: 500, placeholder: '신청 내역에서 고객에게 표시됩니다.' });
       const action = h(
         'select',
-        {
-          required: true,
-          onchange: () => {
-            fields.hidden = action.value !== 'revise';
-          },
-        },
+        { required: true, onchange: () => {
+          fields.hidden = action.value !== 'revise';
+          message.required = !!action.value && action.value !== 'approved';
+        } },
         h('option', { value: '' }, '처리 결과 선택'),
         actions.filter((s) => s !== detail.status).map((s) => h('option', { value: s }, statusNames[s])),
       );
       fields.hidden = true;
       const save = h('button', { class: 'btn btn-primary', type: 'submit' }, '처리 결과 저장');
       const latest = detail.history.at(-1)!;
+      const retryButton = button('메일 다시 보내기', () => void processReview(true));
+      retryButton.classList.add('retry-mail');
+      retryButton.hidden = latest.delivery !== 'failed';
+      const identity = detail.profile.company + ' · ' + detail.profile.person + ' (' + detail.profile.email + ')';
+      let previousRequest = '';
+      let requestKey = '';
       async function processReview(retry: boolean) {
-        if (busy) return;
+        if (busy || selected !== detail.id) return;
         const decision = action.value as Review['decision'];
-        const chosen = Array.from(
-          fields.querySelectorAll<HTMLInputElement>('input:checked'),
-          (el) => el.value as Field,
-        );
+        const chosen = Array.from(fields.querySelectorAll<HTMLInputElement>('input:checked'), (el) => el.value as Field);
         const body: Review = {
-          expectedRevision: detail.revision,
-          decision,
+          expectedRevision: detail.revision, decision,
           fields: decision === 'revise' ? chosen : [],
           customerMessage: message.value.trim(),
         };
@@ -167,53 +278,43 @@ export function board({ email, items }: { email: string; items: ApplicationRow[]
             message.focus();
             return;
           }
-          if (
-            !confirm(
-              detail.profile.company +
-                ' · ' +
-                statusNames[decision] +
-                ' 처리 후 안내를 보냅니다. 계속하시겠습니까?',
-            )
-          )
-            return;
+          if (!confirm(identity + '\n' + detail.version + '차 신청을 ‘' + statusNames[decision] +
+            '’으로 처리하고 안내 메일을 보내시겠습니까?')) return;
         }
-        busy = search.disabled = select.disabled = save.disabled = true;
+        const signature = JSON.stringify(body);
+        if (signature !== previousRequest) {
+          previousRequest = signature;
+          requestKey = crypto.randomUUID();
+        }
+        refreshVersion++;
+        busy = search.disabled = select.disabled = save.disabled = retryButton.disabled = true;
         try {
           const result = await api<ReviewFile>(
             '/admin/applications/' + detail.id + (retry ? '/retry' : '/decisions'),
             retry ? { expectedRevision: detail.revision } : body,
-            crypto.randomUUID(),
+            requestKey,
           );
-          const row = items.find((i) => i.id === detail.id)!;
-          row.revision = result.revision;
-          row.status = result.status;
-          row.createdAt = result.createdAt;
-          showList();
+          if (!panel.isConnected) return;
+          syncDetail(result);
           render(result);
           panel.scrollIntoView({ block: 'start' });
-          warning.textContent =
-            result.profile.company +
-            ' · ' +
-            statusNames[result.status] +
-            ' · ' +
-            deliveries[result.history.at(-1)!.delivery];
+          warning.textContent = result.profile.company + ' · ' + result.profile.person + ' · ' +
+            statusNames[result.status] + ' · ' + deliveries[result.history.at(-1)!.delivery];
         } catch (err) {
           if (err instanceof RequestError && err.status === 422) feedback.textContent = err.message;
           else failure(ctx, feedback, errorText(err));
         } finally {
-          busy = search.disabled = select.disabled = save.disabled = false;
+          busy = search.disabled = select.disabled = save.disabled = retryButton.disabled = false;
         }
       }
       const review = h(
         'form',
-        {
-          class: 'ops-form',
-          onsubmit: (e: Event) => {
-            e.preventDefault();
-            void processReview(false);
-          },
-        },
+        { class: 'ops-form', onsubmit: (e: Event) => {
+          e.preventDefault();
+          void processReview(false);
+        } },
         h('h3', null, '검토 결과'),
+        note(identity),
         h('label', null, '처리 상태', action),
         fields,
         h('label', null, '고객 안내', message),
@@ -225,92 +326,76 @@ export function board({ email, items }: { email: string; items: ApplicationRow[]
         list.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
       });
       back.classList.add('queue-back');
+      const next = button('다음 검토 대기 신청', () => {
+        if (busy) return;
+        const row = waiting()[0];
+        if (!row) return filter();
+        search.value = select.value = '';
+        void open(row.id, true);
+      });
+      const prior = detail.history.at(-2);
+      const recheck = detail.status === 'pending' && prior?.status === 'revise';
       panel.replaceChildren(
         back,
-        h(
-          'div',
-          { class: 'queue-line' },
+        h('div', { class: 'queue-line' },
           h('h2', { tabindex: -1 }, detail.profile.company),
-          h('strong', null, statusNames[detail.status]),
+          h('strong', { class: 'state-' + detail.status }, statusLabel(detail)),
         ),
-        note(
-          '제출 ' +
-            detail.version +
-            '회 · ' +
-            localTime(detail.createdAt) +
-            ' · ' +
-            deliveries[latest.delivery],
+        ...(['pending', 'hold'].includes(detail.status)
+          ? [button('검토 결과 입력으로 이동', () => action.focus())]
+          : waiting().length ? [next] : []),
+        ...(detail.profile.englishName ? [note(detail.profile.englishName)] : []),
+        note(detail.profile.person + ' · ' + detail.profile.email),
+        h('p', { class: 'review-meta' },
+          detail.version + '차 신청 · ' + localTime(detail.createdAt) + ' · ',
+          h('span', { class: 'mail-state' }, deliveries[latest.delivery]), retryButton,
         ),
-        ...(latest.delivery === 'failed' ? [button('메일 다시 보내기', () => void processReview(true))] : []),
-        facts(detail.profile),
-        ...detail.versions
-          .slice(1)
-          .map((v) =>
-            h(
-              'details',
-              { class: 'ux-expand' },
-              h('summary', null, '이전 신청서 · ' + v.version + '차'),
-              facts(v.profile),
-            ),
-          ),
-        h(
-          'details',
-          { class: 'ux-expand' },
-          h('summary', null, '처리 이력 · ' + detail.history.length + '건'),
+        ...(recheck ? [h('aside', { class: 'review-reminder' },
+          h('strong', null, '지난 보완 요청 · ' + prior.fields.map((f) => fieldNames[f]).join(', ')),
+          h('p', { class: 'ops-verbatim' }, prior.customerMessage),
+        )] : []),
+        ...(latest.customerMessage ? [note('고객 안내 · ' + latest.customerMessage)] : []),
+        companyProfile(detail.profile),
+        ...detail.versions.slice(1).map((v) =>
+          h('details', { class: 'ux-expand' }, h('summary', null, '이전 신청서 · ' + v.version + '차'), facts(v.profile)),
+        ),
+        h('details', { class: 'ux-expand' }, h('summary', null, '처리 이력 · ' + detail.history.length + '건'),
           detail.history.map((e) =>
-            h(
-              'p',
-              { class: 'ops-verbatim' },
-              localTime(e.createdAt),
-              ' · ',
-              statusNames[e.status],
-              ' · ',
-              e.actor,
-              ' · ',
-              deliveries[e.delivery],
+            h('p', { class: 'ops-verbatim' }, localTime(e.createdAt), ' · ', statusNames[e.status],
+              ' · ', e.actor, ' · ', deliveries[e.delivery],
               e.fields.length ? ' · ' + e.fields.map((f) => fieldNames[f]).join(', ') : '',
-              e.customerMessage ? '\n' + e.customerMessage : '',
-            ),
+              e.customerMessage ? '\n' + e.customerMessage : ''),
           ),
         ),
         ...(['pending', 'hold'].includes(detail.status)
           ? [review]
-          : [
-              note(
-                detail.status === 'revise'
-                  ? '고객이 보완 내용을 다시 제출하면 검토할 수 있습니다.'
-                  : '처리가 완료되었습니다.',
-              ),
-            ]),
+          : [note(detail.status === 'revise'
+              ? '고객이 보완 내용을 다시 제출하면 검토할 수 있습니다.'
+              : '처리가 완료되었습니다.')]),
         feedback,
       );
     }
+    markUpdated();
+    updateConsultations(inbox.newConsultations);
     filter();
+    const timer = setInterval(() => {
+      if (!container.isConnected) clearInterval(timer);
+      else if (!document.hidden) void refresh();
+    }, 60000);
     return {
       title: '이용 신청 관리',
-      node: h(
-        'section',
-        { class: 'wrap ops-page review-board' },
-        h(
-          'div',
-          { class: 'queue-line' },
-          h(
-            'div',
-            null,
-            h('p', { class: 'section-label' }, 'CES 2027'),
-            h('h1', { class: 'page-title' }, '이용 신청 관리'),
-          ),
-          h('div', { class: 'account-actions' }, email, signOut('operator')),
+      node: h('section', { class: 'wrap ops-page review-board application-queue' },
+        h('div', { class: 'queue-line' },
+          h('div', null, h('p', { class: 'section-label' }, 'CES 2027'), h('h1', { class: 'page-title' }, '이용 신청 관리')),
+          h('div', { class: 'account-actions' }, inbox.email, signOut('operator')),
         ),
         counts,
-        h(
-          'div',
-          { class: 'queue-filters ops-form' },
+        h('div', { class: 'queue-filters ops-form' },
           h('label', null, '신청 검색', search),
           h('label', null, '진행 상태', select),
-          button('새로고침', () => ctx.rerender()),
+          button('새로고침', () => void refresh()),
         ),
-        warning,
+        h('div', { class: 'board-meta' }, refreshed, warning, consultationLink),
         container,
       ),
     };

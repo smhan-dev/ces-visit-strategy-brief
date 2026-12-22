@@ -16,13 +16,13 @@ export const passFacts = {
     "The Spoon: AgTech Summit",
     "The Spoon: Food Tech Summit",
     "Novaspace: Exploring Tomorrow's Space Technologies",
-    "CONNECTIONS Summit: Business of Smart Home",
+    "Smart Home",
     "Quantum Means Business: A Quantum World Congress Program",
     "Digital Hollywood: AI & Super Creativity",
     "Connect2Car: Connected Vehicle Intelligence"
   ],
   "premiumFromTracks": 3,
-  "checked": "2026-12-14",
+  "checked": "2026-12-22",
   "tiers": [
     {
       "from": null,

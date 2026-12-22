@@ -42,7 +42,7 @@ const staffHash = (password, salt) =>
 
 export function emailOf(value) {
   const email = typeof value === 'string' ? value.trim().toLowerCase() : '';
-  if (email.length > 180 || /[\x00-\x1f\x7f]/.test(email) || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email))
+  if (email.length > 180 || /[\x00-\x1f\x7f]/.test(email) || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email))
     invalid('email', '업무 이메일 주소를 확인하십시오.');
   return email;
 }
@@ -96,8 +96,8 @@ function sessionDigest(req, portal) {
   return digest(cookie?.split('=')[1] ?? '');
 }
 
-function cookie(portal, token, seconds) {
-  return 'bnp_' + portal + '=' + token + '; HttpOnly; SameSite=Strict; Path=/api/v1; Max-Age=' + seconds;
+function cookie(portal, token, seconds, secure) {
+  return 'bnp_' + portal + '=' + token + '; HttpOnly; SameSite=Strict; Path=/api/v1; Max-Age=' + seconds + (secure ? '; Secure' : '');
 }
 
 function denied() {
@@ -116,7 +116,7 @@ export function authenticate(db, req, portal) {
   return account;
 }
 
-export function authService(db, mailbox) {
+export function authService(db, mailbox, secure = false) {
   // Short-lived challenges are not persisted across a server restart.
   const pending = new Map();
   const sent = new Map();
@@ -127,7 +127,7 @@ export function authService(db, mailbox) {
   let checkingPasswords = 0;
   function remove(id) {
     pending.delete(id);
-    mailbox.expire('login-' + id);
+    mailbox.expire?.('login-' + id);
   }
   function cleanup() {
     const now = Date.now();
@@ -142,24 +142,19 @@ export function authService(db, mailbox) {
       throw new Problem(429, 'rate_limited', '인증 요청이 많습니다. 잠시 후 다시 시도하십시오.');
     sent.set(key, [...recent, now]);
   }
-  function issue(body) {
+  async function issue(body, address) {
     only(body, ['email', 'portal']);
     const portal = portalOf(body.portal);
     const email = emailOf(body.email);
-    limit('local', 50, minute);
     limit(portal + ':' + email, 5, 10 * minute);
+    limit('address:' + address, 50, minute);
+    limit('total', 500, minute);
     const challengeId = randomUUID();
     const staff = portal === 'operator' ? lookup.get(email) : null;
     if (portal === 'customer' || staff) {
       for (const [id, c] of pending) if (c.email === email && c.portal === portal) remove(id);
       const code = String(randomInt(100000000)).padStart(8, '0');
-      mailbox.send({
-        id: 'login-' + challengeId,
-        to: email,
-        subject: 'CES 2027 ' + (staff ? '운영자' : '고객') + ' 인증',
-        body: '인증번호 ' + code + '\n5분 이내에 한 번 사용할 수 있습니다.',
-      });
-      pending.set(challengeId, {
+      const challenge = {
         email,
         portal,
         hash: digest(code),
@@ -167,7 +162,21 @@ export function authService(db, mailbox) {
         revision: staff?.auth_revision,
         expires: Date.now() + 5 * minute,
         attempts: 0,
-      });
+        accepted: false,
+      };
+      pending.set(challengeId, challenge);
+      try {
+        await mailbox.send({
+          id: 'login-' + challengeId,
+          to: email,
+          subject: '[BLT & Partners] CES 2027 ' + (staff ? '운영자' : '고객') + ' 로그인 인증',
+          body: '인증번호 ' + code + '\n5분 이내에 한 번 사용할 수 있습니다.\n본인이 요청한 경우에만 로그인 화면에 입력하십시오.',
+        });
+        challenge.accepted = true;
+      } catch {
+        remove(challengeId);
+        throw new Problem(503, 'mail_unavailable', '인증번호를 보내지 못했습니다. 잠시 후 다시 요청하십시오.');
+      }
     }
     return { challengeId };
   }
@@ -175,7 +184,7 @@ export function authService(db, mailbox) {
     only(body, ['portal', 'challengeId', 'code', 'password']);
     const portal = portalOf(body.portal);
     const c = pending.get(body.challengeId);
-    if (!c || c.portal !== portal || c.expires <= Date.now()) denied();
+    if (!c?.accepted || c.portal !== portal || c.expires <= Date.now()) denied();
     if (
       typeof body.code !== 'string' ||
       !/^\d{8}$/.test(body.code) ||
@@ -219,14 +228,14 @@ export function authService(db, mailbox) {
         Date.now() + seconds * 1000,
       );
     });
-    res.setHeader('Set-Cookie', cookie(portal, token, seconds));
+    res.setHeader('Set-Cookie', cookie(portal, token, seconds, secure));
     return { ok: true };
   }
   function logout(req, res, body) {
     only(body, ['portal']);
     const portal = portalOf(body.portal);
     db.prepare('DELETE FROM sessions WHERE digest=?').run(sessionDigest(req, portal));
-    res.setHeader('Set-Cookie', cookie(portal, '', 0));
+    res.setHeader('Set-Cookie', cookie(portal, '', 0, secure));
     return { ok: true };
   }
   return {
