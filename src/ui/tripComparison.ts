@@ -1,3 +1,4 @@
+import { printPlan } from './printPlan.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { courseNames } from '../events/ces2027/courses.js';
 import { discoveryPanel } from './discovery.js';
@@ -744,6 +745,18 @@ export function multiDayResult(
     const first = p.days.flatMap((d) => d.stops)[0];
     const photo = cesIntroduction.photo;
     detail.replaceChildren(
+      final ? printPlan(p, {
+        heading: planHeading(trip, p),
+        company: survey ? draft.companyName : '',
+        purpose,
+        price: priceText(p.price),
+        cost: costSummary(trip, p),
+        registration: trip.registrationDate,
+        priceSource: trip.priceEvidence.passSource,
+        partyCost,
+        checks: outstanding(trip, p),
+        blocked: timeNotes,
+      }) : '',
       final
         ? h(
             'section',

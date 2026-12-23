@@ -1,0 +1,81 @@
+.print-plan { display: none; }
+@media print {
+  @page {
+    @bottom-left { content: "BLT & Partners     /     CES 2027"; font: 8pt sans-serif; color: #555; }
+    @bottom-right { content: counter(page) "   /   " counter(pages); font: 8pt sans-serif; color: #555; }
+  }
+  .customer-shell:has(.print-plan) { display: block; min-height: 0; padding: 0; }
+  .customer-shell:has(.print-plan) .site-header,
+  .pc-final:has(.print-plan) > :not(.pc-selected),
+  .pc-final .pc-selected:has(.print-plan) > :not(.print-plan) { display: none !important; }
+  .customer-shell .pc-final:has(.print-plan),
+  .customer-shell .pc-final .pc-selected:has(.print-plan) { display: block; margin: 0; padding: 0; }
+  .print-plan {
+    display: block;
+    color: #191919;
+    font: 400 10pt/1.5 var(--font-sans);
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .print-plan header, .print-plan h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    break-after: avoid;
+    border-bottom: 1.5pt solid #161616;
+    padding-bottom: 2.5mm;
+  }
+  .print-plan header { font-size: 9pt; color: #555; }
+  .print-plan header strong { color: #161616; font: 700 15pt var(--font-display); letter-spacing: -.045em; }
+  .print-plan h2 { margin: 7mm 0 1.5mm; font-size: 25pt; letter-spacing: -.05em; line-height: 1.2; }
+  .print-plan h3 { margin: 7mm 0 0; font-size: 14pt; line-height: 1.35; }
+  .print-plan h4 { font-size: 11pt; margin: 0 0 1.5mm; break-after: avoid; }
+  .print-plan p { margin: 1mm 0; orphans: 2; widows: 2; }
+  .print-plan small { display: block; color: #535353; font-size: 8.7pt; font-weight: 450; }
+  .print-plan .brief-purpose { color: #505050; font-size: 11pt; }
+  .print-plan .brief-facts, .print-plan .brief-row { display: grid; gap: 4mm; break-inside: avoid; }
+  .print-plan .brief-facts {
+    grid-template-columns: 1.3fr 1fr .8fr;
+    margin: 6mm 0 2mm;
+    padding: 5mm;
+    border-left: 3pt solid #f45d20;
+    background: #f4f4f2;
+  }
+  .brief-facts > div + div { padding-left: 5mm; border-left: 1px solid #ccc; }
+  .brief-facts strong { display: block; font-size: 15pt; line-height: 1.3; margin-top: 1mm; }
+  .brief-cost, .brief-break { font-size: 9pt; color: #555; }
+  .print-plan .brief-day { margin: 0; padding: 3mm 0; border-bottom: 1px solid #bbb; }
+  .print-plan .brief-row {
+    grid-template-columns: 7mm 26mm minmax(0, 1.4fr) minmax(0, 1fr);
+    padding: 3.8mm 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .brief-overview {
+    display: grid;
+    grid-template-columns: 43mm 1fr;
+    border-bottom: 1px solid #ddd;
+    break-inside: avoid;
+    padding: 3mm 0;
+  }
+  .print-plan b, .print-plan .brief-warning { color: #a43809; font-weight: 700; }
+  .print-plan a.src-link { font: inherit; color: #333; margin: 0; min-height: 0; display: inline; text-underline-offset: 2px; }
+  .print-plan a.src-link::after { content: none; }
+  .print-plan aside { margin-top: 6mm; border-top: 1px solid #333; padding-top: 3mm; font-size: 9.5pt; }
+  .print-plan aside strong { break-after: avoid; }
+  .brief-appendix { break-before: page; }
+  .brief-day-group { break-inside: avoid; }
+  .brief-long .brief-row { padding-block: 2mm; font-size: 9.5pt; }
+  .brief-long .brief-day { padding-block: 1.5mm; }
+  .brief-long .brief-entry { padding-block: 2mm; font-size: 9.5pt; }
+  .brief-long .brief-entry p { margin: .5mm 0; }
+  .brief-long .brief-appendix h3 { margin-top: 4mm; }
+  .brief-long .brief-sources { margin-top: 1mm; }
+  .brief-entry { padding: 3.5mm 0; border-bottom: 1px solid #ddd; break-inside: avoid; }
+  .brief-entry b, .brief-question strong { margin-right: 3mm; }
+  .brief-entry .brief-question { font-weight: 500; }
+  .brief-sources { margin-top: 2mm; color: #565656; font-size: 8.5pt; }
+  .brief-sources a.src-link { margin-left: 3mm; }
+  .brief-purchase { break-inside: avoid; font-size: 9pt; }
+  .brief-purchase h3 { font-size: 11pt; margin-top: 4mm; }
+}
