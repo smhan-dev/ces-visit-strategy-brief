@@ -20,7 +20,7 @@ const seedCount = 500;
 const staffEmail = 'ops@load.example.org';
 function submission(email) {
   return {
-    editionId: 'ces-2027',
+    consent: true, editionId: 'ces-2027',
     expectedRevision: 0,
     profile: {
       email,
@@ -55,7 +55,7 @@ async function service() {
     const id = randomUUID(),
       email = 'seed' + i + '@example.org';
     db.prepare('INSERT INTO users VALUES(?,?,?)').run(id, email, new Date().toISOString());
-    mutate(db, { id, email }, null, 'create', submission(email), randomUUID());
+    mutate(db, { id, email }, null, 'create', submission(email), randomUUID(), { retention: 'fixture' });
   }
   db.prepare("UPDATE outbox SET delivery='sent'").run();
   const api = createApi(dir);

@@ -170,14 +170,31 @@ const caseGuide = {
   done: '상담이 완료되었습니다. 문의하신 내용과 공유한 방문안을 이곳에서 다시 확인할 수 있습니다.',
 };
 
-export function customerHistory(data: CustomerHistory): View {
+export function customerHistory(data: CustomerHistory, savedId?: string): View {
   return (ctx) => {
-    const focus = new URLSearchParams(location.search).get('plan');
+    const focus = savedId ?? new URLSearchParams(location.search).get('plan');
     const hasInvestment = data.plans.some((p) => p.consultation?.investmentRequested);
     const missing = !!focus && !data.plans.some((plan) => plan.id === focus);
     const ordered = focus && !missing
       ? [...data.plans].sort((a, b) => Number(b.id === focus) - Number(a.id === focus))
       : data.plans;
+    const selected = data.plans.find(plan => plan.id === (savedId ?? new URLSearchParams(location.search).get('saved')));
+    if (selected) {
+      const dates = [...new Set(selected.stops.map(stop => stop.date))];
+      const body = h('div');
+      const day = h('select', { 'aria-label':'방문일', onchange: renderDay },
+        dates.map(date => h('option',{value:date}, date)));
+      function renderDay() {
+        if (!selected) return;
+        body.replaceChildren(planRecord({ ...selected, stops:selected.stops.filter(stop => stop.date === day.value) }));
+      }
+      renderDay();
+      return { title:'저장한 방문안', node:h('section',{class:'wrap ops-page record-page'},
+        h('h1',{class:'page-title'},'저장한 방문안'), note('저장 당시 일정 · 라스베이거스 현지 시각 · 비용은 전체 방문 기준입니다.'),
+        dates.length > 1 ? day : null, body,
+        button('방문안 및 상담 내역',()=>ctx.navigate('/consult?plan=' + selected.id)),
+        button('신청 내역으로 돌아가기',()=>ctx.navigate('/apply')), signOut('customer')) };
+    }
     const records = ordered.map((p, index) => {
       const c = p.consultation;
       const feedback = h('div', { role: 'status' });
@@ -252,6 +269,7 @@ export function customerHistory(data: CustomerHistory): View {
           null,
           localTime(p.createdAt) + ' · ' + p.label + ' · ' + (c ? caseStages[c.stage] : '개인 저장'),
         ),
+        button('저장 일정 열기', () => ctx.navigate('/consult?saved=' + p.id)),
         h('div', { class: 'consultation-summary' },
           h('strong', null, p.company, ' · ', p.purpose),
           note([...new Set(p.stops.map((stop) => stop.date))].join(', ') + ' · 방문 ' + p.stops.length + '건'),

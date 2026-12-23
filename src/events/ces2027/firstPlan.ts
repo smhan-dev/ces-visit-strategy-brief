@@ -64,7 +64,7 @@ function priorityVisitEvidence(n: Normalized, dataset: ReturnType<typeof accessD
         const company = companiesById.get(companyId)!;
         for (const visit of visitChoices(companyId)) {
           if (!visit.activityId || !eligible.has(visit.activityId)) continue;
-          const value = Number(!visit.shared) + Number(!company.directoryOnly) +
+          const value = Number(!visit.shared) + 3 * Number(!company.directoryOnly) +
             Number(company.categories?.length === 1);
           score.set(visit.activityId, Math.max(value, score.get(visit.activityId) ?? 0));
         }
@@ -595,7 +595,7 @@ export function planCesRequest(q: CesRequest) {
                   timing.date,
                   dataset.movement,
                 );
-                if (move.status === 'insufficient')
+                if (move.gap >= 0 && move.gap < move.required)
                   reasons.push(
                     '일정 간격 ' +
                       move.gap +

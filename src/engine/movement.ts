@@ -6,12 +6,13 @@ export interface MovementEvidence {
   steps: {text:string; sources:SourceRef[]}[];
 }
 export type ResolveMovement = (from: Activity, to: Activity, day: string, depart: number, start: number) => MovementEvidence;
-export function assessMovement(gap: number, allowance: number, evidence?: MovementEvidence) {
+/** allowance는 계획에 남길 여유, floor는 고객이 지정한 일정을 유지할 수 있는 최소 간격이다. 그 사이는 도착 미확인으로 남긴다. */
+export function assessMovement(gap: number, allowance: number, evidence?: MovementEvidence, floor = allowance) {
   const duration = evidence?.minutes;
   const minutes = duration != null && Number.isFinite(duration) && duration >= 0 && evidence?.durationSource?.url
     ? duration : null;
   const required = minutes ?? allowance;
-  const status = gap < 0 ? 'overlap' : gap < required ? 'insufficient' : minutes === null ? 'unknown' : 'fits';
+  const status = gap < 0 ? 'overlap' : gap < (minutes ?? Math.min(floor, allowance)) ? 'insufficient' : minutes === null ? 'unknown' : 'fits';
   return {status, gap, required, minutes, steps:evidence?.steps ?? []} as const;
 }
 export type Movement = ReturnType<typeof assessMovement>;
@@ -41,5 +42,5 @@ export function memoMovement(resolve?: ResolveMovement): ResolveMovement | undef
 export function movementSummary(m: Movement) {
   if (m.status === 'overlap') return '두 방문 시간이 겹칩니다.';
   if (m.minutes !== null) return `일정 사이 ${m.gap}분 · 확인된 이동시간 ${m.minutes}분 · ${m.status === 'fits' ? '이동 시간 확보' : '이동 시간 부족'}`;
-  return `일정 사이 ${m.gap}분 · 계획용 여유 ${m.required}분 · ${m.status === 'insufficient' ? '계획용 여유 부족' : '도착 시각 미확인'}`;
+  return `일정 사이 ${m.gap}분 · 계획용 여유 ${m.required}분 · ${m.status === 'insufficient' ? '계획용 여유 부족' : m.gap < m.required ? '계획용 여유 부족 · 도착 시각 미확인' : '도착 시각 미확인'}`;
 }

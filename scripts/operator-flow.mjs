@@ -294,6 +294,9 @@ try {
     await customer.reload();
     await customer.getByRole('button', { name: '이용 신청 제출' }).waitFor();
     await check(customer, 'review');
+    await click(customer,'이용 신청 제출');
+    await customer.getByText('신청하려면 개인정보 수집·이용 안내에 동의하십시오.').waitFor();
+    await customer.locator('#privacy-consent').check();
     await customer.context().setOffline(true);
     await click(customer, '이용 신청 제출');
     await customer.getByText(/서버 응답을 확인하지 못했습니다/).waitFor();
@@ -330,6 +333,7 @@ try {
     await customer.locator('#apply-person').fill('박예시');
     await click(customer, '기업 특성 입력');
     await click(customer, '신청 내용 확인');
+    await customer.locator('#privacy-consent').check();
     await click(customer, '수정 내용 제출');
     await customer.getByRole('heading', { name: '검토 중', exact: true }).waitFor();
     await team.reload();
@@ -393,6 +397,9 @@ try {
     await returning.getByRole('heading', { name: '최종 방문안', exact: true }).waitFor();
     assert.equal(await returning.locator('.stepper [aria-current]').textContent(), '최종 방문안');
     assert.match(await returning.locator('.final-cover').innerText(), /\$350/);
+    await customer.goto(address + '/plan');
+    await customer.getByRole('heading',{name:'저장한 방문안',exact:true}).waitFor();
+    assert.match(await customer.locator('.shared-stops').innerText(), /dSPACE/);
     await click(returning, '상담 신청');
     await check(returning, 'consult-form');
     await returning.getByText('BNP와 공유할 방문안 확인', { exact: true }).click();
@@ -437,6 +444,19 @@ try {
     await team.clock.fastForward(61000);
     assert.equal((await refreshed).status(), 200);
     assert.equal(await team.getByLabel('상담 내부 메모').inputValue(), '검증 준비 내부 기록');
+    // An expired sign-in returns to the login screen. The unsaved input must survive it.
+    const sessions = openDatabase(directory);
+    const active = sessions.prepare("SELECT * FROM sessions WHERE portal='operator'").all();
+    sessions.exec("UPDATE sessions SET expires=1 WHERE portal='operator'");
+    await team.clock.fastForward(61000);
+    await team.getByRole('heading', { name: '운영자 로그인', exact: true }).waitFor();
+    for (const row of active) sessions.prepare('INSERT OR REPLACE INTO sessions(digest,user_id,portal,expires) VALUES(?,?,?,?)').run(row.digest, row.user_id, row.portal, row.expires);
+    sessions.close();
+    await team.reload();
+    await team.getByText('저장하지 않은 입력을 불러왔습니다. 확인한 뒤 저장하십시오.').waitFor();
+    assert.equal(await team.getByLabel('상담 내부 메모').inputValue(), '검증 준비 내부 기록');
+    assert.equal(await team.getByLabel('후속 업무', { exact: true }).inputValue(), '방문 기업 관련 후속 메일 준비');
+    assert.equal(await team.getByRole('combobox', { name: '진행 단계', exact: true }).inputValue(), 'reviewing');
     await click(team, '처리 내용 저장');
     await team.getByText('처리 이력을 저장했습니다.').waitFor();
     await check(team, 'consultation');

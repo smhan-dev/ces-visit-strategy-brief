@@ -159,7 +159,7 @@ test('기업 근거를 일괄 반영할 때 승인 항목과 과거 상담본을
   const reviewer = await login('review-approver', ['data', 'review', 'assign']);
   const business = { id: randomUUID(), sector: 'S04', item: 'P028', roles: ['R03'] };
   const { id } = await user('/applications', {
-    editionId: 'ces-2027', expectedRevision: 0, profile: {
+    consent: true, editionId: 'ces-2027', expectedRevision: 0, profile: {
       email: 'review-customer@example.org', company: '가상 고객 기업', person: '가상 담당자', job: '연구개발·기술',
       stage: '고객 실증', website: '', overseas: '', memo: '',
       position: '연구개발팀', customerGroups: ['기업'],

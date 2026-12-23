@@ -120,7 +120,11 @@ it('명부의 신규·제외·표시명 변경을 일괄 적용하며 검증 실
   run();
   assert.deepEqual(facts(),refreshed);
 
-  execFileSync('tsc', ['-p','tsconfig.json'], {cwd,stdio:'pipe'});
+  if (process.platform === 'win32') {
+    const { createRequire } = await import('node:module');
+    const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc');
+    execFileSync(process.execPath, [tsc, '-p', 'tsconfig.json'], {cwd,stdio:'pipe'});
+  } else execFileSync('tsc', ['-p','tsconfig.json'], {cwd,stdio:'pipe'});
   const load = file => import(pathToFileURL(join(cwd,'dist/assets/js',file)));
   const {companies, reviewedProducts} = await load('events/ces2027/companyFacts.js');
   const {visitChoices} = await load('events/ces2027/visits.js');

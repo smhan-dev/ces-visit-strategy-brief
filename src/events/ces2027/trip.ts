@@ -476,6 +476,16 @@ export function scheduleTrip(
             reason = '고객이 제외한 활동입니다.';
           if (!reason && brief.deniedAccess?.includes(t.refId)) reason = '입장 자격을 확보하지 못했습니다.';
           if (!reason && !a) reason = '현재 행사 자료에서 해당 활동을 확인할 수 없습니다.';
+          const timing = a?.facts.timing;
+          if (!reason && timing?.kind === 'fixed') {
+            const conflict = days.find(d => d.date === timing.date)?.stops.find(stop =>
+              stop.isMust && stop.timeKind === 'official' &&
+              stop.start < toMin(timing.end) && stop.end > toMin(timing.start));
+            const other = conflict && byId.get(conflict.activityId)?.facts;
+            if (other && other.timing.kind === 'fixed')
+              reason = timing.start + '–' + timing.end + ' 회차가 필수 일정 ‘' + other.title +
+                '’(' + other.timing.start + '–' + other.timing.end + ')과 겹칩니다.';
+          }
           if (!reason && a && !eligible.get(a.id)?.length) {
             const relevant = briefs.filter(
               (b) => a.facts.timing.kind !== 'fixed' || a.facts.timing.date === b.date,

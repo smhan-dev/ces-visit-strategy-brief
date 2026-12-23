@@ -1,6 +1,7 @@
 import { api, errorText, logout, setApprovedProfile, serverMode } from '../api/client.js';
 import type { Portal } from '../api/contracts.js';
 import { forgetCustomer } from '../store.js';
+import { clearDrafts } from '../operator/drafts.js';
 import type { View, ViewContext } from '../router.js';
 import { button, note } from './input.js';
 import { h } from './dom.js';
@@ -12,6 +13,7 @@ if (sessionEvents)
   sessionEvents.onmessage = ({ data }) => {
     const operator = location.pathname.startsWith('/operator');
     if (data === 'customer') forgetCustomer();
+    if (data === 'operator-signout') clearDrafts();
     if (data === (operator ? 'operator' : 'customer')) location.reload();
   };
 if (serverMode)
@@ -25,6 +27,10 @@ export function signOut(portal: Portal) {
     action.disabled = true;
     try {
       await logout(portal);
+      if (portal === 'operator') {
+        clearDrafts();
+        sessionEvents?.postMessage('operator-signout');
+      }
       sessionEvents?.postMessage(portal);
       if (portal === 'customer') {
         forgetCustomer();
@@ -75,8 +81,10 @@ export function login(portal: Portal): View {
     const field = (label: string, input: HTMLInputElement) => h('label', { class: 'ux-field' }, label, input);
     const codeField = field('인증번호 8자리', code);
     const passwordField = field('운영자 비밀번호', password);
+    let replacing: string | undefined;
     const resend = button('인증번호 다시 받기', () => {
       if (send.disabled) return;
+      replacing = challenge?.id;
       resetChallenge();
       form.requestSubmit();
     });
@@ -107,13 +115,14 @@ export function login(portal: Portal): View {
           if (!challenge) {
             const address = email.value;
             feedback.textContent = '인증번호를 발송하고 있습니다.';
-            const result = await api<{ challengeId: string }>('/auth/otp', { portal, email: address });
+            const result = await api<{ challengeId: string }>('/auth/otp', { portal, email: address, replaceChallenge: replacing });
+            replacing = undefined;
             challenge = { id: result.challengeId, email: address };
             send.textContent = staff ? '운영자 로그인' : '신청 내역 확인';
             send.before(codeField);
             if (staff) send.before(passwordField);
             send.after(resend);
-            feedback.textContent = '업무 이메일로 받은 최신 인증번호를 5분 안에 입력하십시오. 메일이 보이지 않으면 스팸함을 확인하십시오.';
+            feedback.textContent = '이 화면에서 요청한 인증번호를 5분 안에 입력하십시오. 메일이 보이지 않으면 스팸함을 확인하십시오.';
             code.focus();
           } else {
             await api('/auth/verify', {

@@ -182,7 +182,8 @@ try {
         }
         await pick('held', name === 'ownedTraining' ? 'standard' : 'none');
         if (['discount', 'external', 'ticketOnly', 'ownedTraining', 'soft', 'smart'].includes(name)) {
-          await press('등록 예정일 · 대표단 초청 · 별도 티켓');
+          const extra = $('details:has(#registration)');
+          if (!await extra.evaluate(element => element.open)) await click(extra.locator('summary'));
           if (['discount', 'soft', 'smart'].includes(name)) {
             if (name !== 'smart') await $('#delegation').selectOption('secured');
             await pick('fee', 'amount');

@@ -15,6 +15,34 @@ export function requireRole(account, ...roles) {
     throw new Problem(403, 'forbidden', '해당 업무에 대한 권한이 없습니다.');
 }
 
+const unseen = {
+  review: "SELECT id||'-'||revision AS key FROM current_applications WHERE status='pending' AND owner_id<>?",
+  assign: 'SELECT id AS key FROM consultations c WHERE ? IS NOT NULL AND NOT EXISTS (SELECT 1 FROM case_events WHERE consultation_id=c.id)',
+  invest: 'SELECT id AS key FROM investment_requests i WHERE ? IS NOT NULL AND withdrawn_at IS NULL AND NOT EXISTS (SELECT 1 FROM case_events WHERE investment_id=i.id)',
+};
+
+// Work received while nobody held the role was announced to no one. Tell the person who receives the role.
+function announceUnseen(db, userId, roles) {
+  for (const role of roles) {
+    if (!Object.hasOwn(unseen, role)) continue;
+    const told = db.prepare(`SELECT 1 FROM inbox_notices n JOIN staff_roles r ON r.user_id=n.recipient AND r.role=n.kind
+      WHERE n.kind=? AND n.event_key=? AND n.state IN ('pending','sent')`);
+    const queue = db.prepare(`INSERT INTO inbox_notices(kind,event_key,recipient) VALUES(?,?,?)
+      ON CONFLICT(kind,event_key,recipient) DO UPDATE SET state='pending',attempts=0,due=0`);
+    for (const { key } of db.prepare(unseen[role]).all(userId)) if (!told.get(role, key)) queue.run(role, key, userId);
+  }
+}
+
+// Customer-facing work that no current employee can open, with the number of records already waiting.
+export function uncoveredWork(db) {
+  const held = new Set(db.prepare('SELECT DISTINCT role FROM staff_roles').all().map((row) => row.role));
+  const roles = ['review', 'assign', 'consult', 'invest'].filter((role) => !held.has(role));
+  if (!roles.length) return null;
+  const waiting = roles.reduce(
+    (sum, role) => sum + (Object.hasOwn(unseen, role) ? db.prepare(unseen[role]).all('').length : 0), 0);
+  return { roles, waiting };
+}
+
 export function setRoles(db, address, roles) {
   if (
     !Array.isArray(roles) ||
@@ -31,6 +59,7 @@ export function setRoles(db, address, roles) {
     db.prepare('DELETE FROM staff_roles WHERE user_id=?').run(staff.id);
     for (const role of new Set(roles)) db.prepare('INSERT INTO staff_roles VALUES(?,?)').run(staff.id, role);
     db.prepare("DELETE FROM sessions WHERE user_id=? AND portal='operator'").run(staff.id);
+    announceUnseen(db, staff.id, new Set(roles));
     audit(db, null, 'staff.roles:' + roles.join(','), staff.id);
   });
 }
@@ -73,8 +102,10 @@ export async function changeStaff(db, address, password) {
       const added = db
         .prepare('INSERT OR IGNORE INTO staff(user_id,password_hash) VALUES(?,?)')
         .run(account.id, hash);
-      if (added.changes) db.prepare("INSERT INTO staff_roles VALUES(?,'review')").run(account.id);
-      else
+      if (added.changes) {
+        db.prepare("INSERT INTO staff_roles VALUES(?,'review')").run(account.id);
+        announceUnseen(db, account.id, ['review']);
+      } else
         db.prepare('UPDATE staff SET password_hash=?,auth_revision=auth_revision+1 WHERE user_id=?').run(
           hash,
           account.id,
@@ -143,16 +174,17 @@ export function authService(db, mailbox, secure = false) {
     sent.set(key, [...recent, now]);
   }
   async function issue(body, address) {
-    only(body, ['email', 'portal']);
+    only(body, ['email', 'portal', 'replaceChallenge']);
     const portal = portalOf(body.portal);
     const email = emailOf(body.email);
-    limit(portal + ':' + email, 5, 10 * minute);
+    limit(portal + ':' + email + ':' + address, 5, 10 * minute);
+    limit(portal + ':' + email, 15, 10 * minute);
     limit('address:' + address, 50, minute);
     limit('total', 500, minute);
     const challengeId = randomUUID();
     const staff = portal === 'operator' ? lookup.get(email) : null;
     if (portal === 'customer' || staff) {
-      for (const [id, c] of pending) if (c.email === email && c.portal === portal) remove(id);
+      const previous = pending.get(body.replaceChallenge);
       const code = String(randomInt(100000000)).padStart(8, '0');
       const challenge = {
         email,
@@ -172,6 +204,7 @@ export function authService(db, mailbox, secure = false) {
           subject: '[BLT & Partners] CES 2027 ' + (staff ? '운영자' : '고객') + ' 로그인 인증',
           body: '인증번호 ' + code + '\n5분 이내에 한 번 사용할 수 있습니다.\n본인이 요청한 경우에만 로그인 화면에 입력하십시오.',
         });
+        if (previous?.email === email && previous.portal === portal) remove(body.replaceChallenge);
         challenge.accepted = true;
       } catch {
         remove(challengeId);
@@ -206,6 +239,8 @@ export function authService(db, mailbox, secure = false) {
         checkingPasswords--;
       }
     }
+    for (const [id, other] of pending)
+      if (other.email === c.email && other.portal === portal) remove(id);
     const token = randomBytes(32).toString('hex');
     const seconds = portal === 'customer' ? 8 * 3600 : 3600;
     transaction(db, () => {

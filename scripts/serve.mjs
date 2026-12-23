@@ -1,5 +1,6 @@
 // 의존성 없는 정적 서버. 알 수 없는 경로는 index.html로 돌려 SPA 새로고침·직접 접근을 지원한다.
 // 요청 로그를 남기지 않는다(고객 입력은 URL에 들어가지 않지만, 불필요한 기록을 만들지 않기 위해).
+import { createGzip } from 'node:zlib';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync, realpathSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
@@ -87,7 +88,12 @@ export function startServer(
             : api && extname(file) === '.html'
               ? readFileSync(actual, 'utf8').replace('<head>', () => '<head><meta name="bnp-api" content="v1">' + privacy)
               : readFileSync(actual);
+        const compressible = ['.js', '.css', '.json', '.svg'].includes(extname(file));
+        const gzip = compressible && (req.headers['accept-encoding'] ?? '').split(',').some(part =>
+          /^gzip$/i.test(part.trim().split(';')[0].trim()) && !/;\s*q=0(?:\.0*)?\s*$/i.test(part));
         res.writeHead(200, {
+          ...(compressible ? { Vary: 'Accept-Encoding' } : {}),
+          ...(gzip ? { 'Content-Encoding': 'gzip' } : {}),
           'content-type': TYPES[extname(file)] || 'application/octet-stream',
           'cache-control': 'no-store',
           'x-content-type-options': 'nosniff',
@@ -95,7 +101,12 @@ export function startServer(
           'content-security-policy':
             "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
         });
-        res.end(body);
+        if (gzip && body) {
+          const stream = createGzip({ level: 4 });
+          stream.on('error', () => res.destroy());
+          stream.pipe(res);
+          stream.end(body);
+        } else res.end(body);
       } catch {
         res.writeHead(503, { 'Cache-Control': 'no-store', 'Retry-After': '2' }).end();
       }

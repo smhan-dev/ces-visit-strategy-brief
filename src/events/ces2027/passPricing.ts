@@ -48,8 +48,10 @@ export function quoteCesActivities(activities: readonly Activity[], brief: Brief
     // The activity is paid, but no sale item has been established. Do not count it
     // toward upgrade thresholds, presume a separate item per session, or credit ownership.
     const label = '개별 구매 상품과 추가금 확인 필요';
-    const reason =
-      '회차와 판매 상품의 연결이 미확인입니다. 보유권 적용과 개별 구매 가능 여부를 확인해야 합니다.';
+    const reason = b.ownedTracks?.includes('Smart Home') && [...pending].some(id =>
+      ds.activities.some(a => a.id === id && a.facts.program?.track === 'Smart Home'))
+      ? '보유한 Smart Home 트랙에 이 발표가 포함되는지 확인되지 않아 추가 입장비를 확정할 수 없습니다.'
+      : '회차와 판매 상품의 연결이 미확인입니다. 보유권 적용과 개별 구매 가능 여부를 확인해야 합니다.';
     const unknown: UnknownItem = { label, reason, positiveFee: !b.ownedTracks?.length };
     const options = result.options.map((o): PassOption => {
       if (o.id === 'premium' || o.id === 'held-standard-upgrade' || o.unavailable) return o;

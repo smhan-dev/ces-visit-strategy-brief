@@ -12,6 +12,7 @@ import { shortPass, shortVisit, type ComparisonPlan as Plan } from './passDiffer
 import { stopPlace, stopTimeLabel, visitName } from './visitItinerary.js';
 
 type Visit = Plan['days'][number]['stops'][number];
+const productCompanies = new Set(CES_COMPANY_CATALOG.registrations.filter(c => !c.directoryOnly).map(c => c.id));
 const companies = new Map(CES_COMPANY_CATALOG.registrations.map((c) => [c.id, c.name]));
 const topics: Record<string, string> = { ...cesChoices.topics, general: '산업 전반' };
 
@@ -21,7 +22,9 @@ export function leadVisit(plan: Plan) {
   const primary = new Set(plan.objectives.filter((o) => o.rank === 1).flatMap((o) => o.activityIds));
   const matched = stops.filter((v) => primary.has(v.activityId));
   const candidates = matched.length ? matched : stops;
-  const lead = candidates.find((v) => v.place.booth && v.evidence.length) ?? candidates[0];
+  const lead = candidates.find(v => v.place.booth && v.evidence.length)
+    ?? candidates.find(v => v.place.booth && v.companyIds.some(id => productCompanies.has(id)))
+    ?? candidates[0];
   return { lead, matched };
 }
 

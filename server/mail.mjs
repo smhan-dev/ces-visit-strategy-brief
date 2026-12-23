@@ -73,15 +73,23 @@ const guidance = {
 const noticeTypes = {
   review: ['이용 신청 접수', '새로 검토할 이용 신청이 있습니다.', '/operator'],
   assign: ['방문 상담 접수', '새로 배정할 방문 상담이 있습니다.', '/operator/consultations'],
+  assigned: ['상담 담당자 지정', '담당할 방문 상담이 배정되었습니다. 접수함에서 요청 내용을 확인하십시오.', '/operator/consultations'],
   invest: ['투자 검토 요청', '새로운 투자 검토 요청이 있습니다.', '/operator/investments'],
   receipt: ['방문 상담 접수 확인', '요청하신 방문 상담을 접수했습니다. 로그인하여 처리 상태를 확인할 수 있습니다.', '/consult'],
 };
 
+// The role that lets the recipient open the record named in the notice.
+const noticeRole = { assigned: 'consult' };
+
 function noticeStillNeeded(db, row) {
-  if (row.kind === 'review') {
-    const separator = row.event_key.lastIndexOf('-');
+  const separator = row.event_key.lastIndexOf('-');
+  if (row.kind === 'review')
     return db.prepare("SELECT 1 FROM current_applications WHERE id=? AND revision=? AND status='pending'")
       .get(row.event_key.slice(0, separator), Number(row.event_key.slice(separator + 1)));
+  if (row.kind === 'assigned') {
+    const latest = db.prepare('SELECT owner_id,stage FROM case_events WHERE consultation_id=? ORDER BY revision DESC LIMIT 1')
+      .get(row.event_key.slice(0, separator));
+    return latest?.owner_id === row.recipient && latest.stage !== 'done';
   }
   if (row.kind === 'invest')
     return db.prepare('SELECT 1 FROM investment_requests WHERE id=? AND withdrawn_at IS NULL').get(row.event_key);
@@ -100,7 +108,7 @@ async function deliverInboxNotices(db, mailbox, now, publicOrigin) {
       if (!row) return;
       const allowed = row.kind === 'receipt' || db.prepare(
         'SELECT 1 FROM staff_roles WHERE user_id=? AND role=?',
-      ).get(row.recipient, row.kind);
+      ).get(row.recipient, noticeRole[row.kind] ?? row.kind);
       if (!allowed || !noticeStillNeeded(db, row)) {
         db.prepare("UPDATE inbox_notices SET state='cancelled' WHERE rowid=?").run(id);
         return;
