@@ -10,6 +10,8 @@
   "scripts": {
     "research:refresh": "node scripts/refresh-ces.mjs",
     "test:imweb": "node scripts/imweb-flow.mjs",
+    "test:imweb:record": "node scripts/imweb-record-flow.mjs",
+    "check:imweb": "node scripts/check-imweb-form.mjs",
     "build:imweb": "node scripts/build-imweb.mjs",
     "build": "node scripts/build.mjs --clean && tsc -p tsconfig.json && node scripts/build.mjs",
     "build:headless": "tsc -p tsconfig.headless.json && node -e \"const fs=require('node:fs'); fs.copyFileSync('src/headless/package.json', 'dist-headless/package.json'); fs.copyFileSync('docs/headless.md', 'dist-headless/README.md')\"",

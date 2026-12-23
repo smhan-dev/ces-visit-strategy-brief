@@ -7,7 +7,12 @@ import { compareView, finalView, recommendView } from '../ui/passComparison.js';
 import { visitEditor } from '../ui/refine.js';
 import { withCurrentEdition } from '../ui/selection.js';
 import { businessView } from './profile.js';
+import { separateMembers, watchMember } from './member.js';
+import { pauseDelivery, resumeDelivery, resetRecord } from './record.js';
 
+separateMembers();
+window.addEventListener('ces-plan-reset', resetRecord);
+watchMember(pauseDelivery);
 setActiveSlot('own');
 const purpose = withCurrentEdition(surveyView(true));
 const conditions = surveyView(false);
@@ -29,3 +34,4 @@ const routes: Record<string, View> = {
 };
 const router = createRouter(document.getElementById('app')!, routes, purpose, layout);
 void router.render();
+resumeDelivery();

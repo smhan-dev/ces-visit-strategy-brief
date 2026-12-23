@@ -14,9 +14,21 @@ if (Object.keys(result.metafile.inputs).some(name => /^(server|src\/operator)\//
   throw new Error('운영자 코드의 의존성을 확인하십시오.');
 const files = readdirSync('src/styles').filter(f => f.endsWith('.css') && f !== 'app.css' && f !== 'operations.css').sort();
 const rawCss = ['app.css', ...files].map(f => readFileSync('src/styles/' + f, 'utf8')).join('\n') + `
-.site-header.intro-header .product {color:#555}
+.shell.customer-shell .site-header.intro-header .product {border-color:var(--line);color:#555}
 .planner-context .text-action {color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 .final-cover:not(:has(figure)) {grid-template-columns:1fr}
+.record-opt{font-size:15px;line-height:1.55;padding:4px 0}
+.record-opt label{display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+.record-opt input{flex:none;width:19px;height:19px;margin:2px 0;accent-color:var(--ink)}
+.record-opt details{margin-left:29px;font-size:14px;color:#555}
+.record-opt summary,.record-controls summary{cursor:pointer;padding:10px 0}
+.record-terms{max-width:60ch;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.record-terms p{margin:0 0 8px}
+.record-status:not(:empty){display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;color:#8c3007;background:#fff8ef}
+.record-controls button,.record-status button{color:inherit;text-decoration:underline}
+#app[hidden]{display:none!important}
+.record-frame {position:absolute;left:-9999px;top:0;width:360px;height:600px;border:0}
+.record-frame.record-captcha {position:static;display:block;width:100%;max-width:720px;margin:16px auto;border:1px solid var(--line)}
 @media screen and (min-width:601px) {
   .phone-export {border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
   .phone-export summary {cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
@@ -52,7 +64,18 @@ if (contact) {
 } else if (process.env.IMWEB_REQUIRE_CONTACT === '1') {
   throw new Error('상담 버튼이 필요한 배포입니다. IMWEB_CONTACT_URL을 지정하십시오.');
 }
-const widget = `<div id="bnp-ces-2027" data-contact="${contactAttribute}" role="region" aria-label="CES 2027 방문 계획">방문 계획을 불러오고 있습니다.</div>
+// The record page is an Imweb input form on the same site. Its address holds no credential.
+const recordPath = process.env.IMWEB_RECORD_PATH?.trim() ?? '';
+const retention = process.env.IMWEB_RECORD_RETENTION?.trim() ?? '';
+if (recordPath || retention) {
+  if (!/^\/[\w-]+$/.test(recordPath)) throw new Error('IMWEB_RECORD_PATH에 기록용 메뉴 주소를 지정하십시오. 예: /ces-record');
+  if (!retention || retention.length > 200) throw new Error('IMWEB_RECORD_RETENTION에 BNP가 정한 보유 기간을 200자 이내로 지정하십시오.');
+} else if (process.env.IMWEB_REQUIRE_RECORD === '1') {
+  throw new Error('고객 기록이 필요한 배포입니다. IMWEB_RECORD_PATH와 IMWEB_RECORD_RETENTION을 지정하십시오.');
+}
+const recordAttributes = recordPath
+  ? ` data-record="${recordPath}" data-retention="${retention.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')}"` : '';
+const widget = `<div id="bnp-ces-2027" data-contact="${contactAttribute}"${recordAttributes} role="region" aria-label="CES 2027 방문 계획">방문 계획을 불러오고 있습니다.</div>
 <script>
 (async function () {
   const host = document.getElementById('bnp-ces-2027');
@@ -61,7 +84,7 @@ const widget = `<div id="bnp-ces-2027" data-contact="${contactAttribute}" role="
     const data = Uint8Array.from(atob(encoded.replaceAll('-', '+').replaceAll('_', '/')), ch => ch.charCodeAt(0));
     const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
     const frame = document.createElement('iframe');
-    frame.dataset.contact = host.dataset.contact || '';
+    for (const name of ['contact', 'record', 'retention']) frame.dataset[name] = host.dataset[name] || '';
     frame.title = 'CES 2027 방문 계획';
     frame.style.cssText = 'display:block;width:100%;height:92vh;height:92dvh;border:0;background:white';
     frame.srcdoc = await new Response(stream).text();
@@ -69,7 +92,7 @@ const widget = `<div id="bnp-ces-2027" data-contact="${contactAttribute}" role="
     window.addEventListener('beforeprint', () => {
       const doc = frame.contentDocument;
       const plan = doc?.querySelector('.print-plan');
-      if (!plan || !frame.isConnected || !frame.getClientRects().length || document.getElementById('bnp-ces-paper')) return;
+      if (!plan || doc.getElementById('app')?.hidden || !frame.isConnected || !frame.getClientRects().length || document.getElementById('bnp-ces-paper')) return;
       paper = document.createElement('div');
       paper.id = 'bnp-ces-paper';
       const sheet = document.createElement('style');
@@ -90,7 +113,7 @@ const widget = `<div id="bnp-ces-2027" data-contact="${contactAttribute}" role="
 </script>`;
 if (widget.length > 1_000_000) throw new Error('아임웹 코드 위젯 100만 자 초과');
 if (widget.length >= 900_000) console.warn('위젯이 90만 자를 넘었습니다. 다음 자료 갱신 전에 용량을 확인하십시오.');
-console.log('상담 버튼', contact ? '사용' : '숨김', '· 잔여', 1_000_000 - widget.length, '자');
+console.log('상담 버튼', contact ? '사용' : '숨김', '· 고객 기록', recordPath || '사용 안 함', '· 잔여', 1_000_000 - widget.length, '자');
 const out = 'artifacts/imweb';
 mkdirSync(out, { recursive: true });
 writeFileSync(out + '/widget.txt', widget);

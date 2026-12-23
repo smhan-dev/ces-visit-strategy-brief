@@ -35,7 +35,7 @@ function storageKey(key: string) {
   // Survey and editor keys predate the editable public example. Keep customer keys intact.
   if (/^(ces2027\.(answers|manual|externalWindows)|excluded\.)/.test(key) && getActiveSlot() === 'visit-example')
     return PREFIX + 'visit-example.' + key;
-  const shared = key === 'active' || /\.(example|sensor-example|tour-example|visit-example)(\.|$)/.test(key);
+  const shared = (imweb && key === 'member') || key === 'active' || /\.(example|sensor-example|tour-example|visit-example)(\.|$)/.test(key);
   return PREFIX + (shared ? '' : scope) + key;
 }
 
@@ -80,6 +80,10 @@ export function read<T>(key: string): T | null {
   } catch {
     return null;
   }
+}
+
+export function remove(key: string) {
+  st.removeItem(storageKey(key));
 }
 
 export function write(key: string, value: unknown): void {
@@ -250,12 +254,16 @@ export function takePendingFocus(): PendingFocus | null {
   return f;
 }
 
-export function clearBusinessProfile(): void {
-  st.removeItem(storageKey('businessProfile'));
+/** 아임웹 위젯의 입력, 저장한 방문안과 전달 대기 기록을 모두 지운다. 회원 구분값은 유지한다. */
+export function forgetWidgetCustomer(): void {
+  for (const key of st.keys())
+    if (key.startsWith('bnp.imweb.ces27.') && key !== storageKey('member')) st.removeItem(key);
+  setActiveSlot('own');
 }
 
 /** 신청·승인 정보와 다른 예시는 그대로 두고 현재 작성 중인 계획만 초기화한다. */
 export function resetCurrentPlan(editionId: string): void {
+  if (imweb) window.dispatchEvent(new Event('ces-plan-reset'));
   const slot = getActiveSlot();
   const keys = ['draft', 'submitted', 'step', 'ui', 'passChoice', 'itinerary'].map(k => k + '.' + slot);
   keys.push('ces2027.course.' + slot, 'focus', 'edition.'+slot, 'itinerary.' + slot + '.position', 'itinerary.' + slot + '.previous', 'itinerary.' + slot + '.review');

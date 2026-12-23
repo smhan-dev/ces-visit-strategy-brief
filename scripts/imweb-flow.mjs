@@ -13,9 +13,10 @@ const snippet = readFileSync(output + '/widget.txt', 'utf8');
 const host = createServer((req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.end(`<!DOCTYPE html><meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>body{margin:0}button,input{display:none!important}</style><header>BNP HOST</header>${snippet}`);
+    <style>body{margin:0}button,input{display:none!important}</style><script>var MEMBER_UID='virtual-member'</script><header>BNP HOST</header>${snippet}`);
 });
 await new Promise(resolve => host.listen(0, '127.0.0.1', resolve));
+const recorded = snippet.includes(' data-record="');
 const url = 'http://127.0.0.1:' + host.address().port + '/ces-planner';
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH});
 try {
@@ -28,6 +29,10 @@ try {
     page.on('pageerror', e => errors.push(e.message.slice(0,180)));
     await page.route('**/*', route => {
       if (route.request().url() === address && route.request().frame() === page.mainFrame()) return route.continue();
+      const target = new URL(route.request().url());
+      if (route.request().method()==='GET' && target.origin === new URL(url).origin &&
+          route.request().resourceType()==='fetch' && target.pathname === new URL(url).pathname)
+        return route.fulfill({contentType:'text/html',body:"<script>JSON.parse(atob('"+Buffer.from(JSON.stringify({MEMBER_UID:'virtual-member'})).toString('base64')+"'))</script>"});
       errors.push('unexpected request: ' + route.request().resourceType());
       return route.abort();
     });
@@ -43,6 +48,7 @@ try {
     }
     try {
       await find('h1').waitFor();
+      assert.equal(await find('.record-consent-page').count(), 0);
       await check('purpose');
       if (width === 1440) {
         await click('전체 일정');
@@ -106,6 +112,9 @@ try {
       }
       await click('입력 내용 확인');
       await check('review');
+      const consent = find('#record-consent');
+      assert.equal(await consent.count(), recorded && !paid ? 1 : 0);
+      if (recorded && !paid) assert.ok(!await consent.isChecked());
       await click('추천 방문안 보기');
       await find('.pc-stop').first().waitFor();
       await check('recommended');
@@ -181,12 +190,13 @@ try {
       }
       if (technical) {
         await find('body').evaluate(() => {
-          const ed = JSON.parse(sessionStorage.getItem('bnp.imweb.ces27.edition.own'));
+          const prefix = 'bnp.imweb.ces27.'+ JSON.parse(sessionStorage.getItem('bnp.imweb.ces27.member'))+'.1.';
+          const ed = JSON.parse(sessionStorage.getItem(prefix+'edition.own'));
           ed.snapshot = '0000000000000000';
-          sessionStorage.setItem('bnp.imweb.ces27.edition.own', JSON.stringify(ed));
-          const sub = JSON.parse(sessionStorage.getItem('bnp.imweb.ces27.ces2027.answers.submitted'));
+          sessionStorage.setItem(prefix+'edition.own', JSON.stringify(ed));
+          const sub = JSON.parse(sessionStorage.getItem(prefix+'ces2027.answers.submitted'));
           sub.request.version.snapshot = '0000000000000000';
-          sessionStorage.setItem('bnp.imweb.ces27.ces2027.answers.submitted', JSON.stringify(sub));
+          sessionStorage.setItem(prefix+'ces2027.answers.submitted', JSON.stringify(sub));
         });
         await page.reload();
         await click('최신 자료로 방문 조건 확인');
@@ -199,12 +209,13 @@ try {
         await click('입력 지우기');
         await find('#clear-confirm .reset-accept').click();
         assert.ok(await find('body').evaluate(() =>
-          ['businessProfile','draft.own','itinerary.own','ces2027.answers.submitted'].every(
-            key => !sessionStorage.getItem('bnp.imweb.ces27.' + key))));
+          !Object.keys(sessionStorage).some(key => key.startsWith('bnp.imweb.ces27.') &&
+            /\.(businessProfile|draft.own|itinerary.own|ces2027.answers.submitted)$/.test(key))));
         await page.reload();
         await click('전체 일정');
         await find('#program-date').selectOption('2027-01-08');
         await frame.getByRole('button',{name:'방문 계획에 담기'}).first().click();
+        assert.equal(await find('.record-consent-page').count(), 0);
         await find('[name=goal-0][value=general]').waitFor();
         assert.match(await find('main').innerText(),/직접 선택한 활동/);
         await page.evaluate(() => history.back());

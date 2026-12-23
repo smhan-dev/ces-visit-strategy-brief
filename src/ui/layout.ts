@@ -1,3 +1,4 @@
+import { recordControls } from '../imweb/record.js';
 import { serverMode } from '../api/client.js';
 import { compactNavigation } from './phone.js';
 import { BRAND } from '../config.js';
@@ -69,11 +70,13 @@ export function plannerSteps(
 }
 
 function footer(path: string) {
+  const record = imweb ? recordControls(path) : null;
   const { links, photo } = cesIntroduction;
   const showLinks = path !== '/apply' && !path.startsWith('/operator');
   return h(
     'footer',
     { class: 'site-footer no-print' },
+    record?.alert,
     h(
       'div',
       { class: 'wrap footer-inner' },
@@ -91,6 +94,7 @@ function footer(path: string) {
           h(
             'div',
             { class: 'service-notes' },
+            record?.controls,
             h(
               'p',
               null,

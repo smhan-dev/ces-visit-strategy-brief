@@ -1,4 +1,5 @@
 import { imweb } from '../base.js';
+import { recordSurvey, reviewConsent } from '../imweb/record.js';
 import { suggestVisit } from '../data/visitSuggestions.js';
 import { contextRows, freshVisit, preparation, travelFields, validatedContext } from './visitContext.js';
 import { mustVisits, destinationLabel } from './visitIntake.js';
@@ -928,6 +929,17 @@ export const surveyView =
         preparation(a.date,days),
       ];
     }
+    const consent = imweb && review ? reviewConsent() : null;
+    function record() {
+      if (!consent) return;
+      const b = p.businesses[0]!;
+      const rows = Array.from(body.querySelectorAll('dl.intake-review dt'),
+        dt => dt.textContent + ' · ' + dt.nextElementSibling?.textContent);
+      recordSurvey(consent.input.checked, [
+        '사업 · ' + [sectors[b.sector], items[b.item], ...b.roles.map(r => roles[r])].filter(Boolean).join(' · '),
+        ...rows,
+      ].join('\n'));
+    }
     function receiptsName(id:string) {return ds.activities.find(t=>t.id===id)?.facts.title??'행사 정보 확인 필요';}
     function draw() {
       refreshDate();
@@ -1068,6 +1080,7 @@ export const surveyView =
         save();
         if (!review) {ctx.navigate('/review');return;}
         submit(a,p);
+        if (imweb) record();
       } catch (err) {
         return fail(err instanceof Error ? err.message.replace(/^[A-Za-z]+ · /,'') : '입력 내용을 다시 확인하십시오.');
       }
@@ -1113,6 +1126,7 @@ export const surveyView =
               },
             },
             body,
+            consent?.node,
             error,
             h(
               'div',

@@ -1,4 +1,5 @@
-import { appHref } from '../base.js';
+import { appHref, imweb } from '../base.js';
+import { recordRecommendation } from '../imweb/record.js';
 import { productKeys } from '../engine/companyMatch.js';
 import type { Brief } from '../engine/types.js';
 import { CES_COMPANY_CATALOG, cesCompanyRequest } from '../events/ces2027/companyCatalog.js';
@@ -174,6 +175,7 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   const active = retained ?? options[0]!;
   const changedCourse = first && sameRequest && chosen?.id !== active.id;
   const { trip } = active;
+  if (imweb && first && submitted) recordRecommendation(submitted, options, active.id);
   if (!final && first) write(storeKey, {
     key: courseKey, id: active.id, requestId: submitted?.requestId, explicit: !!retained && chosen?.explicit,
   });

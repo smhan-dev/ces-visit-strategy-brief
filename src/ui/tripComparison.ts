@@ -1,6 +1,6 @@
 import { printPlan } from './printPlan.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
-import { courseNames } from '../events/ces2027/courses.js';
+import { courseNames, coursePreview } from '../events/ces2027/courses.js';
 import { discoveryPanel } from './discovery.js';
 import { api, errorText, getAccess, serverMode } from '../api/client.js';
 import { planPrimaryStatus, reviewRequired } from '../api/contracts.js';
@@ -24,6 +24,7 @@ import { compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
 import { getActiveSlot, getDraft, read, setStep, write } from '../store.js';
 import { printWidgetPlan, contactLink } from '../imweb/output.js';
+import { recordPlan } from '../imweb/record.js';
 import { appHref, imweb } from '../base.js';
 import { DATE_SHORT, COUNTERPART_LABELS, PRODUCT_LABELS } from '../data/labels.js';
 import { toHHMM } from '../engine/time.js';
@@ -592,10 +593,7 @@ export function multiDayResult(
           .join(' · ')
       : (draft.primaryNote ?? '');
   const purpose = trip.course ? [courseNames[trip.course], originalPurpose].filter(Boolean).join(' · ') : originalPurpose;
-  const baseline =
-    trip.plans.find((p) => p.id === trip.recommendedPlanId) ??
-    trip.plans.find((p) => p.id === trip.decision.previewPlanId) ??
-    trip.plans[0]!;
+  const baseline = coursePreview(trip)!;
   const remembered = saved?.viewedFor === signature || saved?.confirmedFor === signature ? saved.key : null;
   const lookup = (id: string | null | undefined) => trip.plans.find((p) => p.id === id);
   let current = firstView
@@ -728,6 +726,7 @@ export function multiDayResult(
       }
       const review = reviewOnly(trip, p);
       savePlan(trip, p, signature, review, costSummary(trip, p), purpose);
+      if (imweb) recordPlan(survey, trip, p, costSummary(trip, p));
       openPlanDetail(p.id, signature, review);
       ctx.navigate('/plan');
     };
