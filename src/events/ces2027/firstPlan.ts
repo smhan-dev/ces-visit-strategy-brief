@@ -56,6 +56,7 @@ const risks = (p: TripPlan) =>
 
 function priorityVisitEvidence(n: Normalized, dataset: ReturnType<typeof accessDataset>) {
   const score = new Map<string, number>();
+  const primaryProducts = new Set(n.goals.filter(g => g.rank === 1 && !g.categoryLabel).map(g => g.target));
   const byId = new Map(dataset.activities.map(a => [a.id, a]));
   for (const goal of n.goals) {
     const eligible = new Set(goal.activityIds);
@@ -64,8 +65,13 @@ function priorityVisitEvidence(n: Normalized, dataset: ReturnType<typeof accessD
         const company = companiesById.get(companyId)!;
         for (const visit of visitChoices(companyId)) {
           if (!visit.activityId || !eligible.has(visit.activityId)) continue;
-          const value = Number(!visit.shared) + 3 * Number(!company.directoryOnly) +
-            Number(company.categories?.length === 1);
+          // A secondary field can have hundreds of registrations. When the
+          // visitor also named a product, prefer exhibits with that product.
+          // This is not evidence of the requested commercial or testing role.
+          const sameProduct = company.capabilities.some(c => c.goal === 'explore' &&
+            c.products.some(key => primaryProducts.has(key)));
+          const value = 3 * Number(sameProduct) + 3 * Number(!company.directoryOnly) +
+            Number(!visit.shared) + Number(company.categories?.length === 1);
           score.set(visit.activityId, Math.max(value, score.get(visit.activityId) ?? 0));
         }
       }

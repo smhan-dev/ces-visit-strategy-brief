@@ -164,3 +164,23 @@ it('단일 기술 방문을 보강해도 실제 근거와 질문을 유지하고
   assert.equal(trip.recommendedPlanId, null);
   assert.match(trip.nextAction!, /구매 의향은 확인되지 않았습니다/);
 });
+
+it('필수 검증사와 차량 산업 동향을 함께 요청하면 차량 센서 제품 근거가 있는 부스를 우선합니다', () => {
+  const must = visitChoices('0013A00001eXqrVQAS').find(v => v.activityId === 'booth-dspace')!;
+  const trip = first({
+    primary:{goal:'validate',products:['vehicle-sensor'],business},
+    additional:[{goal:'trends',categories:['1|224'],business}],
+    heldPass:'standard', visitDays:[{date:'2027-01-06'}, {date:'2027-01-07'}],
+    blockedTimes:[{date:'2027-01-06',start:'09:00',end:'12:00'}],
+    targets:[{kind:'booth',refId:must.id,priority:'must'}],
+  });
+  const selected = stops(trip);
+  assert.ok(selected.some(s => s.isMust && s.companyIds.includes(must.companyId)));
+  const other = selected.filter(s=>s.place.booth && !s.isMust);
+  assert.ok(other.length >= 4);
+  for (const s of other) {
+    const company = CES_COMPANY_CATALOG.registrations.find(c=>s.companyIds.includes(c.id))!;
+    assert.ok(company.capabilities.some(c=>c.goal==='explore' && c.products.includes('vehicle-sensor')));
+    assert.ok(!s.evidence.some(e=>e.goal==='validate') || trip.goals[0]!.companyIds.includes(company.id));
+  }
+});
