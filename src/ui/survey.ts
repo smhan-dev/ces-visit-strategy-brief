@@ -1,3 +1,4 @@
+import { imweb } from '../base.js';
 import { suggestVisit } from '../data/visitSuggestions.js';
 import { contextRows, freshVisit, preparation, travelFields, validatedContext } from './visitContext.js';
 import { mustVisits, destinationLabel } from './visitIntake.js';
@@ -805,7 +806,7 @@ export const surveyView =
             ? h(
                 'div',
                 { class: 'ux-summary' },
-                (g.goal === 'validate' ? '시험 대상 · ' : '신청 품목 · ') + products[auto],
+                (g.goal === 'validate' ? '시험 대상 · ' : imweb ? '대표 품목 · ' : '신청 품목 · ') + products[auto],
                 button('대상 변경', () => set({ custom: true })),
               )
             : [
@@ -857,7 +858,7 @@ export const surveyView =
               environments,
               useCode(g.requiredUse ?? ''),
               (v) => set({ requiredUse: v }),
-              '신청 정보 기준',
+              imweb ? '기업 정보 기준' : '신청 정보 기준',
               false,
             )
           : null,
@@ -1079,12 +1080,14 @@ export const surveyView =
         { class: 'planner-form survey-wrap' },
         plannerHeading(
           h('h1', { class: 'step-title' }, title),
-          p.company,
+          p.company || 'CES 2027',
           h(
             'p',
             { class: 'step-q' },
             review ? '추천을 받기 전에 목적과 일정을 확인하십시오.' : purpose ? 'CES에서 어떤 성과를 원하십니까?' : '방문일과 입장 예산을 설정합니다.',
           ),
+          imweb && purpose ? button('기업 정보 설정', () => ctx.navigate('/apply')) :
+          imweb && p.businesses[0]!.item === 'undecided' && p.businesses[0]!.sector === 'other' ? null :
           h(
             'span',
             { class: 'applicant-product' },
@@ -1113,7 +1116,7 @@ export const surveyView =
             h(
               'div',
               { class: 'ux-form-actions' },
-              button(review ? '이전 단계' : purpose ? (example ? '행사 소개' : '신청 내역') : '방문 목적 수정', () =>
+              imweb && purpose ? null : button(review ? '이전 단계' : purpose ? (example ? '행사 소개' : '신청 내역') : '방문 목적 수정', () =>
                 ctx.navigate(review ? '/brief' : purpose ? (example ? '/' : '/apply') : '/purpose'),
               ),
               h(

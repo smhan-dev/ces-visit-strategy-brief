@@ -8,7 +8,7 @@ import { shortActivityName } from '../engine/verdict.js';
 import { cesVersion } from '../events/ces2027/request.js';
 import { getActiveSlot, resetCurrentPlan, setPendingFocus, setStep } from '../store.js';
 import type { ViewContext } from '../router.js';
-import { appHref } from '../base.js';
+import { appHref, imweb } from '../base.js';
 import { h } from './dom.js';
 
 const ds = CES_DATASET;
@@ -170,6 +170,7 @@ export function clearControl(ctx: ViewContext): HTMLElement {
     h('h2', { id: 'reset-title' }, example ? '처음 예시로 돌아가시겠습니까?' : '방문 계획을 지우시겠습니까?'),
     h('p', { id: 'reset-description' }, example
       ? '이 예시에서 바꾼 조건과 저장한 일정을 지웁니다. 직접 작성한 방문 계획은 유지됩니다.'
+      : imweb ? '이 탭에서 입력한 기업 정보와 설문, 선택한 방문안을 지웁니다.'
       : serverMode
         ? '현재 탭의 설문 응답과 방문지 선택을 지웁니다. 계정에 저장한 방문안과 상담 내역은 신청 내역에서 확인할 수 있습니다.'
         : '이 탭의 설문 응답과 선택한 활동, 저장한 방문안을 지웁니다. 신청 내역과 승인 상태는 유지됩니다.'),
@@ -179,7 +180,7 @@ export function clearControl(ctx: ViewContext): HTMLElement {
         dialog.close();
         resetCurrentPlan(cesVersion.editionId);
         flashMessage = example ? '예시를 초기화했습니다.' : '입력을 지웠습니다.';
-        ctx.navigate(getActiveSlot() === 'visit-example' ? '/visit-example' : '/brief');
+        ctx.navigate(imweb ? '/purpose' : getActiveSlot() === 'visit-example' ? '/visit-example' : '/brief');
       } }, example ? '초기화' : '지우기')),
   );
   return h('div', { class: 'plan-tools no-print' }, trigger, dialog);

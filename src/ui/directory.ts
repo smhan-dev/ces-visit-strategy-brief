@@ -30,9 +30,13 @@ export function directorySearch() {
     loading = true;
     pages.show([], '명부를 불러오고 있습니다.');
     try {
-      const response = await fetch(appHref('/assets/ces-directory.json'));
-      if (!response.ok) throw new Error();
-      data = await response.json();
+      const embedded = document.getElementById('ces-directory');
+      if (embedded) data = JSON.parse(embedded.textContent!);
+      else {
+        const response = await fetch(appHref('/assets/ces-directory.json'));
+        if (!response.ok) throw new Error();
+        data = await response.json();
+      }
       if (data) edition.textContent = `${data.checked} 기준 · CES 공식 전시사 명부`;
       render();
     } catch {

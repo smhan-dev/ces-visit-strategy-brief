@@ -1,3 +1,4 @@
+import { imweb } from '../base.js';
 import { jobOptions, type BlockedTime, type VisitContext } from '../api/contracts.js';
 import { DATE_SHORT } from '../data/labels.js';
 import type { DateId } from '../engine/types.js';
@@ -47,7 +48,7 @@ export function travelFields(a:Input, days:Window[], save:()=>void, refresh:()=>
     open: Number(a.party) > 1 || a.attendeeRoles.length > 0,
   },
     h('summary', null, fieldLabel('참관자 담당 업무', '선택', '복수 선택')),
-    note('신청자와 실제 참관자가 다르거나 여러 부서가 동행하는 경우 선택하십시오.'),
+    note(imweb ? '참관자의 주요 업무를 선택할 수 있습니다.' : '신청자와 실제 참관자가 다르거나 여러 부서가 동행하는 경우 선택하십시오.'),
     picks('attendee-role', labels(jobOptions(a.attendeeRoles)), a.attendeeRoles, (values) => {
       a.attendeeRoles = values;
       save();
@@ -75,13 +76,13 @@ export function travelFields(a:Input, days:Window[], save:()=>void, refresh:()=>
         a.blockedTimes.push({date:d.date,start:'',end:''});refresh();
         document.getElementById('hold-start-'+(a.blockedTimes.length-1))?.focus();
       }):null),
-    h('details',{class:'ux-expand visit-extra',open:!!(a.total||a.support||a.lodging)},
+    ...(imweb ? [] : [h('details',{class:'ux-expand visit-extra',open:!!(a.total||a.support||a.lodging)},
       h('summary',null,fieldLabel('출장 예산과 추가 요청', '선택')),
       note('상담에 참고할 선택 정보입니다. 추천 금액은 1인 추가 입장비를 기준으로 하며, 숙소 경로와 별도 서비스는 자동으로 배정되지 않습니다.'),
       h('div',{class:'ux-pair'},
         textInput('trip-budget','일행 전체 출장 예산 (USD)',a.total,v=>{a.total=v;save();},{inputmode:'decimal',required:false,placeholder:'미정이면 비워 두십시오.'}),
         textInput('lodging','숙소 또는 출발 지역',a.lodging,v=>{a.lodging=v;save();},{maxLength:120,required:false})),
-      textInput('support','추가 요청',a.support,v=>{a.support=v;save();},{maxLength:300,required:false,placeholder:'예) 기술 세션 통역, 이동 편의 지원'})),
+      textInput('support','추가 요청',a.support,v=>{a.support=v;save();},{maxLength:300,required:false,placeholder:'예) 기술 세션 통역, 이동 편의 지원'}))]),
   ];
 }
 export function contextRows(v?:VisitContext, blocked:BlockedTime[]=[]):[string,string][] {

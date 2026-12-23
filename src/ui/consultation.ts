@@ -1,4 +1,5 @@
-import { appHref, BASE_PATH } from '../base.js';
+import { widgetProfile } from '../imweb/profile.js';
+import { imweb, appHref, BASE_PATH } from '../base.js';
 import { COUNTERPART_LABELS } from '../data/labels.js';
 import { facts, profileForm, blank, draftProfile, profileKey, type Profile } from './applicant.js';
 import { button, note } from './input.js';
@@ -326,6 +327,7 @@ export function accessRequest() {
     : null;
 }
 export function plannerProfile(): Profile | null {
+  if (imweb) return widgetProfile();
   if (getActiveSlot() !== 'visit-example') return approvedProfile();
   return {
     ...blank('한빛로보틱스 (가상)'),

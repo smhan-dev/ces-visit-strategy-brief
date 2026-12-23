@@ -1,3 +1,4 @@
+import { imweb } from './base.js';
 import { passFacts } from './events/ces2027/passFacts.js';
 import { registrationToday } from './config.js';
 import { TOPIC_LABELS } from './data/labels.js';
@@ -24,7 +25,7 @@ export interface UiState {
   stopNumber: number | null;
 }
 
-const PREFIX = 'cesbrief.v1.';
+const PREFIX = imweb ? 'bnp.imweb.ces27.' : 'cesbrief.v1.';
 let scope = '';
 export function scopeDraft(applicationId: string, version: number) {
   scope = applicationId + '.' + version + '.';
@@ -255,6 +256,7 @@ export function resetCurrentPlan(editionId: string): void {
   const keys = ['draft', 'submitted', 'step', 'ui', 'passChoice', 'itinerary'].map(k => k + '.' + slot);
   keys.push('ces2027.course.' + slot, 'focus', 'edition.'+slot, 'itinerary.' + slot + '.position', 'itinerary.' + slot + '.previous', 'itinerary.' + slot + '.review');
   if (slot === 'own') keys.push('lastPlan');
+  if (imweb) keys.push('businessProfile');
   if (slot === 'own' || slot === 'visit-example') keys.push('ces2027.answers', 'ces2027.answers.submitted', 'ces2027.externalWindows', 'ces2027.manual', 'excluded.' + editionId);
   for (const key of keys) st.removeItem(storageKey(key));
   if (slot !== 'own') resetExample();

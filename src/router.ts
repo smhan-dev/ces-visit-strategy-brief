@@ -18,7 +18,7 @@ export function normalizePath(p: string): string {
   return path || '/';
 }
 
-import { appHref, toAppPath } from './base.js';
+import { appHref, imweb, toAppPath } from './base.js';
 
 export function createRouter(
   root: HTMLElement,
@@ -27,7 +27,7 @@ export function createRouter(
   wrap: (path: string, node: Node, navigation?: HTMLElement) => Node,
   before?: (path: string, view: View) => Promise<View | undefined>,
 ) {
-  const currentPath = () => normalizePath(toAppPath(window.location.pathname));
+  const currentPath = () => normalizePath(imweb ? location.hash.slice(1) : toAppPath(window.location.pathname));
   const currentRoute = () => currentPath() + window.location.search;
   let lastRoute = '';
   let generation = 0;
@@ -60,6 +60,11 @@ export function createRouter(
     }
   };
   const navigate = (path: string) => {
+    if (imweb) {
+      if (path !== currentPath()) history.pushState({}, '', location.href.split('#')[0] + appHref(path));
+      render({ focusMain: true });
+      return;
+    }
     const target = new URL(appHref(path), window.location.origin);
     if (normalizePath(toAppPath(target.pathname)) + target.search !== currentRoute()) {
       window.history.pushState({}, '', appHref(path));
@@ -76,6 +81,11 @@ export function createRouter(
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element | null)?.closest?.('a[data-link]') as HTMLAnchorElement | null;
+    if (imweb && a?.hash.startsWith('#/')) {
+      e.preventDefault();
+      navigate(a.hash.slice(1));
+      return;
+    }
     if (!a || a.origin !== window.location.origin) return;
     e.preventDefault();
     navigate(toAppPath(a.pathname) + a.search);

@@ -1,0 +1,140 @@
+// Exercise the exact widget snippet in a page with its own styles and URL.
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
+const output = 'artifacts/imweb';
+const snippet = readFileSync(output + '/widget.txt', 'utf8');
+const host = createServer((req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.end(`<!DOCTYPE html><meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>body{margin:0}button,input{display:none!important}</style><header>BNP HOST</header>${snippet}`);
+});
+await new Promise(resolve => host.listen(0, '127.0.0.1', resolve));
+const url = 'http://127.0.0.1:' + host.address().port + '/ces-planner';
+const browser = await chromium.launch({executablePath:process.env.CHROME_PATH});
+try {
+  for (const width of [1280,1440,390,320]) {
+    const paid = width === 1280;
+    const address = paid ? pathToFileURL(resolve(output,'preview.html')).href : url;
+    const page = await browser.newPage({viewport:{width,height:900}, isMobile:width<600, hasTouch:width<600});
+    page.setDefaultTimeout(10000);
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message.slice(0,180)));
+    await page.route('**/*', route => {
+      if (route.request().url() === address && route.request().frame() === page.mainFrame()) return route.continue();
+      errors.push('unexpected request: ' + route.request().resourceType());
+      return route.abort();
+    });
+    await page.goto(address);
+    const frame = page.frameLocator('iframe');
+    const find = selector => frame.locator(selector);
+    const click = text => frame.getByText(text,{exact:true}).filter({visible:true}).first().click();
+    async function check(stage) {
+      assert.equal(page.url(),address);
+      assert.deepEqual(errors,[]);
+      assert.ok(await find('body').evaluate(el=>el.scrollWidth <= el.clientWidth+1), stage + ' overflow');
+      await page.screenshot({path:output+'/'+width+'-'+stage+'.png'});
+    }
+    try {
+      await find('h1').waitFor();
+      await check('purpose');
+      if (width === 1440) {
+        await click('전체 일정');
+        await click('전시사 명부 검색');
+        await find('#directory-query').fill('dSPACE');
+        await find('.directory-list a').first().waitFor();
+        await click('방문 목적');
+      }
+      const technical = width === 390;
+      if (technical) {
+        await click('기업 정보 설정');
+        await find('#company').fill('한빛센서');
+        await find('#sector').selectOption('S04');
+        await find('[name=business-role][value=R03]').check();
+        await find('#item').selectOption('P028');
+        await click('방문 목적 입력');
+      }
+      await find('[name=goal-0][value=' + (technical?'verify':'general') + ']').check();
+      if (technical) {
+        await click('방문 목적 추가');
+        await find('[name=goal-1][value=trends]').check();
+        await find('[name=category-1][value="1|224"]').first().check();
+      }
+      await click('다음 단계 · 방문 조건');
+      if (technical || paid) await find('[name=days][value="2027-01-06"]').check();
+      await find('[name=days][value="2027-01-07"]').check();
+      await find('[name=held][value=' + (technical?'standard':'none') + ']').check();
+      if (technical) {
+        await find('#must-search').fill('dSPACE');
+        await find('.must-options button').first().click();
+        await click('시간 비워 두기');
+        await find('#hold-start-0').fill('09:00');
+        await find('#hold-end-0').fill('08:00');
+        await click('입력 내용 확인');
+        assert.match(await find('.ux-error').innerText(),/기존 일정/);
+        await find('#hold-end-0').fill('12:00');
+      }
+      if (paid) {
+        await find('#must-search').fill('SDV at Scale');
+        await find('.must-options button').first().click();
+      }
+      await click('입력 내용 확인');
+      await check('review');
+      await click('추천 방문안 보기');
+      await find('.pc-stop').first().waitFor();
+      await check('recommended');
+      if (width < 600) await find('.step-toggle').click();
+      await click('패스 비교');
+      await find('.pc-stop').first().waitFor();
+      if (paid) {
+        await find('[data-pass-choice=tracks]').click();
+        assert.match(await find('main').innerText(), /추가금|미확인/);
+        assert.equal(await frame.getByText('이 방문안 선택',{exact:true}).filter({visible:true}).count(),0);
+        await find('[data-pass-choice=premium]').click();
+      }
+      await check('comparison');
+      await click('이 방문안 선택');
+      await find('.print-plan').waitFor({state:'attached'});
+      const text = await find('.print-plan').textContent();
+      assert.match(text,/방문 근거와 현장 질문/);
+      assert.match(text,technical?/dSPACE/:paid?/1,750/:/350/);
+      if (paid) assert.match(text,/SDV at Scale/);
+      if (technical) assert.match(text,/한빛센서/);
+      await check('final');
+      // Capture the native dialog request and render the same document with Chrome's PDF backend.
+      await find('body').evaluate(el => {
+        const win = el.ownerDocument.defaultView;
+        const open = win.open.bind(win);
+        win.open = (...args) => {
+          const popup = open(...args);
+          popup.print = () => { popup.document.body.dataset.printRequested = 'yes'; };
+          return popup;
+        };
+      });
+      const [paper] = await Promise.all([page.waitForEvent('popup'), click('인쇄 / PDF 저장')]);
+      await paper.locator('.brief-row').first().waitFor();
+      assert.equal(await paper.locator('body').getAttribute('data-print-requested'),'yes');
+      assert.equal(await paper.locator('.print-plan').textContent(),text);
+      const pdf = await paper.pdf({preferCSSPageSize:true,printBackground:true,path:output+'/'+width+'.pdf'});
+      assert.ok(pdf.length>10000);
+      console.log(width, await paper.locator('.brief-row').count(), 'stops', pdf.length, 'PDF bytes');
+      await paper.close();
+      await page.reload();
+      await click('내 방문안');
+      await find('.print-plan').waitFor({state:'attached'});
+      assert.equal(await find('.print-plan').textContent(),text);
+      assert.deepEqual(errors,[]);
+    } catch (error) {
+      console.error(width,errors, (await find('body').innerText({timeout:1000}).catch(()=>'' )).slice(-420));
+      throw error;
+    } finally { await page.close(); }
+  }
+} finally {
+  await browser.close();
+  host.close();
+}

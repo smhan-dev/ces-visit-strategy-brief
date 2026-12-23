@@ -1,3 +1,4 @@
+import { imweb } from '../base.js';
 import { serverMode } from '../api/client.js';
 import { demo } from './consultation.js';
 import { directorySearch } from './directory.js';
@@ -59,7 +60,7 @@ export const programView: View = (ctx) => {
               h('summary', null, '공식 일정 및 입장 안내'),
               sourceLink('회차 원문', activity.facts.sources[0]!.url),
               activity.facts.sources.slice(1).map(s => sourceLink(s.label, s.url)))),
-          serverMode || demo() ? h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => {
+          imweb || serverMode || demo() ? h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => {
             selection = { id: activity.id, date: timing.date };
             setActiveSlot('own');
             ctx.navigate('/brief');

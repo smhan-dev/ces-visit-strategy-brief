@@ -23,7 +23,8 @@ import { fieldPosition, historyPanel, savePlan, savePosition, savedPlan } from '
 import { compareVisits } from '../events/ces2027/firstPlan.js';
 import { button, note } from './input.js';
 import { getActiveSlot, getDraft, read, setStep, write } from '../store.js';
-import { appHref } from '../base.js';
+import { printWidgetPlan, contactLink } from '../imweb/output.js';
+import { appHref, imweb } from '../base.js';
 import { DATE_SHORT, COUNTERPART_LABELS, PRODUCT_LABELS } from '../data/labels.js';
 import { toHHMM } from '../engine/time.js';
 import { usd } from '../engine/format.js';
@@ -796,7 +797,7 @@ export function multiDayResult(
                   )
                 : null,
             ),
-            p.days.some((d) => d.stops.some((stop) => stopZone(stop) === 'lvcc-west'))
+            !imweb && p.days.some((d) => d.stops.some((stop) => stopZone(stop) === 'lvcc-west'))
               ? h(
                   'figure',
                   { class: 'final-photo' },
@@ -1060,10 +1061,11 @@ export function multiDayResult(
                   '상담 신청 체험',
                 )
               : null,
+            imweb ? contactLink() : null,
             nav('/compare', '패스 비교로 돌아가기'),
             h(
               'button',
-              { type: 'button', class: 'btn btn-secondary', onclick: () => window.print() },
+              { type: 'button', class: 'btn btn-secondary', onclick: imweb ? printWidgetPlan : () => window.print() },
               '인쇄 / PDF 저장',
             ),
           )

@@ -9,6 +9,8 @@
   },
   "scripts": {
     "research:refresh": "node scripts/refresh-ces.mjs",
+    "test:imweb": "node scripts/imweb-flow.mjs",
+    "build:imweb": "node scripts/build-imweb.mjs",
     "build": "node scripts/build.mjs --clean && tsc -p tsconfig.json && node scripts/build.mjs",
     "build:headless": "tsc -p tsconfig.headless.json && node -e \"const fs=require('node:fs'); fs.copyFileSync('src/headless/package.json', 'dist-headless/package.json'); fs.copyFileSync('docs/headless.md', 'dist-headless/README.md')\"",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
@@ -24,6 +26,7 @@
     "e2e": "node scripts/e2e.mjs"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "typescript": "^5.9.2"
   }
 }

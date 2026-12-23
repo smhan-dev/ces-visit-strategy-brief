@@ -5,7 +5,7 @@ import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { isSubmitted, setStep } from '../store.js';
 import { plannerProfile } from './consultation.js';
-import { appHref } from '../base.js';
+import { appHref, imweb } from '../base.js';
 import { h } from './dom.js';
 import { sourceLink } from './links.js';
 
@@ -79,7 +79,7 @@ function footer(path: string) {
       h(
         'div',
         { class: 'footer-row' },
-        h('a', { href: 'https://bnpvc.com/', class: 'footer-brand' }, BRAND.operatorName),
+        h('a', { href: 'https://bnpvc.com/', class: 'footer-brand', target: imweb ? '_top' : undefined }, BRAND.operatorName),
         showLinks && path !== '/program'
           ? h('a', { href: appHref('/program'), 'data-link': true }, 'CES 전체 일정 보기')
           : null,
@@ -104,7 +104,7 @@ function footer(path: string) {
               { class: 'event-sources', 'aria-label': 'CES 공식 자료' },
               links.map((link) => sourceLink(link.label, link.href)),
             ),
-            h(
+            !imweb && h(
               'p',
               null,
               '사진 · ',
@@ -115,7 +115,7 @@ function footer(path: string) {
               sourceLink(photo.license, photo.licenseUrl),
               ' (일부 잘라 사용)',
             ),
-            showLinks
+            showLinks && !imweb
               ? h(
                   'div',
                   { class: 'foot-links' },
@@ -157,7 +157,10 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
         if (closeMenu && e.target instanceof Node && !nav.contains(e.target)) closeMenu();
       },
     },
-    h('a', { class: 'skip-link', href: '#main' }, '본문 바로가기'),
+    h('a', { class: 'skip-link', href: '#main', onclick: imweb ? (event: Event) => {
+      event.preventDefault();
+      document.querySelector('main')?.focus();
+    } : undefined }, '본문 바로가기'),
     h(
       'header',
       { class: 'site-header' + (intro ? ' intro-header' : operator ? ' on-ink' : '') },
@@ -179,7 +182,8 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
         ),
         intro
           ? h('nav', { class: 'intro-links', 'aria-label': '참관 안내' },
-              path === '/program' ? h('a', { href: appHref('/'), 'data-link': true }, '행사 소개')
+              imweb && path === '/' && isSubmitted() ? h('a', { href: appHref('/plan'), 'data-link': true }, '내 방문안') : null,
+              path === '/program' ? h('a', { href: appHref('/'), 'data-link': true }, imweb ? '방문 목적' : '행사 소개')
                 : h('a', { href: appHref('/program'), 'data-link': true }, '전체 일정'),
               path !== '/apply' && serverMode
                 ? h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역')
@@ -188,7 +192,7 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
           : nav,
       ),
     ),
-    h('main', { id: 'main' }, content),
+    h('main', { id: 'main', tabindex: imweb ? -1 : undefined }, content),
     footer(path),
   );
 }
