@@ -7,7 +7,7 @@ export type View = (ctx: ViewContext) => {
 };
 
 export interface ViewContext {
-  navigate: (path: string) => void;
+  navigate: (path: string, replace?: boolean) => void;
   rerender: (opts?: { focusMain?: boolean }) => void;
 }
 
@@ -27,7 +27,8 @@ export function createRouter(
   wrap: (path: string, node: Node, navigation?: HTMLElement) => Node,
   before?: (path: string, view: View) => Promise<View | undefined>,
 ) {
-  const currentPath = () => normalizePath(imweb ? location.hash.slice(1) : toAppPath(window.location.pathname));
+  let memoryHash = '';
+  const currentPath = () => normalizePath(imweb ? (location.hash || memoryHash).slice(1) : toAppPath(window.location.pathname));
   const currentRoute = () => currentPath() + window.location.search;
   let lastRoute = '';
   let generation = 0;
@@ -59,15 +60,26 @@ export function createRouter(
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
   };
-  const navigate = (path: string) => {
+  const navigate = (path: string, replace = false) => {
     if (imweb) {
-      if (path !== currentPath()) history.pushState({}, '', location.href.split('#')[0] + appHref(path));
+      const nextHash = appHref(path);
+      if (path !== currentPath()) {
+        memoryHash = nextHash;
+        try {
+          history[replace ? 'replaceState' : 'pushState']({}, '', location.href.split('#')[0] + nextHash);
+        } catch {
+          try {
+            if (replace) location.replace(nextHash);
+            else location.hash = nextHash;
+          } catch { /* keep memoryHash */ }
+        }
+      }
       render({ focusMain: true });
       return;
     }
     const target = new URL(appHref(path), window.location.origin);
     if (normalizePath(toAppPath(target.pathname)) + target.search !== currentRoute()) {
-      window.history.pushState({}, '', appHref(path));
+      window.history[replace ? 'replaceState' : 'pushState']({}, '', appHref(path));
     }
     render({ focusMain: true });
   };

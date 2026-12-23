@@ -7,7 +7,7 @@ import { DATE_LABELS } from '../data/labels.js';
 import { venueText } from '../engine/format.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import type { View } from '../router.js';
-import { getDraft, saveDraft, setActiveSlot, setStep } from '../store.js';
+import { getDraft, read, saveDraft, setActiveSlot, setStep, write } from '../store.js';
 import { h } from './dom.js';
 import { sourceLink } from './links.js';
 
@@ -22,6 +22,10 @@ export function addSelectedSession() {
     draft.targets.push({kind: 'session', refId: id, priority: 'nice'});
   if (!draft.date) draft.date = date;
   saveDraft(draft, 'own');
+  const answers = read<{ unknown?: boolean; windows?: { date: string; range: string; start: string; end: string }[] }>('ces2027.answers');
+  if (answers && !answers.unknown && Array.isArray(answers.windows) && !answers.windows.length) {
+    write('ces2027.answers', { ...answers, windows: [{ date, range: 'full', start: '09:00', end: '17:00' }] });
+  }
   setStep(2);
 }
 

@@ -250,13 +250,16 @@ export function takePendingFocus(): PendingFocus | null {
   return f;
 }
 
+export function clearBusinessProfile(): void {
+  st.removeItem(storageKey('businessProfile'));
+}
+
 /** 신청·승인 정보와 다른 예시는 그대로 두고 현재 작성 중인 계획만 초기화한다. */
 export function resetCurrentPlan(editionId: string): void {
   const slot = getActiveSlot();
   const keys = ['draft', 'submitted', 'step', 'ui', 'passChoice', 'itinerary'].map(k => k + '.' + slot);
   keys.push('ces2027.course.' + slot, 'focus', 'edition.'+slot, 'itinerary.' + slot + '.position', 'itinerary.' + slot + '.previous', 'itinerary.' + slot + '.review');
   if (slot === 'own') keys.push('lastPlan');
-  if (imweb) keys.push('businessProfile');
   if (slot === 'own' || slot === 'visit-example') keys.push('ces2027.answers', 'ces2027.answers.submitted', 'ces2027.externalWindows', 'ces2027.manual', 'excluded.' + editionId);
   for (const key of keys) st.removeItem(storageKey(key));
   if (slot !== 'own') resetExample();

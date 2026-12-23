@@ -4,6 +4,7 @@ import { BRAND } from '../config.js';
 import { cesIntroduction } from '../events/ces2027/introduction.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { isSubmitted, setStep } from '../store.js';
+import { savedPlan } from './selection.js';
 import { plannerProfile } from './consultation.js';
 import { appHref, imweb } from '../base.js';
 import { h } from './dom.js';
@@ -182,7 +183,7 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
         ),
         intro
           ? h('nav', { class: 'intro-links', 'aria-label': '참관 안내' },
-              imweb && path === '/' && isSubmitted() ? h('a', { href: appHref('/plan'), 'data-link': true }, '내 방문안') : null,
+              imweb && path === '/' && isSubmitted() ? h('a', { href: appHref(savedPlan() ? '/plan' : '/recommend'), 'data-link': true }, '내 방문안') : null,
               path === '/program' ? h('a', { href: appHref('/'), 'data-link': true }, imweb ? '방문 목적' : '행사 소개')
                 : h('a', { href: appHref('/program'), 'data-link': true }, '전체 일정'),
               path !== '/apply' && serverMode

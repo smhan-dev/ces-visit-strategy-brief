@@ -6,7 +6,7 @@ import type { PassOption } from '../engine/types.js';
 import type { BriefDraft } from '../engine/validate.js';
 import { shortActivityName } from '../engine/verdict.js';
 import { cesVersion } from '../events/ces2027/request.js';
-import { getActiveSlot, resetCurrentPlan, setPendingFocus, setStep } from '../store.js';
+import { clearBusinessProfile, getActiveSlot, resetCurrentPlan, setPendingFocus, setStep } from '../store.js';
 import type { ViewContext } from '../router.js';
 import { appHref, imweb } from '../base.js';
 import { h } from './dom.js';
@@ -179,6 +179,7 @@ export function clearControl(ctx: ViewContext): HTMLElement {
       h('button', { type: 'button', class: 'btn reset-accept', onclick: () => {
         dialog.close();
         resetCurrentPlan(cesVersion.editionId);
+        if (imweb && !example) clearBusinessProfile();
         flashMessage = example ? '예시를 초기화했습니다.' : '입력을 지웠습니다.';
         ctx.navigate(imweb ? '/purpose' : getActiveSlot() === 'visit-example' ? '/visit-example' : '/brief');
       } }, example ? '초기화' : '지우기')),

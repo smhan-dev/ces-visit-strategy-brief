@@ -274,6 +274,7 @@ function submit(a: Answers, p: Profile) {
     )
     .join(' / ');
   const amount = a.fee === 'amount' ? parseUsd(a.amount).value : null;
+  const attendeeRoles = [...new Set(a.travel.attendeeRoles.map((r) => questionRoles[r]).filter((r): r is RoleId => !!r))];
   const q: CesRequest = {
     requestId: crypto.randomUUID(),
     version: cesVersion,
@@ -287,7 +288,7 @@ function submit(a: Answers, p: Profile) {
     ownedTracks: a.pass === 'standard' ? a.tracks : [],
     ownedTickets: a.tickets,
     delegation: a.delegation as CesRequest['delegation'],
-    role: questionRoles[p.job] ?? 'unspecified',
+    role: questionRoles[p.job] ?? (attendeeRoles.length === 1 ? attendeeRoles[0]! : 'unspecified'),
     budgetUsd: amount,
     budgetPolicy: amount === null ? undefined : (a.policy as CesRequest['budgetPolicy']),
     budgetPreference: a.fee === 'amount' ? 'undecided' : (a.fee as CesRequest['budgetPreference']),
@@ -412,9 +413,9 @@ export const surveyView =
       return true;
     }
     const dateChanged = refreshDate();
-    if (!purpose && !a.goals[0]?.goal) return {title:'방문 목적',node:h('div'),afterMount:()=>ctx.navigate('/purpose')};
+    if (!purpose && !a.goals[0]?.goal) return {title:'방문 목적',node:h('div'),afterMount:()=>ctx.navigate('/purpose', true)};
     if (review && (!a.pass || (!a.windows.length && !a.unknown)))
-      return {title:'방문 조건',node:h('div'),afterMount:()=>ctx.navigate('/brief')};
+      return {title:'방문 조건',node:h('div'),afterMount:()=>ctx.navigate('/brief', true)};
     const error = h('p', { class: 'ux-error', role: 'alert', tabindex: -1 });
     const body = h('div', { class: 'ux-form' });
     const save = () => write(key, a);
@@ -984,7 +985,7 @@ export const surveyView =
     }
     if (review) {
       try{validatedContext(a.travel,daysFor(a));}
-      catch{return {title:'방문 조건',node:h('div'),afterMount:()=>ctx.navigate('/brief')};}
+      catch{return {title:'방문 조건',node:h('div'),afterMount:()=>ctx.navigate('/brief', true)};}
     }
     draw();
     const title = review ? '참관 계획 확인' : purpose ? '방문 목적' : '방문 조건';
@@ -1101,7 +1102,7 @@ export const surveyView =
           { class: 'wrap survey-body' },
           dateChanged ? h('p', { role: 'status' }, '지난 등록 예정일을 라스베이거스 현지의 오늘 날짜로 변경했습니다.') : null,
           message ? h('p', { role: 'status' }, message) : null,
-          !review && !purpose && savedAppointments.some(t=>t.priority!=='must') ? summary : null,
+          !review && (!purpose || imweb) && savedAppointments.some(t=>t.priority!=='must') ? summary : null,
           h(
             'form',
             {

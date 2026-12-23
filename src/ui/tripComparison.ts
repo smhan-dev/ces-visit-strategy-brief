@@ -1173,7 +1173,7 @@ export function multiDayResult(
           null,
           h('h1', null, title),
           purpose
-            ? h('p', { class: 'ux-purpose' }, survey ? getDraft().companyName + ' · ' : '', purpose)
+            ? h('p', { class: 'ux-purpose' }, [survey ? getDraft().companyName : '', purpose].filter(Boolean).join(' · '))
             : null,
         ),
         getActiveSlot() !== 'own'

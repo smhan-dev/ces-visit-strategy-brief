@@ -1,3 +1,4 @@
+import { imweb } from '../base.js';
 import { useLabel } from './useLabels.js';
 import { h } from './dom.js';
 import { button } from './input.js';
@@ -99,7 +100,7 @@ export function phoneExport(text: string) {
   }
   return h(
     'details',
-    { class: 'phone-only phone-export no-print' },
+    { class: (imweb ? '' : 'phone-only ') + 'phone-export no-print' },
     h('summary', null, '일정 저장·공유'),
     h('p', null, '저장한 텍스트 파일은 인터넷 없이도 열 수 있습니다. 공식 지도는 연결이 필요합니다.'),
     h(

@@ -88,6 +88,11 @@ try {
       await click('추천 방문안 보기');
       await find('.pc-stop').first().waitFor();
       await check('recommended');
+      if (width === 1440) {
+        await page.reload();
+        await click('내 방문안');
+        await find('.pc-stop').first().waitFor();
+      }
       if (width < 600) await find('.step-toggle').click();
       await click('패스 비교');
       await find('.pc-stop').first().waitFor();
@@ -105,6 +110,7 @@ try {
       assert.match(text,technical?/dSPACE/:paid?/1,750/:/350/);
       if (paid) assert.match(text,/SDV at Scale/);
       if (technical) assert.match(text,/한빛센서/);
+      assert.doesNotMatch((await find('.ux-purpose').innerText()).trim(), /^·/);
       await check('final');
       // Capture the native dialog request and render the same document with Chrome's PDF backend.
       await find('body').evaluate(el => {
@@ -128,6 +134,32 @@ try {
       await click('내 방문안');
       await find('.print-plan').waitFor({state:'attached'});
       assert.equal(await find('.print-plan').textContent(),text);
+      if (width === 1440) {
+        await click('방문 목적');
+        await click('기업 정보 설정');
+        await find('#item-query').fill('센서');
+        assert.ok(await find('#item option[value=P028]').count() === 1);
+        await find('#item-query').fill('');
+        await find('#company').fill('검수법인');
+        await click('방문 목적 입력');
+        await click('최종 방문안');
+        await find('.print-plan').waitFor({state:'attached'});
+        assert.match(await find('.ux-purpose').innerText(), /^검수법인 · /);
+      }
+      if (technical) {
+        await find('body').evaluate(() => {
+          const ed = JSON.parse(sessionStorage.getItem('bnp.imweb.ces27.edition.own'));
+          ed.snapshot = '0000000000000000';
+          sessionStorage.setItem('bnp.imweb.ces27.edition.own', JSON.stringify(ed));
+          const sub = JSON.parse(sessionStorage.getItem('bnp.imweb.ces27.ces2027.answers.submitted'));
+          sub.request.version.snapshot = '0000000000000000';
+          sessionStorage.setItem('bnp.imweb.ces27.ces2027.answers.submitted', JSON.stringify(sub));
+        });
+        await page.reload();
+        await click('최신 자료로 방문 조건 확인');
+        await click('입력 내용 확인');
+        assert.match(await find('main').innerText(), /한빛센서/);
+      }
       assert.deepEqual(errors,[]);
     } catch (error) {
       console.error(width,errors, (await find('body').innerText({timeout:1000}).catch(()=>'' )).slice(-420));
