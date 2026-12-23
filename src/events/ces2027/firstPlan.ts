@@ -595,7 +595,7 @@ export function planCesRequest(q: CesRequest) {
                   timing.date,
                   dataset.movement,
                 );
-                if (move.status === 'insufficient')
+                if (move.gap >= 0 && move.gap < move.required)
                   reasons.push(
                     '일정 간격 ' +
                       move.gap +

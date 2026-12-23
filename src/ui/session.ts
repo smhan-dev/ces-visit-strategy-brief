@@ -1,6 +1,7 @@
 import { api, errorText, logout, setApprovedProfile, serverMode } from '../api/client.js';
 import type { Portal } from '../api/contracts.js';
 import { forgetCustomer } from '../store.js';
+import { clearDrafts } from '../operator/drafts.js';
 import type { View, ViewContext } from '../router.js';
 import { button, note } from './input.js';
 import { h } from './dom.js';
@@ -12,6 +13,7 @@ if (sessionEvents)
   sessionEvents.onmessage = ({ data }) => {
     const operator = location.pathname.startsWith('/operator');
     if (data === 'customer') forgetCustomer();
+    if (data === 'operator-signout') clearDrafts();
     if (data === (operator ? 'operator' : 'customer')) location.reload();
   };
 if (serverMode)
@@ -25,6 +27,10 @@ export function signOut(portal: Portal) {
     action.disabled = true;
     try {
       await logout(portal);
+      if (portal === 'operator') {
+        clearDrafts();
+        sessionEvents?.postMessage('operator-signout');
+      }
       sessionEvents?.postMessage(portal);
       if (portal === 'customer') {
         forgetCustomer();

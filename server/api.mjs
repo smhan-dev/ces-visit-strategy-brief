@@ -4,7 +4,7 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { apiRoot } from '../src/api/contracts.ts';
 import { audit, openDatabase, Problem, dataPath } from './database.mjs';
-import { authenticate, authService, staffRoles, requireRole } from './auth.mjs';
+import { authenticate, authService, staffRoles, requireRole, uncoveredWork } from './auth.mjs';
 import { application, current, listApplications, mutate, retry } from './applications.mjs';
 import { eventReview } from './event-review.mjs';
 import { createPlanPool } from './plan-pool.mjs';
@@ -142,7 +142,7 @@ export function createApi(directory = dataPath, mail, publicOrigin = '', privacy
         requireRole(user, 'data');
         return eventReview(db, user, path, body, recheck);
       }
-      if (!post && path === '/admin/session') return user;
+      if (!post && path === '/admin/session') return { ...user, uncovered: uncoveredWork(db) };
       if (path.startsWith('/admin/applications')) requireRole(user, 'review');
     }
     if (/^\/(admin\/)?(plans|consultations|companies|investments)(\/|$)/.test(path)) {
@@ -221,6 +221,7 @@ export function createApi(directory = dataPath, mail, publicOrigin = '', privacy
     handle,
     acceptsHost,
     privacy,
+    uncovered: () => uncoveredWork(db),
     async close() {
       clearInterval(timer);
       pool.close();

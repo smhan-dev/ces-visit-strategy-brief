@@ -43,6 +43,14 @@ export function openDatabase(directory = dataPath) {
   return openDatabaseFile(directory, false);
 }
 
+const noticeTable = `CREATE TABLE IF NOT EXISTS inbox_notices (
+      kind TEXT NOT NULL CHECK(kind IN ('review','assign','assigned','invest','receipt')),
+      event_key TEXT NOT NULL, recipient TEXT NOT NULL REFERENCES users,
+      state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','sent','failed','cancelled')),
+      attempts INTEGER NOT NULL DEFAULT 0, due INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY(kind,event_key,recipient)
+    );`;
+
 function openDatabaseFile(directory, create) {
   const { dbFile, initialized } = verifyLocation(directory, create);
   mkdirSync(directory, { recursive: true, mode: 0o700 });
@@ -74,6 +82,20 @@ function openDatabaseFile(directory, create) {
       );
       INSERT INTO staff_roles SELECT * FROM old_roles;
       DROP TABLE old_roles;`),
+      );
+    }
+    // Extend the allowed notice kinds. Triggers name the table, so drop them first; they are recreated below.
+    const notices = db.prepare("SELECT sql FROM sqlite_schema WHERE type='table' AND name='inbox_notices'").get();
+    if (notices && !notices.sql.includes("'assigned'")) {
+      transaction(db, () =>
+        db.exec(`
+      DROP TRIGGER IF EXISTS notify_review_queue;
+      DROP TRIGGER IF EXISTS notify_consultation;
+      DROP TRIGGER IF EXISTS notify_investment;
+      ALTER TABLE inbox_notices RENAME TO old_notices;
+      ${noticeTable}
+      INSERT INTO inbox_notices SELECT * FROM old_notices;
+      DROP TABLE old_notices;`),
       );
     }
     db.exec(`
@@ -165,13 +187,7 @@ function openDatabaseFile(directory, create) {
     );
     CREATE INDEX IF NOT EXISTS mail_queue ON outbox(delivery,due);
 
-    CREATE TABLE IF NOT EXISTS inbox_notices (
-      kind TEXT NOT NULL CHECK(kind IN ('review','assign','invest','receipt')),
-      event_key TEXT NOT NULL, recipient TEXT NOT NULL REFERENCES users,
-      state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','sent','failed','cancelled')),
-      attempts INTEGER NOT NULL DEFAULT 0, due INTEGER NOT NULL DEFAULT 0,
-      PRIMARY KEY(kind,event_key,recipient)
-    );
+    ${noticeTable}
     CREATE INDEX IF NOT EXISTS inbox_notices_due ON inbox_notices(state,due);
     CREATE TRIGGER IF NOT EXISTS notify_review_queue AFTER INSERT ON events WHEN NEW.status='pending'
     BEGIN
@@ -186,6 +202,14 @@ function openDatabaseFile(directory, create) {
       INSERT INTO inbox_notices(kind,event_key,recipient)
         SELECT 'receipt', NEW.id, a.owner_id FROM applications a JOIN plan_versions p
           ON a.id=p.application_id WHERE p.id=NEW.plan_id;
+    END;
+    CREATE TRIGGER IF NOT EXISTS notify_assignment AFTER INSERT ON case_events
+      WHEN NEW.consultation_id IS NOT NULL AND NEW.owner_id IS NOT NULL AND NEW.owner_id<>NEW.actor_id
+        AND NEW.owner_id IS NOT (SELECT owner_id FROM case_events
+          WHERE consultation_id=NEW.consultation_id AND revision<NEW.revision ORDER BY revision DESC LIMIT 1)
+    BEGIN
+      INSERT INTO inbox_notices(kind,event_key,recipient)
+        VALUES('assigned', NEW.consultation_id||'-'||NEW.revision, NEW.owner_id);
     END;
     CREATE TRIGGER IF NOT EXISTS notify_investment AFTER INSERT ON investment_requests
     BEGIN

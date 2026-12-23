@@ -22,13 +22,15 @@ export interface ScheduleResult {
 
 /** 계획용 최소 여유. 실제 이동 소요 시간이 아니다. */
 export function bufferBetween(a: ZoneId, b: ZoneId, cfg: PlanConfig): number {
-  return a === b ? cfg.bufferSameZoneMin : cfg.bufferCrossZoneMin;
+  if (a === b) return cfg.bufferSameZoneMin;
+  const sameCampus = cfg.campuses.some((campus) => campus.test(a) && campus.test(b));
+  return sameCampus ? cfg.bufferCrossZoneMin : cfg.bufferCrossCampusMin;
 }
 
 /** 두 활동을 한 사람이 계획용 여유를 지키며 모두 소화할 수 있는가 */
 export function transfer(previous: Placed, activity: Activity, start: number, cfg: PlanConfig, day: string, resolve?: ResolveMovement) {
   const fallback = bufferBetween(previous.zone, activity.facts.venue.zone!, cfg);
-  return assessMovement(start - previous.end, fallback, resolve?.(previous.activity, activity, day, previous.end, start));
+  return assessMovement(start - previous.end, fallback, resolve?.(previous.activity, activity, day, previous.end, start), cfg.bufferCrossZoneMin);
 }
 
 export function compatible(x: Placed, y: Placed, cfg: PlanConfig, day = '', resolve?: ResolveMovement): boolean {
@@ -75,8 +77,23 @@ function countMoves(placed: Placed[]): { moves: number; same: number } {
 }
 
 /**
+ * 방문 사이에 이유 없이 길게 비는 시간(시간 단위 올림). 이동 여유·점심·기존 일정은 빈 시간으로 세지 않는다.
+ * 분 단위로 비교하면 몇 분을 줄이려고 건물을 오가게 되므로 한 시간 단위로 묶는다.
+ */
+function idleHours(placed: Placed[], lunch: LunchSlot | null, required: number[], brief: Brief, cfg: PlanConfig): number {
+  let excess = 0;
+  for (let i = 1; i < placed.length; i++) {
+    const from = placed[i - 1]!.end, to = placed[i]!.start;
+    const open = freeTimeWindows(from + required[i - 1]!, to, brief.blockedTimes).reduce((sum, w) => sum + w.end - w.start, 0);
+    const rest = lunch && lunch.start >= from && lunch.end <= to ? cfg.lunchMin : 0;
+    excess += Math.max(0, open - rest - cfg.idleToleranceMin);
+  }
+  return Math.ceil(excess / 60);
+}
+
+/**
  * 고정 세션을 먼저 놓고, 그 사이에 부스(유연 방문)를 배치한다.
- * 같은 활동 집합에 대해서는 (점심 여유 확보 → 장소 이동 최소 → 이른 시각) 순으로 가장 좋은 배치 하나만 돌려준다.
+ * 같은 활동 집합에 대해서는 (점심 여유 확보 → 긴 공백 최소 → 장소 이동 최소 → 이른 시각) 순으로 가장 좋은 배치 하나만 돌려준다.
  * 배치할 수 없으면 null.
  */
 export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement): ScheduleResult | null {
@@ -102,6 +119,9 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
 
   const needLunch = lunchRequired(brief, cfg);
   const mustArrive = new Set(brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId));
+  const chosen = new Set(brief.targets.filter(t=>t.kind!=='meeting').map(t=>t.refId));
+  // 먼저 계획용 여유를 모두 지켜 본다. 그렇게 담을 수 없을 때만 고객이 고른 방문끼리 최소 간격까지 허용하고 도착 미확인으로 남긴다.
+  let relaxed = false;
   const windows = new Map(flex.map((a) => [a.id, boothWindow(brief, cfg, a)]));
   const step = cfg.slotStepMin;
   const dur = cfg.boothVisitMin;
@@ -119,7 +139,9 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     const transitions = placed.slice(1).map((p,i) => transfer(placed[i]!,p.activity,p.start,cfg,brief.date,resolve));
     // A later booth can remove an unverified transfer before a required appointment.
     const riskyArrivals = transitions.filter((m,i)=>m.status==='unknown' && mustArrive.has(placed[i+1]!.activity.id)).length;
-    const key = [needLunch && !lunch ? 1 : 0, riskyArrivals, moves, transitions.filter((m) => m.status === 'unknown').length,
+    const idle = flex.length ? idleHours(placed, lunch, transitions.map((m) => m.required), brief, cfg) : 0;
+    const tight = transitions.filter((m) => m.gap < m.required).length;
+    const key = [needLunch && !lunch ? 1 : 0, riskyArrivals, tight, idle, moves, transitions.filter((m) => m.status === 'unknown').length,
       transitions.filter((m) => !m.steps.length).length, offGrid, sumStarts];
     if (!best || compareKey(key, best.key) < 0) {
       best = { result: { placed, lunch, lunchRequired: needLunch, moves, sameZoneMoves: same }, key };
@@ -130,19 +152,21 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
   // Try reserving lunch in each gap once, instead of enumerating every five-minute slot.
   const place = (fixedIndex: number, remaining: Activity[], reservedLunch: boolean) => {
     if (fixedIndex === fixed.length && !remaining.length) { evaluate(); return; }
-    if (best && best.key[0] === 0 && best.key[1] === 0) {
+    if (best && best.key.slice(0, 4).every((n) => n === 0)) {
       const { moves: movesSoFar } = countMoves(current);
       const remZones = new Set<ZoneId>();
       for (const r of remaining) remZones.add(r.facts.venue.zone!);
       for (let i = fixedIndex; i < fixed.length; i++) remZones.add(fixed[i]!.zone);
       const lastZone = current.at(-1)?.zone;
       const minExtra = remZones.size === 0 ? 0 : lastZone === undefined ? remZones.size - 1 : remZones.has(lastZone) ? remZones.size - 1 : remZones.size;
-      if (movesSoFar + minExtra > best.key[2]) return;
+      if (movesSoFar + minExtra > best.key[4]!) return;
     }
     const previous = current.at(-1);
     const insert = (a: Activity, fixedStop: Placed | undefined, rest: Activity[]) => {
       const zone = a.facts.venue.zone!;
-      const arrival = previous ? previous.end + transfer(previous,a,fixedStop?.start ?? previous.end,cfg,brief.date,resolve).required : toMin(brief.availStart);
+      const pinned = relaxed && !!previous && chosen.has(previous.activity.id) && chosen.has(a.id);
+      const approach = previous && transfer(previous,a,fixedStop?.start ?? previous.end,cfg,brief.date,resolve);
+      const arrival = previous && approach ? previous.end + approach.required : toMin(brief.availStart);
       const window = windows.get(a.id);
       const earliest = Math.max(arrival, window?.start ?? 0);
       const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
@@ -159,7 +183,7 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
         while (true) {
           const personal = overlappingTime(brief.blockedTimes, start, fixedStop?.end ?? start + dur);
           const move = previous && resolve ? transfer(previous,a,start,cfg,brief.date,resolve) : null;
-          const needsMovement = !!move && move.gap < move.required;
+          const needsMovement = !!move && move.gap < move.required && !(pinned && move.status === 'unknown');
           if (!personal && !needsMovement) break;
           if (fixedStop) return sawOffGridNeed;
           const need = Math.max(personal?.end ?? 0, needsMovement ? previous!.end + move.required : 0);
@@ -184,6 +208,12 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
         const sawOffGridNeed = prevVoluntaryOffGrid ? false : tryStart(rounded, after, lunch, true);
         if (rounded !== after || sawOffGridNeed) tryStart(after, after, lunch, false);
       };
+      const least = pinned && approach!.minutes === null ? Math.min(cfg.bufferCrossZoneMin, approach!.required) : null;
+      if (least !== null && previous && least < approach!.required) {
+        tryAt(Math.max(previous.end + least, window?.start ?? 0), reservedLunch);
+        // The same fixed time would otherwise be explored twice.
+        if (fixedStop) return;
+      }
       tryAt(earliest, reservedLunch);
       if (reservedLunchStart !== undefined && earliest < reservedLunchStart + cfg.lunchMin)
         tryAt(reservedLunchStart + cfg.lunchMin, true);
@@ -197,6 +227,14 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     for (const a of ordered) insert(a, undefined, remaining.filter((r) => r !== a));
   };
   place(0, flex, false);
+  const strict = best as { key: number[] } | null;
+  const picked = acts.filter((a) => chosen.has(a.id));
+  const apart = picked.some((a, i) => picked.slice(i + 1).some((b) =>
+    bufferBetween(a.facts.venue.zone!, b.facts.venue.zone!, cfg) > cfg.bufferCrossZoneMin));
+  if (strict?.key[0] !== 0 && apart) {
+    relaxed = true;
+    place(0, flex, false);
+  }
   return best ? (best as { result: ScheduleResult }).result : null;
 }
 
@@ -227,7 +265,8 @@ export function sharedScheduler(shared: RecommendShared, brief: Brief, cfg: Plan
   }
   const movement = shared.movement;
   const required = brief.targets.filter(t=>t.kind!=='meeting'&&t.priority==='must').map(t=>t.refId).sort();
-  const prefix = JSON.stringify([brief.date,brief.availStart,brief.availEnd,brief.useExhibitHours,required,brief.blockedTimes])+'|';
+  const chosen = brief.targets.filter(t=>t.kind!=='meeting').map(t=>t.refId).sort();
+  const prefix = JSON.stringify([brief.date,brief.availStart,brief.availEnd,brief.useExhibitHours,required,chosen,brief.blockedTimes])+'|';
   const schedule = (acts: readonly Activity[]) => {
     const key = prefix + acts.map((a) => a.id).sort().join('|');
     const cached = shared.schedules.get(key);

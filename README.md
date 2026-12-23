@@ -89,7 +89,7 @@ src/headless/          행사 교체용 공통 모듈
 src/api/               고객·운영자 통신 규격과 검토안 판정
 src/operator/          신청 심사·상담·투자 검토·행사 자료 관리
 server/                인증·저장·방문안 재계산·메일함·복구
-src/config.ts          운영사·상품명, 데이터 확인일, 계획용 여유(같은 홀 10분/다른 장소 30분), 부스 제안 범위
+src/config.ts          운영사·상품명, 데이터 확인일, 계획용 여유(같은 홀 10분/같은 행사장의 다른 홀 30분/다른 행사장 60분), 부스 제안 범위
 src/data/sample.ts     검증 표본: 기업·트랙·세션(facts = 공개 사실, planner = 기획자 제안 분류·질문)
 src/data/exhibitors.ts 전시사(부스) 표본: facts = 공식 사실·출처, operator = 운영자 해석
 src/data/pricing.ts    패스 정가 구간, 대표단 조건부 혜택

@@ -133,6 +133,8 @@ export interface StaffSession {
   id: string;
   email: string;
   roles: StaffRole[];
+  /** 권한을 가진 직원이 한 명도 없는 고객 업무와 이미 기다리는 건수. 모두 배정되어 있으면 null. */
+  uncovered?: { roles: StaffRole[]; waiting: number } | null;
 }
 export const caseStages = {
   new: '신규 접수',

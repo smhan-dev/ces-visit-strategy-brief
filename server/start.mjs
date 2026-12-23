@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { resendMailbox } from './mail.mjs';
 import { createApi } from './api.mjs';
+import { roleNames } from '../src/api/contracts.ts';
 
 process.umask(0o077);
 const { BNP_BACKUP_KEY_FILE: key, BNP_BACKUP_DIRECTORY: folder } = process.env;
@@ -16,6 +17,10 @@ const api = createApi(undefined, mailbox, origin, process.env.BNP_PRIVACY_URL);
 const server = await startServer(Number(process.env.PORT) || 47827, '127.0.0.1', api);
 console.log('신청 및 검토 서버 · ' + (origin || 'http://127.0.0.1:' + server.address().port) + '/apply');
 if (!origin) console.log('운영자 · /operator  |  검수용 메일함은 데이터 폴더의 mail에 있습니다.');
+const uncovered = api.uncovered();
+if (uncovered)
+  console.warn('담당 직원 없음 · ' + uncovered.roles.map((role) => roleNames[role]).join(', ') +
+    ' · 권한을 등록하기 전에는 해당 접수를 확인할 수 없습니다. 대기 ' + uncovered.waiting + '건');
 if (key && folder) {
   let running = false,
     lastDay = '';

@@ -16,6 +16,7 @@ import { h } from '../ui/dom.js';
 import { localTime } from '../ui/consultation.js';
 import { failure, signOut } from '../ui/session.js';
 import { sourceLink } from '../ui/links.js';
+import { clearDraft, readDraft, writeDraft } from './drafts.js';
 
 const deliveries = {
   pending: '발송 대기',
@@ -74,6 +75,13 @@ function companyProfile(profile: Profile) {
 }
 
 type Inbox = { email: string; items: ApplicationRow[]; newConsultations?: number };
+interface ReviewDraft {
+  revision: number;
+  decision: string;
+  fields: string[];
+  message: string;
+}
+const reviewable = (row: Pick<ApplicationRow, 'status'>) => row.status === 'pending' || row.status === 'hold';
 
 export function board(inbox: Inbox): View {
   return (ctx) => {
@@ -232,25 +240,40 @@ export function board(inbox: Inbox): View {
     }
     function render(detail: ReviewFile) {
       const feedback = h('div', { role: 'status', class: 'portal-feedback' });
+      const draft = readDraft<ReviewDraft>(inbox.email, 'review', detail.id);
+      // A new submission needs a new decision. Only the written guidance is carried over to it.
+      const current = draft?.revision === detail.revision;
+      if (draft && !reviewable(detail)) clearDraft(inbox.email, 'review', detail.id);
       const fields = h(
         'fieldset',
         { class: 'review-fields' },
         h('legend', null, '보완할 항목'),
         Object.entries(fieldNames).map(([key, label]) =>
-          h('label', null, h('input', { type: 'checkbox', value: key }), label),
+          h('label', null, h('input', { type: 'checkbox', value: key, checked: current && draft!.fields.includes(key) }), label),
         ),
       );
-      const message = h('textarea', { rows: 3, maxLength: 500, placeholder: '신청 내역에서 고객에게 표시됩니다.' });
+      const message = h('textarea', { rows: 3, maxLength: 500, value: draft?.message ?? '', placeholder: '신청 내역에서 고객에게 표시됩니다.' });
+      const syncDecision = () => {
+        fields.hidden = action.value !== 'revise';
+        message.required = !!action.value && action.value !== 'approved';
+      };
       const action = h(
         'select',
-        { required: true, onchange: () => {
-          fields.hidden = action.value !== 'revise';
-          message.required = !!action.value && action.value !== 'approved';
-        } },
+        { required: true, onchange: syncDecision },
         h('option', { value: '' }, '처리 결과 선택'),
-        actions.filter((s) => s !== detail.status).map((s) => h('option', { value: s }, statusNames[s])),
+        actions.filter((s) => s !== detail.status).map((s) =>
+          h('option', { value: s, selected: current && draft!.decision === s }, statusNames[s])),
       );
-      fields.hidden = true;
+      syncDecision();
+      const chosenFields = () =>
+        Array.from(fields.querySelectorAll<HTMLInputElement>('input:checked'), (el) => el.value as Field);
+      function keepDraft() {
+        const input: ReviewDraft = {
+          revision: detail.revision, decision: action.value, fields: chosenFields(), message: message.value,
+        };
+        if (input.decision || input.fields.length || input.message) writeDraft(inbox.email, 'review', detail.id, input);
+        else clearDraft(inbox.email, 'review', detail.id);
+      }
       const save = h('button', { class: 'btn btn-primary', type: 'submit' }, '처리 결과 저장');
       const latest = detail.history.at(-1)!;
       const retryButton = button('메일 다시 보내기', () => void processReview(true));
@@ -262,7 +285,7 @@ export function board(inbox: Inbox): View {
       async function processReview(retry: boolean) {
         if (busy || selected !== detail.id) return;
         const decision = action.value as Review['decision'];
-        const chosen = Array.from(fields.querySelectorAll<HTMLInputElement>('input:checked'), (el) => el.value as Field);
+        const chosen = chosenFields();
         const body: Review = {
           expectedRevision: detail.revision, decision,
           fields: decision === 'revise' ? chosen : [],
@@ -294,6 +317,7 @@ export function board(inbox: Inbox): View {
             retry ? { expectedRevision: detail.revision } : body,
             requestKey,
           );
+          if (!retry) clearDraft(inbox.email, 'review', detail.id);
           if (!panel.isConnected) return;
           syncDetail(result);
           render(result);
@@ -309,12 +333,22 @@ export function board(inbox: Inbox): View {
       }
       const review = h(
         'form',
-        { class: 'ops-form', onsubmit: (e: Event) => {
+        { class: 'ops-form', oninput: keepDraft, onsubmit: (e: Event) => {
           e.preventDefault();
           void processReview(false);
         } },
         h('h3', null, '검토 결과'),
         note(identity),
+        draft && (current || draft.message)
+          ? h('aside', { class: 'review-reminder', role: 'status' },
+              h('p', null, current
+                ? '저장하지 않은 입력을 불러왔습니다. 확인한 뒤 저장하십시오.'
+                : '고객이 신청서를 다시 제출했거나 처리 상태가 바뀌어 작성 중이던 고객 안내만 불러왔습니다. 최신 신청서와 맞는지 확인하십시오.'),
+              button('불러온 입력 지우기', () => {
+                clearDraft(inbox.email, 'review', detail.id);
+                render(detail);
+              }))
+          : null,
         h('label', null, '처리 상태', action),
         fields,
         h('label', null, '고객 안내', message),
@@ -367,6 +401,11 @@ export function board(inbox: Inbox): View {
               e.customerMessage ? '\n' + e.customerMessage : ''),
           ),
         ),
+        ...(draft?.message && !reviewable(detail)
+          ? [h('aside', { class: 'review-reminder', role: 'status' },
+              h('strong', null, '다른 담당자가 먼저 처리해 저장하지 않은 고객 안내'),
+              h('p', { class: 'ops-verbatim' }, draft.message))]
+          : []),
         ...(['pending', 'hold'].includes(detail.status)
           ? [review]
           : [note(detail.status === 'revise'
@@ -377,7 +416,9 @@ export function board(inbox: Inbox): View {
     }
     markUpdated();
     updateConsultations(inbox.newConsultations);
-    filter();
+    const unfinished = items.find((row) => reviewable(row) && readDraft(inbox.email, 'review', row.id));
+    if (unfinished) void open(unfinished.id, true);
+    else filter();
     const timer = setInterval(() => {
       if (!container.isConnected) clearInterval(timer);
       else if (!document.hidden) void refresh();

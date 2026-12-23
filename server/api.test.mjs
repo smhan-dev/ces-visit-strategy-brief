@@ -1103,7 +1103,8 @@ test('신규 신청과 상담 및 투자 알림은 권한별로 전달하고 중
   mail.offline = false;
   await deliverPending(db, mail, Date.now() + 61000);
   assert.equal(reviewNotices.get().n, 1);
-  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM inbox_notices WHERE kind='review' AND state='cancelled'").get().n, 1);
+  // The first applicant's notice is also cancelled: the reviewer was registered later and approved it at once.
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM inbox_notices WHERE kind='review' AND state='cancelled' AND event_key LIKE ?").get(withdrawn.id + '-%').n, 1);
   const {id} = await user('/consultations', share);
   await user('/consultations', share);
   setRoles(db, removed, ['review']);
@@ -1128,4 +1129,89 @@ test('신규 신청과 상담 및 투자 알림은 권한별로 전달하고 중
   db.exec("UPDATE inbox_notices SET state='pending',due=0 WHERE kind='invest'");
   await deliverPending(db, mail);
   assert.equal(db.prepare("SELECT state FROM inbox_notices WHERE kind='invest'").get().state, 'cancelled');
+});
+
+test('배정받은 상담 담당자에게 한 번 알리고 재배정·본인 배정·권한 회수를 구별합니다', async t => {
+  const { db, mail, user, manager, share, employee } = await crmFixture(t);
+  const first = await employee('first-consult@example.org', ['consult']);
+  const second = await employee('second-consult@example.org', ['consult']);
+  const { id } = await user('/consultations', share);
+  const sent = () => [...mail.messages.values()].filter(m => m.id.startsWith('notice-assigned-'));
+  const save = (client, expectedRevision, ownerId, extra = {}) =>
+    client('/admin/consultations/' + id, { ...progress, expectedRevision, ownerId, ...extra });
+  await save(manager, 0, first.id);
+  await deliverPending(db, mail);
+  assert.deepEqual(sent().map(m => m.to), ['first-consult@example.org']);
+  assert.ok(!sent()[0].body.includes(profile.company) && !sent()[0].body.includes(applicant) && !sent()[0].body.includes(share.request));
+  // Progress by the assigned employee, or a later edit with the same owner, is not a new assignment.
+  await save(first.client, 1, first.id);
+  await save(manager, 2, first.id);
+  await deliverPending(db, mail);
+  assert.equal(sent().length, 1);
+  await save(manager, 3, second.id);
+  await deliverPending(db, mail);
+  assert.deepEqual(sent().map(m => m.to), ['first-consult@example.org', 'second-consult@example.org']);
+  // An undelivered notice is dropped once the case has moved on or the permission is gone.
+  mail.offline = true;
+  await save(manager, 4, first.id);
+  await save(manager, 5, second.id);
+  setRoles(db, 'second-consult@example.org', ['review']);
+  mail.offline = false;
+  await deliverPending(db, mail, Date.now() + 61000);
+  assert.equal(sent().length, 2);
+  setRoles(db, reviewer, ['review', 'assign', 'consult']);
+  const both = db.prepare('SELECT id FROM users WHERE email=?').get(reviewer).id;
+  db.prepare(`INSERT INTO case_events VALUES(?,NULL,7,?,?,'reviewing','unset','','','',?)`).run(id, both, both, new Date().toISOString());
+  assert.equal(db.prepare("SELECT count(*) n FROM inbox_notices WHERE kind='assigned' AND recipient=?").get(both).n, 0);
+});
+
+test('담당 권한자가 없는 접수를 직원 화면에 알리고 처음 권한을 받은 직원에게 한 번 안내합니다', async t => {
+  const { db, mail, login, user, share } = await crmFixture(t);
+  setRoles(db, reviewer, ['review']);
+  const { id } = await user('/consultations', { ...share, investment: true });
+  await deliverPending(db, mail);
+  const sent = prefix => [...mail.messages.values()].filter(m => m.id.startsWith(prefix));
+  assert.equal(sent('notice-assign-').length, 0);
+  let staff = await login(reviewer, true);
+  assert.deepEqual((await staff('/admin/session')).uncovered, { roles: ['assign', 'consult', 'invest'], waiting: 2 });
+  setRoles(db, reviewer, ['review', 'assign', 'consult', 'invest']);
+  await deliverPending(db, mail);
+  assert.deepEqual(sent('notice-assign-' + id).map(m => m.to), [reviewer]);
+  assert.equal(sent('notice-invest-').length, 1);
+  staff = await login(reviewer, true);
+  assert.equal((await staff('/admin/session')).uncovered, null);
+  // The next employee is not told again about work that somebody already received.
+  await changeStaff(db, 'later@example.org', password);
+  setRoles(db, 'later@example.org', ['assign', 'invest']);
+  await deliverPending(db, mail);
+  assert.equal(sent('notice-assign-').length, 1);
+  assert.equal(sent('notice-invest-').length, 1);
+});
+
+test('이전 알림 저장 형식을 열면 기록을 보존하고 배정 알림을 추가할 수 있습니다', async t => {
+  const directory = mkdtempSync(join(tmpdir(), 'ces-notices-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  let db = openDatabase(directory);
+  db.exec(`INSERT INTO users VALUES('u1','old@example.org','2026-12-01');
+    DROP TRIGGER notify_assignment; DROP TABLE inbox_notices;
+    CREATE TABLE inbox_notices (
+      kind TEXT NOT NULL CHECK(kind IN ('review','assign','invest','receipt')),
+      event_key TEXT NOT NULL, recipient TEXT NOT NULL REFERENCES users,
+      state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','sent','failed','cancelled')),
+      attempts INTEGER NOT NULL DEFAULT 0, due INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY(kind,event_key,recipient));
+    INSERT INTO inbox_notices VALUES('assign','c1','u1','sent',1,5);`);
+  db.close();
+  db = openDatabase(directory);
+  try {
+    assert.deepEqual({ ...db.prepare('SELECT * FROM inbox_notices').get() },
+      { kind: 'assign', event_key: 'c1', recipient: 'u1', state: 'sent', attempts: 1, due: 5 });
+    db.exec("INSERT INTO inbox_notices(kind,event_key,recipient) VALUES('assigned','c1-1','u1')");
+    const names = db.prepare("SELECT name FROM sqlite_schema WHERE type='trigger' ORDER BY name").all().map(row => row.name);
+    assert.deepEqual(names, ['notify_assignment', 'notify_consultation', 'notify_investment', 'notify_review_queue']);
+    assert.equal(db.prepare("SELECT count(*) n FROM sqlite_schema WHERE name IN ('inbox_notices_due','old_notices')").get().n, 1);
+    assert.equal(db.prepare('PRAGMA foreign_key_check').all().length, 0);
+  } finally {
+    db.close();
+  }
 });

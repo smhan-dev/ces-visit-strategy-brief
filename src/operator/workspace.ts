@@ -4,6 +4,7 @@ import {
   caseStages,
   dealStages,
   interestLevels,
+  roleNames,
   statusNames,
   type StaffSession,
   type StaffMember,
@@ -22,6 +23,7 @@ import type { View, ViewContext } from '../router.js';
 import { eventPanel, eventApi } from './eventPanel.js';
 import type { EventReview } from '../api/contracts.js';
 import { board } from './board.js';
+import { clearDraft, readDraft, writeDraft, type DraftKind } from './drafts.js';
 
 const inbox = '/operator/consultations';
 const companies = '/operator/companies';
@@ -31,6 +33,35 @@ type Queue = { items: CaseFile[]; canAssign: boolean; staff: StaffMember[] };
 function link(path: string, label: string, current = false) {
   return h('a', { href: appHref(path), 'data-link': true, 'aria-current': current ? 'page' : null }, label);
 }
+// Requests reach nobody while a role has no holder. Every signed-in employee sees this until it is resolved.
+function coverageNotice(initial: StaffSession) {
+  const box = h('aside', { class: 'review-reminder coverage-notice', role: 'status' });
+  function show(gap: StaffSession['uncovered']) {
+    box.hidden = !gap;
+    box.replaceChildren(
+      ...(gap
+        ? [
+            h('strong', null, '담당 직원이 없는 업무 · ' + gap.roles.map((role) => roleNames[role]).join(', ')),
+            h('p', null,
+              (gap.waiting ? '확인하지 못한 접수 ' + gap.waiting + '건이 있습니다. ' : '') +
+                '권한을 가진 직원을 등록하기 전에는 이 업무의 접수를 확인하거나 처리할 수 없습니다. 서버 관리 담당자에게 권한 등록을 요청하십시오.'),
+          ]
+        : []),
+    );
+  }
+  show(initial.uncovered);
+  const timer = setInterval(async () => {
+    if (!box.isConnected) return clearInterval(timer);
+    if (document.hidden) return;
+    try {
+      show((await api<StaffSession>('/admin/session')).uncovered);
+    } catch {
+      // The active list reports connection and sign-in problems.
+    }
+  }, 60000);
+  return box;
+}
+
 export async function workspace(path: string): Promise<View> {
   const session = await api<StaffSession>('/admin/session');
   const tabs = new Map<string, string>();
@@ -50,7 +81,7 @@ export async function workspace(path: string): Promise<View> {
     const render = board(await api<{ email: string; items: ApplicationRow[] }>('/admin/applications'));
     return (ctx) => {
       const out = render(ctx);
-      (out.node as HTMLElement).querySelector('.queue-line')!.after(nav);
+      (out.node as HTMLElement).querySelector('.queue-line')!.after(nav, coverageNotice(session));
       return out;
     };
   }
@@ -77,6 +108,7 @@ export async function workspace(path: string): Promise<View> {
         h('div', { class: 'account-actions' }, session.email, signOut('operator')),
       ),
       nav,
+      coverageNotice(session),
       Array.isArray(data)
         ? companyList(data)
         : 'changes' in data
@@ -133,7 +165,18 @@ function companyList(companies: CompanyHistory[]) {
   return h('section', { class: 'ops-form' }, h('label', null, '기업 찾기', search), list);
 }
 
+interface CaseDraft {
+  revision: number;
+  stage: string;
+  ownerId: string;
+  interest: string;
+  date: string;
+  action: string;
+  note: string;
+}
+
 function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: boolean) {
+  const kind: DraftKind = invest ? 'invest' : 'consult';
   const path = invest ? '/admin/investments' : '/admin/consultations';
   const labels: Record<string, string> = invest ? dealStages : caseStages;
   const list = h('div', { class: 'queue-list' });
@@ -226,6 +269,10 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
     }
   }
   function render(c: CaseDetail, saved = false) {
+    const draft = readDraft<CaseDraft>(session.email, kind, c.id);
+    // Another employee may have saved since. Then only the written note is still safe to carry over.
+    const initial = draft?.revision === c.revision ? draft
+      : { stage: c.stage, ownerId: c.ownerId ?? '', interest: c.interest, date: c.date, action: c.action, note: draft?.note ?? '' };
     const back = button('목록으로', () => {
       layout.classList.remove('show-detail');
       filter();
@@ -237,25 +284,26 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
       'select',
       { disabled: !data.canAssign },
       h('option', { value: '' }, '미배정'),
-      data.staff.map((s) => h('option', { value: s.id, selected: c.ownerId === s.id }, s.email)),
+      data.staff.map((s) => h('option', { value: s.id, selected: initial.ownerId === s.id }, s.email)),
     );
     const status = h(
       'select',
       null,
       Object.entries(labels).map(([id, label]) =>
-        h('option', { value: id, selected: c.stage === id }, label),
+        h('option', { value: id, selected: initial.stage === id }, label),
       ),
     );
     const interest = h(
       'select',
       null,
       Object.entries(interestLevels).map(([id, label]) =>
-        h('option', { value: id, selected: c.interest === id }, label),
+        h('option', { value: id, selected: initial.interest === id }, label),
       ),
     );
-    const action = h('input', { value: c.action, maxLength: 240, placeholder: '다음에 진행할 업무' });
-    const date = h('input', { type: 'date', value: c.date });
+    const action = h('input', { value: initial.action, maxLength: 240, placeholder: '다음에 진행할 업무' });
+    const date = h('input', { type: 'date', value: initial.date });
     const memo = h('textarea', {
+      value: initial.note,
       rows: 3,
       maxLength: 2000,
       required: invest,
@@ -263,10 +311,31 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
     });
     const save = h('button', { type: 'submit', class: 'btn btn-primary' }, '처리 내용 저장');
     const feedback = h('div', { role: 'status' }, saved ? '처리 이력을 저장했습니다.' : '');
+    function keepDraft() {
+      const input: CaseDraft = {
+        revision: c.revision, stage: status.value, ownerId: data.canAssign ? assignee.value : c.ownerId ?? '',
+        interest: interest.value, date: date.value, action: action.value, note: memo.value,
+      };
+      const changed = input.note || input.stage !== c.stage || input.ownerId !== (c.ownerId ?? '') ||
+        input.date !== c.date || input.action !== c.action || (invest && input.interest !== c.interest);
+      if (changed) writeDraft(session.email, kind, c.id, input);
+      else clearDraft(session.email, kind, c.id);
+    }
+    const restored = draft && (draft.revision === c.revision || draft.note)
+      ? h('aside', { class: 'review-reminder', role: 'status' },
+          h('p', null, draft.revision === c.revision
+            ? '저장하지 않은 입력을 불러왔습니다. 확인한 뒤 저장하십시오.'
+            : '이 기록이 그사이 변경되어 작성 중이던 메모만 불러왔습니다. 최신 처리 내용을 확인한 뒤 저장하십시오.'),
+          button('불러온 입력 지우기', () => {
+            clearDraft(session.email, kind, c.id);
+            render(c);
+          }))
+      : null;
     const form = h(
       'form',
       {
         class: 'ops-form',
+        oninput: keepDraft,
         onsubmit: async (ev: Event) => {
           ev.preventDefault();
           if (save.disabled) return;
@@ -282,6 +351,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
               action: action.value,
               note: memo.value,
             });
+            clearDraft(session.email, kind, c.id);
             if (ticket !== generation || !panel.isConnected) return;
             generation++;
             data.items[data.items.findIndex((row) => row.id === c.id)] = result;
@@ -294,6 +364,7 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
         },
       },
       h('h3', null, invest ? '투자팀 전용 기록' : '상담 처리'),
+      restored,
       invest ? null : note('업무 이메일로 직접 연락한 뒤 진행 단계와 후속 업무를 기록하십시오. 고객에게는 진행 단계가 표시됩니다.'),
       h(
         'div',
@@ -423,7 +494,9 @@ function caseList(ctx: ViewContext, session: StaffSession, data: Queue, invest: 
   const timer = setInterval(refreshVisible, 60000);
   document.addEventListener('visibilitychange', refreshVisible);
   const requested = new URLSearchParams(location.search).get('id');
-  if (requested === null) filter();
+  const unfinished = data.items.find((item) => readDraft(session.email, kind, item.id));
+  if (requested === null && unfinished) void open(unfinished.id, true);
+  else if (requested === null) filter();
   else if (data.items.some((c) => c.id === requested)) void open(requested, true);
   else {
     showList();

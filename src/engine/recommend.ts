@@ -692,7 +692,7 @@ export function recommend(input: Brief, opts: RecommendOptions = {}): Recommenda
   }
 
   const assumptions = [
-    `같은 홀 ${cfg.bufferSameZoneMin}분, 다른 홀·장소 ${cfg.bufferCrossZoneMin}분은 계획용 최소 여유이며 실제 이동 시간이 아닙니다.`,
+    `같은 홀 ${cfg.bufferSameZoneMin}분, 같은 행사장의 다른 홀 ${cfg.bufferCrossZoneMin}분, 다른 행사장 ${cfg.bufferCrossCampusMin}분은 계획용 최소 여유이며 실제 이동 시간이 아닙니다.`,
     `부스 방문 시각은 ${cfg.boothWindow.start}–${cfg.boothWindow.end} 안에서 ${cfg.boothVisitMin}분씩 제안한 값이며 공식 운영시간이 아닙니다.`,
     `방문 시간이 ${cfg.lunchRequiredWhenSpanMin / 60}시간 이상이고 일정 사이에 여유가 있으면 ${cfg.lunchWindow.start}–${cfg.lunchWindow.end} 사이에 점심·휴식 ${cfg.lunchMin}분을 배정합니다.`,
     `시각은 현지 PST 기준입니다. ${ds.label}(확인일 ${ds.verifiedAt || DATA_VERIFIED_AT})이며 전체 일정이나 실시간 정보가 아닙니다.`,

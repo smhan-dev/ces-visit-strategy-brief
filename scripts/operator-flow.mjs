@@ -437,6 +437,19 @@ try {
     await team.clock.fastForward(61000);
     assert.equal((await refreshed).status(), 200);
     assert.equal(await team.getByLabel('상담 내부 메모').inputValue(), '검증 준비 내부 기록');
+    // An expired sign-in returns to the login screen. The unsaved input must survive it.
+    const sessions = openDatabase(directory);
+    const active = sessions.prepare("SELECT * FROM sessions WHERE portal='operator'").all();
+    sessions.exec("UPDATE sessions SET expires=1 WHERE portal='operator'");
+    await team.clock.fastForward(61000);
+    await team.getByRole('heading', { name: '운영자 로그인', exact: true }).waitFor();
+    for (const row of active) sessions.prepare('INSERT OR REPLACE INTO sessions(digest,user_id,portal,expires) VALUES(?,?,?,?)').run(row.digest, row.user_id, row.portal, row.expires);
+    sessions.close();
+    await team.reload();
+    await team.getByText('저장하지 않은 입력을 불러왔습니다. 확인한 뒤 저장하십시오.').waitFor();
+    assert.equal(await team.getByLabel('상담 내부 메모').inputValue(), '검증 준비 내부 기록');
+    assert.equal(await team.getByLabel('후속 업무', { exact: true }).inputValue(), '방문 기업 관련 후속 메일 준비');
+    assert.equal(await team.getByRole('combobox', { name: '진행 단계', exact: true }).inputValue(), 'reviewing');
     await click(team, '처리 내용 저장');
     await team.getByText('처리 이력을 저장했습니다.').waitFor();
     await check(team, 'consultation');

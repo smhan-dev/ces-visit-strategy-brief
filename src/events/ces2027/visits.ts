@@ -17,7 +17,7 @@ export interface VisitChoice {
 }
 
 /**
- * 같은 건물의 구역 이름을 하나로 맞춘다. 이동 여유(같은 건물 10분·다른 건물 30분)와 건물 이동 횟수는 이 값으로 판정한다.
+ * 같은 건물의 구역 이름을 하나로 맞춘다. 이동 여유(같은 건물 10분·같은 행사장의 다른 건물 30분·다른 행사장 60분)와 건물 이동 횟수는 이 값으로 판정한다.
  * Venetian Expo의 Hall G(1층)와 Halls A–D(2층) 부스, Venetian Expo 회차는 같은 건물이다. 층·홀 표기는 건물 설명에 남는다.
  */
 export function buildingZone(zone: string): string {

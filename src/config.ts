@@ -30,8 +30,20 @@ export const EVENT = {
 export const PLAN_CONFIG = {
   /** 같은 홀(같은 건물) 안에서 다음 활동까지 남기는 최소 여유(분) */
   bufferSameZoneMin: 10,
-  /** 다른 홀·다른 장소로 옮길 때 남기는 최소 여유(분) */
+  /** 같은 행사장의 다른 홀로 옮길 때 남기는 최소 여유(분) */
   bufferCrossZoneMin: 30,
+  /**
+   * 다른 행사장으로 옮길 때 자동 추천이 남기는 최소 여유(분). 승차장까지 걷기·대기·주행·하차 후 이동을 포함한 계획값이다.
+   * 실측값이 아니므로 현장 경험이 있는 담당자가 확인하고 조정한다.
+   */
+  bufferCrossCampusMin: 60,
+  /**
+   * 한 행사장으로 묶는 구역. 목록에 없는 장소는 각각 다른 행사장으로 본다.
+   * CES는 Fontainebleau를 LVCC 캠퍼스에 포함해 안내한다: https://www.ces.tech/explore-ces/maps-and-locations/lvcc-campus/
+   */
+  campuses: [/^(?:LVCC|Fontainebleau)\b/i, /^Venetian\b/],
+  /** 방문 사이가 점심·이동·기존 일정을 빼고도 이 시간(분)을 넘게 비면 부스를 그 사이로 당겨 배치한다. */
+  idleToleranceMin: 90,
   /** 부스 방문 제안 범위. 공식 운영시간이 아니라 시연용 제안 범위다. */
   boothWindow: { start: '10:30', end: '16:30' },
   /** 부스 1곳 방문 제안 길이(분) */

@@ -363,7 +363,7 @@ export function itinerary(
                       'small',
                       null,
                       `일정 간격 ${st.movement.gap}분`,
-                      st.movement.status === 'insufficient' ? ' · 여유 부족' : '',
+                      st.movement.gap < st.movement.required ? ' · 여유 부족' : '',
                     )
                   : null,
               )
