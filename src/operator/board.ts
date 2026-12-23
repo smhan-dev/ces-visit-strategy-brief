@@ -394,6 +394,7 @@ export function board(inbox: Inbox): View {
           h('details', { class: 'ux-expand' }, h('summary', null, '이전 신청서 · ' + v.version + '차'), facts(v.profile)),
         ),
         h('details', { class: 'ux-expand' }, h('summary', null, '처리 이력 · ' + detail.history.length + '건'),
+          h('p', {class:'ops-verbatim'}, '신청 ID · ', detail.id),
           detail.history.map((e) =>
             h('p', { class: 'ops-verbatim' }, localTime(e.createdAt), ' · ', statusNames[e.status],
               ' · ', e.actor, ' · ', deliveries[e.delivery],

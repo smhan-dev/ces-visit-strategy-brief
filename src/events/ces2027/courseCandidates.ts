@@ -325,6 +325,8 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
   const days = windows.map(day => {
     const anchors = required.filter(a => eligible(a, day) && windows.filter(other => eligible(a, other)).length === 1);
     return {
+      fullDay: generalOverview && day.availStart <= '10:00' && day.availEnd >= '16:00' &&
+        day.date >= exhibitHours[0]!.date && q.density !== 'highlights',
       picks: [] as RankedCandidate[],
       anchors,
       beforeExhibits: day.date < exhibitHours[0]!.date,
@@ -340,7 +342,7 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
     days.splice(n.count);
   }
   const output: CourseCandidate[] = [];
-  const cap = Math.min(10, dailyCap * n.count);
+  const cap = Math.min(10, days.reduce((sum, day) => sum + (day.fullDay ? 5 : dailyCap), 0));
 
   // Round-robin selection keeps the shortlist useful on each requested day.
   // A temporary schedule checks capacity, overlap and required visits; the final
@@ -348,7 +350,7 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
   while (output.length < cap) {
     const before = output.length;
     for (const day of days) {
-      if (output.length >= cap || day.picks.length >= dailyCap ||
+      if (output.length >= cap || day.picks.length >= (day.fullDay ? 5 : dailyCap) ||
           day.picks.length + day.anchors.length >= PLAN_CONFIG.maxStops) continue;
       const prior = [...day.anchors, ...day.picks.map(p => p.activity)];
       const sessions = day.picks.filter(p => p.activity.type === 'session').length;
@@ -396,10 +398,14 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
         (!c.entry.companyId || !seenCompanies.has(c.entry.companyId)));
       // Before the halls open, a broad talk mixes topics within one stop.
       // Start in a room with a broad program, then cover its specific subjects.
+      const needsAfternoon = day.fullDay && prior.length >= 3 && !explicitType &&
+        !prior.some(a => a.facts.timing.kind === 'fixed' && a.facts.timing.start >= '13:00');
       const rank = (c: RankedCandidate) => preOpeningOverview ? [
         proximity(c), Number(!c.featured), -(roomSubjects.get(roomOf(c))?.size ?? 0),
         -fieldsOf(c).filter(field => !seenFields.has(field)).length,
       ] : kind === 'overview' ? [
+        Number(needsAfternoon && !(c.activity.facts.timing.kind === 'fixed' &&
+          c.activity.facts.timing.start >= '13:00' && c.activity.facts.timing.start <= '16:00')),
         explicitType ? preference(c) : 0,
         Number(!!publicOverviewType && c.activity.type !== publicOverviewType),
         Number(canAnchorOnInterest && (!c.relevant || c.activity.type !== 'booth')),

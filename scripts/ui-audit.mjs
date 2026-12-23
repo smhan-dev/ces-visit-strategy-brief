@@ -55,8 +55,9 @@ for (const [w, h, tag] of [
   const page = await ctx.newPage();
   await page.goto(base + '/');
   out[`${tag} landing`] = await audit(page);
-  await page.getByRole('button', { name: '전체 방문 계획 예시 보기' }).click();
-  await page.waitForURL('**/routes');
+  await page.getByRole('link', { name: '방문안 예시 보기' }).click();
+  await page.waitForURL('**/recommend');
+  await page.locator('.proposal-verdict').waitFor();
   out[`${tag} routes`] = await audit(page);
   await page.goto(base + '/booths');
   out[`${tag} booths`] = await audit(page);

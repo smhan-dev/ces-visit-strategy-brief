@@ -76,3 +76,12 @@ describe('행사장 사이의 이동 여유', () => {
     assert.equal(trip.recommendedPlanId, null);
   });
 });
+
+it('1월 7일 종일 일반 참관에는 오후 프로그램도 포함합니다', () => {
+  const first = planCesCourses(request({}))[0]!;
+  const day = coursePreview(first.trip)!.days[0]!;
+  assert.equal(first.id, 'overview');
+  assert.ok(day.stops.some(s => s.start < 720));
+  assert.ok(day.stops.some(s => s.start >= 780));
+  assert.ok(day.stops.length <= cfg.maxStops);
+});

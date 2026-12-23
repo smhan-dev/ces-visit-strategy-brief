@@ -174,16 +174,17 @@ export function authService(db, mailbox, secure = false) {
     sent.set(key, [...recent, now]);
   }
   async function issue(body, address) {
-    only(body, ['email', 'portal']);
+    only(body, ['email', 'portal', 'replaceChallenge']);
     const portal = portalOf(body.portal);
     const email = emailOf(body.email);
-    limit(portal + ':' + email, 5, 10 * minute);
+    limit(portal + ':' + email + ':' + address, 5, 10 * minute);
+    limit(portal + ':' + email, 15, 10 * minute);
     limit('address:' + address, 50, minute);
     limit('total', 500, minute);
     const challengeId = randomUUID();
     const staff = portal === 'operator' ? lookup.get(email) : null;
     if (portal === 'customer' || staff) {
-      for (const [id, c] of pending) if (c.email === email && c.portal === portal) remove(id);
+      const previous = pending.get(body.replaceChallenge);
       const code = String(randomInt(100000000)).padStart(8, '0');
       const challenge = {
         email,
@@ -203,6 +204,7 @@ export function authService(db, mailbox, secure = false) {
           subject: '[BLT & Partners] CES 2027 ' + (staff ? '운영자' : '고객') + ' 로그인 인증',
           body: '인증번호 ' + code + '\n5분 이내에 한 번 사용할 수 있습니다.\n본인이 요청한 경우에만 로그인 화면에 입력하십시오.',
         });
+        if (previous?.email === email && previous.portal === portal) remove(body.replaceChallenge);
         challenge.accepted = true;
       } catch {
         remove(challengeId);
@@ -237,6 +239,8 @@ export function authService(db, mailbox, secure = false) {
         checkingPasswords--;
       }
     }
+    for (const [id, other] of pending)
+      if (other.email === c.email && other.portal === portal) remove(id);
     const token = randomBytes(32).toString('hex');
     const seconds = portal === 'customer' ? 8 * 3600 : 3600;
     transaction(db, () => {

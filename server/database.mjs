@@ -137,6 +137,11 @@ function openDatabaseFile(directory, create) {
       application_id TEXT NOT NULL REFERENCES applications, version INTEGER NOT NULL,
       profile TEXT NOT NULL, submitted_at TEXT NOT NULL, PRIMARY KEY(application_id,version)
     );
+    CREATE TABLE IF NOT EXISTS submission_consents (
+      application_id TEXT NOT NULL, version INTEGER NOT NULL, accepted_at TEXT NOT NULL,
+      notice TEXT NOT NULL, PRIMARY KEY(application_id,version),
+      FOREIGN KEY(application_id,version) REFERENCES submissions(application_id,version)
+    );
     CREATE TABLE IF NOT EXISTS events (
       application_id TEXT NOT NULL, version INTEGER NOT NULL, revision INTEGER NOT NULL,
       status TEXT NOT NULL CHECK(status IN ('pending','revise','hold','approved','rejected','withdrawn')),

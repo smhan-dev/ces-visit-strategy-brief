@@ -144,7 +144,7 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   const submitted = surveyRequest();
   const originalKey = JSON.stringify([cesVersion, submitted ?? draft]);
   const storeKey = 'ces2027.course.' + getActiveSlot();
-  const chosen = read<{key:string; id:CourseId}>(storeKey);
+  const chosen = read<{key:string; id:CourseId; requestId?:string; explicit?:boolean}>(storeKey);
   const courseKey = snapshotId([cesVersion, submitted ?? draft]);
   const { days, errors } = submitted ? { days: [], errors: [] } : validateCesTripDraft(draft);
   if (!submitted && errors.length) return empty(errors[0]!.message);
@@ -168,9 +168,15 @@ function display(ctx: ViewContext, final: boolean, first = false) {
       error.message.replace(/^[a-zA-Z]+ · /, '').replace(/ (?:CES27-|ces27-|session-|booth-)\S+$/, ''),
     );
   }
-  const active = options.find(o => chosen?.key === courseKey && o.id === chosen.id) ?? options[0]!;
+  const sameRequest = !!submitted && chosen?.requestId === submitted.requestId;
+  const remember = chosen?.key === courseKey || (sameRequest && chosen?.explicit);
+  const retained = remember ? options.find(option => option.id === chosen?.id) : undefined;
+  const active = retained ?? options[0]!;
+  const changedCourse = first && sameRequest && chosen?.id !== active.id;
   const { trip } = active;
-  if (!final && first) write(storeKey, { key: courseKey, id: active.id });
+  if (!final && first) write(storeKey, {
+    key: courseKey, id: active.id, requestId: submitted?.requestId, explicit: !!retained && chosen?.explicit,
+  });
   const signatureFor = (result: Results[number]) =>
     result.trip.course ? JSON.stringify([originalKey, result.trip.course]) : originalKey;
   const signature = signatureFor(active);
@@ -180,7 +186,7 @@ function display(ctx: ViewContext, final: boolean, first = false) {
   }
   if (!trip.plans.length && (submitted || trip.discovery)) return missing(trip, ctx);
   if (!trip.plans.length) return empty(trip.nextAction ?? '현재 조건에서 방문 가능한 활동이 없습니다.');
-  if (!first || options.length < 2) return multiDayResult(trip, signature, ctx, final, first);
+  if (!first) return multiDayResult(trip, signature, ctx, final, first);
 
   // Switching between results for the same request should not restart the page at the heading.
   const choices = options.map(summary);
@@ -191,7 +197,7 @@ function display(ctx: ViewContext, final: boolean, first = false) {
       const selector = '[data-course="' + id + '"]';
       const top = picker.querySelector(selector)!.getBoundingClientRect().top;
       const replacement = showCourse(next);
-      write(storeKey, { key: courseKey, id });
+      write(storeKey, { key: courseKey, id, requestId: submitted?.requestId, explicit:true });
       result.node.replaceWith(replacement.node);
       const button = replacement.node.querySelector<HTMLElement>(selector)!;
       button.focus({ preventScroll: true });
@@ -200,7 +206,10 @@ function display(ctx: ViewContext, final: boolean, first = false) {
     const result = multiDayResult(selected.trip, signatureFor(selected), ctx, false, true, picker);
     return result;
   }
-  return showCourse(active);
+  const result = options.length > 1 ? showCourse(active) : multiDayResult(trip, signature, ctx, final, first);
+  if (changedCourse) result.node.prepend(h('p', {class:'wrap', role:'status'},
+    '방문지 변경에 맞춰 ‘' + courseNames[active.id] + '’ 코스를 먼저 표시합니다.'));
+  return result;
 }
 
 export const compareView: View = (ctx) => display(ctx, false);

@@ -180,7 +180,7 @@ function decision(body, app) {
 
 // The HTTP layer selects the command and verifies the session. No role, actor, status,
 // version or company ID is copied from the submitted profile.
-export function mutate(db, account, id, action, body, key) {
+export function mutate(db, account, id, action, body, key, consent) {
   if (!uuid.test(key)) invalid('Idempotency-Key', '요청 번호를 확인하십시오.');
   const fingerprint = createHash('sha256')
     .update(JSON.stringify([id, action, body]))
@@ -212,7 +212,10 @@ export function mutate(db, account, id, action, body, key) {
       if (!['pending', 'revise', 'hold'].includes(old.status)) throw stale();
       change = { status: 'withdrawn' };
     } else {
-      only(body, ['editionId', 'expectedRevision', 'profile']);
+      only(body, ['editionId', 'expectedRevision', 'profile', 'consent']);
+      if (!consent?.retention || body.consent !== true)
+        invalid('consent', '개인정보 수집·이용 안내를 확인하고 동의하십시오.');
+
       if (body.editionId !== edition) invalid('editionId');
       if (old?.status === 'rejected') throw stale();
       const previousProfile = old ? JSON.parse(old.profile) : null;
@@ -241,6 +244,9 @@ export function mutate(db, account, id, action, body, key) {
         version,
         JSON.stringify(profile),
         now,
+      );
+      db.prepare('INSERT INTO submission_consents VALUES(?,?,?,?)').run(
+        applicationId, version, now, JSON.stringify(consent),
       );
       change = { status: 'pending' };
     }

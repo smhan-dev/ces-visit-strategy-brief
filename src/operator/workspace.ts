@@ -49,17 +49,38 @@ function coverageNotice(initial: StaffSession) {
         : []),
     );
   }
-  show(initial.uncovered);
+  const retryStatus = h('span', { role: 'status' });
+  const retry = button('내 알림 다시 받기', async () => {
+    if (retry.disabled) return;
+    retry.disabled = true;
+    try {
+      const result = await api<{queued:number}>('/admin/notices/retry', {});
+      retryStatus.textContent = '재시도 대기 ' + result.queued + '건 · 유효한 업무만 발송합니다.';
+      retry.hidden = true;
+    } catch (error) {
+      retryStatus.textContent = errorText(error);
+    } finally {
+      retry.disabled = false;
+    }
+  });
+  const notices = h('div', {class:'account-actions'}, retryStatus, retry);
+  function showSession(session:StaffSession) {
+    show(session.uncovered);
+    const count = session.failedNotices ?? 0;
+    notices.hidden = retry.hidden = !count;
+    retryStatus.textContent = count ? '담당자 알림 발송 실패 ' + count + '건' : '';
+  }
+  showSession(initial);
   const timer = setInterval(async () => {
     if (!box.isConnected) return clearInterval(timer);
     if (document.hidden) return;
     try {
-      show((await api<StaffSession>('/admin/session')).uncovered);
+      showSession(await api<StaffSession>('/admin/session'));
     } catch {
       // The active list reports connection and sign-in problems.
     }
   }, 60000);
-  return box;
+  return h('div', null, box, notices);
 }
 
 export async function workspace(path: string): Promise<View> {

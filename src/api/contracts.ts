@@ -76,6 +76,7 @@ export interface Review {
   customerMessage: string;
 }
 export interface Submission {
+  consent: boolean;
   editionId: 'ces-2027';
   profile: Profile;
   expectedRevision: number;
@@ -96,6 +97,8 @@ export interface Application extends EventRecord {
   history: EventRecord[];
 }
 export interface Account {
+  hasSavedPlans: boolean;
+  consent: {version:string; retention:string; policy:string};
   id: string;
   email: string;
   application: Application | null;
@@ -130,6 +133,7 @@ export const roleNames = {
 } as const;
 export type StaffRole = keyof typeof roleNames;
 export interface StaffSession {
+  failedNotices?: number;
   id: string;
   email: string;
   roles: StaffRole[];

@@ -48,6 +48,7 @@ export function customerPortal(account: Account): View {
     const feedback = h('div', { role: 'status', class: 'portal-feedback' });
     const refresh = () => ctx.rerender({ focusMain: true });
     let busy = false;
+    const consent = h('input', { type: 'checkbox', id: 'privacy-consent' });
     function show(...content: Parameters<typeof applicationScreen>) {
       host.replaceChildren(applicationScreen(...content).node);
       host.querySelector('h1')?.setAttribute('tabindex', '-1');
@@ -55,12 +56,17 @@ export function customerPortal(account: Account): View {
     }
     async function send(withdraw = false) {
       if (busy) return;
+      if (!withdraw && !consent.checked) {
+        feedback.textContent = '신청하려면 개인정보 수집·이용 안내에 동의하십시오.';
+        consent.focus();
+        return;
+      }
       busy = true;
       const buttons = host.querySelectorAll('button');
       buttons.forEach((b) => (b.disabled = true));
       const expectedRevision = app?.revision ?? 0;
       const path = app ? '/applications/' + app.id + (withdraw ? '/withdraw' : '/versions') : '/applications';
-      const body: Submission = { profile: draft.profile, editionId: 'ces-2027', expectedRevision };
+      const body: Submission = { consent: consent.checked, profile: draft.profile, editionId: 'ces-2027', expectedRevision };
       try {
         await api<Application>(path, withdraw ? { expectedRevision } : body, draft.key);
         if (host.isConnected) {
@@ -96,6 +102,7 @@ export function customerPortal(account: Account): View {
             true,
           ),
         );
+        if (!isSubmitted() && account.hasSavedPlans) actions.append(button('저장한 방문안 보기', () => ctx.navigate('/plan')));
         if (isSubmitted()) actions.append(button('방문안 다시 보기', () => ctx.navigate('/recommend')));
       }
       if (edits)
@@ -116,7 +123,9 @@ export function customerPortal(account: Account): View {
       if (['pending', 'revise', 'hold'].includes(app.status))
         actions.append(
           button('신청 철회', () => {
-            if (confirm('현재 신청을 철회하시겠습니까?')) void send(true);
+            if (confirm(app.history.some(e => e.status === 'approved')
+              ? '수정 신청을 철회해도 이전 승인 상태로 돌아가지 않습니다. 새 방문안 작성과 상담 신청에는 다시 승인이 필요합니다. 철회하시겠습니까?'
+              : '현재 신청을 철회하시겠습니까?')) void send(true);
           }),
         );
       const help = {
@@ -174,6 +183,7 @@ export function customerPortal(account: Account): View {
         refresh();
       });
       if (step === 'review') {
+        consent.checked = false;
         show(
           2,
           '신청 내용 확인',
@@ -184,7 +194,11 @@ export function customerPortal(account: Account): View {
             app?.status === 'approved'
               ? note('수정본을 제출하면 재승인이 완료될 때까지 새 방문안 작성이 중단됩니다.')
               : null,
+            note('수집 항목 · 기업명, 성명, 업무 이메일, 부서·직책, 담당 업무, 사업 정보와 직접 입력한 선택 항목'),
+            note('보유·이용 기간 · ' + account.consent.retention),
+            note('동의를 거부할 수 있으며, 거부 시 맞춤 방문 계획을 신청할 수 없습니다.'),
             privacyNotice(),
+            h('label', {class:'record-consent'}, consent, '[필수] 개인정보 수집·이용에 동의합니다.'),
           ),
           h(
             'div',

@@ -16,6 +16,8 @@ const tables = [
   'companies',
   'applications',
   'submissions',
+  'submission_consents',
+  'inbox_notices',
   'events',
   'outbox',
   'plan_versions',
@@ -47,6 +49,7 @@ export async function createKey(file) {
 async function readKey(path) {
   const file = external(path);
   const info = await stat(file);
+  if (typeof process.getuid !== 'function') throw new Error('backup_requires_posix');
   if (!info.isFile() || info.size !== 32 || info.mode & 0o077 || info.uid !== process.getuid())
     throw new Error('key_permissions');
   return readFile(file);
@@ -59,10 +62,10 @@ function validate(db) {
     throw new Error('integrity');
   const counts = Object.fromEntries(
     tables.map((t) => {
-      // Earlier operator snapshots predate access auditing. All business tables remain mandatory.
+      // Earlier snapshots predate auditing, consent or notice tables. All business tables remain mandatory.
       if (
-        t === 'operator_audit' &&
-        !db.prepare("SELECT 1 FROM sqlite_schema WHERE name='operator_audit'").get()
+        ['operator_audit', 'submission_consents', 'inbox_notices'].includes(t) &&
+        !db.prepare("SELECT 1 FROM sqlite_schema WHERE name=?").get(t)
       )
         return [t, 0];
       return [t, db.prepare('SELECT count(*) AS n FROM ' + t).get().n];

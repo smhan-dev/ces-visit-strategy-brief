@@ -1,5 +1,5 @@
 import type { View } from '../router.js';
-import { getActiveSlot, scopeDraft, setActiveSlot } from '../store.js';
+import { getActiveSlot, isSubmitted, scopeDraft, setActiveSlot } from '../store.js';
 import { api, RequestError, setApprovedProfile, errorText } from './client.js';
 import type { Account, CustomerHistory, Application } from './contracts.js';
 import { workspace } from '../operator/workspace.js';
@@ -25,12 +25,16 @@ export async function beforePortalView(path: string, view: View): Promise<View |
     if (operator) return await workspace(path);
     if (path === '/consult') return customerHistory(await api<CustomerHistory>('/plans'));
     if (path === '/apply') return customerPortal(await api<Account>('/me'));
+    const saved = path === '/plan' ? await api<CustomerHistory>('/plans') : null;
+    const latest = saved?.plans.find(plan => !plan.review) ?? saved?.plans[0];
+    if (saved && latest && !saved.currentVersion) return customerHistory(saved, latest.id);
     const access = await api<{ profile: Application['profile']; applicationId: string; version: number }>(
       '/access',
     );
     return (ctx) => {
       scopeDraft(access.applicationId, access.version);
       setApprovedProfile(access);
+      if (saved && latest && !isSubmitted()) return customerHistory(saved, latest.id)(ctx);
       return view(ctx);
     };
   } catch (error) {

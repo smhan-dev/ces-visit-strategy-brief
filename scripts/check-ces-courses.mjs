@@ -65,7 +65,10 @@ const rows = panel.cases.map((input, index) => {
   if (index < panel.size) {
     assert.ok(alternatives.length, request.requestId);
     const original = panel.results[index];
-    if (original.recommended) assert.equal(alternatives[0].id, 'direct');
+    if (original.recommended) {
+      assert.ok(alternatives.some(a => a.id === 'direct' && a.recommended), request.requestId);
+      assert.ok(alternatives[0].recommended, request.requestId);
+    }
     if (!original.plans.length) assert.ok(alternatives.some(a=>a.id !== 'direct' && a.stops.length));
   }
   return { id:request.requestId, alternatives };

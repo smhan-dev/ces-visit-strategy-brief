@@ -30,7 +30,7 @@ async function readBody(req) {
 }
 
 // HTTPS terminates at a same-host proxy. It must preserve Host and replace X-Real-IP.
-export function createApi(directory = dataPath, mail, publicOrigin = '', privacyUrl = '') {
+export function createApi(directory = dataPath, mail, publicOrigin = '', privacyUrl = '', retention = '') {
   let privacy;
   if (privacyUrl) {
     const url = URL.parse(privacyUrl);
@@ -38,6 +38,11 @@ export function createApi(directory = dataPath, mail, publicOrigin = '', privacy
       throw new Error('공개 개인정보 처리방침의 HTTPS 주소를 확인하십시오.');
     privacy = url.href;
   }
+  const consent = {
+    version: 'ces-2027-v1',
+    retention: retention.trim() || (publicOrigin ? '' : '가상 정보 검수 종료 시까지'),
+    policy: privacy ?? '',
+  };
   let publicHost;
   if (publicOrigin) {
     if (!mail || !/^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(publicOrigin) ||
@@ -142,7 +147,18 @@ export function createApi(directory = dataPath, mail, publicOrigin = '', privacy
         requireRole(user, 'data');
         return eventReview(db, user, path, body, recheck);
       }
-      if (!post && path === '/admin/session') return { ...user, uncovered: uncoveredWork(db) };
+      if (!post && path === '/admin/session') {
+        const failedNotices = db.prepare("SELECT count(*) AS n FROM inbox_notices WHERE recipient=? AND state='failed'").get(user.id).n;
+        return { ...user, uncovered: uncoveredWork(db), failedNotices };
+      }
+      if (post && path === '/admin/notices/retry') {
+        const queued = db.prepare(
+          "UPDATE inbox_notices SET state='pending', attempts=0, due=0 WHERE recipient=? AND state='failed'",
+        ).run(user.id).changes;
+        audit(db, user.id, 'retry.own-notices', null);
+        if (queued) void flush();
+        return { queued };
+      }
       if (path.startsWith('/admin/applications')) requireRole(user, 'review');
     }
     if (/^\/(admin\/)?(plans|consultations|companies|investments)(\/|$)/.test(path)) {
@@ -150,7 +166,8 @@ export function createApi(directory = dataPath, mail, publicOrigin = '', privacy
     }
     if (!post && path === '/me') {
       const app = current(db, user);
-      return { ...user, application: app ? application(db, user, app.id) : null };
+      const hasSavedPlans = !!app && !!db.prepare('SELECT 1 FROM plan_versions WHERE application_id=? LIMIT 1').get(app.id);
+      return { ...user, consent, hasSavedPlans, application: app ? application(db, user, app.id) : null };
     }
     if (!post && path === '/access') {
       const app = current(db, user);
@@ -187,6 +204,7 @@ export function createApi(directory = dataPath, mail, publicOrigin = '', privacy
           customer?.[2] ?? review?.[2] ?? 'create',
           body,
           key,
+          consent,
         );
       }
       if (publicHost) void flush();

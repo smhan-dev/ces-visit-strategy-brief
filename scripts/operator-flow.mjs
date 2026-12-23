@@ -294,6 +294,9 @@ try {
     await customer.reload();
     await customer.getByRole('button', { name: '이용 신청 제출' }).waitFor();
     await check(customer, 'review');
+    await click(customer,'이용 신청 제출');
+    await customer.getByText('신청하려면 개인정보 수집·이용 안내에 동의하십시오.').waitFor();
+    await customer.locator('#privacy-consent').check();
     await customer.context().setOffline(true);
     await click(customer, '이용 신청 제출');
     await customer.getByText(/서버 응답을 확인하지 못했습니다/).waitFor();
@@ -330,6 +333,7 @@ try {
     await customer.locator('#apply-person').fill('박예시');
     await click(customer, '기업 특성 입력');
     await click(customer, '신청 내용 확인');
+    await customer.locator('#privacy-consent').check();
     await click(customer, '수정 내용 제출');
     await customer.getByRole('heading', { name: '검토 중', exact: true }).waitFor();
     await team.reload();
@@ -393,6 +397,9 @@ try {
     await returning.getByRole('heading', { name: '최종 방문안', exact: true }).waitFor();
     assert.equal(await returning.locator('.stepper [aria-current]').textContent(), '최종 방문안');
     assert.match(await returning.locator('.final-cover').innerText(), /\$350/);
+    await customer.goto(address + '/plan');
+    await customer.getByRole('heading',{name:'저장한 방문안',exact:true}).waitFor();
+    assert.match(await customer.locator('.shared-stops').innerText(), /dSPACE/);
     await click(returning, '상담 신청');
     await check(returning, 'consult-form');
     await returning.getByText('BNP와 공유할 방문안 확인', { exact: true }).click();

@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { matchesRelease } from './event-review.mjs';
 import { startServer } from '../scripts/serve.mjs';
+import { eraseCustomer } from './erase-customer.mjs';
 import { createApi } from './api.mjs';
 import { openDatabase } from './database.mjs';
 import { changeStaff, setRoles } from './auth.mjs';
@@ -43,7 +44,7 @@ const profile = {
     },
   ],
 };
-const body = { profile, expectedRevision: 0, editionId: 'ces-2027' };
+const body = { consent: true, profile, expectedRevision: 0, editionId: 'ces-2027' };
 const approve = { decision: 'approved', fields: [], customerMessage: '', expectedRevision: 1 };
 
 async function fixture(t) {
@@ -118,10 +119,10 @@ test('인증번호 일회 사용, 출처 검사, 운영자 등록·두 번째 �
   const c = client();
   await c('/me', null, 401);
   await c('/auth/otp', { email: applicant, portal: 'customer' }, 403, randomUUID(), 'https://example.org');
-  const expired = await otp(c, applicant);
   const proof = await otp(c, applicant);
-  await c('/auth/verify', expired, 401);
+  const otherDevice = await otp(client(), applicant);
   await c('/auth/verify', proof);
+  await c('/auth/verify', otherDevice, 401);
   await c('/auth/verify', proof, 401);
   await c('/admin/applications', null, 401);
   const noRole = await otp(c, applicant, 'operator');
@@ -1214,4 +1215,37 @@ test('이전 알림 저장 형식을 열면 기록을 보존하고 배정 알림
   } finally {
     db.close();
   }
+});
+test('동의 누락을 거절하고 동의한 제출본의 안내문과 접수 시각을 함께 남깁니다', async t => {
+  const {login,db} = await fixture(t);
+  const customer = await login();
+  await customer('/applications', {...body, consent:false},422);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM applications').get().n,0);
+  const app = await customer('/applications',body);
+  const record = db.prepare('SELECT * FROM submission_consents WHERE application_id=?').get(app.id);
+  assert.equal(record.version,1);
+  assert.equal(record.accepted_at,app.createdAt);
+  assert.ok(JSON.parse(record.notice).retention);
+});
+
+test('본인의 실패한 공지에만 재시도를 요청하고 고객 기록을 회사별로 정리합니다', async t => {
+  const {db, manager, user, app, login, share} = await crmFixture(t);
+  const next = await login('second@example.org');
+  const other = await next('/applications',{...body,profile:{...profile,email:'second@example.org'}});
+  const first = eraseCustomer(db,app.id);
+  await user('/consultations',{...share,investment:true});
+  assert.throws(()=>eraseCustomer(db,app.id,first.check));
+  db.exec("UPDATE inbox_notices SET state='failed',attempts=3 WHERE kind IN ('assign','receipt')");
+  assert.equal((await manager('/admin/session')).failedNotices,1);
+  await user('/admin/notices/retry',{},401);
+  assert.equal((await manager('/admin/notices/retry',{})).queued,1);
+  assert.equal(db.prepare("SELECT count(*) n FROM inbox_notices WHERE kind='receipt' AND state='failed'").get().n,1);
+  const preview = eraseCustomer(db,app.id);
+  assert.equal(preview.counts.investments,1);
+  assert.ok(eraseCustomer(db,app.id,preview.check).deleted);
+  await user('/me',null,401);
+  assert.equal((await next('/me')).application.id,other.id);
+  assert.equal(db.prepare('SELECT count(*) n FROM submission_consents').get().n,1);
+  assert.equal(db.prepare('SELECT count(*) n FROM consultations').get().n,0);
+  assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);
 });
