@@ -94,6 +94,14 @@ const topicByProduct = new Map<string, string>([
   ['computing', 'Computing'], ['accessibility', 'Accessibility'],
 ]);
 
+// Only prioritise related wording in reviewed product descriptions for a
+// research visit. It never certifies the use, changes coverage or grants access.
+const useContexts = new Map<string, {label: string; related: RegExp}>([
+  ['P161', { label: '창고', related: /물류|산업.{0,14}운반/ }],
+  ['P107', { label: '병원', related: /진료|의료기관|환자|수술실|병동/ }],
+  ['P053', { label: '공장', related: /제조 공정|생산 라인|제조 자동화|산업용 로봇/ }],
+]);
+
 function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
   const intents = [q.primary, ...(q.additional ?? [])];
   const primaryProducts = new Set([...q.primary.products ?? [], ...n.goals.filter(g => g.rank === 1).map(g => g.target)]);
@@ -140,6 +148,12 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
     }
   }
   const industryFit = new Map<string, number>();
+  const environments = new Map<string, {label: string; related: RegExp}>();
+  for (const g of n.goals) {
+    if (kind !== 'industry' || g.rank !== 1 || !g.requiredUse || g.goal !== 'explore') continue;
+    const use = useContexts.get(CES_COMPANY_CATALOG.useCodes?.[g.requiredUse] ?? g.requiredUse);
+    if (use) environments.set(g.target, use);
+  }
   if (kind === 'industry') {
     for (const goal of n.goals.filter(g => g.rank === 1 && (tradeGoals.has(g.goal) || g.goal === 'compare'))) {
       for (const match of goal.conditional)
@@ -173,7 +187,7 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
     const tag = categories.get(category ?? '');
     const productInField = verified.find(key => tag && topicByProduct.get(key) === tag.official);
     const product = exact ?? productInField ?? related ?? verified[0];
-    const fit = industryFit.get(company.id);
+    let fit = industryFit.get(company.id);
     const tier = primary || fit === 0 ? 0 : exact ? 1 : official ? 2 : related ? 3 : linked ? 4 : sector ? 5 : 6;
     const role = roleMatches.get(company.id);
     if (kind === 'business' && !role || kind === 'industry' && tier === 6 ||
@@ -194,6 +208,16 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
       reason = label + ' · ' + evidence.text;
       if (kind === 'overview' && primary) reason = '관심 제품과 같은 분야 · ' + reason;
       question = kind === 'industry' ? researchQuestion(q.primary.goal, label) : researchQuestion('explore', label);
+      const environment = environments.get(product);
+      if (environment) {
+        if (n.goals.some(g => g.target === product && g.companyIds.includes(company.id)) ||
+            evidence.text.includes(environment.label)) fit = 0;
+        else if (environment.related.test(evidence.text) &&
+            ![...useContexts.values()].some(other => other !== environment && evidence.text.includes(other.label))) fit = 1;
+        else continue;
+        question = environment.label + ' 환경에서 적용한 사례와 도입에 필요한 시설 조건은 무엇입니까?';
+        reason += ' ' + environment.label + ' 적용 조건은 현장에서 확인하십시오.';
+      }
       basis = 'product';
     } else if (kind === 'industry' && fit === 0) {
       // Some verified services have role-specific evidence but no separate product profile.
@@ -213,6 +237,8 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
         : label + ' 분야에서 이번 행사에 소개하는 제품과 적용 사례는 무엇입니까?';
       basis = kind === 'overview' ? 'general' : 'category';
     }
+    // A category tag alone cannot fill a use-specific product shortlist.
+    if (environments.size && basis === 'category' && !official) continue;
     if (kind === 'industry')
       reason = (marketGoals.has(q.primary.goal) ? '시장 조사 · ' : '기술 조사 · ') + reason;
     for (const visit of visitChoices(company.id)) {
@@ -229,7 +255,7 @@ function boothCandidates(q: CesRequest, n: Normalized, kind: CourseKind) {
         fields: product ? [families.get(product) ?? product] : fields.slice(0,1),
         featured: !!company.participation && basis === 'product',
         relevant: !!primary || !!official || (!primaryProducts.size && !!sector),
-        purposeFit: fit ?? (official && productInField ? 1 : undefined),
+        purposeFit: fit ?? (official && productInField ? 1 : company.directoryOnly ? 3 : undefined),
         categoryCount: official ? fields.length : undefined,
         tier: role?.rank ?? (kind === 'overview' ? (product ? 0 : 1) : tier),
         openQuestions: role?.questions.length,
@@ -269,7 +295,7 @@ function addSessions(pool: RankedCandidate[], kind: CourseKind, n: Normalized, t
     pool.push({
       entry: {
         activityId: activity.id, reason, basis: 'session',
-        question: label ? label + '에서 소개된 기술의 적용 조건과 공개 자료는 무엇입니까?' :
+        question: label ? '‘' + label + '’ 발표에서 소개한 사례의 적용 조건과 공개 자료는 무엇입니까?' :
           '발표에서 소개된 주요 기술 중 후속으로 확인할 전시나 공개 자료는 무엇입니까?',
       },
       activity, fields: topic ? [topic] : ['행사 동향'], shared: false,
@@ -324,9 +350,11 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
   const eligible = (a: Activity, day: typeof windows[number]) => evaluateEligibility(a, day, PLAN_CONFIG).eligible;
   const days = windows.map(day => {
     const anchors = required.filter(a => eligible(a, day) && windows.filter(other => eligible(a, other)).length === 1);
+    const longVisit = day.availStart <= '10:00' && day.availEnd >= '16:00' &&
+      day.date >= exhibitHours[0]!.date && q.density !== 'highlights';
     return {
-      fullDay: generalOverview && day.availStart <= '10:00' && day.availEnd >= '16:00' &&
-        day.date >= exhibitHours[0]!.date && q.density !== 'highlights',
+      longVisit,
+      fullDay: generalOverview && longVisit,
       picks: [] as RankedCandidate[],
       anchors,
       beforeExhibits: day.date < exhibitHours[0]!.date,
@@ -400,6 +428,8 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
       // Start in a room with a broad program, then cover its specific subjects.
       const needsAfternoon = day.fullDay && prior.length >= 3 && !explicitType &&
         !prior.some(a => a.facts.timing.kind === 'fixed' && a.facts.timing.start >= '13:00');
+      const needsOtherHalf = industryStudy && !explicitType && day.longVisit && sessions > 0 &&
+        !prior.some(a => a.facts.timing.kind === 'fixed' && a.facts.timing.start >= '13:00');
       const rank = (c: RankedCandidate) => preOpeningOverview ? [
         proximity(c), Number(!c.featured), -(roomSubjects.get(roomOf(c))?.size ?? 0),
         -fieldsOf(c).filter(field => !seenFields.has(field)).length,
@@ -423,7 +453,9 @@ export function courseCandidates(q: CesRequest, n: Normalized, kind: CourseKind)
         // An explicitly selected field is as relevant as a talk on that field.
         // Apply the requested format before breaking ties by evidence.
         explicitType && (c.entry.basis === 'session' || c.tier <= 2) ? preference(c) : (explicitType ? 2 : 0),
-        c.tier, c.purposeFit ?? 2, preference(c), proximity(c), c.categoryCount ?? 0,
+        c.tier, c.purposeFit ?? 2, preference(c), proximity(c),
+        Number(needsOtherHalf && c.activity.facts.timing.kind === 'fixed' && c.activity.facts.timing.start < '13:00'),
+        c.categoryCount ?? 0,
         newField(c), Number(!c.featured), Number(c.shared),
       ] : [
         c.tier, c.openQuestions ?? 0, preference(c), proximity(c),

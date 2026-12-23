@@ -48,14 +48,18 @@ export function itineraryText(
       lines.push(...stopNotes(s));
       for (const e of s.evidence)
         lines.push(
-          [e.market, e.standard, useLabel(e.requiredUse), e.source.text, e.source.source, e.source.checked]
+          [e.market, e.standard, useLabel(e.requiredUse), s.courseReason?.includes(e.source.text) ? null : e.source.text, e.source.source, e.source.checked]
             .filter(Boolean)
             .join(' · '),
         );
       lines.push(...stopQuestions(s).map((q) => '현장 질문 · ' + q));
       if (s.meetingNote) lines.push('기업 미팅은 사전 확인이 필요합니다.');
       lines.push('공식 지도 · ' + (s.place.map || EVENT.officialMapUrl));
-      if (s.sources[0]) lines.push('근거 · ' + s.sources[0].url + ' · 확인일 ' + s.checked);
+      const links = new Set([...s.evidence.map(e => e.source.source), s.place.map || EVENT.officialMapUrl]);
+      for (const source of s.sources) {
+        if (!links.has(source.url)) lines.push('근거 · ' + source.url + ' · 확인일 ' + s.checked);
+        links.add(source.url);
+      }
     }
     if (day.lunch) lines.push('점심·휴식 ' + rangeText(day.lunch.start, day.lunch.end));
     if (day.lunchWarning) lines.push(day.lunchWarning);

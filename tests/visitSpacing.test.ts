@@ -85,3 +85,28 @@ it('1월 7일 종일 일반 참관에는 오후 프로그램도 포함합니다'
   assert.ok(day.stops.some(s => s.start >= 780));
   assert.ok(day.stops.length <= cfg.maxStops);
 });
+
+it('종일 부스 중심일은 오전과 오후에 나눕니다. 반일·기존 일정·직접 선택 조건을 지킵니다', () => {
+  const date = '2027-01-09' as const;
+  const sameDay = (extra: Partial<CesRequest>) => {
+    const first = planCesCourses(request({visitDays:[{date}], primary:{goal:'trends',topics:['general']}, ...extra}))[0]!;
+    return coursePreview(first.trip)!.days[0]!;
+  };
+  const day = sameDay({});
+  assert.ok(day.lunch);
+  assert.ok(day.stops.filter(s => s.start < 720).length >= 2);
+  assert.ok(day.stops.filter(s => s.start >= 780).length >= 2);
+  for (const s of day.stops) {
+    assert.ok(s.start >= 540 && s.end <= 960);
+    assert.ok(s.start >= day.lunch.end || s.end <= day.lunch.start);
+    assert.ok(!s.movement || s.movement.gap >= s.movement.required);
+  }
+  const half = sameDay({visitDays:[{date,availEnd:'12:00'}]});
+  assert.ok(half.stops.length && half.stops.every(s=>s.end <= 720));
+  const blocked = sameDay({blockedTimes:[{date,start:'12:00',end:'16:00'}]});
+  assert.ok(blocked.stops.length && blocked.stops.every(s=>s.end <= 720));
+  const targets = day.stops.map(s => ({kind:'booth' as const, refId:s.activityId, priority:'must' as const}));
+  const manual = sameDay({mode:'manual',primary:{goal:'activities'},targets});
+  assert.deepEqual(new Set(manual.activityIds),new Set(day.activityIds));
+  assert.ok(manual.stops.every(s=>s.isMust));
+});

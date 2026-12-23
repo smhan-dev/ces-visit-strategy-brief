@@ -96,7 +96,7 @@ function idleHours(placed: Placed[], lunch: LunchSlot | null, required: number[]
  * 같은 활동 집합에 대해서는 (점심 여유 확보 → 긴 공백 최소 → 장소 이동 최소 → 이른 시각) 순으로 가장 좋은 배치 하나만 돌려준다.
  * 배치할 수 없으면 null.
  */
-export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement): ScheduleResult | null {
+export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, resolve?: ResolveMovement, balanceDay = false): ScheduleResult | null {
   const fixed: Placed[] = [];
   const flex: Activity[] = [];
   for (const a of acts) {
@@ -122,6 +122,7 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
   const chosen = new Set(brief.targets.filter(t=>t.kind!=='meeting').map(t=>t.refId));
   // 먼저 계획용 여유를 모두 지켜 본다. 그렇게 담을 수 없을 때만 고객이 고른 방문끼리 최소 간격까지 허용하고 도착 미확인으로 남긴다.
   let relaxed = false;
+  let paced = false;
   const windows = new Map(flex.map((a) => [a.id, boothWindow(brief, cfg, a)]));
   const step = cfg.slotStepMin;
   const dur = cfg.boothVisitMin;
@@ -141,8 +142,12 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     const riskyArrivals = transitions.filter((m,i)=>m.status==='unknown' && mustArrive.has(placed[i+1]!.activity.id)).length;
     const idle = flex.length ? idleHours(placed, lunch, transitions.map((m) => m.required), brief, cfg) : 0;
     const tight = transitions.filter((m) => m.gap < m.required).length;
+    // A full-day visitor can make productive use of both sides of lunch.
+    // Never gain a later stop at the expense of lunch, travel or a long idle gap.
+    const am = balanceDay ? placed.filter(p => p.start < 12 * 60).length : 0;
+    const pm = balanceDay ? placed.filter(p => p.start >= 13 * 60).length : 0;
     const key = [needLunch && !lunch ? 1 : 0, riskyArrivals, tight, idle, moves, transitions.filter((m) => m.status === 'unknown').length,
-      transitions.filter((m) => !m.steps.length).length, offGrid, sumStarts];
+      transitions.filter((m) => !m.steps.length).length, offGrid, -Math.min(am, pm), Number(!paced), sumStarts];
     if (!best || compareKey(key, best.key) < 0) {
       best = { result: { placed, lunch, lunchRequired: needLunch, moves, sameZoneMoves: same }, key };
     }
@@ -168,7 +173,8 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
       const approach = previous && transfer(previous,a,fixedStop?.start ?? previous.end,cfg,brief.date,resolve);
       const arrival = previous && approach ? previous.end + approach.required : toMin(brief.availStart);
       const window = windows.get(a.id);
-      const earliest = Math.max(arrival, window?.start ?? 0);
+      const earliest = Math.max(arrival, window?.start ?? 0,
+        paced && previous ? previous.start + 60 : 0);
       const lunchStart = Math.max(arrival, toMin(cfg.lunchWindow.start));
       const reservedLunchStart = needLunch && !reservedLunch && !fixedStop
         ? freeTimeWindows(lunchStart, Math.min(toMin(cfg.lunchWindow.end), toMin(brief.availEnd)), brief.blockedTimes)
@@ -215,8 +221,12 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
         if (fixedStop) return;
       }
       tryAt(earliest, reservedLunch);
-      if (reservedLunchStart !== undefined && earliest < reservedLunchStart + cfg.lunchMin)
-        tryAt(reservedLunchStart + cfg.lunchMin, true);
+      if (reservedLunchStart !== undefined && earliest < reservedLunchStart + cfg.lunchMin) {
+        const afterLunch = reservedLunchStart + cfg.lunchMin;
+        tryAt(afterLunch, true);
+        // A single additional start, only for automatic booths. Never slide a fixed session.
+        if (balanceDay && previous && afterLunch < 13 * 60 && !chosen.has(a.id)) tryAt(13 * 60, true);
+      }
     };
     const next = fixed[fixedIndex];
     if (next) insert(next.activity, next, remaining);
@@ -227,6 +237,13 @@ export function scheduleSet(acts: Activity[], brief: Brief, cfg: PlanConfig, res
     for (const a of ordered) insert(a, undefined, remaining.filter((r) => r !== a));
   };
   place(0, flex, false);
+  // On a booth-only automatic day, also try one stop per hour, leaving
+  // time to explore nearby exhibits. The compact placement stays available.
+  if (balanceDay && !fixed.length && !chosen.size) {
+    paced = true;
+    place(0, flex, false);
+    paced = false;
+  }
   const strict = best as { key: number[] } | null;
   const picked = acts.filter((a) => chosen.has(a.id));
   const apart = picked.some((a, i) => picked.slice(i + 1).some((b) =>

@@ -935,8 +935,8 @@ export function multiDayResult(
                 firstView,
               )
             : h('p', null, '배정된 방문이 없습니다.'),
-          trip.course === 'overview' && d.stops.length && d.availEnd >= '16:00' && d.stops.at(-1)!.end < 13 * 60
-            ? note('추천 일정이 오전에 끝납니다. 오후에는 기존 약속과 이동 여유를 확인하고 기업·활동 수정에서 방문지를 추가할 수 있습니다.')
+          d.stops.length && d.availEnd >= '16:00' && d.stops.at(-1)!.end < 13 * 60
+            ? note('오후 1시 이후에 배정된 방문이 없습니다. 기존 약속과 이동 여유를 확인한 뒤 ‘기업·활동 수정’에서 방문지를 조정할 수 있습니다.')
             : null,
           d.lunchWarning ? h('p', null, d.lunchWarning) : null,
         ),

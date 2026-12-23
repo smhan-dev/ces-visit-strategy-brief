@@ -4,6 +4,7 @@ import { PLAN_CONFIG } from '../src/config.js';
 import { evaluateEligibility } from '../src/engine/eligibility.js';
 import { courseCandidates, type CourseKind } from '../src/events/ces2027/courseCandidates.js';
 import { coursePreview, planCesCourses } from '../src/events/ces2027/courses.js';
+import { CES_COMPANY_CATALOG } from '../src/events/ces2027/companyCatalog.js';
 import { CES_DATASET } from '../src/events/ces2027/program.js';
 import { programRows } from '../src/events/ces2027/programFacts.js';
 import { normalizeRequest, type CesRequest } from '../src/events/ces2027/request.js';
@@ -181,4 +182,52 @@ it('명부의 분야만 확인한 부스는 제품 비교나 협력 대상이 �
   assert.ok(industry.some(s => s.basis === 'category'));
   assert.ok(industry.filter(s => s.basis === 'category').every(s =>
     s.evidence?.section.includes('Product Categories') && s.reason.includes('공식 명부')));
+});
+
+it('도입 환경이 다른 로봇 의뢰를 구별하고 유사 용도만으로 구매를 권하지 않습니다', () => {
+  const tour = (item: string) => planCesCourses({
+    ...base, heldPass:'standard',
+    primary:{goal:'explore', products:['physical-ai'], business:{sector:'S09', roles:['R08'],item}},
+    visitDays:[{date:'2027-01-06'}, {date:'2027-01-07'}, {date:'2027-01-08', availStart:'09:00', availEnd:'13:30'}],
+    blockedTimes:[{date:'2027-01-06', start:'13:30', end:'15:30'}, {date:'2027-01-07', start:'10:00', end:'11:30'}],
+  })[0]!.trip;
+  const warehouse = tour('P161');
+  const plan = coursePreview(warehouse)!;
+  assert.equal(warehouse.primaryStatus, 'unmet');
+  assert.equal(warehouse.recommendedPlanId, null);
+  assert.equal(plan.price.confirmedUpper, 0);
+  const visits = plan.days.flatMap(d => d.stops.filter(s => s.place.booth));
+  assert.ok(visits.length >= 2 && visits.some(s=>s.evidence.some(e=>e.source.text.includes('창고'))));
+  for (const s of visits) {
+    assert.ok(s.evidence.some(e=> /창고|물류|운반/.test(e.source.text)));
+    assert.match(s.question, /창고/);
+    assert.doesNotMatch(s.courseReason!, /광산|제초|환자 이송/);
+  }
+  assert.ok(plan.days.every(d=>d.stops.length > 0));
+  assert.ok(plan.days[0]!.stops.every(s=>s.end <= 810 || s.start >= 930));
+  assert.ok(plan.days[1]!.stops.every(s=>s.end <= 600 || s.start >= 690));
+  assert.ok(plan.days[2]!.stops.every(s=>s.end <= 810));
+  for (const [item, context] of [['P107','병원'],['P053','공장']] as const) {
+    const booths = coursePreview(tour(item))!.days.flatMap(d=>d.stops.filter(s=>s.place.booth));
+    assert.ok(booths.some(s=>s.evidence.some(e=>e.source.text.includes(context))));
+    assert.ok(booths.every(s=>s.question.includes(context)));
+  }
+});
+
+it('분야 등록과 기업의 제품 근거를 함께 표시할 때 각각 출처를 남깁니다', () => {
+  const trip = planCesCourses({...base,primary:{goal:'trends',categories:['1|215']}})[0]!.trip;
+  const stops = coursePreview(trip)!.days.flatMap(d => d.stops);
+  const context = stops.filter(s=>s.courseReason?.includes('공개 자료 · '));
+  assert.ok(context.length);
+  for (const stop of context) {
+    const category = stop.evidence.find(e=>e.source.section.includes('Product Categories'));
+    assert.ok(category && category.source.text.includes('로보틱스'));
+    const record = trip.goals.find(g=>g.target==='1|215')!;
+    assert.ok(record.companyIds.includes(category.companyId));
+    assert.equal(stop.companyIds.length,1);
+    const profile = CES_COMPANY_CATALOG.registrations.find(c => c.id === category.companyId)!;
+    assert.ok(!profile.directoryOnly && stop.courseReason?.includes(profile.product.text));
+    assert.ok(stop.sources.some(source => source.url === profile.product.source));
+  }
+  for (const stop of stops.filter(s=>s.occurrenceId)) assert.doesNotMatch(stop.question,/로보틱스에서 소개/);
 });

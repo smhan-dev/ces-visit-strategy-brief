@@ -1,8 +1,9 @@
+import { safeHttpsUrl } from '../engine/exhibitors.js';
 import { h } from '../ui/dom.js';
 
 export function contactLink() {
-  const url = window.frameElement?.getAttribute('data-contact')?.trim();
-  if (!url || !URL.canParse(url) || new URL(url).protocol !== 'https:') return null;
+  const url = safeHttpsUrl(window.frameElement?.getAttribute('data-contact')?.trim());
+  if (!url) return null;
   return h('a', {class:'btn btn-primary', href:url, target:'_blank', rel:'noopener noreferrer'}, 'BNP 상담 신청');
 }
 

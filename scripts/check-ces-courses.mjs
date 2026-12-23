@@ -59,7 +59,7 @@ const rows = panel.cases.map((input, index) => {
     }
     alternatives.push({
       id, primary:trip.primaryStatus, recommended:trip.recommendedPlanId, price:plan.price.confirmedUpper,
-      stops:stops.map(s=>({id:s.activityId, companies:s.companyIds, basis:s.courseBasis ?? 'direct'})),
+      stops:stops.map(s=>({id:s.activityId, companies:s.companyIds, basis:s.courseBasis ?? 'direct', reason:s.courseReason})),
     });
   }
   if (index < panel.size) {

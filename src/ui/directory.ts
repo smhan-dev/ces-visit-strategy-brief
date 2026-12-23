@@ -1,3 +1,4 @@
+import { CES_COMPANY_CATALOG } from '../events/ces2027/companyCatalog.js';
 import { appHref } from '../base.js';
 import { h } from './dom.js';
 import { sourceLink } from './links.js';
@@ -31,8 +32,14 @@ export function directorySearch() {
     pages.show([], '명부를 불러오고 있습니다.');
     try {
       const embedded = document.getElementById('ces-directory');
-      if (embedded) data = JSON.parse(embedded.textContent!);
-      else {
+      if (embedded) {
+        const packed: {checked: string; rows: (number | [string, string])[]} = JSON.parse(embedded.textContent!);
+        data = { checked: packed.checked, rows: packed.rows.map(row => {
+          if (typeof row !== 'number') return row;
+          const {id, name} = CES_COMPANY_CATALOG.registrations[row]!;
+          return [id, name];
+        }) };
+      } else {
         const response = await fetch(appHref('/assets/ces-directory.json'));
         if (!response.ok) throw new Error();
         data = await response.json();

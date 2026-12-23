@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
+import { directory } from './current-ces-directory.mjs';
 import { readFileSync } from 'node:fs';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
@@ -45,7 +46,27 @@ try {
       await check('purpose');
       if (width === 1440) {
         await click('전체 일정');
+        await find('#program-date').waitFor();
+        await page.evaluate(() => history.back());
+        await find('#program-date').waitFor({state:'detached'});
+        await find('[name=goal-0][value=general]').waitFor();
+        await page.evaluate(() => history.forward());
+        await find('#program-date').waitFor();
         await click('전시사 명부 검색');
+        await find('.directory-list a').first().waitFor();
+        const all = await find('#exhibitors').evaluate((panel, expected) => {
+          const rows = [];
+          const next = panel.querySelector('.result-pages button:last-child');
+          do {
+            for (const a of panel.querySelectorAll('.directory-list a'))
+              rows.push([new URL(a.href).searchParams.get('exhid'), a.textContent]);
+            if (next.disabled) break;
+            next.click();
+          } while (rows.length < expected);
+          return rows;
+        }, directory.exhibitors.length);
+        assert.deepEqual(all, directory.exhibitors.map(row => [row.exhibitor_id, row.official_name]));
+        console.log('전시사 등록 번호·이름·순서 대조', all.length);
         await find('#directory-query').fill('dSPACE');
         await find('.directory-list a').first().waitFor();
         await click('방문 목적');
@@ -111,6 +132,10 @@ try {
       if (paid) assert.match(text,/SDV at Scale/);
       if (technical) assert.match(text,/한빛센서/);
       assert.doesNotMatch((await find('.ux-purpose').innerText()).trim(), /^·/);
+      const contact = process.env.IMWEB_CONTACT_URL?.trim();
+      const link = frame.getByRole('link',{name:'BNP 상담 신청',exact:true});
+      assert.equal(await link.count(), contact ? 1 : 0);
+      if (contact) assert.ok((await link.getAttribute('href')) === new URL(contact).href);
       await check('final');
       // Capture the native dialog request and render the same document with Chrome's PDF backend.
       await find('body').evaluate(el => {
@@ -130,6 +155,14 @@ try {
       assert.ok(pdf.length>10000);
       console.log(width, await paper.locator('.brief-row').count(), 'stops', pdf.length, 'PDF bytes');
       await paper.close();
+      // Printing the surrounding page must not be limited to the visible iframe.
+      if (technical || paid) {
+        const hostPdf = await page.pdf({preferCSSPageSize:true,printBackground:true,path:output+'/'+width+'-host.pdf'});
+        const pages = hostPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+        assert.ok(pages >= 4, '두 날짜의 시간표와 근거 부록을 확인하십시오.');
+        await page.locator('#bnp-ces-paper').waitFor({state:'detached'});
+        assert.equal(await find('.print-plan').textContent(), text);
+      }
       await page.reload();
       await click('내 방문안');
       await find('.print-plan').waitFor({state:'attached'});
@@ -159,6 +192,34 @@ try {
         await click('최신 자료로 방문 조건 확인');
         await click('입력 내용 확인');
         assert.match(await find('main').innerText(), /한빛센서/);
+      }
+      if (width === 1440) {
+        // Clearing shared devices must still erase the profile preserved on data updates.
+        await click('방문 목적');
+        await click('입력 지우기');
+        await find('#clear-confirm .reset-accept').click();
+        assert.ok(await find('body').evaluate(() =>
+          ['businessProfile','draft.own','itinerary.own','ces2027.answers.submitted'].every(
+            key => !sessionStorage.getItem('bnp.imweb.ces27.' + key))));
+        await page.reload();
+        await click('전체 일정');
+        await find('#program-date').selectOption('2027-01-08');
+        await frame.getByRole('button',{name:'방문 계획에 담기'}).first().click();
+        await find('[name=goal-0][value=general]').waitFor();
+        assert.match(await find('main').innerText(),/직접 선택한 활동/);
+        await page.evaluate(() => history.back());
+        await find('#program-date').waitFor();
+        await page.evaluate(() => history.back());
+        await find('[name=goal-0][value=general]').waitFor();
+        // In-app browsers that prohibit history writes must keep navigation inside the widget.
+        await find('body').evaluate(() => {
+          history.pushState = history.replaceState = () => {throw new DOMException('No History API')};
+        });
+        await click('전체 일정');
+        await find('#program-date').waitFor();
+        await click('방문 목적');
+        await find('[name=goal-0][value=general]').waitFor();
+        assert.equal(page.url(), address);
       }
       assert.deepEqual(errors,[]);
     } catch (error) {

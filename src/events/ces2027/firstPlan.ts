@@ -137,6 +137,7 @@ function planningRules(q: CesRequest, n: Normalized, dataset: ReturnType<typeof 
   }
   return {
     shared: createShared(),
+    balanceDay: q.mode !== 'manual' && q.density !== 'highlights',
     evidenceScore: !q.course && q.mode !== 'manual' ? priorityVisitEvidence(n, dataset) : undefined,
     activityPreference: q.preference,
     groups: n.goals.map((g) => g.activityIds),
@@ -431,6 +432,21 @@ export function planCesRequest(q: CesRequest) {
                   source: suggestion?.evidence ?? company.product,
                 });
             }
+          // The official category confirms registration. Show separate product
+          // context only for a single identified exhibitor, with its own source.
+          const category = evidence.find(e => e.source.section === 'CES 전시 등록 · Product Categories');
+          const exhibitor = category && companyIds.length === 1 && (!suggestion || suggestion.basis === 'category')
+            ? companiesById.get(category.companyId) : undefined;
+          const product = exhibitor && !exhibitor.directoryOnly && exhibitor.capabilities.some(c => c.goal === 'explore')
+            ? exhibitor.product : undefined;
+          const categoryReason = category && product
+            ? (suggestion?.reason ?? category.source.text) + ' 공개 자료 · ' + product.text : undefined;
+          const sources = [...f.sources];
+          if (suggestion) for (const source of assigned.flatMap(v => v.sources)) {
+            if (!sources.some(s => s.url === source.url)) sources.push(source);
+          }
+          if (product && !sources.some(s => s.url === product.source))
+            sources.push({label: product.section, url: product.source});
           const row = f.program && rows.get(f.program.id);
           const map = assigned
             .flatMap((v) => v.sources)
@@ -446,7 +462,8 @@ export function planCesRequest(q: CesRequest) {
           const mismatch = (s.isNice || s.isMust) && !matched && q.primary.goal !== 'activities';
           return {
             ...s,
-            courseReason: suggestion?.reason,
+            courseReason: categoryReason ?? suggestion?.reason,
+            reasons: categoryReason ? s.reasons.filter(reason => reason !== suggestion?.reason && reason !== category?.source.text) : s.reasons,
             courseBasis: suggestion?.basis,
             question: evidence[0]?.question ?? suggestion?.question ?? s.question,
             mismatch: mismatch
@@ -459,8 +476,7 @@ export function planCesRequest(q: CesRequest) {
             evidence,
             occurrenceId: f.program?.id,
             topicReview: row?.generalTrends,
-            sources: suggestion && assigned.length ? [...f.sources, ...assigned.flatMap(v => v.sources)
-              .filter(source => !f.sources.some(s => s.url === source.url))] : f.sources,
+            sources,
             checked: f.verifiedAt,
             place: {
               id: placeId,

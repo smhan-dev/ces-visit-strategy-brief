@@ -298,6 +298,12 @@ export function itinerary(
   for (const st of option.stops) {
     const a = activities.get(st.activityId)!;
     const previous = option.stops[option.stops.indexOf(st) - 1];
+    const linked = new Set([st.place.map || EVENT.officialMapUrl, ...st.evidence.map(e => e.source.source)]);
+    function newLink(source: {label: string; url: string}) {
+      if (linked.has(source.url)) return null;
+      linked.add(source.url);
+      return sourceLink(source.label, source.url);
+    }
 
     timeline.append(
       h(
@@ -397,7 +403,7 @@ export function itinerary(
                 null,
                 CES_COMPANY_CATALOG.registrations.find((c) => c.id === e.companyId)?.name,
                 ' · ',
-                [e.market, e.standard, useLabel(e.requiredUse), e.source.text].filter(Boolean).join(' · '),
+                [e.market, e.standard, useLabel(e.requiredUse), st.courseReason?.includes(e.source.text) ? null : e.source.text].filter(Boolean).join(' · '),
                 ' ',
                 sourceLink(e.source.section, e.source.source),
                 e.source.checked ? ' · 확인일 ' + e.source.checked : '',
@@ -416,13 +422,13 @@ export function itinerary(
                 null,
                 step.text,
                 ' ',
-                step.sources.map((s) => sourceLink(s.label, s.url)),
+                step.sources.map(newLink),
               ),
             ),
             h(
               'p',
               { class: 'stop-sources' },
-              st.sources.map((s) => sourceLink(s.label, s.url)),
+              st.sources.map(newLink),
               h('small', null, '확인일 ', a.facts.verifiedAt),
             ),
           ),

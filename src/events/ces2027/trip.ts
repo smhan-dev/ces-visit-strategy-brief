@@ -5,7 +5,7 @@ import { overlappingTime, toMin } from '../../engine/time.js';
 import { budgetPolicy } from '../../engine/admission.js';
 import { evaluateEligibility } from '../../engine/eligibility.js';
 import { priceOfPurchases, type PassPlanPrice } from '../../engine/passPlans.js';
-import { createShared, sharedScheduler, transfer } from '../../engine/schedule.js';
+import { createShared, scheduleSet, sharedScheduler, transfer } from '../../engine/schedule.js';
 import { mergeTargets, questionFor, relevance } from '../../engine/scoring.js';
 import type { Brief, LunchSlot, PassAnalysis, Stop } from '../../engine/types.js';
 import { briefToDraft, validateAll, type BriefDraft, type FieldError } from '../../engine/validate.js';
@@ -162,6 +162,7 @@ function singleDay(brief: Brief, legacy: ReturnType<typeof planCesDay>): TripPla
 
 export interface VisitPolicy {
   shared: ReturnType<typeof createShared>;
+  balanceDay?: boolean;
   activityPreference?: 'booth' | 'session' | 'balanced';
   evidenceScore?: ReadonlyMap<string, number>;
   ranks: Map<string, number>;
@@ -432,7 +433,15 @@ export function scheduleTrip(
       const pass = alloc.ids.length ? quote(alloc.ids).pass : null;
       const days = alloc.days.map((ids, i): TripDay => {
         const b = briefs[i]!;
-        const schedule = ids.length ? sched(i, ids) : null;
+        let schedule = ids.length ? sched(i, ids) : null;
+        // Recheck only the selected set, not every subset during pass comparison.
+        // Prices, attendance and allocation across days are already fixed.
+        if (policyRules?.balanceDay && schedule && ids.length >= 3 &&
+            b.availStart <= '10:00' && b.availEnd >= '16:00' &&
+            schedule.placed.some(p => !p.fixed && !priorities.has(p.activity.id)) &&
+            (!schedule.placed.some(p => p.start < 720) || !schedule.placed.some(p => p.start >= 780))) {
+          schedule = scheduleSet(activities(ids), b, cfg, schedulers[i]!.movement, true) ?? schedule;
+        }
         const placed = schedule?.placed ?? [];
         return {
           ...windowOf(b),

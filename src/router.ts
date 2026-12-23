@@ -28,7 +28,7 @@ export function createRouter(
   before?: (path: string, view: View) => Promise<View | undefined>,
 ) {
   let memoryHash = '';
-  const currentPath = () => normalizePath(imweb ? (location.hash || memoryHash).slice(1) : toAppPath(window.location.pathname));
+  const currentPath = () => normalizePath(imweb ? (memoryHash || location.hash).slice(1) : toAppPath(window.location.pathname));
   const currentRoute = () => currentPath() + window.location.search;
   let lastRoute = '';
   let generation = 0;
@@ -64,14 +64,13 @@ export function createRouter(
     if (imweb) {
       const nextHash = appHref(path);
       if (path !== currentPath()) {
-        memoryHash = nextHash;
+        memoryHash = '';
         try {
           history[replace ? 'replaceState' : 'pushState']({}, '', location.href.split('#')[0] + nextHash);
         } catch {
-          try {
-            if (replace) location.replace(nextHash);
-            else location.hash = nextHash;
-          } catch { /* keep memoryHash */ }
+          // A srcdoc frame can resolve a relative hash against the host page.
+          // Stay inside this app even when its browser blocks History writes.
+          memoryHash = nextHash;
         }
       }
       render({ focusMain: true });
@@ -87,6 +86,7 @@ export function createRouter(
 
   // 같은 화면 안의 위치 이동(#)은 다시 그리지 않는다. 화면 경로가 바뀐 경우만 새로 그린다.
   window.addEventListener('popstate', () => {
+    memoryHash = '';
     if (currentRoute() === lastRoute) return;
     render({ focusMain: true });
   });
