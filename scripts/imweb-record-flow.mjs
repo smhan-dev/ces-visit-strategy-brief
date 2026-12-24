@@ -420,12 +420,19 @@ const cases = [
       assert.equal(s.posts, 0);
       assert.ok(!(await t.$('#record-consent').isChecked()));
       assert.equal(await t.$('#record-investment,#record-news').count(), 0);
+      assert.equal(await t.$('.record-opt details').evaluate(el => el.open), false);
+      assert.match(await t.$('.record-opt label').innerText(), /\[선택\].*설문과 방문안/);
+      assert.equal(await t.$('.record-opt summary').innerText(), '개인정보 수집·이용 안내');
       await t.$('#record-consent').scrollIntoViewIfNeeded();
       await t.page.screenshot({ path: 'artifacts/imweb/390-record-inline.png' });
       await t.$('.record-opt summary').click();
       const notice = await t.$('.record-opt').innerText();
       assert.ok(notice.includes(await t.page.locator('#bnp-ces-2027').getAttribute('data-retention')));
       assert.match(notice, /직접 작성한 문장/);
+      for (const text of ['이용 목적', '수집 항목', '보유·이용 기간', '동의 거부·철회', '동의하지 않아도', '최초 추천', '선택안'])
+        assert.ok(notice.includes(text), text);
+      assert.equal(s.formLoads ?? 0, 0);
+      assert.equal(await t.$('#record-consent').isChecked(), false);
       assert.ok(await t.$('body').evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
       await t.page.screenshot({ path: 'artifacts/imweb/390-record-details.png', fullPage: true });
       await t.recommend();

@@ -22,6 +22,7 @@ type Failure = 'member' | 'form' | 'network' | 'captcha' | 'length';
 interface RecordState {
   id: string;
   binding: string;
+  noticeVersion?: string;
   at: string;
   scope: 'survey' | 'choice';
   survey?: string;
@@ -42,7 +43,9 @@ const recordFields = [
   '최종 방문안',
   '원본 자료',
 ] as const;
+// The purposes and collection scope are unchanged. Keep existing consent and receipt IDs.
 const consentVersion = '2026-12-23.4';
+const noticeVersion = '2026-12-24.1';
 const key = 'record';
 const binding = () =>
   snapshotId([consentVersion, cesVersion, attribute('record'), attribute('retention'), member()]);
@@ -76,7 +79,7 @@ function state() {
   return saved;
 }
 function start(scope: RecordState['scope']): RecordState {
-  return { id: 'CES27-' + crypto.randomUUID(), binding: binding(), at: new Date().toISOString(), scope };
+  return { id: 'CES27-' + crypto.randomUUID(), binding: binding(), noticeVersion, at: new Date().toISOString(), scope };
 }
 export function resetRecord() {
   stopFrame();
@@ -169,7 +172,7 @@ function submit(s: RecordState, stage: Stage, final?: Choice, text?: string) {
     '활용 동의': [
       s.scope === 'survey' ? '설문 및 방문안 전달 동의' : '이후 선택한 방문안 및 계산 조건 전달 동의',
       s.at,
-      '안내문 ' + consentVersion,
+      '안내문 ' + (s.noticeVersion ?? consentVersion),
       '보유 기간 ' + attribute('retention'),
     ].join(' · '),
     '설문 내용': s.survey
@@ -353,26 +356,17 @@ const failures: Record<Failure, string> = {
   length: '기록을 온전히 전달할 수 없습니다. 방문안을 PDF로 저장할 수 있습니다.',
 };
 function terms(late: boolean) {
-  return h(
-    'div',
-    { class: 'record-terms' },
-    h('p', null, 'BLT & Partners는 방문 계획 검토와 상담 준비에만 기록을 이용합니다.'),
-    h(
-      'p',
-      null,
+  const legacy = read<{businesses?: {roles?: string[]}[]}>('businessProfile')?.businesses?.[0]?.roles?.some(role => role !== 'R15');
+  return h('div', { class: 'record-terms' },
+    h('p', null, h('strong', null, '이용 목적'), 'BLT & Partners의 방문 계획 검토와 상담 준비'),
+    h('p', null, h('strong', null, '수집 항목'),
       late
-        ? '이후 선택하는 방문안과 계산 조건(방문 목적, 기업의 사업 분야·품목과 적용 환경, 날짜·제외 시간, 패스·예산, 선택 기업·발표)을 회원 계정에 연결합니다. 이전 설문과 최초 추천, 직접 작성한 방문 목표는 보내지 않습니다.'
-        : '추천 확인 시 기업명, 사업 분야·품목과 적용 환경, 방문 목적과 직접 작성한 문장, 참관 인원·업무·경험, 날짜와 제외 시간, 패스·예산, 선택 기업·발표 및 최초 추천을 회원 계정에 연결합니다. 방문안을 선택하면 변경한 조건과 선택안도 함께 전달합니다.',
-    ),
-    read<{businesses?: {roles?: string[]}[]}>('businessProfile')?.businesses?.[0]?.roles?.some(role => role !== 'R15')
-      ? h('p', null, '이전 방문안을 전달하면 당시 입력한 사업 역할이 계산 조건에 포함될 수 있습니다.')
-      : null,
-    h('p', null, '보유 기간 · ', attribute('retention')),
-    h(
-      'p',
-      null,
-      '동의하지 않아도 모든 추천을 이용할 수 있습니다. 이 탭의 하단 이용 안내에서 이후 전달을 중단할 수 있습니다. 이미 전송한 기록의 이용 중단이나 삭제는 BNP에 요청하십시오.',
-    ),
+        ? '회원 식별값, 이후 선택한 방문안과 계산 조건(사업 분야·품목, 적용 환경, 목적, 일정·제외 시간, 패스·예산, 선택 기업·발표). 이전 설문 원문과 최초 추천은 보내지 않습니다.'
+        : '회원 식별값, 기업명·사업 분야·품목, 적용 환경, 참관 인원·업무·경험, 방문 목적과 직접 작성한 문장, 일정·제외 시간, 패스·예산, 선택 기업·발표를 수집합니다. 추천 확인 시 설문과 최초 추천을, 방문안 선택 시 변경한 조건과 선택안을 회원 계정에 기록합니다.',
+      legacy ? ' 이전 방문안에는 당시 입력한 사업 역할이 포함될 수 있습니다.' : ''),
+    h('p', null, h('strong', null, '보유·이용 기간'), h('b', null, attribute('retention'))),
+    h('p', null, h('strong', null, '동의 거부·철회'),
+      '동의하지 않아도 모든 추천을 이용할 수 있습니다. 하단 이용 안내에서 이 탭의 이후 전달을 중단할 수 있습니다. 이미 전달한 기록의 이용 중단이나 삭제는 BNP에 요청하십시오.'),
   );
 }
 
@@ -409,11 +403,11 @@ export function reviewConsent() {
         h(
           'span',
           null,
-          '[선택] 방문 계획 검토와 상담 준비를 위해 설문과 추천·선택 방문안을 BNP에 전달합니다.',
+          '[선택] 맞춤 상담을 위해 설문과 방문안을 BNP와 공유합니다.',
         ),
       ),
       scope ? notice : null,
-      h('details', null, h('summary', null, '전달 항목과 보유 기간'), terms(false)),
+      h('details', null, h('summary', null, '개인정보 수집·이용 안내'), terms(false)),
     ),
   };
 }

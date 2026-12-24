@@ -111,6 +111,11 @@ try {
         await find('[name=category-1][value="1|224"]').first().check();
       }
       await click('다음 단계 · 방문 조건');
+      await find('#must-search').waitFor();
+      assert.deepEqual(await find('#must-search').evaluate(el => [
+        getComputedStyle(el.closest('.question-row')).borderBottomWidth,
+        getComputedStyle(el.closest('form').querySelector('.ux-form-actions')).borderTopWidth,
+      ]), ['0px', '1px']);
       if (technical || paid) await find('[name=days][value="2027-01-06"]').check();
       await find('[name=days][value="2027-01-07"]').check();
       await find('[name=held][value=' + (technical?'standard':'none') + ']').check();
@@ -130,12 +135,18 @@ try {
       }
       await click('입력 내용 확인');
       await check('review');
+      assert.equal(await find('.visit-preparation').count(), 0);
+      assert.match(await find('.registration-note').innerText(), /만 18세/);
+      assert.match(await find('.registration-note a').getAttribute('href'), /^https:\/\/www\.ces\.tech\//);
+      assert.doesNotMatch(await find('main').innerText(), /1인 정가|전시 개장 전|전시 09:00/);
       const consent = find('#record-consent');
       assert.equal(await consent.count(), recorded && !paid ? 1 : 0);
       if (recorded && !paid) assert.ok(!await consent.isChecked());
       await click('추천 방문안 보기');
       await find('.pc-stop').first().waitFor();
       await check('recommended');
+      assert.match(await find('.route-day[aria-label="2027-01-07"] > h2').textContent(), /전시 09:00–18:00/);
+      if (technical || paid) assert.match(await find('.route-day[aria-label="2027-01-06"] > h2').textContent(), /전시 10:00–18:00/);
       if (width === 1440) {
         await page.reload();
         await click('내 방문안');

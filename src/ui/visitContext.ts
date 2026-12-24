@@ -101,6 +101,9 @@ export function contextRows(v?:VisitContext, blocked:BlockedTime[]=[]):[string,s
   return rows;
 }
 export function preparation(date:string, days:Window[]) {
+  if (imweb) return h('div', {class:'registration-note'},
+    h('span', null, 'CES 일반 참관은 만 18세 이상 소비자 기술 업계 종사자만 신청할 수 있습니다.'),
+    sourceLink('CES 등록 안내 ↗', passFacts.passSource));
   const tier=passFacts.tiers.find(t=>(!t.from||t.from<=date)&&date<=t.until);
   return h('section',{class:'visit-preparation'},
     h('h2',null,'등록 전 확인사항'),

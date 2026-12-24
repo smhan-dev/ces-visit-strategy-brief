@@ -1,3 +1,4 @@
+import { exhibitHours } from '../events/ces2027/visitFacts.js';
 import { printPlan } from './printPlan.js';
 import { CES_DATASET } from '../events/ces2027/program.js';
 import { courseNames, coursePreview } from '../events/ces2027/courses.js';
@@ -44,6 +45,11 @@ import { moneyNode } from './shared.js';
 
 type Trip = ReturnType<typeof planCesRequest>;
 type Plan = Trip['plans'][number];
+
+function dayHours(date: string) {
+  const hours = exhibitHours.find(row => row.date === date);
+  return hours ? '전시 ' + hours.start + '–' + hours.end : '전시 개장 전 · 행사별 참가 자격 확인';
+}
 
 function priceParts(price: PassPlanPrice) {
   if (price.knownLower === null) {
@@ -911,7 +917,7 @@ export function multiDayResult(
               null,
               d.availStart === '00:00' && d.availEnd === '23:59' ? '종일' : d.availStart + '–' + d.availEnd,
             ),
-            h('small', null, '라스베이거스 현지 시각'),
+            h('small', null, imweb ? dayHours(d.date) + ' · 현지 시각' : '라스베이거스 현지 시각'),
           ),
           final && d.stops.some(stop => stop.movement?.status === 'unknown')
             ? note('이동시간 확인 필요 · 일정에 반영한 이동 여유는 실제 소요시간과 다를 수 있습니다.')

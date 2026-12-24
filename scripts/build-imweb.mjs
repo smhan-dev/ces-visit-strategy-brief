@@ -17,19 +17,28 @@ const rawCss = ['app.css', ...files].map(f => readFileSync('src/styles/' + f, 'u
 .shell.customer-shell .site-header.intro-header .product {border-color:var(--line);color:#555}
 .planner-context .text-action {color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 .final-cover:not(:has(figure)) {grid-template-columns:1fr}
-.record-opt{font-size:15px;line-height:1.55;padding:4px 0}
-.record-opt label{display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+[data-questions=conditions]>.question-row:last-child{border-bottom:0;padding-bottom:0}
+.registration-note{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;font-size:15px;line-height:1.6;color:#484848;padding-top:18px}
+.registration-note .src-link{display:inline-flex;align-items:center;font-size:inherit;min-height:44px}
+.record-opt{font-size:15px;line-height:1.55;padding:12px 0 0}
+@media(max-width:600px){.registration-note{font-size:14px}.record-opt{padding:10px 0 16px}}
+.record-opt label{min-height:30px;display:flex;gap:10px;cursor:pointer;align-items:flex-start}
 .record-opt input{flex:none;width:19px;height:19px;margin:2px 0;accent-color:var(--ink)}
 .record-opt details{margin-left:29px;font-size:14px;color:#555}
 .record-opt summary,.record-controls summary{cursor:pointer;padding:10px 0}
 .record-terms{max-width:60ch;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.record-terms p{margin:0 0 8px}
+.record-terms p{margin:0 0 10px}
+.record-terms strong{display:block;margin-bottom:2px;color:var(--ink)}
+.record-terms b{color:var(--ink);font-size:1.1em}
+.record-opt .record-terms{background:#f6f6f4;padding:16px 18px}
+.record-terms p:last-child{margin:0}
 .record-status:not(:empty){display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;color:#8c3007;background:#fff8ef}
 .record-controls button,.record-status button{color:inherit;text-decoration:underline}
 #app[hidden]{display:none!important}
 .record-frame {position:absolute;left:-9999px;top:0;width:360px;height:600px;border:0}
 .record-frame.record-captcha {position:static;display:block;width:100%;max-width:720px;margin:16px auto;border:1px solid var(--line)}
 @media screen and (min-width:601px) {
+  [data-questions=conditions]>.question-row+.ux-expand{border-top:0;margin-top:0}
   .phone-export {border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
   .phone-export summary {cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
   .phone-export>div {display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
