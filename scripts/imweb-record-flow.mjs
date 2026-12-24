@@ -56,12 +56,16 @@ async function site(options = {}) {
     const path = new URL(req.url, 'http://x').pathname;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     if (path === '/ces-planner' && req.headers['sec-fetch-dest'] === 'empty') {
+      s.checks = (s.checks ?? 0) + 1;
+      if (s.holdCheck) await s.holdCheck;
       if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
+      if (s.mode === 'unauthorized') return res.writeHead(401).end('unauthorized');
       if (s.mode === 'forbidden') return res.writeHead(403).end('forbidden');
       return res.end(s.mode === 'unreadable' ? '<!DOCTYPE html>no member data' : globals(s.member));
     }
     if (path === '/ces-planner') {
       if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
+      if (['unauthorized', 'forbidden'].includes(s.mode)) return res.end('<p id="denied">접근 제한</p>');
       return res.end(`<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
         ${s.member === null ? '' : globals(s.member)}<a id="logout" href="/logout.cm?back_url=x">로그아웃</a>${s.widget ?? configured}`);
     }
@@ -76,8 +80,12 @@ async function site(options = {}) {
       const fields = names
         .filter((n) => !(s.mode === 'missing' && n === '원본 자료'))
         .map(
-          (n, i) =>
-            `<div class="form-group" id="textarea_${i}"><label>${n}<i class="icon-required"></i></label><textarea name="textarea_${i}"></textarea></div>`,
+          (n, i) => {
+            const field = i < 4 && s.shortFields
+              ? `<input name="textarea_${i}">`
+              : `<textarea name="textarea_${i}"></textarea>`;
+            return `<div class="form-group" id="textarea_${i}"><label>${n}<i class="icon-required"></i></label>${field}</div>`;
+          },
         )
         .join('');
       return res.end(`<!DOCTYPE html>${globals(s.member)}${formScripts}
@@ -108,6 +116,7 @@ async function site(options = {}) {
         writer: s.member,
         ...Object.fromEntries(names.map((n, i) => [n, data.get('textarea_' + i)])),
       });
+      if (s.holdReply) await s.holdReply;
       return reply({ msg: 'SUCCESS', form_add_end_msg: '', form_url_data: { form_url: '' } });
     }
     res.end('<!DOCTYPE html>login');
@@ -118,7 +127,44 @@ async function site(options = {}) {
   return s;
 }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH,
+  ignoreDefaultArgs: ['--disable-back-forward-cache'],
+});
+
+// Observe a real cache restoration, not a reload or a synthetic pageshow. Inspect the
+// restored iframe through its parent because automation frame handles may be stale.
+async function restore(s, page) {
+  const before = s.checks ?? 0;
+  const seen = await page.evaluate(() => {
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) window.restores = (window.restores ?? 0) + 1;
+    }, { once: true });
+    const link = document.createElement('a');
+    link.id = 'away';
+    link.href = '/away';
+    link.textContent = '다른 페이지';
+    document.body.prepend(link);
+    return window.restores ?? 0;
+  });
+  await page.locator('#away').first().click();
+  await page.waitForURL('**/away');
+  s.holdCheck = new Promise(resolve => { s.release = resolve; });
+  await page.goBack({ waitUntil: 'commit' });
+  await page.waitForFunction(n => window.restores === n + 1, seen);
+  const end = Date.now() + 3000;
+  while (s.checks === before || s.checks === undefined) {
+    assert.ok(Date.now() < end, '복원 시 회원 확인이 필요합니다.');
+    await page.waitForTimeout(30);
+  }
+  assert.ok(await page.evaluate(() => {
+    document.getElementById('away').remove();
+    const app = document.querySelector('iframe').contentDocument.getElementById('app');
+    return app.hidden && app.inert;
+  }));
+  s.release();
+  s.holdCheck = undefined;
+}
 async function open(s, width = 1280) {
   const page = await browser.newPage({
     viewport: { width, height: 900 },
@@ -518,7 +564,7 @@ const cases = [
       await t.page.waitForURL(/logout/);
       assert.ok(!(await t.stored()));
       s.member = 'virtual-b';
-      await t.page.goBack();
+      await t.page.goBack({ waitUntil: 'commit' });
       await t.$('[name=goal-0]').first().waitFor();
       assert.ok(!(await t.stored()));
       await t.company('가상기업 갑');
@@ -662,6 +708,59 @@ const cases = [
     },
   ],
   [
+    '실제 뒤로 가기를 반복해도 확인 후에만 열리고, 통신 오류는 다시 확인할 수 있습니다',
+    async (s, t) => {
+      await t.company('가상기업 갑');
+      const visible = () => t.page.waitForFunction(() =>
+        document.querySelector('iframe')?.contentDocument?.getElementById('app')?.hidden === false);
+      for (let i = 0; i < 2; i++) {
+        await restore(s, t.page);
+        await visible();
+        assert.ok(await t.stored());
+      }
+      s.mode = 'unreadable';
+      await restore(s, t.page);
+      await t.page.waitForFunction(() =>
+        document.querySelector('iframe')?.contentDocument?.body.innerText.includes('다시 확인'));
+      s.mode = 'ok';
+      await t.page.evaluate(() => document.querySelector('iframe').contentDocument.querySelector('body > [role=status] button').click());
+      await visible();
+      assert.ok(await t.stored());
+      assert.equal(s.formLoads ?? 0, 0);
+    },
+  ],
+  ...['unauthorized', 'forbidden', 'guest', 'changed'].map((mode, i) => [
+    '뒤로 가기 복원 중 이전 자료 삭제 · ' + ['401', '403', '로그아웃', '회원 변경'][i],
+    async (s, t) => {
+      await t.company('가상기업 갑');
+      assert.ok(await t.stored());
+      s.mode = mode;
+      if (mode === 'guest' || mode === 'changed') s.member = mode === 'guest' ? '' : 'virtual-b';
+      await restore(s, t.page);
+      await t.page.waitForFunction(() => document.getElementById('denied') ||
+        (!window.restores && document.querySelector('iframe')?.contentDocument?.querySelector('#app h1')));
+      assert.ok(!(await t.stored()));
+      assert.equal(s.posts, 0);
+    },
+  ]),
+  [
+    '제출 직후 응답 대기 중 창을 전환하거나 새로고침해도 자동으로 중복 제출하지 않습니다',
+    async (s, t) => {
+      s.holdReply = new Promise(resolve => { s.release = resolve; });
+      await t.purpose();
+      await t.review();
+      await t.recommend();
+      await t.until(1);
+      await t.back();
+      await t.status('전달 여부');
+      s.release();
+      await t.page.reload();
+      await t.status('전달 여부');
+      assert.equal(await t.$('.record-frame').count(), 0);
+      assert.equal(s.posts, 1);
+    },
+  ],
+  [
     '복귀 확인에서 로그인 이동이나 접근 거부 응답이면 이전 자료를 지우고 다시 엽니다',
     async (s, t) => {
       await t.company('가상기업 갑');
@@ -683,6 +782,7 @@ const cases = [
       await t.click('조건 수정');
       await t.review('2027-01-06');
       assert.ok(!(await t.$('#record-consent').isChecked()));
+      assert.match(await t.$('#record-scope').innerText(), /선택한 방문안과 계산 조건만/);
       await t.recommend(false);
       assert.equal(s.posts, 0);
       await t.choose();
@@ -702,7 +802,9 @@ const cases = [
       await t.click('조건 수정');
       await t.review('2027-01-06');
       await t.$('#record-consent').uncheck();
+      assert.match(await t.$('#record-scope').innerText(), /다시 계산하면/);
       await t.$('#record-consent').check();
+      assert.ok(!(await t.$('#record-scope').isVisible()));
       await t.recommend();
       await t.choose();
       await t.until(2);
@@ -782,15 +884,17 @@ const cases = [
     },
   ],
   [
-    '응답 본문이 문자열 JSON으로만 와도 전달 완료로 처리합니다',
+    '단답형 필드에 유형 표시가 없고 응답이 문자열 JSON이어도 전달 완료로 처리합니다',
     async (s, t) => {
       await t.purpose();
       await t.review();
       await t.recommend();
       await t.until(1);
+      await t.$('.record-frame').waitFor({ state: 'detached' });
+      assert.ok(names.every(name => s.records[0][name]));
       assert.equal(await t.$('.record-status [role=alert]').count(), 0);
     },
-    { mode: 'text-json' },
+    { mode: 'text-json', shortFields: true },
   ],
   ...[{ member: '' }, { member: null }, { widget: configured.replace(/ data-record="[^"]*"/, '') }].map(
     (options, i) => [

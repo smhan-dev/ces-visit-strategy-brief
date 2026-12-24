@@ -84,6 +84,7 @@ export function resetRecord() {
   storageFailed = false;
   const checkbox = document.querySelector<HTMLInputElement>('#record-consent');
   if (checkbox) checkbox.checked = false;
+  document.getElementById('record-scope')?.remove();
   refreshStatus();
 }
 
@@ -374,12 +375,25 @@ function terms(late: boolean) {
 
 export function reviewConsent() {
   if (!recording()) return null;
+  const scope = state()?.scope;
   const input = h('input', {
     id: 'record-consent',
     type: 'checkbox',
     autocomplete: 'off',
-    checked: state()?.scope === 'survey',
+    checked: scope === 'survey',
   });
+  const notice = h('p', { id: 'record-scope', role: 'status', class: 'ux-hint' });
+  const explain = () => {
+    const current = state()?.scope;
+    notice.hidden = input.checked || !current;
+    notice.textContent = current === 'choice'
+      ? '앞서 동의한 대로 선택한 방문안과 계산 조건만 전달합니다. 하단 이용 안내에서 동의를 철회할 수 있습니다.'
+      : '다시 계산하면 이후 기록 전달이 중단됩니다. 즉시 중단하려면 하단 이용 안내에서 동의를 철회하십시오.';
+  };
+  if (scope) {
+    input.addEventListener('change', explain);
+    explain();
+  }
   return {
     input,
     node: h(
@@ -395,6 +409,7 @@ export function reviewConsent() {
           '[선택] 방문 계획 검토와 상담 준비를 위해 설문과 추천·선택 방문안을 BNP에 전달합니다.',
         ),
       ),
+      scope ? notice : null,
       h('details', null, h('summary', null, '전달 항목과 보유 기간'), terms(false)),
     ),
   };

@@ -63,6 +63,7 @@ async function signedInMember(signal: AbortSignal) {
 
 export function watchMember(pause: () => void, resume?: () => void) {
   if (!owner) return;
+  const ownerKey = marker(owner);
   const host = window.parent;
   const root = document.getElementById('app')!;
   const message = h('div', { class: 'wrap', role: 'status', hidden: true });
@@ -82,7 +83,8 @@ export function watchMember(pause: () => void, resume?: () => void) {
   }
   function leave() {
     lock();
-    forgetWidgetCustomer();
+    // An older page restored from history must not clear a newer member's draft.
+    if (read('member') === ownerKey) forgetWidgetCustomer();
     root.replaceChildren();
     host.location.reload();
   }
@@ -105,7 +107,8 @@ export function watchMember(pause: () => void, resume?: () => void) {
       );
       return;
     }
-    if (now !== owner || member() !== owner) return leave();
+    if (now !== owner || member() !== owner || read('member') !== ownerKey || !root.hasChildNodes())
+      return leave();
     locked = false;
     root.hidden = root.inert = false;
     message.hidden = true;
@@ -119,11 +122,11 @@ export function watchMember(pause: () => void, resume?: () => void) {
   };
   host.addEventListener('pagehide', lock, opts);
   host.addEventListener('pageshow', (e) => {
-    if (e.persisted) void verify();
+    if (e.persisted) recover();
   }, opts);
   host.document.addEventListener('visibilitychange', () => {
-    if (host.document.visibilityState === 'visible') void verify();
-    else lock();
+    if (host.document.visibilityState !== 'visible') lock();
+    else if (!check) void verify();
   }, opts);
   // Switching between side-by-side browser windows may not change visibility.
   host.addEventListener('blur', () => {
@@ -145,8 +148,10 @@ export function watchMember(pause: () => void, resume?: () => void) {
     },
     { capture: true, signal: listeners.signal },
   );
-  window.addEventListener('pagehide', () => {
+  window.addEventListener('pagehide', (event) => {
+    // A cached iframe keeps this document. The parent still needs its restore listeners.
+    if (event.persisted) return;
     check?.abort();
     listeners.abort();
-  }, { once: true });
+  }, opts);
 }

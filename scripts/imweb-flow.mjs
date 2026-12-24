@@ -146,6 +146,20 @@ try {
       assert.equal(await link.count(), contact ? 1 : 0);
       if (contact) assert.ok((await link.getAttribute('href')) === new URL(contact).href);
       await check('final');
+      if (width === 320) {
+        // Some in-app browsers throw on window.open instead of returning null.
+        await find('body').evaluate(() => {
+          const print = window.print, open = window.open;
+          window.open = () => { throw new DOMException('Popup blocked'); };
+          window.print = () => {
+            document.body.dataset.inlinePrint = 'yes';
+            window.open = open;
+            window.print = print;
+          };
+        });
+        await click('인쇄 / PDF 저장');
+        assert.equal(await find('body').getAttribute('data-inline-print'), 'yes');
+      }
       // Capture the native dialog request and render the same document with Chrome's PDF backend.
       await find('body').evaluate(el => {
         const win = el.ownerDocument.defaultView;

@@ -11,12 +11,9 @@ export function contactLink() {
 export function printWidgetPlan() {
   const plan = document.querySelector('.print-plan');
   if (!plan) return;
-  const preview = window.open('', '_blank');
-  if (!preview) {
-    window.print();
-    return;
-  }
   try {
+    const preview = window.open('', '_blank');
+    if (!preview) return window.print();
     preview.opener = null;
     const doc = preview.document;
     doc.documentElement.lang = 'ko';
