@@ -194,6 +194,15 @@ async function open(s, width = 1280) {
     while (s.records.length < count && Date.now() < end) await page.waitForTimeout(50);
     assert.equal(s.records.length, count);
   };
+  async function begin() {
+    await $('#edition-name').waitFor();
+    assert.equal(await $('#record-consent, [name=goal-0]').count(), 0);
+    await click('방문 계획 신청');
+    assert.equal(await $('#company').inputValue(), '');
+    await $('#company').fill('시험 기업');
+    await click('방문 목적 입력');
+    await $('[name=goal-0]').first().waitFor();
+  }
   async function company(name) {
     await click('기업 정보 설정');
     await $('#company').fill(name);
@@ -228,7 +237,7 @@ async function open(s, width = 1280) {
   async function clear() {
     await click('입력 지우기');
     await $('#clear-confirm .reset-accept').click();
-    await $('[name=goal-0]').first().waitFor();
+    await $('#edition-name').waitFor();
   }
   async function consentLater() {
     await footer();
@@ -244,6 +253,7 @@ async function open(s, width = 1280) {
     click,
     status,
     until,
+    begin,
     company,
     purpose,
     review,
@@ -263,7 +273,7 @@ async function run(name, test, options = {}) {
   let t;
   try {
     t = await open(s, options.width);
-    await t.$('[name=goal-0]').first().waitFor();
+    await t.begin();
     assert.equal(await t.$('.record-consent-page, #record-consent, .record-option').count(), 0);
     await test(s, t);
     assert.deepEqual(t.errors, []);
@@ -354,13 +364,14 @@ const cases = [
       await t.$('.step-toggle').click();
       await t.click('방문 목적');
       await t.clear();
+      await t.begin();
       await t.purpose();
       await t.review();
       assert.ok(!(await t.$('#record-consent').isChecked()));
       await t.recommend();
       await t.until(3);
       assert.notEqual(s.records[2]['기록 번호'], b['기록 번호']);
-      assert.equal(s.records[2]['기업명'], '미입력');
+      assert.equal(s.records[2]['기업명'], '시험 기업');
     },
     { width: 390 },
   ],
@@ -431,7 +442,7 @@ const cases = [
       assert.ok(!(await t.stored()));
       assert.equal(s.records.length, 0);
       await t.page.reload();
-      await t.$('[name=goal-0]').first().waitFor();
+      await t.$('#edition-name').waitFor();
       assert.equal(s.posts, 1);
     },
     { mode: 'captcha' },
@@ -447,15 +458,16 @@ const cases = [
       s.member = 'virtual-b';
       s.mode = 'ok';
       await t.page.reload();
-      await t.$('[name=goal-0]').first().waitFor();
+      await t.$('#edition-name').waitFor();
       assert.ok(!(await t.stored()));
+      await t.begin();
       await t.purpose();
       await t.review();
       assert.ok(!(await t.$('#record-consent').isChecked()));
       await t.recommend();
       await t.until(1);
       assert.equal(s.records[0].writer, 'virtual-b');
-      assert.equal(s.records[0]['기업명'], '미입력');
+      assert.equal(s.records[0]['기업명'], '시험 기업');
     },
     { mode: 'fail' },
   ],
@@ -536,7 +548,7 @@ const cases = [
       await t.$('#app').waitFor({ state: 'visible' });
       s.member = 'virtual-b';
       await Promise.all([t.page.waitForNavigation(), t.back()]);
-      await t.$('[name=goal-0]').first().waitFor();
+      await t.$('#edition-name').waitFor();
       assert.ok(!(await t.stored()));
       assert.ok(!(await t.$('main').innerText()).includes('가상기업 갑'));
     },
@@ -565,8 +577,9 @@ const cases = [
       assert.ok(!(await t.stored()));
       s.member = 'virtual-b';
       await t.page.goBack({ waitUntil: 'commit' });
-      await t.$('[name=goal-0]').first().waitFor();
+      await t.$('#edition-name').waitFor();
       assert.ok(!(await t.stored()));
+      await t.begin();
       await t.company('가상기업 갑');
       await t.page.evaluate(() => {
         document.cookie = '_imweb_login_state=N';
@@ -581,7 +594,7 @@ const cases = [
       await t.company('가상기업 갑');
       await t.page.evaluate(() => sessionStorage.removeItem('bnp.imweb.ces27.member'));
       await t.page.reload();
-      await t.$('[name=goal-0]').first().waitFor();
+      await t.$('#edition-name').waitFor();
       assert.ok(!(await t.stored()));
     },
   ],

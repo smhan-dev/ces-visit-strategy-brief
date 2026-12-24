@@ -109,7 +109,7 @@ function footer(path: string) {
               { class: 'event-sources', 'aria-label': 'CES 공식 자료' },
               links.map((link) => sourceLink(link.label, link.href)),
             ),
-            !imweb && h(
+            h(
               'p',
               null,
               '사진 · ',
@@ -182,13 +182,13 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
           },
           h('span', { class: 'wordmark' }, BRAND.operatorName),
           intro
-            ? h('span', { class: 'product' }, 'CES 2027')
+            ? (!imweb || path !== '/') && h('span', { class: 'product' }, 'CES 2027')
             : h('span', { class: 'product' }, operator ? (serverMode ? 'CES 운영 관리' : 'CES 운영자 미리보기') : BRAND.productName),
         ),
         intro
           ? h('nav', { class: 'intro-links', 'aria-label': '참관 안내' },
               imweb && path === '/' && isSubmitted() ? h('a', { href: appHref(savedPlan() ? '/plan' : '/recommend'), 'data-link': true }, '내 방문안') : null,
-              path === '/program' ? h('a', { href: appHref('/'), 'data-link': true }, imweb ? '방문 목적' : '행사 소개')
+              path === '/program' ? h('a', { href: appHref('/'), 'data-link': true }, '행사 소개')
                 : h('a', { href: appHref('/program'), 'data-link': true }, '전체 일정'),
               path !== '/apply' && serverMode
                 ? h('a', { href: appHref('/apply'), 'data-link': true }, '신청 내역')

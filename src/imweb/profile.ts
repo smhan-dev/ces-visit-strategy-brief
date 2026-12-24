@@ -74,8 +74,8 @@ export const businessView: View = ctx => {
   function draw() {
     refreshItems();
     restoreFocus(() => fields.replaceChildren(
-      questionRow('기업 정보', '선택 사항입니다. 기업명은 방문안과 인쇄물에 표시합니다.',
-        textInput('company', '기업명', p.company, value => p.company = value, {required:false, maxLength:60}),
+      questionRow('기업 정보', '기업명은 방문안과 인쇄물에 표시합니다. 대표 품목을 정하지 않았다면 미정을 선택할 수 있습니다.',
+        textInput('company', '기업명', p.company, value => p.company = value, {pattern:'.*\\S.*', maxLength:60}),
         choice('sector', '사업 분야', sectors, b.sector, value => { b.sector = value; draw(); })),
       questionRow('사업 역할', '대표 품목과 관련해 귀사가 맡는 역할을 선택합니다.',
         group('복수 선택', picks('business-role', roles, b.roles, values => {
@@ -86,21 +86,21 @@ export const businessView: View = ctx => {
     ));
   }
   draw();
-  const back = () => ctx.navigate('/purpose');
+  const back = () => ctx.navigate(beforeCompany ? '/purpose' : '/');
   function submit(event: Event) {
     event.preventDefault();
     p.company = p.company.trim();
     if (!b.roles.length) b.roles = ['R15'];
     const businessChanged = beforeBusiness !== businessKey(b);
-    if (businessChanged) {
-      if (read('ces2027.answers') && !confirm('사업 분야·역할·대표 품목을 변경하면 기존 설문과 방문안을 초기화합니다. 변경하시겠습니까?')) return;
+    if (businessChanged && read('ces2027.answers')) {
+      if (!confirm('사업 분야·역할·대표 품목을 변경하면 기존 설문과 방문안을 초기화합니다. 변경하시겠습니까?')) return;
       resetCurrentPlan(cesVersion.editionId);
       write(key, p);
-    } else if (beforeCompany !== p.company) {
+    } else if (businessChanged || beforeCompany !== p.company) {
       write(key, p);
       if (read('draft.own')) saveDraft({ ...getDraft('own'), companyName: p.company }, 'own');
     }
-    back();
+    ctx.navigate('/purpose');
   }
   return {
     title: '기업 정보 설정',
@@ -108,7 +108,7 @@ export const businessView: View = ctx => {
       plannerHeading(h('h1',{class:'step-title'},'기업 정보 설정'), 'CES 2027',
         h('p',{class:'step-q'},'선택한 사업 분야와 품목을 방문 목적에 반영합니다.')),
       h('div',{class:'wrap survey-body'},h('form',{onsubmit:submit}, fields,
-        h('div',{class:'ux-form-actions'}, button('취소', back),
+        h('div',{class:'ux-form-actions'}, button(beforeCompany ? '취소' : '행사 소개', back),
           h('button',{class:'btn btn-primary',type:'submit'},'방문 목적 입력'))))),
   };
 };

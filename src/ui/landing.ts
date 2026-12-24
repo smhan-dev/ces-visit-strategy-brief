@@ -28,9 +28,9 @@ export interface EventIntroduction {
   example: { label: string; path: string };
 }
 
-export function eventLanding(event: EventIntroduction): View {
+export function eventLanding(event: EventIntroduction, widgetPhoto?: string): View {
   return () => {
-    const available = serverMode || demo();
+    const available = !!widgetPhoto || serverMode || demo();
     const photo = event.photo;
     const past = event.pastEdition;
     const year = event.name.match(/ \d{4}$/)?.[0] ?? '';
@@ -98,7 +98,7 @@ export function eventLanding(event: EventIntroduction): View {
                 'figure',
                 { class: 'event-figure' },
                 h('img', {
-                  src: appHref('/assets/images/' + photo.file),
+                  src: widgetPhoto ?? appHref('/assets/images/' + photo.file),
                   alt: photo.alt,
                   width: 1440,
                   height: 960,
@@ -131,7 +131,7 @@ export function eventLanding(event: EventIntroduction): View {
               available
                 ? h('a', { class: 'btn btn-primary', href: appHref('/apply'), 'data-link': true, 'aria-label': '방문 계획 신청' }, '방문 계획 신청')
                 : null,
-              h('a', { class: available ? undefined : 'btn btn-primary', 'aria-label': event.example.label, href: appHref(event.example.path), 'data-link': true }, event.example.label),
+              !widgetPhoto && h('a', { class: available ? undefined : 'btn btn-primary', 'aria-label': event.example.label, href: appHref(event.example.path), 'data-link': true }, event.example.label),
               available ? null : h('span', { class: 'ux-hint' }, '현재 온라인 신청을 받을 수 없습니다.'),
             ),
           ),

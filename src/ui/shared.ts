@@ -182,7 +182,7 @@ export function clearControl(ctx: ViewContext): HTMLElement {
         resetCurrentPlan(cesVersion.editionId);
         if (imweb && !example) forgetWidgetCustomer();
         flashMessage = example ? '예시를 초기화했습니다.' : '입력을 지웠습니다.';
-        ctx.navigate(imweb ? '/purpose' : getActiveSlot() === 'visit-example' ? '/visit-example' : '/brief');
+        ctx.navigate(imweb ? '/' : getActiveSlot() === 'visit-example' ? '/visit-example' : '/brief');
       } }, example ? '초기화' : '지우기')),
   );
   return h('div', { class: 'plan-tools no-print' }, trigger, dialog);

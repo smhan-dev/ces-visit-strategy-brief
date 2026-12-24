@@ -8,7 +8,7 @@ const { build, transform } = createRequire(import.meta.url)('esbuild');
 const result = await build({
   entryPoints: ['src/imweb/main.ts'], bundle: true, write: false, minify: true,
   platform: 'browser', target: 'es2022', format: 'iife', legalComments: 'none',
-  define: { __IMWEB__: 'true', 'import.meta.url': '""' }, charset: 'utf8', metafile: true,
+  define: { __IMWEB__: 'true', __IMWEB_PHOTO__: JSON.stringify('data:image/webp;base64,' + readFileSync('src/imweb/west-hall.webp').toString('base64')), 'import.meta.url': '""' }, charset: 'utf8', metafile: true,
 });
 if (Object.keys(result.metafile.inputs).some(name => /^(server|src\/operator)\//.test(name)))
   throw new Error('운영자 코드의 의존성을 확인하십시오.');

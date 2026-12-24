@@ -49,13 +49,16 @@ try {
     try {
       await find('h1').waitFor();
       assert.equal(await find('.record-consent-page').count(), 0);
-      await check('purpose');
+      await find('#edition-name').waitFor();
+      assert.equal(await find('[name=goal-0],#company').count(), 0);
+      await find('.event-figure img').evaluate(img => img.decode());
+      await check('intro');
       if (width === 1440) {
         await click('전체 일정');
         await find('#program-date').waitFor();
         await page.evaluate(() => history.back());
         await find('#program-date').waitFor({state:'detached'});
-        await find('[name=goal-0][value=general]').waitFor();
+        await find('#edition-name').waitFor();
         await page.evaluate(() => history.forward());
         await find('#program-date').waitFor();
         await click('전시사 명부 검색');
@@ -75,17 +78,26 @@ try {
         console.log('전시사 등록 번호·이름·순서 대조', all.length);
         await find('#directory-query').fill('dSPACE');
         await find('.directory-list a').first().waitFor();
-        await click('방문 목적');
+        await click('행사 소개');
       }
+      assert.equal(await find('.event-actions a').count(), 1);
+      await click('방문 계획 신청');
+      await find('#company').waitFor();
+      await check('company');
+      await find('#company').fill('  ');
+      await click('방문 목적 입력');
+      assert.ok(await find('#company').evaluate(el=>el.validity.patternMismatch));
+      await find('#company').fill('검수기업');
       const technical = width === 390;
       if (technical) {
-        await click('기업 정보 설정');
         await find('#company').fill('한빛센서');
         await find('#sector').selectOption('S04');
         await find('[name=business-role][value=R03]').check();
         await find('#item').selectOption('P028');
-        await click('방문 목적 입력');
       }
+      await click('방문 목적 입력');
+      await find('[name=goal-0]').first().waitFor();
+      await check('purpose');
       await find('[name=goal-0][value=' + (technical?'verify':'general') + ']').check();
       if (technical) {
         await click('방문 목적 추가');
@@ -230,20 +242,24 @@ try {
         await find('#program-date').selectOption('2027-01-08');
         await frame.getByRole('button',{name:'방문 계획에 담기'}).first().click();
         assert.equal(await find('.record-consent-page').count(), 0);
+        await find('#company').fill('일정 선택 기업');
+        await click('방문 목적 입력');
         await find('[name=goal-0][value=general]').waitFor();
         assert.match(await find('main').innerText(),/직접 선택한 활동/);
         await page.evaluate(() => history.back());
+        await find('#company').waitFor();
+        await page.evaluate(() => history.back());
         await find('#program-date').waitFor();
         await page.evaluate(() => history.back());
-        await find('[name=goal-0][value=general]').waitFor();
+        await find('#edition-name').waitFor();
         // In-app browsers that prohibit history writes must keep navigation inside the widget.
         await find('body').evaluate(() => {
           history.pushState = history.replaceState = () => {throw new DOMException('No History API')};
         });
         await click('전체 일정');
         await find('#program-date').waitFor();
-        await click('방문 목적');
-        await find('[name=goal-0][value=general]').waitFor();
+        await click('행사 소개');
+        await find('#edition-name').waitFor();
         assert.equal(page.url(), address);
       }
       assert.deepEqual(errors,[]);
