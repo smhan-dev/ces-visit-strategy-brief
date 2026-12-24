@@ -83,6 +83,12 @@ try {
       assert.equal(await find('.event-actions a').count(), 1);
       await click('방문 계획 신청');
       await find('#company').waitFor();
+      assert.equal(await find('[name=business-role]').count(), 0);
+      assert.equal(await find('.profile-fields .question-row').count(), 2);
+      assert.deepEqual(await find('.ux-form-actions').evaluate(actions => [
+        getComputedStyle(actions.previousElementSibling.lastElementChild).borderBottomWidth,
+        getComputedStyle(actions).borderTopWidth,
+      ]), ['0px','1px']);
       await check('company');
       await find('#company').fill('  ');
       await click('방문 목적 입력');
@@ -93,7 +99,6 @@ try {
         await find('#company').fill('한빛센서');
         await find('#sector').selectOption('S04');
         await find('[data-item="P028"]').click();
-        await find('[name=business-role][value=R03]').check();
         assert.equal(await find('#item-query').inputValue(), '차량용 센서');
       }
       await click('방문 목적 입력');

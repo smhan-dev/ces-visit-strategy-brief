@@ -10,6 +10,15 @@
 .item-picker .item-actions { column-gap:22px; row-gap:0; }
 .item-picker .item-actions button { background:none; border:0; color:#555; font-size:14px; text-decoration:underline; text-underline-offset:4px; padding:0; }
 .profile-edit span {color:white; font-size:16px; overflow-wrap:anywhere}
-.question-fields:has(#company) .ux-field + .ux-field { margin-top:18px; }
+.planner-form .profile-fields .question-fields > .ux-pair { margin-top:0; }
 .item-picker .item-actions button:hover { color:#9b3600; }
 .item-picker input:focus-visible { outline:2px solid #222; outline-offset:2px; }
+
+/* The action bar owns the single divider, including when docked on a phone. */
+.planner-form .profile-fields > .question-row:last-child { border-bottom:0; padding-bottom:0; }
+.planner-form .profile-fields { margin-bottom:0; }
+.planner-form .profile-fields + .ux-form-actions { margin-top:20px; }
+@media screen and (max-width:600px) and (min-height:521px) {
+  .planner-form .profile-fields + .ux-form-actions { margin-top:0; }
+  .planner-form .profile-fields > .question-row:last-child { padding-bottom:16px; }
+}

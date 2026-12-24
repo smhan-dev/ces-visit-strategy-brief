@@ -1,5 +1,6 @@
 import { imweb } from '../base.js';
 import { recordSurvey, reviewConsent } from '../imweb/record.js';
+import { menus } from '../data/profileMenus.js';
 import { suggestVisit } from '../data/visitSuggestions.js';
 import { contextRows, freshVisit, preparation, travelFields, validatedContext } from './visitContext.js';
 import { mustVisits, destinationLabel } from './visitIntake.js';
@@ -125,6 +126,7 @@ function aim(businessId: string, kind = '') {
     kind,
     standard: '',
     requiredUse: '',
+    explicitUse: imweb,
     businessId,
     item: '',
     role: '',
@@ -203,7 +205,20 @@ export function surveySummary() {
 }
 function businessOf(p: Profile, g: Aim) {
   const b = p.businesses.find((b) => b.id === g.businessId) ?? p.businesses[0]!;
-  return { ...b, item: b.otherItems.includes(g.item) ? g.item : b.item };
+  // Older drafts omit explicitUse. Keep their original role until the product or use changes.
+  return { ...b, item: b.otherItems.includes(g.item) ? g.item : b.item,
+    roles: imweb && g.explicitUse ? ['R15'] : b.roles };
+}
+
+function fieldSetting(goal: string, products: string[]) {
+  return ['explore', 'integrate', 'buy'].includes(goal) && products.some(id => c.fieldUseProducts.some(k => k === id));
+}
+
+function previousUse(b: Profile['businesses'][number], g: Aim) {
+  if (!imweb || g.explicitUse || g.requiredUse || !b.roles.some(r => r === 'R08' || r === 'R10') ||
+      !fieldSetting(g.goal, g.products) ||
+      ['undecided','unlisted'].includes(b.item)) return '';
+  return b.item;
 }
 function automatic(p: Profile, g: Aim) {
   const b = businessOf(p, g);
@@ -658,6 +673,7 @@ export const surveyView =
       const b = businessOf(p, g);
       const origin = p.businesses.find((b) => b.id === g.businessId)!;
       const set = (partial: Partial<Aim>) => {
+        if (imweb && ('products' in partial || 'custom' in partial || 'requiredUse' in partial)) g.explicitUse = true;
         if ('products' in partial || 'custom' in partial) {
           g.requiredUse = '';
           g.standard = '';
@@ -703,13 +719,21 @@ export const surveyView =
             .flatMap((cap) => cap.uses ?? []),
         ),
       ];
-      const canSpecifyUse = uses.length || chosen.some((id) => c.fieldUseProducts.some((p) => p === id));
-      const environments = Object.fromEntries(
-        [
-          ...uses,
-          ...p.businesses.flatMap((b) => [b.item, ...b.otherItems]).filter((id) => Object.hasOwn(items, id)),
-        ].map((value) => [useCode(value), useLabel(value)]),
-      );
+      const showSettings = fieldSetting(g.goal, chosen);
+      const currentUse = useCode(g.requiredUse || previousUse(b, g));
+      const settings = imweb
+        ? [
+            ...uses,
+            ...(showSettings ? ['P161', 'P053', 'P107'] : []),
+            ...(showSettings && (b.sector === 'S08' || menus.byFamily['생산물'].some(id => id === b.item))
+              ? menus.byFamily['생산물'] : []),
+            ...(showSettings && Object.values(menus.bySector).some(s => s['운영'].some(id => id === b.item))
+              ? [b.item] : []),
+            ...(currentUse ? [currentUse] : []),
+          ]
+        : [...uses, ...p.businesses.flatMap(b => [b.item, ...b.otherItems]).filter(id => Object.hasOwn(items, id))];
+      const environments = Object.fromEntries(settings.map(value => [useCode(value), useLabel(value)]));
+      const canSpecifyUse = imweb ? settings.length > 0 : uses.length || chosen.some(id => c.fieldUseProducts.some(k => k === id));
 
       const ideas=h('div',{class:'visit-ideas'});
       const refreshIdeas=()=>{
@@ -794,7 +818,7 @@ export const surveyView =
               (id) => set({ item: id, products: [], custom: false, undecided: false, role: '' }),
             )
           : null,
-        needsProduct && origin.otherItems.length && b.roles.length > 1
+        !imweb && needsProduct && origin.otherItems.length && b.roles.length > 1
           ? choice(
               'role-' + i,
               '이 품목에서 맡는 역할',
@@ -858,11 +882,11 @@ export const surveyView =
         canSpecifyUse
           ? choice(
               'use-' + i,
-              fieldLabel('제품 사용 환경', '선택'),
+              fieldLabel(imweb ? '적용 환경' : '제품 사용 환경', '선택'),
               environments,
-              useCode(g.requiredUse ?? ''),
+              currentUse,
               (v) => set({ requiredUse: v }),
-              imweb ? '기업 정보 기준' : '신청 정보 기준',
+              imweb ? '환경 제한 없음' : '신청 정보 기준',
               false,
             )
           : null,
@@ -907,7 +931,7 @@ export const surveyView =
           ...(v.products??[]).map(k=>products[k]), g.undecided?'제품 미정':'',
           ...(fields?.topics??v.topics??[]).filter(k=>!fields||!Object.hasOwn(c.filters,k)).map(k=>'발표 · '+topicLabels[k]),
           ...(fields?.categoryIds??v.categories??[]).map(k=>'전시 · '+categories[k]),
-          ...(v.markets??[]),g.marketFree?'지역 제한 없음':'',v.standard,useLabel(v.requiredUse)
+          ...(v.markets??[]),g.marketFree?'지역 제한 없음':'',v.standard,useLabel(v.requiredUse || previousUse(businessOf(p,g),g))
         ].filter(Boolean).join(' · ')];
       });
       const days=daysFor(a);
@@ -938,7 +962,7 @@ export const surveyView =
       const rows = Array.from(body.querySelectorAll('dl.intake-review dt'),
         dt => dt.textContent + ' · ' + dt.nextElementSibling?.textContent);
       recordSurvey(consent.input.checked, [
-        '사업 · ' + [sectors[b.sector], items[b.item], ...b.roles.map(r => roles[r])].filter(Boolean).join(' · '),
+        '사업 분야 · ' + sectors[b.sector],
         ...rows,
       ].join('\n'));
     }

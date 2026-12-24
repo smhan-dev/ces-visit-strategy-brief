@@ -199,6 +199,7 @@ async function open(s, width = 1280) {
     assert.equal(await $('#record-consent, [name=goal-0]').count(), 0);
     await click('방문 계획 신청');
     assert.equal(await $('#company').inputValue(), '');
+    assert.equal(await $('[name=business-role]').count(), 0);
     await $('#company').fill('시험 기업');
     await click('방문 목적 입력');
     await $('[name=goal-0]').first().waitFor();
@@ -286,6 +287,38 @@ async function run(name, test, options = {}) {
 }
 
 const cases = [
+  [
+    '전반 참관에는 환경 질문이 없고 로봇 도입에만 선택한 창고 조건을 적용합니다',
+    async (s, t) => {
+      await t.$('[name=goal-0][value=general]').check();
+      assert.equal(await t.$('#use-0, #role-0').count(), 0);
+      await t.$('[name=goal-0][value=source]').check();
+      assert.equal(await t.$('#use-0').count(), 0);
+      const robots = t.$('[name=target-0][value="physical-ai"]');
+      if (!(await robots.count())) await t.click('탐색할 제품·기술 전체 보기 · 검색');
+      await robots.check();
+      assert.equal(await t.$('#use-0').inputValue(), '');
+      await t.$('#use-0').selectOption('P161');
+      await t.click('다음 단계 · 방문 조건');
+      await t.review();
+      assert.match(await t.$('main').innerText(), /창고 운영/);
+      await t.recommend();
+      await t.until(1);
+      const record = JSON.parse(s.records[0]['원본 자료']);
+      assert.deepEqual(record.first.request.primary.business.roles, ['R15']);
+      assert.equal(record.first.request.primary.requiredUse, 'P161');
+      assert.doesNotMatch(s.records[0]['설문 내용'], /사업 역할|사업 분야 · 기타 · 기타/);
+      assert.match(s.records[0]['최초 추천 결과'], /창고/);
+      assert.deepEqual(await verifyRecord(record), []);
+      await t.click('방문 목적');
+      assert.equal(await t.$('#use-0').inputValue(), 'P161');
+      await t.$('[name=goal-0][value=general]').check();
+      assert.equal(await t.$('#use-0').count(), 0);
+      await t.click('다음 단계 · 방문 조건');
+      await t.review();
+      assert.doesNotMatch(await t.$('main').innerText(), /창고 운영/);
+    },
+  ],
   ...[
     ['차량용 센서', 'P028', 'vehicle-sensor', 'dSPACE', 390],
     ['의료기기', 'P094', 'medical-device-testing', 'Intertek', 1280],
@@ -299,7 +332,6 @@ const cases = [
       await search.press('Enter');
       assert.equal(await search.inputValue(), name);
       assert.equal(await t.$('.item-options button').count(), 0);
-      await t.$('[name=business-role][value=R01]').check();
       await t.click('방문 목적 입력');
       await t.$('[name=goal-0][value=verify]').check();
       assert.match(await t.$('.ux-summary').first().innerText(), /시험 대상/);
@@ -709,7 +741,6 @@ const cases = [
       await t.click('기업 정보 설정');
       await t.$('#company').fill('가상기업 을');
       await t.$('#sector').selectOption('S04');
-      await t.$('[name=business-role][value=R03]').check();
       await t.$('[data-item="P028"]').click();
       await t.click('방문 목적 입력');
       await t.purpose();
