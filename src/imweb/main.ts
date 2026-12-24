@@ -1,6 +1,5 @@
+import { h } from '../ui/dom.js';
 import { createRouter, type View } from '../router.js';
-import { cesIntroduction } from '../events/ces2027/introduction.js';
-import { eventLanding } from '../ui/landing.js';
 import { isSubmitted, setActiveSlot } from '../store.js';
 import { layout } from '../ui/layout.js';
 import { surveyView } from '../ui/survey.js';
@@ -12,36 +11,45 @@ import { businessView, widgetProfile } from './profile.js';
 import { separateMembers, watchMember } from './member.js';
 import { pauseDelivery, resumeDelivery, resetRecord } from './record.js';
 
-separateMembers();
-window.addEventListener('ces-plan-reset', resetRecord);
-watchMember(pauseDelivery, () => resumeDelivery());
-setActiveSlot('own');
-declare const __IMWEB_PHOTO__: string;
-const intro = withCurrentEdition(eventLanding(cesIntroduction, __IMWEB_PHOTO__));
-// Older saved plans can be reopened even if they predate the company step.
-const needsCompany = () => !isSubmitted() && !widgetProfile().company.trim();
-function surveyStep(purpose: boolean): View {
-  const form = surveyView(purpose);
-  return withCurrentEdition(ctx => {
-    if (!purpose) addSelectedSession();
-    if (needsCompany())
-      return { title: '기업 정보 설정', node: document.createElement('div'), afterMount: () => ctx.navigate('/apply', true) };
-    return form(ctx);
-  });
+const root = document.getElementById('app')!;
+if (separateMembers()) {
+  start();
+} else {
+  root.replaceChildren(h('section', {class:'wrap pc-page'},
+    h('h1', {id:'member-required'}, '회원 확인이 필요합니다'),
+    h('p', null, '로그인과 CES 이용 승인 상태를 확인한 뒤 다시 접속하십시오.')));
 }
-const routes: Record<string, View> = {
-  '/': intro,
-  '/apply': businessView,
-  '/purpose': surveyStep(true),
-  '/program': programView,
-  '/brief': surveyStep(false),
-  '/review': withCurrentEdition(surveyView(false, true)),
-  '/recommend': withCurrentEdition(recommendView),
-  '/routes': withCurrentEdition(recommendView),
-  '/booths': withCurrentEdition(visitEditor),
-  '/compare': withCurrentEdition(compareView),
-  '/plan': withCurrentEdition(finalView),
-};
-const router = createRouter(document.getElementById('app')!, routes, intro, layout);
-void router.render();
-resumeDelivery();
+
+function start() {
+  window.addEventListener('ces-plan-reset', resetRecord);
+  watchMember(pauseDelivery, () => resumeDelivery());
+  setActiveSlot('own');
+  const home = withCurrentEdition(businessView);
+  // Older saved plans can be reopened even if they predate the company step.
+  const needsCompany = () => !isSubmitted() && !widgetProfile().company.trim();
+  function surveyStep(purpose: boolean): View {
+    const form = surveyView(purpose);
+    return withCurrentEdition(ctx => {
+      if (!purpose) addSelectedSession();
+      if (needsCompany())
+        return { title: '기업 정보 설정', node: document.createElement('div'), afterMount: () => ctx.navigate('/apply', true) };
+      return form(ctx);
+    });
+  }
+  const routes: Record<string, View> = {
+    '/': home,
+    '/apply': home,
+    '/purpose': surveyStep(true),
+    '/program': programView,
+    '/brief': surveyStep(false),
+    '/review': withCurrentEdition(surveyView(false, true)),
+    '/recommend': withCurrentEdition(recommendView),
+    '/routes': withCurrentEdition(recommendView),
+    '/booths': withCurrentEdition(visitEditor),
+    '/compare': withCurrentEdition(compareView),
+    '/plan': withCurrentEdition(finalView),
+  };
+  const router = createRouter(root, routes, home, layout);
+  void router.render();
+  resumeDelivery();
+}

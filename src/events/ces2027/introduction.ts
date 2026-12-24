@@ -1,4 +1,4 @@
-import type { EventIntroduction } from '../../ui/landing.js';
+import type { EventIntroduction } from '../../ui/eventContent.js';
 
 export const cesIntroduction: EventIntroduction = {
   name: 'CES 2027',

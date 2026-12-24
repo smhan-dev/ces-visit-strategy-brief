@@ -9,7 +9,8 @@ import { readFileSync } from 'node:fs';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const output = 'artifacts/imweb';
-const snippet = readFileSync(output + '/widget.txt', 'utf8');
+const snippet = readFileSync(output + '/planner-widget.txt', 'utf8');
+const menus = JSON.parse(readFileSync(output + '/menus.json','utf8'));
 const host = createServer((req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.end(`<!DOCTYPE html><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,12 +18,12 @@ const host = createServer((req, res) => {
 });
 await new Promise(resolve => host.listen(0, '127.0.0.1', resolve));
 const recorded = snippet.includes(' data-record="');
-const url = 'http://127.0.0.1:' + host.address().port + '/ces-planner';
+const url = 'http://127.0.0.1:' + host.address().port + menus.planner;
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH});
 try {
   for (const width of [1280,1440,390,320]) {
     const paid = width === 1280;
-    const address = paid ? pathToFileURL(resolve(output,'preview.html')).href : url;
+    const address = paid ? pathToFileURL(resolve(output,'planner-preview.html')).href : url;
     const page = await browser.newPage({viewport:{width,height:900}, isMobile:width<600, hasTouch:width<600});
     page.setDefaultTimeout(10000);
     const errors = [];
@@ -32,7 +33,7 @@ try {
       const target = new URL(route.request().url());
       if (route.request().method()==='GET' && target.origin === new URL(url).origin &&
           route.request().resourceType()==='fetch' && target.pathname === new URL(url).pathname)
-        return route.fulfill({contentType:'text/html',body:"<script>JSON.parse(atob('"+Buffer.from(JSON.stringify({MEMBER_UID:'virtual-member'})).toString('base64')+"'))</script>"});
+        return route.fulfill({contentType:'text/html',body:"<div id=\"bnp-ces-2027\"></div><script>JSON.parse(atob('"+Buffer.from(JSON.stringify({MEMBER_UID:'virtual-member'})).toString('base64')+"'))</script>"});
       errors.push('unexpected request: ' + route.request().resourceType());
       return route.abort();
     });
@@ -49,16 +50,15 @@ try {
     try {
       await find('h1').waitFor();
       assert.equal(await find('.record-consent-page').count(), 0);
-      await find('#edition-name').waitFor();
-      assert.equal(await find('[name=goal-0],#company').count(), 0);
-      await find('.event-figure img').evaluate(img => img.decode());
-      await check('intro');
+      await find('#company').waitFor();
+      assert.equal(await find('#edition-name,[name=goal-0]').count(), 0);
+      assert.equal(await frame.getByText('행사 소개',{exact:true}).getAttribute('href'),menus.intro);
       if (width === 1440) {
         await click('전체 일정');
         await find('#program-date').waitFor();
         await page.evaluate(() => history.back());
         await find('#program-date').waitFor({state:'detached'});
-        await find('#edition-name').waitFor();
+        await find('#company').waitFor();
         await page.evaluate(() => history.forward());
         await find('#program-date').waitFor();
         await click('전시사 명부 검색');
@@ -78,10 +78,8 @@ try {
         console.log('전시사 등록 번호·이름·순서 대조', all.length);
         await find('#directory-query').fill('dSPACE');
         await find('.directory-list a').first().waitFor();
-        await click('행사 소개');
+        await click('기업 정보');
       }
-      assert.equal(await find('.event-actions a').count(), 1);
-      await click('방문 계획 신청');
       await find('#company').waitFor();
       assert.equal(await find('[name=business-role]').count(), 0);
       assert.equal(await find('.profile-fields .question-row').count(), 2);
@@ -268,15 +266,15 @@ try {
         await page.evaluate(() => history.back());
         await find('#program-date').waitFor();
         await page.evaluate(() => history.back());
-        await find('#edition-name').waitFor();
+        await find('#company').waitFor();
         // In-app browsers that prohibit history writes must keep navigation inside the widget.
         await find('body').evaluate(() => {
           history.pushState = history.replaceState = () => {throw new DOMException('No History API')};
         });
         await click('전체 일정');
         await find('#program-date').waitFor();
-        await click('행사 소개');
-        await find('#edition-name').waitFor();
+        await click('기업 정보');
+        await find('#company').waitFor();
         assert.equal(page.url(), address);
       }
       assert.deepEqual(errors,[]);

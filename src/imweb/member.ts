@@ -28,13 +28,14 @@ export function recording() {
 export function separateMembers() {
   const current = member();
   const previous = read<string>('member');
-  if (window.parent.location.protocol === 'file:') return;
-  if (!current && !configured() && !previous && current === undefined) return;
+  // The file preview is local only, with delivery disabled and no member.
+  if (window.parent.location.protocol === 'file:') return true;
   const id = current ? marker(current) : null;
   if (!id || previous !== id) forgetWidgetCustomer();
   write('member', id);
   if (id) scopeDraft(id, 1);
   owner = current;
+  return !!owner;
 }
 
 async function signedInMember(signal: AbortSignal) {
@@ -53,7 +54,9 @@ async function signedInMember(signal: AbortSignal) {
       const decoded = atob(encoded!);
       if (!decoded.includes('"MEMBER_UID"')) continue;
       const values = JSON.parse(decoded);
-      return values.IS_GUEST === true ? '' : memberId(values.MEMBER_UID);
+      // A denied page can be HTTP 200 and still contain the signed-in member.
+      if (values.IS_GUEST === true || !/<div\b[^>]*\bid=["']bnp-ces-2027["']/i.test(html)) return '';
+      return memberId(values.MEMBER_UID);
     } catch {
       /* Other encoded blocks are unrelated to membership. */
     }

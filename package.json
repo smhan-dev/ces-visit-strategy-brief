@@ -9,6 +9,8 @@
   },
   "scripts": {
     "research:refresh": "node scripts/refresh-ces.mjs",
+    "preview:imweb": "node scripts/imweb-preview.mjs",
+    "test:imweb:access": "node scripts/imweb-access-flow.mjs",
     "test:imweb": "node scripts/imweb-flow.mjs",
     "test:imweb:record": "node scripts/imweb-record-flow.mjs",
     "check:imweb": "node scripts/check-imweb-form.mjs",

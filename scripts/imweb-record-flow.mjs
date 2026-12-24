@@ -7,7 +7,8 @@ import { readFileSync } from 'node:fs';
 import { verifyRecord } from './verify-imweb-record.mjs';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || 'playwright-core');
-const widget = readFileSync('artifacts/imweb/widget.txt', 'utf8');
+const widget = readFileSync('artifacts/imweb/planner-widget.txt', 'utf8');
+const plannerPath = widget.match(/ data-planner="([^"]+)"/)[1];
 const attributes = ' data-record="/ces-record" data-retention="수집일부터 1년 (시험 문구)"';
 const configured = widget.includes(' data-record="')
   ? widget
@@ -55,17 +56,17 @@ async function site(options = {}) {
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://x').pathname;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    if (path === '/ces-planner' && req.headers['sec-fetch-dest'] === 'empty') {
+    if (path === plannerPath && req.headers['sec-fetch-dest'] === 'empty') {
       s.checks = (s.checks ?? 0) + 1;
       if (s.holdCheck) await s.holdCheck;
       if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
       if (s.mode === 'unauthorized') return res.writeHead(401).end('unauthorized');
       if (s.mode === 'forbidden') return res.writeHead(403).end('forbidden');
-      return res.end(s.mode === 'unreadable' ? '<!DOCTYPE html>no member data' : globals(s.member));
+      return res.end(s.mode === 'unreadable' ? '<!DOCTYPE html>no member data' : globals(s.member) + (s.mode === 'revoked' ? '' : '<div id="bnp-ces-2027"></div>'));
     }
-    if (path === '/ces-planner') {
+    if (path === plannerPath) {
       if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
-      if (['unauthorized', 'forbidden'].includes(s.mode)) return res.end('<p id="denied">접근 제한</p>');
+      if (['unauthorized', 'forbidden', 'revoked'].includes(s.mode)) return res.end('<p id="denied">접근 제한</p>');
       return res.end(`<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
         ${s.member === null ? '' : globals(s.member)}<a id="logout" href="/logout.cm?back_url=x">로그아웃</a>${s.widget ?? configured}`);
     }
@@ -122,7 +123,7 @@ async function site(options = {}) {
     res.end('<!DOCTYPE html>login');
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  s.url = `http://127.0.0.1:${server.address().port}/ces-planner`;
+  s.url = `http://127.0.0.1:${server.address().port}${plannerPath}`;
   s.close = () => server.close();
   return s;
 }
@@ -195,9 +196,8 @@ async function open(s, width = 1280) {
     assert.equal(s.records.length, count);
   };
   async function begin() {
-    await $('#edition-name').waitFor();
+    await $('#company').waitFor();
     assert.equal(await $('#record-consent, [name=goal-0]').count(), 0);
-    await click('방문 계획 신청');
     assert.equal(await $('#company').inputValue(), '');
     assert.equal(await $('[name=business-role]').count(), 0);
     await $('#company').fill('시험 기업');
@@ -238,7 +238,7 @@ async function open(s, width = 1280) {
   async function clear() {
     await click('입력 지우기');
     await $('#clear-confirm .reset-accept').click();
-    await $('#edition-name').waitFor();
+    await $('#company').waitFor();
   }
   async function consentLater() {
     await footer();
@@ -274,7 +274,8 @@ async function run(name, test, options = {}) {
   let t;
   try {
     t = await open(s, options.width);
-    await t.begin();
+    if (s.member) await t.begin();
+    else await t.$('#member-required').waitFor();
     assert.equal(await t.$('.record-consent-page, #record-consent, .record-option').count(), 0);
     await test(s, t);
     assert.deepEqual(t.errors, []);
@@ -573,7 +574,7 @@ const cases = [
       assert.ok(!(await t.stored()));
       assert.equal(s.records.length, 0);
       await t.page.reload();
-      await t.$('#edition-name').waitFor();
+      await t.$('#company').waitFor();
       assert.equal(s.posts, 1);
     },
     { mode: 'captcha' },
@@ -589,7 +590,7 @@ const cases = [
       s.member = 'virtual-b';
       s.mode = 'ok';
       await t.page.reload();
-      await t.$('#edition-name').waitFor();
+      await t.$('#company').waitFor();
       assert.ok(!(await t.stored()));
       await t.begin();
       await t.purpose();
@@ -679,7 +680,7 @@ const cases = [
       await t.$('#app').waitFor({ state: 'visible' });
       s.member = 'virtual-b';
       await Promise.all([t.page.waitForNavigation(), t.back()]);
-      await t.$('#edition-name').waitFor();
+      await t.$('#company').waitFor();
       assert.ok(!(await t.stored()));
       assert.ok(!(await t.$('main').innerText()).includes('가상기업 갑'));
     },
@@ -708,7 +709,7 @@ const cases = [
       assert.ok(!(await t.stored()));
       s.member = 'virtual-b';
       await t.page.goBack({ waitUntil: 'commit' });
-      await t.$('#edition-name').waitFor();
+      await t.$('#company').waitFor();
       assert.ok(!(await t.stored()));
       await t.begin();
       await t.company('가상기업 갑');
@@ -725,7 +726,7 @@ const cases = [
       await t.company('가상기업 갑');
       await t.page.evaluate(() => sessionStorage.removeItem('bnp.imweb.ces27.member'));
       await t.page.reload();
-      await t.$('#edition-name').waitFor();
+      await t.$('#company').waitFor();
       assert.ok(!(await t.stored()));
     },
   ],
@@ -872,8 +873,8 @@ const cases = [
       assert.equal(s.formLoads ?? 0, 0);
     },
   ],
-  ...['unauthorized', 'forbidden', 'guest', 'changed'].map((mode, i) => [
-    '뒤로 가기 복원 중 이전 자료 삭제 · ' + ['401', '403', '로그아웃', '회원 변경'][i],
+  ...['unauthorized', 'forbidden', 'guest', 'changed', 'revoked'].map((mode, i) => [
+    '뒤로 가기 복원 중 이전 자료 삭제 · ' + ['401', '403', '로그아웃', '회원 변경', '동일 회원의 200 접근 제한'][i],
     async (s, t) => {
       await t.company('가상기업 갑');
       assert.ok(await t.stored());
@@ -1043,6 +1044,12 @@ const cases = [
     (options, i) => [
       ['비회원', '회원 미확인', '기록 미설정'][i] + '은 동의 요청과 제출을 생략합니다',
       async (s, t) => {
+        if (!s.member) {
+          assert.equal(await t.$('#company, #record-consent, [name=goal-0]').count(), 0);
+          assert.equal(s.formLoads ?? 0, 0);
+          assert.equal(s.posts, 0);
+          return;
+        }
         await t.purpose();
         await t.review();
         assert.equal(await t.$('#record-consent').count(), 0);
