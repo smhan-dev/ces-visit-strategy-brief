@@ -395,6 +395,8 @@ export const surveyView =
   (purpose: boolean, review=false): View =>
   (ctx) => {
     const p = plannerProfile()!;
+    const primaryBusiness = p.businesses[0]!;
+    const primaryItem = (imweb && primaryBusiness.description) || items[primaryBusiness.item]!;
     const cached = read<Answers>(key);
     const a =
       cached?.goals?.length &&
@@ -914,7 +916,7 @@ export const surveyView =
       const tickets=a.tickets.map(id=>receiptsName(id)).join(' · ');
       return [
         questionRow('추천 방향','선택한 목적과 분야를 기준으로 부스와 프로그램을 찾습니다.',
-          rows([['기업',p.company],...goalLines,...travelSummary.filter(([label])=>label==='방문 목표')]),
+          rows([['기업',p.company],['대표 품목', imweb ? primaryItem : ''],...goalLines,...travelSummary.filter(([label])=>label==='방문 목표')]),
           button('방문 목적·분야 수정',()=>ctx.navigate('/purpose'))),
         questionRow('방문 조건','라스베이거스 현지 시각 기준입니다.',rows([
           ['방문일',a.unknown?'미정 · '+(a.count||'1')+'일 제안':a.windows.map(w=>dateNames[w.date]+' '+({full:'종일',am:'오전',pm:'오후'}[w.range]??w.start+'–'+w.end)).join(' / ')],
@@ -1104,14 +1106,16 @@ export const surveyView =
             { class: 'step-q' },
             review ? '추천을 받기 전에 목적과 일정을 확인하십시오.' : purpose ? 'CES에서 어떤 성과를 원하십니까?' : '방문일과 입장 예산을 설정합니다.',
           ),
-          imweb && purpose ? button('기업 정보 설정', () => ctx.navigate('/apply')) :
+          imweb && purpose ? h('div', {class:'profile-edit'},
+            primaryBusiness.item !== 'undecided' && h('span', null, primaryItem),
+            button('기업 정보 설정', () => ctx.navigate('/apply'))) :
           imweb && p.businesses[0]!.item === 'undecided' && p.businesses[0]!.sector === 'other' ? null :
           h(
             'span',
             { class: 'applicant-product' },
             p.businesses.length > 1
               ? '신청 사업 ' + p.businesses.length + '개'
-              : [sectors[p.businesses[0]!.sector], items[p.businesses[0]!.item]].join(' · '),
+              : [sectors[primaryBusiness.sector], primaryItem].join(' · '),
           ),
         ),
         h(

@@ -1,0 +1,15 @@
+.item-picker { display:grid; gap:12px; min-width:0; }
+.item-picker input { width:100%; min-width:0; height:50px; padding:0 14px; background:#fff; color:#171717; border:1px solid #aaa; border-radius:2px; font:inherit; font-size:16px; }
+.ux-form .item-picker input.is-selected { border-color:#df531b; background:#fff7f3; font-weight:650; }
+.item-picker #item-status { margin:0; color:#555; font-size:14px; line-height:1.5; }
+.item-picker .item-options,.item-picker .item-actions,.profile-edit { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.item-picker .item-options:empty {display:none}
+.item-picker button { min-height:44px; cursor:pointer; font:inherit; font-size:15px; text-align:left; color:#242424; }
+.item-options button { padding:9px 16px; border:1px solid #c9c9c9; border-radius:3px; background:white; }
+.item-options button:is(:hover,:focus-visible) { border-color:#ea5720; background:#fff6f1; }
+.item-picker .item-actions { column-gap:22px; row-gap:0; }
+.item-picker .item-actions button { background:none; border:0; color:#555; font-size:14px; text-decoration:underline; text-underline-offset:4px; padding:0; }
+.profile-edit span {color:white; font-size:16px; overflow-wrap:anywhere}
+.question-fields:has(#company) .ux-field + .ux-field { margin-top:18px; }
+.item-picker .item-actions button:hover { color:#9b3600; }
+.item-picker input:focus-visible { outline:2px solid #222; outline-offset:2px; }

@@ -286,6 +286,98 @@ async function run(name, test, options = {}) {
 }
 
 const cases = [
+  ...[
+    ['차량용 센서', 'P028', 'vehicle-sensor', 'dSPACE', 390],
+    ['의료기기', 'P094', 'medical-device-testing', 'Intertek', 1280],
+  ].map(([name, item, target, company, width]) => [
+    '같은 검증 의뢰에서 품목별 시험 대상과 추천 기업을 확인합니다 · ' + name,
+    async (s, t) => {
+      await t.click('기업 정보 설정');
+      const search = t.$('#item-query');
+      assert.equal(await t.$('#item').count(), 0);
+      await search.fill(name);
+      await search.press('Enter');
+      assert.equal(await search.inputValue(), name);
+      assert.equal(await t.$('.item-options button').count(), 0);
+      await t.$('[name=business-role][value=R01]').check();
+      await t.click('방문 목적 입력');
+      await t.$('[name=goal-0][value=verify]').check();
+      assert.match(await t.$('.ux-summary').first().innerText(), /시험 대상/);
+      await t.click('다음 단계 · 방문 조건');
+      await t.review();
+      assert.ok((await t.$('main').innerText()).includes(name));
+      await t.recommend();
+      await t.until(1);
+      const record = JSON.parse(s.records[0]['원본 자료']);
+      assert.equal(record.first.request.primary.business.item, item);
+      assert.deepEqual(record.first.request.primary.products, [target]);
+      assert.ok(s.records[0]['최초 추천 결과'].includes(company));
+      assert.ok((await t.$('main').innerText()).includes(company));
+      assert.deepEqual(await verifyRecord(record), []);
+    },
+    {width},
+  ]),
+  [
+    '검색어와 확정 품목을 구별하고 업종을 변경하면 다시 확인합니다',
+    async (s, t) => {
+      await t.click('기업 정보 설정');
+      const query = t.$('#item-query');
+      await t.$('#sector').selectOption('S04');
+      assert.ok(await t.$('[data-item]').count() <= 5);
+      await query.fill('센서');
+      await query.press('Enter');
+      assert.ok(await query.evaluate(el => !el.validity.valid));
+      await t.click('다음 품목');
+      await t.click('이전 품목');
+      await query.fill('LiDAR');
+      await t.$('[data-item=P028]').click();
+      await query.fill('배터리');
+      assert.equal(await t.$('[data-item=P028]').count(), 0);
+      await t.$('[data-item=P078]').click();
+      await t.$('#sector').selectOption('S05');
+      assert.equal(await query.inputValue(), '');
+      await t.click('방문 목적 입력');
+      assert.ok(await query.evaluate(el => !el.validity.valid));
+      await query.fill('가상신소재XYZ');
+      assert.equal(await t.$('[data-item]').count(), 0);
+      await t.click('입력한 이름 사용');
+      await t.click('방문 목적 입력');
+      await t.click('기업 정보 설정');
+      assert.equal(await query.inputValue(), '가상신소재XYZ');
+      await t.click('다른 품목 선택');
+      await t.click('아직 정해지지 않음');
+      await t.click('방문 목적 입력');
+      assert.equal(await t.$('main').getByText('가상신소재XYZ').count(), 0);
+      assert.equal(s.posts, 0);
+    },
+    {width:320},
+  ],
+  [
+    '직접 입력한 제품은 고객이 확인한 시험 대상만 적용하고 선택안 전송에서 원문을 제외합니다',
+    async (s, t) => {
+      await t.click('기업 정보 설정');
+      const phrase = '차량용 센서 시제품 ABC';
+      await t.$('#item-query').fill(phrase);
+      await t.click('입력한 이름 사용');
+      await t.click('방문 목적 입력');
+      await t.$('[name=goal-0][value=verify]').check();
+      const idea = t.$('[id="idea-0-관련-제품-vehicle-sensor"]');
+      assert.equal(await idea.getAttribute('aria-pressed'), 'false');
+      await idea.click();
+      await t.click('다음 단계 · 방문 조건');
+      await t.review();
+      await t.recommend(false);
+      assert.ok((await t.$('main').innerText()).includes('dSPACE'));
+      await t.consentLater();
+      await t.choose();
+      await t.until(1);
+      assert.ok(!JSON.stringify(s.records).includes(phrase));
+      const record = JSON.parse(s.records[0]['원본 자료']);
+      assert.equal(record.final.request.primary.business.item, 'unlisted');
+      assert.deepEqual(record.final.request.primary.products, ['vehicle-sensor']);
+      assert.deepEqual(await verifyRecord(record), []);
+    },
+  ],
   [
     '선택 동의 후 최초 추천과 변경된 최종안 두 건만 저장하고 계산 원본을 재검증합니다',
     async (s, t) => {
@@ -618,7 +710,7 @@ const cases = [
       await t.$('#company').fill('가상기업 을');
       await t.$('#sector').selectOption('S04');
       await t.$('[name=business-role][value=R03]').check();
-      await t.$('#item').selectOption('P028');
+      await t.$('[data-item="P028"]').click();
       await t.click('방문 목적 입력');
       await t.purpose();
       await t.review('2027-01-06');

@@ -92,8 +92,9 @@ try {
       if (technical) {
         await find('#company').fill('한빛센서');
         await find('#sector').selectOption('S04');
+        await find('[data-item="P028"]').click();
         await find('[name=business-role][value=R03]').check();
-        await find('#item').selectOption('P028');
+        assert.equal(await find('#item-query').inputValue(), '차량용 센서');
       }
       await click('방문 목적 입력');
       await find('[name=goal-0]').first().waitFor();
@@ -206,7 +207,7 @@ try {
         await click('방문 목적');
         await click('기업 정보 설정');
         await find('#item-query').fill('센서');
-        assert.ok(await find('#item option[value=P028]').count() === 1);
+        assert.ok(await find('[data-item=P028]').count() === 1);
         await find('#item-query').fill('');
         await find('#company').fill('검수법인');
         await click('방문 목적 입력');

@@ -1,9 +1,10 @@
 import { getDraft, read, resetCurrentPlan, saveDraft, write } from '../store.js';
 import { cesVersion } from '../events/ces2027/request.js';
 import type { View } from '../router.js';
-import { blank, items, roles, sectors, suggestions, type Profile } from '../ui/applicant.js';
+import { blank, roles, sectors, type Profile } from '../ui/applicant.js';
 import { button, choice, group, picks, textInput, restoreFocus } from '../ui/input.js';
 import { plannerHeading, questionRow } from '../ui/plannerForm.js';
+import { productPicker } from './productPicker.js';
 import { h } from '../ui/dom.js';
 
 const key = 'businessProfile';
@@ -25,70 +26,25 @@ export const businessView: View = ctx => {
   const businessKey = (item: typeof b) => JSON.stringify({ ...item, roles: [...item.roles].sort() });
   const beforeBusiness = businessKey(b);
   const fields = h('div', {class:'ux-form'});
-  let query = '';
-  const itemSelect = h('select', {
-    id: 'item',
-    required: true,
-    onchange: () => { b.item = itemSelect.value; },
-  });
-  const searchInput = h('input', {
-    id: 'item-query',
-    type: 'search',
-    placeholder: '품목명 검색 (예: 센서, 로봇, 배터리)',
-    'aria-label': '대표 품목 검색',
-    autocomplete: 'off',
-    oninput: () => {
-      query = searchInput.value;
-      refreshItems();
-    },
-  });
-  const itemField = h('div', { class: 'ux-form' },
-    h('label', { class: 'ux-field' }, '품목 검색', searchInput),
-    h('label', { class: 'ux-field' }, '제품·서비스', itemSelect),
-  );
-  function optionNode(id: string) {
-    return h('option', { value: id, selected: id === b.item }, items[id]!);
-  }
-  function refreshItems() {
-    const term = query.trim();
-    const allIds = suggestions(b.sector, b.roles);
-    if (term) {
-      const matched = suggestions(b.sector, b.roles, term);
-      const shown = [...new Set(['undecided', ...matched, ...(b.item ? [b.item] : []), 'unlisted'])];
-      itemSelect.replaceChildren(h('option', { value: '' }, '선택'), ...shown.map(optionNode));
-      return;
-    }
-    const recommended = suggestions(b.sector, b.roles, '', true);
-    const recSet = new Set(recommended);
-    const others = allIds.filter(id => !recSet.has(id));
-    itemSelect.replaceChildren(
-      h('option', { value: '' }, '선택'),
-      optionNode('undecided'),
-      ...(recommended.length
-        ? [h('optgroup', { label: '분야·역할 추천 품목' }, ...recommended.map(optionNode))]
-        : []),
-      h('optgroup', { label: '전체 품목' }, ...others.map(optionNode)),
-      optionNode('unlisted'),
-    );
-  }
+  const picker = productPicker(b);
   function draw() {
-    refreshItems();
     restoreFocus(() => fields.replaceChildren(
-      questionRow('기업 정보', '기업명은 방문안과 인쇄물에 표시합니다. 대표 품목을 정하지 않았다면 미정을 선택할 수 있습니다.',
+      questionRow('기업 정보', '기업명은 방문안과 인쇄물에 표시합니다.',
         textInput('company', '기업명', p.company, value => p.company = value, {pattern:'.*\\S.*', maxLength:60}),
-        choice('sector', '사업 분야', sectors, b.sector, value => { b.sector = value; draw(); })),
+        choice('sector', '사업 분야', sectors, b.sector, value => { b.sector = value; picker.changeSector(); })),
+      questionRow('주요 제품·서비스', '이번 방문에서 중점적으로 다룰 품목 하나를 선택합니다. 비워 두면 미정으로 진행합니다.', picker.box),
       questionRow('사업 역할', '대표 품목과 관련해 귀사가 맡는 역할을 선택합니다.',
         group('복수 선택', picks('business-role', roles, b.roles, values => {
           b.roles = values.at(-1) === 'R15' ? ['R15'] : values.filter(v => v !== 'R15');
           draw();
         }))),
-      questionRow('대표 품목', '사업 분야와 역할에 맞는 품목을 먼저 표시합니다.', itemField),
     ));
   }
   draw();
   const back = () => ctx.navigate(beforeCompany ? '/purpose' : '/');
   function submit(event: Event) {
     event.preventDefault();
+    if (!picker.confirmInput()) return;
     p.company = p.company.trim();
     if (!b.roles.length) b.roles = ['R15'];
     const businessChanged = beforeBusiness !== businessKey(b);
