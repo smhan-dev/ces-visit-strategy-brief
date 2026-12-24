@@ -62,11 +62,14 @@ async function site(options = {}) {
       if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
       if (s.mode === 'unauthorized') return res.writeHead(401).end('unauthorized');
       if (s.mode === 'forbidden') return res.writeHead(403).end('forbidden');
-      return res.end(s.mode === 'unreadable' ? '<!DOCTYPE html>no member data' : globals(s.member) + (s.mode === 'revoked' ? '' : s.unquotedId ? '<div id=bnp-ces-2027></div>' : '<div id="bnp-ces-2027"></div>'));
+      if (s.mode === 'unreadable') return res.end('<!DOCTYPE html>no member data');
+      const decoy = '<!-- <div id=bnp-ces-2027> --><div data-id="bnp-ces-2027"></div>';
+      const container = s.unquotedId ? '<div id=bnp-ces-2027></div>' : '<div id="bnp-ces-2027"></div>';
+      return res.end(globals(s.member) + (s.mode === 'revoked' ? '' : s.mode === 'decoy' ? decoy : container));
     }
     if (path === plannerPath) {
       if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
-      if (['unauthorized', 'forbidden', 'revoked'].includes(s.mode)) return res.end('<p id="denied">접근 제한</p>');
+      if (['unauthorized', 'forbidden', 'revoked', 'decoy'].includes(s.mode)) return res.end('<p id="denied">접근 제한</p>');
       return res.end(`<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
         ${s.member === null ? '' : globals(s.member)}<a id="logout" href="/logout.cm?back_url=x">로그아웃</a>${s.widget ?? configured}`);
     }
@@ -875,8 +878,8 @@ const cases = [
       assert.equal(s.formLoads ?? 0, 0);
     },
   ],
-  ...['unauthorized', 'forbidden', 'guest', 'changed', 'revoked'].map((mode, i) => [
-    '뒤로 가기 복원 중 이전 자료 삭제 · ' + ['401', '403', '로그아웃', '회원 변경', '동일 회원의 200 접근 제한'][i],
+  ...['unauthorized', 'forbidden', 'guest', 'changed', 'revoked', 'decoy'].map((mode, i) => [
+    '뒤로 가기 복원 중 이전 자료 삭제 · ' + ['401', '403', '로그아웃', '회원 변경', '동일 회원의 200 접근 제한', '주석과 data-id만 있는 제한 화면'][i],
     async (s, t) => {
       await t.company('가상기업 갑');
       assert.ok(await t.stored());
@@ -1059,7 +1062,7 @@ const cases = [
       await t.$('.record-frame').waitFor({ state: 'detached' });
       assert.equal(await t.$('.record-status [role=alert]').count(), 0);
     },
-    { unquotedId: true, recordRedirect: recordPath.toUpperCase() },
+    { unquotedId: true, recordRedirect: recordPath.toUpperCase() + '/' },
   ],
   ...[{ member: '' }, { member: null }, { widget: configured.replace(/ data-record="[^"]*"/, '') }].map(
     (options, i) => [

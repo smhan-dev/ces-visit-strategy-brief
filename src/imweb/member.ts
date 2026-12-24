@@ -48,17 +48,21 @@ async function signedInMember(signal: AbortSignal) {
   });
   if (response.type === 'opaqueredirect' || response.status === 401 || response.status === 403) return '';
   if (!response.ok) return undefined;
-  const html = await response.text();
-  for (const [, encoded] of html.matchAll(/atob\(['"]([\w+/=]+)['"]\)/g)) {
-    try {
-      const decoded = atob(encoded!);
-      if (!decoded.includes('"MEMBER_UID"')) continue;
-      const values = JSON.parse(decoded);
-      // A denied page can be HTTP 200 and still contain the signed-in member.
-      if (values.IS_GUEST === true || !/<div\b[^>]*\bid=(?:["']bnp-ces-2027["']|bnp-ces-2027(?=[\s>]))/i.test(html)) return '';
-      return memberId(values.MEMBER_UID);
-    } catch {
-      /* Other encoded blocks are unrelated to membership. */
+  // Never attach the response to the active page. Text, comments, data-id and
+  // script strings are not the planner container, even on a signed-in HTTP 200.
+  const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+  const present = page.querySelector('div#bnp-ces-2027') !== null;
+  for (const script of page.scripts) {
+    for (const [, encoded] of script.textContent.matchAll(/atob\(\s*['"]([\w+/=]+)['"]\s*\)/g)) {
+      try {
+        const decoded = atob(encoded!);
+        if (!decoded.includes('"MEMBER_UID"')) continue;
+        const values = JSON.parse(decoded);
+        if (values.IS_GUEST === true || !present) return '';
+        return memberId(values.MEMBER_UID);
+      } catch {
+        /* Other encoded blocks are unrelated to membership. */
+      }
     }
   }
   return undefined;
