@@ -16,30 +16,34 @@ export function printWidgetPlan() {
     window.print();
     return;
   }
-  preview.opener = null;
-  const doc = preview.document;
-  doc.documentElement.lang = 'ko';
-  doc.title = 'CES 2027 방문안';
-  doc.head.append(h('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}));
-  for (const style of document.querySelectorAll('style')) doc.head.append(style.cloneNode(true));
-  doc.head.append(h('style', null, `
-    @media print {
-      .print-plan .brief-entry {padding-block:2mm}
-      .print-plan .brief-entry p {margin-block:.5mm}
-      .print-plan .brief-appendix h3 {margin-top:3mm}
-    }
-    @media screen {
-      body {max-width: 800px; padding:24px; margin:auto}
-      .print-plan {display:block; overflow-wrap:anywhere}
-      .print-plan :is(h2,h3,h4,section,aside) {margin:1.2em 0 .6em}
-      .print-plan :is(small,strong,a) {margin-right: .6em}
-      .brief-row,.brief-entry {border-top:1px solid #ddd; padding:12px 0}
-    }`));
-  const action = doc.createElement('button');
-  action.className = 'btn btn-primary no-print';
-  action.textContent = '인쇄 / PDF 저장';
-  action.onclick = () => preview.print();
-  doc.body.append(action, plan.cloneNode(true));
-  preview.focus();
-  preview.print();
+  try {
+    preview.opener = null;
+    const doc = preview.document;
+    doc.documentElement.lang = 'ko';
+    doc.title = 'CES 2027 방문안';
+    doc.head.append(h('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}));
+    for (const style of document.querySelectorAll('style')) doc.head.append(style.cloneNode(true));
+    doc.head.append(h('style', null, `
+      @media print {
+        .print-plan .brief-entry {padding-block:2mm}
+        .print-plan .brief-entry p {margin-block:.5mm}
+        .print-plan .brief-appendix h3 {margin-top:3mm}
+      }
+      @media screen {
+        body {max-width: 800px; padding:24px; margin:auto}
+        .print-plan {display:block; overflow-wrap:anywhere}
+        .print-plan :is(h2,h3,h4,section,aside) {margin:1.2em 0 .6em}
+        .print-plan :is(small,strong,a) {margin-right: .6em}
+        .brief-row,.brief-entry {border-top:1px solid #ddd; padding:12px 0}
+      }`));
+    const action = doc.createElement('button');
+    action.className = 'btn btn-primary no-print';
+    action.textContent = '인쇄 / PDF 저장';
+    action.onclick = () => preview.print();
+    doc.body.append(action, plan.cloneNode(true));
+    preview.focus();
+    preview.print();
+  } catch {
+    window.print();
+  }
 }

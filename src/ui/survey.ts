@@ -1082,7 +1082,11 @@ export const surveyView =
         submit(a,p);
         if (imweb) record();
       } catch (err) {
-        return fail(err instanceof Error ? err.message.replace(/^[A-Za-z]+ · /,'') : '입력 내용을 다시 확인하십시오.');
+        return fail(
+          err instanceof Error
+            ? err.message.replace(/^[A-Za-z]+ · /, '').replace(/ (?:CES27-|ces27-|session-|booth-)\S+$/, '')
+            : '입력 내용을 다시 확인하십시오.',
+        );
       }
       ctx.navigate('/recommend');
     }

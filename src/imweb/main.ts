@@ -12,7 +12,7 @@ import { pauseDelivery, resumeDelivery, resetRecord } from './record.js';
 
 separateMembers();
 window.addEventListener('ces-plan-reset', resetRecord);
-watchMember(pauseDelivery);
+watchMember(pauseDelivery, () => resumeDelivery());
 setActiveSlot('own');
 const purpose = withCurrentEdition(surveyView(true));
 const conditions = surveyView(false);

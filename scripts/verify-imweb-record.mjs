@@ -2,9 +2,10 @@
 // This checks calculation consistency, not the writer's identity or the fact of consent.
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual as equal } from 'node:util';
 
+const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 let engine;
 async function load() {
   if (engine) return engine;
@@ -15,7 +16,7 @@ async function load() {
       export { planCesCourses, coursePreview } from './src/events/ces2027/courses.ts';
       export { cesVersion } from './src/events/ces2027/request.ts';
       export { outcome } from './src/imweb/outcome.ts';`,
-      resolveDir: process.cwd(),
+      resolveDir: repoRoot,
     },
     bundle: true,
     write: false,

@@ -40,14 +40,15 @@ export function separateMembers() {
 async function signedInMember(signal: AbortSignal) {
   // Membership checks must not open the recording form for visitors who declined.
   const host = window.parent.location;
-  const response = await fetch(new URL(host.pathname, host.origin), {
+  const response = await fetch(new URL(host.pathname + host.search, host.origin), {
     cache: 'no-store',
     signal,
-    redirect: 'error',
+    redirect: 'manual',
   });
+  if (response.type === 'opaqueredirect' || response.status === 401 || response.status === 403) return '';
   if (!response.ok) return undefined;
   const html = await response.text();
-  for (const [, encoded] of html.matchAll(/atob\('([\w+/=]+)'\)/g)) {
+  for (const [, encoded] of html.matchAll(/atob\(['"]([\w+/=]+)['"]\)/g)) {
     try {
       const decoded = atob(encoded!);
       if (!decoded.includes('"MEMBER_UID"')) continue;
@@ -60,12 +61,14 @@ async function signedInMember(signal: AbortSignal) {
   return undefined;
 }
 
-export function watchMember(pause: () => void) {
+export function watchMember(pause: () => void, resume?: () => void) {
   if (!owner) return;
   const host = window.parent;
   const root = document.getElementById('app')!;
   const message = h('div', { class: 'wrap', role: 'status', hidden: true });
   document.body.append(message);
+  const listeners = new AbortController();
+  const opts = { signal: listeners.signal };
   let check: AbortController | undefined;
   function lock() {
     check?.abort();
@@ -92,11 +95,13 @@ export function watchMember(pause: () => void) {
     const timer = setTimeout(() => current.abort(), 10000);
     const now = await signedInMember(current.signal).catch(() => undefined);
     clearTimeout(timer);
-    if (current !== check || host.document.visibilityState !== 'visible') return;
+    if (current !== check) return;
+    check = undefined;
+    if (host.document.visibilityState !== 'visible') return;
     if (now === undefined) {
       message.replaceChildren(
         '회원 정보를 확인할 수 없습니다. ',
-        h('button', { type: 'button', class: 'text-action', onclick: verify }, '다시 확인'),
+        h('button', { type: 'button', class: 'text-action', onclick: () => { if (!check) void verify(); } }, '다시 확인'),
       );
       return;
     }
@@ -104,19 +109,31 @@ export function watchMember(pause: () => void) {
     locked = false;
     root.hidden = root.inert = false;
     message.hidden = true;
+    resume?.();
   }
-  host.addEventListener('pagehide', lock);
+  const recover = () => {
+    if (locked && !check) void verify();
+  };
+  const wake = () => {
+    if (locked && !check && !message.querySelector('button')) void verify();
+  };
+  host.addEventListener('pagehide', lock, opts);
   host.addEventListener('pageshow', (e) => {
     if (e.persisted) void verify();
-  });
-  host.document.addEventListener('visibilitychange', verify);
+  }, opts);
+  host.document.addEventListener('visibilitychange', () => {
+    if (host.document.visibilityState === 'visible') void verify();
+    else lock();
+  }, opts);
   // Switching between side-by-side browser windows may not change visibility.
   host.addEventListener('blur', () => {
     if (!host.document.hasFocus()) lock();
-  });
-  host.addEventListener('focus', () => {
-    if (locked) void verify();
-  });
+  }, opts);
+  host.addEventListener('focus', recover, opts);
+  // Clicking directly back into the widget iframe may focus only this frame.
+  window.addEventListener('focus', recover, opts);
+  document.addEventListener('pointerdown', wake, opts);
+  document.addEventListener('keydown', wake, opts);
   host.document.addEventListener(
     'click',
     (e) => {
@@ -126,6 +143,10 @@ export function watchMember(pause: () => void) {
         root.replaceChildren();
       }
     },
-    true,
+    { capture: true, signal: listeners.signal },
   );
+  window.addEventListener('pagehide', () => {
+    check?.abort();
+    listeners.abort();
+  }, { once: true });
 }

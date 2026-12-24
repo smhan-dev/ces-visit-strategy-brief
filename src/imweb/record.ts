@@ -90,18 +90,24 @@ export function resetRecord() {
 // The survey is recorded only after a valid review submission. Never send draft fields.
 export function recordSurvey(allowed: boolean, summary: string) {
   if (!recording()) return;
-  if (!allowed) return resetRecord();
   const previous = state();
+  if (!allowed) {
+    // Preserve choice-only consent unless the customer explicitly revokes it.
+    if (previous?.scope === 'survey') resetRecord();
+    return;
+  }
   const s = previous?.scope === 'survey' ? previous : start('survey');
   if (s !== previous) stopFrame();
   persist({ ...s, survey: s.first ? s.survey : summary, current: summary });
 }
 
 function planText(trip: Trip, plan: Plan, amount?: string) {
-  const { knownLower, unknown, conditional } = plan.price;
+  const { knownLower, unknown, conditional, state: priceState } = plan.price;
   const estimate =
     knownLower === null || (knownLower === 0 && unknown.length)
-      ? '금액 확인 필요'
+      ? priceState === 'no-route'
+        ? '일정 없음'
+        : '금액 확인 필요'
       : '1인 추가 입장비 $' +
         knownLower.toLocaleString('en-US') +
         (unknown.length ? ' + 추가금 미확인' : '') +
@@ -182,7 +188,10 @@ function submit(s: RecordState, stage: Stage, final?: Choice, text?: string) {
     }),
   };
   const hash = snapshotId(fields);
-  if (s.pending?.hash === hash) return;
+  if (s.pending?.hash === hash) {
+    if (!active) resumeDelivery(true);
+    return;
+  }
   if (s.sent === hash) {
     // Re-selecting a previously sent plan supersedes a different, unsent retry.
     stopFrame();
@@ -192,7 +201,11 @@ function submit(s: RecordState, stage: Stage, final?: Choice, text?: string) {
   }
   // A new selection repeats the first recommendation. Do not leave an old retry behind.
   stopFrame();
-  if (Object.values(fields).some((v) => v.length > 32000) || (s.scope === 'survey' && !s.first)) {
+  const encoder = new TextEncoder();
+  if (
+    Object.values(fields).some((v) => v.length > 32000 || encoder.encode(v).length > 60000) ||
+    (s.scope === 'survey' && !s.first)
+  ) {
     persist({ ...s, failed: 'length', pending: undefined });
     refreshStatus();
     return;
@@ -201,12 +214,13 @@ function submit(s: RecordState, stage: Stage, final?: Choice, text?: string) {
   resumeDelivery();
 }
 
+type FormReply = { msg?: string; captcha_required?: boolean };
 type FormWindow = Window & {
   jQuery?: (target: Document) => {
     ajaxComplete: (
       fn: (
         event: unknown,
-        xhr: { responseJSON?: { msg?: string; captcha_required?: boolean } },
+        xhr: { responseJSON?: FormReply; responseText?: string },
         settings: { url?: string },
       ) => void,
     ) => void;
@@ -215,17 +229,21 @@ type FormWindow = Window & {
 };
 let active: HTMLIFrameElement | undefined;
 let timer: number | undefined;
+let dispatched = false;
 function stopFrame() {
   clearTimeout(timer);
   const previous = active;
   active = undefined;
+  dispatched = false;
   previous?.remove();
 }
 export function pauseDelivery() {
   if (!active) return;
+  const inFlight = dispatched;
   stopFrame();
   const s = state();
-  if (s?.pending) persist({ ...s, failed: 'network' });
+  // Only mark failed if the form POST already started; pre-POST loads can resume safely after member verification.
+  if (inFlight && s?.pending) persist({ ...s, failed: 'network' });
   refreshStatus();
 }
 
@@ -240,7 +258,7 @@ export function resumeDelivery(retry = false) {
   const path = attribute('record');
   const frame = (active = h('iframe', {
     title: 'BNP 기록 전달',
-    class: 'record-frame',
+    class: 'record-frame no-print',
     tabindex: -1,
     'aria-hidden': 'true',
   }));
@@ -278,7 +296,14 @@ export function resumeDelivery(retry = false) {
         win.jQuery(doc).ajaxComplete((_event, xhr, settings) => {
           const now = current();
           if (!now || !settings.url?.includes('/ajax/form_add.cm')) return;
-          const reply = xhr.responseJSON;
+          let reply = xhr.responseJSON;
+          if (!reply && typeof xhr.responseText === 'string') {
+            try {
+              reply = JSON.parse(xhr.responseText) as FormReply;
+            } catch {
+              /* Non-JSON response is treated as a failed delivery. */
+            }
+          }
           if (reply?.captcha_required === true) {
             clearTimeout(timer);
             frame.classList.add('record-captcha');
@@ -292,9 +317,10 @@ export function resumeDelivery(retry = false) {
         });
         // Loading the form is asynchronous. Consent, plan and account must still match at submission.
         if (!current() || !sameOwner()) return finish('member');
+        dispatched = true;
         win.SITE_FORM.submit(target.form.id.slice('addForm'.length));
-      } catch {
-        finish('network');
+      } catch (err) {
+        finish(err instanceof DOMException && err.name === 'SecurityError' ? 'member' : 'network');
       }
     },
     { once: true },
@@ -307,7 +333,9 @@ function findForm(doc: Document) {
     const inputs: Partial<Record<string, HTMLInputElement | HTMLTextAreaElement>> = {};
     for (const group of form.querySelectorAll('.form-group')) {
       const label = group.querySelector('label')?.textContent?.trim() ?? '';
-      const input = group.querySelector<HTMLInputElement | HTMLTextAreaElement>('textarea, input[type=text]');
+      const input = group.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        'textarea, input[type=text], input:not([type])',
+      );
       if (input) inputs[label] = input;
     }
     if (recordFields.every((name) => inputs[name]))
@@ -351,9 +379,6 @@ export function reviewConsent() {
     type: 'checkbox',
     autocomplete: 'off',
     checked: state()?.scope === 'survey',
-    onchange: () => {
-      if (!input.checked) resetRecord();
-    },
   });
   return {
     input,
@@ -434,7 +459,10 @@ function refreshStatus() {
 
 // Keep routine activity out of the survey and results. Errors remain visible outside the footer disclosure.
 export function recordControls(path: string) {
-  if (!recording()) return null;
+  if (!recording()) {
+    controls = warning = undefined;
+    return null;
+  }
   controls = h('div', { class: 'record-controls' });
   warning = h('div', { class: 'wrap record-status no-print' });
   allowLate = isSubmitted() && ['/recommend', '/routes', '/compare', '/booths', '/plan'].includes(path);

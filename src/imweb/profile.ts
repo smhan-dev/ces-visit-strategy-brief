@@ -22,7 +22,8 @@ export const businessView: View = ctx => {
   const p = widgetProfile();
   const beforeCompany = p.company;
   const b = p.businesses[0]!;
-  const beforeBusiness = JSON.stringify(b);
+  const businessKey = (item: typeof b) => JSON.stringify({ ...item, roles: [...item.roles].sort() });
+  const beforeBusiness = businessKey(b);
   const fields = h('div', {class:'ux-form'});
   let query = '';
   const itemSelect = h('select', {
@@ -90,7 +91,7 @@ export const businessView: View = ctx => {
     event.preventDefault();
     p.company = p.company.trim();
     if (!b.roles.length) b.roles = ['R15'];
-    const businessChanged = beforeBusiness !== JSON.stringify(b);
+    const businessChanged = beforeBusiness !== businessKey(b);
     if (businessChanged) {
       if (read('ces2027.answers') && !confirm('사업 분야·역할·대표 품목을 변경하면 기존 설문과 방문안을 초기화합니다. 변경하시겠습니까?')) return;
       resetCurrentPlan(cesVersion.editionId);

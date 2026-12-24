@@ -8,16 +8,16 @@ import { getDraft, saveDraft, read } from '../store.js';
 import type { Target } from '../engine/types.js';
 import { DATE_SHORT } from '../data/labels.js';
 
-type Destination = {refId:string;kind:'booth'|'session';label:string};
+type Destination = {refId:string;activityId:string;kind:'booth'|'session';label:string};
 let destinations: Destination[] | undefined;
 function list() {
   return destinations ??= [
     ...CES_COMPANY_CATALOG.registrations.flatMap(c=>visitChoices(c.id).flatMap(v=>
-      v.activityId ? [{refId:v.id,kind:'booth' as const,label:[c.name,v.label].join(' · ')}] : [])),
+      v.activityId ? [{refId:v.id,activityId:v.activityId,kind:'booth' as const,label:[c.name,v.label].join(' · ')}] : [])),
     ...CES_DATASET.activities.flatMap(a=>{
       const t=a.facts.timing;
       if (a.type!=='session'||t.kind!=='fixed')return [];
-      return [{refId:a.id,kind:'session' as const,label:a.facts.title+' · '+DATE_SHORT[t.date]+' '+t.start}];
+      return [{refId:a.id,activityId:a.id,kind:'session' as const,label:a.facts.title+' · '+DATE_SHORT[t.date]+' '+t.start}];
     }),
   ];
 }
@@ -48,8 +48,9 @@ export function mustVisits() {
     const term=input.value.trim().toLowerCase();
     const selected=d.targets.filter(t=>t.priority==='must');
     const matches=term ? list().filter(v=>v.label.toLowerCase().includes(term) &&
-      !selected.some(t=>t.refId===v.refId) && !excluded.has(v.refId.split('/')[1]??'') &&
-      !d.excludedSessions.includes(v.refId) && !d.deniedAccess.includes(v.refId)) : [];
+      !selected.some(t=>t.refId===v.refId || t.refId===v.activityId) && !excluded.has(v.refId.split('/')[1]??'') &&
+      !d.excludedSessions.includes(v.refId) && !d.excludedSessions.includes(v.activityId) &&
+      !d.deniedAccess.includes(v.refId) && !d.deniedAccess.includes(v.activityId)) : [];
     status.textContent=term ? (matches.length ? '검색 결과 '+matches.length+'건 · 최대 8건 표시' :
       '추가할 수 있는 방문지가 없습니다. 다른 검색어를 입력하십시오.') : '';
     results.replaceChildren(...matches.slice(0,8).map(v=>button(v.label,()=>add(v))));

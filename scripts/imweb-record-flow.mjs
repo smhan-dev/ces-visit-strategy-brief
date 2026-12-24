@@ -31,9 +31,13 @@ const standIn = `<script>
   window.SITE_FORM = { submit(code) {
     const form = document.getElementById('addForm' + code);
     fetch('/ajax/form_add.cm', { method: 'POST', body: new URLSearchParams(new FormData(form)) })
-      .then(r => r.json().catch(() => undefined)).then(responseJSON => {
+      .then(async r => {
+        const responseText = await r.text();
+        const isJson = (r.headers.get('content-type') || '').includes('application/json');
+        let responseJSON;
+        if (isJson) { try { responseJSON = JSON.parse(responseText); } catch {} }
         if (responseJSON?.captcha_required) document.getElementById('captcha').hidden = false;
-        listeners.forEach(fn => fn({}, { responseJSON }, { url: '/ajax/form_add.cm' }));
+        listeners.forEach(fn => fn({}, { responseJSON, responseText }, { url: '/ajax/form_add.cm' }));
       });
   } };
 </script>`;
@@ -51,11 +55,16 @@ async function site(options = {}) {
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://x').pathname;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    if (path === '/ces-planner' && req.headers['sec-fetch-dest'] === 'empty')
+    if (path === '/ces-planner' && req.headers['sec-fetch-dest'] === 'empty') {
+      if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
+      if (s.mode === 'forbidden') return res.writeHead(403).end('forbidden');
       return res.end(s.mode === 'unreadable' ? '<!DOCTYPE html>no member data' : globals(s.member));
-    if (path === '/ces-planner')
+    }
+    if (path === '/ces-planner') {
+      if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
       return res.end(`<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
         ${s.member === null ? '' : globals(s.member)}<a id="logout" href="/logout.cm?back_url=x">로그아웃</a>${s.widget ?? configured}`);
+    }
     if (path === recordPath) {
       s.formLoads = (s.formLoads ?? 0) + 1;
       if (s.delay && req.headers['sec-fetch-dest'] === 'iframe') {
@@ -82,7 +91,7 @@ async function site(options = {}) {
       s.posts++;
       const data = new URLSearchParams(body);
       const reply = (o) => {
-        res.setHeader('Content-Type', 'application/json');
+        res.setHeader('Content-Type', s.mode === 'text-json' ? 'text/html; charset=utf-8' : 'application/json');
         res.end(JSON.stringify(o));
       };
       if (s.mode === 'fail') return reply({ msg: '오류' });
@@ -635,6 +644,153 @@ const cases = [
       await t.choose();
       assert.equal(s.posts, 0);
     },
+  ],
+  [
+    '다른 창 전환 뒤 위젯 화면을 직접 눌러 복귀해도 잠금이 풀립니다',
+    async (s, t) => {
+      await t.company('가상기업 갑');
+      await t.page.evaluate(() => {
+        const orig = document.hasFocus.bind(document);
+        document.hasFocus = () => false;
+        window.dispatchEvent(new Event('blur'));
+        document.hasFocus = orig;
+      });
+      await t.$('#app').waitFor({ state: 'hidden' });
+      await t.page.mouse.click(640, 300);
+      await t.$('#app').waitFor({ state: 'visible' });
+      assert.ok(await t.stored());
+    },
+  ],
+  [
+    '복귀 확인에서 로그인 이동이나 접근 거부 응답이면 이전 자료를 지우고 다시 엽니다',
+    async (s, t) => {
+      await t.company('가상기업 갑');
+      assert.ok(await t.stored());
+      s.mode = 'redirect';
+      await Promise.all([t.page.waitForURL(/\/login$/), t.back()]);
+      assert.ok(!(await t.stored()));
+    },
+  ],
+  [
+    '추천 후 선택 동의 상태에서 조건을 다시 확인해도 선택 동의가 유지됩니다',
+    async (s, t) => {
+      await t.company('가상기업 갑');
+      await t.$('#visit-note').fill('미동의 메모');
+      await t.purpose();
+      await t.review();
+      await t.recommend(false);
+      await t.consentLater();
+      await t.click('조건 수정');
+      await t.review('2027-01-06');
+      assert.ok(!(await t.$('#record-consent').isChecked()));
+      await t.recommend(false);
+      assert.equal(s.posts, 0);
+      await t.choose();
+      await t.until(1);
+      assert.doesNotMatch(JSON.stringify(s.records), /가상기업 갑|미동의 메모/);
+      assert.match(s.records[0]['최종 방문안'], /1\/6/);
+      assert.deepEqual(await verifyRecord(JSON.parse(s.records[0]['원본 자료'])), []);
+    },
+  ],
+  [
+    '입력 확인에서 동의란을 해제했다가 다시 선택해도 최초 추천과 기록 번호를 유지합니다',
+    async (s, t) => {
+      await t.purpose();
+      await t.review();
+      await t.recommend();
+      await t.until(1);
+      await t.click('조건 수정');
+      await t.review('2027-01-06');
+      await t.$('#record-consent').uncheck();
+      await t.$('#record-consent').check();
+      await t.recommend();
+      await t.choose();
+      await t.until(2);
+      assert.equal(s.records[0]['기록 번호'], s.records[1]['기록 번호']);
+      assert.deepEqual(
+        s.records.map((r) => r['진행 단계']),
+        ['추천 확인', '방문안 선택 · 최종안'],
+      );
+      await t.click('방문 조건');
+      await t.click('입력 내용 확인');
+      await t.$('#record-consent').uncheck();
+      await t.recommend(false);
+      await t.choose();
+      await t.page.waitForTimeout(250);
+      assert.equal(s.records.length, 2);
+    },
+  ],
+  [
+    '입력폼을 불러오는 중 잠깐 다른 창으로 이동했다 돌아오면 같은 회원 확인 후 전달을 이어갑니다',
+    async (s, t) => {
+      await t.purpose();
+      await t.review();
+      await t.recommend();
+      await t.until(1);
+      s.delay = new Promise((resolve) => {
+        s.release = resolve;
+      });
+      await t.choose();
+      await t.$('.record-frame').waitFor({ state: 'attached' });
+      await t.page.evaluate(() => {
+        const orig = document.hasFocus.bind(document);
+        document.hasFocus = () => false;
+        window.dispatchEvent(new Event('blur'));
+        document.hasFocus = orig;
+      });
+      await t.$('#app').waitFor({ state: 'hidden' });
+      s.release();
+      s.delay = undefined;
+      await t.page.mouse.click(640, 300);
+      await t.$('#app').waitFor({ state: 'visible' });
+      await t.until(2);
+      assert.equal(s.posts, 2);
+      assert.equal(await t.$('.record-status [role=alert]').count(), 0);
+    },
+  ],
+  [
+    '전달에 실패한 방문안을 다시 선택하면 전달을 재시도합니다',
+    async (s, t) => {
+      await t.purpose();
+      await t.review();
+      await t.recommend();
+      await t.until(1);
+      s.mode = 'fail';
+      await t.choose();
+      await t.status('전달 여부');
+      s.mode = 'ok';
+      await t.click('패스 비교로 돌아가기');
+      await t.choose();
+      await t.until(2);
+      assert.equal(await t.$('.record-status [role=alert]').count(), 0);
+    },
+  ],
+  [
+    '방문지 수정에서 제외한 부스는 방문 조건의 꼭 방문할 곳 검색에 나오지 않습니다',
+    async (s, t) => {
+      await t.purpose();
+      await t.review();
+      await t.recommend(false);
+      await t.click('기업·활동 수정');
+      await t.$('input[type=search]').fill('dSPACE');
+      await t.$('#pick-booth-dspace').selectOption('out');
+      await t.click('방문안 다시 계산');
+      await t.$('.pc-stop').first().waitFor();
+      await t.click('조건 수정');
+      await t.$('#must-search').fill('dSPACE');
+      assert.equal(await t.$('.must-options button').count(), 0);
+    },
+  ],
+  [
+    '응답 본문이 문자열 JSON으로만 와도 전달 완료로 처리합니다',
+    async (s, t) => {
+      await t.purpose();
+      await t.review();
+      await t.recommend();
+      await t.until(1);
+      assert.equal(await t.$('.record-status [role=alert]').count(), 0);
+    },
+    { mode: 'text-json' },
   ],
   ...[{ member: '' }, { member: null }, { widget: configured.replace(/ data-record="[^"]*"/, '') }].map(
     (options, i) => [

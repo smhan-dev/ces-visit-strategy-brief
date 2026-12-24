@@ -69,7 +69,7 @@ const recordPath = process.env.IMWEB_RECORD_PATH?.trim() ?? '';
 const retention = process.env.IMWEB_RECORD_RETENTION?.trim() ?? '';
 if (recordPath || retention) {
   if (!/^\/[\w-]+$/.test(recordPath)) throw new Error('IMWEB_RECORD_PATH에 기록용 메뉴 주소를 지정하십시오. 예: /ces-record');
-  if (!retention || retention.length > 200) throw new Error('IMWEB_RECORD_RETENTION에 BNP가 정한 보유 기간을 200자 이내로 지정하십시오.');
+  if (!retention || retention.length > 200 || /[\r\n]/.test(retention)) throw new Error('IMWEB_RECORD_RETENTION에 BNP가 정한 보유 기간을 200자 이내의 한 줄로 지정하십시오.');
 } else if (process.env.IMWEB_REQUIRE_RECORD === '1') {
   throw new Error('고객 기록이 필요한 배포입니다. IMWEB_RECORD_PATH와 IMWEB_RECORD_RETENTION을 지정하십시오.');
 }
