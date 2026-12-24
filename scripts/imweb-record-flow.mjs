@@ -62,7 +62,7 @@ async function site(options = {}) {
       if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
       if (s.mode === 'unauthorized') return res.writeHead(401).end('unauthorized');
       if (s.mode === 'forbidden') return res.writeHead(403).end('forbidden');
-      return res.end(s.mode === 'unreadable' ? '<!DOCTYPE html>no member data' : globals(s.member) + (s.mode === 'revoked' ? '' : '<div id="bnp-ces-2027"></div>'));
+      return res.end(s.mode === 'unreadable' ? '<!DOCTYPE html>no member data' : globals(s.member) + (s.mode === 'revoked' ? '' : s.unquotedId ? '<div id=bnp-ces-2027></div>' : '<div id="bnp-ces-2027"></div>'));
     }
     if (path === plannerPath) {
       if (s.mode === 'redirect') return res.writeHead(302, { Location: '/login' }).end();
@@ -70,7 +70,8 @@ async function site(options = {}) {
       return res.end(`<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
         ${s.member === null ? '' : globals(s.member)}<a id="logout" href="/logout.cm?back_url=x">로그아웃</a>${s.widget ?? configured}`);
     }
-    if (path === recordPath) {
+    if (s.recordRedirect && path === recordPath) return res.writeHead(302, { Location: s.recordRedirect }).end();
+    if (path === recordPath || (s.recordRedirect && path === s.recordRedirect)) {
       s.formLoads = (s.formLoads ?? 0) + 1;
       if (s.delay && req.headers['sec-fetch-dest'] === 'iframe') {
         s.loading = true;
@@ -379,7 +380,8 @@ const cases = [
       assert.equal(await query.inputValue(), '가상신소재XYZ');
       await t.click('다른 품목 선택');
       await t.click('아직 정해지지 않음');
-      await t.click('방문 목적 입력');
+      await query.press('Enter');
+      await t.$('[name=goal-0]').first().waitFor();
       assert.equal(await t.$('main').getByText('가상신소재XYZ').count(), 0);
       assert.equal(s.posts, 0);
     },
@@ -1039,6 +1041,25 @@ const cases = [
       assert.equal(await t.$('.record-status [role=alert]').count(), 0);
     },
     { mode: 'text-json', shortFields: true },
+  ],
+  [
+    '기록 경로 대소문자가 달라지거나 위젯 id 따옴표가 생략돼도 정상 확인하고 전달합니다',
+    async (s, t) => {
+      await t.purpose();
+      await t.review();
+      await t.page.evaluate(() => {
+        Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+        Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      await t.$('#record-consent').waitFor({ state: 'visible' });
+      await t.recommend();
+      await t.until(1);
+      await t.$('.record-frame').waitFor({ state: 'detached' });
+      assert.equal(await t.$('.record-status [role=alert]').count(), 0);
+    },
+    { unquotedId: true, recordRedirect: recordPath.toUpperCase() },
   ],
   ...[{ member: '' }, { member: null }, { widget: configured.replace(/ data-record="[^"]*"/, '') }].map(
     (options, i) => [

@@ -81,6 +81,7 @@ try {
         await click('기업 정보');
       }
       await find('#company').waitFor();
+      if (width === 1440) assert.equal(await find('.site-header .product').innerText(), 'CES 2027');
       assert.equal(await find('[name=business-role]').count(), 0);
       assert.equal(await find('.profile-fields .question-row').count(), 2);
       assert.deepEqual(await find('.ux-form-actions').evaluate(actions => [
@@ -249,9 +250,38 @@ try {
         await click('방문 목적');
         await click('입력 지우기');
         await find('#clear-confirm .reset-accept').click();
+        await find('#company').waitFor();
+        assert.match(await find('main').innerText(), /입력을 지웠습니다\./);
         assert.ok(await find('body').evaluate(() =>
           !Object.keys(sessionStorage).some(key => key.startsWith('bnp.imweb.ces27.') &&
             /\.(businessProfile|draft.own|itinerary.own|ces2027.answers.submitted)$/.test(key))));
+        // Entering a new company without reloading must not leak the cleared notice onto /purpose.
+        await find('#company').fill('재입력기업');
+        await click('방문 목적 입력');
+        await find('[name=goal-0][value=general]').waitFor();
+        assert.doesNotMatch(await find('main').innerText(), /입력을 지웠습니다\./);
+        await click('입력 지우기');
+        await find('#clear-confirm .reset-accept').click();
+        await find('#company').waitFor();
+        // Direct navigation to #/review without a company must return to company setup.
+        await find('body').evaluate(() => {
+          const m = JSON.parse(sessionStorage.getItem('bnp.imweb.ces27.member'));
+          const prefix = 'bnp.imweb.ces27.' + m + '.1.';
+          sessionStorage.setItem(prefix + 'ces2027.answers', JSON.stringify({
+            travel: { party: '1', attendeeRoles: [], firstVisit: 'unknown', total: '', lodging: '', support: '', note: '', blockedTimes: [] },
+            windows: [{ date: '2027-01-07', range: 'full', start: '09:00', end: '17:00' }],
+            unknown: false, count: '', pass: 'none', tracks: [], tickets: [], fee: 'undecided', amount: '', policy: 'target',
+            date: '2026-12-24', delegation: 'none', preference: '', density: '',
+            goals: [{ kind: 'general', standard: '', requiredUse: '', explicitUse: true, businessId: 'imweb', item: '', role: '', goal: 'trends', products: [], topics: ['general'], categories: [], markets: [], custom: false, marketFree: false, undecided: false }],
+          }));
+          location.hash = '#/review';
+          window.dispatchEvent(new PopStateEvent('popstate'));
+        });
+        await find('#company').waitFor();
+        await find('body').evaluate(() => {
+          const m = JSON.parse(sessionStorage.getItem('bnp.imweb.ces27.member'));
+          sessionStorage.removeItem('bnp.imweb.ces27.' + m + '.1.ces2027.answers');
+        });
         await page.reload();
         await click('전체 일정');
         await find('#program-date').selectOption('2027-01-08');

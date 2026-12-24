@@ -27,10 +27,10 @@ function start() {
   const home = withCurrentEdition(businessView);
   // Older saved plans can be reopened even if they predate the company step.
   const needsCompany = () => !isSubmitted() && !widgetProfile().company.trim();
-  function surveyStep(purpose: boolean): View {
-    const form = surveyView(purpose);
+  function surveyStep(purpose: boolean, review = false): View {
+    const form = surveyView(purpose, review);
     return withCurrentEdition(ctx => {
-      if (!purpose) addSelectedSession();
+      if (!purpose && !review) addSelectedSession();
       if (needsCompany())
         return { title: '기업 정보 설정', node: document.createElement('div'), afterMount: () => ctx.navigate('/apply', true) };
       return form(ctx);
@@ -42,7 +42,7 @@ function start() {
     '/purpose': surveyStep(true),
     '/program': programView,
     '/brief': surveyStep(false),
-    '/review': withCurrentEdition(surveyView(false, true)),
+    '/review': surveyStep(false, true),
     '/recommend': withCurrentEdition(recommendView),
     '/routes': withCurrentEdition(recommendView),
     '/booths': withCurrentEdition(visitEditor),

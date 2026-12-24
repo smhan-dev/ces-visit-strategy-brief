@@ -55,7 +55,7 @@ async function signedInMember(signal: AbortSignal) {
       if (!decoded.includes('"MEMBER_UID"')) continue;
       const values = JSON.parse(decoded);
       // A denied page can be HTTP 200 and still contain the signed-in member.
-      if (values.IS_GUEST === true || !/<div\b[^>]*\bid=["']bnp-ces-2027["']/i.test(html)) return '';
+      if (values.IS_GUEST === true || !/<div\b[^>]*\bid=(?:["']bnp-ces-2027["']|bnp-ces-2027(?=[\s>]))/i.test(html)) return '';
       return memberId(values.MEMBER_UID);
     } catch {
       /* Other encoded blocks are unrelated to membership. */

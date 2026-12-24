@@ -63,6 +63,16 @@ try {
     assert.ok(await find('body').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1));
     await page.waitForFunction(()=>{const f=document.querySelector('iframe');return f && f.clientHeight>=f.contentDocument.body.scrollHeight-1});
+    if (width === 390) {
+      const beforeH = await page.evaluate(() => document.querySelector('iframe').clientHeight);
+      await find('.service-info summary').click();
+      await page.waitForFunction(h => {
+        const f = document.querySelector('iframe');
+        return f && f.clientHeight > h && f.clientHeight >= f.contentDocument.body.scrollHeight;
+      }, beforeH);
+      await find('.service-info summary').click();
+      await page.waitForFunction(h => document.querySelector('iframe').clientHeight <= h + 1, beforeH);
+    }
     assert.equal(await frame.getByText('방문 계획 신청',{exact:true}).getAttribute('href'),menus.apply);
     assert.equal(await frame.getByText('승인 회원 입장',{exact:true}).getAttribute('href'),menus.planner);
     await page.screenshot({path:dir+width+'-intro.png',fullPage:true});
@@ -77,6 +87,12 @@ try {
   await wrong.goto(base+'/__trial/misplaced');
   assert.equal(await wrong.locator('iframe').count(),0);
   assert.match(await wrong.locator('#bnp-ces-2027').innerText(),/전용 메뉴/);
+  await wrong.route(base + menus.planner.toUpperCase(), route => route.fulfill({
+    contentType:'text/html; charset=utf-8',
+    body:`<script>window.MEMBER_UID='virtual-a'</script>${readFileSync(dir+'planner-widget.txt','utf8')}`,
+  }));
+  await wrong.goto(base + menus.planner.toUpperCase());
+  await wrong.frameLocator('iframe').first().locator('#company').waitFor();
   await wrong.close();
   await inside('승인 회원 입장');
   await page.waitForURL(base+menus.planner);

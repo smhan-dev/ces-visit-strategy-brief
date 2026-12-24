@@ -59,7 +59,7 @@ export function productPicker(b: Business) {
     choices.replaceChildren();
     actions.replaceChildren();
     if (selected) {
-      input.value = b.description || items[b.item]!;
+      input.value = b.description || items[b.item] || '';
       status.textContent = b.item === 'unlisted'
         ? '직접 입력한 품목입니다. 다음 단계에서 선택한 관련 분야를 추천에 반영합니다.'
         : b.item === 'undecided' ? '방문 목적에서 관심 분야를 선택할 수 있습니다.' : '대표 품목으로 선택했습니다.';
@@ -125,6 +125,7 @@ export function productPicker(b: Business) {
   input.addEventListener('keydown', e => {
     if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter') {
+      if (selected || (!input.value.trim() && !reconfirm)) return;
       e.preventDefault();
       confirmInput();
     } else if (e.key === 'ArrowDown' && choices.firstChild) {

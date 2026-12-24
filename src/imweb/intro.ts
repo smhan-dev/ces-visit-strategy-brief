@@ -35,7 +35,7 @@ document.getElementById('app')!.replaceChildren(
           h('summary', null, '이용 안내 및 출처'),
           h('div', { class: 'service-notes' },
             h('p', null, 'BLT & Partners가 CES·CTA와 독립적으로 운영합니다.'),
-            h('nav', { class: 'event-sources' }, event.links.map(link => external(link.label, link.href))),
+            h('nav', { class: 'event-sources', 'aria-label': '공식 출처' }, event.links.map(link => external(link.label, link.href))),
             h('p', null, '사진 · ', photo.caption, ' / ', external(photo.credit, photo.source),
               ' / ', external(photo.license, photo.licenseUrl), ' (일부 잘라 사용)'),
           ),

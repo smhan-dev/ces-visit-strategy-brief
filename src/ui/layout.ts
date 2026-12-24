@@ -182,7 +182,7 @@ export function layout(path: string, content: Node, navigation?: HTMLElement): N
           },
           h('span', { class: 'wordmark' }, BRAND.operatorName),
           intro
-            ? (!imweb || path !== '/') && h('span', { class: 'product' }, 'CES 2027')
+            ? h('span', { class: 'product' }, 'CES 2027')
             : h('span', { class: 'product' }, operator ? (serverMode ? 'CES 운영 관리' : 'CES 운영자 미리보기') : BRAND.productName),
         ),
         intro

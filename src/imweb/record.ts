@@ -293,7 +293,7 @@ export function resumeDelivery(retry = false) {
         const doc = win.document;
         const sameOwner = () =>
           recording() && member(win) === member() && cell(member() ?? '') === item.fields['회원 참고값'];
-        if (win.location.pathname.replace(/\/$/, '') !== path || !sameOwner()) return finish('member');
+        if (win.location.pathname.replace(/\/+$/, '').toLowerCase() !== path.toLowerCase() || !sameOwner()) return finish('member');
         const target = findForm(doc);
         if (!target || !win.jQuery || !win.SITE_FORM?.submit) return finish('form');
         for (const name of recordFields) target.inputs[name].value = item.fields[name];

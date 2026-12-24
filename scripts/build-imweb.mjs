@@ -142,7 +142,7 @@ const introWidget = `<div id="bnp-ces-intro" role="region" aria-label="CES 2027 
     frame.addEventListener('load', () => {
       const app = frame.contentDocument.getElementById('app');
       if (!app) return;
-      new ResizeObserver(() => { frame.style.height = app.offsetHeight + 'px'; }).observe(app);
+      new ResizeObserver(() => { frame.style.height = Math.ceil(app.getBoundingClientRect().height) + 'px'; }).observe(app);
     });
     frame.srcdoc = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     host.replaceChildren(frame);
@@ -156,7 +156,7 @@ const widget = `<div id="bnp-ces-2027" data-intro="${intro}" data-planner="${pla
 (async function () {
   const host = document.getElementById('bnp-ces-2027');
   try {
-    if (location.protocol !== 'file:' && location.pathname.replace(/\\/$/, '') !== host.dataset.planner) {
+    if (location.protocol !== 'file:' && location.pathname.replace(/\\/+$/, '').toLowerCase() !== host.dataset.planner.toLowerCase()) {
       host.textContent = '방문 계획 전용 메뉴에서 이용하십시오.';
       return;
     }

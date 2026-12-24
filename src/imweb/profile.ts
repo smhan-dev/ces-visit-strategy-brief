@@ -5,6 +5,7 @@ import type { View } from '../router.js';
 import { blank, sectors, type Profile } from '../ui/applicant.js';
 import { button, choice, textInput } from '../ui/input.js';
 import { plannerHeading, questionRow } from '../ui/plannerForm.js';
+import { takeFlash } from '../ui/shared.js';
 import { productPicker } from './productPicker.js';
 import { h } from '../ui/dom.js';
 
@@ -39,9 +40,10 @@ export const businessView: View = ctx => {
         choice('sector', '사업 분야', sectorOptions, b.sector, value => { b.sector = value; picker.changeSector(); }))),
     questionRow('주요 제품·서비스', '이번 방문과 관련된 대표 품목을 하나 선택합니다. 비워 두면 미정으로 진행합니다.', picker.box),
   );
+  const intro = attribute('intro');
   const back = beforeCompany
     ? button('취소', () => ctx.navigate('/purpose'))
-    : h('a', { class:'text-action', href:attribute('intro'), target:'_top' }, '행사 소개');
+    : /^\/[A-Za-z0-9_-]+$/.test(intro) ? h('a', { class:'text-action', href:intro, target:'_top' }, '행사 소개') : null;
   function submit(event: Event) {
     event.preventDefault();
     if (!picker.confirmInput()) return;
@@ -59,13 +61,16 @@ export const businessView: View = ctx => {
     }
     ctx.navigate('/purpose');
   }
+  const message = takeFlash();
   return {
     title: '기업 정보 설정',
     node: h('section', {class:'planner-form survey-wrap'},
       plannerHeading(h('h1',{class:'step-title'},'기업 정보 설정'), 'CES 2027',
         h('p',{class:'step-q'},'선택한 사업 분야와 품목을 방문 목적에 반영합니다.')),
-      h('div',{class:'wrap survey-body'},h('form',{onsubmit:submit}, fields,
-        h('div',{class:'ux-form-actions'}, back,
-          h('button',{class:'btn btn-primary',type:'submit'},'방문 목적 입력'))))),
+      h('div',{class:'wrap survey-body'},
+        message ? h('p', { role: 'status' }, message) : null,
+        h('form',{onsubmit:submit}, fields,
+          h('div',{class:'ux-form-actions'}, back,
+            h('button',{class:'btn btn-primary',type:'submit'},'방문 목적 입력'))))),
   };
 };
