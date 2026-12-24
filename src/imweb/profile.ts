@@ -8,12 +8,17 @@ import { productPicker } from './productPicker.js';
 import { h } from '../ui/dom.js';
 
 const key = 'businessProfile';
+const sectorOptions = Object.fromEntries(Object.entries(sectors).filter(([id]) => id !== 'cross-sector'));
 
 // The Imweb membership check belongs to the hosting page. No account or
 // approval record is inferred from this optional, tab-local business context.
 export function widgetProfile(): Profile {
   const saved = read<Profile>(key);
-  if (saved?.businesses?.[0]?.id === 'imweb') return saved;
+  if (saved?.businesses?.[0]?.id === 'imweb') {
+    // Keep the original saved itinerary and its calculation inputs intact.
+    if (saved.businesses[0].sector === 'cross-sector') saved.businesses[0].sector = 'other';
+    return saved;
+  }
   const p = blank();
   Object.assign(p.businesses[0]!, {id:'imweb', sector:'other', roles:['R15'], item:'undecided'});
   return p;
@@ -31,7 +36,7 @@ export const businessView: View = ctx => {
     restoreFocus(() => fields.replaceChildren(
       questionRow('기업 정보', '기업명은 방문안과 인쇄물에 표시합니다.',
         textInput('company', '기업명', p.company, value => p.company = value, {pattern:'.*\\S.*', maxLength:60}),
-        choice('sector', '사업 분야', sectors, b.sector, value => { b.sector = value; picker.changeSector(); })),
+        choice('sector', '사업 분야', sectorOptions, b.sector, value => { b.sector = value; picker.changeSector(); })),
       questionRow('주요 제품·서비스', '이번 방문에서 중점적으로 다룰 품목 하나를 선택합니다. 비워 두면 미정으로 진행합니다.', picker.box),
       questionRow('사업 역할', '대표 품목과 관련해 귀사가 맡는 역할을 선택합니다.',
         group('복수 선택', picks('business-role', roles, b.roles, values => {
